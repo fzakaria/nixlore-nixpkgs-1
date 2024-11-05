@@ -1,27 +1,17 @@
-From: "boldikoller" <boldikoller@users.noreply.github.com>
+From: "colons" <colons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
-Date: Tue, 05 Nov 2024 12:20:42 +0000
-Message-ID: <344225.rc1829257821@nixpkgs.nixlore.dev>
-In-Reply-To: <344225.rc1829145318@nixpkgs.nixlore.dev>
-References: <344225@nixpkgs.nixlore.dev> <344225.rc1829145318@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: defaults to google search engine
+Date: Tue, 05 Nov 2024 12:37:02 +0000
+Message-ID: <344417.c2457058920@nixpkgs.nixlore.dev>
+In-Reply-To: <344417@nixpkgs.nixlore.dev>
+References: <344417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1829257821
-X-GitHub-Login: boldikoller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344417#issuecomment-2457058920
+X-GitHub-Login: colons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  src =
-> +    let
-> +      underscoreVersion = lib.concatStringsSep "_" (lib.splitString "." finalAttrs.version);
-> +    in
-> +    fetchTarball {
-> +      url = "https://www.dbvis.com/product_download/dbvis-${finalAttrs.version}/media/dbvis_linux_${underscoreVersion}.tar.gz";
-> +      sha256 = "sha256:17kbf444n21jawr55w4lr0l216rdjf4w3cykj04i1h2hqbjswvp8";
-> +    };
+this is concerning to me. not only is google the default search engine, but ~~it has autocomplete enabledm too~~ (edit: this is not (currently?) true). much of the value of librewolf is its default configuration; if that's not being applied, what else might be missing?
 
-switched it to fetchurl
+the problem isn't `wrapFirefox` as far as i can tell; this still happens with `librewolf-unwrapped`

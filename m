@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: init at 1.4.1
-Date: Mon, 04 Nov 2024 16:59:28 +0000
-Message-ID: <346472.merged.1730739568@nixpkgs.nixlore.dev>
-In-Reply-To: <346472@nixpkgs.nixlore.dev>
-References: <346472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woomer: init at 0.1.0
+Date: Tue, 05 Nov 2024 19:39:02 +0000
+Message-ID: <346394.c2458011185@nixpkgs.nixlore.dev>
+In-Reply-To: <346394@nixpkgs.nixlore.dev>
+References: <346394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346472
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346394#issuecomment-2458011185
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877c9acdb1a45c668c223fcb349c5e9447604f45.
+Looks like this is https://github.com/raylib-rs/raylib-rs/issues/74. Not much we can do here until raylib makes a release with the possible fix

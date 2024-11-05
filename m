@@ -1,18 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujoco: 3.2.4 -> 3.2.5
-Date: Tue, 05 Nov 2024 12:00:43 +0000
-Message-ID: <353806.c2456985356@nixpkgs.nixlore.dev>
-In-Reply-To: <353806@nixpkgs.nixlore.dev>
-References: <353806@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_geolite-legacy:_20230901_=E2=86=92_20240720?=
+Date: Tue, 05 Nov 2024 12:07:18 +0000
+Message-ID: <353668.r2415441728@nixpkgs.nixlore.dev>
+In-Reply-To: <353668@nixpkgs.nixlore.dev>
+References: <353668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353806#issuecomment-2456985356
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353668#pullrequestreview-2415441728
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I dont see any missed hash changes; lgtm.
+Approved.
 
-Yep, I checked and it seems that deps have been left untouched this time.
-Thanks for double-checking !
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

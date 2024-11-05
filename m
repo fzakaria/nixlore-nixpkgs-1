@@ -1,34 +1,16 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wechat-uos_1.0.0.241_=E2=86=92_4.0.0.21?=
-Date: Tue, 05 Nov 2024 05:32:12 +0000
-Message-ID: <353760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.5.0 -> 0.5.1
+Date: Tue, 05 Nov 2024 05:33:22 +0000
+Message-ID: <353703.r2414658375@nixpkgs.nixlore.dev>
+In-Reply-To: <353703@nixpkgs.nixlore.dev>
+References: <353703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353760
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353703#pullrequestreview-2414658375
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wechat
-
-- Latest released version: 4.0.0.21
-
-- Current version on the unstable channel: 1.0.0.241
-- Current version on the stable/release channel: 1.0.0.241
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353760
+This plugin has a rust dependency, so someone should probably run nixpkgs-review on both Linux and Darwin. 
+cc @GaetanLepage (sorry for the ping, I haven't set up the community builders yet 🥲)

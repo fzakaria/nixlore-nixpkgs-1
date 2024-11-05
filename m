@@ -1,80 +1,46 @@
-From: "PopeRigby" <poperigby@mailbox.org>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ttkbootstrap: init at 1.10.1
-Date: Tue, 05 Nov 2024 18:36:04 +0000
-Message-ID: <353883.patch.95c274e8f2de@nixpkgs.nixlore.dev>
-In-Reply-To: <353883@nixpkgs.nixlore.dev>
-References: <353883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [24.05] antares: 0.7.28 -> 0.7.29, modernize; remove electron override
+Date: Tue, 05 Nov 2024 18:36:08 +0000
+Message-ID: <353884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353883/commits/95c274e8f2debb795d797bdfa14a2b6684515fe5
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ttkbootstrap/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/ttkbootstrap/default.nix
+## Things done
+Manual backports of #350627 https://github.com/NixOS/nixpkgs/pull/349806 https://github.com/NixOS/nixpkgs/pull/351513
 
-diff --git a/pkgs/development/python-modules/ttkbootstrap/default.nix b/pkgs/development/python-modules/ttkbootstrap/default.nix
-new file mode 100644
-index 000000000000..7e86b613654e
---- /dev/null
-+++ b/pkgs/development/python-modules/ttkbootstrap/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pillow,
-+  setuptools,
-+  tkinter,
-+  wheel,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ttkbootstrap";
-+  version = "1.10.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "israel-dryer";
-+    repo = "ttkbootstrap";
-+    rev = "v${version}";
-+    hash = "sha256-aUqr30Tgz3ZLjLbNIt9yi6bqhXj+31heZoOLOZHYUiU=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    pillow
-+    tkinter
-+  ];
-+
-+  pythonImportsCheck = [ "ttkbootstrap" ];
-+
-+  meta = {
-+    description = "Supercharged theme extension for tkinter that enables on-demand modern flat style themes inspired by Bootstrap";
-+    homepage = "https://github.com/israel-dryer/ttkbootstrap";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ PopeRigby ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d823896acbb3..e7071633b0f3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16128,6 +16128,8 @@ self: super: with self; {
- 
-   ttfautohint-py = callPackage ../development/python-modules/ttfautohint-py { };
- 
-+  ttkbootstrap = callPackage ../development/python-modules/ttkbootstrap { };
-+
-   ttls = callPackage ../development/python-modules/ttls { };
- 
-   ttn-client = callPackage ../development/python-modules/ttn-client { };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353884
+base-commit: 44d825393bc00db4865123d4474ea075937473f6

@@ -1,22 +1,19 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] scarab: Apply scaling factor in Wayland
-Date: Tue, 05 Nov 2024 20:10:24 +0000
-Message-ID: <348427.rc1829942769@nixpkgs.nixlore.dev>
-In-Reply-To: <348427.patch.59ed3fa2c48d@nixpkgs.nixlore.dev>
-References: <348427@nixpkgs.nixlore.dev> <348427.patch.59ed3fa2c48d@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 20:32:42 +0000
+Message-ID: <348427.c2458100576@nixpkgs.nixlore.dev>
+In-Reply-To: <348427@nixpkgs.nixlore.dev>
+References: <348427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348427#discussion_r1829942769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348427#issuecomment-2458100576
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/scarab/scaling-settings.bash b/pkgs/tools/games/scarab/scaling-settings.bash
-> @@ -0,0 +1,17 @@
-> +# Keep existing value if it is already non-empty
-> +if [[ -z "${AVALONIA_GLOBAL_SCALE_FACTOR-}" ]]; then
-> +    # Attempt to get GNOME desktop interface scaling factor
-> +    AVALONIA_GLOBAL_SCALE_FACTOR="$(gsettings get org.gnome.desktop.interface scaling-factor | cut --delimiter=' ' --fields=2)"
+From the upstream issue:
 
-Should we check for existence of `gsettings` instead of bringing it as a dependency?
+> Avalonia [currently reads Xft.dpi value from XRDB](https://github.com/AvaloniaUI/Avalonia/blob/7a7bee4cb4fa054d6780acb3b9138b822c3152dc/src/Avalonia.X11/Screens/X11Screens.Scaling.cs#L58-L61), which is the only thing we can do since WM/DE authors simply refuse to provide accurate per-monitor scaling information for X11 apps.
+
+It seems like we're reproducing this logic.  I don't understand why it's not working out of the box.

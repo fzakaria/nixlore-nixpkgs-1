@@ -1,37 +1,39 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] chibi: drop `darwin.libutil` dependency
-Date: Tue, 05 Nov 2024 17:16:45 +0000
-Message-ID: <353873.patch.ec62a8ee9dd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] abduco: drop `darwin.libutil` dependency
+Date: Tue, 05 Nov 2024 17:16:46 +0000
+Message-ID: <353873.patch.3602fc321de1@nixpkgs.nixlore.dev>
 In-Reply-To: <353873@nixpkgs.nixlore.dev>
 References: <353873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353873/commits/ec62a8ee9dd48f29e3982b14eba72e5f0a9b61f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353873/commits/3602fc321de115df5d441cb2d2bc3bec2a84ef04
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/chibi/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/tools/misc/abduco/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/chibi/default.nix b/pkgs/development/interpreters/chibi/default.nix
-index 09ffa3ca2128..9cdd21a6b955 100644
---- a/pkgs/development/interpreters/chibi/default.nix
-+++ b/pkgs/development/interpreters/chibi/default.nix
+diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
+index 1f454d40bc85..eef5fe0df344 100644
+--- a/pkgs/tools/misc/abduco/default.nix
++++ b/pkgs/tools/misc/abduco/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper, darwin }:
-+{ lib, stdenv, fetchFromGitHub, makeWrapper }:
+-{ lib, stdenv, fetchpatch, fetchzip, writeText, darwin, conf ? null }:
++{ lib, stdenv, fetchpatch, fetchzip, writeText, conf ? null }:
  
- stdenv.mkDerivation rec {
-   version = "0.11";
-@@ -13,8 +13,6 @@ stdenv.mkDerivation rec {
+ let
+   rev = "8c32909a159aaa9484c82b71f05b7a73321eb491";
+@@ -21,10 +21,6 @@ stdenv.mkDerivation {
+   installFlags = [ "install-completion" ];
+   CFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-D_DARWIN_C_SOURCE";
  
-   nativeBuildInputs = [ makeWrapper ];
- 
--  buildInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.libutil;
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.libutil
+-  ];
 -
-   installPhase = ''
-     make install PREFIX="$out"
-   '';
+   patches = [
+     # https://github.com/martanne/abduco/pull/22
+     (fetchpatch {

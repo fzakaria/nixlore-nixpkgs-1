@@ -1,47 +1,53 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] antares: modernize derivation
-Date: Tue, 05 Nov 2024 18:36:12 +0000
-Message-ID: <353884.patch.fbba7e3835ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] antares: fix desktop icon
+Date: Tue, 05 Nov 2024 18:36:13 +0000
+Message-ID: <353884.patch.3457141a2c3e@nixpkgs.nixlore.dev>
 In-Reply-To: <353884@nixpkgs.nixlore.dev>
 References: <353884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884/commits/fbba7e3835bae737f83ca3e7c9ccaa39c1698798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884/commits/3457141a2c3e0579434a3edc72f75085fb3d1d91
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a89407bf011bca055b7b921e2f4889cf41092609)
+(cherry picked from commit 22073608236de87f89c28e03cac287303a0a73a3)
 ---
- pkgs/by-name/an/antares/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/an/antares/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/an/antares/package.nix b/pkgs/by-name/an/antares/package.nix
-index e5cc1e500a47..e4d468c85774 100644
+index e4d468c85774..5c23c18588a8 100644
 --- a/pkgs/by-name/an/antares/package.nix
 +++ b/pkgs/by-name/an/antares/package.nix
-@@ -15,7 +15,7 @@ buildNpmPackage rec {
-   src = fetchFromGitHub {
-     owner = "antares-sql";
-     repo = "antares";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-3zgr3Eefx3WDUW9/1NOaneUbFy3GTnJ3tGgivtW1K/g=";
-   };
+@@ -6,6 +6,7 @@
+   nodejs,
+   makeDesktopItem,
+   copyDesktopItems,
++  icoutils,
+ }:
  
-@@ -66,10 +66,11 @@ buildNpmPackage rec {
-     })
-   ];
+ buildNpmPackage rec {
+@@ -30,7 +31,10 @@ buildNpmPackage rec {
  
--  meta = with lib; {
-+  meta = {
-     description = "Modern, fast and productivity driven SQL client with a focus in UX";
-     homepage = "https://github.com/antares-sql/antares";
--    license = licenses.mit;
--    maintainers = with maintainers; [ eymeric ];
-+    changelog = "https://github.com/antares-sql/antares/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ eymeric ];
-   };
- }
+   buildInputs = [ nodejs ];
+ 
+-  nativeBuildInputs = [ copyDesktopItems ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    icoutils
++  ];
+ 
+   npmBuildScript = "compile";
+ 
+@@ -45,7 +49,8 @@ buildNpmPackage rec {
+ 
+     # Install icon files
+     mkdir -pv $out/share/icon/
+-    cp assets/icon.ico $out/share/icon/antares.ico
++    icotool -x assets/icon.ico
++    cp icon_1_256x256x32.png $out/share/icon/antares.png
+   '';
+ 
+   npmFlags = [ "--legacy-peer-deps" ];

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nbCloud91" <nbCloud91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] berglas: fix version test
-Date: Tue, 05 Nov 2024 08:31:19 +0000
-Message-ID: <353206.merged.1730795479@nixpkgs.nixlore.dev>
-In-Reply-To: <353206@nixpkgs.nixlore.dev>
-References: <353206@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request_:_Apostrophe_3.1_=E2=86=92_3.2?=
+Date: Tue, 05 Nov 2024 08:36:07 +0000
+Message-ID: <353316.c2456546799@nixpkgs.nixlore.dev>
+In-Reply-To: <353316@nixpkgs.nixlore.dev>
+References: <353316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353206
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353316#issuecomment-2456546799
+X-GitHub-Login: nbCloud91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec45e465f712190d126889df4103a81903b8517f.
+Okay that failing to launch under Wayland was because of some other issue, updating to NVIDIA beta drivers solved it. Cannot get the spell-check and Pop-up previews working though.

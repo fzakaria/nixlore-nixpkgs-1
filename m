@@ -1,15 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch-tb-profiler: 0.3.1 -> 0.4.0
-Date: Tue, 05 Nov 2024 00:24:45 +0000
-Message-ID: <350261.merged.1730766285@nixpkgs.nixlore.dev>
-In-Reply-To: <350261@nixpkgs.nixlore.dev>
-References: <350261@nixpkgs.nixlore.dev>
+Subject: Re: ocaml fails to build on hydra aarch64-darwin
+Date: Tue, 05 Nov 2024 03:44:30 +0000
+Message-ID: <350394.c2456168766@nixpkgs.nixlore.dev>
+In-Reply-To: <350394@nixpkgs.nixlore.dev>
+References: <350394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350394#issuecomment-2456168766
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f218f8ffb4b3ec17809a657cc22ce58ef28de8f1.
+> The build command causes this. In our overlays we don’t have the flakiness issue and we build OCaml with `make defaultentry`. There’s no need to run `make bootstrap`
+
+changing to `defaultentry` is easy enough:
+
+```diff
+diff --git a/pkgs/development/compilers/ocaml/Makefile.nixpkgs b/pkgs/development/compilers/ocaml/Makefile.nixpkgs
+index 2d6457852fc9..52bf27d28a88 100644
+--- a/pkgs/development/compilers/ocaml/Makefile.nixpkgs
++++ b/pkgs/development/compilers/ocaml/Makefile.nixpkgs
+@@ -12,5 +12,5 @@ nixpkgs_world:
+ 
+ nixpkgs_world_bootstrap_world_opt:
+ 	$(MAKE) world
+-	$(MAKE) bootstrap
++	$(MAKE) defaultentry
+ 	$(MAKE) world.opt
+```
+
+I can setup a PR tho I have no idea what the difference in targets mean

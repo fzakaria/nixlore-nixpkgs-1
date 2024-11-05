@@ -1,34 +1,15 @@
-From: "Mathieu St-Louis" <matfino+gh@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cfn-nag: added mathstlouis to maintainers
-Date: Tue, 05 Nov 2024 00:14:40 +0000
-Message-ID: <353735.patch.9642cf41060a@nixpkgs.nixlore.dev>
-In-Reply-To: <353735@nixpkgs.nixlore.dev>
-References: <353735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2024.10.22 -> 2024.11.4
+Date: Tue, 05 Nov 2024 00:19:15 +0000
+Message-ID: <353623.merged.1730765955@nixpkgs.nixlore.dev>
+In-Reply-To: <353623@nixpkgs.nixlore.dev>
+References: <353623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353735/commits/9642cf41060a8fef6a8ed61adf9600accbe1da0c
-X-GitHub-Login: mathstlouis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353623
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cfn-nag/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cf/cfn-nag/package.nix b/pkgs/by-name/cf/cfn-nag/package.nix
-index 624d968ad46a..71c198c9a9b7 100644
---- a/pkgs/by-name/cf/cfn-nag/package.nix
-+++ b/pkgs/by-name/cf/cfn-nag/package.nix
-@@ -19,7 +19,10 @@ bundlerEnv {
-     homepage = "https://github.com/stelligent/cfn_nag";
-     mainProgram = "cfn_nag";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ momeemt ];
-+    maintainers = with lib.maintainers; [
-+      momeemt
-+      mathstlouis
-+    ];
-     platforms = lib.platforms.unix;
-   };
- }
+Merged into master as 138df4b17f97d7a3217d31032f19f868d02c91b4.

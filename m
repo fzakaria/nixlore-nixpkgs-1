@@ -1,31 +1,34 @@
 From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tesseract: add patrickdag as maintainer
-Date: Tue, 05 Nov 2024 20:23:01 +0000
-Message-ID: <353902.patch.936c762b8e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pytesseract: disable tests broken on tesseract 5.5.0
+Date: Tue, 05 Nov 2024 20:23:02 +0000
+Message-ID: <353902.patch.494d5c1958a9@nixpkgs.nixlore.dev>
 In-Reply-To: <353902@nixpkgs.nixlore.dev>
 References: <353902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353902/commits/936c762b8e8c3907109af8e9203896baefaa8c58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353902/commits/494d5c1958a9e27043bf3c3341fea01b107cd91b
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/tesseract/tesseract5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pytesseract/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
-index 9edae016961e..4915c759287a 100644
---- a/pkgs/applications/graphics/tesseract/tesseract5.nix
-+++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-     description = "OCR engine";
-     homepage = "https://github.com/tesseract-ocr/tesseract";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ patrickdag ];
-     platforms = lib.platforms.unix;
-     mainProgram = "tesseract";
-   };
+diff --git a/pkgs/development/python-modules/pytesseract/default.nix b/pkgs/development/python-modules/pytesseract/default.nix
+index 23a26fd52a1b..a12730c9f584 100644
+--- a/pkgs/development/python-modules/pytesseract/default.nix
++++ b/pkgs/development/python-modules/pytesseract/default.nix
+@@ -37,6 +37,11 @@ buildPythonPackage rec {
+     packaging
+     pillow
+   ];
++  disabledTests = [
++    # https://github.com/madmaze/pytesseract/pull/559
++    "incorrect_tessdata_dir"
++    "invalid_tessdata_dir"
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 

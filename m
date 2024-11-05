@@ -1,17 +1,15 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmena: pin to nix 2.18
-Date: Tue, 05 Nov 2024 11:41:42 +0000
-Message-ID: <346816.c2456948189@nixpkgs.nixlore.dev>
-In-Reply-To: <346816@nixpkgs.nixlore.dev>
-References: <346816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hof: 0.6.9-beta.1 -> 0.6.9
+Date: Tue, 05 Nov 2024 17:03:05 +0000
+Message-ID: <346747.c2457719742@nixpkgs.nixlore.dev>
+In-Reply-To: <346747@nixpkgs.nixlore.dev>
+References: <346747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346816#issuecomment-2456948189
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346747#issuecomment-2457719742
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, pinning nix to 2.18 breaks the using of unsupported experimental features such as `pipe-operator`.
-
-FYI: To use colmena with nix 2.24, `--impure` is needed.
+Thanks @jfvillablanca, turns out it's due to go 1.23. I've set it to use 1.22 and it's building again :)

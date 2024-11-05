@@ -1,17 +1,31 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [24.05] antares: 0.7.28 -> 0.7.29, modernize; remove electron override
-Date: Tue, 05 Nov 2024 18:59:33 +0000
-Message-ID: <353884.r2416463958@nixpkgs.nixlore.dev>
-In-Reply-To: <353884@nixpkgs.nixlore.dev>
-References: <353884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flax: 0.9.0 -> 0.10.1
+Date: Tue, 05 Nov 2024 18:59:57 +0000
+Message-ID: <353862.rc1829864495@nixpkgs.nixlore.dev>
+In-Reply-To: <353862.patch.981dbd7f40ca@nixpkgs.nixlore.dev>
+References: <353862@nixpkgs.nixlore.dev> <353862.patch.981dbd7f40ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353884#pullrequestreview-2416463958
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353862#discussion_r1829864495
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/flaxlib/default.nix b/pkgs/development/python-modules/flaxlib/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  inherit (flax) src;
+> +
+> +  sourceRoot = "${src.name}/flaxlib";
+> +
+> +  postPatch = ''
+> +    expected_version="${version}"
 
-Reviewed-by: hatch01 <hatch01@users.noreply.github.com>
+```suggestion
+    expected_version="$version"
+```
+
+this will allow overriding the version

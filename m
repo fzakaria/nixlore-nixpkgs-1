@@ -1,15 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iggy-cli: init at 0.8.0
-Date: Mon, 04 Nov 2024 13:48:57 +0000
-Message-ID: <348168.closed.1730728137@nixpkgs.nixlore.dev>
-In-Reply-To: <348168@nixpkgs.nixlore.dev>
-References: <348168@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Re-add linux-wallpaperengine
+Date: Tue, 05 Nov 2024 15:18:05 +0000
+Message-ID: <348135.closed.1730819885@nixpkgs.nixlore.dev>
+In-Reply-To: <348135@nixpkgs.nixlore.dev>
+References: <348135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348168
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348135
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

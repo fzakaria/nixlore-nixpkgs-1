@@ -1,15 +1,51 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig
-Date: Tue, 05 Nov 2024 02:18:11 +0000
-Message-ID: <353702.c2456085341@nixpkgs.nixlore.dev>
-In-Reply-To: <353702@nixpkgs.nixlore.dev>
-References: <353702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ats2: fix darwin build; move to by-name
+Date: Tue, 05 Nov 2024 02:24:26 +0000
+Message-ID: <353745.c2456091077@nixpkgs.nixlore.dev>
+In-Reply-To: <353745@nixpkgs.nixlore.dev>
+References: <353745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353702#issuecomment-2456085341
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353745#issuecomment-2456091077
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/353383.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353745`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ats-acc
+- ats2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ats-acc
+- ats2
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ats-acc
+- ats2
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- ats-acc
+- ats2

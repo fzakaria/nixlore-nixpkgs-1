@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeekscript: mark as broken
-Date: Tue, 05 Nov 2024 11:24:35 +0000
-Message-ID: <352796.merged.1730805875@nixpkgs.nixlore.dev>
-In-Reply-To: <352796@nixpkgs.nixlore.dev>
-References: <352796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veryl: 0.13.1 -> 0.13.2
+Date: Tue, 05 Nov 2024 11:45:56 +0000
+Message-ID: <352567.merged.1730807156@nixpkgs.nixlore.dev>
+In-Reply-To: <352567@nixpkgs.nixlore.dev>
+References: <352567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352796
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352567
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70bf50c7665d134156c63ce72e2e1183a97c1816.
+Merged into master as dc227b12afe6a951f4ad20bea9ef970008b29880.

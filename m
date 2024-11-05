@@ -1,25 +1,21 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Tue, 05 Nov 2024 18:04:12 +0000
-Message-ID: <353513.c2457844384@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 18:09:50 +0000
+Message-ID: <353513.c2457854300@nixpkgs.nixlore.dev>
 In-Reply-To: <353513@nixpkgs.nixlore.dev>
 References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2457844384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2457854300
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Do we have any options to not commit a 70k lines json? 😅
+> @GetPsyched Thank you so much for doing this.
 > 
-> It seems like the content is trivial too. Could it be possible to compute the content as good as possible during the build if this file is needed. I guess it is there for maintaining custom redirects. But it should be possible to only maintain what actually needs to be customized.
+> Once the pages are split i would like to integrate pagefind. This should be straight forward. We should also export a sitemap xml i'll look into that so we also get better discoverability of our content by google.
 
-I don't love that we're adding huge files when nixpkgs size is a growing concern; this is why a lot of effort went into making sure we have the most minimum diff.
+Awesome! I've heard good things about pagefind and wanted to try it out myself at some point. IIRC it works off of the rendered HTML, right? This should fit quite well with the manuals.
 
-We're compelled to storing all identifiers as its static data we cannot infer in the NRD's build process itself. One way to do it would be to check the base/parent commit, but that has its own issues; some that I can remember off the top of my head:
-- Non-trivial overhead to contributors who'll have to run external command(s) after each change.
-- Unsure how feasible is it to develop a CI check for this; and if there isn't one, contributors and reviewers are certainly going to forget to run such a command if there's no error to yell at them.
-
-An alternative that was considered was storing each identifier as a file instead of a key in a JSON. We chose not to go that route as it would lead to having 20,000+ files as of 24.05.
+I'll get to the XML bit once a few key things are checked off our todo; will ping you on the documentation Matrix room :D

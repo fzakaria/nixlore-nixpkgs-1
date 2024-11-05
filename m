@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: mark as broken without xwidgets
-Date: Tue, 05 Nov 2024 17:46:22 +0000
-Message-ID: <353758.merged.1730828782@nixpkgs.nixlore.dev>
-In-Reply-To: <353758@nixpkgs.nixlore.dev>
-References: <353758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flax: 0.9.0 -> 0.10.1
+Date: Tue, 05 Nov 2024 17:54:58 +0000
+Message-ID: <353862.rc1829786914@nixpkgs.nixlore.dev>
+In-Reply-To: <353862.rc1829611001@nixpkgs.nixlore.dev>
+References: <353862@nixpkgs.nixlore.dev> <353862.rc1829611001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353758
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353862#discussion_r1829786914
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64e60eca236cb41de14960fb6ed3dbf55b6cce55.
+> diff --git a/pkgs/development/python-modules/flaxlib/default.nix b/pkgs/development/python-modules/flaxlib/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "flaxlib";
+> +  version = "0.0.1a1";
+> +  pyproject = true;
+> +
+> +  inherit (flax) src;
+
+Indeed because when we update the main one, this one will likely be missed. Can we check in bash code if version matches with the source code?

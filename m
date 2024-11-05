@@ -1,39 +1,25 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: 1.11.82 -> 1.11.84
-Date: Tue, 05 Nov 2024 14:52:30 +0000
-Message-ID: <353846.patch.9423fce73823@nixpkgs.nixlore.dev>
-In-Reply-To: <353846@nixpkgs.nixlore.dev>
-References: <353846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: mention possible integration with pulseaudio
+Date: Tue, 05 Nov 2024 14:52:48 +0000
+Message-ID: <353789.rc1829497525@nixpkgs.nixlore.dev>
+In-Reply-To: <353789.rc1829223214@nixpkgs.nixlore.dev>
+References: <353789@nixpkgs.nixlore.dev> <353789.rc1829223214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353846/commits/9423fce738237440115d9b07e1724aee47d4a5b5
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353789#discussion_r1829497525
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.83
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.84
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+> @@ -332,7 +332,7 @@ in {
+>        {
+>          # JACK intentionally not checked, as PW-on-JACK setups are a thing that some people may want
+>          assertion = (cfg.alsa.enable || cfg.pulse.enable) -> cfg.audio.enable;
+> -        message = "Using PipeWire's ALSA/PulseAudio compatibility layers requires running PipeWire as the sound server. Set `services.pipewire.audio.enable` to true.";
+> +        message = "Using PipeWire's ALSA/PulseAudio compatibility layers requires running PipeWire as the sound server. Set `services.pipewire.audio.enable` to true, or set both `services.pipewire.pulse.enable` and `services.pipewire.alsa.enable` to false if you wish to use pipewire only for compositor.";
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index c482ff0313b1..ebaac79e619b 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.82";
-+  "version" = "1.11.84";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-XG8q37N4PehYKPyoedgsIIBp2jrSHtoSJKaGrsxaIM8=";
--    "desktopYarnHash" = "11130y915pa356fikk3i96w81ms41284x11d4xm1xw8385smjbgq";
--    "webSrcHash" = "sha256-2W3noZfVnxpxwihimH6mlTxFpBpAdvXtLLfVHRiToxE=";
--    "webYarnHash" = "1rmimxkd70ynrf29s67336vv43g2i6ry8bibc06zb8qyicg6ld83";
-+    "desktopSrcHash" = "sha256-XpXyLMYaxXTnDeJJio729TFMLn5BpUQnSb4/Rn434uo=";
-+    "desktopYarnHash" = "1wh867yw7ic3nx623c5dknn9wk4zgq9b000p9mdf79spfp57lqlw";
-+    "webSrcHash" = "sha256-va3r2Gk1zaP2fK/RGmU7wj52jVYo4PI5Gm/rRQGpuvo=";
-+    "webYarnHash" = "0w48744ick4ji1vwh9ma6ywsb4j5hfq4knw86zqqh0ciflylcywc";
-   };
- }
+> Would `video` be a bit easier to understand here compared to `compositor`?
+
+Hmm I agree that the term compositor is a bit too contextual, but `video` is too inaccurate IMO and a bit confusing - people might think it may only be related to video displaying programs like `vlc`, and not the basic functionality of the desktop environment etc. I'd prefer to be accurate and less immediately clear for inexperienced users, but I'm open to hear other suggestions.

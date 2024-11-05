@@ -1,40 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signalbackup-tools: 20241025 -> 20241104-1
-Date: Tue, 05 Nov 2024 20:38:18 +0000
-Message-ID: <351956.c2458109290@nixpkgs.nixlore.dev>
-In-Reply-To: <351956@nixpkgs.nixlore.dev>
-References: <351956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.8.1 -> 1.8.2
+Date: Tue, 05 Nov 2024 20:43:07 +0000
+Message-ID: <351908.c2458116192@nixpkgs.nixlore.dev>
+In-Reply-To: <351908@nixpkgs.nixlore.dev>
+References: <351908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351956#issuecomment-2458109290
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351908#issuecomment-2458116192
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351956`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signalbackup-tools
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- signalbackup-tools
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- signalbackup-tools
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4804

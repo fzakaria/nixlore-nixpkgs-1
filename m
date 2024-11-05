@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: pass down patchFlags to fetchNpmDeps
-Date: Tue, 05 Nov 2024 14:49:50 +0000
-Message-ID: <350761.merged.1730818190@nixpkgs.nixlore.dev>
-In-Reply-To: <350761@nixpkgs.nixlore.dev>
-References: <350761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix70: 7.0.2 -> 7.0.5
+Date: Tue, 05 Nov 2024 15:41:06 +0000
+Message-ID: <350994.c2457509645@nixpkgs.nixlore.dev>
+In-Reply-To: <350994@nixpkgs.nixlore.dev>
+References: <350994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350761
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350994#issuecomment-2457509645
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0168c4f291c6d9dbfc2dd996fa4459cda9fe5951.
+@Mindavi Hey, is there anything else needed for this PR to be merged? There are a number of bugs fixed between 7.0.2 and 7.0.5 
+https://www.zabbix.com/rn/rn7.0.5
+https://www.zabbix.com/rn/rn7.0.4
+https://www.zabbix.com/rn/rn7.0.3

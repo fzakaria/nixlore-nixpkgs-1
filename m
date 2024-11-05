@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.10.1 -> 0.10.3
-Date: Tue, 05 Nov 2024 15:13:52 +0000
-Message-ID: <353811.c2457438321@nixpkgs.nixlore.dev>
-In-Reply-To: <353811@nixpkgs.nixlore.dev>
-References: <353811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-v5: init at 0.8.2
+Date: Tue, 05 Nov 2024 15:15:20 +0000
+Message-ID: <353564.rc1829536739@nixpkgs.nixlore.dev>
+In-Reply-To: <353564.patch.1fd2711b2dcb@nixpkgs.nixlore.dev>
+References: <353564@nixpkgs.nixlore.dev> <353564.patch.1fd2711b2dcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353811#issuecomment-2457438321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353564#discussion_r1829536739
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ca/cargo-v5/package.nix b/pkgs/by-name/ca/cargo-v5/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [
+> +    dbus
+> +    udev
+> +    openssl
+> +  ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353811`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.reolink
-- python311Packages.reolink-aio
-- python311Packages.reolink-aio.dist
-- python312Packages.reolink-aio
-- python312Packages.reolink-aio.dist
+Would be good to add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook if possible

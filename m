@@ -1,23 +1,26 @@
 From: "Red54" <Red54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ndppd: 0.2.5 -> 0.2.5.43
-Date: Tue, 05 Nov 2024 06:50:56 +0000
-Message-ID: <352258.rc1828815068@nixpkgs.nixlore.dev>
-In-Reply-To: <352258.rc1826950748@nixpkgs.nixlore.dev>
-References: <352258@nixpkgs.nixlore.dev> <352258.rc1826950748@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 06:57:40 +0000
+Message-ID: <352258.rc1828822764@nixpkgs.nixlore.dev>
+In-Reply-To: <352258.rc1826950863@nixpkgs.nixlore.dev>
+References: <352258@nixpkgs.nixlore.dev> <352258.rc1826950863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352258#discussion_r1828815068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352258#discussion_r1828822764
 X-GitHub-Login: Red54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ndppd.nix b/nixos/modules/services/networking/ndppd.nix
-> @@ -91,7 +91,7 @@ let
->            auto: Same as iface, but instead of manually specifying the outgoing
->              interface, check for a matching route in /proc/net/ipv6_route.
->          '';
-> -        default = "auto";
-> +        default = "static";
+> diff --git a/pkgs/applications/networking/ndppd/default.nix b/pkgs/applications/networking/ndppd/default.nix
+> @@ -1,24 +1,21 @@
+> -{ lib, stdenv, fetchFromGitHub, gzip, nixosTests }:
+> +{ lib, stdenv, fetchurl, nixosTests }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "ndppd";
+> -  version = "0.2.5";
+> +  version = "0.2.5.43";
 
-Then set it to "static" to make things right.
+So you look at the version number 0.2.5-unstable-2017-09-20 and you can realize that this is the same version as SUSE's 0.2.5.43?
+https://repology.org/project/ndppd/versions

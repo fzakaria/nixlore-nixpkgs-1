@@ -1,47 +1,101 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] project-lemonlime: add missing patch for non FHS env
-Date: Tue, 05 Nov 2024 06:17:39 +0000
-Message-ID: <353761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] project-lemonlime: add missing patch for non FHS env
+Date: Tue, 05 Nov 2024 06:17:40 +0000
+Message-ID: <353761.patch.6d34890bbd57@nixpkgs.nixlore.dev>
+In-Reply-To: <353761@nixpkgs.nixlore.dev>
+References: <353761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353761/commits/6d34890bbd5779be8a17a7bf00f6ff38e5343b79
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some function was broken before that because it try to exec bwrap from `/usr/bin`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-Bind-Nix-Store.patch                 | 41 +++++++++++++++++++
+ pkgs/by-name/pr/project-lemonlime/package.nix | 16 ++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/pr/project-lemonlime/0001-Bind-Nix-Store.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353761
-base-commit: 713641477339d0ee903760164305e8aca71dfe8f
+diff --git a/pkgs/by-name/pr/project-lemonlime/0001-Bind-Nix-Store.patch b/pkgs/by-name/pr/project-lemonlime/0001-Bind-Nix-Store.patch
+new file mode 100644
+index 000000000000..86420dc0916a
+--- /dev/null
++++ b/pkgs/by-name/pr/project-lemonlime/0001-Bind-Nix-Store.patch
+@@ -0,0 +1,41 @@
++From f404e176e89c5d778363cb0177b44dc1aa5e1fda Mon Sep 17 00:00:00 2001
++From: wxt <3264117476@qq.com>
++Date: Tue, 5 Nov 2024 12:53:04 +0800
++Subject: [PATCH] Bind Nix Store
++
++---
++ src/core/judgingthread.cpp | 18 +++---------------
++ 1 file changed, 3 insertions(+), 15 deletions(-)
++
++diff --git a/src/core/judgingthread.cpp b/src/core/judgingthread.cpp
++index 7201552..88aee9d 100644
++--- a/src/core/judgingthread.cpp
+++++ b/src/core/judgingthread.cpp
++@@ -893,21 +893,9 @@ void JudgingThread::runProgram() {
++ 	auto *runner = new QProcess(this);
++ 	QStringList argumentsList;
++ 
++-	argumentsList << "--ro-bind"
++-	              << "/usr"
++-	              << "/usr";
++-	argumentsList << "--symlink"
++-	              << "/usr/lib"
++-	              << "/lib";
++-	argumentsList << "--symlink"
++-	              << "/usr/lib64"
++-	              << "/lib64";
++-	argumentsList << "--symlink"
++-	              << "/usr/bin"
++-	              << "/bin";
++-	argumentsList << "--symlink"
++-	              << "/usr/sbin"
++-	              << "/sbin";
+++	argumentsList << "--bind"
+++	              << "/nix/store"
+++	              << "/nix/store";
++ 	argumentsList << "--tmpfs"
++ 	              << "/tmp";
++ 
++-- 
++2.46.1
++
+diff --git a/pkgs/by-name/pr/project-lemonlime/package.nix b/pkgs/by-name/pr/project-lemonlime/package.nix
+index c49682b64116..f29a7c671e37 100644
+--- a/pkgs/by-name/pr/project-lemonlime/package.nix
++++ b/pkgs/by-name/pr/project-lemonlime/package.nix
+@@ -5,6 +5,9 @@
+   cmake,
+   qt6,
+   nix-update-script,
++  bubblewrap,
++  bash,
++  diffutils,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -24,6 +27,19 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.wrapQtAppsHook
+   ];
+ 
++  patches = [
++    ./0001-Bind-Nix-Store.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace src/core/judgingthread.cpp \
++      --replace-fail "/usr/bin/bwrap" "${lib.getExe bubblewrap}"
++    substituteInPlace unix/watcher_unix.cpp \
++      --replace-fail "bash" "${lib.getExe bash}"
++    substituteInPlace src/base/settings.cpp \
++      --replace-fail "/usr/bin/diff" "${diffutils}/bin/diff"
++  '';
++
+   cmakeFlags = [
+     (lib.cmakeBool "LEMON_QT6" true)
+   ];

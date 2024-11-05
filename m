@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Tue, 05 Nov 2024 00:29:00 +0000
-Message-ID: <348025.rc1828569661@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1827420116@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1827420116@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 00:58:45 +0000
+Message-ID: <348025.rc1828587330@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1827430169@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1827430169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828569661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828587330
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
 > @@ -16,20 +22,67 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +
-> +Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better in most of typical situations.
-> +
-> +Below we tabulate the differences between `versionCheckHook` and `testers.testVersion`.
-> +
-> +
-> +| Item                                   | `versionCheckHook`                                                                                                                                            | `testers.testVersion`                                                                                                                                                                                       |
-> +|:---------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+> +| Execution environment                  | The hook uses `env --ignore-environment --chdir=/` to run the executables in an environment as clean as possible, but there is no way to change its behavior. | The tester executes in an identical environment of a consumer, independent from the building environment.                                                                                                   |
+> +| Rebuild after modification             | The hook rebuilds the package when the hook is modified, since it is a phase running during the build time of the package.                                    | The tester does not require rebuilding the package, since it is a derivation.                                                                                                                               |
+> +| Overhead during package building       | Negligible. Although running during the build time of the package, the hook is lean and executes few commands.                                                | Zero, since the tester is a derivation that runs after package building.                                                                                                                                    |
+> +| Content-addressed-derivation awareness | Since it runs during the building, the hook does not deal with failures happening after building, like rewritings that happen post installation.              | Since it runs after the building, the tester detects failures at this time.                                                                                                                                 |
+> +| Execution by OfBorg CI tool            | Yes, since the hook is a phase running during the build time of the package.                                                                                  | OfBorg does run the tester for _directly affected packages only_; transitive dependencies are ignored by default, requiring extra commands like `@ofborg build dependency1.tests dependency2.tests ...`.    |
+> +| Execution by `nixpkgs-review` tool     | Yes, since the hook is a phase running during the build time of the package.                                                                                  | No, since the tool has no support for executing `passthru.tests`. [^1]                                                                                                                                      |
+> +| Package breakage awareness             | Loud and clear as soon as the hook is reached, since it is a phase running during the build time of the package.                                              | Requires specific command to be noticed, e.g. `nix-build -A pkg.tests.version`, since it is a derivation dependent on the package                                                                           |
+> +| Transitive package breakage            | Never ever goes unnoticed by `nixpkgs-review`, since the tool executes the transitive dependencies.                                                           | Since human beings are prone to forget the duty of running passthru tests and `nixpkgs-review` has no support for running it, it certainly goes unnoticed.                                                  |
 
-I will remove these lines, at least until I discover why the manual was not built.
+> but it is not exactly clear what does "breakage" mean
+
+Breakage is any event that triggers the respective tool.
+
+> , in which context? In Nixpkgs PRs? Or in a user's NixOS system? Or in Hydra?
+
+It does not matter who is the one that triggers the event.
+
+`versionCheckHook` is triggered by anyone that tries to build the package containing it, whether it is a `nixos-rebuild  switch` executed by a GitHub Action or a user running commands in a Powershell instance.
+
+The same can be said about `passthru.tests.version` _mutatis mutandis_.

@@ -1,17 +1,23 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Red54" <Red54@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] redmine: Update vulnerable gems where possible
-Date: Tue, 05 Nov 2024 03:03:03 +0000
-Message-ID: <352318.r2414536154@nixpkgs.nixlore.dev>
-In-Reply-To: <352318@nixpkgs.nixlore.dev>
-References: <352318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndppd: 0.2.5 -> 0.2.5.43
+Date: Tue, 05 Nov 2024 06:50:56 +0000
+Message-ID: <352258.rc1828815068@nixpkgs.nixlore.dev>
+In-Reply-To: <352258.rc1826950748@nixpkgs.nixlore.dev>
+References: <352258@nixpkgs.nixlore.dev> <352258.rc1826950748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352318#pullrequestreview-2414536154
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352258#discussion_r1828815068
+X-GitHub-Login: Red54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/ndppd.nix b/nixos/modules/services/networking/ndppd.nix
+> @@ -91,7 +91,7 @@ let
+>            auto: Same as iface, but instead of manually specifying the outgoing
+>              interface, check for a matching route in /proc/net/ipv6_route.
+>          '';
+> -        default = "auto";
+> +        default = "static";
 
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+Then set it to "static" to make things right.

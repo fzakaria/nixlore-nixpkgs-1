@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] structorizer: 3.32-22 -> 3.32-23
-Date: Tue, 05 Nov 2024 21:22:17 +0000
-Message-ID: <351701.merged.1730841737@nixpkgs.nixlore.dev>
-In-Reply-To: <351701@nixpkgs.nixlore.dev>
-References: <351701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch.tests: MPS tests for darwin
+Date: Tue, 05 Nov 2024 21:26:46 +0000
+Message-ID: <351782.rc1830024231@nixpkgs.nixlore.dev>
+In-Reply-To: <351782.rc1821509218@nixpkgs.nixlore.dev>
+References: <351782@nixpkgs.nixlore.dev> <351782.rc1821509218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351701
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#discussion_r1830024231
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f94967ec40ce86a5f2fbf34bef9efd4e8f20540.
+> diff --git a/pkgs/development/python-modules/torch/mk-torch-compile-check.nix b/pkgs/development/python-modules/torch/mk-torch-compile-check.nix
+> @@ -1,38 +1,34 @@
+> [...]
+> -        torch.randn(10, 10${deviceStr}),
+> -        torch.randn(10, 10${deviceStr})))
+> -  ''
+> +  print(
+> +    opt_foo2(
+> +      torch.randn(10, 10${deviceStr}),
+> +      torch.randn(10, 10${deviceStr})))
+> +'' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+
+Added runtime check which checks if MPS device is available

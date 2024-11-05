@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modrinth Freezes at `pnpm build`
-Date: Tue, 05 Nov 2024 16:48:30 +0000
-Message-ID: <352586.closed.1730825310@nixpkgs.nixlore.dev>
-In-Reply-To: <352586@nixpkgs.nixlore.dev>
-References: <352586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.swtpm: pull upstream 64-bit file api fix
+Date: Tue, 05 Nov 2024 16:54:42 +0000
+Message-ID: <352722.r2416200257@nixpkgs.nixlore.dev>
+In-Reply-To: <352722@nixpkgs.nixlore.dev>
+References: <352722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352586
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352722#pullrequestreview-2416200257
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Approved.
+
+Reviewed-by: baloo <baloo@users.noreply.github.com>

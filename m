@@ -1,15 +1,30 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Tue, 05 Nov 2024 15:13:09 +0000
-Message-ID: <353709.c2457436603@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.10.1 -> 0.10.3
+Date: Tue, 05 Nov 2024 15:13:52 +0000
+Message-ID: <353811.c2457438321@nixpkgs.nixlore.dev>
+In-Reply-To: <353811@nixpkgs.nixlore.dev>
+References: <353811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2457436603
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353811#issuecomment-2457438321
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here on my x86-64 linux development VM. I did a `nixos-rebuild switch --upgrade` yesterday and since then the problem happens with `npm ci` and `npm install`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353811`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.reolink
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist

@@ -1,43 +1,63 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.tldextract: 5.1.2 -> 5.1.3
-Date: Tue, 05 Nov 2024 12:13:38 +0000
-Message-ID: <353812.patch.975ae5ec7eb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.certbot-dns-ovh: ignore DeprecationWarning
+Date: Tue, 05 Nov 2024 12:13:39 +0000
+Message-ID: <353812.patch.eca7e4cc74c0@nixpkgs.nixlore.dev>
 In-Reply-To: <353812@nixpkgs.nixlore.dev>
 References: <353812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353812/commits/975ae5ec7eb56363e35a60b7185053c9534b20b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353812/commits/eca7e4cc74c0021aa91f11a719391011145f158d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/john-kurkowski/tldextract/compare/refs/tags/5.1.2...5.1.3
-
-Changelog: https://github.com/john-kurkowski/tldextract/blob/5.1.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/tldextract/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/certbot-dns-ovh/default.nix     | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tldextract/default.nix b/pkgs/development/python-modules/tldextract/default.nix
-index a4044fc8a0ce..8859822716dd 100644
---- a/pkgs/development/python-modules/tldextract/default.nix
-+++ b/pkgs/development/python-modules/tldextract/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/certbot-dns-ovh/default.nix b/pkgs/development/python-modules/certbot-dns-ovh/default.nix
+index 4858b5827969..6e976eccb8ce 100644
+--- a/pkgs/development/python-modules/certbot-dns-ovh/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-ovh/default.nix
+@@ -1,22 +1,25 @@
+ {
+-  buildPythonPackage,
+   acme,
++  buildPythonPackage,
+   certbot,
+   dns-lexicon,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "tldextract";
--  version = "5.1.2";
-+  version = "5.1.3";
-   pyproject = true;
+   pname = "certbot-dns-ovh";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "john-kurkowski";
-     repo = "tldextract";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rieDDSCit9UcMpCMs2X3+cCS41Wbrp4WWVMzKj/jwEM=";
-+    hash = "sha256-gcgQGZS/dsTTC4Szpjreb2fAsVZxxOCE1erVvU1q4xM=";
-   };
+   inherit (certbot) src version;
+   disabled = pythonOlder "3.6";
  
-   nativeBuildInputs = [
+   sourceRoot = "${src.name}/certbot-dns-ovh";
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     acme
+     certbot
+     dns-lexicon
+@@ -28,9 +31,8 @@ buildPythonPackage rec {
+     "-o cache_dir=$(mktemp -d)"
+ 
+     # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
+-    "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
+-    "-W 'ignore:Package lexicon.providers is deprecated and will be removed in Lexicon 4>=.:DeprecationWarning'"
+-    "-W 'ignore:Legacy configuration object has been used to load the ConfigResolver.:DeprecationWarning'"
++    "-W"
++    "ignore::DeprecationWarning"
+   ];
+ 
+   meta = certbot.meta // {

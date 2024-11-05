@@ -1,36 +1,27 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeus-cling: update logo hash from wikipedia
-Date: Tue, 05 Nov 2024 04:08:38 +0000
-Message-ID: <353757.patch.6b16c2c7b0f5@nixpkgs.nixlore.dev>
-In-Reply-To: <353757@nixpkgs.nixlore.dev>
-References: <353757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-fast-export: 221024 -> 231118
+Date: Tue, 05 Nov 2024 04:11:34 +0000
+Message-ID: <353612.rc1828698948@nixpkgs.nixlore.dev>
+In-Reply-To: <353612.rc1828258959@nixpkgs.nixlore.dev>
+References: <353612@nixpkgs.nixlore.dev> <353612.rc1828258959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353757/commits/6b16c2c7b0f5943964972698fd3d0e78ab05927b
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353612#discussion_r1828698948
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/jupyter-kernels/xeus-cling/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/git-fast-export/package.nix b/pkgs/by-name/gi/git-fast-export/package.nix
+> @@ -1,22 +1,41 @@
+> [...]
+> +    hash = "sha256-JUy0t2yzd4bI7WPGG1E8L1topLfR5leV/WTU+u0bCyM=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/frej/fast-export/commit/a3d0562737e1e711659e03264e45cb47a5a2f46d.patch?full_index=1";
+> +      hash = "sha256-vZOHnb5lXO22ElCK4oWQKCcPIqRyZV5axWfZqa84V1Y=";
+> +    })
 
-diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-index 4158fc3dff0a..e8729558473f 100644
---- a/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-+++ b/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-@@ -40,11 +40,11 @@ let
-         language = "cpp";
-         logo32 = fetchurl {
-           url = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/32px-ISO_C%2B%2B_Logo.svg.png";
--          hash = "sha256-cr0TB8/j2mkcFhfCkz9F7ZANOuTlWA2OcWtDcXyOjHw=";
-+          hash = "sha256-+TKtwXybKw4oAHfgOsDxvL4ucItPguF76HJHdFTd3s0=";
-         };
-         logo64 = fetchurl {
-           url = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/64px-ISO_C%2B%2B_Logo.svg.png";
--          hash = "sha256-nZtJ4bR7GmQttvqEJC9KejOxphrjjxT36L9yOIITFLk=";
-+          hash = "sha256-7SjOcSaSPUHIKnjBxMdn+KSjviL69IXhX7eJsacYeGE=";
-         };
-       };
- 
+It's obvious: The next bump will contain this commit, and the patch will conflict with source

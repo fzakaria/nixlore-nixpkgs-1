@@ -1,156 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.flax: 0.9.0 -> 0.10.1
-Date: Tue, 05 Nov 2024 16:18:12 +0000
-Message-ID: <353862.c2457614070@nixpkgs.nixlore.dev>
-In-Reply-To: <353862@nixpkgs.nixlore.dev>
-References: <353862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages: Plasma 6.2.2 -> 6.2.3
+Date: Tue, 05 Nov 2024 16:21:46 +0000
+Message-ID: <353866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353862#issuecomment-2457614070
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353866
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://kde.org/announcements/plasma/6/6.2.3/
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 353862`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  :white_check_mark: 34 packages built:
-
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flaxlib
-- python311Packages.flaxlib.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  :white_check_mark: 34 packages built:
-
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flaxlib
-- python311Packages.flaxlib.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.flaxlib
-- python311Packages.flaxlib.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 20 packages marked as broken and skipped:
-
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.flaxlib
-- python311Packages.flaxlib.dist
-- python312Packages.flaxlib
-- python312Packages.flaxlib.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/353866
+base-commit: 0c02b3076c7151eb5e4945e05c834bdc4ca3cd3b

@@ -1,52 +1,78 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemurs: fix build error caused by rust-lang/rust/issues/115010
-Date: Tue, 05 Nov 2024 12:56:38 +0000
-Message-ID: <353820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemurs: fix build error caused by https://github.com/rust-lang/rust/issues/115010
+Date: Tue, 05 Nov 2024 12:56:39 +0000
+Message-ID: <353820.patch.cb11b48c1bab@nixpkgs.nixlore.dev>
+In-Reply-To: <353820@nixpkgs.nixlore.dev>
+References: <353820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353820/commits/cb11b48c1bab856a7b73a9074b13cd7567c8d982
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lemurs had a string that was used as having 'static lifetime, but it wasn't marked.
-
-As explained in https://github.com/rust-lang/rust/issues/115010 this became an error,
-so I patched it to fix the build problem since there was no new release yet.
-
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-fix-static-lifetime-string.patch     | 22 +++++++++++++++++++
+ .../display-managers/lemurs/default.nix       | 12 ++++++++--
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/display-managers/lemurs/0001-fix-static-lifetime-string.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353820
-base-commit: 959fc90712f99defaa7f3fbc32beeb76cdcecee6
+diff --git a/pkgs/applications/display-managers/lemurs/0001-fix-static-lifetime-string.patch b/pkgs/applications/display-managers/lemurs/0001-fix-static-lifetime-string.patch
+new file mode 100644
+index 000000000000..fd2e06e2080f
+--- /dev/null
++++ b/pkgs/applications/display-managers/lemurs/0001-fix-static-lifetime-string.patch
+@@ -0,0 +1,22 @@
++tree 18207ad257a4c0a9ffc4fd250360a91d0b5240cb
++parent 37963b8ff6945ae8bdbabee658e5e36d0f67b84a
++author Noa Aarts <noa@voorwaarts.nl> Tue Nov 5 13:49:49 2024 +0100
++committer Noa Aarts <noa@voorwaarts.nl> Tue Nov 5 13:49:49 2024 +0100
++
++fix static lifetime for string
++
++This fixes a compiler error without changing functionality
++
++diff --git a/src/config.rs b/src/config.rs
++index f4bca31..a4fc6bf 100644
++--- a/src/config.rs
+++++ b/src/config.rs
++@@ -645,7 +645,7 @@ struct Variable<'a> {
++ }
++ 
++ impl<'a> Variable<'a> {
++-    const START_SYMBOL: &str = "$";
+++    const START_SYMBOL: &'static str = "$";
++ 
++     fn span(&self) -> std::ops::Range<usize> {
++         self.start..self.start + Self::START_SYMBOL.len() + self.ident.len()
+diff --git a/pkgs/applications/display-managers/lemurs/default.nix b/pkgs/applications/display-managers/lemurs/default.nix
+index bb085c8a406b..e2526f322509 100644
+--- a/pkgs/applications/display-managers/lemurs/default.nix
++++ b/pkgs/applications/display-managers/lemurs/default.nix
+@@ -17,6 +17,11 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-YDopY+wdWlVL2X+/wc1tLSSqFclAkt++JXMK3VodD4s=";
+   };
+ 
++  patches = [
++    # part of https://github.com/coastalwhite/lemurs/commit/09003a830400250ec7745939399fc942c505e6c6, but including the rest of the commit may be breaking
++    ./0001-fix-static-lifetime-string.patch
++  ];
++
+   cargoHash = "sha256-uuHPJe+1VsnLRGbHtgTMrib6Tk359cwTDVfvtHnDToo=";
+ 
+   buildInputs = [
+@@ -30,8 +35,11 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Customizable TUI display/login manager written in Rust";
+     homepage = "https://github.com/coastalwhite/lemurs";
+-    license = with licenses; [asl20 mit];
+-    maintainers = with maintainers; [jeremiahs];
++    license = with licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with maintainers; [ jeremiahs ];
+     mainProgram = "lemurs";
+   };
+ }

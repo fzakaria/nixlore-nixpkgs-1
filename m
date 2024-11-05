@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-pubsub: 2.21.1 -> 2.22.0
-Date: Fri, 01 Nov 2024 20:55:22 +0000
-Message-ID: <329156.closed.1730494522@nixpkgs.nixlore.dev>
-In-Reply-To: <329156@nixpkgs.nixlore.dev>
-References: <329156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/openvpn: configs supports customArguments
+Date: Tue, 05 Nov 2024 15:27:38 +0000
+Message-ID: <329265.rc1829557527@nixpkgs.nixlore.dev>
+In-Reply-To: <329265.patch.e81d72526814@nixpkgs.nixlore.dev>
+References: <329265@nixpkgs.nixlore.dev> <329265.patch.e81d72526814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329156
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329265#discussion_r1829557527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+> @@ -1,12 +1,28 @@
+>  { config, lib, pkgs, ... }:
+>  
+> -with lib;
+> +# with lib;
+
+```suggestion
+```
+
+This really should have been an extra commit

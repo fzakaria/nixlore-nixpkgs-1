@@ -1,17 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-pack: 0.13.0 -> 0.13.1
-Date: Tue, 05 Nov 2024 08:13:55 +0000
-Message-ID: <352337.r2414904411@nixpkgs.nixlore.dev>
-In-Reply-To: <352337@nixpkgs.nixlore.dev>
-References: <352337@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tamarin-prover:_1.8.0_=E2=86=92_1.10.0?=
+Date: Tue, 05 Nov 2024 09:01:54 +0000
+Message-ID: <352371.merged.1730797314@nixpkgs.nixlore.dev>
+In-Reply-To: <352371@nixpkgs.nixlore.dev>
+References: <352371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352337#pullrequestreview-2414904411
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352371
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+Merged into master as 71408df70fd5bfbc0e5fc3776a942e2b0b93dad6.

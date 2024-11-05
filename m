@@ -1,12 +1,12 @@
 From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacsPackages.org-xlatex: mark as broken without xwidgets
-Date: Tue, 05 Nov 2024 17:30:19 +0000
-Message-ID: <353758.rc1829754004@nixpkgs.nixlore.dev>
-In-Reply-To: <353758.rc1829730954@nixpkgs.nixlore.dev>
-References: <353758@nixpkgs.nixlore.dev> <353758.rc1829730954@nixpkgs.nixlore.dev>
+Date: Tue, 05 Nov 2024 17:30:37 +0000
+Message-ID: <353758.rc1829754386@nixpkgs.nixlore.dev>
+In-Reply-To: <353758.rc1829733303@nixpkgs.nixlore.dev>
+References: <353758@nixpkgs.nixlore.dev> <353758.rc1829733303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353758#discussion_r1829754004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353758#discussion_r1829754386
 X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +        # Requires xwidgets compiled into emacs, so mark this package
 > +        # as broken if emacs hasn't been compiled with the flag.
 > +        org-xlatex =
+> +          if self.emacs.passthru.withXwidgets
 
-ACK, will do
+Wasn't aware that's how `passthru` works; agreed it's cleaner :+1: Will update

@@ -1,49 +1,161 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove ianmjones
-Date: Tue, 05 Nov 2024 20:52:15 +0000
-Message-ID: <353908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove ianmjones
+Date: Tue, 05 Nov 2024 20:52:16 +0000
+Message-ID: <353908.patch.232ece2599ef@nixpkgs.nixlore.dev>
+In-Reply-To: <353908@nixpkgs.nixlore.dev>
+References: <353908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353908/commits/232ece2599ef8541e9cbe3f0da3dce91a40a6c70
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR removes me (@ianmjones) as a maintainer.
-
-For a while now I have not been using either NixOS or Nixpkgs, and am therefore no longer able to be a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                | 6 ------
+ pkgs/applications/misc/deckmaster/default.nix  | 2 +-
+ pkgs/by-name/ob/obs-cmd/package.nix            | 2 +-
+ pkgs/by-name/sc/scd2html/package.nix           | 2 +-
+ pkgs/by-name/sn/snippetexpander/package.nix    | 2 +-
+ pkgs/by-name/sn/snippetexpanderd/package.nix   | 2 +-
+ pkgs/by-name/sn/snippetexpandergui/package.nix | 2 +-
+ pkgs/by-name/sn/snippetexpanderx/package.nix   | 2 +-
+ pkgs/development/tools/wails/default.nix       | 2 +-
+ pkgs/tools/text/snippetpixie/default.nix       | 2 +-
+ 10 files changed, 9 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353908
-base-commit: 8318fa993819d6c14c710ed3b1edf9d178f0434c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 61a95b7f88f6..a066000a1530 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9151,12 +9151,6 @@
+     githubId = 30196;
+     name = "Ian Liu Rodrigues";
+   };
+-  ianmjones = {
+-    email = "ian@ianmjones.com";
+-    github = "ianmjones";
+-    githubId = 4710;
+-    name = "Ian M. Jones";
+-  };
+   ianwookim = {
+     email = "ianwookim@gmail.com";
+     github = "wavewave";
+diff --git a/pkgs/applications/misc/deckmaster/default.nix b/pkgs/applications/misc/deckmaster/default.nix
+index 5574b645d6ae..eb913847221d 100644
+--- a/pkgs/applications/misc/deckmaster/default.nix
++++ b/pkgs/applications/misc/deckmaster/default.nix
+@@ -41,7 +41,7 @@ buildGoModule rec {
+     homepage = "https://github.com/muesli/deckmaster";
+     changelog = "https://github.com/muesli/deckmaster/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ianmjones ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/by-name/ob/obs-cmd/package.nix b/pkgs/by-name/ob/obs-cmd/package.nix
+index a0a495247172..96c39964a39f 100644
+--- a/pkgs/by-name/ob/obs-cmd/package.nix
++++ b/pkgs/by-name/ob/obs-cmd/package.nix
+@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/grigio/obs-cmd";
+     changelog = "https://github.com/grigio/obs-cmd/releases/tag/${src.rev}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ianmjones ];
++    maintainers = with maintainers; [ ];
+     mainProgram = "obs-cmd";
+   };
+ }
+diff --git a/pkgs/by-name/sc/scd2html/package.nix b/pkgs/by-name/sc/scd2html/package.nix
+index 17cd4f211685..8ca7f8824a80 100644
+--- a/pkgs/by-name/sc/scd2html/package.nix
++++ b/pkgs/by-name/sc/scd2html/package.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     description = "scd2html generates HTML from scdoc source files";
+     homepage = "https://git.sr.ht/~bitfehler/scd2html";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ianmjones ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+     mainProgram = "scd2html";
+   };
+diff --git a/pkgs/by-name/sn/snippetexpander/package.nix b/pkgs/by-name/sn/snippetexpander/package.nix
+index 31c1a59f84a0..4aed8b58adeb 100644
+--- a/pkgs/by-name/sn/snippetexpander/package.nix
++++ b/pkgs/by-name/sn/snippetexpander/package.nix
+@@ -50,7 +50,7 @@ buildGoModule rec {
+     description = "Your little expandable text snippet helper CLI";
+     homepage = "https://snippetexpander.org";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ ianmjones ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "snippetexpander";
+   };
+diff --git a/pkgs/by-name/sn/snippetexpanderd/package.nix b/pkgs/by-name/sn/snippetexpanderd/package.nix
+index fbaa7541e8fe..e657ed758ff7 100644
+--- a/pkgs/by-name/sn/snippetexpanderd/package.nix
++++ b/pkgs/by-name/sn/snippetexpanderd/package.nix
+@@ -61,7 +61,7 @@ buildGoModule rec {
+     description = "Your little expandable text snippet helper daemon";
+     homepage = "https://snippetexpander.org";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ ianmjones ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "snippetexpanderd";
+   };
+diff --git a/pkgs/by-name/sn/snippetexpandergui/package.nix b/pkgs/by-name/sn/snippetexpandergui/package.nix
+index 5e5e6a60cda7..ed496b76b905 100644
+--- a/pkgs/by-name/sn/snippetexpandergui/package.nix
++++ b/pkgs/by-name/sn/snippetexpandergui/package.nix
+@@ -65,7 +65,7 @@ buildGoModule rec {
+     description = "Your little expandable text snippet helper GUI";
+     homepage = "https://snippetexpander.org";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ ianmjones ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "snippetexpandergui";
+   };
+diff --git a/pkgs/by-name/sn/snippetexpanderx/package.nix b/pkgs/by-name/sn/snippetexpanderx/package.nix
+index 5f67512edda6..e88cbe15ae0d 100644
+--- a/pkgs/by-name/sn/snippetexpanderx/package.nix
++++ b/pkgs/by-name/sn/snippetexpanderx/package.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+     description = "Your little expandable text snippet helper auto expander daemon";
+     homepage = "https://snippetexpander.org";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ ianmjones ];
++    maintainers = with lib.maintainers; [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "snippetexpanderx";
+   };
+diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+index 4ae5a8bd63a5..b024d5fe710c 100644
+--- a/pkgs/development/tools/wails/default.nix
++++ b/pkgs/development/tools/wails/default.nix
+@@ -69,7 +69,7 @@ buildGoModule rec {
+     description = "Build applications using Go + HTML + CSS + JS";
+     homepage = "https://wails.io";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ ianmjones ];
++    maintainers = with lib.maintainers; [ ];
+     mainProgram = "wails";
+     platforms = lib.platforms.unix;
+   };
+diff --git a/pkgs/tools/text/snippetpixie/default.nix b/pkgs/tools/text/snippetpixie/default.nix
+index 40267ea7e148..49b633b02f01 100644
+--- a/pkgs/tools/text/snippetpixie/default.nix
++++ b/pkgs/tools/text/snippetpixie/default.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://www.snippetpixie.com";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ianmjones ] ++ teams.pantheon.members;
++    maintainers = with maintainers; [ ] ++ teams.pantheon.members;
+     platforms = platforms.linux;
+     mainProgram = "com.github.bytepixie.snippetpixie";
+   };

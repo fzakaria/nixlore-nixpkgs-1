@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tiagolobocastro" <tiagolobocastro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-electron: 8.10.1 -> 8.15.1
-Date: Fri, 01 Nov 2024 20:31:11 +0000
-Message-ID: <281962.closed.1730493071@nixpkgs.nixlore.dev>
-In-Reply-To: <281962@nixpkgs.nixlore.dev>
-References: <281962@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.mingwW64.pkgsStatic.stdenv
+Date: Tue, 05 Nov 2024 23:56:39 +0000
+Message-ID: <281596.c2458432543@nixpkgs.nixlore.dev>
+In-Reply-To: <281596@nixpkgs.nixlore.dev>
+References: <281596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281962
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281596#issuecomment-2458432543
+X-GitHub-Login: tiagolobocastro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, is there any possible work around for this?
+(just facing this now after upgrading from 22.11 to 24.05)

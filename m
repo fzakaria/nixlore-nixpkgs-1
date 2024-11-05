@@ -1,71 +1,47 @@
-From: "Steffen Vogel" <post@steffenvogel.de>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-gateway-bridge: init at 4.0.11
-Date: Tue, 05 Nov 2024 22:12:51 +0000
-Message-ID: <353919.patch.5f2a72aa7a82@nixpkgs.nixlore.dev>
-In-Reply-To: <353919@nixpkgs.nixlore.dev>
-References: <353919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chirpstack-fuota-server: init at 3.0.0-test.4-unstable-2024-04-02
+Date: Tue, 05 Nov 2024 22:14:15 +0000
+Message-ID: <353920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353919/commits/5f2a72aa7a825fb20401fc035f8db2efb8eb3b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353920
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ch/chirpstack-gateway-bridge/package.nix  | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix
+Package FUOTA server which can be used together with ChirpStack Application Server.
 
-diff --git a/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix b/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix
-new file mode 100644
-index 000000000000..59a23a0cda49
---- /dev/null
-+++ b/pkgs/by-name/ch/chirpstack-gateway-bridge/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+buildGoModule rec {
-+  pname = "chirpstack-gateway-bridge";
-+  version = "4.0.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "chirpstack";
-+    repo = "chirpstack-gateway-bridge";
-+    rev = "v${version}";
-+    hash = "sha256-nVrYyvoN6jayXAwivwxhijNeLEcGICTWJ4T9EBs5uaI=";
-+  };
-+
-+  vendorHash = "sha256-PX5Jd8fUFEOOd38NNqbV15jbEIcDQRYGk0l1MhtLiTk=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=v${version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+
-+  checkFlags = [
-+    "-skip=TestMQTTBackend" # Depends on external MQTT broker
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Gateway Bridge abstracts Packet Forwarder protocols into Protobuf or JSON over MQTT";
-+    homepage = "https://www.chirpstack.io/";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.stv0g ];
-+    mainProgram = "chirpstack-gateway-bridge";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353920
+base-commit: d657918db81644b560a24fab6147b78dae3e904b

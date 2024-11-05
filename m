@@ -1,35 +1,151 @@
-From: "K900" <me@0upti.me>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtdeclarative: backport a patch fixing crashes in Kirigami apps
-Date: Tue, 05 Nov 2024 07:02:02 +0000
-Message-ID: <353767.patch.2a27e9054cb8@nixpkgs.nixlore.dev>
-In-Reply-To: <353767@nixpkgs.nixlore.dev>
-References: <353767@nixpkgs.nixlore.dev>
+Subject: Proposal for Ceph module
+Date: Tue, 05 Nov 2024 07:04:26 +0000
+Message-ID: <353768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353767/commits/2a27e9054cb808e21e05fe819026a48a63f9a77a
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353768
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtdeclarative.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This is not a bug but just a suggestion of a goal to achieve if it is a wish.
+I am just specifying a problem and a possible resolution of it..
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-index 1472aff537df..42f5bfd76b88 100644
---- a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-@@ -31,6 +31,12 @@ qtModule {
-       url = "https://github.com/qt/qtdeclarative/commit/2aefbca84d2f3dca2c2697f13710b6907c0c7e59.patch";
-       hash = "sha256-a/BX0gpW6juJbjDRo8OleMahOC6WWqreURmYZNiGm5c=";
-     })
-+    # Backport patch to fix Kirigami applications crashing
-+    # FIXME: remove for 6.8.1
-+    (fetchpatch2 {
-+      url = "https://github.com/qt/qtdeclarative/commit/0ae3697cf40bcd3ae1de20621abad17cf6c5f52d.patch";
-+      hash = "sha256-YuTHqHCWOsqUOATfaAZRxPSwMsFNylxoqnqCeW5kPjs=";
-+    })
-   ];
- 
-   cmakeFlags = [
+```
+# Function to format values with proper spacing
+  formatValue = value:
+    if builtins.isString value 
+    then " = ${value}"
+    else " = ${toString value}";
+
+  # Custom INI generator that preserves section order and formatting
+  toOrderedINI = sections:
+    let
+      # Define the desired section order
+      sectionOrder = [
+        "global"
+        "client"
+        "client.crash"
+      ] ++ (map (id: "mon.${id}") cfg.mon.daemons)
+        ++ (map (id: "mds.${id}") cfg.mds.daemons)
+        ++ (map (id: "osd.${id}") cfg.osd.daemons)
+        ++ (map (id: "mgr.${id}") cfg.mgr.daemons);
+
+      # Format a single key-value pair
+      formatKeyValue = name: value: "${name}${formatValue value}";
+
+      # Format a section's content
+      formatSection = name: attrs:
+        let
+          sortedPairs = lib.mapAttrsToList formatKeyValue attrs;
+        in
+        "[${name}]\n${lib.concatStringsSep "\n" sortedPairs}\n";
+
+      # Get all section names
+      allSections = builtins.attrNames sections;
+
+      # Order sections according to sectionOrder, putting unknown sections at the end
+      orderedSections = 
+        let
+          # Get sections that match our predefined order
+          knownSections = builtins.filter (s: builtins.elem s sectionOrder) allSections;
+          # Get remaining sections
+          unknownSections = builtins.filter (s: !(builtins.elem s sectionOrder)) allSections;
+          # Sort known sections according to sectionOrder
+          sortedKnown = builtins.sort (a: b: 
+            builtins.lessThan 
+              (builtins.elemIndex a sectionOrder) 
+              (builtins.elemIndex b sectionOrder)
+          ) knownSections;
+        in
+        sortedKnown ++ unknownSections;
+
+      # Format all sections in order
+      formatSections = lib.concatMapStrings 
+        (name: formatSection name sections.${name})
+        orderedSections;
+    in
+    formatSections;
+```
+
+Currently the nixos module does not respect spaces or even the order of definition of the file which makes it less readable and less compliant with the original configuration expected by ceph.
+This is only a proposal that's why I'm not making it a PR.
+
+That a original configuration have made : 
+
+```
+[global]
+        auth_client_required = cephx
+        auth_cluster_required = cephx
+        auth_service_required = cephx
+        cluster_network = 10.0.0.0/24
+        public network = 10.10.10.0/24
+        fsid = c4965235-7027-4c8d-a7b9-effd8cb38d32
+        mon initial members = 10.10.10.1
+        mon_host = 10.10.10.1 10.10.10.2 10.10.10.3
+        mon_allow_pool_delete = true
+        ms_bind_ipv4 = true
+        ms_bind_ipv6 = false
+        osd_pool_default_min_size = 2
+        osd_pool_default_size = 3
+
+[client]
+	keyring = /etc/ceph/$cluster.$name.keyring
+
+[client.crash]
+	keyring = /etc/ceph/$cluster.$name.keyring
+
+[mon.node1]
+        public_addr = 10.10.10.1
+
+[mon.node2]
+	public_addr = 10.10.10.2
+
+[mon.node3]
+	public_addr = 10.10.10.3
+```
+
+That is configuration generated by ceph.nix : 
+
+```
+[client]
+keyring=/etc/ceph/$cluster.$name.keyring
+
+[client.crash]
+keyring=/etc/ceph/$cluster.$name.keyring
+
+[global]
+auth client required=cephx
+auth cluster required=cephx
+auth service required=cephx
+cluster name=ceph
+cluster network=10.10.10.0/24
+fsid=c4965235-7027-4c8d-a7b9-effd8cb38d32
+max open files=131072
+mgr module path=/nix/store/cnpcafnc14q073sj6qgnihb6kz6i38i0-ceph-19.2.0-lib/lib/ceph/mgr
+mon host=10.10.10.1 10.10.10.2 10.10.10.3
+mon initial members=10.10.10.1
+mon_allow_pool_delete=true
+ms_bind_ipv4=true
+ms_bind_ipv6=false
+osd_pool_default_min_size=2
+osd_pool_default_size=3
+public network=10.0.0.0/24
+rgw mime types file=/nix/store/fj4kfzzrb0jjc2z96kcklas807r92qhg-mailcap-2.1.54/etc/mime.types
+
+[mon.node1]
+public_addr=10.10.10.1
+
+[mon.node2]
+public_addr=10.10.10.2
+
+[mon.node3]
+public_addr=10.10.10.3
+```
+
+For information the possibility to make [mon.node1] have been add by my PR : https://github.com/NixOS/nixpkgs/pull/353763
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353768

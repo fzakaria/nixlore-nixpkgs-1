@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flytectl: init at 0.9.1
-Date: Sun, 03 Nov 2024 13:03:42 +0000
-Message-ID: <318292.r2411848671@nixpkgs.nixlore.dev>
-In-Reply-To: <318292@nixpkgs.nixlore.dev>
-References: <318292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doomsday-engine: init at 2.3.1, doomsday-engine_3: init at 3.0-unstable-2024-01-23
+Date: Tue, 05 Nov 2024 07:23:33 +0000
+Message-ID: <318552.c2456418191@nixpkgs.nixlore.dev>
+In-Reply-To: <318552@nixpkgs.nixlore.dev>
+References: <318552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318292#pullrequestreview-2411848671
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318552#issuecomment-2456418191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Tests fail
-```
---- FAIL: TestSelfUpgradeRollback (0.00s)
-    --- FAIL: TestSelfUpgradeRollback/Successful_rollback (0.00s)
-        upgrade_test.go:141:
-                Error Trace:    /build/source/flytectl/cmd/upgrade/upgrade_test.go:141
-                Error:          Expected nil, but got: &errors.errorString{s:"flytectl backup doesn't exist. Rollback is not possible"}
-                Test:           TestSelfUpgradeRollback/Successful_rollback
-FAIL    github.com/flyteorg/flyte/flytectl/cmd/upgrade  0.134s
-FAIL
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4802

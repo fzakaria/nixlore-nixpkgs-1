@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmware-guest: allow the user to override the open-vm-tools package
-Date: Tue, 05 Nov 2024 01:08:40 +0000
-Message-ID: <347939.merged.1730768920@nixpkgs.nixlore.dev>
-In-Reply-To: <347939@nixpkgs.nixlore.dev>
-References: <347939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Tue, 05 Nov 2024 01:09:49 +0000
+Message-ID: <348025.rc1828594026@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1827406731@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1827406731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347939
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1828594026
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a04d33c0c3f1a59a2c1cb0c6e34cd24500e5a1dc.
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,15 +169,24 @@ The build will fail if `shellcheck` finds any issues.
+>  
+>  Checks that the output from running a command contains the specified version string in it as a whole word.
+>  
+> -NOTE: In most cases, [`versionCheckHook`](#versioncheckhook) should be preferred, but this function is provided and documented here anyway. The motivation for adding either tests would be:
+> +Note: Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
+
+[You recognized the limitations of the tooling](https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1827418529), at least indirectly:
+
+> My opinion is that no one should be blamed for not doing something that **our tooling doesn't allow them to easily do**.

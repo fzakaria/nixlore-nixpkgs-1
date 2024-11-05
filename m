@@ -1,53 +1,35 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocaml: build defaultentry not bootstrap
-Date: Tue, 05 Nov 2024 03:46:27 +0000
-Message-ID: <353753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocaml: build defaultentry not bootstrap on 5.2+
+Date: Tue, 05 Nov 2024 03:46:28 +0000
+Message-ID: <353753.patch.d733ee5b24cb@nixpkgs.nixlore.dev>
+In-Reply-To: <353753@nixpkgs.nixlore.dev>
+References: <353753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353753/commits/d733ee5b24cb2b3f1e5c59194f0b1767699c487b
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this needs to be reviewed by someone who has a clue -- unlike myself.
-
-everything older than 5.2 uses `world; bootstrap; world.opt` and 5.2 and newer will use `defaultentry`.
-
-https://github.com/NixOS/nixpkgs/issues/350394#issuecomment-2452486668
-
-closes: #350394
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Building ocaml fails occasionally on aarch64-darwin. Using the
+defaultentry target to build on ocaml 5.2 and greater may rectify this.
 ---
+ pkgs/development/compilers/ocaml/generic.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353753
-base-commit: 713641477339d0ee903760164305e8aca71dfe8f
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+index b40efbd32741..38795426bea2 100644
+--- a/pkgs/development/compilers/ocaml/generic.nix
++++ b/pkgs/development/compilers/ocaml/generic.nix
+@@ -105,7 +105,9 @@ stdenv.mkDerivation (args // {
+   # sequential order among them as a single rule.
+   makefile = ./Makefile.nixpkgs;
+   buildFlags = if useNativeCompilers
+-    then ["nixpkgs_world_bootstrap_world_opt"]
++    then [(if lib.versionOlder version "5.2"
++      then "nixpkgs_world_bootstrap_world_opt"
++      else "defaultentry")]
+     else ["nixpkgs_world"];
+   buildInputs = optional (lib.versionOlder version "4.07") ncurses
+     ++ optionals useX11 [ libX11 xorgproto ];

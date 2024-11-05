@@ -1,59 +1,29 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ppx=5Fderiving=5Fyojson:_3.7.0_?= =?utf-8?q?=E2=86=92_3.9.0?=
-Date: Tue, 05 Nov 2024 09:46:19 +0000
-Message-ID: <353784.patch.e84fafd89235@nixpkgs.nixlore.dev>
-In-Reply-To: <353784@nixpkgs.nixlore.dev>
-References: <353784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
+Date: Tue, 05 Nov 2024 09:47:54 +0000
+Message-ID: <353707.rc1829045287@nixpkgs.nixlore.dev>
+In-Reply-To: <353707.rc1828393031@nixpkgs.nixlore.dev>
+References: <353707@nixpkgs.nixlore.dev> <353707.rc1828393031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353784/commits/e84fafd89235078cd216aa161db1abb94ee30a70
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1829045287
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ppx_deriving_yojson/default.nix            | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -361,12 +361,25 @@ in
+> [...]
+> +        default = "localhost";
+> +        description = ''
+> +          The TCP/IP address(es) on which the server is to listen for connections from client applications.
+> +          The value takes the form of a comma-separated list of host names and/or numeric IP addresses.
+> +          The special entry * corresponds to all available IP interfaces.
+> +
+> +          See the PostgreSQL documentation on [listen_address](https://www.postgresql.org/docs/16/runtime-config-connection.html#GUC-LISTEN-ADDRESSES).
+>          '';
 
-diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-index 6e0fa39a0acf..edccd29a0ab1 100644
---- a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-@@ -1,14 +1,17 @@
--{ lib, buildDunePackage, fetchFromGitHub, ocaml, ppxlib, ounit
--, ppx_deriving, yojson
-+{ lib, buildDunePackage, fetchFromGitHub, ocaml, ppxlib, ounit, ounit2
-+, ppx_deriving, result, yojson
- }:
- 
- let param =
--  if lib.versionAtLeast ppxlib.version "0.26" then {
--    version = "3.7.0";
--    sha256 = "sha256-niKxn1fX0mL1MhlZvbN1wgRed9AHh+z9s6l++k1VX9k=";
-+  if lib.versionAtLeast ppxlib.version "0.30" then {
-+    version = "3.9.0";
-+    sha256 = "sha256-0d6YcBkeFoHXffCYjLIIvruw8B9ZB6NbUijhTv9uyN8=";
-+    checkInputs = [ ounit2 ];
-   }  else {
-     version = "3.6.1";
-     sha256 = "1icz5h6p3pfj7my5gi7wxpflrb8c902dqa17f9w424njilnpyrbk";
-+    checkInputs = [ ounit ];
-+    propagatedBuildInputs = [ result ];
-   }
- ; in
- 
-@@ -25,10 +28,11 @@ buildDunePackage rec {
-     inherit (param) sha256;
-   };
- 
--  propagatedBuildInputs = [ ppxlib ppx_deriving yojson ];
-+  propagatedBuildInputs = [ ppxlib ppx_deriving yojson ]
-+  ++ param.propagatedBuildInputs or [];
- 
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
--  checkInputs = [ ounit ];
-+  inherit (param) checkInputs;
- 
-   meta = {
-     description = "Yojson codec generator for OCaml >= 4.04";
+I agree with this, however I am not sure whether the Nixpkgs policy is to map the settings of the services as close as possible ("The value takes the form of a comma-separated list of host names and/or numeric IP addresses")  or to provide a more abstract interface.
+
+On a similar topic, other packages use alternative names for this such as `hosts`, `bind`, `listen`, `interface`, `ports`, ... `listen_addresses` is the name of the setting in PostgreSQL (and a few other services).

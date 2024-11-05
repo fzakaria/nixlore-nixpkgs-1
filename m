@@ -1,19 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Tue, 05 Nov 2024 10:41:29 +0000
-Message-ID: <353513.r2415257222@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 1.17.1 -> 1.18
+Date: Tue, 05 Nov 2024 11:00:43 +0000
+Message-ID: <353416.c2456868094@nixpkgs.nixlore.dev>
+In-Reply-To: <353416@nixpkgs.nixlore.dev>
+References: <353416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#pullrequestreview-2415257222
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353416#issuecomment-2456868094
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks good architecturally. Tests and build still fail though.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

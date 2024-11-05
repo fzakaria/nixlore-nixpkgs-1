@@ -1,17 +1,17 @@
-From: "unhitched9271" <unhitched9271@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rename `openzfs_unstable` to `openzfs_staging`
-Date: Mon, 04 Nov 2024 13:22:06 +0000
-Message-ID: <342339.c2454704329@nixpkgs.nixlore.dev>
-In-Reply-To: <342339@nixpkgs.nixlore.dev>
-References: <342339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-6_0: 6.0.17 -> 6.0.18
+Date: Tue, 05 Nov 2024 20:45:43 +0000
+Message-ID: <342099.r2416655851@nixpkgs.nixlore.dev>
+In-Reply-To: <342099@nixpkgs.nixlore.dev>
+References: <342099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342339#issuecomment-2454704329
-X-GitHub-Login: unhitched9271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342099#pullrequestreview-2416655851
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure that my comment is in the "right" place, can anyone point me to the most appropriate place to chip in the above into the discussion? I can find multiple issues/PRs that relate to this _in some way_ ! 
+Approved.
 
-After the pointer I'll remove the above comment and this one
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

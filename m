@@ -1,47 +1,74 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] berry: fix darwin build
-Date: Tue, 05 Nov 2024 04:57:04 +0000
-Message-ID: <353759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] berry: format
+Date: Tue, 05 Nov 2024 04:57:05 +0000
+Message-ID: <353759.patch.3aff222fd7ab@nixpkgs.nixlore.dev>
+In-Reply-To: <353759@nixpkgs.nixlore.dev>
+References: <353759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353759/commits/3aff222fd7ab412247a162ad2d8a5f5e71d0e156
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-ZHF: #352882
-https://hydra.nixos.org/build/276120062/nixlog/5
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/be/berry/package.nix | 34 +++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353759
-base-commit: b40e83d61614a35a5e3232ce126f1af881aef7dc
+diff --git a/pkgs/by-name/be/berry/package.nix b/pkgs/by-name/be/berry/package.nix
+index 9a4e3f64272f..b2773c0fd0e7 100644
+--- a/pkgs/by-name/be/berry/package.nix
++++ b/pkgs/by-name/be/berry/package.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, copyDesktopItems
+-, fontconfig
+-, freetype
+-, libX11
+-, libXext
+-, libXft
+-, libXinerama
+-, makeDesktopItem
+-, pkg-config
+-, which
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  copyDesktopItems,
++  fontconfig,
++  freetype,
++  libX11,
++  libXext,
++  libXft,
++  libXinerama,
++  makeDesktopItem,
++  pkg-config,
++  which,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -30,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     which
+   ];
+ 
+-  buildInputs =[
++  buildInputs = [
+     libX11
+     libXext
+     libXft
+@@ -39,7 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+     freetype
+   ];
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   strictDeps = true;
+ 

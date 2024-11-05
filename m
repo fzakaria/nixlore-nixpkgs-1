@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: automatically enable services.displayManager
-Date: Tue, 05 Nov 2024 15:19:17 +0000
-Message-ID: <353848.rc1829543404@nixpkgs.nixlore.dev>
-In-Reply-To: <353848.patch.0a785f6f426b@nixpkgs.nixlore.dev>
-References: <353848@nixpkgs.nixlore.dev> <353848.patch.0a785f6f426b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colmena: only depend on one nix version
+Date: Tue, 05 Nov 2024 15:20:04 +0000
+Message-ID: <353776.rc1829544667@nixpkgs.nixlore.dev>
+In-Reply-To: <353776.rc1829055701@nixpkgs.nixlore.dev>
+References: <353776@nixpkgs.nixlore.dev> <353776.rc1829055701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353848#discussion_r1829543404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353776#discussion_r1829544667
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -147,6 +147,9 @@ in
->  
->      services.displayManager =
->        {
-> +        # Enable desktop session data
-> +        enable = lib.mkDefault true;
+> diff --git a/pkgs/tools/admin/colmena/default.nix b/pkgs/tools/admin/colmena/default.nix
+> @@ -20,14 +20,22 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>      installShellCompletion --cmd colmena \
+>        --bash <($out/bin/colmena gen-completions bash) \
+>        --zsh <($out/bin/colmena gen-completions zsh) \
+>        --fish <($out/bin/colmena gen-completions fish)
+> 
+>      wrapProgram $out/bin/colmena \
+> -      --prefix PATH ":" "${lib.makeBinPath [ nixVersions.nix_2_18 ]}"
+> +      --prefix PATH ":" "${lib.makeBinPath [ nix ]}"
 
-```suggestion
-        enable = true;
-```
-otherwise things don't work as you already seen
+lets stick to the global stable version if possible

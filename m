@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cgal: 6.0.post202410011635 -> 6.0.1.post202410241521
-Date: Tue, 05 Nov 2024 12:01:33 +0000
-Message-ID: <351303.merged.1730808093@nixpkgs.nixlore.dev>
-In-Reply-To: <351303@nixpkgs.nixlore.dev>
-References: <351303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterbird{,-unwrapped}: drop
+Date: Tue, 05 Nov 2024 14:25:32 +0000
+Message-ID: <351205.c2457318294@nixpkgs.nixlore.dev>
+In-Reply-To: <351205@nixpkgs.nixlore.dev>
+References: <351205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351303
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351205#issuecomment-2457318294
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a390f74b2c93f69a6805142f11a215a689cec1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/error-betterbird-removed-insufficient-maintainers/55515/5

@@ -1,17 +1,15 @@
-From: "michaelshmitty" <michaelshmitty@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nixosTests.peertube
-Date: Mon, 04 Nov 2024 22:39:28 +0000
-Message-ID: <350332.c2455846775@nixpkgs.nixlore.dev>
-In-Reply-To: <350332@nixpkgs.nixlore.dev>
-References: <350332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-tb-profiler: 0.3.1 -> 0.4.0
+Date: Tue, 05 Nov 2024 00:24:45 +0000
+Message-ID: <350261.merged.1730766285@nixpkgs.nixlore.dev>
+In-Reply-To: <350261@nixpkgs.nixlore.dev>
+References: <350261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350332#issuecomment-2455846775
-X-GitHub-Login: michaelshmitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350261
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's weird. The `peertube` service doesn't start at all.
-
-Just ran into this on my NixOS server too. It's on the nixos-24.05 channel. With kernel 6.6.53 the Peertube service would start, but the process would just hang (I assume something node related). No info in journalctl, no info in peertube logs at `/var/lib/peertube/storage/logs`. Reboot did not help. No indication as to what the problem was. I did spot the odd kernel panic, don't have logs unfortunately. So I tried a newer kernel by setting `boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_11` and everything just worked fine again. Weird.
+Merged into master as f218f8ffb4b3ec17809a657cc22ce58ef28de8f1.

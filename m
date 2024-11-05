@@ -1,15 +1,15 @@
-From: "Kiyotoko" <Kiyotoko@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JavaFX can not find glassgtk3
-Date: Sun, 03 Nov 2024 21:14:50 +0000
-Message-ID: <338165.closed.1730668490@nixpkgs.nixlore.dev>
-In-Reply-To: <338165@nixpkgs.nixlore.dev>
-References: <338165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] _86Box: 4.1.1 -> 4.2
+Date: Tue, 05 Nov 2024 14:04:42 +0000
+Message-ID: <338116.closed.1730815482@nixpkgs.nixlore.dev>
+In-Reply-To: <338116@nixpkgs.nixlore.dev>
+References: <338116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338165
-X-GitHub-Login: Kiyotoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338116
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

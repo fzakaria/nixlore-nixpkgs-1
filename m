@@ -1,15 +1,29 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.5.5 -> 1.5.7
-Date: Tue, 05 Nov 2024 16:51:59 +0000
-Message-ID: <350863.c2457693113@nixpkgs.nixlore.dev>
-In-Reply-To: <350863@nixpkgs.nixlore.dev>
-References: <350863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: init at 1.57.2
+Date: Tue, 05 Nov 2024 17:50:40 +0000
+Message-ID: <350792.rc1829780845@nixpkgs.nixlore.dev>
+In-Reply-To: <350792.patch.d353f6161f1b@nixpkgs.nixlore.dev>
+References: <350792@nixpkgs.nixlore.dev> <350792.patch.d353f6161f1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350863#issuecomment-2457693113
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350792#discussion_r1829780845
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/by-name/in/infrastructure-agent/package.nix b/pkgs/by-name/in/infrastructure-agent/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    "cmd/newrelic-infra-service"
+> +  ];
+> +
+> +  meta = {
+> +    description = "New Relic Infrastructure Agent";
+> +    homepage = "https://github.com/newrelic/infrastructure-agent.git";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ DavSanchez ];
+
+```suggestion
+    maintainers = with lib.maintainers; [ davsanchez ];
+```

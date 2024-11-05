@@ -1,25 +1,29 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6.qtModule: support finalAttrs
-Date: Tue, 05 Nov 2024 21:21:56 +0000
-Message-ID: <352466.rc1830018864@nixpkgs.nixlore.dev>
-In-Reply-To: <352466.rc1823758871@nixpkgs.nixlore.dev>
-References: <352466@nixpkgs.nixlore.dev> <352466.rc1823758871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
+Date: Tue, 05 Nov 2024 21:29:14 +0000
+Message-ID: <352419.rc1830026661@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.rc1823066806@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.rc1823066806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352466#discussion_r1830018864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1830026661
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -257,6 +258,13 @@ stdenv.mkDerivation rec {
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> [...]
 >  
->    dontWrapQtApps = true;
+>  ::: {.note}
+> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
 >  
-> +  passthru = {
-> +    plugins = runCommand "${finalAttrs.finalPackage.name}-only-plugins" { } ''
-> +      mkdir -p "$out/lib/qt-6/plugins"
-> +      ln -s "${finalAttrs.finalPackage}/lib/qt-6/plugins" "$out/lib/qt-6/plugins"
+> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available, which is useful for graphical applications.
+> +
+> +`wrapQtAppsNoGuiHook` will not propagate any qt components to reduce closure size for purely command-line applications.
 
-I moved the plugin symlinking directly to https://github.com/NixOS/nixpkgs/pull/352419
+> Also, maybe "anything but qtbase"? qtbase is technically a Qt component
+
+Well it does not propagate that currently? or do you want it to propagate qtbase plugins?

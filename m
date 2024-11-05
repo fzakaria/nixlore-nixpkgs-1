@@ -1,17 +1,23 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxguitar: Update homepage URL
-Date: Tue, 05 Nov 2024 16:41:30 +0000
-Message-ID: <353695.r2416168169@nixpkgs.nixlore.dev>
-In-Reply-To: <353695@nixpkgs.nixlore.dev>
-References: <353695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gssdp: fix cross-compile
+Date: Tue, 05 Nov 2024 16:42:32 +0000
+Message-ID: <353869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353695#pullrequestreview-2416168169
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353869
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Same patch as in #221308
 
-Reviewed-by: Kek5chen <Kek5chen@users.noreply.github.com>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux: cross to aarch64
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353869
+base-commit: 037d89d14391df402f64b42ce7cc15880fe67736

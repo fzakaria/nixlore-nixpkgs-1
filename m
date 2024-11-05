@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "boldikoller" <boldikoller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/iso-image: can't nixos-rebuild switch. Failed to install bootloader
-Date: Tue, 05 Nov 2024 00:21:20 +0000
-Message-ID: <344535.closed.1730766080@nixpkgs.nixlore.dev>
-In-Reply-To: <344535@nixpkgs.nixlore.dev>
-References: <344535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
+Date: Tue, 05 Nov 2024 10:36:41 +0000
+Message-ID: <344225.c2456817987@nixpkgs.nixlore.dev>
+In-Reply-To: <344225@nixpkgs.nixlore.dev>
+References: <344225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344535
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#issuecomment-2456817987
+X-GitHub-Login: boldikoller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> @boldikoller Please run `nix build /path/to/nixpkgs#package-name` to check whether it can pass build.
+
+@Bot-wxt1221 It builds just fine locally. I've tested before with `nix-build /path/to/nixpkgs -A dbvisualizer`, and I get the same result with `nix build /path/to/nixpkgs#dbvisualizer`.
+
+Are you sure the reason ofborg failing is *not* because the license is set to unfree?

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lolcommits: init at 0.18.0
-Date: Tue, 05 Nov 2024 07:23:31 +0000
-Message-ID: <352734.c2456418114@nixpkgs.nixlore.dev>
-In-Reply-To: <352734@nixpkgs.nixlore.dev>
-References: <352734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-list: establish java team
+Date: Tue, 05 Nov 2024 07:28:32 +0000
+Message-ID: <352938.c2456425567@nixpkgs.nixlore.dev>
+In-Reply-To: <352938@nixpkgs.nixlore.dev>
+References: <352938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352734#issuecomment-2456418114
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352938#issuecomment-2456425567
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4802
+If anyone is interested in joining this team (thusly helping with Java maintenance) and I didn't ping you, feel free to leave a comment here or message me on Matrix (`@tomodachi94:matrix.org`).

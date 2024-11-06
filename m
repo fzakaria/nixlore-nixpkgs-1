@@ -1,61 +1,45 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.templateflow: fix build
-Date: Wed, 06 Nov 2024 01:35:57 +0000
-Message-ID: <353943.patch.65835ab8d2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <353943@nixpkgs.nixlore.dev>
-References: <353943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libfmvoice: 0-unstable-2024-06-06 -> 0-unstable-2024-11-03
+Date: Wed, 06 Nov 2024 01:36:40 +0000
+Message-ID: <353944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943/commits/65835ab8d2a4339d9a7404b28ab1ea6e536a3531
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353944
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/templateflow/default.nix    | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/templateflow/default.nix b/pkgs/development/python-modules/templateflow/default.nix
-index f00ce991ea3e..32f922065e56 100644
---- a/pkgs/development/python-modules/templateflow/default.nix
-+++ b/pkgs/development/python-modules/templateflow/default.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   pythonOlder,
-   setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
-   nipreps-versions,
-   pybids,
-   requests,
-@@ -24,8 +26,13 @@ buildPythonPackage rec {
-     hash = "sha256-COS767n2aC65m6AJihZb4NhJ4ZK9YkTAZR7Hcnc/LMs=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools-scm
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-     nipreps-versions
-     pybids
-     requests
-@@ -33,7 +40,12 @@ buildPythonPackage rec {
-   ];
- 
-   doCheck = false; # most tests try to download data
--  #pythonImportsCheck = [ "templateflow" ];  # touches $HOME/.cache, hence needs https://github.com/NixOS/nixpkgs/pull/120300
-+
-+  postFixup = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  pythonImportsCheck = [ "templateflow" ];
- 
-   meta = with lib; {
-     homepage = "https://templateflow.org/python-client";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/353944
+base-commit: f832386545b499ad81ce0bf75b77af852ee3689b

@@ -1,26 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nginx-sso: allow using file-based secrets
-Date: Mon, 04 Nov 2024 17:36:14 +0000
-Message-ID: <325838.rc1828123827@nixpkgs.nixlore.dev>
-In-Reply-To: <325838.rc1826605361@nixpkgs.nixlore.dev>
-References: <325838@nixpkgs.nixlore.dev> <325838.rc1826605361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unar: 1.10.7 -> 1.10.8
+Date: Wed, 06 Nov 2024 20:00:59 +0000
+Message-ID: <325790.r2419308034@nixpkgs.nixlore.dev>
+In-Reply-To: <325790@nixpkgs.nixlore.dev>
+References: <325790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325838#discussion_r1828123827
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325790#pullrequestreview-2419308034
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
-> @@ -37,6 +37,11 @@ in {
->          nginx-sso configuration
->          ([documentation](https://github.com/Luzifer/nginx-sso/wiki/Main-Configuration))
->          as a Nix attribute set.
-> +
-> +        Options containing secret data should be set to an attribute set
-> +        containing the attribute `_secret` - a string pointing to a file
-> +        containing the value the option should be set to. This file should be
-> +        readable by `nginx-sso`.
+Approved.
 
-Yeah I was also going to add an example, don't worry :-)
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

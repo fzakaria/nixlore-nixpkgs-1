@@ -1,46 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/66] python312Packages.denonavr: fix tests
-Date: Wed, 06 Nov 2024 22:20:04 +0000
-Message-ID: <354094.patch.e40b41cc5f79@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/66] python312Packages.glances-api: fix tests
+Date: Wed, 06 Nov 2024 22:20:05 +0000
+Message-ID: <354094.patch.f1678e98bd8f@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/e40b41cc5f790ae2d609aba2aa37ffc0f578ee5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/f1678e98bd8f2fc1c96deec3b9f86ad957ff2e0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes the tests compatible with pytest-httpx 0.32.0.
 ---
- pkgs/development/python-modules/denonavr/default.nix | 9 +++++++++
+ pkgs/development/python-modules/glances-api/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
-index 771e615eca46..4c668367fb00 100644
---- a/pkgs/development/python-modules/denonavr/default.nix
-+++ b/pkgs/development/python-modules/denonavr/default.nix
-@@ -6,6 +6,7 @@
+diff --git a/pkgs/development/python-modules/glances-api/default.nix b/pkgs/development/python-modules/glances-api/default.nix
+index bceb44eb0b6f..0f0f22280579 100644
+--- a/pkgs/development/python-modules/glances-api/default.nix
++++ b/pkgs/development/python-modules/glances-api/default.nix
+@@ -2,6 +2,7 @@
+   lib,
    buildPythonPackage,
-   defusedxml,
    fetchFromGitHub,
 +  fetchpatch2,
-   ftfy,
    httpx,
-   netifaces,
-@@ -31,6 +32,14 @@ buildPythonPackage rec {
-     hash = "sha256-/K2pz3B4H205grDeuMWZmEeA4wJqKhP0XdpmbqFguTM=";
+   poetry-core,
+   pytest-asyncio,
+@@ -24,6 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-QAnwFX53jf7yWWa308/XTARNw5Qeo9K2zfD+6+HiFuM=";
    };
  
 +  patches = [
 +    (fetchpatch2 {
 +      name = "pytest-httpx-compat.patch";
-+      url = "https://github.com/ol-iver/denonavr/commit/5320aadae91135a8c208c83d82688ddf26eb6498.patch";
-+      hash = "sha256-F9R5GJ1XK3lHWLY+OgzKu3+xCosK3nX4EII9J1jhlys=";
++      url = "https://github.com/home-assistant-ecosystem/python-glances-api/commit/f193472a25469e7e4b946f9a1c3a7a95949c6c04.patch";
++      hash = "sha256-hFeWv2WdbdeoaHgAOmwtBwWwPLjJzyurTZDV98qR7F8=";
 +    })
 +  ];
 +
-   pythonRelaxDeps = [ "defusedxml" ];
+   build-system = [ poetry-core ];
  
-   build-system = [ setuptools ];
+   dependencies = [ httpx ];

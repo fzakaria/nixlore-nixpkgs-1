@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: update version to make `sesh --version` print out correct info
-Date: Tue, 05 Nov 2024 14:26:58 +0000
-Message-ID: <343041.c2457322055@nixpkgs.nixlore.dev>
-In-Reply-To: <343041@nixpkgs.nixlore.dev>
-References: <343041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib.formats.xml: init
+Date: Wed, 06 Nov 2024 23:08:24 +0000
+Message-ID: <342633.rc1831824142@nixpkgs.nixlore.dev>
+In-Reply-To: <342633.rc1765560825@nixpkgs.nixlore.dev>
+References: <342633@nixpkgs.nixlore.dev> <342633.rc1765560825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343041#issuecomment-2457322055
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342633#discussion_r1831824142
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be good to add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook to avoid things going wrong again 😉
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -517,4 +517,37 @@ rec {
+>      '') {};
+>    };
+>  
+> +  xml = {}: json {} // {
+
+i someone is looking for different kinds of formats here is a good list: https://wiki.open311.org/JSON_and_XML_Conversion/
+
+But when searching for implementations on GitHub;  `xmltodict` is the most actively maintained and famous one.
+
+So IMHO it make sense to have this as default, because it is the only thing that has "prevailed"

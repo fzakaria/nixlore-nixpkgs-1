@@ -1,31 +1,46 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Andy3153" <Andy3153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colorpicker: mention more alternatives
-Date: Wed, 06 Nov 2024 07:11:05 +0000
-Message-ID: <353960.patch.35567b883f87@nixpkgs.nixlore.dev>
-In-Reply-To: <353960@nixpkgs.nixlore.dev>
-References: <353960@nixpkgs.nixlore.dev>
+Subject: Build failure: blender
+Date: Wed, 06 Nov 2024 07:11:59 +0000
+Message-ID: <353961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353960/commits/35567b883f87e6747ab8c8786c472b2b7443856a
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353961
+X-GitHub-Login: Andy3153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f967261b29b4..f88c8935628d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -215,7 +215,7 @@ mapAliases {
-   clwrapperFunction = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
-   CoinMP = coinmp; # Added 2024-06-12
-   collada-dom = opencollada; # added 2024-02-21
--  colorpicker = throw "'colorpicker' has been removed due to lack of maintenance upstream. Consider using 'gcolor3' or 'eyedropper' instead"; # Added 2024-10-19
-+  colorpicker = throw "'colorpicker' has been removed due to lack of maintenance upstream. Consider using 'xcolor', 'gcolor3', 'eyedropper' or 'gpick' instead"; # Added 2024-10-19
-   coriander = throw "'coriander' has been removed because it depends on GNOME 2 libraries"; # Added 2024-06-27
-   corretto19 = throw "Corretto 19 was removed as it has reached its end of life"; # Added 2024-08-01
-   cosmic-tasks = tasks; # Added 2024-07-04
+Steps to reproduce the behavior:
+1. build blender
+
+### Build log
+https://pastebin.com/DjzCSWxg
+
+### Additional context
+
+As far as I can see it's a different error from what #351902 is fixing and what #353861 is reporting
+
+### Notify maintainers
+@amarshall
+@veprbl
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20241029.807e915`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/m68ikm8045fj7ys7qvgr608z9l70hh1k-source`
+ ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353961

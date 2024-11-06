@@ -1,45 +1,54 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] agate: migrate to new apple sdk structure
-Date: Wed, 06 Nov 2024 22:43:36 +0000
-Message-ID: <354097.patch.d27020a7b1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] anchor: migrate to new apple sdk structure
+Date: Wed, 06 Nov 2024 22:43:37 +0000
+Message-ID: <354097.patch.28329a0d5f17@nixpkgs.nixlore.dev>
 In-Reply-To: <354097@nixpkgs.nixlore.dev>
 References: <354097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097/commits/d27020a7b1f4e60b6f5e103aca6fbfbe259f1568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097/commits/28329a0d5f17d794b7e370b1f5eee52e2ae9b5db
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ag/agate/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/by-name/an/anchor/package.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ag/agate/package.nix b/pkgs/by-name/ag/agate/package.nix
-index 1d2763dd324a..53f44b3ef7fd 100644
---- a/pkgs/by-name/ag/agate/package.nix
-+++ b/pkgs/by-name/ag/agate/package.nix
-@@ -4,8 +4,6 @@
-   nixosTests,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/an/anchor/package.nix b/pkgs/by-name/an/anchor/package.nix
+index c2abce641531..1acd8246a1d8 100644
+--- a/pkgs/by-name/an/anchor/package.nix
++++ b/pkgs/by-name/an/anchor/package.nix
+@@ -2,8 +2,6 @@
+   lib,
    rustPlatform,
--  libiconv,
+   fetchFromGitHub,
+-  stdenv,
 -  darwin,
-   openssl,
-   pkg-config,
-   nix-update-script,
-@@ -26,12 +24,7 @@ rustPlatform.buildRustPackage rec {
+ }:
  
-   nativeBuildInputs = [ pkg-config ];
+ rustPlatform.buildRustPackage rec {
+@@ -18,9 +16,7 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
  
--  buildInputs =
--    [ openssl ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libiconv
--      darwin.apple_sdk.frameworks.Security
--    ];
-+  buildInputs = [ openssl ];
+-  cargoPatches = [
+-    ./0001-update-time-rs.patch
+-  ];
++  cargoPatches = [ ./0001-update-time-rs.patch ];
  
-   doInstallCheck = true;
-   installCheckPhase = ''
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+@@ -29,11 +25,6 @@ rustPlatform.buildRustPackage rec {
+     };
+   };
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
+-    darwin.apple_sdk.frameworks.SystemConfiguration
+-  ];
+-
+   checkFlags = [
+     # the following test cases try to access network, skip them
+     "--skip=tests::test_check_and_get_full_commit_when_full_commit"

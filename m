@@ -1,41 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/66] python312Packages.homeassistant-stubs: 2024.10.4 -> 2024.11.0
-Date: Wed, 06 Nov 2024 22:20:03 +0000
-Message-ID: <354094.patch.6e95221e2e76@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/66] python312Packages.denonavr: fix tests
+Date: Wed, 06 Nov 2024 22:20:04 +0000
+Message-ID: <354094.patch.e40b41cc5f79@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/6e95221e2e76a75bda0395238623295b363f68fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/e40b41cc5f790ae2d609aba2aa37ffc0f578ee5d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.11.0
+Makes the tests compatible with pytest-httpx 0.32.0.
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/denonavr/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index efd82a902f22..44cff2d2d7ba 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.10.4";
-+  version = "2024.11.0";
-   pyproject = true;
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-MjHqX1OP1mEEypAxZ8Xc+ZWBsfj4yiFG9oItFnf/svk=";
-+    hash = "sha256-ktKmYr5wzrmZoedK2FB1qFcqt3NGKzXcL7f1j2/K6vc=";
+diff --git a/pkgs/development/python-modules/denonavr/default.nix b/pkgs/development/python-modules/denonavr/default.nix
+index 771e615eca46..4c668367fb00 100644
+--- a/pkgs/development/python-modules/denonavr/default.nix
++++ b/pkgs/development/python-modules/denonavr/default.nix
+@@ -6,6 +6,7 @@
+   buildPythonPackage,
+   defusedxml,
+   fetchFromGitHub,
++  fetchpatch2,
+   ftfy,
+   httpx,
+   netifaces,
+@@ -31,6 +32,14 @@ buildPythonPackage rec {
+     hash = "sha256-/K2pz3B4H205grDeuMWZmEeA4wJqKhP0XdpmbqFguTM=";
    };
  
-   build-system = [
++  patches = [
++    (fetchpatch2 {
++      name = "pytest-httpx-compat.patch";
++      url = "https://github.com/ol-iver/denonavr/commit/5320aadae91135a8c208c83d82688ddf26eb6498.patch";
++      hash = "sha256-F9R5GJ1XK3lHWLY+OgzKu3+xCosK3nX4EII9J1jhlys=";
++    })
++  ];
++
+   pythonRelaxDeps = [ "defusedxml" ];
+ 
+   build-system = [ setuptools ];

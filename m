@@ -1,53 +1,45 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlpage: darwin sdk refactor
-Date: Wed, 06 Nov 2024 21:14:23 +0000
-Message-ID: <354086.patch.e1ad199c2b36@nixpkgs.nixlore.dev>
-In-Reply-To: <354086@nixpkgs.nixlore.dev>
-References: <354086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: Fix `meta.mainProgram`
+Date: Wed, 06 Nov 2024 21:17:06 +0000
+Message-ID: <354087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354086/commits/e1ad199c2b364a4a7ad1f3a19f87576ad38bea3a
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354087
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can inherit sdk from stdenv and don't need to declare the frameworks.
----
- pkgs/servers/sqlpage/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/servers/sqlpage/default.nix b/pkgs/servers/sqlpage/default.nix
-index 52944113b7aa..148cc8d944a8 100644
---- a/pkgs/servers/sqlpage/default.nix
-+++ b/pkgs/servers/sqlpage/default.nix
-@@ -5,8 +5,6 @@
-   pkg-config,
-   sqlite,
-   zstd,
--  stdenv,
--  darwin,
-   fetchurl,
- }:
- 
-@@ -82,16 +80,10 @@ rustPlatform.buildRustPackage rec {
-     pkg-config
-   ];
- 
--  buildInputs =
--    [
--      sqlite
--      zstd
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk.frameworks.CoreFoundation
--      darwin.apple_sdk.frameworks.Security
--      darwin.apple_sdk.frameworks.SystemConfiguration
--    ];
-+  buildInputs = [
-+    sqlite
-+    zstd
-+  ];
- 
-   env = {
-     ZSTD_SYS_USE_PKG_CONFIG = true;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354087
+base-commit: cfe2415d73efe58baa4253a0b1a3d0c8c15d1d15

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: slackdump
-Date: Wed, 06 Nov 2024 12:32:35 +0000
-Message-ID: <338594.closed.1730896355@nixpkgs.nixlore.dev>
-In-Reply-To: <338594@nixpkgs.nixlore.dev>
-References: <338594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postprocessd: init at 0.3.0
+Date: Wed, 06 Nov 2024 12:56:24 +0000
+Message-ID: <338795.r2418205467@nixpkgs.nixlore.dev>
+In-Reply-To: <338795@nixpkgs.nixlore.dev>
+References: <338795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338594
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338795#pullrequestreview-2418205467
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

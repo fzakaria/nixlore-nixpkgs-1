@@ -1,17 +1,16 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: fix build by pinning Go 1.22 for now
-Date: Wed, 06 Nov 2024 17:19:30 +0000
-Message-ID: <353895.c2460358060@nixpkgs.nixlore.dev>
-In-Reply-To: <353895@nixpkgs.nixlore.dev>
-References: <353895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: remove openvdb override
+Date: Wed, 06 Nov 2024 17:20:22 +0000
+Message-ID: <354038.c2460359826@nixpkgs.nixlore.dev>
+In-Reply-To: <354038@nixpkgs.nixlore.dev>
+References: <354038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353895#issuecomment-2460358060
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354038#issuecomment-2460359826
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I've rebuilt ali and I see no issues with it and go 1.23~~
-
-Never mind, i see it's darwin only.
+I had a nixpkgs-review going but it got oom-kill-ed even though I have a significant amount of RAM :cry:
+Running again with a slight limit on the nix-daemon :slightly_smiling_face:

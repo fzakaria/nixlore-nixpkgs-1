@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aioairzone-cloud: 0.6.7 -> 0.6.10
-Date: Wed, 06 Nov 2024 19:47:43 +0000
-Message-ID: <351282.merged.1730922463@nixpkgs.nixlore.dev>
-In-Reply-To: <351282@nixpkgs.nixlore.dev>
-References: <351282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.zeroconf: 0.135.0 -> 0.136.0
+Date: Wed, 06 Nov 2024 21:22:25 +0000
+Message-ID: <351410.c2460810005@nixpkgs.nixlore.dev>
+In-Reply-To: <351410@nixpkgs.nixlore.dev>
+References: <351410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351410#issuecomment-2460810005
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as c5e912cd60990f2988b588baf960115246939957.
+librespot commit was already merged 27e4702b3b9f692dce4b37752f83886b3ee41110

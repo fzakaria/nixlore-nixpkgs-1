@@ -1,26 +1,34 @@
-From: "graysonhead" <graysonhead@users.noreply.github.com>
+From: "cxandru" <cxandru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: Add rcon paremeters to NixOS module
-Date: Wed, 06 Nov 2024 15:33:48 +0000
-Message-ID: <352267.rc1831254477@nixpkgs.nixlore.dev>
-In-Reply-To: <352267.rc1827633029@nixpkgs.nixlore.dev>
-References: <352267@nixpkgs.nixlore.dev> <352267.rc1827633029@nixpkgs.nixlore.dev>
+Subject: Re: Xorg crashes at startup, starting graphical session impossible
+Date: Wed, 06 Nov 2024 16:33:23 +0000
+Message-ID: <352328.c2460253569@nixpkgs.nixlore.dev>
+In-Reply-To: <352328@nixpkgs.nixlore.dev>
+References: <352328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352267#discussion_r1831254477
-X-GitHub-Login: graysonhead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352328#issuecomment-2460253569
+X-GitHub-Login: cxandru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-> @@ -283,6 +283,23 @@ in
->            Autosaving on connected Windows clients will be disabled regardless of autosave_only_on_server option.
->          '';
->        };
-> +      rConPassword = lib.mkOption {
-> +        type = lib.types.nullOr lib.types.str;
-> +        default = null;
-> +        description = ''
-> +          Sets the rcon server password.
+> Please `nixos-rebuild boot` and then reboot.
 
-I managed to get it working with a submodule, but I am not sure how to get it to read the password from a file. I tried a naive implementation like `--rcon-password=$(cat ${password_file})` but Nix kept inserting a backslash in front of the dollar sign for some reason and I wasn't able to figure out why. There is probably a more nix friendly way to accomplish this but I'm not sure what it was and I wasn't able to find any examples.
+I did that
+
+> Are you mixing nixpkgs revisions?
+
+I'm pinning nixpgks the oldschool way:
+
+```nix
+pkgs.mkShell {
+  nixkpkgsUrl = "https://github.com/NixOS/nixpkgs/archive/27e30d177e57d912d614c88c622dcfdb2e6e6515.tar.gz";
+  shellHook = ''
+    rebuild () {
+      echo Copying config from ~/.cfg
+      sudo cp -rf ${config} ${extensions} /etc/nixos
+      sudo nixos-rebuild -I "nixpkgs=${nixkpkgsUrl}" $@
+    }
+  '';
+}
+```

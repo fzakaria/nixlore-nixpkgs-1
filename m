@@ -1,12 +1,12 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beszel: init at 0.6.2
-Date: Wed, 06 Nov 2024 10:33:34 +0000
-Message-ID: <345444.rc1830769916@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 10:34:17 +0000
+Message-ID: <345444.rc1830771668@nixpkgs.nixlore.dev>
 In-Reply-To: <345444.rc1820290250@nixpkgs.nixlore.dev>
 References: <345444@nixpkgs.nixlore.dev> <345444.rc1820290250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345444#discussion_r1830769916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345444#discussion_r1830771668
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ bot-wxt1221 ];
 > +    license = lib.licenses.mit;
 
-No. One is used as server and another is used for client.
+@Aleksanaa We have already discussed.

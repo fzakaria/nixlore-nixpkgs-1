@@ -1,15 +1,17 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catalyst-browser: init at 3.9.4
-Date: Wed, 06 Nov 2024 01:10:05 +0000
-Message-ID: <350552.c2458504264@nixpkgs.nixlore.dev>
-In-Reply-To: <350552@nixpkgs.nixlore.dev>
-References: <350552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 3.1.0 -> 3.2.1
+Date: Wed, 06 Nov 2024 03:18:37 +0000
+Message-ID: <350389.c2458648351@nixpkgs.nixlore.dev>
+In-Reply-To: <350389@nixpkgs.nixlore.dev>
+References: <350389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350552#issuecomment-2458504264
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350389#issuecomment-2458648351
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requested changes applied and package updated to latest version.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4805

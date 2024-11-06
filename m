@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/66] python312Packages.zigpy-zigate: 0.13.1 -> 0.13.2
-Date: Wed, 06 Nov 2024 22:19:42 +0000
-Message-ID: <354094.patch.024dd5383c94@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/66] python312Packages.zigpy-znp: 0.12.4 -> 0.13.1
+Date: Wed, 06 Nov 2024 22:19:43 +0000
+Message-ID: <354094.patch.a357900923d9@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/024dd5383c949bb2581c281250dfa7ad56e7ffe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/a357900923d9d7d4158d39c07c74503d280d1655
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy-zigate/releases/tag/0.13.2
+https://github.com/zigpy/zigpy-znp/releases/tag/v0.13.1
 ---
- pkgs/development/python-modules/zigpy-zigate/default.nix | 4 ++--
+ pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
-index fc7d291bd2a9..a48feefb0730 100644
---- a/pkgs/development/python-modules/zigpy-zigate/default.nix
-+++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 98a7661f0483..628a688f0875 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy-zigate";
--  version = "0.13.1";
-+  version = "0.13.2";
+   pname = "zigpy-znp";
+-  version = "0.12.4";
++  version = "0.13.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zigpy-zigate";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Mwccb0OQgSknH8prbFejkGRVI7ii/r9D87aRyQrGgWs=";
-+    hash = "sha256-MlAX7dcRZziMYCpG64OemZ8czwvDXpdoRaDVo1sUCno=";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-5DuqM7MgntV/3WquR+0Cr/vIwYL35ZVpGlNZPj92jJ4=";
++    hash = "sha256-6ApwGB6VvG+XiE8U85gg/EWnYniMb+1fqmNwtHGcf/I=";
    };
  
    postPatch = ''

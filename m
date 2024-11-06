@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windterm: init at 2.6.1
-Date: Wed, 06 Nov 2024 10:57:11 +0000
-Message-ID: <346369.rc1830820334@nixpkgs.nixlore.dev>
-In-Reply-To: <346369.patch.2adf6658c18f@nixpkgs.nixlore.dev>
-References: <346369@nixpkgs.nixlore.dev> <346369.patch.2adf6658c18f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.1.0
+Date: Wed, 06 Nov 2024 11:49:17 +0000
+Message-ID: <346277.c2459538847@nixpkgs.nixlore.dev>
+In-Reply-To: <346277@nixpkgs.nixlore.dev>
+References: <346277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346369#discussion_r1830820334
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346277#issuecomment-2459538847
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/windterm/package.nix b/pkgs/by-name/wi/windterm/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +  pname = "windterm";
-> +
-> +  dontBuild = true;
-> +
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    qt5.wrapQtAppsHook
-
-Does it require gtk and qt at the same time?
+There’s currently a merge conflict with `master` due to recent changes: `kiwitalk` has been removed from `nixpkgs`, and both `insulator2` and `modrinth-app-unwrapped` have been updated.

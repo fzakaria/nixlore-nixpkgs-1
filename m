@@ -1,22 +1,26 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: fix incorrect license
-Date: Wed, 06 Nov 2024 16:59:14 +0000
-Message-ID: <354039.r2418929861@nixpkgs.nixlore.dev>
-In-Reply-To: <354039@nixpkgs.nixlore.dev>
-References: <354039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.84.12 -> 1.85.0
+Date: Wed, 06 Nov 2024 17:01:17 +0000
+Message-ID: <354011.c2460318359@nixpkgs.nixlore.dev>
+In-Reply-To: <354011@nixpkgs.nixlore.dev>
+References: <354011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354039#pullrequestreview-2418929861
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354011#issuecomment-2460318359
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Well based on the history on the file I wouldn't say clean as in "asked everyone then switched" but it does look clean as in "switched the license and copyright holders are gradually posting confirmation".
-I've not seen any complaints which is good.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-LGTM
+Command: `nixpkgs-review pr 354011`
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- raycast

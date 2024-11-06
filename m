@@ -1,45 +1,63 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] bacon: migrate to new apple sdk structure
-Date: Wed, 06 Nov 2024 22:43:43 +0000
-Message-ID: <354097.patch.852656d6b3f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] biome: migrate to new apple sdk structure
+Date: Wed, 06 Nov 2024 22:43:44 +0000
+Message-ID: <354097.patch.b1840e418cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <354097@nixpkgs.nixlore.dev>
 References: <354097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097/commits/852656d6b3f3aa1976fe66ccc43519dce95de9f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097/commits/b1840e418cd373e470552419e17fb027ae416f5c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bacon/package.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ pkgs/by-name/bi/biome/package.nix | 24 +++++++-----------------
+ 1 file changed, 7 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
-index 21b4295f0a1d..b5dd84fdbea4 100644
---- a/pkgs/by-name/ba/bacon/package.nix
-+++ b/pkgs/by-name/ba/bacon/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
+index 6fe531b2df0d..993e087d6dec 100644
+--- a/pkgs/by-name/bi/biome/package.nix
++++ b/pkgs/by-name/bi/biome/package.nix
+@@ -6,8 +6,6 @@
+   libgit2,
+   rust-jemalloc-sys,
+   zlib,
+-  stdenv,
 -  darwin,
-   versionCheckHook,
-   nix-update-script,
+   git,
  }:
-@@ -21,13 +20,7 @@ rustPlatform.buildRustPackage rec {
+ rustPlatform.buildRustPackage rec {
+@@ -23,24 +21,16 @@ rustPlatform.buildRustPackage rec {
  
-   cargoHash = "sha256-rlWNrkzUDs3rbQ5ZV4fKU/EKEy4fVbxEP0+wNwXi7Ag=";
+   cargoHash = "sha256-4vITbsXfgNFoeWMHz7a9Rk7FrsEZRe75nHiyHSMujEQ=";
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.apple_sdk.frameworks.CoreServices
+-  nativeBuildInputs = [
+-    pkg-config
 -  ];
 -
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = [ "--version" ];
-   doInstallCheck = true;
+-  buildInputs =
+-    [
+-      libgit2
+-      rust-jemalloc-sys
+-      zlib
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.apple_sdk.frameworks.Security
+-    ];
++  nativeBuildInputs = [ pkg-config ];
  
+-  nativeCheckInputs = [
+-    git
++  buildInputs = [
++    libgit2
++    rust-jemalloc-sys
++    zlib
+   ];
+ 
++  nativeCheckInputs = [ git ];
++
+   cargoBuildFlags = [ "-p=biome_cli" ];
+   cargoTestFlags =
+     cargoBuildFlags

@@ -1,17 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebview: build fix for tests
-Date: Wed, 06 Nov 2024 00:05:19 +0000
-Message-ID: <353833.c2458441334@nixpkgs.nixlore.dev>
-In-Reply-To: <353833@nixpkgs.nixlore.dev>
-References: <353833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] invoiceplane: Build from source
+Date: Wed, 06 Nov 2024 00:06:15 +0000
+Message-ID: <353783.rc1830230225@nixpkgs.nixlore.dev>
+In-Reply-To: <353783.patch.19ce591f4e3c@nixpkgs.nixlore.dev>
+References: <353783@nixpkgs.nixlore.dev> <353783.patch.19ce591f4e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353833#issuecomment-2458441334
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353783#discussion_r1830230225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mirroring @benaryorg's [comment](https://github.com/NixOS/nixpkgs/issues/353686#issuecomment-2457264167) from https://github.com/NixOS/nixpkgs/issues/353686. 
+> diff --git a/pkgs/by-name/in/invoiceplane/package.nix b/pkgs/by-name/in/invoiceplane/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  # Upstream composer.json file is missing the name, description and license fields
+> +  composerStrictValidation = false;
+> +
+> +  configurePhase = ''
+> +    runHook preConfigure
+> +
+> +    export HOME=$(mktemp -d)
+> +    yarn config --offline set yarn-offline-mirror $offlineCache
 
-> With the code from the above PR _jellyfin-mpv-shim_ builds properly for me (in addition to pywebview of course). However I don't actually _use_ any of this, so if someone could check out the code from the PR and tell me whether everything actually _works_ that'd be awesome.
+You might be mixing the old yarn tools with the new ones. I would try to closely follow https://github.com/NixOS/nixpkgs/blob/9c85f9aa686888ac591d98d136eef71c5253fa72/doc/languages-frameworks/javascript.section.md#yarn-javascript-yarn
+
+Also I would look at hedgedoc which does it super hacky though

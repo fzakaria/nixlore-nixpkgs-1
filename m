@@ -1,31 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "Anillc" <Anillc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.markdownify: fix build
-Date: Wed, 06 Nov 2024 05:00:21 +0000
-Message-ID: <353872.rc1830391659@nixpkgs.nixlore.dev>
-In-Reply-To: <353872.patch.d24894863c4a@nixpkgs.nixlore.dev>
-References: <353872@nixpkgs.nixlore.dev> <353872.patch.d24894863c4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gjs-osk: init at unstable-2024-09-24
+Date: Wed, 06 Nov 2024 05:02:21 +0000
+Message-ID: <353698.c2458730525@nixpkgs.nixlore.dev>
+In-Reply-To: <353698@nixpkgs.nixlore.dev>
+References: <353698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353872#discussion_r1830391659
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353698#issuecomment-2458730525
+X-GitHub-Login: Anillc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/markdownify/default.nix b/pkgs/development/python-modules/markdownify/default.nix
-> @@ -17,9 +17,11 @@ buildPythonPackage rec {
-> [...]
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-qyV/nmvUB1EYgoooydAvikv+t0IfVYg0qnmy3+syoJg=";
-> +  src = fetchFromGitHub {
-> +    owner = "matthewwithanm";
-> +    repo = "python-markdownify";
-> +    rev = "refs/tags/${version}";
-
-Doesn't this work?
-
-```suggestion
-    rev = version;
-```
+Ok. I have described the reason in the commit message.

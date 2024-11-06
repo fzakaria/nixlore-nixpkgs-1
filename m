@@ -1,66 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/66] python312Packages.python-bsblan: 0.6.2 -> 0.6.4
-Date: Wed, 06 Nov 2024 22:19:32 +0000
-Message-ID: <354094.patch.fa6db55a556d@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/66] python312Packages.python-homeassistant-analytics: 0.7.0 -> 0.8.0
+Date: Wed, 06 Nov 2024 22:19:33 +0000
+Message-ID: <354094.patch.5c9763316b42@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/fa6db55a556dfb9f12faf7d888f06b39647cb363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/5c9763316b42e1d9ecdf7bba955f80043c84b8c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/liudger/python-bsblan/compare/refs/tags/v0.6.2...v0.6.4
-
-Changelog: https://github.com/liudger/python-bsblan/releases/tag/v0.6.4
+https://github.com/joostlek/python-homeassistant-analytics/releases/tag/v0.8.0
 ---
- .../python-modules/python-bsblan/default.nix           | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/python-homeassistant-analytics/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index b6312d2c0178..42e9abe85c3b 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -6,9 +6,10 @@
-   backoff,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  mashumaro,
-+  orjson,
-   packaging,
-   poetry-core,
--  mashumaro,
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytest-mock,
-@@ -19,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/python-homeassistant-analytics/default.nix b/pkgs/development/python-modules/python-homeassistant-analytics/default.nix
+index b4626a8d02db..4433e441b6cb 100644
+--- a/pkgs/development/python-modules/python-homeassistant-analytics/default.nix
++++ b/pkgs/development/python-modules/python-homeassistant-analytics/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage rec {
-   pname = "python-bsblan";
--  version = "0.6.2";
-+  version = "0.6.4";
+   pname = "python-homeassistant-analytics";
+-  version = "0.7.0";
++  version = "0.8.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-     owner = "liudger";
-     repo = "python-bsblan";
+   disabled = pythonOlder "3.11";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "joostlek";
+     repo = "python-homeassistant-analytics";
      rev = "refs/tags/v${version}";
--    hash = "sha256-/rdYCd5eyFqW96XaIzQOhsApzcTkrI46Gt226sLTLUQ=";
-+    hash = "sha256-mOVX65YRDUac0GoB9+tHIYtvNDGyxT0BSsj8I3OzuBI=";
+-    hash = "sha256-HPimk401tRBwszWvkyUEAcuLeYeEu0JUld16PESXkbo=";
++    hash = "sha256-vyJseIYFmbxUYieZB0r3Z3j6/ZHmgs7ONa5YKQTwAXw=";
    };
  
    postPatch = ''
-@@ -43,8 +44,9 @@ buildPythonPackage rec {
-     aiohttp
-     async-timeout
-     backoff
--    packaging
-     mashumaro
-+    orjson
-+    packaging
-     yarl
-   ];
- 

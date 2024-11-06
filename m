@@ -1,15 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colorpicker: mention more alternatives
-Date: Wed, 06 Nov 2024 12:43:05 +0000
-Message-ID: <353960.merged.1730896985@nixpkgs.nixlore.dev>
-In-Reply-To: <353960@nixpkgs.nixlore.dev>
-References: <353960@nixpkgs.nixlore.dev>
+Subject: Package request: neohtop
+Date: Wed, 06 Nov 2024 12:43:13 +0000
+Message-ID: <354007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353960
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354007
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6835d02a9e6a41144ad816d75c82799d51f34999.
+**Project description**
+
+A modern, cross-platform system monitor built on top of Svelte, Rust and Tauri.
+
+**Metadata**
+
+* homepage URL: https://abdenasser.github.io/neohtop
+* source URL: https://github.com/Abdenasser/neohtop
+* license: mit
+* platforms: darwin, linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354007

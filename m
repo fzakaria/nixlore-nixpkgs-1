@@ -1,15 +1,35 @@
-From: "martonaronvarga" <martonaronvarga@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: wl-screenrec
-Date: Wed, 06 Nov 2024 07:42:21 +0000
-Message-ID: <353777.c2458910684@nixpkgs.nixlore.dev>
-In-Reply-To: <353777@nixpkgs.nixlore.dev>
-References: <353777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.playwrightcapture: 1.26.3 -> 1.27.0, python312Packages.lacuscore: 1.11.3 -> 1.12.0
+Date: Wed, 06 Nov 2024 07:43:08 +0000
+Message-ID: <353963.c2458911841@nixpkgs.nixlore.dev>
+In-Reply-To: <353963@nixpkgs.nixlore.dev>
+References: <353963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353777#issuecomment-2458910684
-X-GitHub-Login: martonaronvarga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353963#issuecomment-2458911841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still can't build it with same issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353963`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- lacus
+- lacus.dist
+- python311Packages.lacuscore
+- python311Packages.lacuscore.dist
+- python311Packages.playwrightcapture
+- python311Packages.playwrightcapture.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist

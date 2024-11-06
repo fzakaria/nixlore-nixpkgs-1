@@ -1,49 +1,43 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] hickory-dns: add passthru.updateScript
-Date: Wed, 06 Nov 2024 09:19:35 +0000
-Message-ID: <353977.patch.319f3c98a7f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hickory-dns: 0.24.0 -> 0.25.0-alpha.2
+Date: Wed, 06 Nov 2024 09:19:36 +0000
+Message-ID: <353977.patch.28623f8163ac@nixpkgs.nixlore.dev>
 In-Reply-To: <353977@nixpkgs.nixlore.dev>
 References: <353977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353977/commits/319f3c98a7f9df80f42db2c4ab1ba38d5867b7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353977/commits/28623f8163ac1e1ff8fa527bd7b9d1bce46b8b1c
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hi/hickory-dns/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/hi/hickory-dns/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/hi/hickory-dns/package.nix b/pkgs/by-name/hi/hickory-dns/package.nix
-index 3f7baed6e978..b7c331f78181 100644
+index b7c331f78181..3c53faa42521 100644
 --- a/pkgs/by-name/hi/hickory-dns/package.nix
 +++ b/pkgs/by-name/hi/hickory-dns/package.nix
-@@ -4,6 +4,7 @@
-   openssl,
-   pkg-config,
-   rustPlatform,
-+  nix-update-script,
- }:
+@@ -9,15 +9,16 @@
  
  rustPlatform.buildRustPackage rec {
-@@ -24,12 +25,14 @@ rustPlatform.buildRustPackage rec {
-   # tests expect internet connectivity to query real nameservers like 8.8.8.8
-   doCheck = false;
+   pname = "hickory-dns";
+-  version = "0.24.1";
++  version = "0.25.0-alpha.2";
  
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
+   src = fetchFromGitHub {
+     owner = "hickory-dns";
+     repo = "hickory-dns";
+-    rev = "v${version}";
+-    hash = "sha256-szq21RuRmkhAfHlzhGQYpwjiIRkavFCPETOt+6TxhP4=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-bEVApMM6/I3nF1lyRhd+7YtZuSAwiozRkMorRLhLOBY=";
+   };
+-  cargoHash = "sha256-LcMjHHEuDlhSfDXGIrSMXewraSxEgRw2g2DOoH4i5RU=";
 +
-+  meta = {
-     description = "Rust based DNS client, server, and resolver";
-     homepage = "https://hickory-dns.org/";
--    maintainers = with maintainers; [ colinsane ];
--    platforms = platforms.linux;
--    license = with licenses; [
-+    maintainers = with lib.maintainers; [ colinsane ];
-+    platforms = lib.platforms.linux;
-+    license = with lib.licenses; [
-       asl20
-       mit
-     ];
++  cargoHash = "sha256-Rq4l1iV70nlhBaJ02hc+dmNZ/Q7qrHoF0Kp0MTmu22A=";
+ 
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];

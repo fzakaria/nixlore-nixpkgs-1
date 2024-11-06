@@ -1,37 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_trueseeing_2.2.2_=E2=86=92_2.2.4?=
-Date: Wed, 06 Nov 2024 10:37:01 +0000
-Message-ID: <353988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/amdvlk: don't set "amdgpu" xserver driver
+Date: Wed, 06 Nov 2024 10:37:02 +0000
+Message-ID: <353987.patch.5473874d08c9@nixpkgs.nixlore.dev>
+In-Reply-To: <353987@nixpkgs.nixlore.dev>
+References: <353987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353988
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353987/commits/5473874d08c900b27b08d2b8993fbc72e856996c
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: trueseeing
-- Latest released version: [2.2.4](https://github.com/alterakey/trueseeing/releases/tag/v2.2.4)
-
-- Current version on the unstable channel: 2.2.2
-- Current version on the stable/release channel: 2.2.2
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@fabaff
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
+Not related and this should never have been in the module in the first place.
+Probably got in during a rebase.
 ---
+ nixos/modules/services/hardware/amdvlk.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/353988
+diff --git a/nixos/modules/services/hardware/amdvlk.nix b/nixos/modules/services/hardware/amdvlk.nix
+index 32d6fb3be21d..e2fd91811d01 100644
+--- a/nixos/modules/services/hardware/amdvlk.nix
++++ b/nixos/modules/services/hardware/amdvlk.nix
+@@ -37,8 +37,6 @@ in {
+       extraPackages32 = [ cfg.support32Bit.package ];
+     };
+ 
+-    services.xserver.videoDrivers = [ "amdgpu" ];
+-
+     environment.sessionVariables = lib.mkIf cfg.supportExperimental.enable {
+       AMDVLK_ENABLE_DEVELOPING_EXT = "all";
+     };

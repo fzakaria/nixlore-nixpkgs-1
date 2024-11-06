@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: init at 1.57.2
-Date: Wed, 06 Nov 2024 02:04:56 +0000
-Message-ID: <350792.merged.1730858696@nixpkgs.nixlore.dev>
-In-Reply-To: <350792@nixpkgs.nixlore.dev>
-References: <350792@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hilbish
+Date: Wed, 06 Nov 2024 02:06:41 +0000
+Message-ID: <350813.closed.1730858801@nixpkgs.nixlore.dev>
+In-Reply-To: <350813@nixpkgs.nixlore.dev>
+References: <350813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350792
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350813
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8541b4db5adb9dd835ed5d0023dec229987b7391.
+Closed.

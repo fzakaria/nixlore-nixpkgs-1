@@ -1,31 +1,17 @@
-From: "RatCornu" <balthazar.patiachvili@crans.org>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/pingvin-share: update env variable name
-Date: Wed, 06 Nov 2024 23:32:32 +0000
-Message-ID: <354105.patch.ad6564b0c33f@nixpkgs.nixlore.dev>
-In-Reply-To: <354105@nixpkgs.nixlore.dev>
-References: <354105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antiprism: 0.30 -> 0.32
+Date: Wed, 06 Nov 2024 23:33:18 +0000
+Message-ID: <354091.c2461009306@nixpkgs.nixlore.dev>
+In-Reply-To: <354091@nixpkgs.nixlore.dev>
+References: <354091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354105/commits/ad6564b0c33fda65c92544f18e67e3c8da25147d
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354091#issuecomment-2461009306
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/pingvin-share.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Lgtm. Would have appreciated a comment on the non-blocking note at [#354091 (comment)](https://github.com/NixOS/nixpkgs/pull/354091#discussion_r1831764683), but it's fine 🙂 Happy to merge after CI turns green.
 
-diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
-index 2d637a82ba8e..6b2ddf4e9c02 100644
---- a/nixos/modules/services/web-apps/pingvin-share.nix
-+++ b/nixos/modules/services/web-apps/pingvin-share.nix
-@@ -145,7 +145,7 @@ in
-         PRISMA_QUERY_ENGINE_LIBRARY = "${pkgs.prisma-engines}/lib/libquery_engine.node";
-         PRISMA_INTROSPECTION_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/introspection-engine";
-         PRISMA_FMT_BINARY = "${pkgs.prisma-engines}/bin/prisma-fmt";
--        PORT = toString cfg.backend.port;
-+        BACKEND_PORT = toString cfg.backend.port;
-         DATABASE_URL = "file:${cfg.dataDir}/pingvin-share.db?connection_limit=1";
-         DATA_DIRECTORY = cfg.dataDir;
-       };
+I just kicked off a nixpkgs-review before I left for a bit, I wasn't ignoring it :P

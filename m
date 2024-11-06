@@ -1,10 +1,12 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sanjuuni: fix build with FFmpeg 7
-Date: Wed, 06 Nov 2024 21:44:03 +0000
-Message-ID: <354089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sanjuuni: fix build with FFmpeg 7
+Date: Wed, 06 Nov 2024 21:44:04 +0000
+Message-ID: <354089.patch.5244ebe6c86c@nixpkgs.nixlore.dev>
+In-Reply-To: <354089@nixpkgs.nixlore.dev>
+References: <354089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354089/commits/5244ebe6c86c8afd42abc9a3c0a4e09fadb75e4c
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,38 +27,24 @@ https://github.com/MCJack123/sanjuuni/issues/22#issuecomment-2198454686
 
 Breakage introduced in:
 https://github.com/NixOS/nixpkgs/pull/337855
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/sanjuuni/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354089
-base-commit: 5924f0ed791d4a7c3ecde85d6cebc8b757207a4c
+diff --git a/pkgs/by-name/sa/sanjuuni/package.nix b/pkgs/by-name/sa/sanjuuni/package.nix
+index f8577d3b8a15..71d96226cf07 100644
+--- a/pkgs/by-name/sa/sanjuuni/package.nix
++++ b/pkgs/by-name/sa/sanjuuni/package.nix
+@@ -31,6 +31,12 @@ stdenv.mkDerivation rec {
+     opencl-clhpp
+   ];
+ 
++  postPatch = ''
++    # TODO: Remove when https://github.com/MCJack123/sanjuuni/commit/778644b164c8877e56f9f5512480dde857133815 is released
++    substituteInPlace configure \
++      --replace-fail "swr_alloc_set_opts" "swr_alloc_set_opts2"
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 

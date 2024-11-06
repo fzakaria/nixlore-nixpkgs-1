@@ -1,17 +1,35 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.2 -> 0.6.3
-Date: Wed, 06 Nov 2024 13:56:17 +0000
-Message-ID: <354015.r2418346648@nixpkgs.nixlore.dev>
-In-Reply-To: <354015@nixpkgs.nixlore.dev>
-References: <354015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trueseeing: 2.2.2 -> 2.2.4, `with lib;` cleanup, RFC format
+Date: Wed, 06 Nov 2024 13:57:43 +0000
+Message-ID: <354019.c2459825598@nixpkgs.nixlore.dev>
+In-Reply-To: <354019@nixpkgs.nixlore.dev>
+References: <354019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354015#pullrequestreview-2418346648
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354019#issuecomment-2459825598
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354019`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- trueseeing
+- trueseeing.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- trueseeing
+- trueseeing.dist

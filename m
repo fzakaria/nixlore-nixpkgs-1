@@ -1,47 +1,39 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ytt: 0.50.0 -> 0.51.0
-Date: Wed, 06 Nov 2024 17:04:54 +0000
-Message-ID: <354055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ytt: 0.50.0 -> 0.51.0
+Date: Wed, 06 Nov 2024 17:04:55 +0000
+Message-ID: <354055.patch.a711606443a9@nixpkgs.nixlore.dev>
+In-Reply-To: <354055@nixpkgs.nixlore.dev>
+References: <354055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354055/commits/a711606443a94644fadbb999795182645c7cc36a
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/carvel-dev/ytt/compare/v0.50.0...v0.51.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ytt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354055
-base-commit: f51c81eb165370f6ae885513d8cf3fb9a553641b
+diff --git a/pkgs/development/tools/ytt/default.nix b/pkgs/development/tools/ytt/default.nix
+index a2de21fd7a2b..45a7b65e97d8 100644
+--- a/pkgs/development/tools/ytt/default.nix
++++ b/pkgs/development/tools/ytt/default.nix
+@@ -8,13 +8,13 @@
+ }:
+ buildGoModule rec {
+   pname = "ytt";
+-  version = "0.50.0";
++  version = "0.51.0";
+ 
+   src = fetchFromGitHub {
+     owner = "carvel-dev";
+     repo = "ytt";
+     rev = "v${version}";
+-    sha256 = "sha256-57SCBlA2IoBy0iygqunFPBS/nyLtl7e7GlA3vB+ED/4=";
++    sha256 = "sha256-7PN6ejI7Ov0O3oJW71P3s3RWeRrX6M4+GTqsVlr8+7w=";
+   };
+ 
+   vendorHash = null;

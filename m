@@ -1,40 +1,50 @@
 From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/keepassxc: work around OCR issues
-Date: Wed, 06 Nov 2024 01:08:30 +0000
-Message-ID: <353938.patch.852523aa47a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] keepassxc: prevent deadlock with just one core
+Date: Wed, 06 Nov 2024 01:08:31 +0000
+Message-ID: <353938.patch.c8c430ecf9cf@nixpkgs.nixlore.dev>
 In-Reply-To: <353938@nixpkgs.nixlore.dev>
 References: <353938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353938/commits/852523aa47a72a1c88f28d7779bdc898ddf9150f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353938/commits/c8c430ecf9cfbf868ddcadc5a74ed236ec82181b
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/288208, the OCR got worse and can't
-seem to be able to read the text from title bars 😭. Setting the background
-color to white fixes the problem.
+See https://github.com/keepassxreboot/keepassxc/issues/10391
 
-https://ice-wm.org/manual/icewm-11.html
-https://ice-wm.org/man/icewm-prefoverride
+An alternative would be to set
+
+    virtualisation.cores = 2;
+
+in the keepassxc nixos test.
 ---
- nixos/tests/keepassxc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/misc/keepassxc/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/tests/keepassxc.nix b/nixos/tests/keepassxc.nix
-index a4f452412cdf..70075ddab865 100644
---- a/nixos/tests/keepassxc.nix
-+++ b/nixos/tests/keepassxc.nix
-@@ -17,6 +17,11 @@ import ./make-test-python.nix ({ pkgs, ...} :
+diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
+index b5b246526063..e548e2ee6b7e 100644
+--- a/pkgs/applications/misc/keepassxc/default.nix
++++ b/pkgs/applications/misc/keepassxc/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , qttools
  
-     services.xserver.enable = true;
+@@ -61,6 +62,12 @@ stdenv.mkDerivation rec {
  
-+    # for better OCR
-+    environment.etc."icewm/prefoverride".text = ''
-+      ColorActiveTitleBar = "rgb:FF/FF/FF"
-+    '';
+   patches = [
+     ./darwin.patch
 +
-     # Regression test for https://github.com/NixOS/nixpkgs/issues/163482
-     qt = {
-       enable = true;
++    # https://github.com/keepassxreboot/keepassxc/issues/10391
++    (fetchpatch {
++      url = "https://github.com/keepassxreboot/keepassxc/commit/6a9ed210792ac60d9ed35cc702500e5ebbb95622.patch";
++      hash = "sha256-CyaVMfJ0O+5vgvmwI6rYbf0G7ryKFcLv3p4b/D6Pzw8=";
++    })
+   ];
+ 
+   cmakeFlags = [

@@ -1,23 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: init at 1.7.8
-Date: Tue, 05 Nov 2024 18:00:14 +0000
-Message-ID: <347630.rc1829793245@nixpkgs.nixlore.dev>
-In-Reply-To: <347630.patch.41e54e13accb@nixpkgs.nixlore.dev>
-References: <347630@nixpkgs.nixlore.dev> <347630.patch.41e54e13accb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] circt: fix build failure on darwin platform and refactor
+Date: Wed, 06 Nov 2024 00:32:35 +0000
+Message-ID: <348019.merged.1730853155@nixpkgs.nixlore.dev>
+In-Reply-To: <348019@nixpkgs.nixlore.dev>
+References: <348019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347630#discussion_r1829793245
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348019
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1202,7 +1204,9 @@ mapAliases {
->    vimHugeX = vim-full; # Added 2022-12-04
->    vim_configurable = vim-full; # Added 2022-12-04
->    vinagre = throw "'vinagre' has been removed as it has been archived upstream. Consider using 'gnome-connections' or 'remmina' instead"; # Added 2024-09-14
-> -  vinegar = throw "'vinegar' was removed due to being blocked by Roblox, rendering the package useless"; # Added 2024-08-23
-> +  virtmanager = throw "'virtmanager' has been renamed to/replaced by 'virt-manager'"; # Converted to throw 2023-09-10
-
-Why are these added? If it's because of the merge commit, please rebase instead.
+Merged into master as bab904fa6a7b7fa7967e90ec60de5a13a4153855.

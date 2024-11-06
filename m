@@ -1,33 +1,25 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvsp: init at 3.41.0
-Date: Wed, 06 Nov 2024 19:11:51 +0000
-Message-ID: <353536.rc1831578187@nixpkgs.nixlore.dev>
-In-Reply-To: <353536.rc1831448237@nixpkgs.nixlore.dev>
-References: <353536@nixpkgs.nixlore.dev> <353536.rc1831448237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: parameterize native compilation patch
+Date: Wed, 06 Nov 2024 19:23:40 +0000
+Message-ID: <353137.rc1831592988@nixpkgs.nixlore.dev>
+In-Reply-To: <353137.rc1828203534@nixpkgs.nixlore.dev>
+References: <353137@nixpkgs.nixlore.dev> <353137.rc1828203534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353536#discussion_r1831578187
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353137#discussion_r1831592988
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvsp/package.nix b/pkgs/by-name/op/openvsp/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +    pushd build
-> +    cmake $src/src/ -DVSP_LIBRARY_PATH=$PWD/../buildlibs -DCMAKE_BUILD_TYPE=Release -DVSP_CPACK_GEN=DEB
-> +    popd
-> +  '';
-> +
-> +  buildPhase = ''
-> +    pushd build
-> +    make -j$cores VERBOSE=1
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -4,8 +4,8 @@
+>  }:
+>  
+>  let
+> -  mkArgs = { pname, version, variant, patches ? _: [ ], rev, hash }: {
+> -    inherit pname version variant patches;
+> +  mkArgs = { pname, version, variant, templateNativeCompDriverOptionsPatch, patches ? _: [ ], rev, hash }: {
+> +    inherit pname version variant templateNativeCompDriverOptionsPatch patches;
 
-```
-       > configurePhase completed in 1 minutes 11 seconds
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-```
-
-automake really does not like openvsp
+Well, given that we are passing the same patch to the same version of both `emacs` and `emacs-macport`, now I think it is better to not moving the patch into `mkArgs` from `make-emacs.nix`.

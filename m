@@ -1,23 +1,22 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: update settings documentation
-Date: Wed, 06 Nov 2024 10:06:31 +0000
-Message-ID: <352989.rc1830721396@nixpkgs.nixlore.dev>
-In-Reply-To: <352989.rc1830503253@nixpkgs.nixlore.dev>
-References: <352989@nixpkgs.nixlore.dev> <352989.rc1830503253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sea-orm-cli: add NikaidouHaruki as a maintainer
+Date: Wed, 06 Nov 2024 10:09:05 +0000
+Message-ID: <352685.r2417778757@nixpkgs.nixlore.dev>
+In-Reply-To: <352685@nixpkgs.nixlore.dev>
+References: <352685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352989#discussion_r1830721396
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352685#pullrequestreview-2417778757
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-> @@ -36,7 +36,7 @@ in
->  
->        description = ''
->          Options passed to iwd.
-> -        See [here](https://iwd.wiki.kernel.org/networkconfigurationsettings) for supported options.
-> +        See `man iwd.config` for supported options.
+Changes requested.
 
-nice, thanks !
+The commit messages should be
+- maintainers: add NikaidouHaruki
+- sea-orm-cli: add NikaidouHaruki as a maintainer
+
+See more information, https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Thanks.

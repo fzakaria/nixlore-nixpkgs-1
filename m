@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.yt6801: init at 1.0.29
-Date: Wed, 06 Nov 2024 19:18:09 +0000
-Message-ID: <349513.r2418839406@nixpkgs.nixlore.dev>
-In-Reply-To: <349513@nixpkgs.nixlore.dev>
-References: <349513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.mozart-api: 3.4.1.8.8 -> 4.1.1.116.0
+Date: Wed, 06 Nov 2024 20:32:09 +0000
+Message-ID: <349417.merged.1730925129@nixpkgs.nixlore.dev>
+In-Reply-To: <349417@nixpkgs.nixlore.dev>
+References: <349417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349513#pullrequestreview-2418839406
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349417
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into home-assistant as .

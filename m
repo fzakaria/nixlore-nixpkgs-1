@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
-Date: Wed, 06 Nov 2024 19:35:33 +0000
-Message-ID: <352419.rc1831606699@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 19:39:12 +0000
+Message-ID: <352419.rc1831610822@nixpkgs.nixlore.dev>
 In-Reply-To: <352419.rc1831604404@nixpkgs.nixlore.dev>
 References: <352419@nixpkgs.nixlore.dev> <352419.rc1831604404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1831606699
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1831610822
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +`wrapQtAppsNoGuiHook` will not propagate any Qt components to reduce closure size for purely command-line applications.
 
-You could be using a cross‐platform library that abstracts over Qt entirely. (Admittedly less likely for a CLI app.)
+You'll still have qtbase in the closure.

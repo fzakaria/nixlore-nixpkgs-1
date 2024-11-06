@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AhuracMusic" <AhuracMusic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capstone: 5.0.1 -> 5.0.3
-Date: Tue, 05 Nov 2024 00:53:14 +0000
-Message-ID: <334145.c2456000183@nixpkgs.nixlore.dev>
-In-Reply-To: <334145@nixpkgs.nixlore.dev>
-References: <334145@nixpkgs.nixlore.dev>
+Subject: Re: pipewire-pulse gets killed whenever something tries to use it
+Date: Wed, 06 Nov 2024 17:04:40 +0000
+Message-ID: <334140.c2460325574@nixpkgs.nixlore.dev>
+In-Reply-To: <334140@nixpkgs.nixlore.dev>
+References: <334140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334145#issuecomment-2456000183
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334140#issuecomment-2460325574
+X-GitHub-Login: AhuracMusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, nixos x86_64. Built many packages, macos 12 x86_64 without failures too.
+Bumping this to share a fix. For some reason, enabling `rtkit` worked for me. You already had it enabled at the time so we still don't know why this happens.
+
+```nix
+{
+  security.rtkit.enable = true;
+}
+```

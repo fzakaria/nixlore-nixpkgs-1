@@ -1,15 +1,17 @@
-From: "fbettag" <fbettag@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jameica: add `arch64-darwin` support
-Date: Wed, 06 Nov 2024 18:23:17 +0000
-Message-ID: <352519.c2460481647@nixpkgs.nixlore.dev>
-In-Reply-To: <352519@nixpkgs.nixlore.dev>
-References: <352519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] factorio: Add rcon paremeters to NixOS module
+Date: Wed, 06 Nov 2024 18:46:40 +0000
+Message-ID: <352267.c2460525435@nixpkgs.nixlore.dev>
+In-Reply-To: <352267@nixpkgs.nixlore.dev>
+References: <352267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352519#issuecomment-2460481647
-X-GitHub-Login: fbettag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352267#issuecomment-2460525435
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks man!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/do-i-need-to-explicitly-signpost-my-pr-review-as-nonbinding/55613/1

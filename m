@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteo-qt: init at 3.4
-Date: Wed, 06 Nov 2024 02:43:53 +0000
-Message-ID: <343502.merged.1730861033@nixpkgs.nixlore.dev>
-In-Reply-To: <343502@nixpkgs.nixlore.dev>
-References: <343502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
+Date: Wed, 06 Nov 2024 10:11:01 +0000
+Message-ID: <343156.rc1830727914@nixpkgs.nixlore.dev>
+In-Reply-To: <343156.patch.10597023a8a7@nixpkgs.nixlore.dev>
+References: <343156@nixpkgs.nixlore.dev> <343156.patch.10597023a8a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343502
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343156#discussion_r1830727914
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a574d404d00cb287b480fe8792037212a849a64a.
+> diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  buildGoModule,
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  apple-sdk_15,
+
+```suggestion
+  darwin,
+```

@@ -1,17 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rbenv: 1.2.0 -> 1.3.0 and migrate to pkgs/by-name and format using nixfmt
-Date: Wed, 06 Nov 2024 17:19:10 +0000
-Message-ID: <353850.r2418976702@nixpkgs.nixlore.dev>
-In-Reply-To: <353850@nixpkgs.nixlore.dev>
-References: <353850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: fix build by pinning Go 1.22 for now
+Date: Wed, 06 Nov 2024 17:19:30 +0000
+Message-ID: <353895.c2460358060@nixpkgs.nixlore.dev>
+In-Reply-To: <353895@nixpkgs.nixlore.dev>
+References: <353895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353850#pullrequestreview-2418976702
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353895#issuecomment-2460358060
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~I've rebuilt ali and I see no issues with it and go 1.23~~
 
-Reviewed-by: fzakaria <fzakaria@users.noreply.github.com>
+Never mind, i see it's darwin only.

@@ -1,37 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/66] python312Packagse.aioskybell: disable failing tests
-Date: Wed, 06 Nov 2024 22:20:07 +0000
-Message-ID: <354094.patch.4d69655157fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/66] python312Packages.pytomorrowio: disable failing test
+Date: Wed, 06 Nov 2024 22:20:08 +0000
+Message-ID: <354094.patch.157d63ef922d@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/4d69655157fc559a9e1e125cf3896bb864220fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/157d63ef922d9fc3d040ce5ebf30f5046c74eae4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer aiohttp version (3.10.6+) removed an attribute on an object.
 ---
- pkgs/development/python-modules/aioskybell/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/pytomorrowio/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aioskybell/default.nix b/pkgs/development/python-modules/aioskybell/default.nix
-index 922d60f4c33c..d67a770f18fd 100644
---- a/pkgs/development/python-modules/aioskybell/default.nix
-+++ b/pkgs/development/python-modules/aioskybell/default.nix
-@@ -47,6 +47,13 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pytomorrowio/default.nix b/pkgs/development/python-modules/pytomorrowio/default.nix
+index b749a805eb27..2e3a5f4afbc3 100644
+--- a/pkgs/development/python-modules/pytomorrowio/default.nix
++++ b/pkgs/development/python-modules/pytomorrowio/default.nix
+@@ -29,6 +29,11 @@ buildPythonPackage rec {
      pytestCheckHook
    ];
  
 +  disabledTests = [
-+    # aiohttp compat issues
-+    "test_get_devices"
++    # aiohttp 3.10.6 compat
 +    "test_errors"
-+    "test_async_change_setting"
 +  ];
 +
-   pythonImportsCheck = [ "aioskybell" ];
+   pythonImportsCheck = [ "pytomorrowio" ];
  
-   meta = with lib; {
+   meta = {

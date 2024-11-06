@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Power Modes in Quick Settings not appear in latest build & consider updating to GNOME 46.5
-Date: Wed, 06 Nov 2024 04:10:30 +0000
-Message-ID: <347837.c2458688781@nixpkgs.nixlore.dev>
-In-Reply-To: <347837@nixpkgs.nixlore.dev>
-References: <347837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Wed, 06 Nov 2024 08:18:08 +0000
+Message-ID: <348025.rc1830564038@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.patch.c2d89a15ae88@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.patch.c2d89a15ae88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347837#issuecomment-2458688781
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1830564038
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -16,20 +22,65 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    doInstallCheck = true;
+>  
+>    # ...
+>  })
+>  ```
+>  
+> -Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+> +:::
 
-https://discourse.nixos.org/t/gnome-47-scaling-problems-in-768p-screen-power-mode-in-quick-settings-problems/55584/1
+Just a question: What is the purpose of this?

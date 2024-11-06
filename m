@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud*: build from source
-Date: Wed, 06 Nov 2024 18:01:15 +0000
-Message-ID: <354035.c2460439815@nixpkgs.nixlore.dev>
-In-Reply-To: <354035@nixpkgs.nixlore.dev>
-References: <354035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-llvm-cov: fix build, 0.6.12 -> 0.6.14
+Date: Wed, 06 Nov 2024 18:07:16 +0000
+Message-ID: <353741.r2419079734@nixpkgs.nixlore.dev>
+In-Reply-To: <353741@nixpkgs.nixlore.dev>
+References: <353741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354035#issuecomment-2460439815
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353741#pullrequestreview-2419079734
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's likely #353709
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

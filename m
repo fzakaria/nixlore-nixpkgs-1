@@ -1,63 +1,63 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] biome: migrate to new apple sdk structure
-Date: Wed, 06 Nov 2024 22:43:44 +0000
-Message-ID: <354097.patch.b1840e418cd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] buckle: migrate to new apple sdk structure
+Date: Wed, 06 Nov 2024 22:43:45 +0000
+Message-ID: <354097.patch.988bb62ec6aa@nixpkgs.nixlore.dev>
 In-Reply-To: <354097@nixpkgs.nixlore.dev>
 References: <354097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097/commits/b1840e418cd373e470552419e17fb027ae416f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097/commits/988bb62ec6aa710265581772b83acceb681d90e0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/biome/package.nix | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ pkgs/by-name/bu/buckle/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index 6fe531b2df0d..993e087d6dec 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -6,8 +6,6 @@
-   libgit2,
-   rust-jemalloc-sys,
-   zlib,
+diff --git a/pkgs/by-name/bu/buckle/package.nix b/pkgs/by-name/bu/buckle/package.nix
+index 51c5e1486d54..a4b96ce46927 100644
+--- a/pkgs/by-name/bu/buckle/package.nix
++++ b/pkgs/by-name/bu/buckle/package.nix
+@@ -1,9 +1,7 @@
+ {
+   lib,
 -  stdenv,
+   fetchFromGitHub,
+   rustPlatform,
 -  darwin,
-   git,
  }:
+ 
  rustPlatform.buildRustPackage rec {
-@@ -23,24 +21,16 @@ rustPlatform.buildRustPackage rec {
+@@ -18,18 +16,13 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-eWhcDzw+6I5N0dse5avwhcQ/y6YZ6b3QKyBwWBrA/xo=";
+   };
  
-   cargoHash = "sha256-4vITbsXfgNFoeWMHz7a9Rk7FrsEZRe75nHiyHSMujEQ=";
- 
--  nativeBuildInputs = [
--    pkg-config
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
+-    darwin.apple_sdk.frameworks.SystemConfiguration
 -  ];
 -
--  buildInputs =
--    [
--      libgit2
--      rust-jemalloc-sys
--      zlib
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk.frameworks.Security
--    ];
-+  nativeBuildInputs = [ pkg-config ];
- 
--  nativeCheckInputs = [
--    git
-+  buildInputs = [
-+    libgit2
-+    rust-jemalloc-sys
-+    zlib
+   checkFlags = [
+     # Both tests access the network.
+     "--skip=test_buck2_latest"
+     "--skip=test_buck2_specific_version"
    ];
  
-+  nativeCheckInputs = [ git ];
-+
-   cargoBuildFlags = [ "-p=biome_cli" ];
-   cargoTestFlags =
-     cargoBuildFlags
+-  meta = with lib; {
++  meta = {
+     description = "Buck2 launcher";
+     longDescription = ''
+       Buckle is a launcher for [Buck2](https://buck2.build). It manages
+@@ -39,8 +32,8 @@ rustPlatform.buildRustPackage rec {
+       enforcing the prelude is upgraded in sync.
+     '';
+     homepage = "https://github.com/benbrittain/buckle";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ cbarrete ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ cbarrete ];
+     mainProgram = "buckle";
+   };
+ }

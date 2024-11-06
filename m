@@ -1,27 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.9.0 -> 1.9.1, build from source
-Date: Wed, 06 Nov 2024 12:38:35 +0000
-Message-ID: <352329.rc1830952043@nixpkgs.nixlore.dev>
-In-Reply-To: <352329.patch.973542f89a32@nixpkgs.nixlore.dev>
-References: <352329@nixpkgs.nixlore.dev> <352329.patch.973542f89a32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.docstring-parser: 0.15 -> 0.16
+Date: Wed, 06 Nov 2024 13:55:54 +0000
+Message-ID: <352217.rc1831062318@nixpkgs.nixlore.dev>
+In-Reply-To: <352217.patch.6eda86c02fa7@nixpkgs.nixlore.dev>
+References: <352217@nixpkgs.nixlore.dev> <352217.patch.6eda86c02fa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352329#discussion_r1830952043
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352217#discussion_r1831062318
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firecracker/package.nix b/pkgs/by-name/fi/firecracker/package.nix
-> @@ -1,59 +1,63 @@
+> diff --git a/pkgs/development/python-modules/docstring-parser/default.nix b/pkgs/development/python-modules/docstring-parser/default.nix
+> @@ -9,21 +9,21 @@
 > [...]
->    installPhase = ''
->      mkdir -p $out/bin
-> -    install -D firecracker $out/bin/firecracker
-> -    install -D jailer      $out/bin/jailer
-> +    releaseDir="build/cargo_target/${stdenv.hostPlatform.rust.rustcTarget}/release"
-> +    for bin in $(find $releaseDir -maxdepth 1 -type f -executable); do
-> +      install -Dm555 -t $out/bin $bin
-> +    done
+> +    hash = "sha256-xwV+mgCOC/MyCqGELkJVqQ3p2g2yw/Ieomc7k0HMXms=";
+>    };
+>  
+> -  nativeBuildInputs = [ poetry-core ];
+> +  build-system = [ poetry-core ];
+>  
+> -  nativeCheckInputs = [ pytestCheckHook ];
+> +  dependencies = [ pytestCheckHook ];
 
-runHook preInstall, runHook postInstall
+```suggestion
+  nativeCheckInputs = [ pytestCheckHook ];
+```

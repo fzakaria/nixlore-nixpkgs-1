@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] .github/labeler.yml: add automatic labeling for more topics
-Date: Wed, 06 Nov 2024 18:50:52 +0000
-Message-ID: <354060.r2419161875@nixpkgs.nixlore.dev>
-In-Reply-To: <354060@nixpkgs.nixlore.dev>
-References: <354060@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 18:58:30 +0000
+Message-ID: <354060.rc1831560961@nixpkgs.nixlore.dev>
+In-Reply-To: <354060.rc1831455386@nixpkgs.nixlore.dev>
+References: <354060@nixpkgs.nixlore.dev> <354060.rc1831455386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354060#pullrequestreview-2419161875
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354060#discussion_r1831560961
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/labeler.yml b/.github/labeler.yml
+> @@ -118,6 +185,25 @@
+> [...]
+>          - pkgs/top-level/release-haskell.nix
+>  
+> +"6.topic: java":
+> +  - any:
+> +    - changed-files:
+> +      - any-glob-to-any-file:
+> +        - nixos/modules/programs/java.nix
+> +        - pkgs/development/compilers/openjdk/**/*
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Added them :)

@@ -1,15 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/amdvlk: don't set "amdgpu" xserver driver
-Date: Wed, 06 Nov 2024 11:06:56 +0000
-Message-ID: <353992.merged.1730891216@nixpkgs.nixlore.dev>
-In-Reply-To: <353992@nixpkgs.nixlore.dev>
-References: <353992@nixpkgs.nixlore.dev>
+Subject: Package request: juicefs
+Date: Wed, 06 Nov 2024 11:07:41 +0000
+Message-ID: <353994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353992
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353994
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as c128e44a249d6180740d0a979b6480d5b795c013.
+**Project description**
+
+ JuiceFS is a distributed POSIX file system built on top of Redis and S3. 
+
+**Metadata**
+
+* homepage URL: https://juicefs.com/
+* source URL: https://github.com/juicedata/juicefs
+* license: Apache-2.0 license 
+* platforms: windows, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/353994

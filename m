@@ -1,17 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ventoy error
-Date: Wed, 06 Nov 2024 13:50:17 +0000
-Message-ID: <354020.c2459807425@nixpkgs.nixlore.dev>
-In-Reply-To: <354020@nixpkgs.nixlore.dev>
-References: <354020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.playwrightcapture: 1.26.3 -> 1.27.0, python312Packages.lacuscore: 1.11.3 -> 1.12.0
+Date: Wed, 06 Nov 2024 13:50:51 +0000
+Message-ID: <353963.rc1831054838@nixpkgs.nixlore.dev>
+In-Reply-To: <353963.patch.8f3dad550fd1@nixpkgs.nixlore.dev>
+References: <353963@nixpkgs.nixlore.dev> <353963.patch.8f3dad550fd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354020#issuecomment-2459807425
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353963#discussion_r1831054838
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping maintainer @AndersonTorres
+> diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
+> @@ -17,7 +17,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "lacuscore";
+> -  version = "1.11.3";
+> +  version = "1.12.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.8";
 
-Please post the output of `journalctl -b -e` as a [gist](https://gist.github.com/).
+```suggestion
+  disabled = pythonOlder "3.9";
+```

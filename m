@@ -1,15 +1,46 @@
-From: "9p4" <9p4@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Wed, 06 Nov 2024 04:14:28 +0000
-Message-ID: <347222.c2458691878@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 11:02:35 +0000
+Message-ID: <347222.c2459446857@nixpkgs.nixlore.dev>
 In-Reply-To: <347222@nixpkgs.nixlore.dev>
 References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2458691878
-X-GitHub-Login: 9p4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2459446857
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you need at least 16gb of free memory to build this, at least in my experience.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347222`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zen-browser-unwrapped
+
+looks like it failed cloning zen-components
+```bash
+Cloning into '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components'...
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: clone of 'https://github.com/zen-browser/components' into submodule path '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components' failed
+Failed to clone 'src/browser/base/content/zen-components'. Retry scheduled
+Cloning into '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components'...
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: clone of 'https://github.com/zen-browser/components' into submodule path '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components' failed
+Failed to clone 'src/browser/base/content/zen-components' a second time, aborting
+Cloning into '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components'...
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: clone of 'https://github.com/zen-browser/components' into submodule path '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components' failed
+Failed to clone 'src/browser/base/content/zen-components'. Retry scheduled
+Cloning into '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components'...
+fatal: could not read Username for 'https://github.com': No such device or address
+fatal: clone of 'https://github.com/zen-browser/components' into submodule path '/nix/store/j854as0b7sclw1i9p3y8kxcac6x4apqv-source/src/browser/base/content/zen-components' failed
+Failed to clone 'src/browser/base/content/zen-components' a second time, aborting
+```

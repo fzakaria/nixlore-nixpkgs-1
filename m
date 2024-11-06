@@ -1,93 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plotnine: 0.14.0 -> 0.14.1
-Date: Wed, 06 Nov 2024 07:51:37 +0000
-Message-ID: <350932.c2458924313@nixpkgs.nixlore.dev>
-In-Reply-To: <350932@nixpkgs.nixlore.dev>
-References: <350932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: init at 0.9.0, add module
+Date: Wed, 06 Nov 2024 08:13:13 +0000
+Message-ID: <350730.rc1830557869@nixpkgs.nixlore.dev>
+In-Reply-To: <350730.patch.1cf796812aaa@nixpkgs.nixlore.dev>
+References: <350730@nixpkgs.nixlore.dev> <350730.patch.1cf796812aaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350932#issuecomment-2458924313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350730#discussion_r1830557869
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/whoogle-search.nix b/nixos/modules/services/networking/whoogle-search.nix
+> @@ -0,0 +1,79 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 350932`
-
----
-### `x86_64-linux`
-
-  :x: 10 packages failed to build:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-
----
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :x: 8 packages failed to build:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :x: 8 packages failed to build:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+```suggestion
+```
+Inherit specific lib functions or add `lib.` below.

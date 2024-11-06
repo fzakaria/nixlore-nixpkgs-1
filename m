@@ -1,17 +1,23 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: 2.4.1 -> 2.5.3
-Date: Wed, 06 Nov 2024 15:48:57 +0000
-Message-ID: <351673.r2418717856@nixpkgs.nixlore.dev>
-In-Reply-To: <351673@nixpkgs.nixlore.dev>
-References: <351673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
+Date: Wed, 06 Nov 2024 16:43:00 +0000
+Message-ID: <351678.r2418890219@nixpkgs.nixlore.dev>
+In-Reply-To: <351678@nixpkgs.nixlore.dev>
+References: <351678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351673#pullrequestreview-2418717856
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#pullrequestreview-2418890219
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
+looks good to me! I am running this PR in my homelab with nginx, replacing acme and acme-dns
+
+I really like the temporarilyOpenFirewall option!
+
+Agnos really seems to work well with the systemd timer trigger. I had such a hack going for temporarily running acme-dns (which expects to run indefinitely)
+
+Reviewed-by: evanrichter <evanrichter@users.noreply.github.com>

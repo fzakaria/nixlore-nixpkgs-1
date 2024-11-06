@@ -1,47 +1,167 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quickder: fix build
-Date: Wed, 06 Nov 2024 00:28:35 +0000
-Message-ID: <353936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quickder: move to pkgs/by-name, reformat
+Date: Wed, 06 Nov 2024 00:28:36 +0000
+Message-ID: <353936.patch.fe5219cf42fd@nixpkgs.nixlore.dev>
+In-Reply-To: <353936@nixpkgs.nixlore.dev>
+References: <353936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353936/commits/fe5219cf42fdd3814cb3311a3e997aa42c48fbf1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qu/quickder/package.nix          | 61 +++++++++++++++++++
+ .../libraries/quickder/default.nix            | 59 ------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 61 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/qu/quickder/package.nix
+ delete mode 100644 pkgs/development/libraries/quickder/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353936
-base-commit: 3f1ae27cc56a7535a494dbd47ef97e4fb3102762
+diff --git a/pkgs/by-name/qu/quickder/package.nix b/pkgs/by-name/qu/quickder/package.nix
+new file mode 100644
+index 000000000000..4e66ebf5f360
+--- /dev/null
++++ b/pkgs/by-name/qu/quickder/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  python3,
++  cmake,
++  doxygen,
++  graphviz,
++  quickmem,
++  arpa2common,
++  arpa2cm,
++  ensureNewerSourcesForZipFilesHook,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "quickder";
++  version = "1.7.1";
++
++  src = fetchFromGitLab {
++    owner = "arpa2";
++    repo = "quick-der";
++    rev = "v${version}";
++    hash = "sha256-f+ph5PL+uWRkswpOLDwZFWjh938wxoJ6xocJZ2WZLEk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    graphviz
++    ensureNewerSourcesForZipFilesHook
++  ];
++
++  buildInputs = [
++    arpa2cm
++    arpa2common
++    (python3.withPackages (
++      ps: with ps; [
++        asn1ate
++        colored
++        pyparsing
++        setuptools
++        six
++      ]
++    ))
++    quickmem
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py --replace 'pyparsing==' 'pyparsing>='
++  '';
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Quick (and Easy) DER, a Library for parsing ASN.1";
++    homepage = "https://gitlab.com/arpa2/quick-der/";
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ leenaars ];
++  };
++}
+diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
+deleted file mode 100644
+index c3de38398084..000000000000
+--- a/pkgs/development/libraries/quickder/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, python3
+-, cmake
+-, doxygen
+-, graphviz
+-, quickmem
+-, arpa2common
+-, arpa2cm
+-, ensureNewerSourcesForZipFilesHook
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "quickder";
+-  version = "1.7.1";
+-
+-  src = fetchFromGitLab {
+-    owner = "arpa2";
+-    repo = "quick-der";
+-    rev = "v${version}";
+-    hash = "sha256-f+ph5PL+uWRkswpOLDwZFWjh938wxoJ6xocJZ2WZLEk=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    doxygen
+-    graphviz
+-    ensureNewerSourcesForZipFilesHook
+-  ];
+-
+-  buildInputs = [
+-    arpa2cm
+-    arpa2common
+-    (python3.withPackages (ps: with ps; [
+-      asn1ate
+-      colored
+-      pyparsing
+-      setuptools
+-      six
+-    ]))
+-    quickmem
+-  ];
+-
+-
+-  postPatch = ''
+-    substituteInPlace setup.py --replace 'pyparsing==' 'pyparsing>='
+-  '';
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    description = "Quick (and Easy) DER, a Library for parsing ASN.1";
+-    homepage = "https://gitlab.com/arpa2/quick-der/";
+-    license = licenses.bsd2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ leenaars ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8cc0cbc90f96..945ab085d9c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22489,8 +22489,6 @@ with pkgs;
+ 
+   quesoglc = callPackage ../development/libraries/quesoglc { };
+ 
+-  quickder = callPackage ../development/libraries/quickder { };
+-
+   quickmem = callPackage ../development/libraries/quickmem { };
+ 
+   quicksynergy = callPackage ../applications/misc/quicksynergy { };

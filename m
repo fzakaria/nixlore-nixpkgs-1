@@ -1,27 +1,26 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.temporalio: init at 1.11.0
-Date: Wed, 06 Nov 2024 11:47:44 +0000
-Message-ID: <353720.rc1830883826@nixpkgs.nixlore.dev>
-In-Reply-To: <353720.rc1830771829@nixpkgs.nixlore.dev>
-References: <353720@nixpkgs.nixlore.dev> <353720.rc1830771829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rbenv: 1.2.0 -> 1.3.0 and migrate to pkgs/by-name and format using nixfmt
+Date: Wed, 06 Nov 2024 11:55:00 +0000
+Message-ID: <353850.rc1830893036@nixpkgs.nixlore.dev>
+In-Reply-To: <353850.rc1830157995@nixpkgs.nixlore.dev>
+References: <353850@nixpkgs.nixlore.dev> <353850.rc1830157995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353720#discussion_r1830883826
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353850#discussion_r1830893036
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    owner = "temporalio";
-> +    repo = "sdk-python";
-> +    rev = "1.8.0";
-> +    hash = "sha256-xJIb+U3hV6DDvfbfY20U/4rE2z0XzaESkehtcvG6m50=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+> diff --git a/pkgs/by-name/rb/rbenv/package.nix b/pkgs/by-name/rb/rbenv/package.nix
+> @@ -24,19 +29,20 @@ stdenv.mkDerivation rec {
+>      mv libexec $out
+>      ln -s $out/libexec/rbenv $out/bin/rbenv
+>  
+> -    installShellCompletion completions/rbenv.{bash,zsh}
+> +    installShellCompletion --zsh completions/_rbenv
+> +    installShellCompletion --bash completions/rbenv.bash
 
-I figured out what was missing for this, thank you for the review.
+This change is about 2 things, @fzakaria:
+* Upstream renamed `completions/rbenv.zsh` to `completions/_rbenv`
+* I felt adding the `--zsh` and `--bash` option would convey more explicitly which type of shell completion is installed.

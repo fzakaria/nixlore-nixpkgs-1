@@ -1,15 +1,15 @@
-From: "aorith" <aorith@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: silverbullet crashes after restarting the service
-Date: Wed, 06 Nov 2024 19:44:18 +0000
-Message-ID: <354003.c2460633405@nixpkgs.nixlore.dev>
-In-Reply-To: <354003@nixpkgs.nixlore.dev>
-References: <354003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: remove openvdb override
+Date: Wed, 06 Nov 2024 19:48:07 +0000
+Message-ID: <354038.merged.1730922487@nixpkgs.nixlore.dev>
+In-Reply-To: <354038@nixpkgs.nixlore.dev>
+References: <354038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354003#issuecomment-2460633405
-X-GitHub-Login: aorith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354038
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream already supports deno2 on their "edge" version so it's a matter of time until they release the next version :)
+Merged into master as 3c5393024b6bb25ffe610901d892d2e189f24eb7.

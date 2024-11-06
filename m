@@ -1,55 +1,170 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "Bu Kun" <65808665+pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wpsoffice-365: init at 12.8.2.18605
-Date: Wed, 06 Nov 2024 10:18:58 +0000
-Message-ID: <353985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wpsoffice-cn: 11.1.0.11723 -> 12.1.0.17900
+Date: Wed, 06 Nov 2024 10:18:59 +0000
+Message-ID: <353985.patch.0372d2542e2f@nixpkgs.nixlore.dev>
+In-Reply-To: <353985@nixpkgs.nixlore.dev>
+References: <353985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353985/commits/0372d2542e2f0bbf29a737e2622ec5166a3a3220
 X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce `wpsoffice-365`, another WPS Office variant. It includes a bunch of features that has not included in wpsoffice{-cn}.
-Website: [365.wps.cn/home](https://365.wps.cn/home)
-
-This is a replacement for #329296 as origin PR is now able to be merged into main package, with only minor changes.
-Currently, this PR depends on #353978. Will do rebase after prior one is merged.
-
-### Screenshots
-![图片](https://github.com/user-attachments/assets/80d525f5-1ba0-4df0-beab-04f55d0e409e)
-![图片](https://github.com/user-attachments/assets/7db4c41e-4cd5-4ab7-812c-56ae3239da0c)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/office/wpsoffice/default.nix | 92 +++++++++++++------
+ 1 file changed, 65 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353985
-base-commit: 2a64cf0eac17430e4d4622679c70c9c1bc4215ff
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+index 81d6e299bb6b..f99e4ca92d87 100644
+--- a/pkgs/applications/office/wpsoffice/default.nix
++++ b/pkgs/applications/office/wpsoffice/default.nix
+@@ -1,37 +1,48 @@
+-{ lib
+-, stdenv
+-, dpkg
+-, autoPatchelfHook
+-, alsa-lib
+-, at-spi2-core
+-, libtool
+-, libxkbcommon
+-, nspr
+-, mesa
+-, libtiff
+-, udev
+-, gtk3
+-, qtbase
+-, xorg
+-, cups
+-, pango
+-, runCommandLocal
+-, curl
+-, coreutils
+-, cacert
+-, libjpeg
+-, useChineseVersion ? false
++{ lib,
++  stdenv,
++  dpkg,
++  autoPatchelfHook,
++  alsa-lib,
++  at-spi2-core,
++  libtool,
++  libxkbcommon,
++  nspr,
++  mesa,
++  libtiff,
++  udev,
++  gtk3,
++  libsForQt5,
++  xorg,
++  cups,
++  pango,
++  libjpeg,
++  gtk2,
++  gdk-pixbuf,
++  libpulseaudio,
++  libbsd,
++  libusb1,
++  libmysqlclient,
++  llvmPackages,
++  dbus,
++  gcc-unwrapped,
++  freetype,
++  curl,
++  makeWrapper,
++  runCommandLocal,
++  cacert,
++  coreutils,
++  useChineseVersion ? false
+ }:
+ let
+-  pkgVersion = "11.1.0.11723";
++  pkgVersion = "12.1.0.17900";
+   url =
+     if useChineseVersion then
+-      "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2019/${lib.last (lib.splitVersion pkgVersion)}/wps-office_${pkgVersion}_amd64.deb"
++      "https://wps-linux-personal.wpscdn.cn/wps/download/ep/Linux2023/${lib.last (lib.splitVersion pkgVersion)}/wps-office_${pkgVersion}_amd64.deb"
+     else
+       "https://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/${lib.last (lib.splitVersion pkgVersion)}/wps-office_${pkgVersion}.XA_amd64.deb";
+   hash =
+     if useChineseVersion then
+-      "sha256-vpXK8YyjqhFdmtajO6ZotYACpe5thMct9hwUT3advUM="
++      "sha256-i2EVCmDLE2gx7l2aAo+fW8onP/z+xlPIbQYwKhQ46+o="
+     else
+       "sha256-o8njvwE/UsQpPuLyChxGAZ4euvwfuaHxs5pfUvcM7kI=";
+   uri = builtins.replaceStrings [ "https://wps-linux-personal.wpscdn.cn" ] [ "" ] url;
+@@ -67,6 +78,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     dpkg
+     autoPatchelfHook
++    makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -80,10 +92,21 @@ stdenv.mkDerivation rec {
+     libtiff
+     udev
+     gtk3
+-    qtbase
++    libsForQt5.qt5.qtbase
+     xorg.libXdamage
+     xorg.libXtst
+     xorg.libXv
++    gtk2
++    gdk-pixbuf
++    libpulseaudio
++    xorg.libXScrnSaver
++    xorg.libXxf86vm
++    libbsd
++    libusb1
++    libmysqlclient
++    llvmPackages.openmp
++    dbus
++    libsForQt5.fcitx5-qt
+   ];
+ 
+   dontWrapQtApps = true;
+@@ -91,6 +114,8 @@ stdenv.mkDerivation rec {
+   runtimeDependencies = map lib.getLib [
+     cups
+     pango
++    freetype
++    gcc-unwrapped.lib
+   ];
+ 
+   autoPatchelfIgnoreMissingDeps = [
+@@ -100,6 +125,12 @@ stdenv.mkDerivation rec {
+     "libQtCore.so.4"
+     "libQtNetwork.so.4"
+     "libQtXml.so.4"
++    # file manager integration. Not needed
++    "libnautilus-extension.so.1"
++    "libcaja-extension.so.1"
++    "libpeony.so.3"
++    # libuof.so is a exclusive library in WPS. No need to repatch it
++    "libuof.so"
+   ];
+ 
+   installPhase = ''
+@@ -116,12 +147,19 @@ stdenv.mkDerivation rec {
+       substituteInPlace $i \
+         --replace /usr/bin $out/bin
+     done
++    # need system freetype and gcc lib to run properly
++    for i in wps wpp et wpspdf wpsoffice; do
++      wrapProgram $out/opt/kingsoft/wps-office/office6/$i \
++        --set LD_PRELOAD "${freetype}/lib/libfreetype.so" \
++        --set LD_LIBRARY_PATH "${lib.makeLibraryPath [ gcc-unwrapped.lib ]}"
++    done
+     runHook postInstall
+   '';
+ 
+   preFixup = ''
+     # The following libraries need libtiff.so.5, but nixpkgs provides libtiff.so.6
+     patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/kingsoft/wps-office/office6/{libpdfmain.so,libqpdfpaint.so,qt/plugins/imageformats/libqtiff.so,addons/pdfbatchcompression/libpdfbatchcompressionapp.so}
++    patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/kingsoft/wps-office/office6/addons/ksplitmerge/libksplitmergeapp.so
+     patchelf --add-needed libtiff.so $out/opt/kingsoft/wps-office/office6/libwpsmain.so
+     # Fix: Wrong JPEG library version: library is 62, caller expects 80
+     patchelf --add-needed libjpeg.so $out/opt/kingsoft/wps-office/office6/libwpsmain.so

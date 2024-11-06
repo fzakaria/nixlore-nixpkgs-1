@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 06 Nov 2024 09:51:56 +0000
-Message-ID: <348025.r2417522492@nixpkgs.nixlore.dev>
-In-Reply-To: <348025@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/image/repart: unsafeDiscardReferences.out = true
+Date: Wed, 06 Nov 2024 12:12:20 +0000
+Message-ID: <347702.r2418107722@nixpkgs.nixlore.dev>
+In-Reply-To: <347702@nixpkgs.nixlore.dev>
+References: <347702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#pullrequestreview-2417522492
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347702#pullrequestreview-2418107722
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While going through I noticed that this is still sort of WIP? Anyway here are my comments. The general structure looks great, only the comparison table could use some rephrasing.
+Approved.
+
+Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>

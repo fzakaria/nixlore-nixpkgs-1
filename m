@@ -1,27 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recordbox: init at 0.8.3
-Date: Wed, 06 Nov 2024 13:37:31 +0000
-Message-ID: <353909.rc1831033828@nixpkgs.nixlore.dev>
-In-Reply-To: <353909.rc1831026208@nixpkgs.nixlore.dev>
-References: <353909@nixpkgs.nixlore.dev> <353909.rc1831026208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 2.0.3 -> 2.0.4
+Date: Wed, 06 Nov 2024 13:38:28 +0000
+Message-ID: <354022.c2459778849@nixpkgs.nixlore.dev>
+In-Reply-To: <354022@nixpkgs.nixlore.dev>
+References: <354022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353909#discussion_r1831033828
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354022#issuecomment-2459778849
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recordbox/package.nix b/pkgs/by-name/re/recordbox/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +
-> +    substituteInPlace data/meson.build \
-> +      --replace-fail "['validate', appstream_file]" "['validate-relax', '--nonet', appstream_file]"
-> +  '';
-> +
-> +  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
+## `nixpkgs-review` result
 
-Yes but having a patch looking like that is just stupid. What we have here should be considered as an unavoidable situation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354022`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bloop

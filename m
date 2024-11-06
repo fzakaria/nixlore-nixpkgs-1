@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mitogen: 0.3.15 -> 0.3.16
-Date: Wed, 06 Nov 2024 07:36:09 +0000
-Message-ID: <353965.c2458901778@nixpkgs.nixlore.dev>
-In-Reply-To: <353965@nixpkgs.nixlore.dev>
-References: <353965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tokenizers: 0.20.2 -> 0.20.3
+Date: Wed, 06 Nov 2024 07:40:58 +0000
+Message-ID: <353874.merged.1730878858@nixpkgs.nixlore.dev>
+In-Reply-To: <353874@nixpkgs.nixlore.dev>
+References: <353874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353965#issuecomment-2458901778
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353874
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353965`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.mitogen
-- python311Packages.mitogen.dist
-- python312Packages.mitogen
-- python312Packages.mitogen.dist
+Merged into master as c14df256e1206fee8b48da45613a713fa55487b1.

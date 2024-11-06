@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/network-interfaces-scripted:_fix_shellche?= =?utf-8?q?ck_findings_with_enabl=E2=80=A6?=
-Date: Tue, 05 Nov 2024 21:39:51 +0000
-Message-ID: <348564.c2458201286@nixpkgs.nixlore.dev>
-In-Reply-To: <348564@nixpkgs.nixlore.dev>
-References: <348564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swapspace: init module
+Date: Wed, 06 Nov 2024 15:52:03 +0000
+Message-ID: <348588.r2418725786@nixpkgs.nixlore.dev>
+In-Reply-To: <348588@nixpkgs.nixlore.dev>
+References: <348588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348564#issuecomment-2458201286
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348588#pullrequestreview-2418725786
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are we going with this or #349573?
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

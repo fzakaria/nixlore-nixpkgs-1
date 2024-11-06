@@ -1,28 +1,28 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wrapland: init at 0.602.0
-Date: Wed, 06 Nov 2024 12:47:27 +0000
-Message-ID: <354009.patch.511b8f492085@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] como: init at 0.3.0
+Date: Wed, 06 Nov 2024 12:47:28 +0000
+Message-ID: <354009.patch.e31dab2755a1@nixpkgs.nixlore.dev>
 In-Reply-To: <354009@nixpkgs.nixlore.dev>
 References: <354009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354009/commits/511b8f492085f5b88744371a3f4df1349a785652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354009/commits/e31dab2755a1d0550ccd102f25400c9624b5cb34
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wr/wrapland/package.nix | 48 ++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/wr/wrapland/package.nix
+ pkgs/by-name/co/como/package.nix | 108 +++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/co/como/package.nix
 
-diff --git a/pkgs/by-name/wr/wrapland/package.nix b/pkgs/by-name/wr/wrapland/package.nix
+diff --git a/pkgs/by-name/co/como/package.nix b/pkgs/by-name/co/como/package.nix
 new file mode 100644
-index 000000000000..045e00a01520
+index 000000000000..92e348015be3
 --- /dev/null
-+++ b/pkgs/by-name/wr/wrapland/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/co/como/package.nix
+@@ -0,0 +1,108 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,43 +30,103 @@ index 000000000000..045e00a01520
 +  cmake,
 +  ninja,
 +  pkg-config,
-+  wayland-scanner,
++  python3,
 +  kdePackages,
 +
++  libepoxy,
++  libinput,
 +  wayland,
++  pixman,
++  wlroots,
++  freetype,
++  fontconfig,
++  wrapland,
++  xwayland,
 +  microsoft-gsl,
++  libdrm,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "wrapland";
-+  version = "0.602.0";
++  pname = "como";
++  version = "0.3.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "winft";
-+    repo = "wrapland";
++    repo = "como";
 +    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-1e756nGuUwq96WCLHS/BB/dG2cYcFjpEOWKmSw1PAPk=";
++    hash = "sha256-cXCGlrxnJgblDZRfUGIbBHQ1H9L1DYlVypCX7mb76TY=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    ninja
 +    pkg-config
-+    wayland-scanner
++    python3
 +    kdePackages.extra-cmake-modules
 +    kdePackages.wrapQtAppsHook
 +  ];
 +
 +  buildInputs = with kdePackages; [
++    # Core
++    kauth
++    kcolorscheme
++    kconfig
++    kcoreaddons
++    kcrash
++    kglobalaccel
++    ki18n
++    kidletime
++    knotifications
++    kpackage
++    ksvg
++    kwidgetsaddons
++    kwindowsystem
++
++    # Config modules
++    kcmutils
++    knewstuff
++    kservice
++    kxmlgui
++
++    # Wayland binary
++    kdbusaddons
++
++    # Optional
++    kdoctools
++
++    kirigami
++    kdecoration
++    kscreenlocker
++    breeze
++
++    qt5compat
 +    qtbase
-+    wayland-protocols
++    qttools
++
++    libepoxy
++    libinput
 +    wayland
++    pixman
++    wlroots
++    freetype
++    fontconfig
++    wrapland
++    xwayland
++    # qaccessibilityclient
 +    microsoft-gsl
++    libdrm
 +  ];
 +
++  preConfigure = ''
++    patchShebangs .
++  '';
++
++  # It wants <drm_fourcc.h> and not <libdrm/drm_fourcc.h>
++  env.NIX_CFLAGS_COMPILE = "-isystem ${lib.getDev libdrm}/include/libdrm";
++
 +  meta = {
-+    description = "Qt/C++ library wrapping libwayland";
-+    homepage = "https://github.com/winft/wrapland";
-+    license = with lib.licenses; [ lgpl2Only ];
++    description = "Robust and versatile set of libraries to create compositors for the Wayland and X11 windowing systems";
++    homepage = "https://github.com/winft/como";
++    license = with lib.licenses; [ gpl2Only ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
 +    platforms = lib.platforms.linux;
 +  };

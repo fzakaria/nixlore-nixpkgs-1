@@ -1,45 +1,26 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/netbox: switch to symlink to check for upgrades
-Date: Wed, 06 Nov 2024 15:25:52 +0000
-Message-ID: <354036.patch.fe58368de684@nixpkgs.nixlore.dev>
-In-Reply-To: <354036@nixpkgs.nixlore.dev>
-References: <354036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvdb: move boost to nativeBuildInputs
+Date: Wed, 06 Nov 2024 15:27:15 +0000
+Message-ID: <354034.rc1831243319@nixpkgs.nixlore.dev>
+In-Reply-To: <354034.patch.5b98e177f06b@nixpkgs.nixlore.dev>
+References: <354034@nixpkgs.nixlore.dev> <354034.patch.5b98e177f06b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354036/commits/fe58368de684b85915891352ef8bc3dd6e4d8ecc
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354034#discussion_r1831243319
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it so that the upgrade script also runs when the
-configuration changed, or when plugins were added.
+> diff --git a/pkgs/development/libraries/openvdb/default.nix b/pkgs/development/libraries/openvdb/default.nix
+> @@ -14,9 +14,9 @@ stdenv.mkDerivation rec
+>      sha256 = "sha256-S2uvzDCrTxAmvUMJr5PChcYTqhIHvRZbOfQLtUvzypI=";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  nativeBuildInputs = [ boost cmake ];
+>  
+> -  buildInputs = [ boost tbb jemalloc c-blosc zlib ];
+> +  buildInputs = [ tbb jemalloc c-blosc zlib ];
 
-This is also a hack to force everyone to run the upgrade script again,
-since static files might have been copied incorrectly (see parent commit)
----
- nixos/modules/services/web-apps/netbox.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 605948810e30..6f5e1536d616 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -298,7 +298,7 @@ in {
-           # This mostly correspond to upstream NetBox's 'upgrade.sh' script.
-           versionFile="${cfg.dataDir}/version"
- 
--          if [[ -e "$versionFile" && "$(cat "$versionFile")" == "${cfg.package.version}" ]]; then
-+          if [[ -h "$versionFile" && "$(readlink -- "$versionFile")" == "${cfg.package}" ]]; then
-             exit 0
-           fi
- 
-@@ -314,7 +314,7 @@ in {
-             (lib.versionOlder cfg.package.version "3.7.0")
-             "${pkg}/bin/netbox clearcache"}
- 
--          echo "${cfg.package.version}" > "$versionFile"
-+          ln -sfn "${cfg.package}" "$versionFile"
-         '';
- 
-         serviceConfig = defaultServiceConfig // {
+This is wrong. native vs. non-native mostly only matters for cross-compilation, but boost is most definitely needed at runtime and so cannot be only a nativeBuildInput.

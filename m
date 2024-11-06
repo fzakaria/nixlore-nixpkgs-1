@@ -1,16 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "farcaller" <farcaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: remove openvdb override
-Date: Wed, 06 Nov 2024 17:20:22 +0000
-Message-ID: <354038.c2460359826@nixpkgs.nixlore.dev>
-In-Reply-To: <354038@nixpkgs.nixlore.dev>
-References: <354038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: fix build by pinning Go 1.22 for now
+Date: Wed, 06 Nov 2024 17:20:31 +0000
+Message-ID: <353895.r2418979483@nixpkgs.nixlore.dev>
+In-Reply-To: <353895@nixpkgs.nixlore.dev>
+References: <353895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354038#issuecomment-2460359826
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353895#pullrequestreview-2418979483
+X-GitHub-Login: farcaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a nixpkgs-review going but it got oom-kill-ed even though I have a significant amount of RAM :cry:
-Running again with a slight limit on the nix-daemon :slightly_smiling_face:
+Approved.
+
+Reviewed-by: farcaller <farcaller@users.noreply.github.com>

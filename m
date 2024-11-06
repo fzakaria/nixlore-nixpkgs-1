@@ -1,39 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jugendhacker" <jugendhacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome-firmware: 46.0 -> 47.0
-Date: Wed, 06 Nov 2024 15:06:55 +0000
-Message-ID: <354031.c2460008839@nixpkgs.nixlore.dev>
-In-Reply-To: <354031@nixpkgs.nixlore.dev>
-References: <354031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gotosocial: fix failing tests
+Date: Wed, 06 Nov 2024 15:07:06 +0000
+Message-ID: <353901.r2418572195@nixpkgs.nixlore.dev>
+In-Reply-To: <353901@nixpkgs.nixlore.dev>
+References: <353901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354031#issuecomment-2460008839
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353901#pullrequestreview-2418572195
+X-GitHub-Login: jugendhacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354031`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gnome-firmware
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gnome-firmware
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+Reviewed-by: jugendhacker <jugendhacker@users.noreply.github.com>

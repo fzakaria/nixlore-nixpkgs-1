@@ -1,15 +1,15 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb: 11.0.0 -> 12.0.0
-Date: Wed, 06 Nov 2024 09:32:22 +0000
-Message-ID: <352904.c2459118661@nixpkgs.nixlore.dev>
-In-Reply-To: <352904@nixpkgs.nixlore.dev>
-References: <352904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexttrace: build with go 1.22 to fix darwin build
+Date: Wed, 06 Nov 2024 09:43:07 +0000
+Message-ID: <352581.c2459143708@nixpkgs.nixlore.dev>
+In-Reply-To: <352581@nixpkgs.nixlore.dev>
+References: <352581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352904#issuecomment-2459118661
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352581#issuecomment-2459143708
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has broken the bambu-studio and orcaslicer packages: https://github.com/NixOS/nixpkgs/issues/353863
+@ofborg build nexttrace

@@ -1,17 +1,27 @@
-From: "flurie" <flurie@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Wed, 06 Nov 2024 21:50:32 +0000
-Message-ID: <338264.c2460853753@nixpkgs.nixlore.dev>
-In-Reply-To: <338264@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 22:19:37 +0000
+Message-ID: <338264.rc1831779703@nixpkgs.nixlore.dev>
+In-Reply-To: <338264.rc1817913283@nixpkgs.nixlore.dev>
+References: <338264@nixpkgs.nixlore.dev> <338264.rc1817913283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2460853753
-X-GitHub-Login: flurie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1831779703
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus might sound odd, but I wonder if we could use some examples/tests from rules_nixpkgs?
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+> @@ -117,8 +101,161 @@ let
+> [...]
+> +
+> +  # A FOD that vendors the Bazel dependencies using Bazel's new vendor mode.
+> +  # See https://bazel.build/versions/7.3.0/external/vendor for details.
+> +  # Note that it may be possible to vendor less than the full set of deps in
+> +  # the future, as this is approximately 16GB.
+> +  bazelDeps =
+> +    let
+> +      bazelForDeps = if stdenv.hostPlatform.isDarwin then bazelBootstrap else bazelFhs;
 
-Some of the unresolved suggestions are simple/straightforward. Should I go ahead and make these changes ahead of merge?
+I didn't try to run it on ofborg or hydra so maybe less time risk in merging current version and look into simplifying later

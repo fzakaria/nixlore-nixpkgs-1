@@ -1,19 +1,27 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "MilesCranmer" <MilesCranmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
-Date: Wed, 06 Nov 2024 13:42:05 +0000
-Message-ID: <353630.r2418311391@nixpkgs.nixlore.dev>
-In-Reply-To: <353630@nixpkgs.nixlore.dev>
-References: <353630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rip2: init at 0.9.0
+Date: Wed, 06 Nov 2024 13:44:06 +0000
+Message-ID: <353742.rc1831044156@nixpkgs.nixlore.dev>
+In-Reply-To: <353742.rc1830763785@nixpkgs.nixlore.dev>
+References: <353742@nixpkgs.nixlore.dev> <353742.rc1830763785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#pullrequestreview-2418311391
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353742#discussion_r1831044156
+X-GitHub-Login: MilesCranmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ri/rip2/package.nix b/pkgs/by-name/ri/rip2/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    owner = "MilesCranmer";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-9leLWfPilDQHzQRzTUjAFt9olTPEL4GcQgYFWZu3dug=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-Looks good on `aarch64-linux`.
-
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+Got it, makes sense

@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Wed, 06 Nov 2024 07:44:29 +0000
-Message-ID: <353709.c2458913692@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: Add hidpi scale support
+Date: Wed, 06 Nov 2024 07:49:42 +0000
+Message-ID: <353957.r2417471279@nixpkgs.nixlore.dev>
+In-Reply-To: <353957@nixpkgs.nixlore.dev>
+References: <353957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2458913692
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353957#pullrequestreview-2417471279
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a kernel bug, specifically with io_uring.
+Approved.
 
-Edit: source: https://lore.kernel.org/io-uring/2024110620-stretch-custodian-0e7d@gregkh/T/#u
+Reviewed-by: wineee <wineee@users.noreply.github.com>

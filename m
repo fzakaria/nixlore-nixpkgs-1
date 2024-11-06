@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vgmtrans: init at 1.2, libbassmidi: init at 2.4.15.3
-Date: Wed, 06 Nov 2024 15:52:37 +0000
-Message-ID: <321129.rc1831284574@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 15:52:38 +0000
+Message-ID: <321129.rc1831284596@nixpkgs.nixlore.dev>
 In-Reply-To: <321129.rc1698374405@nixpkgs.nixlore.dev>
 References: <321129@nixpkgs.nixlore.dev> <321129.rc1698374405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321129#discussion_r1831284574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321129#discussion_r1831284596
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

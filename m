@@ -1,16 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_19: 19.1.1 -> 19.1.3
-Date: Wed, 06 Nov 2024 06:52:28 +0000
-Message-ID: <352781.c2458844057@nixpkgs.nixlore.dev>
-In-Reply-To: <352781@nixpkgs.nixlore.dev>
-References: <352781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empty-epsilon: 2024.06.20 -> 2024.08.09
+Date: Wed, 06 Nov 2024 07:04:45 +0000
+Message-ID: <353008.r2417401912@nixpkgs.nixlore.dev>
+In-Reply-To: <353008@nixpkgs.nixlore.dev>
+References: <353008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352781#issuecomment-2458844057
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353008#pullrequestreview-2417401912
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added patch from https://github.com/llvm/llvm-project/commit/5909979869edca359bcbca74042c2939d900680e which fixes the bolt darwin build (currently broken on master)
-https://hydra.nixos.org/job/nixpkgs/trunk/llvmPackages_19.bolt.x86_64-darwin
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

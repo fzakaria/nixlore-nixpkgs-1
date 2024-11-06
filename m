@@ -1,33 +1,45 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/netbox: clear old static files on upgrade
-Date: Wed, 06 Nov 2024 15:25:51 +0000
-Message-ID: <354036.patch.ff6d89ac6941@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/netbox: switch to symlink to check for upgrades
+Date: Wed, 06 Nov 2024 15:25:52 +0000
+Message-ID: <354036.patch.fe58368de684@nixpkgs.nixlore.dev>
 In-Reply-To: <354036@nixpkgs.nixlore.dev>
 References: <354036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354036/commits/ff6d89ac694100ab5350cda97e46fdbd54a54e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354036/commits/fe58368de684b85915891352ef8bc3dd6e4d8ecc
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue where upgrading NetBox didn't correctly clean old
-files, and the interface wasn't correct / didn't show object relations.
+This makes it so that the upgrade script also runs when the
+configuration changed, or when plugins were added.
+
+This is also a hack to force everyone to run the upgrade script again,
+since static files might have been copied incorrectly (see parent commit)
 ---
- nixos/modules/services/web-apps/netbox.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-apps/netbox.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 01319722afa9..605948810e30 100644
+index 605948810e30..6f5e1536d616 100644
 --- a/nixos/modules/services/web-apps/netbox.nix
 +++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -304,7 +304,7 @@ in {
+@@ -298,7 +298,7 @@ in {
+           # This mostly correspond to upstream NetBox's 'upgrade.sh' script.
+           versionFile="${cfg.dataDir}/version"
  
-           ${pkg}/bin/netbox migrate
-           ${pkg}/bin/netbox trace_paths --no-input
--          ${pkg}/bin/netbox collectstatic --no-input
-+          ${pkg}/bin/netbox collectstatic --clear --no-input
-           ${pkg}/bin/netbox remove_stale_contenttypes --no-input
-           ${pkg}/bin/netbox reindex --lazy
-           ${pkg}/bin/netbox clearsessions
+-          if [[ -e "$versionFile" && "$(cat "$versionFile")" == "${cfg.package.version}" ]]; then
++          if [[ -h "$versionFile" && "$(readlink -- "$versionFile")" == "${cfg.package}" ]]; then
+             exit 0
+           fi
+ 
+@@ -314,7 +314,7 @@ in {
+             (lib.versionOlder cfg.package.version "3.7.0")
+             "${pkg}/bin/netbox clearcache"}
+ 
+-          echo "${cfg.package.version}" > "$versionFile"
++          ln -sfn "${cfg.package}" "$versionFile"
+         '';
+ 
+         serviceConfig = defaultServiceConfig // {

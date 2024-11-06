@@ -1,55 +1,17 @@
-From: "Kevin Rudde" <k.rudde@shopware.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.67.9 -> 0.68.7
-Date: Wed, 06 Nov 2024 10:04:41 +0000
-Message-ID: <353981.patch.90190700fe4f@nixpkgs.nixlore.dev>
-In-Reply-To: <353981@nixpkgs.nixlore.dev>
-References: <353981@nixpkgs.nixlore.dev>
+Subject: Re: Update request: mullvad-vpn 2024.6 -> 2024.7
+Date: Wed, 06 Nov 2024 10:09:02 +0000
+Message-ID: <353798.c2459198753@nixpkgs.nixlore.dev>
+In-Reply-To: <353798@nixpkgs.nixlore.dev>
+References: <353798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353981/commits/90190700fe4f862480d8cecc1abb1f9367c5ee9e
-X-GitHub-Login: kevinrudde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353798#issuecomment-2459198753
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index 43edfeb3999c..964a95d4d725 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.67.9";
-+  version = "0.68.7";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TDYYPR+Sak2Kv89Fp+sCi2XC8eYrwVS5RIgzUTXaCRc=";
-+    hash = "sha256-+66+qntwEILB0wbO/J5S6ED5W8JoE0C1KSGmGwIYGM0=";
-   };
- 
-   nativeBuildInputs = [ go-mockery ];
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-NERvQoxT01ew/rCkEXrthsqF1mXjhxZANBL9ApTyd7o=";
-+  vendorHash = "sha256-MLIj+/FUw7C4sOWby9nmcQFAvjVNvnf6bKs3pmlhzRQ=";
- 
-   doCheck = false;
- 
-@@ -29,6 +29,7 @@ buildGoModule rec {
-     "-s"
-     "-w"
-     "-X github.com/gruntwork-io/go-commons/version.Version=v${version}"
-+    "-extldflags '-static'"
-   ];
- 
-   doInstallCheck = true;
+@cole-h @Br1ght0ne @AtaraxiaSjel We should maybe look into fixing the issue of having two different packages for the same software. It seems that like every few months, one of the two packages goes out of sync and breaks something. 
+@MisileLab can you please send me the part of your config where you configure Mullvad? And any mentions of the package in your config. It is very weird to have it out of sync if you just configure it via module...
+This issue was exactly the same, only that here `pkgs.mullvad` was not updated.: #321971

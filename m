@@ -1,25 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 06 Nov 2024 13:09:43 +0000
-Message-ID: <348025.c2459713600@nixpkgs.nixlore.dev>
-In-Reply-To: <348025@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 13:49:48 +0000
+Message-ID: <348025.rc1831052942@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1830564038@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1830564038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#issuecomment-2459713600
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1831052942
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 2. Before squashing the `[wip]` commits, I let them this way to ease the review.
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -16,20 +22,65 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    doInstallCheck = true;
+>  
+>    # ...
+>  })
+>  ```
+>  
+> -Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+> +:::
 
-I stopped reading this commit by commit long ago TBH :), but I'll take that into consideration next time.
+The triple dot?
 
-> 1. Table comparison is cute when formatted but horrible to be read in source code
-
-True! I used https://tableconvert.com/ to post the initial table.
-
-> 3\. The error reported by CI says nothing at all.
-
-I agree. Seems like a bug. Let's ask for help from the @NixOS/documentation-team .
+It closes the `::: {.example . . .}` block.
+I don't remember if this is mandatory or merely recommended, but example code is usually enclosed in blocks like these.

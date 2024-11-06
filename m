@@ -1,17 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cargo-gra: init at 0.6.0; karlender: 0.9.2 -> 0.10.4, refactor
-Date: Wed, 06 Nov 2024 08:59:41 +0000
-Message-ID: <353793.r2417612025@nixpkgs.nixlore.dev>
-In-Reply-To: <353793@nixpkgs.nixlore.dev>
-References: <353793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actionlint: 1.7.3 -> 1.7.4
+Date: Wed, 06 Nov 2024 09:00:35 +0000
+Message-ID: <353847.merged.1730883635@nixpkgs.nixlore.dev>
+In-Reply-To: <353847@nixpkgs.nixlore.dev>
+References: <353847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353793#pullrequestreview-2417612025
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353847
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Merged into master as 9c872edce81fcf39a11e142501256fb15bf9143d.

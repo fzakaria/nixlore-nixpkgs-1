@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comodoro: update homepage
-Date: Sat, 02 Nov 2024 15:13:09 +0000
-Message-ID: <314443.merged.1730560389@nixpkgs.nixlore.dev>
-In-Reply-To: <314443@nixpkgs.nixlore.dev>
-References: <314443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libchewing: 0.5.1-unstable-2020-06-27 -> 0.6.0
+Date: Wed, 06 Nov 2024 19:02:01 +0000
+Message-ID: <314538.c2460553800@nixpkgs.nixlore.dev>
+In-Reply-To: <314538@nixpkgs.nixlore.dev>
+References: <314538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314443
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314538#issuecomment-2460553800
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa00c218d4cbb0e90b02be4d5dc6b3402fa6b535.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4807

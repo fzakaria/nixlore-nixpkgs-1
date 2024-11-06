@@ -1,31 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: enable debug info
-Date: Wed, 06 Nov 2024 13:12:17 +0000
-Message-ID: <354017.patch.e7bde375df68@nixpkgs.nixlore.dev>
-In-Reply-To: <354017@nixpkgs.nixlore.dev>
-References: <354017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 4.14.0 -> 4.14.2
+Date: Wed, 06 Nov 2024 13:13:56 +0000
+Message-ID: <353853.r2418243912@nixpkgs.nixlore.dev>
+In-Reply-To: <353853@nixpkgs.nixlore.dev>
+References: <353853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354017/commits/e7bde375df683567a8e9831545425e06451f964e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353853#pullrequestreview-2418243912
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/strace/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index f0f0eb7113c4..7725eef3f65e 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-gyYlg6NSnwLDUBqouKx3K0y8A9yTTpi6tuSINibig6U=";
-   };
- 
-+  separateDebugInfo = true;
-+
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ perl ];
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

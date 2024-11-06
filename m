@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: rename altreals to experimental-reals
-Date: Wed, 06 Nov 2024 08:57:43 +0000
-Message-ID: <353818.c2459048557@nixpkgs.nixlore.dev>
-In-Reply-To: <353818@nixpkgs.nixlore.dev>
-References: <353818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: 8.10.1 -> 8.11.0
+Date: Wed, 06 Nov 2024 08:57:49 +0000
+Message-ID: <353968.c2459048774@nixpkgs.nixlore.dev>
+In-Reply-To: <353968@nixpkgs.nixlore.dev>
+References: <353968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353818#issuecomment-2459048557
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353968#issuecomment-2459048774
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+"low severity" fortunately, by https://curl.se/docs/vulnerabilities.html

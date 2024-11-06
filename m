@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] authentik: move inlined python modules to the standard python modules
-Date: Wed, 06 Nov 2024 10:25:39 +0000
-Message-ID: <338629.reopened.1730888739@nixpkgs.nixlore.dev>
-In-Reply-To: <338629@nixpkgs.nixlore.dev>
-References: <338629@nixpkgs.nixlore.dev>
+Subject: Re: Package request: slackdump
+Date: Wed, 06 Nov 2024 12:32:35 +0000
+Message-ID: <338594.closed.1730896355@nixpkgs.nixlore.dev>
+In-Reply-To: <338594@nixpkgs.nixlore.dev>
+References: <338594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338629
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338594
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

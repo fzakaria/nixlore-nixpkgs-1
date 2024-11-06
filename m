@@ -1,41 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/66] python312Packages.bellows: 0.40.6 -> 0.42.0
-Date: Wed, 06 Nov 2024 22:19:45 +0000
-Message-ID: <354094.patch.2da2f84b9947@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/66] python312Packages.universal-silabs-flasher: 0.0.22 -> 0.0.25
+Date: Wed, 06 Nov 2024 22:19:46 +0000
+Message-ID: <354094.patch.a1718d6bbc51@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/2da2f84b9947e72700958807abe82ccdb130fae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/a1718d6bbc51196b566d893bca41c1d0c877d118
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/bellows/releases/tag/0.42.0
+https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.23
+https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.24
+https://github.com/NabuCasa/universal-silabs-flasher/releases/tag/v0.0.25
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/universal-silabs-flasher/default.nix     | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index e75685b74768..cbfea2399312 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+index b09942f1beec..025eec125099 100644
+--- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
++++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
+@@ -14,6 +14,7 @@
+   coloredlogs,
+   crc,
+   libgpiod,
++  pyserial-asyncio-fast,
+   typing-extensions,
+   zigpy,
+ 
+@@ -26,14 +27,14 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.40.6";
-+  version = "0.42.0";
+   pname = "universal-silabs-flasher";
+-  version = "0.0.22";
++  version = "0.0.25";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    hash = "sha256-c0ebEulI1wY/ws6eqgkMQbprq5bzv+hJW0WDPkW/sys=";
-+    hash = "sha256-knWCCshsFvnMXknzpzYLCqb/ADB1Vl4RH5PBbxD5WgE=";
+   src = fetchFromGitHub {
+     owner = "NabuCasa";
+     repo = "universal-silabs-flasher";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-fAz5dhHO5A0pSH6IYcVwNWPxqsNn3urXqnp8GudOrBA=";
++    hash = "sha256-fmm5QrRpZIYmPO4GK/JrP7w0Utlw52pfh524pgESliM=";
    };
  
    postPatch = ''
+@@ -56,6 +57,7 @@ buildPythonPackage rec {
+     click
+     coloredlogs
+     crc
++    pyserial-asyncio-fast
+     typing-extensions
+     zigpy
+   ] ++ lib.optionals (stdenv.hostPlatform.isLinux) [ libgpiod ];

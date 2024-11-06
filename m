@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hydraAntLogger: make deterministic and clean up
-Date: Wed, 06 Nov 2024 19:21:54 +0000
-Message-ID: <278740.rc1831591288@nixpkgs.nixlore.dev>
-In-Reply-To: <278740.patch.0e5b3663c4f5@nixpkgs.nixlore.dev>
-References: <278740@nixpkgs.nixlore.dev> <278740.patch.0e5b3663c4f5@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 19:47:54 +0000
+Message-ID: <278740.rc1831621416@nixpkgs.nixlore.dev>
+In-Reply-To: <278740.rc1831591288@nixpkgs.nixlore.dev>
+References: <278740@nixpkgs.nixlore.dev> <278740.rc1831591288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278740#discussion_r1831591288
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278740#discussion_r1831621416
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    cp -v *.jar $out/share/java
 > +    runHook preBuild
 
-This should have been `preInstall`.
+Thanks for catching this, will make a followup PR

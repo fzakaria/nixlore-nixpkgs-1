@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] NixOS `apply` script
-Date: Wed, 06 Nov 2024 18:10:49 +0000
-Message-ID: <344407.c2460457713@nixpkgs.nixlore.dev>
-In-Reply-To: <344407@nixpkgs.nixlore.dev>
-References: <344407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Super WIP] cosmic desktop environment
+Date: Wed, 06 Nov 2024 18:33:10 +0000
+Message-ID: <344397.rc1831529979@nixpkgs.nixlore.dev>
+In-Reply-To: <344397.rc1775369404@nixpkgs.nixlore.dev>
+References: <344397@nixpkgs.nixlore.dev> <344397.rc1775369404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#issuecomment-2460457713
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344397#discussion_r1831529979
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+> +# FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+> +# COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+> +# IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+> +# CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+> +
+> +# This module was originally developed independently by lilystarlight in
+> +# https://github.com/lilyinstarlight/nixos-cosmic and was migrated to nixpkgs by Aleksana.
 
-https://discourse.nixos.org/t/nixos-rebuild-ng-a-nixos-rebuild-rewrite/55606/10
+@lilyinstarlight has indicated that they want the MIT license followed to the letter, and that includes attribution.

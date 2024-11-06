@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dinhokusanagi" <dinhokusanagi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.llm
-Date: Wed, 06 Nov 2024 02:50:45 +0000
-Message-ID: <353787.closed.1730861445@nixpkgs.nixlore.dev>
-In-Reply-To: <353787@nixpkgs.nixlore.dev>
-References: <353787@nixpkgs.nixlore.dev>
+Subject: Re: FightCade flatpak not working on Nixos + Hyprland
+Date: Wed, 06 Nov 2024 02:52:47 +0000
+Message-ID: <353821.c2458625651@nixpkgs.nixlore.dev>
+In-Reply-To: <353821@nixpkgs.nixlore.dev>
+References: <353821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353787
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353821#issuecomment-2458625651
+X-GitHub-Login: dinhokusanagi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Funcionando bem para mim no KDE Plasma:
+> 
+> ![imagem](https://private-user-images.githubusercontent.com/37268985/383339212-2e6c23ed-89c8-4bc3-b3a0-a49effbdba4f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA4NTI4MjgsIm5iZiI6MTczMDg1MjUyOCwicGF0aCI6Ii8zNzI2ODk4NS8zODMzMzkyMTItMmU2YzIzZWQtODljOC00YmMzLWIzYTAtYTQ5ZWZmYmRiYTRmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDExMDYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQxMTA2VDAwMjIwOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc3MDg1MGU0MjFlMWFhODcyMGVkNjhmODUzYmRhZjc1YTVkMjAyZjVkY2Q5ZmM5N2I5ZWFjNTZlYjAxMGIxODUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.WaENh7c3H8YV1PSMRj8pXM_zkdQg2D6g_F0Riy-ED9c)
+> 
+> Estas são minhas permissões do flatpak: ![imagem](https://private-user-images.githubusercontent.com/37268985/383339558-e0faa033-1a34-45b1-bf4d-91f374ff7b55.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzA4NTI4MjgsIm5iZiI6MTczMDg1MjUyOCwicGF0aCI6Ii8zNzI2ODk4NS8zODMzMzk1NTgtZTBmYWEwMzMtMWEzNC00NWIxLWJmNGQtOTFmMzc0ZmY3YjU1LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDExMDYlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQxMTA2VDAwMjIwOFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE2MGVkYTZmNjI4ZTQwYjBjNTVlYWVhNGJhNjVkYzQyYmE1YWQxNGI3YzY0MzkyOGFhMmNmMGY0YTE2Yzg3NmUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.-_1I8TzNqBbfDBRlfZdVM4RLyvjwOjkF3iCQZkxCm3c)
+> 
+> Eu o instalei como um usuário flatpak, não como sistema.
+
+I made the adjustments according to the print and unfortunately it didn't work.

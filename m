@@ -1,48 +1,97 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] duplicacy: 3.2.3 -> 3.2.4
-Date: Wed, 06 Nov 2024 02:55:53 +0000
-Message-ID: <353949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] duplicacy: move to by-name
+Date: Wed, 06 Nov 2024 02:55:54 +0000
+Message-ID: <353949.patch.a3b4f5ea491e@nixpkgs.nixlore.dev>
+In-Reply-To: <353949@nixpkgs.nixlore.dev>
+References: <353949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353949/commits/a3b4f5ea491e0879b8f38ccc5f20fded2e28f84d
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gilbertchen/duplicacy/compare/v3.2.3...v3.2.4
-- move to `by-name`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/duplicacy/package.nix   | 25 +++++++++++++++++++++++++
+ pkgs/tools/backup/duplicacy/default.nix | 25 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 25 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/by-name/du/duplicacy/package.nix
+ delete mode 100644 pkgs/tools/backup/duplicacy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353949
-base-commit: 14c08f887baf92ff8d29289858495703f4c0c45b
+diff --git a/pkgs/by-name/du/duplicacy/package.nix b/pkgs/by-name/du/duplicacy/package.nix
+new file mode 100644
+index 000000000000..3d818f8d9006
+--- /dev/null
++++ b/pkgs/by-name/du/duplicacy/package.nix
+@@ -0,0 +1,25 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "duplicacy";
++  version = "3.2.3";
++
++  src = fetchFromGitHub {
++    owner = "gilbertchen";
++    repo = "duplicacy";
++    rev = "v${version}";
++    hash = "sha256-7LflTRBB4JG84QM46wvSJrP4o3CHV4gnR24RJgDSlDg=";
++  };
++
++  vendorHash = "sha256-4M/V4vP9XwHBkZ6UwsAxZ81YAzP4inuNC5yI+5ygQsA=";
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://duplicacy.com";
++    description = "New generation cloud backup tool";
++    platforms = platforms.linux ++ platforms.darwin;
++    license = lib.licenses.unfree;
++    maintainers = with maintainers; [ ffinkdevs devusb ];
++  };
++}
+diff --git a/pkgs/tools/backup/duplicacy/default.nix b/pkgs/tools/backup/duplicacy/default.nix
+deleted file mode 100644
+index 3d818f8d9006..000000000000
+--- a/pkgs/tools/backup/duplicacy/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "duplicacy";
+-  version = "3.2.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "gilbertchen";
+-    repo = "duplicacy";
+-    rev = "v${version}";
+-    hash = "sha256-7LflTRBB4JG84QM46wvSJrP4o3CHV4gnR24RJgDSlDg=";
+-  };
+-
+-  vendorHash = "sha256-4M/V4vP9XwHBkZ6UwsAxZ81YAzP4inuNC5yI+5ygQsA=";
+-
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    homepage = "https://duplicacy.com";
+-    description = "New generation cloud backup tool";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = lib.licenses.unfree;
+-    maintainers = with maintainers; [ ffinkdevs devusb ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa3c31089af6..21a9bb4137f6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7033,8 +7033,6 @@ with pkgs;
+ 
+   dupe-krill = callPackage ../tools/filesystems/dupe-krill { };
+ 
+-  duplicacy = callPackage ../tools/backup/duplicacy { };
+-
+   duplicity = callPackage ../tools/backup/duplicity { };
+ 
+   duply = callPackage ../tools/backup/duply { };

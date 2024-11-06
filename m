@@ -1,25 +1,40 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-smash: init at 0.1.1
-Date: Wed, 06 Nov 2024 10:38:58 +0000
-Message-ID: <351949.rc1830786318@nixpkgs.nixlore.dev>
-In-Reply-To: <351949.rc1819538059@nixpkgs.nixlore.dev>
-References: <351949@nixpkgs.nixlore.dev> <351949.rc1819538059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
+Date: Wed, 06 Nov 2024 12:09:40 +0000
+Message-ID: <351868.c2459583553@nixpkgs.nixlore.dev>
+In-Reply-To: <351868@nixpkgs.nixlore.dev>
+References: <351868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351949#discussion_r1830786318
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#issuecomment-2459583553
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-smash/package.nix b/pkgs/by-name/gi/git-smash/package.nix
-> @@ -0,0 +1,51 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  rustPlatform,
-> +  installShellFiles,
-> +  makeWrapper,
-> +  fuzzyMatcherPackage ? fzf,
+Ok, so it looks like the remaining failing packages are:
 
-Not a bad idea, better to leave a comment here
+- openllm
+- private-gpt
+- python311Packages.awswrangler
+- python311Packages.jupysql (#352864)
+- python311Packages.langgraph
+- python311Packages.private-gpt
+- python311Packages.python-mapnik
+- python311Packages.rio-tiler
+- python311Packages.rioxarray
+- python311Packages.txtai
+- python312Packages.awswrangler
+- python312Packages.jupysql (#352864)
+- python312Packages.langgraph
+- python312Packages.private-gpt
+- python312Packages.python-mapnik
+- python312Packages.rio-tiler
+- python312Packages.rioxarray
+- python312Packages.txtai
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- t-rex
+
+I believe the langgraph ones are being worked on by someone else.

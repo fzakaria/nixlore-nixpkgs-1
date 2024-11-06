@@ -1,17 +1,15 @@
-From: "jugendhacker" <jugendhacker@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.17.0 -> 0.17.3
-Date: Wed, 06 Nov 2024 15:08:29 +0000
-Message-ID: <352632.r2418580172@nixpkgs.nixlore.dev>
-In-Reply-To: <352632@nixpkgs.nixlore.dev>
-References: <352632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvdb: 11.0.0 -> 12.0.0
+Date: Wed, 06 Nov 2024 15:11:05 +0000
+Message-ID: <352904.c2460021540@nixpkgs.nixlore.dev>
+In-Reply-To: <352904@nixpkgs.nixlore.dev>
+References: <352904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352632#pullrequestreview-2418580172
-X-GitHub-Login: jugendhacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352904#issuecomment-2460021540
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jugendhacker <jugendhacker@users.noreply.github.com>
+Also broke Blender https://github.com/NixOS/nixpkgs/issues/353961

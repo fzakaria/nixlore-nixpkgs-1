@@ -1,58 +1,45 @@
-From: "Thomas Le Duc" <dev@tleduc.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartcat: 1.7.1 -> 2.1.0
-Date: Wed, 06 Nov 2024 13:06:14 +0000
-Message-ID: <354016.patch.3e646301a07e@nixpkgs.nixlore.dev>
-In-Reply-To: <354016@nixpkgs.nixlore.dev>
-References: <354016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strace: enable debug info
+Date: Wed, 06 Nov 2024 13:12:16 +0000
+Message-ID: <354017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354016/commits/3e646301a07eb30da02f8c7775f6b3865c0ebac2
-X-GitHub-Login: thled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354017
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smartcat/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sm/smartcat/package.nix b/pkgs/by-name/sm/smartcat/package.nix
-index e68ce1185777..c340d0a6cee4 100644
---- a/pkgs/by-name/sm/smartcat/package.nix
-+++ b/pkgs/by-name/sm/smartcat/package.nix
-@@ -3,7 +3,6 @@
- , rustPlatform
- 
- , darwin
--, libX11
- , openssl
- , pkg-config
- , stdenv
-@@ -11,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "smartcat";
--  version = "1.7.1";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "efugier";
-     repo = "smartcat";
-     rev = "refs/tags/${version}";
--    hash = "sha256-62yvXrhk9JO7JBfD7tNFjba2nHxdqAVyMIW3q+2Aomc=";
-+    hash = "sha256-QoMBQ/Xjh/xbsE9HthUKwm5v2tiN1tC2u6I/aOeO6ws=";
-   };
- 
--  cargoHash = "sha256-y0EA6pDxAO4mxZE+k15LUrjxsDD4A/KxvJltZL9Lqgc=";
-+  cargoHash = "sha256-SAv2tgo5jBSsVhLM2FR5S9Sg0yZBghSKKSV9hhUCvCk=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -28,7 +27,6 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     openssl
--    libX11
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.AppKit
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354017
+base-commit: fb96da56b39d395783b6a59e15877c5134bd7513

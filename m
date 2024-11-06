@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "afermg" <afermg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Linwood Butterfly
-Date: Wed, 06 Nov 2024 10:10:00 +0000
-Message-ID: <324148.closed.1730887800@nixpkgs.nixlore.dev>
-In-Reply-To: <324148@nixpkgs.nixlore.dev>
-References: <324148@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.cupy
+Date: Wed, 06 Nov 2024 16:56:41 +0000
+Message-ID: <324351.c2460307890@nixpkgs.nixlore.dev>
+In-Reply-To: <324351@nixpkgs.nixlore.dev>
+References: <324351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324148
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324351#issuecomment-2460307890
+X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is still an issue on 24.05 and py311, the merged PR solves it for 312 only.

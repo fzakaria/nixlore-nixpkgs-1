@@ -1,31 +1,27 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf4: fix typo that breaks toggling netcdf support
-Date: Wed, 06 Nov 2024 09:42:55 +0000
-Message-ID: <353979.patch.c410fc65964e@nixpkgs.nixlore.dev>
-In-Reply-To: <353979@nixpkgs.nixlore.dev>
-References: <353979@nixpkgs.nixlore.dev>
+Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
+Date: Wed, 06 Nov 2024 09:43:05 +0000
+Message-ID: <353709.c2459143624@nixpkgs.nixlore.dev>
+In-Reply-To: <353709@nixpkgs.nixlore.dev>
+References: <353709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353979/commits/c410fc65964ef9bd656e92058d815f939c5db887
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2459143624
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bisect is done:
+```
+0e4c64ff9cef5800c6a3f4838c66a918ceb61398 is the first bad commit
+commit 0e4c64ff9cef5800c6a3f4838c66a918ceb61398
+Author: K900 <me@0upti.me>
+Date:   Thu Oct 17 17:12:25 2024 +0300
 
-diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-index c57b6f19b71f..ca839a6bea34 100644
---- a/pkgs/tools/misc/hdf4/default.nix
-+++ b/pkgs/tools/misc/hdf4/default.nix
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.cmakeBool "HDF4_BUILD_WITH_INSTALL_NAME" false)
-       (lib.cmakeBool "HDF4_ENABLE_JPEG_LIB_SUPPORT" true)
-       (lib.cmakeBool "HDF4_ENABLE_Z_LIB_SUPPORT" true)
--      (lib.cmakeBool "HDF4_ENABLE_NETCD" netcdfSupport)
-+      (lib.cmakeBool "HDF4_ENABLE_NETCDF" netcdfSupport)
-       (lib.cmakeBool "HDF4_BUILD_FORTRAN" fortranSupport)
-       (lib.cmakeBool "HDF4_ENABLE_SZIP_SUPPORT" szipSupport)
-       (lib.cmakeBool "HDF4_ENABLE_SZIP_ENCODING" szipSupport)
+    linux_6_6: 6.6.56 -> 6.6.57
+
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+So, yes, this is a kernel bug

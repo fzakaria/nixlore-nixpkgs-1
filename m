@@ -1,34 +1,15 @@
-From: "aleksana" <me@aleksana.moe>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bustle: add aleksana as maintainer
-Date: Wed, 06 Nov 2024 08:54:43 +0000
-Message-ID: <353974.patch.462716b35f4b@nixpkgs.nixlore.dev>
-In-Reply-To: <353974@nixpkgs.nixlore.dev>
-References: <353974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.mathcomp-analysis: rename altreals to experimental-reals
+Date: Wed, 06 Nov 2024 08:56:01 +0000
+Message-ID: <353818.merged.1730883361@nixpkgs.nixlore.dev>
+In-Reply-To: <353818@nixpkgs.nixlore.dev>
+References: <353818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353974/commits/462716b35f4b0163e806d6696cbe12a8c5313d12
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353818
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bustle/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
-index d4ea0f7117a3..3d783eeb97b8 100644
---- a/pkgs/by-name/bu/bustle/package.nix
-+++ b/pkgs/by-name/bu/bustle/package.nix
-@@ -66,7 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Graphical D-Bus message analyser and profiler";
-     homepage = "https://gitlab.gnome.org/World/bustle";
-     license = lib.licenses.lgpl21Plus;
--    maintainers = with lib.maintainers; [ jtojnar ];
-+    maintainers = with lib.maintainers; [
-+      jtojnar
-+      aleksana
-+    ];
-     mainProgram = "bustle";
-     platforms = lib.platforms.all;
-   };
+Merged into master as 1be419deccb494ba2efa1de37d3e0ee4a2c214a7.

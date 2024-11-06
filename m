@@ -1,84 +1,70 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.bidsschematools: init at 0.11.3
-Date: Wed, 06 Nov 2024 01:35:54 +0000
-Message-ID: <353943.patch.833eebc021af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.bids-validator: fix build
+Date: Wed, 06 Nov 2024 01:35:55 +0000
+Message-ID: <353943.patch.cd2d4944bedf@nixpkgs.nixlore.dev>
 In-Reply-To: <353943@nixpkgs.nixlore.dev>
 References: <353943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943/commits/833eebc021af388fd917d74bb68bb6c76c6caa96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943/commits/cd2d4944bedfac8de96e70844c25cc3719219fb7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bidsschematools/default.nix               | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/bidsschematools/default.nix
+ .../python-modules/bids-validator/default.nix  | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bidsschematools/default.nix b/pkgs/development/python-modules/bidsschematools/default.nix
-new file mode 100644
-index 000000000000..c27bbfd85f3d
---- /dev/null
-+++ b/pkgs/development/python-modules/bidsschematools/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  fetchPypi,
-+  setuptools,
-+  click,
-+  pyyaml,
-+  jsonschema,
-+}:
+diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
+index 3162ba276cf7..061e85b734cc 100644
+--- a/pkgs/development/python-modules/bids-validator/default.nix
++++ b/pkgs/development/python-modules/bids-validator/default.nix
+@@ -7,6 +7,9 @@
+   # build-system
+   setuptools,
+   versioneer,
 +
-+buildPythonPackage rec {
-+  pname = "bidsschematools";
-+  version = "0.11.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchPypi {
-+    pname = "bidsschematools";
-+    inherit version;
-+    hash = "sha256-GvR3pOXXmdpjH2xdL+trhLW6ZdsTpEWUdNUlVQ4gFXo=";
-+  };
-+
++  # dependencies
++  bidsschematools,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,7 +17,7 @@ buildPythonPackage rec {
+   version = "1.14.7.post0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     pname = "bids_validator";
+@@ -22,21 +25,22 @@ buildPythonPackage rec {
+     hash = "sha256-5gBaUAt1+KlhWT+2fUYIUQfa2xFvWaXDtSSqBpeUW2Y=";
+   };
+ 
+-  nativeBuildInputs = [
 +  build-system = [
-+    setuptools
-+  ];
-+
+     setuptools
+     versioneer
+   ];
+ 
+-  # needs packages which are not available in nixpkgs
+-  doCheck = false;
 +  dependencies = [
-+    click
-+    pyyaml
-+    jsonschema
++    bidsschematools
 +  ];
-+
-+  pythonImportsCheck = [
-+    "bidsschematools"
-+  ];
-+
+ 
+   pythonImportsCheck = [ "bids_validator" ];
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "Python tools for working with the BIDS schema";
-+    homepage = "https://github.com/bids-standard/bids-specification/tree/master/tools/schemacode";
+     description = "Validator for the Brain Imaging Data Structure";
+     homepage = "https://github.com/bids-standard/bids-validator";
+     changelog = "https://github.com/bids-standard/bids-validator/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = [ ];
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ wegank ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f9e572d92a3..f0ef277cf7b7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1601,6 +1601,8 @@ self: super: with self; {
- 
-   bids-validator = callPackage ../development/python-modules/bids-validator { };
- 
-+  bidsschematools = callPackage ../development/python-modules/bidsschematools { };
-+
-   biliass = callPackage ../development/python-modules/biliass { };
- 
-   bilibili-api-python = callPackage ../development/python-modules/bilibili-api-python { };
+   };
+ }

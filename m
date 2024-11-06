@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
-Date: Tue, 05 Nov 2024 10:29:33 +0000
-Message-ID: <328890.c2456801984@nixpkgs.nixlore.dev>
-In-Reply-To: <328890@nixpkgs.nixlore.dev>
-References: <328890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angryoxide: init at 0.8.28
+Date: Wed, 06 Nov 2024 20:34:44 +0000
+Message-ID: <329021.rc1831676132@nixpkgs.nixlore.dev>
+In-Reply-To: <329021.patch.5aa70730efad@nixpkgs.nixlore.dev>
+References: <329021@nixpkgs.nixlore.dev> <329021.patch.5aa70730efad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2456801984
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329021#discussion_r1831676132
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/an/angryoxide/package.nix b/pkgs/by-name/an/angryoxide/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      libxkbcommon
+> +      sqlite
+> +      zlib
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
+> +      darwin.apple_sdk.frameworks.AppKit
+> +    ]
+> +    ++ lib.optionals stdenv.isLinux [
 
-https://discourse.nixos.org/t/using-espanso-on-wayland-nixos/55268/2
+```suggestion
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      darwin.apple_sdk.frameworks.AppKit
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+```

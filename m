@@ -1,15 +1,39 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telegram: removal
-Date: Wed, 06 Nov 2024 12:56:49 +0000
-Message-ID: <353915.c2459685432@nixpkgs.nixlore.dev>
-In-Reply-To: <353915@nixpkgs.nixlore.dev>
-References: <353915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasks: 0.1.0 -> 0.1.1
+Date: Wed, 06 Nov 2024 12:58:51 +0000
+Message-ID: <354008.c2459689771@nixpkgs.nixlore.dev>
+In-Reply-To: <354008@nixpkgs.nixlore.dev>
+References: <354008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353915#issuecomment-2459685432
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354008#issuecomment-2459689771
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, couldn't resist~ hihi
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354008`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tasks
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tasks
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

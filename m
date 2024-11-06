@@ -1,17 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: mullvad-vpn 2024.6 -> 2024.7
-Date: Wed, 06 Nov 2024 00:33:20 +0000
-Message-ID: <353798.c2458470296@nixpkgs.nixlore.dev>
-In-Reply-To: <353798@nixpkgs.nixlore.dev>
-References: <353798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cemu: 2.0-92 -> 2.2
+Date: Wed, 06 Nov 2024 00:40:50 +0000
+Message-ID: <353870.r2417043487@nixpkgs.nixlore.dev>
+In-Reply-To: <353870@nixpkgs.nixlore.dev>
+References: <353870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353798#issuecomment-2458470296
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353870#pullrequestreview-2417043487
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `mullvad-vpn` package is Linux-only, and this changelog doesn't seem to include any changes for Linux. Is that right?
+Approved.
 
-honestly, I want to upgrade it because mullvad gui keeps saying "out of sync"
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

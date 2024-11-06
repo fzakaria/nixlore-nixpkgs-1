@@ -1,17 +1,90 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: switch to apple-sdk_13
-Date: Wed, 06 Nov 2024 23:10:29 +0000
-Message-ID: <351778.rc1831825490@nixpkgs.nixlore.dev>
-In-Reply-To: <351778.patch.61220d768de8@nixpkgs.nixlore.dev>
-References: <351778@nixpkgs.nixlore.dev> <351778.patch.61220d768de8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
+Date: Wed, 06 Nov 2024 23:11:27 +0000
+Message-ID: <351772.c2460977901@nixpkgs.nixlore.dev>
+In-Reply-To: <351772@nixpkgs.nixlore.dev>
+References: <351772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351778#discussion_r1831825490
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772#issuecomment-2460977901
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+## `nixpkgs-review` result
 
-Wdyt about an explicit `USE_MPS = true`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351772`
+
+---
+### `x86_64-linux`
+
+  :x: 13 packages failed to build:
+
+- libsForQt5.discover (plasma5Packages.discover)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+  :white_check_mark: 14 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+
+---
+### `aarch64-linux`
+
+  :x: 13 packages failed to build:
+
+- libsForQt5.discover (plasma5Packages.discover)
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+  :white_check_mark: 13 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)

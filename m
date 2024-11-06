@@ -1,17 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: use makeBinaryWrapper to wrap kitty executable
-Date: Wed, 06 Nov 2024 01:37:33 +0000
-Message-ID: <352795.r2417089256@nixpkgs.nixlore.dev>
-In-Reply-To: <352795@nixpkgs.nixlore.dev>
-References: <352795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: remove `withoutJit` passthru
+Date: Wed, 06 Nov 2024 02:30:59 +0000
+Message-ID: <352679.closed.1730860259@nixpkgs.nixlore.dev>
+In-Reply-To: <352679@nixpkgs.nixlore.dev>
+References: <352679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352795#pullrequestreview-2417089256
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352679
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+Closed without merging.

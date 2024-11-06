@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linwood-butterfly
-Date: Wed, 06 Nov 2024 10:10:00 +0000
-Message-ID: <344474.closed.1730887800@nixpkgs.nixlore.dev>
-In-Reply-To: <344474@nixpkgs.nixlore.dev>
-References: <344474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] NixOS `apply` script
+Date: Wed, 06 Nov 2024 16:18:42 +0000
+Message-ID: <344407.c2460216902@nixpkgs.nixlore.dev>
+In-Reply-To: <344407@nixpkgs.nixlore.dev>
+References: <344407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344474
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344407#issuecomment-2460216902
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-rebuild-ng-a-nixos-rebuild-rewrite/55606/2

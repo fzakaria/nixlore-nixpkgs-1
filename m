@@ -1,39 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/66] python312Packages.lcn-frontend: 0.1.7 -> 0.2.1
-Date: Wed, 06 Nov 2024 22:19:25 +0000
-Message-ID: <354094.patch.549e4ee5a41c@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/66] python312Packages.mozart-api: 3.4.1.8.8 -> 4.1.1.116.0
+Date: Wed, 06 Nov 2024 22:19:26 +0000
+Message-ID: <354094.patch.be3b1aa9d5c2@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/549e4ee5a41ca5210528f338f8697a038bef1e62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/be3b1aa9d5c25ac04e226db173922a387f6fdb5b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alengwenus/lcn-frontend/releases/tag/0.2.1
+Changelog: https://github.com/bang-olufsen/mozart-open-api/releases/tag/4.1.1.116.0
 ---
- pkgs/development/python-modules/lcn-frontend/default.nix | 4 ++--
+ pkgs/development/python-modules/mozart-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lcn-frontend/default.nix b/pkgs/development/python-modules/lcn-frontend/default.nix
-index 310d407fa70a..206f6720f634 100644
---- a/pkgs/development/python-modules/lcn-frontend/default.nix
-+++ b/pkgs/development/python-modules/lcn-frontend/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/mozart-api/default.nix b/pkgs/development/python-modules/mozart-api/default.nix
+index 053b922c148b..f84ad7a37a86 100644
+--- a/pkgs/development/python-modules/mozart-api/default.nix
++++ b/pkgs/development/python-modules/mozart-api/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "lcn-frontend";
--  version = "0.1.7";
-+  version = "0.2.1";
+   pname = "mozart-api";
+-  version = "3.4.1.8.8";
++  version = "4.1.1.116.0";
    pyproject = true;
  
+   disabled = pythonOlder "3.11";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "lcn_frontend";
+     pname = "mozart_api";
      inherit version;
--    hash = "sha256-S/7NUduAiekQ5CDOw8JRCTO9mbvLW6MmB/n8iQQPkok=";
-+    hash = "sha256-GParXVKAbYI8zjBWjf7+uBCpMzLszp2nMxXhJkf4Ln4=";
+-    hash = "sha256-Lonv9f7/FSEdisKOuL+T1gKbxpog22DcNZTaK9L84Mc=";
++    hash = "sha256-QVh1MplzUL0LO3gPvxC/5uJjFoK57j2WdT2oMsneIkA=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];

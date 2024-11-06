@@ -1,48 +1,29 @@
-From: "Travis Athougies" <travis@athougies.net>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_5_x.perf: fix build with Python 3.12
-Date: Wed, 06 Nov 2024 08:22:48 +0000
-Message-ID: <353969.patch.f3ce0f26fed1@nixpkgs.nixlore.dev>
-In-Reply-To: <353969@nixpkgs.nixlore.dev>
-References: <353969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
+Date: Wed, 06 Nov 2024 08:23:35 +0000
+Message-ID: <353928.rc1830571153@nixpkgs.nixlore.dev>
+In-Reply-To: <353928.rc1830522109@nixpkgs.nixlore.dev>
+References: <353928@nixpkgs.nixlore.dev> <353928.rc1830522109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353969/commits/f3ce0f26fed1b5052dd81fe248f565bf27f79907
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353928#discussion_r1830571153
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.12 removed the distutils library, but perf < 6.0 depends on it.
-This also disables the dmesg path patch for version 5.4 because it does
-not apply there.
----
- pkgs/os-specific/linux/kernel/perf/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/terminaltables3/default.nix b/pkgs/development/python-modules/terminaltables3/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-Tj7v4gmqiQBaCjTRUlc5QkVpcp7im15kqN1Rxevat38=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Display simple tables in terminals";
+> +    homepage = "https://github.com/matthewdeanmartin/terminaltables3";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index 0d639531e840..b1f1f4e203b2 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation {
-   pname = "perf-linux";
-   inherit (kernel) version src;
- 
--  patches = [
-+  patches = lib.optionals (lib.versionAtLeast kernel.version "5.10") [
-     # fix wrong path to dmesg
-     ./fix-dmesg-path.diff
-   ] ++ lib.optionals (lib.versions.majorMinor kernel.version == "6.10") [
-@@ -143,7 +143,12 @@ stdenv.mkDerivation {
-   ++ lib.optional withZstd zstd
-   ++ lib.optional withLibcap libcap
-   ++ lib.optional (lib.versionAtLeast kernel.version "5.8") libpfm
--  ++ lib.optional (lib.versionAtLeast kernel.version "6.0") python3.pkgs.setuptools;
-+  ++ lib.optional (lib.versionAtLeast kernel.version "6.0") python3.pkgs.setuptools
-+  # Python 3.12 no longer includes distutils, not needed for 6.0 and newer.
-+  ++ lib.optional (!(lib.versionAtLeast kernel.version "6.0") && lib.versionAtLeast python3.version "3.12") [
-+    python3.pkgs.distutils
-+    python3.pkgs.packaging
-+  ];
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=cpp"
+I'm kind of just adding this in parallel to the other package that's archived, to which this is the drop in replacement to. I was actually considering to just update the old definition but it sadly exports under a different namespace in python and I thought it's best to not break that compatibility for people.
+
+This was really not an oversight but an active choice. If you really want me to maintain this, I can. But is that really necessary?

@@ -1,57 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/66] python312Packages.cached-ipaddress: 0.6.0 -> 0.8.0
-Date: Wed, 06 Nov 2024 22:19:15 +0000
-Message-ID: <354094.patch.53a2c709facc@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/66] python312Packages.dbus-fast: 2.24.2 -> 2.24.3
+Date: Wed, 06 Nov 2024 22:19:16 +0000
+Message-ID: <354094.patch.cc882676aa2b@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/53a2c709facca4e39055359cdd7c028f091f15af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/cc882676aa2b0f93850fcc7b510b6dbb8e25ba27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/cached-ipaddress/compare/refs/tags/v0.6.0...v0.8.0
-
-Changelog: https://github.com/bdraco/cached-ipaddress/blob/refs/tags/v0.8.0/CHANGELOG.md
+https://github.com/Bluetooth-Devices/dbus-fast/blob/refs/tags/v2.24.3/CHANGELOG.md
 ---
- .../python-modules/cached-ipaddress/default.nix            | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cached-ipaddress/default.nix b/pkgs/development/python-modules/cached-ipaddress/default.nix
-index de17cb4106b4..b00a6b5df4ef 100644
---- a/pkgs/development/python-modules/cached-ipaddress/default.nix
-+++ b/pkgs/development/python-modules/cached-ipaddress/default.nix
-@@ -8,11 +8,12 @@
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-+  propcache,
- }:
+diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
+index 878e560a583b..89358afbf5f0 100644
+--- a/pkgs/development/python-modules/dbus-fast/default.nix
++++ b/pkgs/development/python-modules/dbus-fast/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "cached-ipaddress";
--  version = "0.6.0";
-+  version = "0.8.0";
+   pname = "dbus-fast";
+-  version = "2.24.2";
++  version = "2.24.3";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "cached-ipaddress";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "dbus-fast";
      rev = "refs/tags/v${version}";
--    hash = "sha256-wF5GBQCmKHo3sX4lYA9/wS69x4fFNNh08VG3qMp9UKs=";
-+    hash = "sha256-VD5z9lKECglx77VYDUeI4iD6mbncSutSlavxY+f3OVo=";
+-    hash = "sha256-3kgNr7kTKsgjLhxXZddyMs9VjxbWaHqdYYGaHc7NXq0=";
++    hash = "sha256-RRVQCah44YTgRoGKtTDFU3dsaFbiUnKze3tZoCLM4uk=";
    };
  
-   build-system = [
-@@ -30,6 +31,8 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
-+  dependencies = [ propcache ];
-+
-   nativeCheckInputs = [
-     pytest-cov-stub
-     pytestCheckHook
+   # The project can build both an optimized cython version and an unoptimized

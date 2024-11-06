@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.scorematchingad: fix build
-Date: Wed, 06 Nov 2024 13:54:24 +0000
-Message-ID: <353705.merged.1730901264@nixpkgs.nixlore.dev>
-In-Reply-To: <353705@nixpkgs.nixlore.dev>
-References: <353705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.2 -> 0.6.3
+Date: Wed, 06 Nov 2024 13:56:17 +0000
+Message-ID: <354015.r2418346648@nixpkgs.nixlore.dev>
+In-Reply-To: <354015@nixpkgs.nixlore.dev>
+References: <354015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353705
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354015#pullrequestreview-2418346648
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d75026d415229cd208e4ab06dd434ac7fbfba5.
+Approved.
+
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>

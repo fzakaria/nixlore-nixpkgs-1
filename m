@@ -1,29 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "saiintbrisson" <saiintbrisson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.docstring-parser: 0.15 -> 0.16
-Date: Wed, 06 Nov 2024 13:55:54 +0000
-Message-ID: <352217.rc1831062318@nixpkgs.nixlore.dev>
-In-Reply-To: <352217.patch.6eda86c02fa7@nixpkgs.nixlore.dev>
-References: <352217@nixpkgs.nixlore.dev> <352217.patch.6eda86c02fa7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi: 3.122.0 -> 3.137.0
+Date: Wed, 06 Nov 2024 14:05:03 +0000
+Message-ID: <352221.c2459844314@nixpkgs.nixlore.dev>
+In-Reply-To: <352221@nixpkgs.nixlore.dev>
+References: <352221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352217#discussion_r1831062318
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352221#issuecomment-2459844314
+X-GitHub-Login: saiintbrisson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docstring-parser/default.nix b/pkgs/development/python-modules/docstring-parser/default.nix
-> @@ -9,21 +9,21 @@
-> [...]
-> +    hash = "sha256-xwV+mgCOC/MyCqGELkJVqQ3p2g2yw/Ieomc7k0HMXms=";
->    };
->  
-> -  nativeBuildInputs = [ poetry-core ];
-> +  build-system = [ poetry-core ];
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  dependencies = [ pytestCheckHook ];
+> Would setting `PULUMI_DISABLE_AUTOMATIC_PLUGIN_ACQUISITION=true` while running tests prevent the API rate limit issue? See [pulumi/pulumi#15900](https://github.com/pulumi/pulumi/issues/15900).
 
-```suggestion
-  nativeCheckInputs = [ pytestCheckHook ];
-```
+Oh, tysm. Seems like it does help, pushed it.

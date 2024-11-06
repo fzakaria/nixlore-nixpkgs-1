@@ -1,30 +1,36 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etl: init at 20.38.6
-Date: Thu, 24 Oct 2024 07:22:09 +0000
-Message-ID: <270670.rc1814411122@nixpkgs.nixlore.dev>
-In-Reply-To: <270670.patch.d80e69c4fc80@nixpkgs.nixlore.dev>
-References: <270670@nixpkgs.nixlore.dev> <270670.patch.d80e69c4fc80@nixpkgs.nixlore.dev>
+Subject: Re: Package/Module request: sops-nix
+Date: Wed, 06 Nov 2024 05:42:55 +0000
+Message-ID: <270710.c2458768751@nixpkgs.nixlore.dev>
+In-Reply-To: <270710@nixpkgs.nixlore.dev>
+References: <270710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270670#discussion_r1814411122
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270710#issuecomment-2458768751
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/et/etl/package.nix b/pkgs/by-name/et/etl/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +, fetchFromGitHub
-> +, cmake
-> +, meson
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "etl";
-> +  version = "20.38.6";
+Adding it to nixpkgs would make setup easier, by not having to do things like this:
 
-```suggestion
-  version = "20.39.4";
+```nix
+{
+  imports = [
+    "${
+      builtins.fetchTarball {
+        url = "https://github.com/Mic92/sops-nix/archive/59d6988329626132eaf107761643f55eb979eef1.tar.gz";
+        sha256 = "0s33avmzay60bzx29fwpqpx5k30wgqqvll6h1mjc6kqvf3xqhsb4";
+      }
+    }/modules/sops"
+  ];
+}
 ```
-New version released by now
+
+Nixpkgs has releases, so it should be easier to manage for anyone not comfortable with just trying current HEAD.
+
+[Nixpkgs options are easily searchable](https://search.nixos.org/options).
+
+The [known limitations](https://github.com/Mic92/sops-nix/blob/aa5caa129bd96b7883fa5164dae7d91279ecb9d2/README.md#known-limitations) seem rather niche, and probably wouldn't be blockers for most users. It would still be useful to mention them.
+
+But most importantly, AFAIK there's currently no simple way to manage secrets while using vanilla nixpkgs. sops-nix seems like an excellent first choice for this.

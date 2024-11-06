@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 06 Nov 2024 00:35:33 +0000
-Message-ID: <348025.rc1830247544@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1827433597@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1827433597@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 00:36:25 +0000
+Message-ID: <348025.rc1830247979@nixpkgs.nixlore.dev>
+In-Reply-To: <348025.rc1827407783@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev> <348025.rc1827407783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1830247544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1830247979
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/passthru.chapter.md b/doc/stdenv/passthru.chapter.md
-> @@ -75,17 +75,16 @@ The Nixpkgs systems for continuous integration [Hydra](https://hydra.nixos.org/)
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -169,15 +169,24 @@ The build will fail if `shellcheck` finds any issues.
 > [...]
-> +- They don't add overhead to each build, as opposed to checks added by the [`installCheckPhase`](#ssec-installCheck-phase), such as [`versionCheckHook`](#versioncheckhook).
-> 
-> -It is also possible to use `passthru.tests` to test the version with [`testVersion`](#tester-testVersion), but since that is pretty trivial and recommended thing to do, we recommend using [`versionCheckHook`](#versioncheckhook) for that, which has the following advantages over `passthru.tests`:
-> -
-> -- If the `versionCheckPhase` (the phase defined by [`versionCheckHook`](#versioncheckhook)) fails, it triggers a failure which can't be ignored if you use the package, or if you find out about it in a [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) report.
-> -- Sometimes packages become silently broken - meaning they fail to launch but their build passes because they don't perform any tests in the `checkPhase`. If you use this tool infrequently, such a silent breakage may rot in your system / profile configuration, and you will not notice the failure until you will want to use this package. Testing such basic functionality ensures you have to deal with the failure when you update your system / profile.
-> -- When you open a PR, [ofborg](https://github.com/NixOS/ofborg)'s CI _will_ run `passthru.tests` of [packages that are directly changed by your PR (according to your commits' messages)](https://github.com/NixOS/ofborg?tab=readme-ov-file#automatic-building), but if you'd want to use the [`@ofborg build`](https://github.com/NixOS/ofborg?tab=readme-ov-file#build) command for dependent packages, you won't have to specify in addition the `.tests` attribute of the packages you want to build, and no body will be able to avoid these tests.
-> +Note: Especifically for version-testing, Nixpkgs provides [`testers.testVersion`](#tester-testVersion), traditionally used as `passthru.tests.version` attribute, as well as the `versionCheckHook` mentioned above.
+> -it will check `meta.mainProgram` first, and fall back to `pname` or `name`.
+>  The default argument to the command is `--version`, and the version to be checked will be inferred from the given `package` attribute as well.
+>  
+> +Note: see also:
+> +
+> +- [`versionCheckHook`](#versioncheckhook), an independent hook with similar functionality.
+> +  - [A comparison between both](#versioncheckhook-comparison-testversion).
+> +  - Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
 
 Done.

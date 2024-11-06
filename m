@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/66] home-assistant.intents: 2024.10.2 -> 2024.11.4
-Date: Wed, 06 Nov 2024 22:19:24 +0000
-Message-ID: <354094.patch.c5b33821281a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/66] python312Packages.lcn-frontend: 0.1.7 -> 0.2.1
+Date: Wed, 06 Nov 2024 22:19:25 +0000
+Message-ID: <354094.patch.549e4ee5a41c@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/c5b33821281a34e39847502f1b832f22e2e03d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/549e4ee5a41ca5210528f338f8697a038bef1e62
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/intents/releases/tag/2024.11.4
+https://github.com/alengwenus/lcn-frontend/releases/tag/0.2.1
 ---
- pkgs/servers/home-assistant/intents.nix | 4 ++--
+ pkgs/development/python-modules/lcn-frontend/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index a7360dd7e2e5..57598ad2b0f5 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/lcn-frontend/default.nix b/pkgs/development/python-modules/lcn-frontend/default.nix
+index 310d407fa70a..206f6720f634 100644
+--- a/pkgs/development/python-modules/lcn-frontend/default.nix
++++ b/pkgs/development/python-modules/lcn-frontend/default.nix
+@@ -7,13 +7,13 @@
  
  buildPythonPackage rec {
-   pname = "home-assistant-intents";
--  version = "2024.10.2";
-+  version = "2024.11.4";
+   pname = "lcn-frontend";
+-  version = "0.1.7";
++  version = "0.2.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     repo = "intents-package";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true;
--    hash = "sha256-bVKsZvQ4JhVpwILkRR/+lUzchBGwG2D4TTdBD7lDRcY=";
-+    hash = "sha256-6SgvRaiPOfXM5OxrBQ/w600k7E+AKZEB8vukic6M4lA=";
+   src = fetchPypi {
+     pname = "lcn_frontend";
+     inherit version;
+-    hash = "sha256-S/7NUduAiekQ5CDOw8JRCTO9mbvLW6MmB/n8iQQPkok=";
++    hash = "sha256-GParXVKAbYI8zjBWjf7+uBCpMzLszp2nMxXhJkf4Ln4=";
    };
  
-   build-system = [
+   postPatch = ''

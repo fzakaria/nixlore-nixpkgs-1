@@ -1,43 +1,32 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] bruno: postBuild -> buildPhase
-Date: Wed, 06 Nov 2024 23:25:56 +0000
-Message-ID: <354103.patch.01310793c88c@nixpkgs.nixlore.dev>
-In-Reply-To: <354103@nixpkgs.nixlore.dev>
-References: <354103@nixpkgs.nixlore.dev>
+Subject: Package request: turbowarp-desktop
+Date: Wed, 06 Nov 2024 23:27:04 +0000
+Message-ID: <354104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354103/commits/01310793c88c0ac7e9281a4ceed0cbe9a890fda1
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354104
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/bruno/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 623998e9fd61..07e8516e308d 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -86,8 +86,9 @@ buildNpmPackage rec {
-     npm rebuild
-   '';
- 
--  dontNpmBuild = true;
--  postBuild = ''
-+  buildPhase = ''
-+    runHook preBuild
-+
-     npm run build --workspace=packages/bruno-common
-     npm run build --workspace=packages/bruno-graphql-docs
-     npm run build --workspace=packages/bruno-app
-@@ -127,6 +128,8 @@ buildNpmPackage rec {
-     }
- 
-     popd
-+
-+    runHook postBuild
-   '';
- 
-   npmPackFlags = [ "--ignore-scripts" ];
+An educational prototyping block-based programming language with basic built-in IDE features. A fork of Scratch 3.
+
+**Metadata**
+
+* homepage URL: https://turbowarp.org/
+* source URL: https://github.com/TurboWarp/desktop
+* license: gplv3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354104

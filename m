@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] Firefox: 132.0 -> 132.0.1
-Date: Wed, 06 Nov 2024 00:13:04 +0000
-Message-ID: <353746.merged.1730851984@nixpkgs.nixlore.dev>
-In-Reply-To: <353746@nixpkgs.nixlore.dev>
-References: <353746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 57 -> 58
+Date: Wed, 06 Nov 2024 00:14:20 +0000
+Message-ID: <353922.c2458451028@nixpkgs.nixlore.dev>
+In-Reply-To: <353922@nixpkgs.nixlore.dev>
+References: <353922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353746
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353922#issuecomment-2458451028
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 911e6111c71bc861769597f66aadcdc080c2db1e.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/353794

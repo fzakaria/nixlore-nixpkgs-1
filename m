@@ -1,47 +1,34 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvdb: move boost to nativeBuildInputs
-Date: Wed, 06 Nov 2024 15:22:31 +0000
-Message-ID: <354034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvdb: move boost to nativeBuildInputs
+Date: Wed, 06 Nov 2024 15:22:32 +0000
+Message-ID: <354034.patch.5b98e177f06b@nixpkgs.nixlore.dev>
+In-Reply-To: <354034@nixpkgs.nixlore.dev>
+References: <354034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354034/commits/5b98e177f06bdb2df2b03d3ef52f15d24e6cf36f
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Move `boost` to `nativeBuildInputs` - which I *think* solves https://github.com/NixOS/nixpkgs/issues/353863, following: https://github.com/NixOS/nixpkgs/pull/352904
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openvdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354034
-base-commit: a40c3f1a5a8d3fa81fc4edc9dfa4719f8908b1d8
+diff --git a/pkgs/development/libraries/openvdb/default.nix b/pkgs/development/libraries/openvdb/default.nix
+index 8b041692e1b5..f30700da864d 100644
+--- a/pkgs/development/libraries/openvdb/default.nix
++++ b/pkgs/development/libraries/openvdb/default.nix
+@@ -14,9 +14,9 @@ stdenv.mkDerivation rec
+     sha256 = "sha256-S2uvzDCrTxAmvUMJr5PChcYTqhIHvRZbOfQLtUvzypI=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ boost cmake ];
+ 
+-  buildInputs = [ boost tbb jemalloc c-blosc zlib ];
++  buildInputs = [ tbb jemalloc c-blosc zlib ];
+ 
+   cmakeFlags = [ "-DOPENVDB_CORE_STATIC=OFF" "-DOPENVDB_BUILD_NANOVDB=ON"];
+ 

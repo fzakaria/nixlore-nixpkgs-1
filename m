@@ -1,43 +1,19 @@
-From: "merrkry" <merrkry@tsubasa.moe>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsukimi: 0.16.7 -> 0.16.9
-Date: Wed, 06 Nov 2024 12:48:01 +0000
-Message-ID: <354010.patch.40917814c491@nixpkgs.nixlore.dev>
-In-Reply-To: <354010@nixpkgs.nixlore.dev>
-References: <354010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: fix typo that breaks toggling netcdf support
+Date: Wed, 06 Nov 2024 12:49:20 +0000
+Message-ID: <353979.c2459669479@nixpkgs.nixlore.dev>
+In-Reply-To: <353979@nixpkgs.nixlore.dev>
+References: <353979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354010/commits/40917814c49146d84ed39792185ed5702ff584ba
-X-GitHub-Login: merrkry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353979#issuecomment-2459669479
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ts/tsukimi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the quick fix !
 
-diff --git a/pkgs/by-name/ts/tsukimi/package.nix b/pkgs/by-name/ts/tsukimi/package.nix
-index a78d940f85ae..a1cf6380d0c0 100644
---- a/pkgs/by-name/ts/tsukimi/package.nix
-+++ b/pkgs/by-name/ts/tsukimi/package.nix
-@@ -16,17 +16,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "tsukimi";
--  version = "0.16.7";
-+  version = "0.16.9";
- 
-   src = fetchFromGitHub {
-     owner = "tsukinaha";
-     repo = "tsukimi";
-     rev = "v${version}";
--    hash = "sha256-OsdwjmvmVh8lVDy6KWlXe1+9e/EOzQ/auUwaoVHrksI=";
-+    hash = "sha256-SeABeXg2dpGYxGiDDwn811egRe8BYVdxK8hz7qfBagQ=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-Su7ACU+n90ZkhPUKod/zb2I6bKce/ST+u2Kz3Dg6ogo=";
-+  cargoHash = "sha256-o6FjBauHjdhxNXpqlJc/yNNTkRJyX3R4smAMrdFUjLA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+> Thank you for the fix and sorry for not catching that as part of the review!
+
+No worry, this can happen to everyone :)

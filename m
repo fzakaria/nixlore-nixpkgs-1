@@ -1,43 +1,47 @@
-From: "Daniel Baker" <daniel.n.baker@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: replace references to `--replace` for the `substitute` command
-Date: Wed, 06 Nov 2024 22:15:16 +0000
-Message-ID: <354093.patch.052431ce984d@nixpkgs.nixlore.dev>
-In-Reply-To: <354093@nixpkgs.nixlore.dev>
-References: <354093@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/66] home-assistant: 2024.10.4 -> 2024.11.0
+Date: Wed, 06 Nov 2024 22:19:04 +0000
+Message-ID: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354093/commits/052431ce984d7eab03f41c83d2b4f5bf4affe883
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `--replace` argument for `substitute` and `substituteInPlace` was
-deprecated in e07a2fab7f065c3fa084027f07dcf8cafbd19394. Updating all
-references in the nixpkgs manual to use `--replace-fail`.
----
- doc/build-helpers/images/appimagetools.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://www.home-assistant.io/blog/2024/11/06/release-202411/
 
-diff --git a/doc/build-helpers/images/appimagetools.section.md b/doc/build-helpers/images/appimagetools.section.md
-index b1640af9dff9..cbd40ab6c35f 100644
---- a/doc/build-helpers/images/appimagetools.section.md
-+++ b/doc/build-helpers/images/appimagetools.section.md
-@@ -117,7 +117,7 @@ in appimageTools.wrapType2 {
-     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/irccloud.png \
-       $out/share/icons/hicolor/512x512/apps/irccloud.png
-     substituteInPlace $out/share/applications/irccloud.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
-+      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-   '';
- }
- ```
-@@ -147,7 +147,7 @@ let
-   appimageContents = appimageTools.extract {
-     inherit pname version src;
-     postExtract = ''
--      substituteInPlace $out/irccloud.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
-+      substituteInPlace $out/irccloud.desktop --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-     '';
-   };
- in appimageTools.wrapType2 {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354094
+base-commit: 281f7558717261a9172021b4bfbef5fb98429184

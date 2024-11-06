@@ -1,50 +1,25 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sanjuuni: fix build with FFmpeg 7
-Date: Wed, 06 Nov 2024 21:44:04 +0000
-Message-ID: <354089.patch.5244ebe6c86c@nixpkgs.nixlore.dev>
-In-Reply-To: <354089@nixpkgs.nixlore.dev>
-References: <354089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: Fix `meta.mainProgram`
+Date: Wed, 06 Nov 2024 21:45:34 +0000
+Message-ID: <354087.rc1831749507@nixpkgs.nixlore.dev>
+In-Reply-To: <354087.rc1831745348@nixpkgs.nixlore.dev>
+References: <354087@nixpkgs.nixlore.dev> <354087.rc1831745348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354089/commits/5244ebe6c86c8afd42abc9a3c0a4e09fadb75e4c
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354087#discussion_r1831749507
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sanjuuni fails with FFmpeg 7:
-```
-configure: error: Could not find
-libswresample library.
-```
-(per https://hydra.nixos.org/build/274775547)
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -117,6 +116,6 @@ let
+>      ];
+>    };
+>  in {
+> -  mumble  = client source;
+> -  murmur  = server source;
+> +  mumble  = client source // {meta.mainProgram = "mumble";};
+> +  murmur  = server source // {meta.mainProgram = "mumble-server";};
 
-libswresample is part of FFmpeg.
-
-Upstream recommends this fix (we
-apply a similar one):
-https://github.com/MCJack123/sanjuuni/issues/22#issuecomment-2198454686
-
-Breakage introduced in:
-https://github.com/NixOS/nixpkgs/pull/337855
----
- pkgs/by-name/sa/sanjuuni/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/sa/sanjuuni/package.nix b/pkgs/by-name/sa/sanjuuni/package.nix
-index f8577d3b8a15..71d96226cf07 100644
---- a/pkgs/by-name/sa/sanjuuni/package.nix
-+++ b/pkgs/by-name/sa/sanjuuni/package.nix
-@@ -31,6 +31,12 @@ stdenv.mkDerivation rec {
-     opencl-clhpp
-   ];
- 
-+  postPatch = ''
-+    # TODO: Remove when https://github.com/MCJack123/sanjuuni/commit/778644b164c8877e56f9f5512480dde857133815 is released
-+    substituteInPlace configure \
-+      --replace-fail "swr_alloc_set_opts" "swr_alloc_set_opts2"
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
+Yes, it does. Thanks!

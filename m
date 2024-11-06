@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 1.84.12 -> 1.85.0
-Date: Wed, 06 Nov 2024 17:01:51 +0000
-Message-ID: <354011.r2418935794@nixpkgs.nixlore.dev>
-In-Reply-To: <354011@nixpkgs.nixlore.dev>
-References: <354011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 0.16.7 -> 0.16.9
+Date: Wed, 06 Nov 2024 17:03:09 +0000
+Message-ID: <354010.merged.1730912589@nixpkgs.nixlore.dev>
+In-Reply-To: <354010@nixpkgs.nixlore.dev>
+References: <354010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354011#pullrequestreview-2418935794
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354010
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Merged into master as f51c81eb165370f6ae885513d8cf3fb9a553641b.

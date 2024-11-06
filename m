@@ -1,17 +1,51 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boundary-bin: renamed from boundary, boundary: init at 0.18.1
-Date: Wed, 06 Nov 2024 17:10:40 +0000
-Message-ID: <353748.c2460338810@nixpkgs.nixlore.dev>
-In-Reply-To: <353748@nixpkgs.nixlore.dev>
-References: <353748@nixpkgs.nixlore.dev>
+Subject: Re: CPEs in package metadata for better vulnerability tracking
+Date: Wed, 06 Nov 2024 17:13:36 +0000
+Message-ID: <354012.c2460345237@nixpkgs.nixlore.dev>
+In-Reply-To: <354012@nixpkgs.nixlore.dev>
+References: <354012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353748#issuecomment-2460338810
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354012#issuecomment-2460345237
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @RaitoBezarius do I understand you correctly that you want something like this:
+> 
+> ```nix
+> meta = {
+>   sbom = {
+>     cpe = {
+>       vendor = "systemd_project"
+>       # Maybe the version or some other field needs to be manipulated for CPEs specifically
+>       # version = "v${version}"
+>     };
+>   };
+> };
+> ```
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4806
+More something like:
+
+```nix
+meta = {
+    # names are tentative
+    tracking-information.v1 = {
+       vendor = "systemd_project";
+       supportedSystems = platforms;
+       featureSets = mesonFlagsToFeatureSets mesonFlags;
+    };
+ ```
+
+on each drv
+
+*AND* then, in a private detail meta API:
+
+```nix
+meta.cpe = lib.deriveCPE meta.tracking-information;
+```
+
+`deriveCPE` is private API that we control, `tracking-information` is a public API that we tell people to populate progressively.
+
+v1: we list what we need to implement `deriveCPE` in the most useful way.

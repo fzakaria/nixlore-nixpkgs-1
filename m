@@ -1,110 +1,47 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-nomad: migrate to new apple-sdk structure, move to by-name
-Date: Wed, 06 Nov 2024 19:47:40 +0000
-Message-ID: <354071.patch.900cd2c65a27@nixpkgs.nixlore.dev>
-In-Reply-To: <354071@nixpkgs.nixlore.dev>
-References: <354071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2024-10-29 -> 0-unstable-2024-11-06
+Date: Wed, 06 Nov 2024 19:51:44 +0000
+Message-ID: <354072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354071/commits/900cd2c65a27f06e492875863d85a1abb3350ee7
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354072
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-nomad/default.nix  | 32 -------------------
- pkgs/by-name/gi/git-nomad/package.nix         | 31 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 31 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/applications/version-management/git-nomad/default.nix
- create mode 100644 pkgs/by-name/gi/git-nomad/package.nix
+Fixed bug in GNOME 47
 
-diff --git a/pkgs/applications/version-management/git-nomad/default.nix b/pkgs/applications/version-management/git-nomad/default.nix
-deleted file mode 100644
-index 566a032f9b20..000000000000
---- a/pkgs/applications/version-management/git-nomad/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{ lib, rustPlatform, fetchFromGitHub, stdenv, darwin, git }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "git-nomad";
--  version = "0.7.1";
--
--  src = fetchFromGitHub {
--    owner = "rraval";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-N+iPr389l9PDfJIhvRL6ziGSPI6pgvfdGX6wxmapLhA=";
--  };
--
--  cargoHash = "sha256-7CZC29y9dLpyanolO+epKd0KwmRc1iGY+sPM9f/j5hk=";
--
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.apple_sdk.frameworks.SystemConfiguration
--  ];
--
--  nativeCheckInputs = [
--    git
--  ];
--
--  meta = with lib; {
--    description = "Synchronize work-in-progress git branches in a light weight fashion";
--    homepage = "https://github.com/rraval/git-nomad";
--    changelog = "https://github.com/rraval/git-nomad/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ rraval ];
--    mainProgram = "git-nomad";
--  };
--}
-diff --git a/pkgs/by-name/gi/git-nomad/package.nix b/pkgs/by-name/gi/git-nomad/package.nix
-new file mode 100644
-index 000000000000..659a342247c9
---- /dev/null
-+++ b/pkgs/by-name/gi/git-nomad/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  git,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "git-nomad";
-+  version = "0.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "rraval";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-N+iPr389l9PDfJIhvRL6ziGSPI6pgvfdGX6wxmapLhA=";
-+  };
-+
-+  cargoHash = "sha256-7CZC29y9dLpyanolO+epKd0KwmRc1iGY+sPM9f/j5hk=";
-+
-+  nativeCheckInputs = [ git ];
-+
-+  meta = with lib; {
-+    description = "Synchronize work-in-progress git branches in a light weight fashion";
-+    homepage = "https://github.com/rraval/git-nomad";
-+    changelog = "https://github.com/rraval/git-nomad/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rraval ];
-+    mainProgram = "git-nomad";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dcb755b53f1a..9bcedb06eaba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2249,8 +2249,6 @@ with pkgs;
- 
-   git-machete = python3Packages.callPackage ../applications/version-management/git-machete { };
- 
--  git-nomad = callPackage ../applications/version-management/git-nomad { };
--
-   git-octopus = callPackage ../applications/version-management/git-octopus { };
- 
-   git-open = callPackage ../applications/version-management/git-open { };
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354072
+base-commit: 3c5393024b6bb25ffe610901d892d2e189f24eb7

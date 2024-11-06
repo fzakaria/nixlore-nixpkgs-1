@@ -1,47 +1,54 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlpage: darwin sdk refactor
-Date: Wed, 06 Nov 2024 21:14:21 +0000
-Message-ID: <354086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlpage: format
+Date: Wed, 06 Nov 2024 21:14:22 +0000
+Message-ID: <354086.patch.d171b45e5338@nixpkgs.nixlore.dev>
+In-Reply-To: <354086@nixpkgs.nixlore.dev>
+References: <354086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354086/commits/d171b45e53380a1da58d2c91a599edd9163f2c65
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-Remove explicit framework references and just use what's in stdenv.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sqlpage/default.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354086
-base-commit: 4a7b05c9891d0bb582f80a08e3d5feea6cd41b38
+diff --git a/pkgs/servers/sqlpage/default.nix b/pkgs/servers/sqlpage/default.nix
+index 4b9009091004..52944113b7aa 100644
+--- a/pkgs/servers/sqlpage/default.nix
++++ b/pkgs/servers/sqlpage/default.nix
+@@ -1,12 +1,13 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, sqlite
+-, zstd
+-, stdenv
+-, darwin
+-, fetchurl
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  sqlite,
++  zstd,
++  stdenv,
++  darwin,
++  fetchurl,
+ }:
+ 
+ let
+@@ -73,7 +74,7 @@ rustPlatform.buildRustPackage rec {
+     substituteInPlace sqlpage/tomselect.js \
+       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.popular.min.js */' \
+       "$(cat ${tomselect})"
+-    '';
++  '';
+ 
+   cargoHash = "sha256-/B8tayEbyOsc0/po1YQKtp694X12B3I50OU4cMwJo8Q=";
+ 

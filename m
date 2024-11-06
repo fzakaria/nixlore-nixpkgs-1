@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.16.0 -> 0.16.5
-Date: Fri, 01 Nov 2024 20:32:19 +0000
-Message-ID: <299616.closed.1730493139@nixpkgs.nixlore.dev>
-In-Reply-To: <299616@nixpkgs.nixlore.dev>
-References: <299616@nixpkgs.nixlore.dev>
+Subject: Re: interpolate src.rev into meta.changelog instead of version
+Date: Wed, 06 Nov 2024 18:34:16 +0000
+Message-ID: <299597.c2460502562@nixpkgs.nixlore.dev>
+In-Reply-To: <299597@nixpkgs.nixlore.dev>
+References: <299597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299616
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299597#issuecomment-2460502562
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See related discussion at https://github.com/NixOS/nixpkgs/issues/336454

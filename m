@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/66] python312Packages.python-linkplay: 0.0.16 -> 0.0.17
-Date: Wed, 06 Nov 2024 22:19:35 +0000
-Message-ID: <354094.patch.080c47b6e775@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/66] python312Packages.pytibber: 0.30.3 -> 0.30.4
+Date: Wed, 06 Nov 2024 22:19:36 +0000
+Message-ID: <354094.patch.e4c3f0240987@nixpkgs.nixlore.dev>
 In-Reply-To: <354094@nixpkgs.nixlore.dev>
 References: <354094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/080c47b6e775a668ddaa0c49d71cddfdb591bc61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354094/commits/e4c3f0240987eb06cbcf7b181529ddffb856f32c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Velleman/python-linkplay/releases/tag/v0.0.17
+https://github.com/Danielhiversen/pyTibber/releases/tag/0.30.4
 ---
- pkgs/development/python-modules/python-linkplay/default.nix | 4 ++--
+ pkgs/development/python-modules/pytibber/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
-index 3efb6a31b201..37ccb0932569 100644
---- a/pkgs/development/python-modules/python-linkplay/default.nix
-+++ b/pkgs/development/python-modules/python-linkplay/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index 1b7af821ade9..fe2802278269 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "python-linkplay";
--  version = "0.0.16";
-+  version = "0.0.17";
+   pname = "pytibber";
+-  version = "0.30.3";
++  version = "0.30.4";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Velleman";
-     repo = "python-linkplay";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YjsRjzkYac3IDuAq5s73INELNfWO6EhU5BMM7xQO7pk=";
-+    hash = "sha256-TJ5QWt5bCDy9L4EShf1rW1TDIrF0LfeThEv9PiCPEp8=";
+   disabled = pythonOlder "3.11";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-4MkREdeYqAA+MpM9JQyiVVDPpefVTNT0x0ptR33K6yU=";
++    hash = "sha256-kk5i477xLzKePNs1B4lUjKxS4HlA5FCw7pImnESh9Y8=";
    };
  
    build-system = [ setuptools ];

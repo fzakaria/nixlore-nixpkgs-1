@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navicat-premium: init at 17.1.6
-Date: Wed, 06 Nov 2024 11:57:18 +0000
-Message-ID: <344796.rc1830895915@nixpkgs.nixlore.dev>
-In-Reply-To: <344796.patch.a489be62149d@nixpkgs.nixlore.dev>
-References: <344796@nixpkgs.nixlore.dev> <344796.patch.a489be62149d@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 12:06:51 +0000
+Message-ID: <344796.rc1830907870@nixpkgs.nixlore.dev>
+In-Reply-To: <344796.rc1830895915@nixpkgs.nixlore.dev>
+References: <344796@nixpkgs.nixlore.dev> <344796.rc1830895915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344796#discussion_r1830895915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344796#discussion_r1830907870
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +stdenv.mkDerivation {
 
-I think it would be best to use appimageTools.wrapType2
+I think one benefit is that you don't need to specify all the buildInputs below, since a lot of them are provided by default.

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onionshare: can't start
-Date: Wed, 06 Nov 2024 03:14:51 +0000
-Message-ID: <353318.closed.1730862891@nixpkgs.nixlore.dev>
-In-Reply-To: <353318@nixpkgs.nixlore.dev>
-References: <353318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sidekick: init at 0.6.6
+Date: Wed, 06 Nov 2024 03:17:20 +0000
+Message-ID: <353505.r2417167529@nixpkgs.nixlore.dev>
+In-Reply-To: <353505@nixpkgs.nixlore.dev>
+References: <353505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353318
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353505#pullrequestreview-2417167529
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Kek5chen <Kek5chen@users.noreply.github.com>

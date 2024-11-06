@@ -1,19 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] doc/release-notes: initial cleanup for 24.11
-Date: Tue, 05 Nov 2024 21:28:12 +0000
-Message-ID: <346059.r2416730900@nixpkgs.nixlore.dev>
-In-Reply-To: <346059@nixpkgs.nixlore.dev>
-References: <346059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gruvbox-kvantum: init at 1.1
+Date: Wed, 06 Nov 2024 02:47:03 +0000
+Message-ID: <346494.merged.1730861223@nixpkgs.nixlore.dev>
+In-Reply-To: <346494@nixpkgs.nixlore.dev>
+References: <346494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346059#pullrequestreview-2416730900
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346494
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Merged into master as ae776464679461dd1f5e83cbc3febc1d38a3b8f8.

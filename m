@@ -1,15 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cargo-sweep
-Date: Wed, 06 Nov 2024 00:38:19 +0000
-Message-ID: <353443.c2458474821@nixpkgs.nixlore.dev>
-In-Reply-To: <353443@nixpkgs.nixlore.dev>
-References: <353443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hybridbar: init at 0.4.9
+Date: Wed, 06 Nov 2024 00:41:35 +0000
+Message-ID: <353456.r2417044087@nixpkgs.nixlore.dev>
+In-Reply-To: <353456@nixpkgs.nixlore.dev>
+References: <353456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353443#issuecomment-2458474821
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353456#pullrequestreview-2417044087
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

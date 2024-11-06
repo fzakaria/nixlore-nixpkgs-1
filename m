@@ -1,51 +1,17 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydraAntLogger: actually call {pre,post}Install hook
-Date: Wed, 06 Nov 2024 19:52:59 +0000
-Message-ID: <354073.patch.56fd2383862a@nixpkgs.nixlore.dev>
-In-Reply-To: <354073@nixpkgs.nixlore.dev>
-References: <354073@nixpkgs.nixlore.dev>
+Subject: Re: Can't call a program `log`
+Date: Wed, 06 Nov 2024 19:56:02 +0000
+Message-ID: <354057.c2460653440@nixpkgs.nixlore.dev>
+In-Reply-To: <354057@nixpkgs.nixlore.dev>
+References: <354057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354073/commits/56fd2383862a92869dfb7d74f66c2b08de9e2ba6
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354057#issuecomment-2460653440
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/java/hydra-ant-logger/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/java/hydra-ant-logger/default.nix b/pkgs/development/libraries/java/hydra-ant-logger/default.nix
-index 8f7282df0bb2..2e643dc3a971 100644
---- a/pkgs/development/libraries/java/hydra-ant-logger/default.nix
-+++ b/pkgs/development/libraries/java/hydra-ant-logger/default.nix
-@@ -1,9 +1,10 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, ant
--, jdk
--, stripJavaArchivesHook
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ant,
-+  jdk,
-+  stripJavaArchivesHook,
- }:
- 
- stdenv.mkDerivation {
-@@ -31,9 +32,9 @@ stdenv.mkDerivation {
-   '';
- 
-   installPhase = ''
--    runHook preBuild
-+    runHook preInstall
-     install -Dm644 *.jar -t $out/share/java
--    runHook postBuild
-+    runHook postInstall
-   '';
- 
-   meta = {
+I think we should towards a situation where rules are either tested and documented, or removed if they're not needed anymore.
+While I haven't done any work on `buildEnv`, this rule seems like it could perhaps be retired, but please make an effort to ensure that's the case.
+Before removing it, make it emit a warning, as it is important context for a possible later collision.

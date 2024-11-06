@@ -1,23 +1,30 @@
-From: "rbozan" <rbozan@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Wed, 06 Nov 2024 08:11:55 +0000
-Message-ID: <353709.c2458957910@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyatv: 0.15.1 -> 0.16.0
+Date: Wed, 06 Nov 2024 08:14:44 +0000
+Message-ID: <353967.c2458962754@nixpkgs.nixlore.dev>
+In-Reply-To: <353967@nixpkgs.nixlore.dev>
+References: <353967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2458957910
-X-GitHub-Login: rbozan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353967#issuecomment-2458962754
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a kernel bug, specifically with io_uring.
-> 
-> Edit: source: [lore.kernel.org/io-uring/2024110620-stretch-custodian-0e7d@gregkh/T#u](https://lore.kernel.org/io-uring/2024110620-stretch-custodian-0e7d@gregkh/T/#u)
+## `nixpkgs-review` result
 
-I'm using this as a workaround for now:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-boot.kernelPackages = pkgs.linuxPackages_latest;
-```
+Command: `nixpkgs-review pr 353967`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.apple_tv
+- python311Packages.pyatv
+- python311Packages.pyatv.dist
+- python312Packages.pyatv
+- python312Packages.pyatv.dist

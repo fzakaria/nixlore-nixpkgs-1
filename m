@@ -1,29 +1,25 @@
-From: "Anillc" <Anillc@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gjs-osk: init at unstable-2024-09-24
-Date: Wed, 06 Nov 2024 10:49:29 +0000
-Message-ID: <353698.rc1830809773@nixpkgs.nixlore.dev>
-In-Reply-To: <353698.rc1830670790@nixpkgs.nixlore.dev>
-References: <353698@nixpkgs.nixlore.dev> <353698.rc1830670790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
+Date: Wed, 06 Nov 2024 10:55:17 +0000
+Message-ID: <353707.rc1830817851@nixpkgs.nixlore.dev>
+In-Reply-To: <353707.rc1829606860@nixpkgs.nixlore.dev>
+References: <353707@nixpkgs.nixlore.dev> <353707.rc1829606860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353698#discussion_r1830809773
-X-GitHub-Login: Anillc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1830817851
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/gjs-osk/default.nix b/pkgs/desktops/gnome/extensions/gjs-osk/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +}:
-> +
-> +let
-> +  uuid = "gjsosk@vishram1123.com";
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "gjs-osk";
-> +  version = "unstable-2024-09-24";
+> diff --git a/nixos/tests/postgresql-listen-addresses.nix b/nixos/tests/postgresql-listen-addresses.nix
 
-It doesn't show the version on its GitHub repo. Should I use the version on https://extensions.gnome.org?
+> Do you think it would be relevant to test the behavior of these options with all PG versions ?
 
-Currently I have used `0`.
+No, I don't think so. But I haven't made up my mind about where to draw the line, yet.
+
+The "and make sure to run them against all PG versions" was meant as a description for that PR, not necessarily as a requirement for this one.
+
+The requirement is\*, that we have it in the same folder eventually, so that we're getting pinged via `ci/OWNERS` :)
+
+\* And that we have it working nicely via passthru, but you already have that in principle, I think. Just avoiding the long relative path would be good (see my PR, too, for how to).

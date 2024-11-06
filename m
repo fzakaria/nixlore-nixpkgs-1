@@ -1,23 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: automatically enable services.displayManager
-Date: Wed, 06 Nov 2024 23:39:54 +0000
-Message-ID: <353848.rc1831858411@nixpkgs.nixlore.dev>
-In-Reply-To: <353848.rc1829543404@nixpkgs.nixlore.dev>
-References: <353848@nixpkgs.nixlore.dev> <353848.rc1829543404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
+Date: Wed, 06 Nov 2024 23:49:18 +0000
+Message-ID: <354029.rc1831864708@nixpkgs.nixlore.dev>
+In-Reply-To: <354029.rc1831814663@nixpkgs.nixlore.dev>
+References: <354029@nixpkgs.nixlore.dev> <354029.rc1831814663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353848#discussion_r1831858411
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#discussion_r1831864708
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -147,6 +147,9 @@ in
->  
->      services.displayManager =
->        {
-> +        # Enable desktop session data
-> +        enable = lib.mkDefault true;
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  src = fs.toSource {
+> +    root = ./.;
+> +    fileset = fs.unions [
+> +      ./nixos_rebuild
+> +      ./pyproject.toml
+> +      ./tests
+> +    ];
+> +  };
 
-Ok you are surely right. I have set it to `true`. I don't see any reason to enable `gdm` but wanting `services.displayManager` disabled.
+We do avoid `src = ./.;` in general because it means even e.g. Nix formatting changes rebuild packages. A separate source directory would be best here.

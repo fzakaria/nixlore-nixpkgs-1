@@ -1,15 +1,15 @@
-From: "Samyak2" <Samyak2@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in postgresql_jit on aarch64-darwin
-Date: Wed, 30 Oct 2024 18:30:32 +0000
-Message-ID: <276481.closed.1730313032@nixpkgs.nixlore.dev>
-In-Reply-To: <276481@nixpkgs.nixlore.dev>
-References: <276481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Lazier license checks
+Date: Wed, 06 Nov 2024 21:17:31 +0000
+Message-ID: <276120.c2460802101@nixpkgs.nixlore.dev>
+In-Reply-To: <276120@nixpkgs.nixlore.dev>
+References: <276120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276481
-X-GitHub-Login: Samyak2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276120#issuecomment-2460802101
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+There really ought to be a consistent pattern for how to require licenses.

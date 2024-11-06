@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "martonaronvarga" <martonaronvarga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
-Date: Wed, 06 Nov 2024 07:41:08 +0000
-Message-ID: <353928.r2417457261@nixpkgs.nixlore.dev>
-In-Reply-To: <353928@nixpkgs.nixlore.dev>
-References: <353928@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wl-screenrec
+Date: Wed, 06 Nov 2024 07:42:21 +0000
+Message-ID: <353777.c2458910684@nixpkgs.nixlore.dev>
+In-Reply-To: <353777@nixpkgs.nixlore.dev>
+References: <353777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353928#pullrequestreview-2417457261
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353777#issuecomment-2458910684
+X-GitHub-Login: martonaronvarga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I still can't build it with same issue.

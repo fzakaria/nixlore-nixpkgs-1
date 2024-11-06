@@ -1,15 +1,18 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp: fix cross compilation
-Date: Wed, 06 Nov 2024 23:45:40 +0000
-Message-ID: <354106.c2461023016@nixpkgs.nixlore.dev>
-In-Reply-To: <354106@nixpkgs.nixlore.dev>
-References: <354106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
+Date: Wed, 06 Nov 2024 23:46:27 +0000
+Message-ID: <354063.c2461023973@nixpkgs.nixlore.dev>
+In-Reply-To: <354063@nixpkgs.nixlore.dev>
+References: <354063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354106#issuecomment-2461023016
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#issuecomment-2461023973
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.aarch64-multiplatform.gssdp
+Thanks for the patch. I am not sure about your question.
+Maybe this should be limited to the "FHS" variant...
+
+I think that @niklaskorz will have a sharper take on this.

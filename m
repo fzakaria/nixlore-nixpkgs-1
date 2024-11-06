@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keydb: skip flaky "Active defrag edge case" test
-Date: Wed, 06 Nov 2024 00:25:28 +0000
-Message-ID: <353417.r2417030134@nixpkgs.nixlore.dev>
-In-Reply-To: <353417@nixpkgs.nixlore.dev>
-References: <353417@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-sweep
+Date: Wed, 06 Nov 2024 00:38:19 +0000
+Message-ID: <353443.c2458474821@nixpkgs.nixlore.dev>
+In-Reply-To: <353443@nixpkgs.nixlore.dev>
+References: <353443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353417#pullrequestreview-2417030134
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353443#issuecomment-2458474821
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM and it evidently builds.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Thanks everyone!

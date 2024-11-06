@@ -1,26 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
-Date: Wed, 06 Nov 2024 06:19:35 +0000
-Message-ID: <352419.rc1830444708@nixpkgs.nixlore.dev>
-In-Reply-To: <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
-References: <352419@nixpkgs.nixlore.dev> <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: add missing recommended `gmp` dependency
+Date: Wed, 06 Nov 2024 07:27:27 +0000
+Message-ID: <352079.c2458889890@nixpkgs.nixlore.dev>
+In-Reply-To: <352079@nixpkgs.nixlore.dev>
+References: <352079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1830444708
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352079#issuecomment-2458889890
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-> @@ -75,9 +75,9 @@ else # Only set up Qt once.
->      fi
->  
->      qtPreHook() {
-> -        # Check that wrapQtAppsHook is used, or it is explicitly disabled.
-> +        # Check that wrapQtAppsHook/wrapQtAppsNoGuiHook is used, or it is explicitly disabled.
->          if [[ -z "$__nix_wrapQtAppsHook" && -z "$dontWrapQtApps" ]]; then
-> -            echo >&2 "Error: wrapQtAppsHook is not used, and dontWrapQtApps is not set."
-> +            echo >&2 "Error: neither wrapQtAppsHook or wrapQtAppsNoGuiHook are used, and dontWrapQtApps is not set either."
+Oops!  Sorry, I did not realized that the PR branch is deleted by the author before I requested your review, kirillrdy.
 
-nor
+This PR looks good to me and is a good improvement for Nixpkgs.  We presumably will merge it if it is re-opened.

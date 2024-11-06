@@ -1,17 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parlay: init at 0.6.0
-Date: Tue, 05 Nov 2024 12:39:27 +0000
-Message-ID: <324684.r2415511067@nixpkgs.nixlore.dev>
-In-Reply-To: <324684@nixpkgs.nixlore.dev>
-References: <324684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove test-pkgs, buildPackages, and buildFreebsd from excluded-attrnames-at-any-depth
+Date: Wed, 06 Nov 2024 12:28:03 +0000
+Message-ID: <324696.c2459621809@nixpkgs.nixlore.dev>
+In-Reply-To: <324696@nixpkgs.nixlore.dev>
+References: <324696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324684#pullrequestreview-2415511067
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324696#issuecomment-2459621809
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+removing `test-pkgs` seems like it creates a cycle in `freshBootstrapTools.test-pkgs` as shown by:
+```
+nix-instantiate  --eval --strict -E '(import ./pkgs/top-level/release-attrpaths-superset.nix { }).paths'  
+```
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+restored in https://github.com/NixOS/nixpkgs/pull/354004

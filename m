@@ -1,19 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.159.10 -> 0.160.7
-Date: Wed, 06 Nov 2024 23:12:13 +0000
-Message-ID: <354066.r2419615609@nixpkgs.nixlore.dev>
-In-Reply-To: <354066@nixpkgs.nixlore.dev>
-References: <354066@nixpkgs.nixlore.dev>
+Subject: Package request: FreeImageLite
+Date: Wed, 06 Nov 2024 23:14:10 +0000
+Message-ID: <354102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354066#pullrequestreview-2419615609
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354102
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Good for me. I'll be waiting for @niklaskorz 's darwin test.
+FreeImage is an Open Source library to work with graphical file formats
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+This is one of dependencies of Moondust Project, TheXTech, and LunaLua.
+
+(From the README)
+
+Note: It seems like, unlike upstream, it isn't abandoned.
+
+**Metadata**
+
+* homepage URL: https://github.com/WohlSoft/libFreeImage
+* source URL: https://github.com/WohlSoft/libFreeImage
+* license: fi, gpl , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354102

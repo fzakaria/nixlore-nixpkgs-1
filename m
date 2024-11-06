@@ -1,32 +1,31 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chicken: remove hardening disable
-Date: Wed, 06 Nov 2024 07:31:06 +0000
-Message-ID: <353966.patch.b6a12f84c650@nixpkgs.nixlore.dev>
-In-Reply-To: <353966@nixpkgs.nixlore.dev>
-References: <353966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.markdownify: fix build
+Date: Wed, 06 Nov 2024 07:31:46 +0000
+Message-ID: <353872.rc1830512699@nixpkgs.nixlore.dev>
+In-Reply-To: <353872.rc1830391659@nixpkgs.nixlore.dev>
+References: <353872@nixpkgs.nixlore.dev> <353872.rc1830391659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353966/commits/b6a12f84c650c228837831709e82af985b0df1ca
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353872#discussion_r1830512699
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/chicken/5/chicken.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/markdownify/default.nix b/pkgs/development/python-modules/markdownify/default.nix
+> @@ -17,9 +17,11 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-qyV/nmvUB1EYgoooydAvikv+t0IfVYg0qnmy3+syoJg=";
+> +  src = fetchFromGitHub {
+> +    owner = "matthewwithanm";
+> +    repo = "python-markdownify";
+> +    rev = "refs/tags/${version}";
 
-diff --git a/pkgs/development/compilers/chicken/5/chicken.nix b/pkgs/development/compilers/chicken/5/chicken.nix
-index 53b4cc9024d5..6d9563b9f662 100644
---- a/pkgs/development/compilers/chicken/5/chicken.nix
-+++ b/pkgs/development/compilers/chicken/5/chicken.nix
-@@ -27,9 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   setupHook = lib.optional (bootstrap-chicken != null) ./setup-hook.sh;
- 
--  # -fno-strict-overflow is not a supported argument in clang
--  hardeningDisable = lib.optionals stdenv.cc.isClang [ "strictoverflow" ];
--
-   makeFlags = [
-     "PLATFORM=${platform}"
-     "PREFIX=$(out)"
+You can't on Github:
+```
+remote: error: GH014: Sorry, branch or tag names starting with 'refs/' are not allowed.
+remote: error: Invalid branch or tag name "refs/tags/release-24.06"
+```

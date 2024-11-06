@@ -1,26 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-sessionx: init at 0-unstable-2024-09-22
-Date: Wed, 06 Nov 2024 14:28:40 +0000
-Message-ID: <343755.rc1831115090@nixpkgs.nixlore.dev>
-In-Reply-To: <343755.patch.a21afd414245@nixpkgs.nixlore.dev>
-References: <343755@nixpkgs.nixlore.dev> <343755.patch.a21afd414245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-cli: init at 0.2.2
+Date: Wed, 06 Nov 2024 15:38:53 +0000
+Message-ID: <343618.c2460099508@nixpkgs.nixlore.dev>
+In-Reply-To: <343618@nixpkgs.nixlore.dev>
+References: <343618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343755#discussion_r1831115090
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343618#issuecomment-2460099508
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -771,6 +771,43 @@ in rec {
->      };
->    };
->  
-> + tmux-sessionx = mkTmuxPlugin {
-> +    pluginName = "sessionx";
-> +    version = "unstable-2024-09-22";
+Thanks for your reviews :smiley: 
 
-```suggestion
-    version = "0-unstable-2024-09-22";
-```
+> error setting password in keyring: exit status 195
+
+You mean this error on darwin?
+
+Only looking at the [code](https://github.com/ente-io/ente/blob/8e1b6d32ee72ca4cc13ec6779bf3f6cc4676e661/cli/pkg/secrets/secret.go#L33) `ENTE_CLI_SECRETS_PATH` only works if the keyring/secret lookup really fails, like in "no dbus to connect to secret service" (in the sandbox).
+
+Unfortunately [`go-keyring`](https://github.com/zalando/go-keyring) calls on
+- darwin: [`/usr/bin/security`](https://github.com/zalando/go-keyring/blob/4e6ecc1e40cf1105719b22318c893cbda2e62bcc/keyring_darwin.go#L43) which seems to work as in returning only `ErrNotFound`
+- windows: a [syscall](https://github.com/danieljoos/wincred/blob/28dd5b4a5c520aab6b6e5cd76ff0403d56138d5b/sys.go#L73) by using `github.com/danieljoos/wincred` which I guess would work and return only `ErrNotFound` too
+
+Leading to trying to save the generated secret in the keyring and [failing](https://github.com/ente-io/ente/blob/8e1b6d32ee72ca4cc13ec6779bf3f6cc4676e661/cli/pkg/secrets/secret.go#L52)
+
+Short term I would guard shell completions generation and `tests.version` by `stdenv.buildPlatform.isLinux` and `stdenv.isLinux` respectively?
+
+And I will ask `ente-io` if they can check for `ENTE_CLI_SECRETS_PATH` before calling `keyring.Get`..

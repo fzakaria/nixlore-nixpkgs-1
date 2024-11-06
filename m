@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dm-control: 1.0.24 -> 1.0.25
-Date: Wed, 06 Nov 2024 08:57:58 +0000
-Message-ID: <353933.merged.1730883478@nixpkgs.nixlore.dev>
-In-Reply-To: <353933@nixpkgs.nixlore.dev>
-References: <353933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-gra: init at 0.6.0; karlender: 0.9.2 -> 0.10.4, refactor
+Date: Wed, 06 Nov 2024 08:59:41 +0000
+Message-ID: <353793.r2417612025@nixpkgs.nixlore.dev>
+In-Reply-To: <353793@nixpkgs.nixlore.dev>
+References: <353793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353933
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353793#pullrequestreview-2417612025
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 277211f7556b8dfb803e6d6c0d6323064b78d4ec.
+Approved.
+
+Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>

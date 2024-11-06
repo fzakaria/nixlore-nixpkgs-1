@@ -1,15 +1,17 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "jakecleary" <jakecleary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: juicefs
-Date: Wed, 06 Nov 2024 18:28:08 +0000
-Message-ID: <353994.c2460490878@nixpkgs.nixlore.dev>
-In-Reply-To: <353994@nixpkgs.nixlore.dev>
-References: <353994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.84.12 -> 1.85.0
+Date: Wed, 06 Nov 2024 18:30:22 +0000
+Message-ID: <354011.r2419124046@nixpkgs.nixlore.dev>
+In-Reply-To: <354011@nixpkgs.nixlore.dev>
+References: <354011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353994#issuecomment-2460490878
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354011#pullrequestreview-2419124046
+X-GitHub-Login: jakecleary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is packaged as juicefs.
+Approved.
+
+Reviewed-by: jakecleary <jakecleary@users.noreply.github.com>

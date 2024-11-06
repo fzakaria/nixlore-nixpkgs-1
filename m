@@ -1,61 +1,56 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.2.45.454.gc16ec9f6 -> 1.2.48.405.gf2c48e6f
-Date: Wed, 06 Nov 2024 14:18:48 +0000
-Message-ID: <354030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.2.45.454.gc16ec9f6 -> 1.2.48.405.gf2c48e6f
+Date: Wed, 06 Nov 2024 14:18:49 +0000
+Message-ID: <354030.patch.409f723e01ca@nixpkgs.nixlore.dev>
+In-Reply-To: <354030@nixpkgs.nixlore.dev>
+References: <354030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354030/commits/409f723e01cafc995b9d1f9adcb821c2c8f82491
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/audio/spotify/linux.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- spotify
-- spotifywm
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354030
-base-commit: 6c0890c6e78c5ef6c8066f1cfb0ca22717ccf099
+diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
+index 3383e47cb8fe..b295d6fa5083 100644
+--- a/pkgs/applications/audio/spotify/linux.nix
++++ b/pkgs/applications/audio/spotify/linux.nix
+@@ -14,14 +14,14 @@ let
+   # If an update breaks things, one of those might have valuable info:
+   # https://aur.archlinux.org/packages/spotify/
+   # https://community.spotify.com/t5/Desktop-Linux
+-  version = "1.2.45.454.gc16ec9f6";
++  version = "1.2.48.405.gf2c48e6f";
+   # To get the latest stable revision:
+   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
+   # To get general information:
+   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
+   # More examples of api usage:
+   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
+-  rev = "79";
++  rev = "80";
+ 
+   deps = [
+     alsa-lib
+@@ -88,7 +88,7 @@ stdenv.mkDerivation {
+   src = fetchurl {
+     name = "spotify-${version}-${rev}.snap";
+     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
+-    hash = "sha512-F1Npz/oKCsMKaQx2M5dm1dhWhaSlt8422tpRWnwuk2yjwLWrOYDY2uKYph8YFXfOdS3mV6u5yVlzgFdDqAFmCQ==";
++    hash = "sha512-Ej9SEhZhssQiH1srcgUW5lQuUNg+htudV7mcnK6o0pW5PiBYZ6qOPEIZ/1tZzD9xkUJ8hCq08fJMB8NQ12KXMg==";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook3 makeShellWrapper squashfsTools ];
+@@ -146,6 +146,7 @@ stdenv.mkDerivation {
+ 
+       rpath="$out/share/spotify:$libdir"
+ 
++      chmod +w "$out/share/spotify/spotify"
+       patchelf \
+         --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+         --set-rpath $rpath $out/share/spotify/spotify

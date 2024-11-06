@@ -1,69 +1,61 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.pybids: fix build
-Date: Wed, 06 Nov 2024 01:35:56 +0000
-Message-ID: <353943.patch.221b2afe7346@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.templateflow: fix build
+Date: Wed, 06 Nov 2024 01:35:57 +0000
+Message-ID: <353943.patch.65835ab8d2a4@nixpkgs.nixlore.dev>
 In-Reply-To: <353943@nixpkgs.nixlore.dev>
 References: <353943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943/commits/221b2afe734658cc09f2b9fdec0cc1783990b0f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943/commits/65835ab8d2a4339d9a7404b28ab1ea6e536a3531
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybids/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/templateflow/default.nix    | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
-index 80db75b9551a..aaf3efd234cd 100644
---- a/pkgs/development/python-modules/pybids/default.nix
-+++ b/pkgs/development/python-modules/pybids/default.nix
-@@ -12,6 +12,7 @@
-   nibabel,
-   bids-validator,
-   sqlalchemy,
-+  universal-pathlib,
-   pytestCheckHook,
-   versioneer,
- }:
-@@ -31,12 +32,12 @@ buildPythonPackage rec {
-     "sqlalchemy"
-   ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     versioneer
-   ] ++ versioneer.optional-dependencies.toml;
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     bids-validator
-     click
-     formulaic
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-     pandas
-     scipy
-     sqlalchemy
-+    universal-pathlib
-   ];
- 
-   pythonImportsCheck = [ "bids" ];
-@@ -64,12 +66,12 @@ buildPythonPackage rec {
-     "test_to_df"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python tools for querying and manipulating BIDS datasets";
-     homepage = "https://github.com/bids-standard/pybids";
-     changelog = "https://github.com/bids-standard/pybids/blob/${version}/CHANGELOG.rst";
--    license = licenses.mit;
--    maintainers = [ ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ wegank ];
-     mainProgram = "pybids";
+diff --git a/pkgs/development/python-modules/templateflow/default.nix b/pkgs/development/python-modules/templateflow/default.nix
+index f00ce991ea3e..32f922065e56 100644
+--- a/pkgs/development/python-modules/templateflow/default.nix
++++ b/pkgs/development/python-modules/templateflow/default.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   pythonOlder,
+   setuptools-scm,
++  hatchling,
++  hatch-vcs,
+   nipreps-versions,
+   pybids,
+   requests,
+@@ -24,8 +26,13 @@ buildPythonPackage rec {
+     hash = "sha256-COS767n2aC65m6AJihZb4NhJ4ZK9YkTAZR7Hcnc/LMs=";
    };
- }
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools-scm
++    hatchling
++    hatch-vcs
++  ];
++
++  dependencies = [
+     nipreps-versions
+     pybids
+     requests
+@@ -33,7 +40,12 @@ buildPythonPackage rec {
+   ];
+ 
+   doCheck = false; # most tests try to download data
+-  #pythonImportsCheck = [ "templateflow" ];  # touches $HOME/.cache, hence needs https://github.com/NixOS/nixpkgs/pull/120300
++
++  postFixup = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  pythonImportsCheck = [ "templateflow" ];
+ 
+   meta = with lib; {
+     homepage = "https://templateflow.org/python-client";

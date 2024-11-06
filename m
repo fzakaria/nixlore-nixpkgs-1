@@ -1,27 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qt6.wrapQtAppsHook: add `qtwayland` to `propagatedBuildInputs`
-Date: Wed, 06 Nov 2024 06:18:34 +0000
-Message-ID: <352419.rc1830443773@nixpkgs.nixlore.dev>
-In-Reply-To: <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
-References: <352419@nixpkgs.nixlore.dev> <352419.patch.c8aec3b28a36@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 06:18:59 +0000
+Message-ID: <352419.rc1830444196@nixpkgs.nixlore.dev>
+In-Reply-To: <352419.patch.ff6a0848ca80@nixpkgs.nixlore.dev>
+References: <352419@nixpkgs.nixlore.dev> <352419.patch.ff6a0848ca80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1830443773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352419#discussion_r1830444196
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -185,9 +185,28 @@ let
 > [...]
-> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
-> +Any Qt package should include `wrapQtAppsHook` or `wrapQtAppsNoGuiHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
->  
->  ::: {.note}
-> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
->  
-> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
-> +`wrapQtAppsHook` propagates `qtwayland` to ensure the Wayland platform plugin is available, which is required for graphical applications to run under wayland on non-Qt based desktops.
+>        wrapQtAppsHook = callPackage
+> -        ({ makeBinaryWrapper }: makeSetupHook
+> +        ({ makeBinaryWrapper, runCommand, qtbase, qtwayland }: makeSetupHook
+>            {
+>              name = "wrap-qt6-apps-hook";
+> +            propagatedBuildInputs = [ makeBinaryWrapper ];
+> +              depsTargetTargetPropagated = [
+> +              (runCommand "${qtbase.__spliced.targetTarget.name or qtbase.name}-only-plugins" { } ''
 
-It doesn't do that anymore, does it?
+Maybe extract this into a function?

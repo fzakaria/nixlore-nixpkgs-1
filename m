@@ -1,19 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: remove openvdb override
-Date: Wed, 06 Nov 2024 17:44:06 +0000
-Message-ID: <354038.c2460406390@nixpkgs.nixlore.dev>
-In-Reply-To: <354038@nixpkgs.nixlore.dev>
-References: <354038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: Fix cross for most versions
+Date: Wed, 06 Nov 2024 17:48:25 +0000
+Message-ID: <353952.rc1831475673@nixpkgs.nixlore.dev>
+In-Reply-To: <353952.rc1830402222@nixpkgs.nixlore.dev>
+References: <353952@nixpkgs.nixlore.dev> <353952.rc1830402222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354038#issuecomment-2460406390
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353952#discussion_r1831475673
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well a 48G limit on the daemon didn't help, it's still ramping up to 51G
+> diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
 
-I'm now running with 20/32 cores which should help
+Hmm. Looking around, `-Wno-register` might also work. Also! Just thought, it might need to be in CXX flags.
 
-Edit: I think because it was building both orca-slicer and bambu-studio at the same time it was still going nuts. Now on `--cores 6` which looks a lot better
+Worst case, we can apply a source patch to remove the register modifiers.

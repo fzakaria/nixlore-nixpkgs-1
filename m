@@ -1,26 +1,19 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.0.3 -> 2.0.4
-Date: Wed, 06 Nov 2024 13:39:32 +0000
-Message-ID: <354022.c2459781514@nixpkgs.nixlore.dev>
-In-Reply-To: <354022@nixpkgs.nixlore.dev>
-References: <354022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
+Date: Wed, 06 Nov 2024 13:42:05 +0000
+Message-ID: <353630.r2418311391@nixpkgs.nixlore.dev>
+In-Reply-To: <353630@nixpkgs.nixlore.dev>
+References: <353630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354022#issuecomment-2459781514
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#pullrequestreview-2418311391
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good on `aarch64-linux`.
 
-Command: `nixpkgs-review pr 354022`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bloop
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>

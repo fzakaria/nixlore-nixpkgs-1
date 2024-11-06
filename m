@@ -1,19 +1,35 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: add an option to control the inclusion of xdg-desktop-portal-gtk
-Date: Wed, 06 Nov 2024 22:06:24 +0000
-Message-ID: <354021.c2460877158@nixpkgs.nixlore.dev>
-In-Reply-To: <354021@nixpkgs.nixlore.dev>
-References: <354021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
+Date: Wed, 06 Nov 2024 22:09:59 +0000
+Message-ID: <353707.rc1831770994@nixpkgs.nixlore.dev>
+In-Reply-To: <353707.patch.2b3a2f48942f@nixpkgs.nixlore.dev>
+References: <353707@nixpkgs.nixlore.dev> <353707.patch.2b3a2f48942f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354021#issuecomment-2460877158
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1831770994
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or maybe even better, an `xdg.portal.gtk.enable` option
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -472,12 +485,16 @@ in
+>        '';
+>      }) cfg.ensureUsers;
+>  
+> +    warnings = lib.optional (cfg.enableTCPIP == true) ''
+> +      Behaviour of `services.postgresql.enableTCPIP` changed from binding on all interfaces to binding on localhost in addition to the unix socket.
 
-i think this is the place it makes the most sense, yeah. something like `xdg.portal.{gtk,gnome,kde,lxqt,...}.{enable,package}` would be the nicest way to actually be able to modify this, and have every compositor module hook up to these, preferring it over `extraPortals`.
+This is wrong: there's now an option called `listenAddresses` that controls where to listen.
 
-that is, if it should be in nixpkgs at all. i'm not against the idea, but i also am not fully convinced. however, if it should be implemented, i think it makes sense to put into `xdg.portal.*`
+Generally, I'm wondering if we shouldn't just deprecate the `enableTCPIP` option and give users fine-grained control over the listen address part.
+
+In fact, we don't even need a `listenAddresses` option, we can just define the option in the freeform settings type (I mean `settings.listen_addresses`).
+
+I.e.
+
+* `options.services.postgresql.enableTCPIP` gives a deprecation warning.
+* if `enableTCPIP` is set, keep the old behavior (and remove it after a while - given that this is a rather central piece, we may want to go that route).
+* when it's `null`, don't touch `listen_addresses`.
+
+Does that make sense?

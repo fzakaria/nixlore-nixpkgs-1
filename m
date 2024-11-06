@@ -1,49 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hdf4: fix typo that breaks toggling netcdf support
-Date: Wed, 06 Nov 2024 09:42:54 +0000
-Message-ID: <353979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf4: fix typo that breaks toggling netcdf support
+Date: Wed, 06 Nov 2024 09:42:55 +0000
+Message-ID: <353979.patch.c410fc65964e@nixpkgs.nixlore.dev>
+In-Reply-To: <353979@nixpkgs.nixlore.dev>
+References: <353979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353979/commits/c410fc65964ef9bd656e92058d815f939c5db887
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/348334 accidentally broke the netcdf support toggle.
-
-This also broke `gdal`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hdf4/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/353979
-base-commit: cba7bbd9d086206c7a14c2699d3f6f5707a54c35
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index c57b6f19b71f..ca839a6bea34 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+       (lib.cmakeBool "HDF4_BUILD_WITH_INSTALL_NAME" false)
+       (lib.cmakeBool "HDF4_ENABLE_JPEG_LIB_SUPPORT" true)
+       (lib.cmakeBool "HDF4_ENABLE_Z_LIB_SUPPORT" true)
+-      (lib.cmakeBool "HDF4_ENABLE_NETCD" netcdfSupport)
++      (lib.cmakeBool "HDF4_ENABLE_NETCDF" netcdfSupport)
+       (lib.cmakeBool "HDF4_BUILD_FORTRAN" fortranSupport)
+       (lib.cmakeBool "HDF4_ENABLE_SZIP_SUPPORT" szipSupport)
+       (lib.cmakeBool "HDF4_ENABLE_SZIP_ENCODING" szipSupport)

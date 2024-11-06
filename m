@@ -1,60 +1,20 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Wed, 06 Nov 2024 07:55:35 +0000
-Message-ID: <353709.c2458930399@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvdb (dependency of bambu-studio, incompatible boost versions)
+Date: Wed, 06 Nov 2024 07:56:45 +0000
+Message-ID: <353863.c2458932201@nixpkgs.nixlore.dev>
+In-Reply-To: <353863@nixpkgs.nixlore.dev>
+References: <353863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2458930399
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353863#issuecomment-2458932201
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @datafoo when was your last known good commit?
+Ah, that would explain, in fact this failure occurs during the build of orca-slicer which is a fork of bambu-studio AFAICT...
 
-The last generation that works for me is 310:
+Good catch @2403772980ygy!
 
-```bash
-$ nixos-version 
-24.05.5562.1bfbbbe5bbf8 (Uakari)
-
-$ nix --version 
-nix (Nix) 2.18.8
-
-$ which nix
-/run/current-system/sw/bin/nix
-
-$ l /run/current-system/sw/bin/nix
-lrwxrwxrwx 1 root root 62 1970-01-01 01:00 /run/current-system/sw/bin/nix -> /nix/store/x6b4rr799djkf8a2abwf59fadcbyasc1-nix-2.18.8/bin/nix
-
-$ uname --all
-Linux redacted 6.6.54 #1-NixOS SMP PREEMPT_DYNAMIC Fri Oct  4 14:30:05 UTC 2024 x86_64 GNU/Linux
-
-```
-
-The first generation that fails for me is 311:
-
-```bash
-$ nixos-version
-24.05.6122.080166c15633 (Uakari)
-
-$ nix --version 
-nix (Nix) 2.18.8
-
-$ which nix
-/run/current-system/sw/bin/nix
-
-$ l /run/current-system/sw/bin/nix
-lrwxrwxrwx 1 root root 62 1970-01-01 01:00 /run/current-system/sw/bin/nix -> /nix/store/ikj1h47p1msvkg7nbyqxabk14n75pfwj-nix-2.18.8/bin/nix
-
-$ uname --all
-Linux redacted 6.6.58 #1-NixOS SMP PREEMPT_DYNAMIC Tue Oct 22 13:46:36 UTC 2024 x86_64 GNU/Linux
-
-```
-
-Observations:
-
-- Nix is at version `2.18.8` in both cases but the store paths are different.
-- The kernel versions are different.
+**EDIT**: Apart from @zhaofengli, I'm just also adding the other orca-slicer maintainers.
+@ovlach @pinpox

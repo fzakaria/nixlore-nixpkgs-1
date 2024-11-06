@@ -1,21 +1,27 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UKI direct boot
-Date: Tue, 05 Nov 2024 18:40:47 +0000
-Message-ID: <341357.c2457907778@nixpkgs.nixlore.dev>
-In-Reply-To: <341357@nixpkgs.nixlore.dev>
-References: <341357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efmt: init at 0.18.2
+Date: Wed, 06 Nov 2024 08:15:06 +0000
+Message-ID: <341138.rc1830560156@nixpkgs.nixlore.dev>
+In-Reply-To: <341138.patch.723e7d019f49@nixpkgs.nixlore.dev>
+References: <341138@nixpkgs.nixlore.dev> <341138.patch.723e7d019f49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341357#issuecomment-2457907778
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341138#discussion_r1830560156
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With systemd v257, we provide a middle ground now: UKIs may now contain multiple "profiles": multiple sets of PE sections can be combined in different ways and then labelled as different profiles. Typically this would be used to build a single UKI that contains 1 kernel and 1 initrd, but 4 different kernel command lines, which would then be combined in 4 profiles, always combining the kernel/initrd and a different command line.
+> diff --git a/pkgs/by-name/ef/efmt/package.nix b/pkgs/by-name/ef/efmt/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "efmt";
+> +  version = "0.18.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sile";
+> +    repo = pname;
 
-> is it possible to pick a profile automatically using eg. only efi vars or by passing an argument in efi shell? or are these completely "dumb" and meant to be parsed by a separate executable?
-
-> you can invoke a UKI and prefix its command line with a string like `@4` to pick profile number 4. The rules are relatively strict and separate from the usual command line syntax, since we profile is parsed and remove from the cmdline before measurement. (the chosen profile is measured separetly).
-
-https://mastodon.social/@pid_eins/113431706149996315
+usage of pname is considered anti-pattern https://github.com/NixOS/nixpkgs/issues/277994

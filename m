@@ -1,20 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: Fix cross for most versions
-Date: Wed, 06 Nov 2024 18:07:16 +0000
-Message-ID: <353952.rc1831499106@nixpkgs.nixlore.dev>
-In-Reply-To: <353952.rc1830402222@nixpkgs.nixlore.dev>
-References: <353952@nixpkgs.nixlore.dev> <353952.rc1830402222@nixpkgs.nixlore.dev>
+Subject: Re: localsend: goes black after sending a file
+Date: Wed, 06 Nov 2024 18:07:46 +0000
+Message-ID: <354044.c2460451813@nixpkgs.nixlore.dev>
+In-Reply-To: <354044@nixpkgs.nixlore.dev>
+References: <354044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353952#discussion_r1831499106
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354044#issuecomment-2460451813
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-
-I don't think we should spend more energy on jdk8 cross until someone who cares about it comes along.
-
-Wno-register didn't work and NIX_CFLAGS should be in cxx flags
-`      "--with-extra-cxxflags='-Wno-error'"` no change
+This is because we had to move to unstable version because the version of Flutter that localsend was using was dropped from nixpkgs. It's likely that at some point a commit was introduced that caused this bug and a later commit fixed it. But no tag actually had said bug.

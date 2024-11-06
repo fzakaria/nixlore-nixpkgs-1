@@ -1,46 +1,44 @@
-From: "cfhammill" <christopher.hammill@unityhealth.to>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.cupy: fix symlink join for build
-Date: Wed, 06 Nov 2024 17:05:23 +0000
-Message-ID: <354056.patch.072cb131bdbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.cupy: 13.2.0 -> 13.3.0
+Date: Wed, 06 Nov 2024 17:05:24 +0000
+Message-ID: <354056.patch.c8da03e1bd24@nixpkgs.nixlore.dev>
 In-Reply-To: <354056@nixpkgs.nixlore.dev>
 References: <354056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354056/commits/072cb131bdbdc4b58a21e8628a408f60e7587df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354056/commits/c8da03e1bd24a17977e8d934efefccfef960648e
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eb06541057f68e01726e3ffc7ae555c252b90364)
+https://github.com/cupy/cupy/releases/tag/v13.3.0
+(cherry picked from commit e359abe16d5fc6c039907f39ff8f720f3e5bee01)
 ---
- pkgs/development/python-modules/cupy/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cupy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index f3fc04933c85..c6cd0b6ff1dc 100644
+index c6cd0b6ff1dc..7c1105f86e01 100644
 --- a/pkgs/development/python-modules/cupy/default.nix
 +++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -18,9 +18,7 @@
- 
- let
-   inherit (cudaPackages) cudnn cutensor nccl;
--  cudatoolkit-joined = symlinkJoin {
--    name = "cudatoolkit-joined-${cudaPackages.cudaVersion}";
--    paths = with cudaPackages; [
-+  outpaths = with cudaPackages; [
-       cuda_cccl # <nv/target>
-       cuda_cccl.dev
-       cuda_cudart
-@@ -37,7 +35,10 @@ let
- 
-       # Missing:
-       # cusparselt
--    ];
-+  ];
-+  cudatoolkit-joined = symlinkJoin {
-+    name = "cudatoolkit-joined-${cudaPackages.cudaVersion}";
-+    paths = outpaths ++ lib.concatMap (f: lib.map f outpaths) [lib.getLib lib.getDev (lib.getOutput "static") (lib.getOutput "stubs")];
-   };
+@@ -43,7 +43,7 @@ let
  in
  buildPythonPackage rec {
+   pname = "cupy";
+-  version = "13.2.0";
++  version = "13.3.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "cupy";
+     repo = "cupy";
+-    rev = "v13.2.0";
+-    hash = "sha256-vZAtpIZztmsYeJeuq7yl7kgZse2azrIM3efHDmUswJI=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eQZwOGCaWZ4b0JCHZlrPHVQVXQwSkibHb02j0czAMt8=";
+     fetchSubmodules = true;
+   };
+ 

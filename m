@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove `refs/tags/` from github release `meta.changelog`
-Date: Wed, 06 Nov 2024 14:16:20 +0000
-Message-ID: <353000.merged.1730902580@nixpkgs.nixlore.dev>
-In-Reply-To: <353000@nixpkgs.nixlore.dev>
-References: <353000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: 0-unstable-2024-10-12 -> 0-unstable-2024-10-27
+Date: Wed, 06 Nov 2024 14:16:34 +0000
+Message-ID: <352583.merged.1730902594@nixpkgs.nixlore.dev>
+In-Reply-To: <352583@nixpkgs.nixlore.dev>
+References: <352583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353000
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352583
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f96eb6a3f69f82c031421652fe645057f0611a40.
+Merged into master as 728c2c661c3bb2c2ee7ad62541228b2981c140a0.

@@ -1,30 +1,35 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] age-plugin-yubikey: add adamcstephens as maintainer
-Date: Wed, 06 Nov 2024 15:59:29 +0000
-Message-ID: <354043.patch.ceb52df314f1@nixpkgs.nixlore.dev>
-In-Reply-To: <354043@nixpkgs.nixlore.dev>
-References: <354043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 11.2 -> 11.2.1
+Date: Wed, 06 Nov 2024 15:59:38 +0000
+Message-ID: <354041.c2460152601@nixpkgs.nixlore.dev>
+In-Reply-To: <354041@nixpkgs.nixlore.dev>
+References: <354041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354043/commits/ceb52df314f1fdcb818d1775f7e3301f329d5f0f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354041#issuecomment-2460152601
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/age-plugin-yubikey/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ag/age-plugin-yubikey/package.nix b/pkgs/by-name/ag/age-plugin-yubikey/package.nix
-index 4047925e4c0f..c45e9b9772a6 100644
---- a/pkgs/by-name/ag/age-plugin-yubikey/package.nix
-+++ b/pkgs/by-name/ag/age-plugin-yubikey/package.nix
-@@ -40,6 +40,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/str4d/age-plugin-yubikey";
-     changelog = "https://github.com/str4d/age-plugin-yubikey/blob/${src.rev}/CHANGELOG.md";
-     license = with licenses; [ mit asl20 ];
--    maintainers = with maintainers; [ kranzes vtuan10 ];
-+    maintainers = with maintainers; [ kranzes vtuan10 adamcstephens ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354041`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- ghidra
+- ghidra-extensions.findcrypt
+- ghidra-extensions.ghidra-delinker-extension
+- ghidra-extensions.ghidra-golanganalyzerextension
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.lightkeeper
+- ghidra-extensions.machinelearning
+- ghidra-extensions.ret-sync
+- ghidra-extensions.sleighdevtools

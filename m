@@ -1,17 +1,19 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: add an option to control the inclusion of xdg-desktop-portal-gtk
-Date: Wed, 06 Nov 2024 17:36:25 +0000
-Message-ID: <354021.c2460391466@nixpkgs.nixlore.dev>
-In-Reply-To: <354021@nixpkgs.nixlore.dev>
-References: <354021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambu-studio: remove openvdb override
+Date: Wed, 06 Nov 2024 17:44:06 +0000
+Message-ID: <354038.c2460406390@nixpkgs.nixlore.dev>
+In-Reply-To: <354038@nixpkgs.nixlore.dev>
+References: <354038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354021#issuecomment-2460391466
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354038#issuecomment-2460406390
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this portal pulls in a huge amount of dependencies and I want to be able to disable it. But since we import the generic wayland module internally in the module, I cannot easily change the options passed to it.
+Well a 48G limit on the daemon didn't help, it's still ramping up to 51G
 
-Maybe other compositors could also use such an option, but I'm not using those so I don't know about them.
+I'm now running with 20/32 cores which should help
+
+Edit: I think because it was building both orca-slicer and bambu-studio at the same time it was still going nuts. Now on `--cores 6` which looks a lot better

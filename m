@@ -1,19 +1,19 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphlan: init at 0-unstable-2024-08-07
-Date: Wed, 06 Nov 2024 21:20:58 +0000
-Message-ID: <340256.c2460807692@nixpkgs.nixlore.dev>
-In-Reply-To: <340256@nixpkgs.nixlore.dev>
-References: <340256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/licenses: add missing spdxId and remove urls from licenses that have a spdxId
+Date: Wed, 06 Nov 2024 21:41:46 +0000
+Message-ID: <340360.r2419481661@nixpkgs.nixlore.dev>
+In-Reply-To: <340360@nixpkgs.nixlore.dev>
+References: <340360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340256#issuecomment-2460807692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340360#pullrequestreview-2419481661
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build of dependency fails
+Approved.
 
-Well, it didn't do that before. Time to investiage.
+Diff LGTM
 
-EDIT: See https://github.com/NixOS/nixpkgs/issues/353639
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

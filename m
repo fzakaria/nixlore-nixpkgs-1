@@ -1,59 +1,15 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "bubuntux" <bubuntux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openai: 1.52.1 -> 1.54.5
-Date: Wed, 06 Nov 2024 19:18:22 +0000
-Message-ID: <354068.patch.9662edb82b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <354068@nixpkgs.nixlore.dev>
-References: <354068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update cloudfare-warp enrollment command
+Date: Wed, 06 Nov 2024 19:42:21 +0000
+Message-ID: <354062.c2460628652@nixpkgs.nixlore.dev>
+In-Reply-To: <354062@nixpkgs.nixlore.dev>
+References: <354062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354068/commits/9662edb82b4d4b0ae6156457301b7c0184fc2ece
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354062#issuecomment-2460628652
+X-GitHub-Login: bubuntux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.52.1...v1.54.5
-
-Changelog: https://github.com/openai/openai-python/releases/tag/v1.54.5
----
- pkgs/development/python-modules/openai/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 3777a84bdb7f..8a44b3453fc6 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -27,6 +27,7 @@
-   pytestCheckHook,
-   dirty-equals,
-   inline-snapshot,
-+  nest-asyncio,
-   pytest-asyncio,
-   pytest-mock,
-   respx,
-@@ -35,7 +36,7 @@
- 
- buildPythonPackage rec {
-   pname = "openai";
--  version = "1.52.1";
-+  version = "1.54.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7.1";
-@@ -44,7 +45,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TTbwhs7rXWIJWOU5bC0wGjXZkBpfBAXb4ycOR9xjTpw=";
-+    hash = "sha256-bDYGE8bm1+qHvhNfLSHG2bW8Wnm1yOEjD/oCzBG+CPw=";
-   };
- 
-   build-system = [
-@@ -77,6 +78,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-     dirty-equals
-     inline-snapshot
-+    nest-asyncio
-     pytest-asyncio
-     pytest-mock
-     respx
+cc @devpikachu  @marcusramberg

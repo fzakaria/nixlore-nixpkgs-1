@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
-Date: Wed, 06 Nov 2024 00:36:25 +0000
-Message-ID: <348025.rc1830247979@nixpkgs.nixlore.dev>
-In-Reply-To: <348025.rc1827407783@nixpkgs.nixlore.dev>
-References: <348025@nixpkgs.nixlore.dev> <348025.rc1827407783@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Power Modes in Quick Settings not appear in latest build & consider updating to GNOME 46.5
+Date: Wed, 06 Nov 2024 04:10:30 +0000
+Message-ID: <347837.c2458688781@nixpkgs.nixlore.dev>
+In-Reply-To: <347837@nixpkgs.nixlore.dev>
+References: <347837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#discussion_r1830247979
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347837#issuecomment-2458688781
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -169,15 +169,24 @@ The build will fail if `shellcheck` finds any issues.
-> [...]
-> -it will check `meta.mainProgram` first, and fall back to `pname` or `name`.
->  The default argument to the command is `--version`, and the version to be checked will be inferred from the given `package` attribute as well.
->  
-> +Note: see also:
-> +
-> +- [`versionCheckHook`](#versioncheckhook), an independent hook with similar functionality.
-> +  - [A comparison between both](#versioncheckhook-comparison-testversion).
-> +  - Given the current limitations of Nixpkgs's tooling and CI, `versionCheckHook` fits better than `testers.testVersion` in most of typical situations.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Done.
+https://discourse.nixos.org/t/gnome-47-scaling-problems-in-768p-screen-power-mode-in-quick-settings-problems/55584/1

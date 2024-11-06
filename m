@@ -1,15 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Sun, 03 Nov 2024 13:59:22 +0000
-Message-ID: <285941.c2453437832@nixpkgs.nixlore.dev>
-In-Reply-To: <285941@nixpkgs.nixlore.dev>
-References: <285941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
+Date: Wed, 06 Nov 2024 22:45:54 +0000
+Message-ID: <285606.rc1831805196@nixpkgs.nixlore.dev>
+In-Reply-To: <285606.rc1826168822@nixpkgs.nixlore.dev>
+References: <285606@nixpkgs.nixlore.dev> <285606.rc1826168822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-2453437832
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285606#discussion_r1831805196
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR at #353242 if anyone here wants to take a look.
+> diff --git a/pkgs/by-name/tc/tcptrace/package.nix b/pkgs/by-name/tc/tcptrace/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +        "mirror://debian/pool/main/t/tcptrace/tcptrace_${final.version}.orig.tar.gz"
+> +      ];
+> +      hash = "sha256-YzgKQFGTPKCJeUdqnfxvlZMIvJ9g1FJVIC44jrVpEL0=";
+> +    })
+> +    (fetchurl {
+> +      url = "mirror://debian/pool/main/t/tcptrace/tcptrace_6.6.7-6.debian.tar.xz";
+> +      hash = "sha256-8rkwzdXcDOc3kACvrlyTQsnSw6AJgy6xA0YrECu63gY=";
+> +    })
+
+Can you tell me more about what you're seeing? The build is working fine for me...

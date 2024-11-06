@@ -1,15 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Antares0982" <Antares0982@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsukimi: 0.16.7 -> 0.16.9
-Date: Wed, 06 Nov 2024 17:03:09 +0000
-Message-ID: <354010.merged.1730912589@nixpkgs.nixlore.dev>
-In-Reply-To: <354010@nixpkgs.nixlore.dev>
-References: <354010@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: setuptools for python39
+Date: Wed, 06 Nov 2024 17:03:21 +0000
+Message-ID: <353830.c2460322845@nixpkgs.nixlore.dev>
+In-Reply-To: <353830@nixpkgs.nixlore.dev>
+References: <353830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354010
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353830#issuecomment-2460322845
+X-GitHub-Login: Antares0982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f51c81eb165370f6ae885513d8cf3fb9a553641b.
+It seems a simple patch like this should work:
+```
+diff --git a/setuptools/_vendor/importlib_metadata/__init__.py b/setuptools/_vendor/importlib_metadata/__init__.py
+index ed4813551..790513de1 100644
+--- a/setuptools/_vendor/importlib_metadata/__init__.py
++++ b/setuptools/_vendor/importlib_metadata/__init__.py
+@@ -836,7 +836,7 @@ class Prepared:
+         """
+         PEP 503 normalization plus dashes as underscores.
+         """
+-        return re.sub(r"[-_.]+", "-", name).lower().replace('-', '_')
++        return re.sub(r"[-_.]+", "-", str(name)).lower().replace('-', '_')
+ 
+     @staticmethod
+     def legacy_normalize(name):
+```
+
+But the reason why the recent nixos-unstable breaks setuptools is still unknown.

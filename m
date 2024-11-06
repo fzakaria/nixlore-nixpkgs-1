@@ -1,19 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinact: 0.2.1 -> 1.0.0
-Date: Wed, 06 Nov 2024 11:26:31 +0000
-Message-ID: <353993.c2459493590@nixpkgs.nixlore.dev>
-In-Reply-To: <353993@nixpkgs.nixlore.dev>
-References: <353993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: fix typo that breaks toggling netcdf support
+Date: Wed, 06 Nov 2024 11:32:13 +0000
+Message-ID: <353979.c2459505161@nixpkgs.nixlore.dev>
+In-Reply-To: <353979@nixpkgs.nixlore.dev>
+References: <353979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353993#issuecomment-2459493590
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353979#issuecomment-2459505161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 353993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pinact
+@ofborg build gdal

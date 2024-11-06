@@ -1,26 +1,29 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
-Date: Wed, 06 Nov 2024 13:30:04 +0000
-Message-ID: <353630.c2459758697@nixpkgs.nixlore.dev>
-In-Reply-To: <353630@nixpkgs.nixlore.dev>
-References: <353630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recordbox: init at 0.8.3
+Date: Wed, 06 Nov 2024 13:32:34 +0000
+Message-ID: <353909.rc1831026208@nixpkgs.nixlore.dev>
+In-Reply-To: <353909.patch.09732d6d13fb@nixpkgs.nixlore.dev>
+References: <353909@nixpkgs.nixlore.dev> <353909.patch.09732d6d13fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#issuecomment-2459758697
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353909#discussion_r1831026208
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/re/recordbox/package.nix b/pkgs/by-name/re/recordbox/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +
+> +    substituteInPlace data/meson.build \
+> +      --replace-fail "['validate', appstream_file]" "['validate-relax', '--nonet', appstream_file]"
+> +  '';
+> +
+> +  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+nit: `importCargoLock` has much slower eval time, so where possible we should use the FOD instead. Perhaps your updated Cargo.lock could be a patch instead?
 
-Command: `nixpkgs-review pr 353630`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zellij
+See https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2227185095

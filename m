@@ -1,20 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Wed, 06 Nov 2024 12:37:35 +0000
-Message-ID: <351868.r2418166417@nixpkgs.nixlore.dev>
-In-Reply-To: <351868@nixpkgs.nixlore.dev>
-References: <351868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.25 -> 2.0.1
+Date: Wed, 06 Nov 2024 13:01:54 +0000
+Message-ID: <351772.c2459696646@nixpkgs.nixlore.dev>
+In-Reply-To: <351772@nixpkgs.nixlore.dev>
+References: <351772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868#pullrequestreview-2418166417
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351772#issuecomment-2459696646
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There are still several failures due to changes in fwupd. I think the gnome failures are fixed on staging-next, I'm not sure about the kde and pantheon ones.
 
-I think we can be reasonably confident that we aren't causing any regressions now. At least on `x86_64-linux` and `aarch64-darwin`.
-@RossComputerGuy can you help out with `aarch64-linux` once more?
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+`staging-next` has landed in `master` a few days ago. Can you try again ?

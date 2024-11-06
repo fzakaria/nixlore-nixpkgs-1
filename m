@@ -1,8 +1,8 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slackdump: init at 2.5.11
-Date: Wed, 06 Nov 2024 10:21:11 +0000
-Message-ID: <343156.closed.1730888471@nixpkgs.nixlore.dev>
+Date: Wed, 06 Nov 2024 10:21:14 +0000
+Message-ID: <343156.reopened.1730888474@nixpkgs.nixlore.dev>
 In-Reply-To: <343156@nixpkgs.nixlore.dev>
 References: <343156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

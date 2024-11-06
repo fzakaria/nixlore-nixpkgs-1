@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
-Date: Wed, 06 Nov 2024 23:20:12 +0000
-Message-ID: <354029.rc1831844636@nixpkgs.nixlore.dev>
-In-Reply-To: <354029.rc1831814663@nixpkgs.nixlore.dev>
-References: <354029@nixpkgs.nixlore.dev> <354029.rc1831814663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-risczero: 0.17.0 -> 1.1.2
+Date: Wed, 06 Nov 2024 23:31:29 +0000
+Message-ID: <353953.c2461007276@nixpkgs.nixlore.dev>
+In-Reply-To: <353953@nixpkgs.nixlore.dev>
+References: <353953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#discussion_r1831844636
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353953#issuecomment-2461007276
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  src = fs.toSource {
-> +    root = ./.;
-> +    fileset = fs.unions [
-> +      ./nixos_rebuild
-> +      ./pyproject.toml
-> +      ./tests
-> +    ];
-> +  };
-
-This is actually (mostly) useless since I moved to `pkgs/by-name` anyway, thanks for the reminder. The main reason I used is because I started the code inside `nixos-rebuild` directory, but now it is in a separate package the only advantage of using `fileset` here would be to filter `package.nix` that is not that important.
+@cameronfyfe Done.

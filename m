@@ -1,50 +1,15 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pypaBuildHook.tests: modernize
-Date: Thu, 07 Nov 2024 10:46:30 +0000
-Message-ID: <354201.patch.6597b74fea10@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_100/100]_python3Packages.*Hook:_support_`=5F=5Fstructure?= =?utf-8?q?dAttrs_=3D_true`_(the_easier=E2=80=A6?=
+Date: Thu, 07 Nov 2024 10:46:31 +0000
+Message-ID: <354201.patch.61dec155d98d@nixpkgs.nixlore.dev>
 In-Reply-To: <354201@nixpkgs.nixlore.dev>
 References: <354201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201/commits/6597b74fea10a79f09ef3fbcf02620e238992845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201/commits/61dec155d98df87a56aea5f3ae78a5c52f51b4ba
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/python/hooks/pypa-build-hook-test.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/hooks/pypa-build-hook-test.nix b/pkgs/development/interpreters/python/hooks/pypa-build-hook-test.nix
-index 4153c21ca4f9..f862429d3987 100644
---- a/pkgs/development/interpreters/python/hooks/pypa-build-hook-test.nix
-+++ b/pkgs/development/interpreters/python/hooks/pypa-build-hook-test.nix
-@@ -10,9 +10,9 @@
-     '';
-     # the source of the example project
-     projectSource = runCommand "my-project-source" {} ''
--      mkdir -p $out/src
-+      mkdir -p $out/src/my_project
-       cp ${pyprojectToml} $out/pyproject.toml
--      touch $out/src/__init__.py
-+      touch $out/src/my_project/__init__.py
-     '';
-     in
-     # this build must never triger conflicts
-@@ -20,11 +20,13 @@
-       pname = "dont-propagate-conflicting-deps";
-       version = "0.0.0";
-       src = projectSource;
--      format = "pyproject";
--      propagatedBuildInputs = [
-+      pyproject = true;
-+      dependencies = [
-         # At least one dependency of `build` should be included here to
-         # keep the test meaningful
-         (mkConflict pythonOnBuildForHost.pkgs.tomli)
-+      ];
-+      build-system = [
-         # setuptools is also needed to build the example project
-         pythonOnBuildForHost.pkgs.setuptools
-       ];
+[nixlore: commit 61dec155d98df87a56aea5f3ae78a5c52f51b4ba is a merge and has no patch of its own.]

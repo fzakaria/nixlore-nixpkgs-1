@@ -1,64 +1,61 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift: Workaround Hydra darwin build problem
-Date: Thu, 07 Nov 2024 10:17:55 +0000
-Message-ID: <354192.patch.8dfed1b9a444@nixpkgs.nixlore.dev>
-In-Reply-To: <354192@nixpkgs.nixlore.dev>
-References: <354192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] edk2: fix subhook submodule URL
+Date: Thu, 07 Nov 2024 10:26:46 +0000
+Message-ID: <354193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354192/commits/8dfed1b9a444dca8e41a1d0f90436664f902634e
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354193
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fail to build with ninja 1.12 when NIX_BUILD_CORES is low (Hydra or Github Actions):
+## Description of changes
 
-```
-ld: warning: directory not found for option '-L/nix/store/g9rbp9m6vs1xj4jl6b6vjb6bm8kgr107-SDKs/MacOSX10.15.sdk/usr/lib/swift'
-...
-ld: warning: Could not find or use auto-linked library 'swiftCompatibility56'
-Undefined symbols for architecture arm64:
-  "__swift_FORCE_LOAD_$_swiftCompatibility56", referenced from:
-      __swift_FORCE_LOAD_$_swiftCompatibility56_$_Optimizer in libswiftCompilerModules-bootstrapping1.a(Optimizer.o)
-  ...
-```
+The URL of the subhook submodule has changed, as the original repository is no longer available.
+https://github.com/tianocore/edk2/issues/6398
 
-Can reproduce using `nix --option cores 2 build -f . swiftPackages.swift-unwrapped`.
+fixes #353769
 
-Until we find out the exact cause, follow [swift upstream][1], pin ninja to version
-1.11.1.
+## `nixpkgs-review` result
 
-[1]: https://github.com/swiftlang/swift/pull/72989
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
 ---
- pkgs/development/compilers/swift/compiler/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
-index 651c6faa566c..8e8cf798db4f 100644
---- a/pkgs/development/compilers/swift/compiler/default.nix
-+++ b/pkgs/development/compilers/swift/compiler/default.nix
-@@ -6,7 +6,7 @@
- , coreutils
- , gnugrep
- , perl
--, ninja
-+, ninja_1_11
- , pkg-config
- , clang
- , bintools
-@@ -190,6 +190,14 @@ let
-     '';
-   };
- 
-+  # https://github.com/NixOS/nixpkgs/issues/327836
-+  # Fail to build with ninja 1.12 when NIX_BUILD_CORES is low (Hydra or Github Actions).
-+  # Can reproduce using `nix --option cores 2 build -f . swiftPackages.swift-unwrapped`.
-+  # Until we find out the exact cause, follow [swift upstream][1], pin ninja to version
-+  # 1.11.1.
-+  # [1]: https://github.com/swiftlang/swift/pull/72989
-+  ninja = ninja_1_11;
-+
- in stdenv.mkDerivation {
-   pname = "swift";
-   inherit (sources) version;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354193
+base-commit: 83fb6c028368e465cd19bb127b86f971a5e41ebc

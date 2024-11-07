@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] vencord: 1.10.5 -> 1.10.6
-Date: Thu, 07 Nov 2024 06:53:41 +0000
-Message-ID: <354077.merged.1730962421@nixpkgs.nixlore.dev>
-In-Reply-To: <354077@nixpkgs.nixlore.dev>
-References: <354077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [llvm-19] rust: use LLVM 19
+Date: Thu, 07 Nov 2024 06:54:53 +0000
+Message-ID: <354149.c2461458483@nixpkgs.nixlore.dev>
+In-Reply-To: <354149@nixpkgs.nixlore.dev>
+References: <354149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354077
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354149#issuecomment-2461458483
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8ebbfa7ff99808ecbce76007ad22f29a051cc958.
+Merging optimistically, since it’s just to another PR branch and we’ll be able to rebase for feedback later.

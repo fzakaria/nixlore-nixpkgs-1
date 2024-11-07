@@ -1,49 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] venera: init at 1.0.7
-Date: Thu, 07 Nov 2024 03:50:25 +0000
-Message-ID: <354133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dart.sqlite3_flutter_libs: init
+Date: Thu, 07 Nov 2024 03:50:26 +0000
+Message-ID: <354133.patch.eec71562456c@nixpkgs.nixlore.dev>
+In-Reply-To: <354133@nixpkgs.nixlore.dev>
+References: <354133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354133/commits/eec71562456c745afc980343fc32cb01f36ae1f9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- dart.sqlite3_flutter_libs: initialized, by overriding the sqlite3_flutter_libs package to avoid the issue where sqlite3_flutter_libs requires downloading sqlite-autoconf.
-- venera: initialized, A comic reader that support reading local and network comics. https://github.com/venera-app/venera
-- hiddify-app: Remove customSourceBuilders, now moved to dart.sqlite3_flutter_libs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../dart/package-source-builders/default.nix  |  1 +
+ .../sqlite3_flutter_libs/default.nix          | 34 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354133
-base-commit: a3a67865fbbd5309e4f90d48b68a05da26434e18
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index d566ab475f09..2358156842c9 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -13,6 +13,7 @@
+   rhttp = callPackage ./rhttp { };
+   sqlcipher_flutter_libs = callPackage ./sqlcipher_flutter_libs { };
+   sqlite3 = callPackage ./sqlite3 { };
++  sqlite3_flutter_libs = callPackage ./sqlite3_flutter_libs { };
+   system_tray = callPackage ./system-tray { };
+   super_native_extensions = callPackage ./super_native_extensions { };
+ }
+diff --git a/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
+new file mode 100644
+index 000000000000..388cd1087b5f
+--- /dev/null
++++ b/pkgs/development/compilers/dart/package-source-builders/sqlite3_flutter_libs/default.nix
+@@ -0,0 +1,34 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++}:
++
++{ version, src, ... }:
++
++let
++  sqlite-autoconf = fetchurl {
++    url = "https://sqlite.org/2024/sqlite-autoconf-3470000.tar.gz";
++    hash = "sha256-g+shpvamSfUG34vTqrhaCPdVbO7V29jep0PqAD/DqVc=";
++  };
++in
++stdenv.mkDerivation {
++  pname = "sqlite3_flutter_libs";
++  inherit version src;
++  inherit (src) passthru;
++
++  postPatch = ''
++    substituteInPlace linux/CMakeLists.txt \
++      --replace-warn "https://sqlite.org/2024/sqlite-autoconf-3470000.tar.gz" "file://${sqlite-autoconf}" \
++      --replace-warn "https://sqlite.org/2024/sqlite-autoconf-3460000.tar.gz" "file://${sqlite-autoconf}"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp -a ./* $out/
++
++    runHook postInstall
++  '';
++}

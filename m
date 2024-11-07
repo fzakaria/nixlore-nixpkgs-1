@@ -1,58 +1,15 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python312Packages.pastedeploy: 3.0.1 -> 3.1
-Date: Thu, 07 Nov 2024 10:45:55 +0000
-Message-ID: <354201.patch.f9954062369e@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] Merge master into staging-next
+Date: Thu, 07 Nov 2024 10:45:56 +0000
+Message-ID: <354201.patch.cb404b388f07@nixpkgs.nixlore.dev>
 In-Reply-To: <354201@nixpkgs.nixlore.dev>
 References: <354201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201/commits/f9954062369e7426938a1bcb97ddaa354bbe47f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201/commits/cb404b388f0743c471737671fc0643bccfaa4d2f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Pylons/pastedeploy/compare/3.0.1...3.1
----
- .../python-modules/pastedeploy/default.nix            | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pastedeploy/default.nix b/pkgs/development/python-modules/pastedeploy/default.nix
-index a68134dfdc31..7d1eacb847e0 100644
---- a/pkgs/development/python-modules/pastedeploy/default.nix
-+++ b/pkgs/development/python-modules/pastedeploy/default.nix
-@@ -4,27 +4,30 @@
-   fetchFromGitHub,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pastedeploy";
--  version = "3.0.1";
--  format = "setuptools";
-+  version = "3.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "Pylons";
--    repo = pname;
-+    repo = "pastedeploy";
-     rev = "refs/tags/${version}";
-     hash = "sha256-8MNeOcYPEYAfghZN/K/1v/tAAdgz/fCvuVnBoru+81Q=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace " --cov" ""
-+      --replace-fail " --cov" ""
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "paste.deploy" ];
+[nixlore: commit cb404b388f0743c471737671fc0643bccfaa4d2f is a merge and has no patch of its own.]

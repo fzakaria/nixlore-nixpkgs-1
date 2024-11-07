@@ -1,111 +1,94 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.djangocms-admin-style: init at 3.3.1
-Date: Thu, 07 Nov 2024 07:42:56 +0000
-Message-ID: <354163.patch.f56f7e0c2a5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.djangocms-text-ckeditor: init at 5.1.6
+Date: Thu, 07 Nov 2024 07:42:57 +0000
+Message-ID: <354163.patch.88890306fe58@nixpkgs.nixlore.dev>
 In-Reply-To: <354163@nixpkgs.nixlore.dev>
 References: <354163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354163/commits/f56f7e0c2a5a35eb1c5a5420b9d753d62d831fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354163/commits/88890306fe58a4e1ef1fe26f4314ca1789f2bfac
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../djangocms-admin-style/default.nix         | 73 +++++++++++++++++++
+ .../djangocms-text-ckeditor/default.nix       | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/djangocms-admin-style/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djangocms-text-ckeditor/default.nix
 
-diff --git a/pkgs/development/python-modules/djangocms-admin-style/default.nix b/pkgs/development/python-modules/djangocms-admin-style/default.nix
+diff --git a/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix b/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix
 new file mode 100644
-index 000000000000..98791482ec83
+index 000000000000..006ff490534c
 --- /dev/null
-+++ b/pkgs/development/python-modules/djangocms-admin-style/default.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/development/python-modules/djangocms-text-ckeditor/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  django,
++  fetchPypi,
 +  pythonOlder,
 +  pytestCheckHook,
 +  setuptools,
-+  pytest-django,
++  html5lib,
++  pillow,
 +  django-cms,
-+  djangocms-admin-style,
++  pytest-django,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "djangocms-admin-style";
-+  version = "3.3.1";
++  pname = "djangocms-text-ckeditor";
++  version = "5.1.6";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "django-cms";
-+    repo = "djangocms-admin-style";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-cDbmC7IJTT3NuVXBnbUVqC7dUfusMdntDGu2tSvxIdQ=";
++  src = fetchPypi {
++    inherit version;
++    pname = "djangocms_text_ckeditor";
++    hash = "sha256-ow2S4FJkO037QUkAf3FheVl2O4BaLw1PSSCVRBhlRX0=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ django ];
++  dependencies = [
++    django-cms
++    html5lib
++    pillow
++  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-django
 +  ];
 +
-+  checkInputs = [ django-cms ];
-+
 +  preCheck = ''
 +    export DJANGO_SETTINGS_MODULE="tests.settings"
 +  '';
 +
-+  disabledTests = [
-+    # django.template.exceptions.TemplateDoesNotExist: admin/inc/cms_upgrade_notification.html
-+    "test_render_update_notification"
-+    # AssertionError: 'my site' != 'example.com'
-+    "test_current_site_name"
-+    # django.core.exceptions.ImproperlyConfigured: settings.DATABASES is improperly configured
-+    "test_render_update_notification"
-+    "test_current_site_name"
-+    "test_for_missing_migrations"
-+  ];
-+
-+  # Tests depend on django-cms which depends on this package.
-+  # To avoid infinite recursion, we only enable tests when building passthru.tests.
++  # Tests require module "djangocms-helper" which is not yet packaged
 +  doCheck = false;
 +
-+  passthru.tests = {
-+    runTests = djangocms-admin-style.overridePythonAttrs (_: {
-+      doCheck = true;
-+    });
-+  };
-+
-+  pythonImportCheck = [ "djangocms_admin_style" ];
++  pythonImportCheck = [ "djangocms_text_ckeditor" ];
 +
 +  meta = {
-+    description = "Django Theme tailored to the needs of django CMS";
-+    homepage = "https://django-cms.org";
-+    changelog = "https://github.com/django-cms/djangocms-admin-style/releases/tag/${version}";
++    description = "Text Plugin for django CMS using CKEditor 4";
++    homepage = "https://github.com/django-cms/djangocms-text-ckeditor";
++    changelog = "https://github.com/django-cms/djangocms-text-ckeditor/blob/${version}/CHANGELOG.rst";
 +    license = lib.licenses.bsd3;
 +    maintainers = [ lib.maintainers.onny ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd1fe1b4ebc0..ebe72fdbb1f8 100644
+index ebe72fdbb1f8..85e07eee808c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3319,6 +3319,8 @@ self: super: with self; {
-   # Pre-release
-   django_5 = callPackage ../development/python-modules/django/5.nix { };
+@@ -3321,6 +3321,8 @@ self: super: with self; {
  
-+  djangocms-admin-style = callPackage ../development/python-modules/djangocms-admin-style { };
+   djangocms-admin-style = callPackage ../development/python-modules/djangocms-admin-style { };
+ 
++  djangocms-text-ckeditor = callPackage ../development/python-modules/djangocms-text-ckeditor { };
 +
    django-admin-datta = callPackage ../development/python-modules/django-admin-datta { };
  

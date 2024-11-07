@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pynecil: 0.2.0 -> 0.2.1
-Date: Thu, 07 Nov 2024 11:19:26 +0000
-Message-ID: <354207.patch.925774043e13@nixpkgs.nixlore.dev>
-In-Reply-To: <354207@nixpkgs.nixlore.dev>
-References: <354207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] teamspeak3: modernise
+Date: Thu, 07 Nov 2024 11:19:29 +0000
+Message-ID: <354161.rc1832507560@nixpkgs.nixlore.dev>
+In-Reply-To: <354161.patch.93a01b05975a@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev> <354161.patch.93a01b05975a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354207/commits/925774043e138114a7895dc54648615873de705c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1832507560
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynecil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +    # Run the installer script non-interactively
+> +    echo -e '\ny' | PAGER=cat sh -e $src
+> +
+> +    # Delete unecessary libraries - these are provided by nixos.
+> +    pushd TeamSpeak3-Client-linux_amd64/
+> +
+> +    # I hate `find`.
+> +    find . -\( -name '*.so' -or -name '*.so.*' -\) -print0 | xargs -0 rm
 
-diff --git a/pkgs/development/python-modules/pynecil/default.nix b/pkgs/development/python-modules/pynecil/default.nix
-index 2066dc3ec02b..70a5a432af1a 100644
---- a/pkgs/development/python-modules/pynecil/default.nix
-+++ b/pkgs/development/python-modules/pynecil/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pynecil";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tr4nt0r";
-     repo = "pynecil";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-57TPgEC7NY75iVj31tdpCOrXUOcsFBy/4XltEHxlNFk=";
-+    hash = "sha256-ZltGA3O6DDOiOddKHMalqmOYrp3IbhAGN7wGfPBP2aA=";
-   };
- 
-   build-system = [
+Why `-print0 | xargs -0 rm` vs `-delete`?

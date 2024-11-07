@@ -1,51 +1,229 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: init at 4.0.0.30 (linux), 4.0.0.5 (darwin)
-Date: Thu, 07 Nov 2024 23:51:31 +0000
-Message-ID: <354355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: init at 4.0.0.30 (linux), 4.0.0.5 (darwin)
+Date: Thu, 07 Nov 2024 23:51:32 +0000
+Message-ID: <354355.patch.e39c6a105f06@nixpkgs.nixlore.dev>
+In-Reply-To: <354355@nixpkgs.nixlore.dev>
+References: <354355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354355/commits/e39c6a105f066634cb808a507c9e0702a3f3a624
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #354234.
-
-Tested on x86_64-linux and x86_64-darwin VM.
-
-**Known bug: cannot open webviews and video player.**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/wechat/package.nix | 204 +++++++++++++++++++++++++++++
+ 1 file changed, 204 insertions(+)
+ create mode 100644 pkgs/by-name/we/wechat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354355
-base-commit: ed1b9995752699c34e16e5baafaf5e517397bec8
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+new file mode 100644
+index 000000000000..15169d015675
+--- /dev/null
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -0,0 +1,204 @@
++{
++  lib,
++  stdenv,
++  appimageTools,
++  fetchurl,
++  undmg,
++  makeWrapper,
++
++  nss,
++  nspr,
++  xorg,
++  pango,
++  zlib,
++  atkmm,
++  libdrm,
++  libxkbcommon,
++  xcbutilwm,
++  xcbutilimage,
++  xcbutilkeysyms,
++  xcbutilrenderutil,
++  mesa,
++  alsa-lib,
++  wayland,
++  atk,
++  qt6,
++  at-spi2-atk,
++  at-spi2-core,
++  dbus,
++  cups,
++  gtk3,
++  libxml2,
++  cairo,
++  freetype,
++  fontconfig,
++  vulkan-loader,
++  gdk-pixbuf,
++  libexif,
++  ffmpeg,
++  pulseaudio,
++  systemd,
++  libuuid,
++  expat,
++  bzip2,
++  glib,
++  libva,
++  libGL,
++  libnotify,
++}:
++
++let
++  pname = "wechat";
++
++  inherit (stdenv.hostPlatform) system;
++
++  src = fetchurl {
++    url =
++      {
++        x86_64-linux = "https://web.archive.org/web/20241107191621/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
++        aarch64-linux = "https://web.archive.org/web/20241107192345/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
++        x86_64-darwin = "https://web.archive.org/web/20241107193311/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac_x86_64.dmg";
++        aarch64-darwin = "http://web.archive.org/web/20241107194014/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac_arm64.dmg";
++      }
++      .${system};
++    hash =
++      {
++        x86_64-linux = "sha256-aleVKrsZsM6k4vbIc79pJ2DmV+hGvUPkOTmiDqCquUE=";
++        aarch64-linux = "sha256-7xLL7r/xFK2qr7oyTnG5+nioZCKRZVgNMhU44RD2Zu4=";
++        x86_64-darwin = "sha256-IMG3By5CnZOwxjOyIUG79XZ8g1HrYY2GkuvUd4Ekpqs=";
++        aarch64-darwin = "sha256-1ocgPaOOn+FntBCuVcKsFJanhCKgQH3lqRuGsfOvp2c=";
++      }
++      .${system};
++  };
++
++  meta = {
++    description = "Connecting a billion people with calls, chats, and more";
++    mainProgram = "wechat";
++    homepage = "https://weixin.qq.com";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ ulysseszhan ];
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++      "aarch64-linux"
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++
++  # See #335658
++  glibcWithoutHardening = stdenv.cc.libc.overrideAttrs (old: {
++    hardeningDisable = (old.hardeningDisable or [ ]) ++ [ "zerocallusedregs" ];
++  });
++
++  # Copied from wechat-uos package
++  wechat-runtime = with xorg; [
++    # Make sure our glibc without hardening gets picked up first
++    (lib.hiPrio glibcWithoutHardening)
++
++    stdenv.cc.cc
++    stdenv.cc.libc
++    pango
++    zlib
++    xcbutilwm
++    xcbutilimage
++    xcbutilkeysyms
++    xcbutilrenderutil
++    libX11
++    libXt
++    libXext
++    libSM
++    libICE
++    libxcb
++    libxkbcommon
++    libxshmfence
++    libXi
++    libXft
++    libXcursor
++    libXfixes
++    libXScrnSaver
++    libXcomposite
++    libXdamage
++    libXtst
++    libXrandr
++    libnotify
++    atk
++    atkmm
++    cairo
++    at-spi2-atk
++    at-spi2-core
++    alsa-lib
++    dbus
++    cups
++    gtk3
++    gdk-pixbuf
++    libexif
++    ffmpeg
++    libva
++    freetype
++    fontconfig
++    libXrender
++    libuuid
++    expat
++    glib
++    nss
++    nspr
++    libGL
++    libxml2
++    pango
++    libdrm
++    mesa
++    vulkan-loader
++    systemd
++    wayland
++    pulseaudio
++    qt6.qt5compat
++    bzip2
++  ];
++
++  linux = appimageTools.wrapType2 rec {
++    inherit pname src meta;
++    version = "4.0.0.30";
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    profile = ''
++      export LC_ALL=C.UTF-8
++    '';
++
++    extraInstallCommands =
++      let
++        appimageContents = appimageTools.extractType2 {
++          inherit (linux) pname version src;
++        };
++      in
++      ''
++        wrapProgram $out/bin/${pname} \
++          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++          --set LD_LIBRARY_PATH "${lib.makeLibraryPath wechat-runtime}"
++        install -Dm444 ${appimageContents}/wechat.desktop -t $out/share/applications
++        install -Dm444 ${appimageContents}/wechat.png -t $out/share/pixmaps
++        substituteInPlace $out/share/applications/wechat.desktop \
++          --replace-fail 'Exec=AppRun' 'Exec=${pname}'
++      '';
++  };
++
++  darwin = stdenv.mkDerivation {
++    inherit pname src meta;
++    version = "4.0.0.5";
++
++    nativeBuildInputs = [ undmg ];
++
++    sourceRoot = ".";
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/Applications
++      cp -r *.app $out/Applications
++
++      runHook postInstall
++    '';
++  };
++in
++if stdenv.hostPlatform.isDarwin then darwin else linux

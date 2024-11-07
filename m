@@ -1,29 +1,75 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
-Date: Thu, 07 Nov 2024 13:04:31 +0000
-Message-ID: <353086.rc1832647846@nixpkgs.nixlore.dev>
-In-Reply-To: <353086.patch.1bae375e38b8@nixpkgs.nixlore.dev>
-References: <353086@nixpkgs.nixlore.dev> <353086.patch.1bae375e38b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygreat: 2019.5.1.dev0 -> 2024.0.2
+Date: Thu, 07 Nov 2024 13:13:17 +0000
+Message-ID: <353406.c2462207971@nixpkgs.nixlore.dev>
+In-Reply-To: <353406@nixpkgs.nixlore.dev>
+References: <353406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#discussion_r1832647846
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353406#issuecomment-2462207971
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    openssl
-> +  ];
-> +
-> +  meta = with lib; {
-> +    mainProgram = "sqlcipher3";
-> +    homepage = "https://github.com/coleifer/sqlcipher3";
-> +    description = "Python 3 bindings for SQLCipher";
-> +    platforms = platforms.unix;
+## `nixpkgs-review` result
 
-```suggestion
-```
-`buildPythonPackage` sets `meta.platforms` by default.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353406`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.greatfet
+- python311Packages.greatfet.dist
+- python311Packages.pygreat
+- python311Packages.pygreat.dist
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.greatfet
+- python311Packages.greatfet.dist
+- python311Packages.pygreat
+- python311Packages.pygreat.dist
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.greatfet
+- python311Packages.greatfet.dist
+- python311Packages.pygreat
+- python311Packages.pygreat.dist
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.greatfet
+- python311Packages.greatfet.dist
+- python311Packages.pygreat
+- python311Packages.pygreat.dist
+- python312Packages.greatfet
+- python312Packages.greatfet.dist
+- python312Packages.pygreat
+- python312Packages.pygreat.dist

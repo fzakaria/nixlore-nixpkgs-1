@@ -1,37 +1,55 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wings_2.2.4_=E2=86=92_2.4.1?=
-Date: Thu, 07 Nov 2024 14:49:35 +0000
-Message-ID: <354245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jitterentropy: switch to cmake build, darwin support, `with lib;` cleanup, RFC format
+Date: Thu, 07 Nov 2024 14:49:58 +0000
+Message-ID: <354238.c2462429242@nixpkgs.nixlore.dev>
+In-Reply-To: <354238@nixpkgs.nixlore.dev>
+References: <354238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354245
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354238#issuecomment-2462429242
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wings
-- Latest released version: 2.4.1
-- Current version on the unstable channel: 2.2.4
-- Current version on the stable/release channel: 2.2.4
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+## `nixpkgs-review` result
 
-**Notify maintainers**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@viric
-
-Changes: https://sourceforge.net/projects/wings/files/wings/2.3/
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Command: `nixpkgs-review pr 354238`
 
 ---
+### `x86_64-darwin`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 12 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- botan3
+- botan3.bin
+- botan3.dev
+- botan3.doc
+- botan3.man
+- jitterentropy
+- jitterentropy.dev
+- keepassxc
+- rehex
+- rnp
+- rnp.dev
+- rnp.lib
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354245
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- botan3
+- botan3.bin
+- botan3.dev
+- botan3.doc
+- botan3.man
+- jitterentropy
+- jitterentropy.dev
+- keepassxc
+- rehex
+- rnp
+- rnp.dev
+- rnp.lib

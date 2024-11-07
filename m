@@ -1,31 +1,30 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] maintainers: add email of katexochen
-Date: Thu, 07 Nov 2024 12:23:43 +0000
-Message-ID: <354218.patch.00a02c9fa5b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] maintainers: update aucub
+Date: Thu, 07 Nov 2024 12:23:44 +0000
+Message-ID: <354218.patch.494b518be5e7@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/00a02c9fa5b5d856f552194b17cedb8eb39fec34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/494b518be5e706146549a6df454f2f06bc16e422
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ maintainers/maintainer-list.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d1051926aacb..c9d10a36c452 100644
+index c9d10a36c452..f53e59971f2a 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -11250,6 +11250,7 @@
-     name = "katanallama";
+@@ -2140,7 +2140,6 @@
    };
-   katexochen = {
-+    email = "katexochen0@gmail.com";
-     github = "katexochen";
-     githubId = 49727155;
-     matrix = "@katexochen:matrix.org";
+   aucub = {
+     name = "aucub";
+-    email = "dr56ekgbb@mozmail.com";
+     github = "aucub";
+     githubId = 78630225;
+   };

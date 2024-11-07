@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: 2024.09.30 -> 2024.10.21
-Date: Thu, 07 Nov 2024 22:49:04 +0000
-Message-ID: <353498.merged.1731019744@nixpkgs.nixlore.dev>
-In-Reply-To: <353498@nixpkgs.nixlore.dev>
-References: <353498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4: add godot_4-mono
+Date: Thu, 07 Nov 2024 23:11:28 +0000
+Message-ID: <353242.merged.1731021088@nixpkgs.nixlore.dev>
+In-Reply-To: <353242@nixpkgs.nixlore.dev>
+References: <353242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353498
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353242
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14434de3e76b7847ebbebf0f9738aaae5101650a.
+Merged into master as e9fbfe4253e9c8d1747816285f7c3ee86a79eede.

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [llvm-19] rust: use LLVM 19
-Date: Thu, 07 Nov 2024 06:54:58 +0000
-Message-ID: <354149.merged.1730962498@nixpkgs.nixlore.dev>
-In-Reply-To: <354149@nixpkgs.nixlore.dev>
-References: <354149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materia-theme-transparent: delete redundant default.nix
+Date: Thu, 07 Nov 2024 06:55:44 +0000
+Message-ID: <354127.r2420091369@nixpkgs.nixlore.dev>
+In-Reply-To: <354127@nixpkgs.nixlore.dev>
+References: <354127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354149
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354127#pullrequestreview-2420091369
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into llvm-19 as 5d76d7a0e18fd2f4e23fa59c2f312311871d1f19.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

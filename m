@@ -1,64 +1,39 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] teamspeak_client: run phase hooks
-Date: Thu, 07 Nov 2024 07:23:59 +0000
-Message-ID: <354161.patch.0f029a19c62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] teamspeak_client: make libredirect a regular runtimeDep
+Date: Thu, 07 Nov 2024 07:24:00 +0000
+Message-ID: <354161.patch.56a739f756c9@nixpkgs.nixlore.dev>
 In-Reply-To: <354161@nixpkgs.nixlore.dev>
 References: <354161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161/commits/0f029a19c62beb5064d0dab178d0414e9dcfd9d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161/commits/56a739f756c9f427e1a99d9f719d4944f5c623b8
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I don't see a need to preload here
 ---
- .../instant-messengers/teamspeak/client.nix          | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../networking/instant-messengers/teamspeak/client.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-index 57118a5b95ed..4a3ca9352b52 100644
+index 4a3ca9352b52..649d4b9f994e 100644
 --- a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
 +++ b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-@@ -94,11 +94,17 @@ stdenv.mkDerivation rec {
-   # + PAGER_PATH=
-   # it's looking for a dependency and didn't find it. Check the script and make sure the dep is in nativeBuildInputs.
-   unpackPhase = ''
-+    runHook preUnpack
-+
-     echo -e '\ny' | PAGER=cat sh -xe $src
-     cd TeamSpeak*
-+
-+    runHook postUnpack
-   '';
+@@ -48,6 +48,7 @@ let
+     libpulseaudio
+     libsForQt5.quazip
+     libcxx
++    libredirect
+   ] ++ (with qt5; [
+     qtbase
+     qtwebengine
+@@ -141,7 +142,6 @@ stdenv.mkDerivation rec {
+       ln -s $out/lib/teamspeak/ts3client $out/bin/ts3client
  
-   buildPhase = ''
-+    runHook preBuild
-+
-     mv ts3client_linux_${arch} ts3client
-     echo "patching ts3client..."
-     patchelf --replace-needed libquazip.so ${libsForQt5.quazip}/lib/libquazip1-qt5.so ts3client
-@@ -107,10 +113,14 @@ stdenv.mkDerivation rec {
-       --set-rpath ${lib.makeLibraryPath deps} \
-       --force-rpath \
-       ts3client
-+
-+    runHook postBuild
-   '';
- 
-   installPhase =
-     ''
-+      runHook preInstall
-+
-       # Delete unecessary libraries - these are provided by nixos.
-       rm *.so.* *.so
-       rm QtWebEngineProcess
-@@ -137,6 +147,8 @@ stdenv.mkDerivation rec {
+       wrapProgram $out/bin/ts3client \
+-        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
+         --set QT_PLUGIN_PATH "${qt5.qtbase}/${qt5.qtbase.qtPluginPrefix}" \
+     '' # wayland is currently broken, remove when TS3 fixes that
      + ''
-       --set QT_QPA_PLATFORM xcb \
-       --set NIX_REDIRECTS /usr/share/X11/xkb=${xkeyboard_config}/share/X11/xkb
-+
-+      runHook postInstall
-     '';
- 
-   dontStrip = true;

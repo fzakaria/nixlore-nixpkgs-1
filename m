@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] cargo-leptos: 0.2.20 -> 0.2.21
-Date: Thu, 07 Nov 2024 12:24:20 +0000
-Message-ID: <354218.patch.972ef477a0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] fastp: 0.23.4 -> 0.24.0
+Date: Thu, 07 Nov 2024 12:24:21 +0000
+Message-ID: <354218.patch.390829d174cf@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/972ef477a0be1e77b9d5f2914b42c4e90d1ba15b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/390829d174cf439a859282676f16dd20cb0bfed2
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-leptos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/biology/fastp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-leptos/default.nix b/pkgs/development/tools/rust/cargo-leptos/default.nix
-index 5a14ac34252d..9bf841fe3ffa 100644
---- a/pkgs/development/tools/rust/cargo-leptos/default.nix
-+++ b/pkgs/development/tools/rust/cargo-leptos/default.nix
-@@ -14,16 +14,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-leptos";
--  version = "0.2.20";
-+  version = "0.2.21";
+diff --git a/pkgs/applications/science/biology/fastp/default.nix b/pkgs/applications/science/biology/fastp/default.nix
+index 0495da0e3c3d..91f6c9d22047 100644
+--- a/pkgs/applications/science/biology/fastp/default.nix
++++ b/pkgs/applications/science/biology/fastp/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fastp";
+-  version = "0.23.4";
++  version = "0.24.0";
  
    src = fetchFromGitHub {
-     owner = "leptos-rs";
-     repo = pname;
+     owner = "OpenGene";
+     repo = "fastp";
      rev = "v${version}";
--    hash = "sha256-45zus+mNOiWWbuF50XpMwc1B6Uoy5E1kUQmtdGVc46g=";
-+    hash = "sha256-Oe65m9io7ihymUjylaWHQM/x7r0y/xXqD313H3oyjN8=";
+-    sha256 = "sha256-hkCo8CiZNJuVcL9Eg/R7YzM7/FEcGEnovV325oWa7y8=";
++    sha256 = "sha256-Jl2Os/6yLWXTDv6irInYlUHpz6QTw8CEMVGFXblAay0=";
    };
  
--  cargoHash = "sha256-54CRNSDWdqD582Vv6d8snYEJrpkQ2Cvp8sjgQ6BcvHY=";
-+  cargoHash = "sha256-wZNtEr6IAy+OABpTm93rOhKAP1NEEYUvokjaVdoaSG4=";
- 
-   buildInputs = optionals isDarwin [
-     SystemConfiguration
+   buildInputs = [ zlib libdeflate isa-l ];

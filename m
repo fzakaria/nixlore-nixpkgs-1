@@ -1,22 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
-Date: Thu, 07 Nov 2024 10:57:52 +0000
-Message-ID: <353630.rc1832477895@nixpkgs.nixlore.dev>
-In-Reply-To: <353630.rc1832466146@nixpkgs.nixlore.dev>
-References: <353630@nixpkgs.nixlore.dev> <353630.rc1832466146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/seaweedfs: init
+Date: Thu, 07 Nov 2024 10:59:19 +0000
+Message-ID: <353890.rc1832479944@nixpkgs.nixlore.dev>
+In-Reply-To: <353890.rc1832450938@nixpkgs.nixlore.dev>
+References: <353890@nixpkgs.nixlore.dev> <353890.rc1832450938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#discussion_r1832477895
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353890#discussion_r1832479944
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-> @@ -30,11 +31,19 @@ rustPlatform.buildRustPackage rec {
->      mandown
->      installShellFiles
->      pkg-config
-> +    (lib.getDev curl)
+> diff --git a/nixos/modules/services/network-filesystems/seaweedfs.nix b/nixos/modules/services/network-filesystems/seaweedfs.nix
+> @@ -0,0 +1,597 @@
+> [...]
+> +        description = "IP address to bind to.";
+> +      };
+> +
+> +      ipBind = lib.mkOption {
+> +        type = lib.types.str;
+> +        default = "";
+> +        description = "IP address to bind to. If empty, defaults to same as ip.";
+> +      };
 
-So that cargo finds curl, using pkg-config. Without this, it doesn't.
+Is not the same.
+That is strange but is options implemented by seaweeds.
+But that help to use private & public ip

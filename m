@@ -1,33 +1,32 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "mateowoetam" <mateowoetam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.159.10 -> 0.160.7
-Date: Thu, 07 Nov 2024 08:57:28 +0000
-Message-ID: <354066.c2461666555@nixpkgs.nixlore.dev>
-In-Reply-To: <354066@nixpkgs.nixlore.dev>
-References: <354066@nixpkgs.nixlore.dev>
+Subject: Package request: MangoJuice
+Date: Thu, 07 Nov 2024 09:02:34 +0000
+Message-ID: <354175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354066#issuecomment-2461666555
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354175
+X-GitHub-Login: mateowoetam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Project description**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+_A simple tool for configuring MangoHud settings, offering a lightweight alternative to GOverlay for easily setting up and managing MangoHud._
 
-Command: `nixpkgs-review pr 354066`
+**Metadata**
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
+* homepage URL: https://github.com/radiolamp/mangojuice
+* source URL: https://github.com/radiolamp/mangojuice
+* license: GPL-3.0
+* platforms: unix, linux
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [issues you find important].
 
-- zed-editor
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354175

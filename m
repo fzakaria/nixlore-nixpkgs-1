@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ruby0b" <ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 1.119.1 -> 1.120.1
-Date: Thu, 07 Nov 2024 01:29:11 +0000
-Message-ID: <354083.c2461133506@nixpkgs.nixlore.dev>
-In-Reply-To: <354083@nixpkgs.nixlore.dev>
-References: <354083@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pyload-ng
+Date: Thu, 07 Nov 2024 01:49:17 +0000
+Message-ID: <354115.c2461150973@nixpkgs.nixlore.dev>
+In-Reply-To: <354115@nixpkgs.nixlore.dev>
+References: <354115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354083#issuecomment-2461133506
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354115#issuecomment-2461150973
+X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like we're not supposed to use the built-in database backups: https://github.com/immich-app/immich/issues/13971#issuecomment-2461128994
+js2py had a critical security vulnerability and was therefore removed (#349550) which is why pyload no longer builds with python3.11 (the version used by nixos-23.11).
+You can use the nixos-unstable version of pyload-ng (set `services.pyload.package` accordingly) until nixos-24.11 releases.
+
+(Ideally the error would mention this but I don't think that's worth working on at this point)

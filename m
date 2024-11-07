@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 8.10.1 -> 8.11.0
-Date: Thu, 07 Nov 2024 09:34:28 +0000
-Message-ID: <353968.merged.1730972068@nixpkgs.nixlore.dev>
-In-Reply-To: <353968@nixpkgs.nixlore.dev>
-References: <353968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
+Date: Thu, 07 Nov 2024 09:46:46 +0000
+Message-ID: <353928.rc1832372695@nixpkgs.nixlore.dev>
+In-Reply-To: <353928.rc1832284836@nixpkgs.nixlore.dev>
+References: <353928@nixpkgs.nixlore.dev> <353928.rc1832284836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353968
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353928#discussion_r1832372695
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8021f83f58034a785bcd63b38467d1f56caa7ec1.
+> diff --git a/pkgs/development/python-modules/terminaltables3/default.nix b/pkgs/development/python-modules/terminaltables3/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    hash = "sha256-Tj7v4gmqiQBaCjTRUlc5QkVpcp7im15kqN1Rxevat38=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Display simple tables in terminals";
+> +    homepage = "https://github.com/matthewdeanmartin/terminaltables3";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ kekschen ];
+
+Already done. I'm still waiting for #353536

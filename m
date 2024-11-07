@@ -1,71 +1,30 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xwayland-satellite: 0.4-unstable-2024-09-15 -> 0.5
-Date: Thu, 07 Nov 2024 21:06:01 +0000
-Message-ID: <354326.patch.fdf46420405e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xwayland-satellite: add meta.changelog
+Date: Thu, 07 Nov 2024 21:06:02 +0000
+Message-ID: <354326.patch.56d1dce26b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <354326@nixpkgs.nixlore.dev>
 References: <354326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354326/commits/fdf46420405e0482b4775ff3451b3e639842cd8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354326/commits/56d1dce26b5cd8ced3f872c0f9623ef902c51b94
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Supreeeme/xwayland-satellite/releases/tag/v0.5
-Diff: https://github.com/Supreeeme/xwayland-satellite/compare/b962a0f33b503aa39c9cf6919f488b664e5b79b4...v0.5
 ---
- pkgs/by-name/xw/xwayland-satellite/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/xw/xwayland-satellite/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
-index 19194ffabd85..a04b4d54e5a3 100644
+index a04b4d54e5a3..c39830d8bf73 100644
 --- a/pkgs/by-name/xw/xwayland-satellite/package.nix
 +++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
-@@ -3,23 +3,23 @@
-   fetchFromGitHub,
-   libxcb,
-   makeBinaryWrapper,
-+  nix-update-script,
-   pkg-config,
-   rustPlatform,
--  unstableGitUpdater,
-   xcb-util-cursor,
-   xwayland,
-   withSystemd ? true,
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
-   pname = "xwayland-satellite";
--  version = "0.4-unstable-2024-09-15";
-+  version = "0.5";
- 
-   src = fetchFromGitHub {
-     owner = "Supreeeme";
-     repo = "xwayland-satellite";
--    rev = "b962a0f33b503aa39c9cf6919f488b664e5b79b4";
--    hash = "sha256-OANPb73V/RQDqtpIcbzeJ93KuOHKFQv+1xXC44Ut7tY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-nq7bouXQXaaPPo/E+Jbq+wNHnatD4dY8OxSrRqzvy6s=";
-   };
- 
-   postPatch = ''
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage {
-       --replace-fail '/usr/local/bin' "$out/bin"
-   '';
- 
--  cargoHash = "sha256-1EtwGMoLfYK0VZj8jdQiweO/RHGBzyEoeMEI4pmqfu8=";
-+  cargoHash = "sha256-KnkU+uLToD0cBNgPnRiR34XHIphQWoATjim1E/MVf48=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-       --prefix PATH : "${lib.makeBinPath [ xwayland ]}"
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Xwayland outside your Wayland compositor";
+@@ -63,6 +63,7 @@ rustPlatform.buildRustPackage rec {
+       Grants rootless Xwayland integration to any Wayland compositor implementing xdg_wm_base.
+     '';
+     homepage = "https://github.com/Supreeeme/xwayland-satellite";
++    changelog = "https://github.com/Supreeeme/xwayland-satellite/releases/tag/v${version}";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [
+       if-loop69420

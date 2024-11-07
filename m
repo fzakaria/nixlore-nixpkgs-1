@@ -1,67 +1,56 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Switch Prometheus to RFC42
-Date: Thu, 07 Nov 2024 10:35:43 +0000
-Message-ID: <354199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use getLib when accessing clang / libclang / stdenv.cc.cc
+Date: Thu, 07 Nov 2024 10:37:43 +0000
+Message-ID: <354197.c2461888560@nixpkgs.nixlore.dev>
+In-Reply-To: <354197@nixpkgs.nixlore.dev>
+References: <354197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354199
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354197#issuecomment-2461888560
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## `nixpkgs-review` result
 
-Currently, all known Prometheus options are declared manually in the Prometheus module:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/dba414932936fde69f0606b4f1d87c5bc0003ede/nixos/modules/services/monitoring/prometheus/default.nix
-
-This leads to some options being forgotten during upgrades and such. See for example #235080
-
-As another example, I tried the following config:
-
-``` nix
-  services.prometheus = {
-    enable = true;
-
-    scrapeConfigs = [
-      {
-        job_name = "...";
-        http_sd_configs = [
-          {
-            url = "https://...";
-            authorization = {
-              type = "Token";
-              credentials_file = "/...";
-            };
-          }
-        ];
-      }
-    ];
-  };
-```
-
-But it didn't evaluate due to the Prometheus module not knowing the `http_sd_configs.*.authorization` option.
-
-I think that since we now have RFC42, a more future proof way of handling Prometheus configuration would be something like this:
-
-``` nix
-  services.prometheus = {
-    # ...
-
-    settings.scrape_configs = { ... };
-  };
-```
-
-That way, no option can be forgotten, and the config file is checked by Prometheus during the build either way. It would also remove all those options from `man configuration.nix` and search.nixos.org, which I personally find more readable.
-
-What do you think?
-
-cc @fpletz @willibutz @Frostman
-
-## Technical details
-
-Tested on NixOS 24.05
+Command: `nixpkgs-review`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354199
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- planetary_annihilation
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPluginsUpdater
+```
+NIXPKGS_ALLOW_UNFREE=1 nix-build -A planetary_annihilation
+these 2 derivations will be built:
+  /nix/store/hvgri7gjcaiq98s09v2bim2768qzs21q-PA_Linux_62857.tar.bz2.drv
+  /nix/store/qk2yy0g9ipplj8fbkrc03mqabn7c0ak3-planetary-annihalation-62857.drv
+building '/nix/store/hvgri7gjcaiq98s09v2bim2768qzs21q-PA_Linux_62857.tar.bz2.drv'...
+
+***
+This file has to be downloaded manually via nix-prefetch-url.
+***
+```

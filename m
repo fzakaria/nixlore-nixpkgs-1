@@ -1,174 +1,161 @@
 From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/73] openjpeg: fix up tests
-Date: Thu, 07 Nov 2024 00:02:27 +0000
-Message-ID: <354107.patch.da65c302a18a@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/73] gcc{10,11,12,13,14}: reorder .cfi_startproc with label
+Date: Thu, 07 Nov 2024 00:02:28 +0000
+Message-ID: <354107.patch.2de1b4b14e17@nixpkgs.nixlore.dev>
 In-Reply-To: <354107@nixpkgs.nixlore.dev>
 References: <354107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/da65c302a18a59c48111bdf219de09cd4b314ce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/2de1b4b14e17f42ba8b4bf43a29347c91511e008
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests were failing with clang-19 due to vendoring an old zlib. However,
-even with the compile error fixed the tests would report success even
-with the majority of them failing due to a missing data directory.
-
-download the data directory to run the tests and just run tests by
-cmake. 8% of the tests do fail and are excluded
+fixes llvm-18+ builds which require that an asm label precedes the
+.cfi_startproc pseudo instruction.
 ---
- pkgs/by-name/op/openjpeg/exclude-tests | 52 +++++++++++++++++++++++++
- pkgs/by-name/op/openjpeg/package.nix   | 54 ++++++++++++++++----------
- 2 files changed, 85 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/by-name/op/openjpeg/exclude-tests
+ .../cfi_startproc-reorder-label-09-1.diff     | 16 +++++++++++++
+ .../cfi_startproc-reorder-label-14-1.diff     | 16 +++++++++++++
+ .../cfi_startproc-reorder-label-2.diff        | 16 +++++++++++++
+ .../compilers/gcc/patches/default.nix         | 23 +++++++++++++------
+ 4 files changed, 64 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-09-1.diff
+ create mode 100644 pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-14-1.diff
+ create mode 100644 pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff
 
-diff --git a/pkgs/by-name/op/openjpeg/exclude-tests b/pkgs/by-name/op/openjpeg/exclude-tests
+diff --git a/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-09-1.diff b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-09-1.diff
 new file mode 100644
-index 000000000000..060c48e8fe85
+index 000000000000..ee27f402956e
 --- /dev/null
-+++ b/pkgs/by-name/op/openjpeg/exclude-tests
-@@ -0,0 +1,52 @@
-+NR-C1P0-p0_04.j2k-compare2base
-+NR-C1P0-p0_05.j2k-compare2base
-+NR-C1P0-p0_06.j2k-compare2base
-+NR-C1P1-p1_02.j2k-compare2base
-+NR-C1P1-p1_03.j2k-compare2base
-+NR-C1P1-p1_04.j2k-compare2base
-+NR-C1P1-p1_05.j2k-compare2base
-+NR-JP2-file2.jp2-compare2base
-+NR-RIC-subsampling_1.jp2-compare2base
-+NR-RIC-subsampling_2.jp2-compare2base
-+NR-RIC-zoo1.jp2-compare2base
-+NR-RIC-zoo2.jp2-compare2base
-+NR-DEC-_00042.j2k-2-decode-md5
-+NR-DEC-buxI.j2k-9-decode-md5
-+NR-DEC-CT_Phillips_JPEG2K_Decompr_Problem.j2k-13-decode-md5
-+NR-DEC-Marrin.jp2-18-decode-md5
-+NR-DEC-kodak_2layers_lrcp.j2c-31-decode-md5
-+NR-DEC-kodak_2layers_lrcp.j2c-32-decode-md5
-+NR-DEC-file409752.jp2-40-decode-md5
-+NR-DEC-issue188_beach_64bitsbox.jp2-41-decode-md5
-+NR-DEC-issue206_image-000.jp2-42-decode-md5
-+NR-DEC-issue205.jp2-43-decode-md5
-+NR-DEC-issue228.j2k-60-decode-md5
-+NR-DEC-issue142.j2k-66-decode-md5
-+NR-DEC-issue134.jp2-67-decode-md5
-+NR-DEC-issue135.j2k-68-decode-md5
-+NR-DEC-issue208.jp2-69-decode-md5
-+NR-DEC-issue211.jp2-70-decode-md5
-+NR-DEC-issue226.j2k-74-decode
-+NR-DEC-issue226.j2k-74-decode-md5
-+NR-DEC-p1_04.j2k-124-decode-md5
-+NR-DEC-p1_04.j2k-125-decode-md5
-+NR-DEC-p1_04.j2k-126-decode-md5
-+NR-DEC-p1_04.j2k-127-decode-md5
-+NR-DEC-p1_04.j2k-128-decode-md5
-+NR-DEC-p1_04.j2k-129-decode-md5
-+NR-DEC-p1_04.j2k-131-decode-md5
-+NR-DEC-p1_04.j2k-138-decode-md5
-+NR-DEC-p1_04.j2k-140-decode-md5
-+NR-DEC-p0_04.j2k-166-decode-md5
-+NR-DEC-p0_04.j2k-167-decode-md5
-+NR-DEC-p0_04.j2k-168-decode-md5
-+NR-DEC-p0_04.j2k-172-decode-md5
-+NR-DEC-issue205.jp2-253-decode-md5
-+NR-DEC-issue236-ESYCC-CDEF.jp2-254-decode-md5
-+NR-DEC-issue559-eci-090-CIELab.jp2-255-decode-md5
-+NR-DEC-issue559-eci-091-CIELab.jp2-256-decode-md5
-+NR-DEC-db11217111510058.jp2-306-decode-md5
-+NR-DEC-tnsot_zero.jp2-307-decode-md5
-+NR-DEC-Bretagne1_ht_lossy.j2k-311-decode-md5
-+Found-But-No-Test-issue1472-bigloop.j2k
-+Found-But-No-Test-small_world_non_consecutive_tilepart_tlm.jp2
-diff --git a/pkgs/by-name/op/openjpeg/package.nix b/pkgs/by-name/op/openjpeg/package.nix
-index 0bfa1067a7f7..618a251ce515 100644
---- a/pkgs/by-name/op/openjpeg/package.nix
-+++ b/pkgs/by-name/op/openjpeg/package.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, cmake, pkg-config
--, libpng, libtiff, zlib, lcms2, jpylyzer
-+, libpng, libtiff, zlib, lcms2
- , jpipLibSupport ? false # JPIP library & executables
- , jpipServerSupport ? false, curl, fcgi # JPIP Server
- , jdk
-@@ -17,33 +17,42 @@
- , vips
- }:
- 
--let
--  mkFlag = optSet: flag: "-D${flag}=${if optSet then "ON" else "OFF"}";
--in
--
- stdenv.mkDerivation rec {
-   pname = "openjpeg";
-   version = "2.5.2";
- 
--  src = fetchFromGitHub {
--    owner = "uclouvain";
--    repo = "openjpeg";
--    rev = "v${version}";
--    hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
--  };
-+  srcs = [
-+    (fetchFromGitHub {
-+      owner = "uclouvain";
-+      repo = "openjpeg";
-+      rev = "v${version}";
-+      hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
-+    })
-+    # data for tests. may need to get updated with package
-+    # https://github.com/uclouvain/openjpeg-data
-+    (fetchFromGitHub {
-+      name = "data";
-+      owner = "uclouvain";
-+      repo = "openjpeg-data";
-+      rev = "a428429db695fccfc6d698bd13b6937dffd9d005";
-+      hash = "sha256-udUi7sPNQJ5uCIAM8SqMGee6vRj1QbF9pLjdpNTQE5k=";
-+    })
-+  ];
++++ b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-09-1.diff
+@@ -0,0 +1,16 @@
++this patch fixes build for clang-18+
 +
-+  sourceRoot = "source";
- 
-   outputs = [ "out" "dev" ];
- 
-   cmakeFlags = [
--    "-DCMAKE_INSTALL_NAME_DIR=\${CMAKE_INSTALL_PREFIX}/lib"
--    "-DBUILD_SHARED_LIBS=ON"
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-     "-DBUILD_CODEC=ON"
-     "-DBUILD_THIRDPARTY=OFF"
--    (mkFlag jpipLibSupport "BUILD_JPIP")
--    (mkFlag jpipServerSupport "BUILD_JPIP_SERVER")
-+    (lib.cmakeBool "BUILD_JPIP" jpipLibSupport)
-+    (lib.cmakeBool "BUILD_JPIP_SERVER" jpipServerSupport)
-     "-DBUILD_VIEWER=OFF"
-     "-DBUILD_JAVA=OFF"
--    (mkFlag doCheck "BUILD_TESTING")
-+    "-DOPJ_DATA_ROOT=../../data"
-+    (lib.cmakeBool "BUILD_TESTING" doCheck)
-   ];
- 
-   nativeBuildInputs = [ cmake pkg-config ];
-@@ -52,12 +61,15 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals jpipServerSupport [ curl fcgi ]
-     ++ lib.optional (jpipLibSupport) jdk;
- 
--  doCheck = (!stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isPower64); # tests fail on aarch64-linux and powerpc64
--  nativeCheckInputs = [ jpylyzer ];
-+  # tests fail on aarch64-linux and powerpc64
-+  doCheck = !stdenv.hostPlatform.isPower64
-+    && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++diff --git a/libgcc/config/aarch64/lse.S b/libgcc/config/aarch64/lse.S
++index d3235bc33..1a56eb61c 100644
++--- a/libgcc/config/aarch64/lse.S
+++++ b/libgcc/config/aarch64/lse.S
++@@ -170,8 +170,8 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
++ 	.globl	\name
++ 	.hidden	\name
++ 	.type	\name, %function
++-	.cfi_startproc
++ \name:
+++	.cfi_startproc
++ 	BTI_C
++ .endm
++ 
+diff --git a/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-14-1.diff b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-14-1.diff
+new file mode 100644
+index 000000000000..ea6dfe9c9b47
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-14-1.diff
+@@ -0,0 +1,16 @@
++this patch fixes build for clang-18+
 +
-   checkPhase = ''
--    substituteInPlace ../tools/ctest_scripts/travis-ci.cmake \
--      --replace "JPYLYZER_EXECUTABLE=" "JPYLYZER_EXECUTABLE=\"$(command -v jpylyzer)\" # "
--    OPJ_SOURCE_DIR=.. ctest -S ../tools/ctest_scripts/travis-ci.cmake
-+    runHook preCheck
-+    ctest -j $NIX_BUILD_CORES \
-+          -E '.*jpylyser' --exclude-from-file ${./exclude-tests}
-+    runHook postCheck
-   '';
++diff --git a/libgcc/config/aarch64/lse.S b/libgcc/config/aarch64/lse.S
++index ecef47086..b478dd4d9 100644
++--- a/libgcc/config/aarch64/lse.S
+++++ b/libgcc/config/aarch64/lse.S
++@@ -174,8 +174,8 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
++ 	.globl	\name
++ 	HIDDEN(\name)
++ 	SYMBOL_TYPE(\name, %function)
++-	.cfi_startproc
++ \name:
+++	.cfi_startproc
++ .endm
++ 
++ .macro	ENDFN name
+diff --git a/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff
+new file mode 100644
+index 000000000000..83aecff1a0df
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff
+@@ -0,0 +1,16 @@
++this patch fixes build for clang-18+
++
++diff --git a/libgcc/config/aarch64/lse.S b/libgcc/config/aarch64/lse.S
++index d3235bc33..1a56eb61c 100644
++--- a/libgcc/config/aarch64/lse.S
+++++ b/libgcc/config/aarch64/lse.S
++@@ -197,8 +197,8 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
++ 	.text
++ 	.balign	16
++ 	.private_extern	_\name
++-	.cfi_startproc
++ _\name:
+++	.cfi_startproc
++ 	BTI_C
++ .endm
++ 
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 4e2518baff9e..0f2e8369eaad 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -40,6 +40,15 @@ let
+   is9  = majorVersion == "9";
+   is8  = majorVersion == "8";
+   is7  = majorVersion == "7";
++
++  # We only apply these patches when building a native toolchain for
++  # aarch64-darwin, as it breaks building a foreign one:
++  # https://github.com/iains/gcc-12-branch/issues/18
++  canApplyIainsDarwinPatches = stdenv.hostPlatform.isDarwin
++    && stdenv.hostPlatform.isAarch64
++    && buildPlatform == hostPlatform
++    && hostPlatform == targetPlatform;
++
+   inherit (lib) optionals optional;
+ in
  
-   passthru = {
+@@ -71,6 +80,8 @@ in
+ ++ optional langFortran (if atLeast12 then ./gcc-12-gfortran-driving.patch else ./gfortran-driving.patch)
+ ++ [ ./ppc-musl.patch ]
+ ++ optional (atLeast9 && langD) ./libphobos.patch
++++ optional (atLeast9 && !atLeast14) ./cfi_startproc-reorder-label-09-1.diff
++++ optional (atLeast14 && !canApplyIainsDarwinPatches) ./cfi_startproc-reorder-label-14-1.diff
+ 
+ 
+ 
+@@ -135,9 +146,7 @@ in
+   "12" = [ ./gnat-darwin-dylib-install-name.patch ];
+ }.${majorVersion} or [])
+ 
+-# We only apply this patch when building a native toolchain for aarch64-darwin, as it breaks building
+-# a foreign one: https://github.com/iains/gcc-12-branch/issues/18
+-++ optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && buildPlatform == hostPlatform && hostPlatform == targetPlatform) ({
++++ optionals canApplyIainsDarwinPatches ({
+   "14" = [
+     (fetchpatch {
+       name = "gcc-14-darwin-aarch64-support.patch";
+@@ -159,24 +168,24 @@ in
+     name = "gcc-13-darwin-aarch64-support.patch";
+     url = "https://raw.githubusercontent.com/Homebrew/formula-patches/bda0faddfbfb392e7b9c9101056b2c5ab2500508/gcc/gcc-13.3.0.diff";
+     sha256 = "sha256-RBTCBXIveGwuQGJLzMW/UexpUZdDgdXprp/G2NHkmQo=";
+-  }) ];
++  }) ./cfi_startproc-reorder-label-2.diff ];
+   "12" = [ (fetchurl {
+     name = "gcc-12-darwin-aarch64-support.patch";
+     url = "https://raw.githubusercontent.com/Homebrew/formula-patches/1ed9eaea059f1677d27382c62f21462b476b37fe/gcc/gcc-12.4.0.diff";
+     sha256 = "sha256-wOjpT79lps4TKG5/E761odhLGCphBIkCbOPiQg/D1Fw=";
+-  }) ];
++  }) ./cfi_startproc-reorder-label-2.diff ];
+   "11" = [ (fetchpatch {
+     # There are no upstream release tags in https://github.com/iains/gcc-11-branch.
+     # 5cc4c42a0d4de08715c2eef8715ad5b2e92a23b6 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-11.5.0
+     url = "https://github.com/iains/gcc-11-branch/compare/5cc4c42a0d4de08715c2eef8715ad5b2e92a23b6..gcc-11.5-darwin-r0.diff";
+     hash = "sha256-7lH+GkgkrE6nOp9PMdIoqlQNWK31s6oW+lDt1LIkadE=";
+-  }) ];
++  }) ./cfi_startproc-reorder-label-2.diff ];
+   "10" = [ (fetchpatch {
+     # There are no upstream release tags in https://github.com/iains/gcc-10-branch.
+     # d04fe55 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-10.5.0
+     url = "https://github.com/iains/gcc-10-branch/compare/d04fe5541c53cb16d1ca5c80da044b4c7633dbc6...gcc-10-5Dr0-pre-0.diff";
+     hash = "sha256-kVUHZKtYqkWIcqxHG7yAOR2B60w4KWLoxzaiFD/FWYk=";
+-  }) ];
++  }) ./cfi_startproc-reorder-label-2.diff ];
+ }.${majorVersion} or [])
+ 
+ # Work around newer AvailabilityInternal.h when building older versions of GCC.

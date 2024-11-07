@@ -1,28 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Thu, 07 Nov 2024 12:39:09 +0000
-Message-ID: <354161.rc1832613845@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 12:39:19 +0000
+Message-ID: <354161.rc1832614039@nixpkgs.nixlore.dev>
+In-Reply-To: <354161.rc1832505381@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev> <354161.rc1832505381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1832613845
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1832614039
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-> @@ -90,34 +62,65 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
+> @@ -0,0 +1,143 @@
 > [...]
+> +  buildPhase = ''
 > +    runHook preBuild
->  
->      echo -e '\ny' | PAGER=cat sh -xe $src
-> -    cd TeamSpeak*
->  
-> -    runHook postUnpack
-> -  '';
+> +
+> +    # Run the installer script non-interactively
+> +    echo -e '\ny' | PAGER=cat sh -e $src
+> +
 > +    # Delete unecessary libraries - these are provided by nixos.
+> +    pushd TeamSpeak3-Client-linux_amd64/
 
-```suggestion
-```
+The thing is that this needs to happen after the installer has run. It seems more sensible to me to have the installer be ran in the `buildPhase` rather than the `unpackPhase` as that's the primary process that produces the desired binaries.
+
+All the directory switching is now also encapsulated within the buildPhase though which I also like better.

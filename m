@@ -1,34 +1,31 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/acme: remove unused binding in tests
-Date: Thu, 07 Nov 2024 12:23:42 +0000
-Message-ID: <354218.patch.c48ee85fba16@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] maintainers: add email of katexochen
+Date: Thu, 07 Nov 2024 12:23:43 +0000
+Message-ID: <354218.patch.00a02c9fa5b5@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/c48ee85fba166d938da38ce7562bb0d96c58ffb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/00a02c9fa5b5d856f552194b17cedb8eb39fec34
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- nixos/tests/common/acme/server/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ maintainers/maintainer-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
-index 457495cdb2c0..893c6924027f 100644
---- a/nixos/tests/common/acme/server/default.nix
-+++ b/nixos/tests/common/acme/server/default.nix
-@@ -54,11 +54,6 @@ let
-   testCerts = import ./snakeoil-certs.nix;
-   domain = testCerts.domain;
- 
--  resolver = let
--    message = "You need to define a resolver for the acme test module.";
--    firstNS = lib.head config.networking.nameservers;
--  in if config.networking.nameservers == [] then throw message else firstNS;
--
-   pebbleConf.pebble = {
-     listenAddress = "0.0.0.0:443";
-     managementListenAddress = "0.0.0.0:15000";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d1051926aacb..c9d10a36c452 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11250,6 +11250,7 @@
+     name = "katanallama";
+   };
+   katexochen = {
++    email = "katexochen0@gmail.com";
+     github = "katexochen";
+     githubId = 49727155;
+     matrix = "@katexochen:matrix.org";

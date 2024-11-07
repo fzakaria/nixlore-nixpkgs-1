@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.huum: 0.7.10 -> 0.7.11
-Date: Thu, 07 Nov 2024 18:43:50 +0000
-Message-ID: <354252.merged.1731005030@nixpkgs.nixlore.dev>
-In-Reply-To: <354252@nixpkgs.nixlore.dev>
-References: <354252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetrim: init at 0.0.1
+Date: Thu, 07 Nov 2024 18:44:54 +0000
+Message-ID: <354130.c2462974555@nixpkgs.nixlore.dev>
+In-Reply-To: <354130@nixpkgs.nixlore.dev>
+References: <354130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354252
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354130#issuecomment-2462974555
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee07356696508bcea9d8788cd9c1a76fae04e86.
+LGTM, could you squash the commits, please.

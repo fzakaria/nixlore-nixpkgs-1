@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-nomad: migrate to new apple-sdk structure, move to by-name
-Date: Thu, 07 Nov 2024 21:43:13 +0000
-Message-ID: <354071.merged.1731015793@nixpkgs.nixlore.dev>
-In-Reply-To: <354071@nixpkgs.nixlore.dev>
-References: <354071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: fix missing tray icon
+Date: Thu, 07 Nov 2024 21:48:32 +0000
+Message-ID: <354181.r2422227929@nixpkgs.nixlore.dev>
+In-Reply-To: <354181@nixpkgs.nixlore.dev>
+References: <354181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354071
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354181#pullrequestreview-2422227929
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7516232a6bf821825c2bd114abcaec1bcd1e54d.
+Approved.
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

@@ -1,29 +1,29 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
-Date: Thu, 07 Nov 2024 20:23:16 +0000
-Message-ID: <353086.rc1833322138@nixpkgs.nixlore.dev>
-In-Reply-To: <353086.rc1832647846@nixpkgs.nixlore.dev>
-References: <353086@nixpkgs.nixlore.dev> <353086.rc1832647846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccmhunter: Init at 1.0.6-unstable-2024-10-30
+Date: Thu, 07 Nov 2024 20:31:20 +0000
+Message-ID: <353121.rc1833330356@nixpkgs.nixlore.dev>
+In-Reply-To: <353121.rc1832363157@nixpkgs.nixlore.dev>
+References: <353121@nixpkgs.nixlore.dev> <353121.rc1832363157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#discussion_r1833322138
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353121#discussion_r1833330356
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    openssl
-> +  ];
-> +
-> +  meta = with lib; {
-> +    mainProgram = "sqlcipher3";
-> +    homepage = "https://github.com/coleifer/sqlcipher3";
-> +    description = "Python 3 bindings for SQLCipher";
-> +    platforms = platforms.unix;
+> +    cryptography
+> +    impacket
+> +    ldap3
+> +    pandas
+> +    pyasn1
+> +    pyasn1-modules
+> +    requests
+> +    requests-kerberos
 
-@phaer that was your code, would you mind to edit this? (Push to belamu:353082-bump-signal-export-to-3.2.0 should be possible for you)
+It seems the using rev currently does not have it anymore. It's ok to just remove this dependency here.
 
-My question again (from a learning ambition): where could I've seen this information? The only documentation of buildPythonPackage I've found was [here](https://dream2nix.dev/reference/buildPythonPackage/) which did not write about meta(.platforms). So far I haven't l found/learned where buildPythonPackage (or similar) are defined to see this information in source code.
+https://github.com/garrettfoster13/sccmhunter/blob/7f493d1499fec1a694d949d9de17f25acdb6a0a9/lib/attacks/admin.py

@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
-Date: Thu, 07 Nov 2024 22:57:26 +0000
-Message-ID: <354063.r2422323199@nixpkgs.nixlore.dev>
-In-Reply-To: <354063@nixpkgs.nixlore.dev>
-References: <354063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno-cli: init at 1.34.2, bruno: 1.34 -> 1.34.2
+Date: Thu, 07 Nov 2024 22:58:54 +0000
+Message-ID: <354339.c2463390942@nixpkgs.nixlore.dev>
+In-Reply-To: <354339@nixpkgs.nixlore.dev>
+References: <354339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#pullrequestreview-2422323199
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354339#issuecomment-2463390942
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, thanks for addressing the feedback.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 354339`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli

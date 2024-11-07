@@ -1,52 +1,56 @@
-From: "arminius-smh" <armin@sprejz.de>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pwvucontrol: 0.4.5 -> 0.4.7
-Date: Thu, 07 Nov 2024 12:23:49 +0000
-Message-ID: <354218.patch.f7d3c110b32c@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] spotify: 1.2.45.454.gc16ec9f6 -> 1.2.48.405.gf2c48e6f
+Date: Thu, 07 Nov 2024 12:23:50 +0000
+Message-ID: <354218.patch.6be1e6afc4e6@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/f7d3c110b32cfbbea78437a36e5b43d67d7d517f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/6be1e6afc4e6e1a72d9c84a0264badc138f8f182
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/pwvucontrol/Cargo.lock  | 2 +-
- pkgs/applications/audio/pwvucontrol/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/spotify/linux.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/pwvucontrol/Cargo.lock b/pkgs/applications/audio/pwvucontrol/Cargo.lock
-index d3df103deeca..9047b639e3ce 100644
---- a/pkgs/applications/audio/pwvucontrol/Cargo.lock
-+++ b/pkgs/applications/audio/pwvucontrol/Cargo.lock
-@@ -880,7 +880,7 @@ dependencies = [
+diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
+index 3383e47cb8fe..b295d6fa5083 100644
+--- a/pkgs/applications/audio/spotify/linux.nix
++++ b/pkgs/applications/audio/spotify/linux.nix
+@@ -14,14 +14,14 @@ let
+   # If an update breaks things, one of those might have valuable info:
+   # https://aur.archlinux.org/packages/spotify/
+   # https://community.spotify.com/t5/Desktop-Linux
+-  version = "1.2.45.454.gc16ec9f6";
++  version = "1.2.48.405.gf2c48e6f";
+   # To get the latest stable revision:
+   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
+   # To get general information:
+   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
+   # More examples of api usage:
+   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
+-  rev = "79";
++  rev = "80";
  
- [[package]]
- name = "pwvucontrol"
--version = "0.4.5"
-+version = "0.4.7"
- dependencies = [
-  "anyhow",
-  "futures",
-diff --git a/pkgs/applications/audio/pwvucontrol/default.nix b/pkgs/applications/audio/pwvucontrol/default.nix
-index 2726f1bedcab..203315886168 100644
---- a/pkgs/applications/audio/pwvucontrol/default.nix
-+++ b/pkgs/applications/audio/pwvucontrol/default.nix
-@@ -34,13 +34,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pwvucontrol";
--  version = "0.4.5";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "saivert";
-     repo = "pwvucontrol";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-s4sop1qmqPVOGX7erRfClUUcixNhi+wUY5MXSmv+zVk=";
-+    hash = "sha256-v8xANTbaIPIAPoukP8rcVzM6NHNpS2Ej/nfdmg3Vgvg=";
+   deps = [
+     alsa-lib
+@@ -88,7 +88,7 @@ stdenv.mkDerivation {
+   src = fetchurl {
+     name = "spotify-${version}-${rev}.snap";
+     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
+-    hash = "sha512-F1Npz/oKCsMKaQx2M5dm1dhWhaSlt8422tpRWnwuk2yjwLWrOYDY2uKYph8YFXfOdS3mV6u5yVlzgFdDqAFmCQ==";
++    hash = "sha512-Ej9SEhZhssQiH1srcgUW5lQuUNg+htudV7mcnK6o0pW5PiBYZ6qOPEIZ/1tZzD9xkUJ8hCq08fJMB8NQ12KXMg==";
    };
  
-   cargoDeps = rustPlatform.importCargoLock {
+   nativeBuildInputs = [ wrapGAppsHook3 makeShellWrapper squashfsTools ];
+@@ -146,6 +146,7 @@ stdenv.mkDerivation {
+ 
+       rpath="$out/share/spotify:$libdir"
+ 
++      chmod +w "$out/share/spotify/spotify"
+       patchelf \
+         --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+         --set-rpath $rpath $out/share/spotify/spotify

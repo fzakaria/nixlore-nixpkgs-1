@@ -1,67 +1,91 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/73] qt5.qtbase: use system freetype and libpng
-Date: Thu, 07 Nov 2024 00:02:51 +0000
-Message-ID: <354107.patch.8d819b5b0f01@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/73] openjpeg: fix eval
+Date: Thu, 07 Nov 2024 00:02:52 +0000
+Message-ID: <354107.patch.0406f6c9a75f@nixpkgs.nixlore.dev>
 In-Reply-To: <354107@nixpkgs.nixlore.dev>
 References: <354107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/8d819b5b0f017a724d2d62a03d0e7d63fe04dbc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/0406f6c9a75fc1b14913111ad23be8879a7218c0
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These work on Darwin, and using the system libpng avoids an issue trying to build the vendored version of libpng with clang 18.
+python3Packages.pylibjpeg-openjpeg tries to access openjpeg.src which
+was changed to srcs in 1f9a1d01ba8ad00af4bff49c302f2071d35b1ac9. Change
+it back.
 ---
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/op/openjpeg/package.nix | 40 +++++++++++++---------------
+ 1 file changed, 18 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index c61ce503f4f5..1ed4bfc8b2c2 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: ({
-     libxml2 libxslt openssl sqlite zlib
+diff --git a/pkgs/by-name/op/openjpeg/package.nix b/pkgs/by-name/op/openjpeg/package.nix
+index 618a251ce515..15296d33b85d 100644
+--- a/pkgs/by-name/op/openjpeg/package.nix
++++ b/pkgs/by-name/op/openjpeg/package.nix
+@@ -17,29 +17,26 @@
+ , vips
+ }:
  
-     # Text rendering
--    harfbuzz icu
-+    freetype harfbuzz icu
++let
++  # may need to get updated with package
++  # https://github.com/uclouvain/openjpeg-data
++  test-data = fetchFromGitHub {
++    owner = "uclouvain";
++    repo = "openjpeg-data";
++    rev = "a428429db695fccfc6d698bd13b6937dffd9d005";
++    hash = "sha256-udUi7sPNQJ5uCIAM8SqMGee6vRj1QbF9pLjdpNTQE5k=";
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "openjpeg";
+   version = "2.5.2";
  
-     # Image formats
-     libjpeg libpng
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: ({
-       dbus glib udev
+-  srcs = [
+-    (fetchFromGitHub {
+-      owner = "uclouvain";
+-      repo = "openjpeg";
+-      rev = "v${version}";
+-      hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
+-    })
+-    # data for tests. may need to get updated with package
+-    # https://github.com/uclouvain/openjpeg-data
+-    (fetchFromGitHub {
+-      name = "data";
+-      owner = "uclouvain";
+-      repo = "openjpeg-data";
+-      rev = "a428429db695fccfc6d698bd13b6937dffd9d005";
+-      hash = "sha256-udUi7sPNQJ5uCIAM8SqMGee6vRj1QbF9pLjdpNTQE5k=";
+-    })
+-  ];
+-
+-  sourceRoot = "source";
++  src = fetchFromGitHub {
++    owner = "uclouvain";
++    repo = "openjpeg";
++    rev = "v${version}";
++    hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
++  };
  
-       # Text rendering
--      fontconfig freetype
-+      fontconfig
+   outputs = [ "out" "dev" ];
  
-       libdrm
+@@ -51,9 +48,8 @@ stdenv.mkDerivation rec {
+     (lib.cmakeBool "BUILD_JPIP_SERVER" jpipServerSupport)
+     "-DBUILD_VIEWER=OFF"
+     "-DBUILD_JAVA=OFF"
+-    "-DOPJ_DATA_ROOT=../../data"
+     (lib.cmakeBool "BUILD_TESTING" doCheck)
+-  ];
++  ] ++ lib.optional doCheck "-DOPJ_DATA_ROOT=${test-data}";
  
-@@ -323,6 +323,7 @@ stdenv.mkDerivation (finalAttrs: ({
-     "-system-sqlite"
-     ''-${if mysqlSupport then "plugin" else "no"}-sql-mysql''
-     ''-${if postgresql != null then "plugin" else "no"}-sql-psql''
-+    "-system-libpng"
+   nativeBuildInputs = [ cmake pkg-config ];
  
-     "-make libs"
-     "-make tools"
-@@ -332,8 +333,6 @@ stdenv.mkDerivation (finalAttrs: ({
-     ++ (
-       if stdenv.hostPlatform.isDarwin then [
-       "-no-fontconfig"
--      "-qt-freetype"
--      "-qt-libpng"
-       "-no-framework"
-       "-no-rpath"
-     ] else [
-@@ -351,8 +350,6 @@ stdenv.mkDerivation (finalAttrs: ({
-       ''-${lib.optionalString (cups == null) "no-"}cups''
-       "-dbus-linked"
-       "-glib"
--    ] ++ [
--      "-system-libpng"
-     ] ++ lib.optional withGtk3 "-gtk"
-       ++ lib.optional withLibinput "-libinput"
-       ++ [
+@@ -61,7 +57,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals jpipServerSupport [ curl fcgi ]
+     ++ lib.optional (jpipLibSupport) jdk;
+ 
+-  # tests fail on aarch64-linux and powerpc64
++  # tests did fail on powerpc64
+   doCheck = !stdenv.hostPlatform.isPower64
+     && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 

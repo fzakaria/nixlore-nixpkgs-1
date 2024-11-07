@@ -1,32 +1,31 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] signal-desktop-beta:7.32.0-beta.1 -> 7.33.0-beta.1
-Date: Thu, 07 Nov 2024 16:02:57 +0000
-Message-ID: <354256.patch.e630ab066e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] signal-desktop-(generic): use --replace-fail
+Date: Thu, 07 Nov 2024 16:02:58 +0000
+Message-ID: <354256.patch.614795583f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <354256@nixpkgs.nixlore.dev>
 References: <354256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354256/commits/e630ab066e270a522e817985cbee640b8299e6be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354256/commits/614795583f3a13d4b1e055425898c4e5c2c2b5b8
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/signal-desktop/generic.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-index a0d752151b96..fa07e2d1e477 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop-beta";
-   dir = "Signal Beta";
--  version = "7.32.0-beta.1";
-+  version = "7.33.0-beta.1";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
--  hash = "sha256-WrHF7Y8OcEOr+W/Jhc+Hj5jCtOjKigZ02N9N/hE+XLA=";
-+  hash = "sha256-17ZSdfGS28OqXb0UBbel+tR8UTh07pPQNIoKmuUtzZ0=";
- }
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index ab5ec2a53391..77754a0122e1 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -237,7 +237,7 @@ stdenv.mkDerivation rec {
+ 
+     # Fix the desktop link
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace "/opt/${dir}/${pname}" $out/bin/${pname} \
++      --replace-fail "/opt/${dir}/${pname}" $out/bin/${pname} \
+       --replace-fail "StartupWMClass=Signal" "StartupWMClass=signal"
+ 
+     # Note: The following path contains bundled libraries:

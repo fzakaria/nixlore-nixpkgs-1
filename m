@@ -1,143 +1,48 @@
 From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] cygwin: create libc from joined newlib-cygwin and mingw_w64
-Date: Thu, 07 Nov 2024 04:29:27 +0000
-Message-ID: <354137.patch.85dd4c2a0385@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] readline: fix compilation under Cygwin
+Date: Thu, 07 Nov 2024 04:29:28 +0000
+Message-ID: <354137.patch.8692585ef3fd@nixpkgs.nixlore.dev>
 In-Reply-To: <354137@nixpkgs.nixlore.dev>
 References: <354137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137/commits/85dd4c2a0385b73ddee90b382f6d998a41d25adf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137/commits/8692585ef3fdff570e56747fe75f34e8e08da0dc
 X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/windows/cygwin/default.nix | 107 ++++++++++++--------
- 1 file changed, 64 insertions(+), 43 deletions(-)
+ pkgs/development/libraries/readline/8.2.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/cygwin/default.nix b/pkgs/os-specific/windows/cygwin/default.nix
-index a5b95f2b5b90..6f2ed2cf3729 100644
---- a/pkgs/os-specific/windows/cygwin/default.nix
-+++ b/pkgs/os-specific/windows/cygwin/default.nix
-@@ -10,56 +10,77 @@
-   flex,
-   perl,
-   mingw_w64,
-+  symlinkJoin,
+diff --git a/pkgs/development/libraries/readline/8.2.nix b/pkgs/development/libraries/readline/8.2.nix
+index 7bf5caf4060f..40833dec2533 100644
+--- a/pkgs/development/libraries/readline/8.2.nix
++++ b/pkgs/development/libraries/readline/8.2.nix
+@@ -3,7 +3,7 @@
+ , updateAutotoolsGnuConfigScriptsHook
+ , ncurses, termcap
+ , curses-library ?
+-    if stdenv.hostPlatform.isWindows
++    if stdenv.hostPlatform.isWindows && !stdenv.hostPlatform.isUnix
+     then termcap
+     else ncurses
  }:
+@@ -35,13 +35,15 @@ stdenv.mkDerivation rec {
+      in
+        import ./readline-8.2-patches.nix patch);
  
--stdenv.mkDerivation {
--  pname = "cygwin";
-+let
-+  newlib-cygwin = stdenv.mkDerivation {
-+    pname = "cygwin";
- 
--  inherit (cygwin_headers)
--    version
--    src
--    meta
--    patches
--    ;
-+    inherit (cygwin_headers)
-+      version
-+      src
-+      meta
-+      patches
-+      ;
- 
--  preConfigure = ''
--    pushd winsup
--    aclocal --force
--    autoconf -f
--    automake -ac
--    rm -rf autom4te.cache
--    popd
--    patch -p0 -i ${./after-autogen.patch}
--  '';
-+    preConfigure = ''
-+      pushd winsup
-+      aclocal --force
-+      autoconf -f
-+      automake -ac
-+      rm -rf autom4te.cache
-+      popd
-+      patch -p0 -i ${./after-autogen.patch}
-+    '';
- 
--  postPatch = ''
--    patchShebangs --build winsup/cygwin/scripts
--  '';
-+    postPatch = ''
-+      patchShebangs --build winsup/cygwin/scripts
-+    '';
- 
--  env.CXXFLAGS_FOR_TARGET = "-Wno-error";
-+    env.CXXFLAGS_FOR_TARGET = "-Wno-error";
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [
--    autoconf
--    automake
--    bison
--    cocom-tool-set
--    flex
--    perl
--  ];
--  buildInputs = [ mingw_w64 ];
-+    depsBuildBuild = [ buildPackages.stdenv.cc ];
-+    nativeBuildInputs = [
-+      autoconf
-+      automake
-+      bison
-+      cocom-tool-set
-+      flex
-+      perl
-+    ];
-+    buildInputs = [ mingw_w64 ];
- 
--  hardeningDisable = [ "fortify" ];
--  configurePlatforms = [
--    "build"
--    "target"
--  ];
--  configureFlags = [
--    "--disable-shared"
--    "--disable-doc"
--    "--enable-static"
--    "--disable-dumper"
--    "--with-cross-bootstrap"
--    "ac_cv_prog_CC=gcc"
-+    postInstall = ''
-+      mv $out/x86_64-pc-cygwin/* $out/
-+      rmdir $out/x86_64-pc-cygwin
-+    '';
++  hardeningDisable = lib.optionals stdenv.hostPlatform.isCygwin [ "fortify" ];
 +
-+    hardeningDisable = [
-+      "fortify"
-+      "stackprotector"
-+    ];
-+    configurePlatforms = [
-+      "build"
-+      "target"
-+    ];
-+    configureFlags = [
-+      "--disable-shared"
-+      "--disable-doc"
-+      "--enable-static"
-+      "--disable-dumper"
-+      "--with-cross-bootstrap"
-+      "ac_cv_prog_CC=gcc"
-+    ];
-+  };
-+in
-+# TODO: Is there something like nix-support which would achieve this better?
-+symlinkJoin {
-+  pname = "cygwin-and-mingw_w64";
-+  inherit (newlib-cygwin) version;
-+  paths = [
-+    newlib-cygwin
-+    mingw_w64
-+    mingw_w64.dev
-   ];
- }
+   patches = lib.optionals (curses-library.pname == "ncurses") [
+     ./link-against-ncurses.patch
+   ] ++ [
+     ./no-arch_only-8.2.patch
+   ]
+   ++ upstreamPatches
+-  ++ lib.optionals stdenv.hostPlatform.isWindows [
++  ++ lib.optionals (stdenv.hostPlatform.isWindows && !stdenv.hostPlatform.isUnix) [
+     (fetchpatch {
+       name = "0001-sigwinch.patch";
+       url = "https://github.com/msys2/MINGW-packages/raw/90e7536e3b9c3af55c336d929cfcc32468b2f135/mingw-w64-readline/0001-sigwinch.patch";

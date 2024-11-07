@@ -1,47 +1,68 @@
-From: "Antares0982" <Antares0982@users.noreply.github.com>
+From: "antares" <antares@alyr.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.setuptools: fix setuptools for python39
-Date: Thu, 07 Nov 2024 15:02:48 +0000
-Message-ID: <354248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.setuptools: fix #353830
+Date: Thu, 07 Nov 2024 15:02:49 +0000
+Message-ID: <354248.patch.a30431418a17@nixpkgs.nixlore.dev>
+In-Reply-To: <354248@nixpkgs.nixlore.dev>
+References: <354248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354248/commits/a30431418a174e798d994ccd9051776a82a38441
 X-GitHub-Login: Antares0982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #353830
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/setuptools/default.nix           | 11 ++++++++---
+ .../python-modules/setuptools/str-fix.patch         | 13 +++++++++++++
+ 2 files changed, 21 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/setuptools/str-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354248
-base-commit: a46925097143c5535a814c0d9ca53b29fb2a5d1d
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 8b53de0a4890..9d7c8bcab440 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
+   python,
+   wheel,
++  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,9 +21,13 @@ buildPythonPackage rec {
+     hash = "sha256-ZvhXfusayUHHFXl7ZBksFhxTi1p+Va6qAwq7Fo7Tg/s=";
+   };
+ 
+-  patches = [
+-    ./tag-date.patch
+-  ];
++  patches =
++    [
++      ./tag-date.patch
++    ]
++    ++ lib.optionals (pythonOlder "3.10") [
++      ./str-fix.patch
++    ];
+ 
+   nativeBuildInputs = [ wheel ];
+ 
+diff --git a/pkgs/development/python-modules/setuptools/str-fix.patch b/pkgs/development/python-modules/setuptools/str-fix.patch
+new file mode 100644
+index 000000000000..673492203f95
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools/str-fix.patch
+@@ -0,0 +1,13 @@
++diff --git a/setuptools/_vendor/importlib_metadata/__init__.py b/setuptools/_vendor/importlib_metadata/__init__.py
++index ed4813551..790513de1 100644
++--- a/setuptools/_vendor/importlib_metadata/__init__.py
+++++ b/setuptools/_vendor/importlib_metadata/__init__.py
++@@ -836,7 +836,7 @@ class Prepared:
++         """
++         PEP 503 normalization plus dashes as underscores.
++         """
++-        return re.sub(r"[-_.]+", "-", name).lower().replace('-', '_')
+++        return re.sub(r"[-_.]+", "-", str(name)).lower().replace('-', '_')
++ 
++     @staticmethod
++     def legacy_normalize(name):

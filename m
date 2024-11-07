@@ -1,15 +1,15 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp: fix cross compilation
-Date: Thu, 07 Nov 2024 00:30:19 +0000
-Message-ID: <354106.c2461078890@nixpkgs.nixlore.dev>
-In-Reply-To: <354106@nixpkgs.nixlore.dev>
-References: <354106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bruno: 1.34.0 -> 1.34.2
+Date: Thu, 07 Nov 2024 00:30:47 +0000
+Message-ID: <354103.c2461079305@nixpkgs.nixlore.dev>
+In-Reply-To: <354103@nixpkgs.nixlore.dev>
+References: <354103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354106#issuecomment-2461078890
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354103#issuecomment-2461079305
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the patch could be upstreamed. https://gitlab.gnome.org/GNOME/gssdp doesn't look too dead either. They even have a branch for 1.4, so both should be replaceable by fetchpatch.
+In https://github.com/NixOS/nixpkgs/pull/339769 I found out bruno removed canvas (the unused dependency that caused issues on darwin), but it got added back again in https://github.com/usebruno/bruno/commit/cc8f3de8b.

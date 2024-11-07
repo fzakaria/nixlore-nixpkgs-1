@@ -1,15 +1,24 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gettext: fix compiling with clang
-Date: Thu, 07 Nov 2024 03:39:57 +0000
-Message-ID: <348676.c2461253877@nixpkgs.nixlore.dev>
-In-Reply-To: <348676@nixpkgs.nixlore.dev>
-References: <348676@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 03:40:46 +0000
+Message-ID: <348676.rc1832008158@nixpkgs.nixlore.dev>
+In-Reply-To: <348676.rc1832007581@nixpkgs.nixlore.dev>
+References: <348676@nixpkgs.nixlore.dev> <348676.rc1832007581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348676#issuecomment-2461253877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348676#discussion_r1832008158
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, it seems to be in a good state. Gonna let ofborg finish.
+> diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
+> @@ -19,7 +19,16 @@ stdenv.mkDerivation rec {
+>      # fix reproducibile output, in particular in the grub2 build
+>      # https://savannah.gnu.org/bugs/index.php?59658
+>      ./0001-msginit-Do-not-use-POT-Creation-Date.patch
+> -  ];
+> +  ]
+> +    # An accidental inclusion in https://marc.info/?l=glibc-alpha&m=150511271003225&w=2
+
+Interesting.

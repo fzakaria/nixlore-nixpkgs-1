@@ -1,43 +1,27 @@
-From: "Shogo Takata" <peshogo@gmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pulumi: fix build
-Date: Thu, 07 Nov 2024 06:40:38 +0000
-Message-ID: <354150.patch.e75af26e67d7@nixpkgs.nixlore.dev>
-In-Reply-To: <354150@nixpkgs.nixlore.dev>
-References: <354150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.22.0 -> 0.23.0
+Date: Thu, 07 Nov 2024 06:41:56 +0000
+Message-ID: <354139.c2461442905@nixpkgs.nixlore.dev>
+In-Reply-To: <354139@nixpkgs.nixlore.dev>
+References: <354139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354150/commits/e75af26e67d757246e36e0d5fc93150c4cf3aeb1
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354139#issuecomment-2461442905
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulumi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
-index 7353649c5a56..ca021b8906e5 100644
---- a/pkgs/development/python-modules/pulumi/default.nix
-+++ b/pkgs/development/python-modules/pulumi/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  protobuf,
-+  protobuf4,
-   dill,
-   grpcio,
-   pulumi,
-@@ -22,9 +22,9 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     semver
--    protobuf
-+    protobuf4
-     dill
--    grpcio
-+    (grpcio.override { protobuf = protobuf4; })
-     pyyaml
-     six
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354139`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jujutsu
+- lazyjj

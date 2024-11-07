@@ -1,57 +1,49 @@
-From: "Wulfsta" <wulfstawulfsta@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-klipper-exporter: 0.11.2 -> 0.12.0
-Date: Thu, 07 Nov 2024 03:31:59 +0000
-Message-ID: <354132.patch.5adfde47ad07@nixpkgs.nixlore.dev>
-In-Reply-To: <354132@nixpkgs.nixlore.dev>
-References: <354132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] venera: init at 1.0.7
+Date: Thu, 07 Nov 2024 03:50:25 +0000
+Message-ID: <354133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354132/commits/5adfde47ad0706f4ed9a514342680159433f2311
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354133
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pr/prometheus-klipper-exporter/package.nix       | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+- dart.sqlite3_flutter_libs: initialized, by overriding the sqlite3_flutter_libs package to avoid the issue where sqlite3_flutter_libs requires downloading sqlite-autoconf.
+- venera: initialized, A comic reader that support reading local and network comics. https://github.com/venera-app/venera
+- hiddify-app: Remove customSourceBuilders, now moved to dart.sqlite3_flutter_libs.
 
-diff --git a/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix b/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix
-index 4b8d9c16c9ec..db41ced6fd45 100644
---- a/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-klipper-exporter/package.nix
-@@ -2,26 +2,30 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
-   nixosTests,
- }:
- 
- buildGoModule rec {
-   pname = "prometheus-klipper-exporter";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "scross01";
-     repo = "prometheus-klipper-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-ow7bzgaY4pYccslITlkNBKfZBJv9uwPk25I1Y3bnjbU=";
-+    sha256 = "sha256-OlNUBdCizMOSb7WEtu00LaHYSXLSPlISVJD/0rHujnY=";
-   };
- 
-   vendorHash = "sha256-0nbLHZ2WMLMK0zKZuUYz355K01Xspn9svmlFCtQjed0=";
- 
-   doCheck = true;
- 
--  passthru.tests = {
--    inherit (nixosTests.prometheus-exporters) process;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests.prometheus-exporters) process;
-+    };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = with lib; {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354133
+base-commit: a3a67865fbbd5309e4f90d48b68a05da26434e18

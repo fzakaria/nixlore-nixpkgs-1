@@ -1,27 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Update LXQt to version 2.1.0
-Date: Thu, 07 Nov 2024 13:44:49 +0000
-Message-ID: <354205.rc1832706991@nixpkgs.nixlore.dev>
-In-Reply-To: <354205.rc1832696307@nixpkgs.nixlore.dev>
-References: <354205@nixpkgs.nixlore.dev> <354205.rc1832696307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] expat: 2.6.3 -> 2.6.4
+Date: Thu, 07 Nov 2024 13:45:40 +0000
+Message-ID: <354233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354205#discussion_r1832706991
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354233
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    lxqt-build-tools
-> +    pkg-config
-> +    qttools
-> +    wrapQtAppsHook
+Bot-based backport to `staging-24.05`, triggered by a label in #354155.
 
-So no Qt program is included.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354233
+base-commit: 46d9dbc7d2fe0eb9d388c12fd4f0ab7dd3d2bfb6

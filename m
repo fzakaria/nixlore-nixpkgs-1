@@ -1,49 +1,51 @@
-From: "nbCloud91" <nbCloud91@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libspelling-0.4.4
-Date: Thu, 07 Nov 2024 16:22:32 +0000
-Message-ID: <354260@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsCross.aarch64-multiplatform.samba
+Date: Thu, 07 Nov 2024 16:33:47 +0000
+Message-ID: <354261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354260
-X-GitHub-Login: nbCloud91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354261
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Cross-compiling samba on NixOS 24.05 works fine, but it is currently broken on master.
+
 ### Steps To Reproduce
 
 Steps to reproduce the behavior:
-1. build libspelling-0.4.4.drv
+1. build *pkgsCross.aarch64-multiplatform.samba*
+2. the package build, but then nix errors out.
 
 ### Build log
+
 ```
-error: builder for '/nix/store/qm0k33bdcx2645a20nvy5ag9x4m14qgs-libspelling-0.4.4.drv' failed with exit code 1;
-       last 13 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/dclg16g3xmwa4c3447w6kymbz5nacwvj-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/89j44jyqjbk5a4k6am7jrmqsxvzchn55-source/build-aux/flatpak/libspelling_text_commits.patch
-       > patching file lib/spelling-text-buffer-adapter.c
-       > Hunk #1 succeeded at 52 with fuzz 2 (offset -14 lines).
-       > Hunk #2 FAILED at 452.
-       > Hunk #3 FAILED at 661.
-       > Hunk #4 succeeded at 775 with fuzz 2 (offset -7 lines).
-       > Hunk #5 FAILED at 864.
-       > Hunk #6 FAILED at 992.
-       > 4 out of 6 hunks FAILED -- saving rejects to file lib/spelling-text-buffer-adapter.c.rej
-       For full logs, run 'nix log /nix/store/qm0k33bdcx2645a20nvy5ag9x4m14qgs-libspelling-0.4.4.drv'.
+error: output '/nix/store/sg3faxa8i2xfnvpls8bw6kbaqxscd4g3-samba-aarch64-unknown-linux-gnu-4.20.4' is not allowed to refer to the following paths:
+         /nix/store/901c80rlps5q05bnjk1sj4zaz5k736nc-python3-3.12.7
 ```
+
 ### Additional context
 
-Apostrophe is pulling libspelling as dependency in my config.
+Building on nixpkgs master a46925097143c5535a814c0d9ca53b29fb2a5d1d.
 
 ### Notify maintainers
 
-@bobby285271
-@chuangzhu
+@aneeshusa 
 
 ### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.6, NixOS, 24.11 (Vicuna), 24.11.20241102.7ffd9ae`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: aarch64-linux, i686-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
 
 ---
 
@@ -53,4 +55,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354260
+GitHub: https://github.com/NixOS/nixpkgs/issues/354261

@@ -1,37 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.orange3: setup direct dependencies to fetch from GitHub + bump
-Date: Thu, 07 Nov 2024 20:51:10 +0000
-Message-ID: <354279.c2463186716@nixpkgs.nixlore.dev>
-In-Reply-To: <354279@nixpkgs.nixlore.dev>
-References: <354279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] haskellPackages: update stackage and hackage
+Date: Thu, 07 Nov 2024 20:57:38 +0000
+Message-ID: <354270.c2463196665@nixpkgs.nixlore.dev>
+In-Reply-To: <354270@nixpkgs.nixlore.dev>
+References: <354270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354279#issuecomment-2463186716
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270#issuecomment-2463196665
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354279`
-
----
-### `x86_64-linux`
-
-  :x: 12 packages failed to build:
-
-- python311Packages.orange-canvas-core
-- python311Packages.orange-canvas-core.dist
-- python311Packages.orange-widget-base
-- python311Packages.orange-widget-base.dist
-- python311Packages.orange3
-- python311Packages.orange3.dist
-- python312Packages.orange-canvas-core
-- python312Packages.orange-canvas-core.dist
-- python312Packages.orange-widget-base
-- python312Packages.orange-widget-base.dist
-- python312Packages.orange3
-- python312Packages.orange3.dist
+I think we have to make a call here, and have haskell-updates target staging, not master. We have a variety of things that depend on haskell-adjacent packages (like pandoc) that are _not_ part of the haskell-updates jobset and can't realistically be without it becoming a second staging, and every haskell-updates merge causes an unhealthy amount of rebuilds for master - e.g. https://github.com/NixOS/nixpkgs/pull/351154 rebuilds Qt, among other things.

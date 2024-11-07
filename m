@@ -1,56 +1,40 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: =?utf-8?q?W=C3=B6lfchen?= <115360611+W-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] spotify: 1.2.45.454.gc16ec9f6 -> 1.2.48.405.gf2c48e6f
-Date: Thu, 07 Nov 2024 12:23:50 +0000
-Message-ID: <354218.patch.6be1e6afc4e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] obsidian: 1.7.4 -> 1.7.5
+Date: Thu, 07 Nov 2024 12:23:51 +0000
+Message-ID: <354218.patch.78d4b18bb614@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/6be1e6afc4e6e1a72d9c84a0264badc138f8f182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/78d4b18bb614c2561c30eb8b574ddbecb60a3173
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spotify/linux.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/ob/obsidian/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
-index 3383e47cb8fe..b295d6fa5083 100644
---- a/pkgs/applications/audio/spotify/linux.nix
-+++ b/pkgs/applications/audio/spotify/linux.nix
-@@ -14,14 +14,14 @@ let
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.45.454.gc16ec9f6";
-+  version = "1.2.48.405.gf2c48e6f";
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-   # To get general information:
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "79";
-+  rev = "80";
- 
-   deps = [
-     alsa-lib
-@@ -88,7 +88,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index 1060c148ea38..b8bc802cba2a 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -12,7 +12,7 @@
+ }:
+ let
+   pname = "obsidian";
+-  version = "1.7.4";
++  version = "1.7.5";
+   appname = "Obsidian";
+   meta = with lib; {
+     description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
+@@ -26,7 +26,7 @@ let
+   filename = if stdenv.hostPlatform.isDarwin then "Obsidian-${version}.dmg" else "obsidian-${version}.tar.gz";
    src = fetchurl {
-     name = "spotify-${version}-${rev}.snap";
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
--    hash = "sha512-F1Npz/oKCsMKaQx2M5dm1dhWhaSlt8422tpRWnwuk2yjwLWrOYDY2uKYph8YFXfOdS3mV6u5yVlzgFdDqAFmCQ==";
-+    hash = "sha512-Ej9SEhZhssQiH1srcgUW5lQuUNg+htudV7mcnK6o0pW5PiBYZ6qOPEIZ/1tZzD9xkUJ8hCq08fJMB8NQ12KXMg==";
+     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
+-    hash = if stdenv.hostPlatform.isDarwin then "sha256-r3dSHx3y7BzjbWYJwXwyWCeTRya2jLMVhzV7NWpRDb4=" else "sha256-NRL8WHi+4ne48z7b9G6trJZiTt/lhwcF2CZjgyYmOug=";
++    hash = if stdenv.hostPlatform.isDarwin then "sha256-2gUXA0a7gcVFtTl5qiJFTAu6A9W79DiP0hd8j1Mwv3I=" else "sha256-T177UqPnPLM/2dGUdwhK21AByYrJu9wgEKOWrrGBQkA=";
    };
  
-   nativeBuildInputs = [ wrapGAppsHook3 makeShellWrapper squashfsTools ];
-@@ -146,6 +146,7 @@ stdenv.mkDerivation {
- 
-       rpath="$out/share/spotify:$libdir"
- 
-+      chmod +w "$out/share/spotify/spotify"
-       patchelf \
-         --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-         --set-rpath $rpath $out/share/spotify/spotify
+   icon = fetchurl {

@@ -1,35 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lxqt-wayland-session
-Date: Thu, 07 Nov 2024 05:17:57 +0000
-Message-ID: <354141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.22.0 -> 0.23.0
+Date: Thu, 07 Nov 2024 05:22:17 +0000
+Message-ID: <354139.c2461343625@nixpkgs.nixlore.dev>
+In-Reply-To: <354139@nixpkgs.nixlore.dev>
+References: <354139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354141
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354139#issuecomment-2461343625
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## `nixpkgs-review` result
 
-The LXQt team announces the release of LXQt 2.1.0,  supports 7 Wayland sessions (with Labwc, KWin, Wayfire, Hyprland, Sway, River and Niri), has two Wayland back-ends in lxqt-panel (one for kwin_wayland and the other general)...
-https://lxqt-project.org/release/2024/11/05/release-lxqt-2-1-0/
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Metadata**
-
-* homepage URL: https://github.com/lxqt/lxqt-wayland-session
-* source URL:  https://github.com/lxqt/lxqt-wayland-session
-* license:   GNU Lesser General Public License v2.1
-* platforms: unix, linux
+Command: `nixpkgs-review pr 354139`
 
 ---
+### `aarch64-darwin`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 2 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
-@NixOS/lxqt
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354141
+- jujutsu
+- lazyjj

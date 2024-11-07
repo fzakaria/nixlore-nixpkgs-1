@@ -1,15 +1,21 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.toml-edit: 0.5.0 -> 0.6.0
-Date: Thu, 07 Nov 2024 07:46:20 +0000
-Message-ID: <354096.merged.1730965580@nixpkgs.nixlore.dev>
-In-Reply-To: <354096@nixpkgs.nixlore.dev>
-References: <354096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
+Date: Thu, 07 Nov 2024 07:47:58 +0000
+Message-ID: <354063.c2461537559@nixpkgs.nixlore.dev>
+In-Reply-To: <354063@nixpkgs.nixlore.dev>
+References: <354063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#issuecomment-2461537559
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e1c03815ec4f6fb7dca86b09d2eeef217028d5b.
+> I wrote this specifically for use with the "raw" package (no FHS env) and it appears to work well for that.
+> 
+> The question is that I don't know for sure that this won't cause problems for people who use the "FHS" variant.
+> 
+> The FHS environment also presumably makes this wrapper unnecessary (since the binaries that Zed downloads from the internet should work in the FHS environment as-is), so I don't know if users of the FHS variant would prefer to leave the nodejs management to Zed or handle it on the nixpkgs side.
+
+Ok this is clear. I am fine with merging this. Thanks for fixing node support :)

@@ -1,55 +1,60 @@
 From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/73] darwin: remove -arch from cc/ld wrapper
-Date: Thu, 07 Nov 2024 00:02:10 +0000
-Message-ID: <354107.patch.028069d767cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/73] doxygen: 1.10.0 -> 1.12.0
+Date: Thu, 07 Nov 2024 00:02:11 +0000
+Message-ID: <354107.patch.2bba9edd41ab@nixpkgs.nixlore.dev>
 In-Reply-To: <354107@nixpkgs.nixlore.dev>
 References: <354107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/028069d767cca4ef0b8a469289e30f1aecacd945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/2bba9edd41ab5edd3093015b901ca39a48ec436b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-arch` in the cc/ld wrapper causes problems when specifying different
-`--target` options, which would succeed except for the conflicting
-`-arch` specifier.
-
-Reverts fc0456bed1372ccff51fc6fd578e5d2a09d64534 and
-b26e0bac8dab068e54b0c8ee1bf8fd5fe5683b39
+https://github.com/doxygen/doxygen/releases/tag/Release_1_12_0
+https://github.com/doxygen/doxygen/compare/Release_1_10_0...Release_1_12_0
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 4 ----
- pkgs/build-support/cc-wrapper/default.nix       | 4 ----
- 2 files changed, 8 deletions(-)
+ .../tools/documentation/doxygen/default.nix       | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 736494b5ee55..1d907aa31f48 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -343,10 +343,6 @@ stdenvNoCC.mkDerivation {
-       done
-     ''
+diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+index 455f18ba0a3d..eccfd06e2889 100644
+--- a/pkgs/development/tools/documentation/doxygen/default.nix
++++ b/pkgs/development/tools/documentation/doxygen/default.nix
+@@ -15,23 +15,15 @@
  
--    + optionalString targetPlatform.isDarwin ''
--      echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/libc-ldflags
--    ''
--
-     ##
-     ## GNU specific extra strip flags
-     ##
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 6caf5103325a..d9174df31a2a 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -696,10 +696,6 @@ stdenvNoCC.mkDerivation {
-       done
-     ''
+ stdenv.mkDerivation rec {
+   pname = "doxygen";
+-  version = "1.10.0";
++  version = "1.12.0";
  
--    + optionalString targetPlatform.isDarwin ''
--        echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/cc-cflags
--    ''
+   src = fetchFromGitHub {
+     owner = "doxygen";
+     repo = "doxygen";
+     rev = "Release_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "sha256-FPI5ICdn9Tne/g9SP6jAQS813AAyoDNooDR/Hyvq6R4=";
++    hash = "sha256-4zSaM49TjOaZvrUChM4dNJLondCsQPSArOXZnTHS4yI=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "sys-spdlog-fix.patch";
+-      url = "https://github.com/doxygen/doxygen/commit/0df6da616f01057d28b11c8bee28443c102dd424.patch";
+-      hash = "sha256-7efkCQFYGslwqhIuPsLYTEiA1rq+mO0DuyQBMt0O+m0=";
+-    })
+-  ];
 -
-     + optionalString targetPlatform.isAndroid ''
-       echo "-D__ANDROID_API__=${targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
-     ''
+   nativeBuildInputs = [
+     cmake
+     python3
+@@ -49,9 +41,6 @@ stdenv.mkDerivation rec {
+     "-Duse_sys_sqlite3=ON"
+   ] ++ lib.optional (qt5 != null) "-Dbuild_wizard=YES";
+ 
+-  env.NIX_CFLAGS_COMPILE =
+-    lib.optionalString stdenv.hostPlatform.isDarwin "-mmacosx-version-min=10.9";
+-
+   # put examples in an output so people/tools can test against them
+   outputs = [ "out" "examples" ];
+   postInstall = ''

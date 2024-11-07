@@ -1,38 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] zfind: 0.4.5 -> 0.4.6
-Date: Thu, 07 Nov 2024 12:23:22 +0000
-Message-ID: <354218.patch.8359677f3d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] openbsd.stand: init
+Date: Thu, 07 Nov 2024 12:23:23 +0000
+Message-ID: <354218.patch.978465e03bb4@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/8359677f3d07c51a5c572de567c362e8e1eeec34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/978465e03bb470193e2786d9633bf560c7bbd173
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zf/zfind/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This stand package builds all variants of OpenBSD's
+`stand` bootloader, including both UEFI and BIOS versions.
 
-diff --git a/pkgs/by-name/zf/zfind/package.nix b/pkgs/by-name/zf/zfind/package.nix
-index 9e0030fe40cd..f0017eb84c8c 100644
---- a/pkgs/by-name/zf/zfind/package.nix
-+++ b/pkgs/by-name/zf/zfind/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "zfind";
--  version = "0.4.5";
-+  version = "0.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "laktak";
-     repo = "zfind";
-     rev = "v${version}";
--    hash = "sha256-sRZAsmh193K5HX7oC1UdCQccNpSc5QHtec+UpvpntKU=";
-+    hash = "sha256-bbeS2x9HzrsOE5h1y07LoEBm9dinMCHX9GJftj5Md9s=";
-   };
- 
-   vendorHash = "sha256-blq0/pRppdf2jcuhIqYeNhcazFNZOGeEjPTSLgHqhrU=";
+This package will likely need changes if we ever support
+`aarch64-openbsd`, but that isn't even a target yet.
+
+Co-Authored-By: Audrey Dutcher <audrey@rhelmot.io>
+---
+ pkgs/os-specific/bsd/openbsd/pkgs/stand.nix | 32 +++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/stand.nix
+
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/stand.nix b/pkgs/os-specific/bsd/openbsd/pkgs/stand.nix
+new file mode 100644
+index 000000000000..4ded2fb4c3fe
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/stand.nix
+@@ -0,0 +1,32 @@
++{
++  mkDerivation,
++  stdenv,
++  pkgsBuildTarget,
++}:
++
++mkDerivation {
++  path = "sys/arch/amd64/stand";
++  extraPaths = [ "sys" ];
++
++  # gcc compat
++  postPatch = ''
++    find $BSDSRCDIR -name Makefile -print0 | xargs -0 sed -E -i -e 's/-nopie/-no-pie/g'
++    substituteInPlace $BSDSRCDIR/sys/arch/*/stand/boot/check-boot.pl --replace-fail /usr/bin/objdump objdump
++    substituteInPlace $BSDSRCDIR/sys/arch/*/stand/Makefile --replace-quiet " boot " " " --replace-quiet " fdboot " " "
++  '';
++
++  # expects to be able to use unprefixed programs
++  # needs gnu assembler + objdump + objcopy
++  # this is really not designed for cross...
++  preBuild = ''
++    mkdir $TMP/bin
++    export PATH=$TMP/bin:$PATH
++    ln -s ${stdenv.cc}/bin/${stdenv.cc.targetPrefix}size $TMP/bin/size
++    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}as $TMP/bin/as
++    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objdump $TMP/bin/objdump
++    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objcopy $TMP/bin/objcopy
++    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objcopy $TMP/bin/
++
++    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-pointer-sign"
++  '';
++}

@@ -1,19 +1,51 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.snacks-nvim: init at 2024-11-07
-Date: Thu, 07 Nov 2024 17:36:26 +0000
-Message-ID: <354276.r2421726341@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 17:37:25 +0000
+Message-ID: <354276.c2462853249@nixpkgs.nixlore.dev>
 In-Reply-To: <354276@nixpkgs.nixlore.dev>
 References: <354276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354276#pullrequestreview-2421726341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354276#issuecomment-2462853249
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Command: `nixpkgs-review pr 354276`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.snacks-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.snacks-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.snacks-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.snacks-nvim
+- vimPluginsUpdater

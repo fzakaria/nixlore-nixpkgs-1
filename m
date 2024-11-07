@@ -1,17 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "cpick" <cpick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] azure-cli-extensions: update package set
-Date: Thu, 07 Nov 2024 13:18:25 +0000
-Message-ID: <353094.r2420956586@nixpkgs.nixlore.dev>
-In-Reply-To: <353094@nixpkgs.nixlore.dev>
-References: <353094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: only rewrite old SDK paths
+Date: Thu, 07 Nov 2024 13:44:52 +0000
+Message-ID: <353383.c2462278332@nixpkgs.nixlore.dev>
+In-Reply-To: <353383@nixpkgs.nixlore.dev>
+References: <353383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353094#pullrequestreview-2420956586
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353383#issuecomment-2462278332
+X-GitHub-Login: cpick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+It looks like `zig.x86_64-darwin` [has been removed](https://hydra.nixos.org/job/nixpkgs/staging-next/zig.x86_64-darwin) from the latest staging-next eval jobset.  I'm still learning how jobs are built on the staging -> staging-next -> trunk pipeline so I may be misinterpreting, but I wanted to make sure this removal was intentional?

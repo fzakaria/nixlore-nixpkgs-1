@@ -1,44 +1,145 @@
-From: "L-Trump" <ltrump@163.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clouddrive2: 0.7.21 -> 0.8.3
-Date: Thu, 07 Nov 2024 17:01:43 +0000
-Message-ID: <354273.patch.cea2eef9fa5d@nixpkgs.nixlore.dev>
-In-Reply-To: <354273@nixpkgs.nixlore.dev>
-References: <354273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible_2_15: drop, ansible: 2.17.5 -> 2.17.6
+Date: Thu, 07 Nov 2024 17:03:22 +0000
+Message-ID: <354258.c2462777499@nixpkgs.nixlore.dev>
+In-Reply-To: <354258@nixpkgs.nixlore.dev>
+References: <354258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354273/commits/cea2eef9fa5d3eb056258bc3b72ede0160f02f42
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354258#issuecomment-2462777499
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clouddrive2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clouddrive2/package.nix b/pkgs/by-name/cl/clouddrive2/package.nix
-index c15a390b2a3a..b68af648c6ee 100644
---- a/pkgs/by-name/cl/clouddrive2/package.nix
-+++ b/pkgs/by-name/cl/clouddrive2/package.nix
-@@ -11,16 +11,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clouddrive2";
--  version = "0.7.21";
-+  version = "0.8.3";
- 
-   src = fetchurl {
-     url = "https://github.com/cloud-fs/cloud-fs.github.io/releases/download/v${finalAttrs.version}/clouddrive-2-${os}-${arch}-${finalAttrs.version}.tgz";
-     hash =
-       {
--        x86_64-linux = "sha256-U8th7cEAFDBg+CV6DEX0YnqaM2+NJNKmyA/IRtnWESo=";
--        aarch64-linux = "sha256-LaAVO4p0sSfsGmFPSzly1Hzo+t4oY6mgaTdnHrhu0vI=";
--        x86_64-darwin = "sha256-/cyLcX7A+WpuS6yciqAz3jvDIJvXEoyQyX+xe6+eRmE=";
--        aarch64-darwin = "sha256-Y5cKIHVzX0TjMNZGW3YvU8MNpuGsIjp4qNlB+b2BRJM=";
-+        x86_64-linux = "sha256-5vyWMoDASzRa9m2UueoyMbmK8JPUpplqk0/uv8fHPAU=";
-+        aarch64-linux = "sha256-zfar/dZkSVSrnrRpfF4RnwvkPVzmdLJa4W9Ds8NNNaI=";
-+        x86_64-darwin = "sha256-3jab0NxGH+cac2Ughq/l2ZAQLISD7z+WBtFFyiFc+5A=";
-+        aarch64-darwin = "sha256-SO5L9aBMN5pYloBeVH1uQO0QeiHzDK+6kHVEg8uYnTo=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354258`
+
+---
+### `x86_64-linux`
+
+  :x: 12 packages failed to build:
+
+- ansible-lint
+- ansible-navigator
+- molecule (python312Packages.molecule)
+- python311Packages.ansible-compat <https://gist.github.com/natsukium/0e6284b5302a9a310804413aed314119>
+- python311Packages.ansible-kernel
+- python311Packages.ansible-runner <https://gist.github.com/natsukium/572f7c0ec6585ecf8c4ae51051b7423c>
+- python311Packages.molecule
+- python311Packages.pytest-ansible
+- python312Packages.ansible-compat <https://gist.github.com/natsukium/88bd947f825fdc516b23583c1c50468c>
+- python312Packages.ansible-kernel
+- python312Packages.ansible-runner <https://gist.github.com/natsukium/bb11e06887373f56833b384bda0eddbb>
+- python312Packages.pytest-ansible
+
+  :white_check_mark: 9 packages built:
+
+- ansible (python312Packages.ansible-core)
+- ansible-later
+- ansible_2_16
+- ansible_2_17
+- python311Packages.ansible-core
+- python311Packages.ansible-vault-rw
+- python311Packages.pytest-testinfra
+- python312Packages.ansible-vault-rw
+- python312Packages.pytest-testinfra
+
+---
+### `aarch64-linux`
+
+  :x: 12 packages failed to build:
+
+- ansible-lint
+- ansible-navigator
+- molecule (python312Packages.molecule)
+- python311Packages.ansible-compat <https://gist.github.com/natsukium/402f60a05b5942ed0a84d302f2f96e1e>
+- python311Packages.ansible-kernel
+- python311Packages.ansible-runner <https://gist.github.com/natsukium/19d7ffbca4a970d99fd631c7031a1451>
+- python311Packages.molecule
+- python311Packages.pytest-ansible
+- python312Packages.ansible-compat <https://gist.github.com/natsukium/a88aae7188ebebbb0135adb9b7bffa5c>
+- python312Packages.ansible-kernel
+- python312Packages.ansible-runner <https://gist.github.com/natsukium/df5cfe675f80c64531500a9292d24656>
+- python312Packages.pytest-ansible
+
+  :white_check_mark: 9 packages built:
+
+- ansible (python312Packages.ansible-core)
+- ansible-later
+- ansible_2_16
+- ansible_2_17
+- python311Packages.ansible-core
+- python311Packages.ansible-vault-rw
+- python311Packages.pytest-testinfra
+- python312Packages.ansible-vault-rw
+- python312Packages.pytest-testinfra
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- ansible-later
+
+  :x: 8 packages failed to build:
+
+- ansible-lint
+- ansible-navigator
+- molecule (python312Packages.molecule)
+- python311Packages.ansible-compat <https://gist.github.com/natsukium/d4a63e1f0252a1db184af1e42e23781c>
+- python311Packages.molecule
+- python311Packages.pytest-ansible
+- python312Packages.ansible-compat <https://gist.github.com/natsukium/d393e639a793b4b6e9622f72c190cafb>
+- python312Packages.pytest-ansible
+
+  :white_check_mark: 12 packages built:
+
+- ansible (python312Packages.ansible-core)
+- ansible_2_16
+- ansible_2_17
+- python311Packages.ansible-core
+- python311Packages.ansible-kernel
+- python311Packages.ansible-runner
+- python311Packages.ansible-vault-rw
+- python311Packages.pytest-testinfra
+- python312Packages.ansible-kernel
+- python312Packages.ansible-runner
+- python312Packages.ansible-vault-rw
+- python312Packages.pytest-testinfra
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- ansible-later
+
+  :x: 8 packages failed to build:
+
+- ansible-lint
+- ansible-navigator
+- molecule (python312Packages.molecule)
+- python311Packages.ansible-compat <https://gist.github.com/natsukium/7e1c76b2faade984f6a3d70bf2bdfe49>
+- python311Packages.molecule
+- python311Packages.pytest-ansible
+- python312Packages.ansible-compat <https://gist.github.com/natsukium/8e56d25ca9afeae8c1982dd7ad8db15d>
+- python312Packages.pytest-ansible
+
+  :white_check_mark: 12 packages built:
+
+- ansible (python312Packages.ansible-core)
+- ansible_2_16
+- ansible_2_17
+- python311Packages.ansible-core
+- python311Packages.ansible-kernel
+- python311Packages.ansible-runner
+- python311Packages.ansible-vault-rw
+- python311Packages.pytest-testinfra
+- python312Packages.ansible-kernel
+- python312Packages.ansible-runner
+- python312Packages.ansible-vault-rw
+- python312Packages.pytest-testinfra

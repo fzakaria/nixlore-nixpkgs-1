@@ -1,52 +1,56 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jitterentropy: switch to cmake build, darwin support, `with lib;` cleanup, RFC format
-Date: Thu, 07 Nov 2024 14:11:31 +0000
-Message-ID: <354238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jitterentropy: switch to cmake build, darwin support
+Date: Thu, 07 Nov 2024 14:11:32 +0000
+Message-ID: <354238.patch.00fe0bdb8508@nixpkgs.nixlore.dev>
+In-Reply-To: <354238@nixpkgs.nixlore.dev>
+References: <354238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354238/commits/00fe0bdb8508bf1a0b691c39120f3b3c474c97b5
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Moved `jitterentropy` from Makefile-based build to `cmake`, which has better support for Clang.
-- `botan3` compiles fine as a result of that
-
-Fixes #354200
-
-Not sure the cross-compilation fixes are still needed, but I'd be grateful if anyone could test it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/jitterentropy/default.nix            | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354238
-base-commit: c1612975107c932f1e903d8fab1636334402c6d2
+diff --git a/pkgs/development/libraries/jitterentropy/default.nix b/pkgs/development/libraries/jitterentropy/default.nix
+index 3e5656ba7874..34c98c50156f 100644
+--- a/pkgs/development/libraries/jitterentropy/default.nix
++++ b/pkgs/development/libraries/jitterentropy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib, stdenv, cmake, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jitterentropy";
+@@ -11,24 +11,18 @@ stdenv.mkDerivation rec {
+     hash = "sha256-CPvgc/W5Z2OfbP9Lp2tQevUQZr+xlh6q5r5Fp2WUHhg=";
+   };
+ 
++  nativeBuildInputs = [ cmake ];
++
+   outputs = [ "out" "dev" ];
+ 
+-  enableParallelBuilding = true;
+   hardeningDisable = [ "fortify" ]; # avoid warnings
+ 
+-  # prevent jitterentropy from builtin strip to allow controlling this from the derivation's
+-  # settings. Also fixes a strange issue, where this strip may fail when cross-compiling.
+-  installFlags = [
+-    "INSTALL_STRIP=install"
+-    "PREFIX=${placeholder "out"}"
+-  ];
+-
+   meta = with lib; {
+     description = "Provides a noise source using the CPU execution timing jitter";
+     homepage = "https://github.com/smuellerDD/jitterentropy-library";
+     changelog = "https://github.com/smuellerDD/jitterentropy-library/raw/v${version}/CHANGES.md";
+     license = with licenses; [ bsd3 /* OR */ gpl2Only ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ johnazoidberg c0bw3b ];
+   };
+ }

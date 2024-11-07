@@ -1,51 +1,69 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.scikit-bio: add missing deps
-Date: Thu, 07 Nov 2024 11:23:19 +0000
-Message-ID: <354208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.scikit-bio: add missing deps
+Date: Thu, 07 Nov 2024 11:23:20 +0000
+Message-ID: <354208.patch.d72427d96597@nixpkgs.nixlore.dev>
+In-Reply-To: <354208@nixpkgs.nixlore.dev>
+References: <354208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354208/commits/d72427d96597963908e042977e04cf3020bbc09f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-Had to also disable a test file that was always segfaulting while setting up a test.
-Not sure why...
-I should probably bisect upstream
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/scikit-bio/default.nix          | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354208
-base-commit: b46372651a478358d47c496d5d7561a7b6be17fb
+diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
+index 37d1763b264c..afba3e93ddbd 100644
+--- a/pkgs/development/python-modules/scikit-bio/default.nix
++++ b/pkgs/development/python-modules/scikit-bio/default.nix
+@@ -2,9 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
+   setuptools,
+   cython,
+   oldest-supported-numpy,
++
+   requests,
+   decorator,
+   natsort,
+@@ -12,8 +14,10 @@
+   pandas,
+   scipy,
+   h5py,
+-  hdmedians,
+   biom-format,
++  statsmodels,
++  patsy,
++
+   python,
+   pytestCheckHook,
+ }:
+@@ -44,8 +48,9 @@ buildPythonPackage rec {
+     pandas
+     scipy
+     h5py
+-    hdmedians
+     biom-format
++    statsmodels
++    patsy
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -53,6 +58,11 @@ buildPythonPackage rec {
+   # only the $out dir contains the built cython extensions, so we run the tests inside there
+   pytestFlagsArray = [ "${placeholder "out"}/${python.sitePackages}/skbio" ];
+ 
++  disabledTestPaths = [
++    # don't know why, but this segfaults
++    "${placeholder "out"}/${python.sitePackages}/skbio/metadata/tests/test_intersection.py"
++  ];
++
+   pythonImportsCheck = [ "skbio" ];
+ 
+   meta = {

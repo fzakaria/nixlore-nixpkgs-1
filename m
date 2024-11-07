@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] wasm-pack: 0.13.0 -> 0.13.1
-Date: Thu, 07 Nov 2024 12:24:26 +0000
-Message-ID: <354218.patch.a59f4e9f4e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] apx-gui: 1.0.3 -> 1.0.4 Changelog: https://github.com/Vanilla-OS/apx-gui/releases/tag/v1.0.4
+Date: Thu, 07 Nov 2024 12:24:27 +0000
+Message-ID: <354218.patch.cecd3c90dc13@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/a59f4e9f4e68e8996a649fd0b26a4c12fd224dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/cecd3c90dc13b63d4ecedeca71d35814c0ff6644
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/wasm-pack/default.nix | 6 +++---
+ pkgs/by-name/ap/apx-gui/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/wasm-pack/default.nix b/pkgs/development/tools/wasm-pack/default.nix
-index 4b978485895d..818274a35a54 100644
---- a/pkgs/development/tools/wasm-pack/default.nix
-+++ b/pkgs/development/tools/wasm-pack/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/by-name/ap/apx-gui/package.nix b/pkgs/by-name/ap/apx-gui/package.nix
+index 0034181cc9da..7c877dfd687d 100644
+--- a/pkgs/by-name/ap/apx-gui/package.nix
++++ b/pkgs/by-name/ap/apx-gui/package.nix
+@@ -17,13 +17,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-pack";
--  version = "0.13.0";
-+  version = "0.13.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "apx-gui";
+-  version = "1.0.3";
++  version = "1.0.4";
  
    src = fetchFromGitHub {
-     owner = "rustwasm";
-     repo = "wasm-pack";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NEujk4ZPQ2xHWBCVjBCD7H6f58P4KrwCNoDHKa0d5JE=";
-+    hash = "sha256-CN1LcLX7ag+in9sosT2NYVKfhDLGv2m3zHOk2T4MFYc=";
+     owner  = "Vanilla-OS";
+     repo   = "apx-gui";
+     rev    = "v${finalAttrs.version}";
+-    hash = "sha256-UgDBDk4ChgWFUoz5BAXbn0b4Bngs9/hTmcu1Y4FXLU0=";
++    hash = "sha256-nZMbVXeWEgfBsVgX2iESRzDgu0tjiqC1dTCaTlW0iWA=";
    };
  
--  cargoHash = "sha256-pFKGQcWW1/GaIIWMyWBzts4w1hMu27hTG/uUMjkfDMo=";
-+  cargoHash = "sha256-RdBnW8HKSgjVnyafycGFTSTc5j1A9WRDvUuZu8upRWY=";
+   strictDeps = true;
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    (python3.withPackages (ps: [ ps.pygobject3 ps.requests ]))
++    (python3.withPackages (ps: [ ps.pygobject3 ps.pyyaml ps.requests ]))
+     wrapGAppsHook4
+   ];
  
-   nativeBuildInputs = [
-     cmake

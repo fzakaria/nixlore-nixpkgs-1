@@ -1,47 +1,118 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Clean up VirtualBox demo appliance residue
-Date: Thu, 07 Nov 2024 17:49:59 +0000
-Message-ID: <354282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/{demo,installer/virtualbox-demo}: drop
+Date: Thu, 07 Nov 2024 17:50:00 +0000
+Message-ID: <354282.patch.ff5fea0a29d6@nixpkgs.nixlore.dev>
+In-Reply-To: <354282@nixpkgs.nixlore.dev>
+References: <354282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354282/commits/ff5fea0a29d6450493d528dc0b6c40454ee92476
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @RossComputerGuy
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is no longer referenced anywhere and so will inevitably bitrot,
+and doesn’t do anything that isn’t simple to achieve with the
+module documentation.
 ---
+ nixos/modules/installer/virtualbox-demo.nix | 61 ---------------------
+ nixos/modules/profiles/demo.nix             | 21 -------
+ 2 files changed, 82 deletions(-)
+ delete mode 100644 nixos/modules/installer/virtualbox-demo.nix
+ delete mode 100644 nixos/modules/profiles/demo.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354282
-base-commit: bf8ae4ce65b373bd27aa5dc770a6ebc985517b66
+diff --git a/nixos/modules/installer/virtualbox-demo.nix b/nixos/modules/installer/virtualbox-demo.nix
+deleted file mode 100644
+index 289a8cf9e506..000000000000
+--- a/nixos/modules/installer/virtualbox-demo.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{ lib, ... }:
+-
+-with lib;
+-
+-{
+-  imports =
+-    [ ../virtualisation/virtualbox-image.nix
+-      ../installer/cd-dvd/channel.nix
+-      ../profiles/demo.nix
+-      ../profiles/clone-config.nix
+-    ];
+-
+-  # FIXME: UUID detection is currently broken
+-  boot.loader.grub.fsIdentifier = "provided";
+-
+-  # Allow mounting of shared folders.
+-  users.users.demo.extraGroups = [ "vboxsf" ];
+-
+-  # Add some more video drivers to give X11 a shot at working in
+-  # VMware and QEMU.
+-  services.xserver.videoDrivers = mkOverride 40 [ "virtualbox" "vmware" "cirrus" "vesa" "modesetting" ];
+-
+-  powerManagement.enable = false;
+-  system.stateVersion = lib.mkDefault lib.trivial.release;
+-
+-  installer.cloneConfigExtra = ''
+-  # Let demo build as a trusted user.
+-  # nix.settings.trusted-users = [ "demo" ];
+-
+-  # Mount a VirtualBox shared folder.
+-  # This is configurable in the VirtualBox menu at
+-  # Machine / Settings / Shared Folders.
+-  # fileSystems."/mnt" = {
+-  #   fsType = "vboxsf";
+-  #   device = "nameofdevicetomount";
+-  #   options = [ "rw" ];
+-  # };
+-
+-  # By default, the NixOS VirtualBox demo image includes SDDM and Plasma.
+-  # If you prefer another desktop manager or display manager, you may want
+-  # to disable the default.
+-  # services.xserver.desktopManager.plasma5.enable = lib.mkForce false;
+-  # services.displayManager.sddm.enable = lib.mkForce false;
+-
+-  # Enable GDM/GNOME by uncommenting above two lines and two lines below.
+-  # services.xserver.displayManager.gdm.enable = true;
+-  # services.xserver.desktopManager.gnome.enable = true;
+-
+-  # Set your time zone.
+-  # time.timeZone = "Europe/Amsterdam";
+-
+-  # List packages installed in system profile. To search, run:
+-  # \$ nix search wget
+-  # environment.systemPackages = with pkgs; [
+-  #   wget vim
+-  # ];
+-
+-  # Enable the OpenSSH daemon.
+-  # services.openssh.enable = true;
+-  '';
+-}
+diff --git a/nixos/modules/profiles/demo.nix b/nixos/modules/profiles/demo.nix
+deleted file mode 100644
+index 52ba40902e87..000000000000
+--- a/nixos/modules/profiles/demo.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ ... }:
+-
+-{
+-  imports = [ ./graphical.nix ];
+-
+-  users.users.demo =
+-    { isNormalUser = true;
+-      description = "Demo user account";
+-      extraGroups = [ "wheel" ];
+-      password = "demo";
+-      uid = 1000;
+-    };
+-
+-  services.displayManager = {
+-    autoLogin = {
+-      enable = true;
+-      user = "demo";
+-    };
+-    sddm.autoLogin.relogin = true;
+-  };
+-}

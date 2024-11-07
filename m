@@ -1,47 +1,84 @@
-From: "calavera" <calavera@users.noreply.github.com>
+From: "David Calavera" <david.calavera@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-lambda: 1.4.0 -> 1.5.0
-Date: Thu, 07 Nov 2024 23:31:02 +0000
-Message-ID: <354354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-lambda: 1.4.0 -> 1.5.0
+Date: Thu, 07 Nov 2024 23:31:03 +0000
+Message-ID: <354354.patch.ffdc305e978d@nixpkgs.nixlore.dev>
+In-Reply-To: <354354@nixpkgs.nixlore.dev>
+References: <354354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354354/commits/ffdc305e978d3c563f395102d814758baa1c69b2
 X-GitHub-Login: calavera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Cargo Lambda to version 1.5.0: https://github.com/cargo-lambda/cargo-lambda/releases/tag/v1.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/rust/cargo-lambda/default.nix       | 36 +++++--------------
+ 1 file changed, 8 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354354
-base-commit: 68ed257875da2037398cc7bcf3071ee1494c52ee
+diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
+index b63c9e43b415..c66e39c01baa 100644
+--- a/pkgs/development/tools/rust/cargo-lambda/default.nix
++++ b/pkgs/development/tools/rust/cargo-lambda/default.nix
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-lambda";
+-  version = "1.4.0";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-QTFIFD04pAcNgj+ktY8WP0ScDmSy6mNlhfiXAabMlGE=";
++    hash = "sha256-58kVtwBZEAlv9eVesqmWMZ+KxAwEiGMm8mCf9X5tPMI=";
+   };
+ 
+-  cargoHash = "sha256-1/+bkxEpIvaJBJatqpX186MHKOdLO8Jiw8NEnyr9ctg=";
++  cargoHash = "sha256-DoMIVpYtEHvYSW2THpZFdhoFI0zjC70hYnwnzGwkJ4Q=";
+ 
+   nativeCheckInputs = [ cacert ];
+ 
+@@ -43,36 +43,16 @@ rustPlatform.buildRustPackage rec {
+     ];
+ 
+   checkFlags = [
+-    # Disabled because they access the network.
+-    "--skip=test_build_basic_extension"
+-    "--skip=test_build_basic_function"
+-    "--skip=test_build_basic_zip_extension"
+-    "--skip=test_build_basic_zip_function"
+-    "--skip=test_build_event_type_function"
+-    "--skip=test_build_http_feature_function"
+-    "--skip=test_build_http_function"
+-    "--skip=test_build_internal_zip_extension"
+-    "--skip=test_build_logs_extension"
+-    "--skip=test_build_telemetry_extension"
+-    "--skip=test_build_zip_workspace"
++    # Tests disabled because they access the network.
+     "--skip=test_download_example"
+-    "--skip=test_init_subcommand"
+-    "--skip=test_init_subcommand_without_override"
+-    "--skip=test_build_example"
+-    "--skip=test_deploy_workspace"
+-    "--skip=test_add_files"
+-    "--skip=test_consistent_hash"
+-    "--skip=test_create_binary_archive_from_target"
+-    "--skip=test_create_binary_archive_with_base_path"
+-    "--skip=test_zip_extension"
+-    "--skip=test_zip_funcion"
+-    "--skip=test_zip_funcion_with_files"
+-    "--skip=test_zip_internal_extension"
+   ];
+ 
+-  # remove date from version output to make reproducible
++  # Remove files that don't make builds reproducible:
++  # - Remove build.rs file that adds the build date to the version.
++  # - Remove cargo_lambda.rs that contains tests that reach the network.
+   postPatch = ''
+     rm crates/cargo-lambda-cli/build.rs
++    rm crates/cargo-lambda-cli/tests/cargo_lambda.rs
+   '';
+ 
+   postInstall = ''

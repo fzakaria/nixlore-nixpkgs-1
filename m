@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bleetube" <bleetube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: init at 18.2.0
-Date: Wed, 06 Nov 2024 23:38:30 +0000
-Message-ID: <350257.merged.1730936310@nixpkgs.nixlore.dev>
-In-Reply-To: <350257@nixpkgs.nixlore.dev>
-References: <350257@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ChroMapper
+Date: Thu, 07 Nov 2024 07:02:24 +0000
+Message-ID: <350513.c2461467872@nixpkgs.nixlore.dev>
+In-Reply-To: <350513@nixpkgs.nixlore.dev>
+References: <350513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350257
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350513#issuecomment-2461467872
+X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 191d141f5e4825d57e55dd9fbdc19682c849ed3c.
+After investigating, it has been determined that building this package on NixOS is not feasible due to Unity's lack of support for Linux Mono builds in version 2021.3.45f1. The project requires Mono to avoid compatibility issues with Harmony patches, but Unity currently only supports IL2CPP for Linux, which does not meet upstream's [build requirements](https://github.com/Caeden117/ChroMapper/blob/master/BUILD.md).
+
+Closing this issue as the required build configuration cannot be supported on NixOS at this time.

@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simpleDBus: 0.7.3 -> 0.8.1
-Date: Thu, 07 Nov 2024 14:15:27 +0000
-Message-ID: <354240.patch.7963fa036429@nixpkgs.nixlore.dev>
-In-Reply-To: <354240@nixpkgs.nixlore.dev>
-References: <354240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] cygwin: add as a cross-compilation target, and get bash.exe to compile
+Date: Thu, 07 Nov 2024 14:15:30 +0000
+Message-ID: <354137.rc1832754937@nixpkgs.nixlore.dev>
+In-Reply-To: <354137.rc1832137446@nixpkgs.nixlore.dev>
+References: <354137@nixpkgs.nixlore.dev> <354137.rc1832137446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354240/commits/7963fa036429af43b0f173240573d10fdd1e73cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137#discussion_r1832754937
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simpleDBus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -99,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      CFLAGS=-D_XOPEN_SOURCE_EXTENDED
+>    '';
+>  
+> +  hardeningDisable = lib.optionals stdenv.hostPlatform.isCygwin [ "fortify" ];
 
-diff --git a/pkgs/by-name/si/simpleDBus/package.nix b/pkgs/by-name/si/simpleDBus/package.nix
-index 1e2cbaa0b2a3..97dfd36492e0 100644
---- a/pkgs/by-name/si/simpleDBus/package.nix
-+++ b/pkgs/by-name/si/simpleDBus/package.nix
-@@ -10,13 +10,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simpleDBus";
- 
--  version = "0.7.3";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "OpenBluetoothToolbox";
-     repo = "SimpleBLE";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-CPBdPnBeQ0c3VjSX0Op6nCHF3w0MdXGULbk1aavr+LM=";
-+    hash = "sha256-rtctBKHujVqZXkblgoaaOQmrHT15HiDmev+rS4ZnYqI=";
-   };
- 
-   outputs = [
+@alyssais I wanted to, but I'm not sure where the best place to do that would be. Should it be an additional condition in the default value of `defaultHardeningFlags` in `pkgs/build-support/bintools-wrapper`?

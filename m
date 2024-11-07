@@ -1,23 +1,32 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulumi: fix build
+Subject: [PATCH 071/100] linux_testing: 6.12-rc5 -> 6.12-rc6
 Date: Thu, 07 Nov 2024 12:24:29 +0000
-Message-ID: <354150.rc1832594126@nixpkgs.nixlore.dev>
-In-Reply-To: <354150.rc1832163866@nixpkgs.nixlore.dev>
-References: <354150@nixpkgs.nixlore.dev> <354150.rc1832163866@nixpkgs.nixlore.dev>
+Message-ID: <354218.patch.ac1f95fab633@nixpkgs.nixlore.dev>
+In-Reply-To: <354218@nixpkgs.nixlore.dev>
+References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354150#discussion_r1832594126
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/ac1f95fab633871e12bb7f0f53c349d5cd4c8fe7
+X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
-> @@ -22,9 +22,9 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [
->      semver
-> -    protobuf
-> +    protobuf4
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-I got it. I will close this and re-open a PR.
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index bd57aee756b0..9e3ce882fc79 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.12-rc5",
+-        "hash": "sha256:18zh3nwhsz1hpyhmlim9a2hz8yvx5psrrav4346k46x9ybfardqy"
++        "version": "6.12-rc6",
++        "hash": "sha256:1cllyav4pg2z22a52j8vq1sdk8qrr6h8w2f3blrs4ispbhxa8xsb"
+     },
+     "6.1": {
+         "version": "6.1.115",

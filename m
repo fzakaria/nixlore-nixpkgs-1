@@ -1,56 +1,78 @@
-From: "Matteo Pacini" <m@matteopacini.me>
+From: "JManch" <JManch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencommit: init at 3.2.1
-Date: Thu, 07 Nov 2024 21:58:45 +0000
-Message-ID: <354335.patch.c4cfa34cd6ef@nixpkgs.nixlore.dev>
-In-Reply-To: <354335@nixpkgs.nixlore.dev>
-References: <354335@nixpkgs.nixlore.dev>
+Subject: Yaml timestamp strings are no longer quoted
+Date: Thu, 07 Nov 2024 22:02:41 +0000
+Message-ID: <354336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354335/commits/c4cfa34cd6ef34c0c0cd104f65c3be72cae50f56
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354336
+X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencommit/package.nix | 31 ++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/op/opencommit/package.nix
+### Describe the bug
+The recent remarshal update #348098 has changed how yaml timestamp strings are generated. Given the following Nix expression:
+```nix
+{ time = "22:30:00"; }
+```
+On 18536bf04cd71abd345f9579158841376fdd0c5a it's generated as
+```yaml
+time: '22:30:00'
+```
+Whilst on 4aa36568d413aca0ea84a1684d2d46f55dbabad7 it's generated as
+```yaml
+time: 22:30:00
+```
+I generate my Home Assistant config using Nix and this breaks the configuration in various places. For example, Adaptive Lighting expects a string of the form HH:MM:SS for `sunset_time` but, because it's unquoted in the generated yaml, Home Assistant interprets it as a timestamp and converts it to seconds since midnight.
 
-diff --git a/pkgs/by-name/op/opencommit/package.nix b/pkgs/by-name/op/opencommit/package.nix
-new file mode 100644
-index 000000000000..ae89601f8ce3
---- /dev/null
-+++ b/pkgs/by-name/op/opencommit/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "opencommit";
-+  version = "3.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "di-sukharev";
-+    repo = "opencommit";
-+    rev = "v${version}";
-+    hash = "sha256-+uKb7qhQJEbuatPsewSGgVd5J6WtsrNO+hE59/KZIJI=";
-+  };
-+
-+  npmDepsHash = "sha256-6tzV4iP7YzlbqOTgYf9XoTmIFPSBug0wYDelc6wcbCA=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "AI-powered commit message generator";
-+    homepage = "https://www.npmjs.com/package/opencommit";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.matteopacini ];
-+    mainProgram = "oco";
-+  };
-+
-+}
+I've tried quoting the timestamps in Nix but this just results in the yaml generator double quoting the strings.
+
+### Steps To Reproduce
+```nix
+with import <nixpkgs> { };
+let
+  before =
+    (import (fetchTarball {
+      url = "https://github.com/NixOS/nixpkgs/archive/18536bf04cd71abd345f9579158841376fdd0c5a.tar.gz";
+    }) { }).formats.yaml { };
+
+  after =
+    (import (fetchTarball {
+      url = "https://github.com/NixOS/nixpkgs/archive/4aa36568d413aca0ea84a1684d2d46f55dbabad7.tar.gz";
+    }) { }).formats.yaml { };
+
+  testCase = {
+    time = "22:30:00";
+  };
+in
+pkgs.runCommand "yaml-timestamp-test" { } ''
+  cat ${before.generate "before.yaml" testCase} >> $out
+  cat ${after.generate "after.yaml" testCase} >> $out
+''
+```
+### Expected behavior
+That it's possible to generate the following yaml with Nix:
+```yaml
+time: '22:30:00'
+```
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@mweinelt
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354336

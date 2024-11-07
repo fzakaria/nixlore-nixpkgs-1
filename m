@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bruno: 1.34.0 -> 1.34.2
-Date: Thu, 07 Nov 2024 00:30:47 +0000
-Message-ID: <354103.c2461079305@nixpkgs.nixlore.dev>
-In-Reply-To: <354103@nixpkgs.nixlore.dev>
-References: <354103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
+Date: Thu, 07 Nov 2024 00:33:13 +0000
+Message-ID: <354063.c2461081664@nixpkgs.nixlore.dev>
+In-Reply-To: <354063@nixpkgs.nixlore.dev>
+References: <354063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354103#issuecomment-2461079305
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#issuecomment-2461081664
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/339769 I found out bruno removed canvas (the unused dependency that caused issues on darwin), but it got added back again in https://github.com/usebruno/bruno/commit/cc8f3de8b.
+I wrote this specifically for use with the "raw" package (no FHS env) and it appears to work well for that.
+
+The question is that I don't know for sure that this won't cause problems for people who use the "FHS" variant.
+
+The FHS environment also presumably makes this wrapper unnecessary (since the binaries that Zed downloads from the internet should work in the FHS environment as-is), so I don't know if users of the FHS variant would prefer to leave the nodejs management to Zed or handle it on the nixpkgs side.

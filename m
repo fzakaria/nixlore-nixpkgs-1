@@ -1,54 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cachecontrol: 0.14.0 -> 0.14.1
-Date: Thu, 07 Nov 2024 19:25:37 +0000
-Message-ID: <354297.patch.31c6a65ecad4@nixpkgs.nixlore.dev>
-In-Reply-To: <354297@nixpkgs.nixlore.dev>
-References: <354297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabridge: 5.1.0 -> 5.1.1
+Date: Thu, 07 Nov 2024 19:26:38 +0000
+Message-ID: <354298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354297/commits/31c6a65ecad402b4bb69e55a4e42abd1a187ec1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354298
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ionrock/cachecontrol/compare/refs/tags/v0.14.0...v0.14.1
+https://github.com/robbert-vdh/yabridge/blob/5.1.1/CHANGELOG.md
 
-Changelog: https://github.com/psf/cachecontrol/releases/tag/v0.14.1
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/cachecontrol/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cachecontrol/default.nix b/pkgs/development/python-modules/cachecontrol/default.nix
-index 1f749cfb3132..e498a3ad09a2 100644
---- a/pkgs/development/python-modules/cachecontrol/default.nix
-+++ b/pkgs/development/python-modules/cachecontrol/default.nix
-@@ -15,10 +15,10 @@
- 
- buildPythonPackage rec {
-   pname = "cachecontrol";
--  version = "0.14.0";
-+  version = "0.14.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -26,12 +26,12 @@ buildPythonPackage rec {
-     owner = "ionrock";
-     repo = "cachecontrol";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-myyqiUGna+5S2GJGnwZTOfLh49NhjfHAvpUB49dQbgY=";
-+    hash = "sha256-qeTq2NfMOmNtjBItLmjxlaxqqy/Uvb6JfBpCBRvRLh4=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     msgpack
-     requests
-   ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354298
+base-commit: 9d4343b7b27a3e6f08fc22ead568233ff24bbbde

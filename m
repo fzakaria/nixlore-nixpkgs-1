@@ -1,37 +1,51 @@
-From: "CaptainEureka" <captaineureka@gmail.com>
+From: "robertodr" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiobookshelf: 2.16.1 -> 2.16.2
-Date: Thu, 07 Nov 2024 10:08:30 +0000
-Message-ID: <354188.patch.b32690dd8b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <354188@nixpkgs.nixlore.dev>
-References: <354188@nixpkgs.nixlore.dev>
+Subject: Failing to install `cudaPackages.nsight_systems`
+Date: Thu, 07 Nov 2024 10:10:32 +0000
+Message-ID: <354189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354188/commits/b32690dd8b1aec230452544ced44818f70aea53f
-X-GitHub-Login: CaptainEureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354189
+X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audiobookshelf/source.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
+I am unable to install `cudaPackages.nsight_systems` with `nix-shell`.
 
-diff --git a/pkgs/by-name/au/audiobookshelf/source.json b/pkgs/by-name/au/audiobookshelf/source.json
-index 9fd9317d4640..58bf912accd4 100644
---- a/pkgs/by-name/au/audiobookshelf/source.json
-+++ b/pkgs/by-name/au/audiobookshelf/source.json
-@@ -1,9 +1,9 @@
- {
-   "owner": "advplyr",
-   "repo": "audiobookshelf",
--  "rev": "50fd659749128a321ecc3284e128d014433145a9",
--  "hash": "sha256-lYzzzH2heSj0doPfAEWL+pTP9wTsTzLb3+Fu0DHD1w0=",
--  "version": "2.16.1",
--  "depsHash": "sha256-7kA1AusnF7iDMACd9lQ8wbdbtjtouh9qu1J8EzzYUrQ=",
--  "clientDepsHash": "sha256-NwOkMdlmh+tQCWKrbKBbf9XPA3mtz7S3VrGwvpBS0Rc="
-+  "rev": "e05cb0ef4de000eb20e46b6557a35fa12cc6b9a0",
-+  "hash": "sha256-wbcXyHtlpCZ5lmFmYxMB5Z+ObVq0P8LFAQ1AoQpWbt8=",
-+  "version": "2.16.2",
-+  "depsHash": "sha256-/A+XyN2nfpj8bSJgfNey7DOKB7QeeuZGCy2yKi46HwQ=",
-+  "clientDepsHash": "sha256-vpn455/DJopb2TIiIKXjuS3CxI1pXRH3TU3QfZtbMi8="
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+nix-shell -p cudaPackages.nsight_systems
+```
+I get many of these errors:
+```
+error: auto-patchelf could not satisfy dependency libboost_timer.so.1.78.0 wanted by /nix/store/b74lvqyq9i4jwyjqk1856j9sh3nzrnyw-nsight_systems-2023.2.3.1004/nsight-systems/2023.2.3/host-linux-x64/libQuiverContainers.so
+error: auto-patchelf could not satisfy dependency libboost_program_options.so.1.78.0 wanted by /nix/store/b74lvqyq9i4jwyjqk1856j9sh3nzrnyw-nsight_systems-2023.2.3.1004/nsight-systems/2023.2.3/host-linux-x64/libQuiverContainers.so
+error: auto-patchelf could not satisfy dependency libboost_serialization.so.1.78.0 wanted by /nix/store/b74lvqyq9i4jwyjqk1856j9sh3nzrnyw-nsight_systems-2023.2.3.1004/nsight-systems/2023.2.3/host-linux-x64/libQuiverContainers.so
+```
+I attach the full logs.
+[logs.txt](https://github.com/user-attachments/files/17659770/logs.txt)
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354189

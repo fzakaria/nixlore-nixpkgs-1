@@ -1,23 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
-Date: Thu, 07 Nov 2024 07:57:04 +0000
-Message-ID: <354063.rc1832211275@nixpkgs.nixlore.dev>
-In-Reply-To: <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
-References: <354063@nixpkgs.nixlore.dev> <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdecimal: use absolute library install names on Darwin
+Date: Thu, 07 Nov 2024 08:03:01 +0000
+Message-ID: <354125.c2461563190@nixpkgs.nixlore.dev>
+In-Reply-To: <354125@nixpkgs.nixlore.dev>
+References: <354125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#discussion_r1832211275
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354125#issuecomment-2461563190
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -34,6 +34,8 @@
->    git,
->    apple-sdk_15,
->    darwinMinVersionHook,
-> +  makeWrapper,
-> +  nodejs_23,
+```
+[emily@aarch64:~]$ nix run github:NixOS/nixpkgs/pull/354125/merge#python3                                                                                        
+Python 3.12.7 (main, Oct  1 2024, 02:05:46) [GCC 13.3.0] on linux                                                                                                
+Type "help", "copyright", "credits" or "license" for more information.                                                                                           
+>>> import _decimal                                                                                                                                              
+>>> _decimal.Decimal(123) * _decimal.Decimal(456)                                                                                                                
+Decimal('56088')
+```
 
-Does it have to be a non LTS version of Node? The uneven releases aren't supported for a long time. Ideally we'd just use nodejs that gets updated automatically.
+Merging to avoid missing the last 24.11 cycle.

@@ -1,68 +1,47 @@
-From: "joygnu" <joygnu@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cemu
-Date: Thu, 07 Nov 2024 19:37:34 +0000
-Message-ID: <354303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] rust-analyzer-unwrapped: 2024-09-02 -> 2024-11-11
+Date: Thu, 07 Nov 2024 19:38:09 +0000
+Message-ID: <354304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354303
-X-GitHub-Login: joygnu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354304
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Things done
+https://github.com/rust-lang/rust-analyzer/releases/tag/2024-11-04
+https://github.com/rust-lang/rust-analyzer/releases/tag/2024-11-11
 
-Steps to reproduce the behavior:
-1. build *cemu*
-
-### Build log
-```
-       > /build/source/src/gui/debugger/SymbolWindow.cpp:12: note: mismatching definition
-       >    12 |         ColumnModule,
-       >       |
-       > /build/source/src/Cafe/HW/Latte/Core/LatteTexture.cpp: In function 'LatteTexture_InitSliceAndMipInfo':
-       > /build/source/src/Cafe/HW/Latte/Core/LatteTexture.cpp:193: warning: argument 1 value '18446744073709551615' exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
-       >   193 |         texture->sliceMipInfo = new LatteTextureSliceMipInfo[mipSliceCount]();
-       >       |
-       > /nix/store/v7dbfh5n7az2lcap0z1cv4jq0bikya8p-gcc-13.3.0/include/c++/13.3.0/new:128:26: note: in a call to allocation function 'operator new []' declared here
-       >   128 | _GLIBCXX_NODISCARD void* operator new[](std::size_t) _GLIBCXX_THROW (std::bad_alloc)
-       >       |                          ^
-       > In function 'memset',
-       >     inlined from 'Finalize' at /build/source/src/Cafe/OS/libs/nn_boss/nn_boss.cpp:1164:0,
-       >     inlined from 'dtor' at /build/source/src/Cafe/OS/libs/nn_boss/nn_boss.cpp:1124:0,
-       >     inlined from 'dtor' at /build/source/src/Cafe/OS/libs/nn_boss/nn_boss.cpp:1360:0,
-       >     inlined from 'operator()' at /build/source/src/Cafe/OS/libs/nn_boss/nn_boss.cpp:1613:0,
-       >     inlined from '_FUN' at /build/source/src/Cafe/OS/libs/nn_boss/nn_boss.cpp:1613:0:
-       > /nix/store/932dj5qwfzck90mnvqpd1f9hjqznaqdj-glibc-2.40-36-dev/include/bits/string_fortified.h:59:33: warning: '__builtin_memset' writing 40 bytes into a region of size 0 overflows the destination [-Wstringop-overflow=]
-       >    59 |   return __builtin___memset_chk (__dest, __ch, __len,
-       >       |                                 ^
-       > In function '_FUN':
-       > lto1: note: destination object is likely at address zero
-       > /nix/store/pbixrqd120nnw8a0ygfpm3mnwlr1mbj7-binutils-2.43.1/bin/ld: /build/ccqNZICu.ltrans71.ltrans.o: undefined reference to symbol '_ZN7glslang7TShader10setStringsEPKPKci'
-       > /nix/store/pbixrqd120nnw8a0ygfpm3mnwlr1mbj7-binutils-2.43.1/bin/ld: /nix/store/09465jfdjm4lkddh5w1ih6q95vbmpmjh-glslang-15.0.0/lib/libglslang.so.15: error adding symbols: DSO missing from command line
-       > collect2: error: ld returned 1 exit status
-       > ninja: build stopped: subcommand failed.
-```
-### Notify maintainers
-@zhaofengli
-@baduhai
-@AndersonTorres
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241029.807e915`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/m68ikm8045fj7ys7qvgr608z9l70hh1k-source`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354303
+GitHub: https://github.com/NixOS/nixpkgs/pull/354304
+base-commit: d903a3ee64fb1d188695098694797869ab3a7551

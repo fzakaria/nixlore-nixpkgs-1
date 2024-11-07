@@ -1,15 +1,25 @@
-From: "TakWolf" <TakWolf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pixel-font-knife: init at 0.0.7
-Date: Thu, 07 Nov 2024 02:33:33 +0000
-Message-ID: <354122.c2461192096@nixpkgs.nixlore.dev>
-In-Reply-To: <354122@nixpkgs.nixlore.dev>
-References: <354122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 5.0.0 -> 5.0.1
+Date: Thu, 07 Nov 2024 02:34:22 +0000
+Message-ID: <354116.c2461192855@nixpkgs.nixlore.dev>
+In-Reply-To: <354116@nixpkgs.nixlore.dev>
+References: <354116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354122#issuecomment-2461192096
-X-GitHub-Login: TakWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354116#issuecomment-2461192855
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/353750
+```
+$ /nix/store/3h7zkpjxmld3yqwqya5i3b6cf9ch1cpy-wasmer-5.0.1/bin/wasmer run cowsay -- test
+ ______
+< test >
+ ------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+               ||----w |
+                ||     ||
+```

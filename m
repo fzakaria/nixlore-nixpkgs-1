@@ -1,229 +1,41 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "bartvdbraak" <bartvdbraak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wechat: init at 4.0.0.30 (linux), 4.0.0.5 (darwin)
-Date: Thu, 07 Nov 2024 23:51:32 +0000
-Message-ID: <354355.patch.e39c6a105f06@nixpkgs.nixlore.dev>
-In-Reply-To: <354355@nixpkgs.nixlore.dev>
-References: <354355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs: add Motorcomm YT6801 out of tree kernel module
+Date: Thu, 07 Nov 2024 23:53:14 +0000
+Message-ID: <354347.c2463448394@nixpkgs.nixlore.dev>
+In-Reply-To: <354347@nixpkgs.nixlore.dev>
+References: <354347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354355/commits/e39c6a105f066634cb808a507c9e0702a3f3a624
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354347#issuecomment-2463448394
+X-GitHub-Login: bartvdbraak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wechat/package.nix | 204 +++++++++++++++++++++++++++++
- 1 file changed, 204 insertions(+)
- create mode 100644 pkgs/by-name/we/wechat/package.nix
+Output of `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+```
+[bart@tongfang:~/.../bartvdbraak/nixpkgs]$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+$ git worktree add /home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs 68ed257875da2037398cc7bcf3071ee1494c52ee
+Preparing worktree (detached HEAD 68ed257875da)
+Updating files: 100% (44094/44094), done.
+HEAD is now at 68ed257875da linuxPackages.ddcci-driver: 0.4.4 -> 0.4.5-unstable-2024-09-26 (#354241)
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs nixpkgs-overlays=/tmp/tmpqxixhmq2 -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
+$ git merge --no-commit --no-ff 7af472a7823ff29db95d6bcc9b1147a6237af7f6
+Automatic merge went well; stopped before committing as requested
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs nixpkgs-overlays=/tmp/tmpqxixhmq2 -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta
+20 packages added:
+linuxKernel.packages.linux_xanmod_latest.yt6801 (init at 1.0.29) linuxKernel.packages.linux_xanmod.yt6801 (init at 1.0.29) linuxKernel.packages.linux_6_11.yt6801 (init at 1.0.29) linuxKernel.packages.linux_xanmod_stable.yt6801 (init at 1.0.29) linuxKernel.packages.linux_5_4_hardened.yt6801 (init at 1.0.29) linuxKernel.packages.linux_lqx.yt6801 (init at 1.0.29) linuxKernel.packages.linux_libre.yt6801 (init at 1.0.29) linuxKernel.packages.linux_5_15_hardened.yt6801 (init at 1.0.29) linuxKernel.packages.linux_5_15.yt6801 (init at 1.0.29) linuxKernel.packages.linux_5_4.yt6801 (init at 1.0.29) linuxKernel.packages.linux_latest_libre.yt6801 (init at 1.0.29) linuxKernel.packages.linux_zen.yt6801 (init at 1.0.29) linuxKernel.packages.linux_5_10.yt6801 (init at 1.0.29) linuxKernel.packages.linux_6_1.yt6801 (init at 1.0.29) linuxKernel.packages.linux_5_10_hardened.yt6801 (init at 1.0.29) linuxKernel.packages.linux_hardened.yt6801 (init at 1.0.29) linuxKernel.packages.linux_6_11_hardened.yt6801 (init at 1.0.29) linuxKernel.packages.linux_6_6_hardened.yt6801 (init at 1.0.29) linuxKernel.packages.linux_6_6.yt6801 (init at 1.0.29) linuxKernel.packages.linux_6_1_hardened.yt6801 (init at 1.0.29)
 
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-new file mode 100644
-index 000000000000..15169d015675
---- /dev/null
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -0,0 +1,204 @@
-+{
-+  lib,
-+  stdenv,
-+  appimageTools,
-+  fetchurl,
-+  undmg,
-+  makeWrapper,
-+
-+  nss,
-+  nspr,
-+  xorg,
-+  pango,
-+  zlib,
-+  atkmm,
-+  libdrm,
-+  libxkbcommon,
-+  xcbutilwm,
-+  xcbutilimage,
-+  xcbutilkeysyms,
-+  xcbutilrenderutil,
-+  mesa,
-+  alsa-lib,
-+  wayland,
-+  atk,
-+  qt6,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  dbus,
-+  cups,
-+  gtk3,
-+  libxml2,
-+  cairo,
-+  freetype,
-+  fontconfig,
-+  vulkan-loader,
-+  gdk-pixbuf,
-+  libexif,
-+  ffmpeg,
-+  pulseaudio,
-+  systemd,
-+  libuuid,
-+  expat,
-+  bzip2,
-+  glib,
-+  libva,
-+  libGL,
-+  libnotify,
-+}:
-+
-+let
-+  pname = "wechat";
-+
-+  inherit (stdenv.hostPlatform) system;
-+
-+  src = fetchurl {
-+    url =
-+      {
-+        x86_64-linux = "https://web.archive.org/web/20241107191621/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
-+        aarch64-linux = "https://web.archive.org/web/20241107192345/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
-+        x86_64-darwin = "https://web.archive.org/web/20241107193311/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac_x86_64.dmg";
-+        aarch64-darwin = "http://web.archive.org/web/20241107194014/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac_arm64.dmg";
-+      }
-+      .${system};
-+    hash =
-+      {
-+        x86_64-linux = "sha256-aleVKrsZsM6k4vbIc79pJ2DmV+hGvUPkOTmiDqCquUE=";
-+        aarch64-linux = "sha256-7xLL7r/xFK2qr7oyTnG5+nioZCKRZVgNMhU44RD2Zu4=";
-+        x86_64-darwin = "sha256-IMG3By5CnZOwxjOyIUG79XZ8g1HrYY2GkuvUd4Ekpqs=";
-+        aarch64-darwin = "sha256-1ocgPaOOn+FntBCuVcKsFJanhCKgQH3lqRuGsfOvp2c=";
-+      }
-+      .${system};
-+  };
-+
-+  meta = {
-+    description = "Connecting a billion people with calls, chats, and more";
-+    mainProgram = "wechat";
-+    homepage = "https://weixin.qq.com";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ ulysseszhan ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+      "aarch64-linux"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+
-+  # See #335658
-+  glibcWithoutHardening = stdenv.cc.libc.overrideAttrs (old: {
-+    hardeningDisable = (old.hardeningDisable or [ ]) ++ [ "zerocallusedregs" ];
-+  });
-+
-+  # Copied from wechat-uos package
-+  wechat-runtime = with xorg; [
-+    # Make sure our glibc without hardening gets picked up first
-+    (lib.hiPrio glibcWithoutHardening)
-+
-+    stdenv.cc.cc
-+    stdenv.cc.libc
-+    pango
-+    zlib
-+    xcbutilwm
-+    xcbutilimage
-+    xcbutilkeysyms
-+    xcbutilrenderutil
-+    libX11
-+    libXt
-+    libXext
-+    libSM
-+    libICE
-+    libxcb
-+    libxkbcommon
-+    libxshmfence
-+    libXi
-+    libXft
-+    libXcursor
-+    libXfixes
-+    libXScrnSaver
-+    libXcomposite
-+    libXdamage
-+    libXtst
-+    libXrandr
-+    libnotify
-+    atk
-+    atkmm
-+    cairo
-+    at-spi2-atk
-+    at-spi2-core
-+    alsa-lib
-+    dbus
-+    cups
-+    gtk3
-+    gdk-pixbuf
-+    libexif
-+    ffmpeg
-+    libva
-+    freetype
-+    fontconfig
-+    libXrender
-+    libuuid
-+    expat
-+    glib
-+    nss
-+    nspr
-+    libGL
-+    libxml2
-+    pango
-+    libdrm
-+    mesa
-+    vulkan-loader
-+    systemd
-+    wayland
-+    pulseaudio
-+    qt6.qt5compat
-+    bzip2
-+  ];
-+
-+  linux = appimageTools.wrapType2 rec {
-+    inherit pname src meta;
-+    version = "4.0.0.30";
-+
-+    nativeBuildInputs = [ makeWrapper ];
-+
-+    profile = ''
-+      export LC_ALL=C.UTF-8
-+    '';
-+
-+    extraInstallCommands =
-+      let
-+        appimageContents = appimageTools.extractType2 {
-+          inherit (linux) pname version src;
-+        };
-+      in
-+      ''
-+        wrapProgram $out/bin/${pname} \
-+          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+          --set LD_LIBRARY_PATH "${lib.makeLibraryPath wechat-runtime}"
-+        install -Dm444 ${appimageContents}/wechat.desktop -t $out/share/applications
-+        install -Dm444 ${appimageContents}/wechat.png -t $out/share/pixmaps
-+        substituteInPlace $out/share/applications/wechat.desktop \
-+          --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-+      '';
-+  };
-+
-+  darwin = stdenv.mkDerivation {
-+    inherit pname src meta;
-+    version = "4.0.0.5";
-+
-+    nativeBuildInputs = [ undmg ];
-+
-+    sourceRoot = ".";
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/Applications
-+      cp -r *.app $out/Applications
-+
-+      runHook postInstall
-+    '';
-+  };
-+in
-+if stdenv.hostPlatform.isDarwin then darwin else linux
+$ nix build --file /nix/store/izlcym2d2x85l64ihpavaqaj7dqsilsm-nixpkgs-review-2.10.4/lib/python3.11/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path nixpkgs=/home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs nixpkgs-overlays=/tmp/tmpqxixhmq2 --extra-experimental-features nix-command no-url-literals --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr system x86_64-linux --argstr nixpkgs-path /home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs --argstr nixpkgs-config-path /tmp/tmpkde34pb3.nix --argstr attrs-path /home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/attrs.nix
+1 package marked as broken and skipped:
+linuxKernel.packages.linux_5_4_hardened.yt6801
+
+17 packages built:
+linuxKernel.packages.linux_5_10.yt6801 linuxKernel.packages.linux_5_10_hardened.yt6801 linuxKernel.packages.linux_5_15.yt6801 linuxKernel.packages.linux_5_15_hardened.yt6801 linuxKernel.packages.linux_5_4.yt6801 linuxKernel.packages.linux_6_1.yt6801 linuxKernel.packages.linux_6_11.yt6801 linuxKernel.packages.linux_6_11_hardened.yt6801 linuxKernel.packages.linux_6_1_hardened.yt6801 linuxKernel.packages.linux_6_6.yt6801 linuxKernel.packages.linux_hardened.yt6801 linuxKernel.packages.linux_latest_libre.yt6801 linuxKernel.packages.linux_libre.yt6801 linuxKernel.packages.linux_lqx.yt6801 linuxKernel.packages.linux_xanmod.yt6801 linuxKernel.packages.linux_xanmod_latest.yt6801 linuxKernel.packages.linux_zen.yt6801
+
+$ /nix/store/x6b4rr799djkf8a2abwf59fadcbyasc1-nix-2.18.8/bin/nix-shell --argstr system x86_64-linux --argstr nixpkgs-path /home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs --argstr nixpkgs-config-path /tmp/tmpkde34pb3.nix --argstr attrs-path /home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/attrs.nix --nix-path nixpkgs=/home/bart/.cache/nixpkgs-review/rev-7af472a7823ff29db95d6bcc9b1147a6237af7f6/nixpkgs nixpkgs-overlays=/tmp/tmpqxixhmq2 /nix/store/izlcym2d2x85l64ihpavaqaj7dqsilsm-nixpkgs-review-2.10.4/lib/python3.11/site-packages/nixpkgs_review/nix/review-shell.nix
+this path will be fetched (1.09 MiB download, 6.89 MiB unpacked):
+  /nix/store/j5n790vpyjnqc9kz31s9k8limg5jbk37-bash-interactive-5.2p37
+copying path '/nix/store/j5n790vpyjnqc9kz31s9k8limg5jbk37-bash-interactive-5.2p37' from 'https://cache.nixos.org'...
+```

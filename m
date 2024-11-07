@@ -1,17 +1,37 @@
-From: "Seeker0472" <Seeker0472@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: WeChat
-Date: Thu, 07 Nov 2024 14:45:42 +0000
-Message-ID: <354234.c2462418732@nixpkgs.nixlore.dev>
-In-Reply-To: <354234@nixpkgs.nixlore.dev>
-References: <354234@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_wings_2.2.4_=E2=86=92_2.4.1?=
+Date: Thu, 07 Nov 2024 14:49:35 +0000
+Message-ID: <354245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354234#issuecomment-2462418732
-X-GitHub-Login: Seeker0472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354245
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It should be the same package, please check the master branch
+- Package name: wings
+- Latest released version: 2.4.1
+- Current version on the unstable channel: 2.2.4
+- Current version on the stable/release channel: 2.2.4
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-@aucub  However, I don't believe that's the case. The wechat-uos package in the master branch of nixpkgs was downloaded from https://uniontech.com/ and was originally designed exclusively for UOS, requiring a UOS license to operate.
+**Notify maintainers**
+
+@viric
+
+Changes: https://sourceforge.net/projects/wings/files/wings/2.3/
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354245

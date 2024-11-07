@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/seaweedfs: init
-Date: Thu, 07 Nov 2024 10:39:17 +0000
-Message-ID: <353890.r2420562776@nixpkgs.nixlore.dev>
-In-Reply-To: <353890@nixpkgs.nixlore.dev>
-References: <353890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 11.2 -> 11.2.1
+Date: Thu, 07 Nov 2024 10:46:40 +0000
+Message-ID: <354041.merged.1730976400@nixpkgs.nixlore.dev>
+In-Reply-To: <354041@nixpkgs.nixlore.dev>
+References: <354041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353890#pullrequestreview-2420562776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354041
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I've fixed the PR title, please update the commit to match it.
+Merged into master as 0970440813c8a027afefedd7620230d74ccf6e72.

@@ -1,45 +1,45 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/81] haskellPackages: fix test suites on multiple stream libraries
-Date: Thu, 07 Nov 2024 16:49:15 +0000
-Message-ID: <354270.patch.a3775eb57d53@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/81] haskellPackages.testcontainers: fix build
+Date: Thu, 07 Nov 2024 16:49:16 +0000
+Message-ID: <354270.patch.a9e49671459c@nixpkgs.nixlore.dev>
 In-Reply-To: <354270@nixpkgs.nixlore.dev>
 References: <354270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270/commits/a3775eb57d53a3113d226e5266b6f9df4971cfa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270/commits/a9e49671459cc2cce0d078d6f4ac32d072c0bac2
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-darwin.nix     | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 1c432ce3c937..bf420a10ab95 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -331,6 +331,22 @@ self: super: ({
-   # Tests fail on macOS https://github.com/mrkkrp/zip/issues/112
-   zip = dontCheck super.zip;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 20fd8fa23035..41ad54571eda 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3062,4 +3062,9 @@ self: super: {
+      '';
+   }) super.quickcheck-state-machine;
  
-+  http-streams = super.http-streams.overrideAttrs (drv: {
-+    __darwinAllowLocalNetworking = true;
-+  });
++  testcontainers = lib.pipe super.testcontainers [
++    dontCheck   # Tests require docker
++    doJailbreak # https://github.com/testcontainers/testcontainers-hs/pull/58
++  ];
 +
-+  io-streams = super.io-streams.overrideAttrs (drv: {
-+    __darwinAllowLocalNetworking = true;
-+  });
-+
-+  io-streams-haproxy = super.io-streams-haproxy.overrideAttrs (drv: {
-+    __darwinAllowLocalNetworking = true;
-+  });
-+
-+  openssl-streams = super.openssl-streams.overrideAttrs (drv: {
-+    __darwinAllowLocalNetworking = true;
-+  });
-+
-   snap = super.snap.overrideAttrs (drv: {
-     __darwinAllowLocalNetworking = true;
-   });
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index a34c5110db85..c741beb62073 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -6016,7 +6016,6 @@ broken-packages:
+   - terntup # failure in job https://hydra.nixos.org/build/233203746 at 2023-09-02
+   - tersmu # failure in job https://hydra.nixos.org/build/233253842 at 2023-09-02
+   - testCom # failure in job https://hydra.nixos.org/build/233210118 at 2023-09-02
+-  - testcontainers # failure in job https://hydra.nixos.org/build/233226596 at 2023-09-02
+   - TestExplode # failure in job https://hydra.nixos.org/build/233207327 at 2023-09-02
+   - test-fixture # failure in job https://hydra.nixos.org/build/233203103 at 2023-09-02
+   - test-framework-doctest # failure in job https://hydra.nixos.org/build/233256232 at 2023-09-02

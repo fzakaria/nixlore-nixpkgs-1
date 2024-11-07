@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Antares0982" <Antares0982@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.htseq: 2.0.4 -> 2.0.9
-Date: Thu, 07 Nov 2024 14:40:19 +0000
-Message-ID: <354042.merged.1730990419@nixpkgs.nixlore.dev>
-In-Reply-To: <354042@nixpkgs.nixlore.dev>
-References: <354042@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: setuptools for python39
+Date: Thu, 07 Nov 2024 15:10:30 +0000
+Message-ID: <353830.c2462480936@nixpkgs.nixlore.dev>
+In-Reply-To: <353830@nixpkgs.nixlore.dev>
+References: <353830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354042
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353830#issuecomment-2462480936
+X-GitHub-Login: Antares0982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24dc51430cfaa07cf5a4ba722021368129909631.
+#354248 added

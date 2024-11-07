@@ -1,29 +1,23 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.19.0 -> 1.21.0
-Date: Thu, 07 Nov 2024 19:57:02 +0000
-Message-ID: <354204.c2463096251@nixpkgs.nixlore.dev>
-In-Reply-To: <354204@nixpkgs.nixlore.dev>
-References: <354204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: Workaround Hydra darwin build problem
+Date: Thu, 07 Nov 2024 19:57:23 +0000
+Message-ID: <354192.c2463096849@nixpkgs.nixlore.dev>
+In-Reply-To: <354192@nixpkgs.nixlore.dev>
+References: <354192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354204#issuecomment-2463096251
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354192#issuecomment-2463096849
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for this detailed report and the PR too. This is much simpler indeed !
-> 
-> A few things:
-> 
->     * Do `version` and `src` still need to be in a `let` `in` block ? Couldn't we go back to a more standard `finalAttrs` implem ?
+If someone found the undeclared dependency in Swift upstream that would be ideal; we could submit a fix upstream and patch it downstream. However since nobody has yet fixed all the other issues we’ve had with the Swift derivation I doubt we can hope for that to happen soon. Maybe for 25.05 when I plan to finally corral an effort to get it in good shape, but ideally we’d not ship 24.11 with a broken Swift.
 
-I think they still need to be there, yes. `docstubs` needs to be in the `let [...] in` block, and that needs access to `src`, which needs access to `version`.
- 
->     * Could you add `versionCheckHook` (and then maybe remove `passthru.tests.version`). See [here](https://github.com/NixOS/nixpkgs/blob/10ff7c5e10cbef2c21433c560abcea04e805c1fe/pkgs/by-name/ty/typst/package.nix#L69-L73) for an example.
+Possible solutions I see:
+1. Really fix the issue.
+2. Use Ninja 1.11, either with this `.overrideAttrs` or a proper package.
+3. Try disabling parallel builds.
+4. Try using Make instead of Ninja, if supported. (But it seems like upstream uses Ninja.)
 
-Done!
- 
->     * You commented `sourceRoot` but didn't remove it completely.
-
-Good catch! A couple more comments needed updating too. Thanks for the tip!
+If we do (2), it should probably be unconditional for all platforms, to match upstream’s decision.

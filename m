@@ -1,31 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gradle-completion: modernize, add update script
-Date: Thu, 07 Nov 2024 12:37:24 +0000
-Message-ID: <354145.rc1832611766@nixpkgs.nixlore.dev>
-In-Reply-To: <354145.patch.a49f4cf7f51b@nixpkgs.nixlore.dev>
-References: <354145@nixpkgs.nixlore.dev> <354145.patch.a49f4cf7f51b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] teamspeak3: modernise
+Date: Thu, 07 Nov 2024 12:37:58 +0000
+Message-ID: <354161.rc1832612406@nixpkgs.nixlore.dev>
+In-Reply-To: <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev> <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354145#discussion_r1832611766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1832612406
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gradle-completion/package.nix b/pkgs/by-name/gr/gradle-completion/package.nix
-> @@ -1,37 +1,51 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+> @@ -90,34 +62,65 @@ stdenv.mkDerivation rec {
 > [...]
->    installPhase = ''
->      runHook preInstall
+> -    runHook postUnpack
+> -  '';
+> +    # Delete unecessary libraries - these are provided by nixos.
+> +    pushd TeamSpeak3-Client-linux_amd64/
 >  
-> -    mkdir -p $out
-> -    install -Dm0644 ./_gradle $out/share/zsh/site-functions/_gradle
-> -    install -Dm0644 ./gradle-completion.bash $out/share/bash-completion/completions/gradle
-> +    installShellCompletion --bash --name gradle gradle-completion.bash
-> +    installShellCompletion --zsh _gradle
+> -  buildPhase = ''
+> -    runHook preBuild
+> +    # I hate `find`.
 
 ```suggestion
-    installShellCompletion --cnd gradle \
-      --bash gradle-completion.bash \
-      --zsh _gradle
+    # Delete unecessary libraries - these are provided by nixos
 ```
+me, too

@@ -1,45 +1,49 @@
-From: "mib" <mib@kanp.ai>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.visualstudiotoolsforunity.vstuc: init at 1.0.4
-Date: Thu, 07 Nov 2024 12:08:20 +0000
-Message-ID: <354214.patch.eefa1c8fa748@nixpkgs.nixlore.dev>
-In-Reply-To: <354214@nixpkgs.nixlore.dev>
-References: <354214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove redundant patches and locks
+Date: Thu, 07 Nov 2024 12:12:18 +0000
+Message-ID: <354215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354214/commits/eefa1c8fa74897b77a6acab2461206f6d52dd382
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354215
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+These files are no longer referenced.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1b358a01e802..cd5f8b1ccb60 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5081,6 +5081,22 @@ let
-         };
-       };
- 
-+      visualstudiotoolsforunity.vstuc = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vstuc";
-+          publisher = "VisualStudioToolsForUnity";
-+          version = "1.0.4";
-+          hash = "sha256-LkLdXbXW91wMmaXpnRxSpff/zHCOE74nPP3aS0Ig3Gc=";
-+        };
-+        meta = {
-+          description = "Integrates Visual Studio Code for Unity";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=visualstudiotoolsforunity.vstuc";
-+          homepage = "https://github.com/MicrosoftDocs/vscode-dotnettools";
-+          license = lib.licenses.unfree;
-+          maintainers = [ lib.maintainers.mib ];
-+        };
-+      };
-+
-       vitaliymaz.vscode-svg-previewer = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-svg-previewer";
+I'm using a script part of my by-name migration script, but it cannot be used directly for this, still needs human intervention.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354215
+base-commit: 7150b43a80469432abe828322ac49f0025c44ed8

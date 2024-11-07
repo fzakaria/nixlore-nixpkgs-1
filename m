@@ -1,61 +1,57 @@
-From: "Steven Keuchel" <steven.keuchel@gmail.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] gssdp: fix cross compilation
-Date: Thu, 07 Nov 2024 10:45:53 +0000
-Message-ID: <354201.patch.03524a85944d@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python312Packages.paste: use `pyproject = true`
+Date: Thu, 07 Nov 2024 10:45:54 +0000
+Message-ID: <354201.patch.a99d2b7d4fe9@nixpkgs.nixlore.dev>
 In-Reply-To: <354201@nixpkgs.nixlore.dev>
 References: <354201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201/commits/03524a85944df4da965439214cdde665cdf0ac0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201/commits/a99d2b7d4fe9c5f12bd7d21f61aaa4f228bbc894
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gssdp/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/paste/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gssdp/default.nix b/pkgs/development/libraries/gssdp/default.nix
-index e353edd59333..a838efc15a70 100644
---- a/pkgs/development/libraries/gssdp/default.nix
-+++ b/pkgs/development/libraries/gssdp/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , lib
-+, fetchpatch2
- , fetchurl
- , meson
- , ninja
-@@ -21,13 +22,21 @@ stdenv.mkDerivation rec {
-   version = "1.4.1";
+diff --git a/pkgs/development/python-modules/paste/default.nix b/pkgs/development/python-modules/paste/default.nix
+index b7ac8fefb3a8..40a921726a67 100644
+--- a/pkgs/development/python-modules/paste/default.nix
++++ b/pkgs/development/python-modules/paste/default.nix
+@@ -11,12 +11,12 @@
+ buildPythonPackage rec {
+   pname = "paste";
+   version = "3.10.1";
+-  format = "setuptools";
++  pyproject = true;
  
-   outputs = [ "out" "dev" ]
--    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
-+    ++ lib.optionals withIntrospection [ "devdoc" ];
+   disabled = pythonOlder "3.7";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "VySWVDV9PVGxQDFRaaJMBnHeeqUsb3XIxcmr1Ao1JSk=";
-   };
+   src = fetchFromGitHub {
+-    owner = "cdent";
++    owner = "pasteorg";
+     repo = "paste";
+     rev = "refs/tags/${version}";
+     hash = "sha256-NY/h6hbpluEu1XAv3o4mqoG+l0LXfM1dw7+G0Rm1E4o=";
+@@ -26,7 +26,9 @@ buildPythonPackage rec {
+     patchShebangs tests/cgiapp_data/
+   '';
  
-+  patches = [
-+    (fetchpatch2 {
-+      # https://gitlab.gnome.org/GNOME/gssdp/-/merge_requests/11
-+      url = "https://gitlab.gnome.org/GNOME/gssdp/-/commit/db9d02c22005be7e5e81b43a3ab777250bd7b27b.diff";
-+      hash = "sha256-DJQrg6MhzpX8R0QaNnqdwA1+v8xncDU8jcX+I3scW1M=";
-+    })
-+  ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   strictDeps = true;
- 
-   depsBuildBuild = [
-@@ -64,7 +73,7 @@ stdenv.mkDerivation rec {
-   # Bail out! GLib-GIO-FATAL-CRITICAL: g_inet_address_to_string: assertion 'G_IS_INET_ADDRESS (address)' failed
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
--  postFixup = lib.optionalString (stdenv.buildPlatform == stdenv.hostPlatform) ''
-+  postFixup = lib.optionalString withIntrospection ''
-     # Move developer documentation to devdoc output.
-     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-     find -L "$out/share/doc" -type f -regex '.*\.devhelp2?' -print0 \
++  dependencies = [
+     setuptools
+     six
+   ];
+@@ -43,7 +45,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Tools for using a Web Server Gateway Interface stack";
+     homepage = "https://pythonpaste.readthedocs.io/";
+-    changelog = "https://github.com/cdent/paste/blob/${version}/docs/news.txt";
++    changelog = "https://github.com/pasteorg/paste/blob/${version}/docs/news.txt";
+     license = licenses.mit;
+     maintainers = [ ];
+   };

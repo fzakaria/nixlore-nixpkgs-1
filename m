@@ -1,52 +1,53 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/73] gettext: implement clang 18 on Darwin workaround
-Date: Thu, 07 Nov 2024 00:01:57 +0000
-Message-ID: <354107.patch.227075c83ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/73] buildMozillaMach: apply upstream WASI SDK workaround for LLVM 19
+Date: Thu, 07 Nov 2024 00:01:58 +0000
+Message-ID: <354107.patch.1e700c2bfacc@nixpkgs.nixlore.dev>
 In-Reply-To: <354107@nixpkgs.nixlore.dev>
 References: <354107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/227075c83ec9bf3311f86da7c7c1b376c01fbccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107/commits/1e700c2bfaccef30ca0b7acb55e73ece823b84f9
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/gettext/default.nix | 23 +++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+I have no idea why this is necessary for us and why the upstream patch
+doesn’t work, but this gets the Mozilla packages building on LLVM
+19 in the meantime while we try to figure that out.
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index bd3070d82efe..c5ca4a932fe6 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -47,10 +47,25 @@ stdenv.mkDerivation rec {
-   ];
+Closes: #352724
+---
+ .../networking/browsers/firefox/common.nix    | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index dc52606f24b7..be1a1fbadb97 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -254,6 +254,25 @@ buildStdenv.mkDerivation {
+       hash = "sha256-2IpdSyye3VT4VB95WurnyRFtdN1lfVtYpgEiUVhfNjw=";
+     })
+   ]
++  ++ [
++    # LLVM 19 turned on WASM reference types by default, exposing a bug
++    # that broke the Mozilla WASI build. Supposedly, it has been fixed
++    # upstream in LLVM, but the build fails in the same way for us even
++    # with LLVM 19 versions that contain the upstream patch.
++    #
++    # Apply the temporary patch Mozilla used to work around this bug
++    # for now until someone can investigate what’s going on here.
++    #
++    # TODO: Please someone figure out what’s up with this.
++    #
++    # See: <https://bugzilla.mozilla.org/show_bug.cgi?id=1905251>
++    # See: <https://github.com/llvm/llvm-project/pull/97451>
++    (fetchpatch {
++      name = "wasi-sdk-disable-reference-types.patch";
++      url = "https://hg.mozilla.org/integration/autoland/raw-rev/23a9f6555c7c";
++      hash = "sha256-CRywalJlRMFVLITEYXxpSq3jLPbUlWKNRHuKLwXqQfU=";
++    })
++  ]
+   ++ extraPatches;
  
    postPatch = ''
--   substituteAllInPlace gettext-runtime/src/gettext.sh.in
--   substituteInPlace gettext-tools/projects/KDE/trigger --replace "/bin/pwd" pwd
--   substituteInPlace gettext-tools/projects/GNOME/trigger --replace "/bin/pwd" pwd
--   substituteInPlace gettext-tools/src/project-id --replace "/bin/pwd" pwd
-+    # Older versions of gettext come with a copy of `extern-inline.m4` that is not compatible with clang 18.
-+    # When a project uses gettext + autoreconfPhase, autoreconfPhase will invoke `autopoint -f`, which will
-+    # replace whatever (probably compatible) version of `extern-inline.m4` with one that probalby won’t work
-+    # because `autopoint` will copy the autoconf macros from the project’s required version of gettext.
-+    # Fixing this requires replacing all the older copies of the problematic file with a new one.
-+    #
-+    # This is ugly, but it avoids requiring workarounds in every package using gettext and autoreconfPhase.
-+    declare -a oldFiles=($(tar tf gettext-tools/misc/archive.dir.tar | grep '^gettext-0\.[19].*/extern-inline.m4'))
-+    oldFilesDir=$(mktemp -d)
-+    for oldFile in "''${oldFiles[@]}"; do
-+      mkdir -p "$oldFilesDir/$(dirname "$oldFile")"
-+      cp gettext-tools/gnulib-m4/extern-inline.m4 "$oldFilesDir/$oldFile"
-+    done
-+    tar uf gettext-tools/misc/archive.dir.tar -C "$oldFilesDir" "''${oldFiles[@]}"
-+
-+    substituteAllInPlace gettext-runtime/src/gettext.sh.in
-+    substituteInPlace gettext-tools/projects/KDE/trigger --replace "/bin/pwd" pwd
-+    substituteInPlace gettext-tools/projects/GNOME/trigger --replace "/bin/pwd" pwd
-+    substituteInPlace gettext-tools/src/project-id --replace "/bin/pwd" pwd
-   '' + lib.optionalString stdenv.hostPlatform.isCygwin ''
-     sed -i -e "s/\(cldr_plurals_LDADD = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in
-     sed -i -e "s/\(libgettextsrc_la_LDFLAGS = \)/\\1..\/gnulib-lib\/libxml_rpl.la /" gettext-tools/src/Makefile.in

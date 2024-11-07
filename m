@@ -1,52 +1,76 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tulip: fix build
-Date: Thu, 07 Nov 2024 14:08:51 +0000
-Message-ID: <354236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tulip: format using nixfmt
+Date: Thu, 07 Nov 2024 14:08:52 +0000
+Message-ID: <354236.patch.b62797a3d7ed@nixpkgs.nixlore.dev>
+In-Reply-To: <354236@nixpkgs.nixlore.dev>
+References: <354236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354236/commits/b62797a3d7edb59cdbe96d5e5144705ef95884cf
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **tulip: format using nixfmt**
-- **tulip: fix compilation by adding the `-fpermissive` flag**
-
-A typecast from unsigned char* to char* in the source broke the build so I added -fpermissive to make the build function again
-
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/misc/tulip/default.nix            | 41 +++++++++++++++----
+ 1 file changed, 34 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354236
-base-commit: f00828002cc89b0f60274569dd17fc0ee94c3bff
+diff --git a/pkgs/applications/science/misc/tulip/default.nix b/pkgs/applications/science/misc/tulip/default.nix
+index 713238cc3f85..471431aefb49 100644
+--- a/pkgs/applications/science/misc/tulip/default.nix
++++ b/pkgs/applications/science/misc/tulip/default.nix
+@@ -1,6 +1,20 @@
+-{ lib, stdenv, fetchurl, libxml2, freetype, libGLU, libGL, glew
+-, qtbase, wrapQtAppsHook, autoPatchelfHook, python3
+-, cmake, libjpeg, llvmPackages }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  libxml2,
++  freetype,
++  libGLU,
++  libGL,
++  glew,
++  qtbase,
++  wrapQtAppsHook,
++  autoPatchelfHook,
++  python3,
++  cmake,
++  libjpeg,
++  llvmPackages,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tulip";
+@@ -11,12 +25,25 @@ stdenv.mkDerivation rec {
+     hash = "sha256-7z21WkPi1v2AGishDmXZPAedMjgXPRnpUiHTzEnc5LY=";
+   };
+ 
+-  nativeBuildInputs = [ cmake wrapQtAppsHook ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++  nativeBuildInputs = [
++    cmake
++    wrapQtAppsHook
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+-  buildInputs = [ libxml2 freetype glew libjpeg qtbase python3 ]
++  buildInputs =
++    [
++      libxml2
++      freetype
++      glew
++      libjpeg
++      qtbase
++      python3
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.openmp ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ libGLU libGL ];
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      libGLU
++      libGL
++    ];
+ 
+   qtWrapperArgs = [ ''--prefix PATH : ${lib.makeBinPath [ python3 ]}'' ];
+ 

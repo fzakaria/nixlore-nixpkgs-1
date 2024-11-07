@@ -1,15 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empty-epsilon: 2024.06.20 -> 2024.08.09
-Date: Thu, 07 Nov 2024 20:30:05 +0000
-Message-ID: <353008.c2463154367@nixpkgs.nixlore.dev>
-In-Reply-To: <353008@nixpkgs.nixlore.dev>
-References: <353008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evremap: init at 0-unstable-2024-06-17, nixos/evremap: init module
+Date: Thu, 07 Nov 2024 21:28:21 +0000
+Message-ID: <352720.c2463254134@nixpkgs.nixlore.dev>
+In-Reply-To: <352720@nixpkgs.nixlore.dev>
+References: <352720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353008#issuecomment-2463154367
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352720#issuecomment-2463254134
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Pls backport into NüschtOS
+apologies for the late response. the package seems ok after resolving the conflict - i can post the result at discourse if it's resolved, sorry for the trouble.

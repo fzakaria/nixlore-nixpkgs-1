@@ -1,48 +1,69 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] piped: init at 0-unstable-2024-11-04
-Date: Thu, 07 Nov 2024 16:22:19 +0000
-Message-ID: <354259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] piped: init at 0-unstable-2024-11-04
+Date: Thu, 07 Nov 2024 16:22:20 +0000
+Message-ID: <354259.patch.369019355665@nixpkgs.nixlore.dev>
+In-Reply-To: <354259@nixpkgs.nixlore.dev>
+References: <354259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354259/commits/3690193556655908ecc41be0fccb0f4e20190075
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
-
-## Things done
-- Add the piped frontend assets
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/piped/package.nix | 43 +++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/pi/piped/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354259
-base-commit: 1f8150661e78f70bda0b51893344326fc2ca264c
+diff --git a/pkgs/by-name/pi/piped/package.nix b/pkgs/by-name/pi/piped/package.nix
+new file mode 100644
+index 000000000000..83d721aa63fe
+--- /dev/null
++++ b/pkgs/by-name/pi/piped/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildNpmPackage,
++  pnpm,
++  fetchFromGitHub,
++  unstableGitUpdater,
++}:
++
++buildNpmPackage rec {
++  pname = "piped";
++  version = "0-unstable-2024-11-04";
++
++  src = fetchFromGitHub {
++    owner = "TeamPiped";
++    repo = "piped";
++    rev = "7866c06801baef16ce94d6f4dd0f8c1b8bc88153";
++    hash = "sha256-o3TwE0s5rim+0VKR+oW9Rv3/eQRf2dgRQK4xjZ9pqCE=";
++  };
++
++  npmConfigHook = pnpm.configHook;
++
++  installPhase = ''
++    runHook preInstall
++    cp dist $out -r
++    runHook postInstall
++  '';
++
++  npmDeps = pnpmDeps;
++  pnpmDeps = pnpm.fetchDeps {
++    inherit pname version src;
++    hash = "sha256-WtZfRZFRV9I1iBlAoV69GGFjdiQhTSBG/iiEadPVcys=";
++  };
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    homepage = "https://github.com/TeamPiped/Piped";
++    description = "Efficient and privacy-friendly YouTube frontend";
++    maintainers = [ lib.maintainers.lucasew ];
++    license = [ lib.licenses.agpl3Plus ];
++  };
++
++}

@@ -1,29 +1,28 @@
 From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sccmhunter: Init at 1.0.6-unstable-2024-10-30
-Date: Thu, 07 Nov 2024 20:31:20 +0000
-Message-ID: <353121.rc1833330356@nixpkgs.nixlore.dev>
-In-Reply-To: <353121.rc1832363157@nixpkgs.nixlore.dev>
-References: <353121@nixpkgs.nixlore.dev> <353121.rc1832363157@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 20:36:18 +0000
+Message-ID: <353121.c2463164222@nixpkgs.nixlore.dev>
+In-Reply-To: <353121@nixpkgs.nixlore.dev>
+References: <353121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353121#discussion_r1833330356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353121#issuecomment-2463164222
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/sccmhunter/package.nix b/pkgs/by-name/sc/sccmhunter/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    cryptography
-> +    impacket
-> +    ldap3
-> +    pandas
-> +    pyasn1
-> +    pyasn1-modules
-> +    requests
-> +    requests-kerberos
+https://github.com/NixOS/nixpkgs/actions/runs/11726978537/job/32666931398?pr=353121
+https://github.com/NixOS/nixpkgs/actions/runs/11726978539/job/32666931768?pr=353121
+>  pkgs/by-name/sc/sccmhunter/package.nix: not formatted
+> Some new/changed Nix files are not properly formatted
+> Please go to the Nixpkgs root directory, run `nix-shell`, then:
+> nixfmt 'pkgs/by-name/sc/sccmhunter/package.nix'
 
-It seems the using rev currently does not have it anymore. It's ok to just remove this dependency here.
+CI failed because the format does not match. Please make sure that each committed code has been formatted by `nixfmt-rfc-style`.
 
-https://github.com/garrettfoster13/sccmhunter/blob/7f493d1499fec1a694d949d9de17f25acdb6a0a9/lib/attacks/admin.py
+After that, please rebase your commits.
+> maintainers: add purpole
+> sccmhunter: init at 1.0.6-unstable-2024-10-30
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cjshearer" <cjshearer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-v5: init at 0.8.2
-Date: Thu, 07 Nov 2024 02:10:40 +0000
-Message-ID: <353564.merged.1730945440@nixpkgs.nixlore.dev>
-In-Reply-To: <353564@nixpkgs.nixlore.dev>
-References: <353564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] ytmdesktop: init at 2.0.6
+Date: Thu, 07 Nov 2024 02:16:07 +0000
+Message-ID: <353886.c2461176780@nixpkgs.nixlore.dev>
+In-Reply-To: <353886@nixpkgs.nixlore.dev>
+References: <353886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353564
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353886#issuecomment-2461176780
+X-GitHub-Login: cjshearer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75ba6859203cb8d20a63a2285b2d81a7cbc0e917.
+> @ofborg eval
+
+I guess we'll also need to cherry-pick/backport 7fa3c4caff9c0852085528e90c0e9da990c7693c

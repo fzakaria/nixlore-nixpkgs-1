@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Thu, 07 Nov 2024 12:38:14 +0000
-Message-ID: <354161.rc1832612727@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
+Subject: Re: XWayland failing to start/Sway 1.10 crashing on latest nixos-unstable
+Date: Thu, 07 Nov 2024 12:38:20 +0000
+Message-ID: <354210.c2462135399@nixpkgs.nixlore.dev>
+In-Reply-To: <354210@nixpkgs.nixlore.dev>
+References: <354210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1832612727
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354210#issuecomment-2462135399
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-> @@ -90,34 +62,65 @@ stdenv.mkDerivation rec {
-> [...]
-> +    pushd TeamSpeak3-Client-linux_amd64/
->  
-> -  buildPhase = ''
-> -    runHook preBuild
-> +    # I hate `find`.
-> +    find . -\( -name '*.so' -or -name '*.so.*' -\) -print0 | xargs -0 rm
-> +    rm QtWebEngineProcess
-> +    rm qt.conf
-
-```suggestion
-    rm QtWebEngineProcess qt.conf
-```
+after a reboot seems like https://github.com/nazarewk-iac/nix-configs/commit/a6be6dd1dfa632558f668f8fd7bd137e206ab363 indeed fixed the issue

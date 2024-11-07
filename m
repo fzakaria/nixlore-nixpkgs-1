@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cwtch-ui: init at 1.15.0
-Date: Thu, 07 Nov 2024 15:59:49 +0000
-Message-ID: <320396.rc1832935095@nixpkgs.nixlore.dev>
-In-Reply-To: <320396.patch.73307b55a1e5@nixpkgs.nixlore.dev>
-References: <320396@nixpkgs.nixlore.dev> <320396.patch.73307b55a1e5@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 22:25:31 +0000
+Message-ID: <320396.rc1833450198@nixpkgs.nixlore.dev>
+In-Reply-To: <320396.rc1832935095@nixpkgs.nixlore.dev>
+References: <320396@nixpkgs.nixlore.dev> <320396.rc1832935095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1832935095
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1833450198
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "cwtch";
 > +    platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86;
 
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
-Flutter doesn't support 32 bit Linux
+Ah, I guess that explains it, then.

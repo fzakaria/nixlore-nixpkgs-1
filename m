@@ -1,22 +1,19 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
-Date: Thu, 07 Nov 2024 08:47:19 +0000
-Message-ID: <354063.rc1832276133@nixpkgs.nixlore.dev>
-In-Reply-To: <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
-References: <354063@nixpkgs.nixlore.dev> <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
+Subject: Re: Error when using `swiftc` to build a derivation
+Date: Thu, 07 Nov 2024 08:51:06 +0000
+Message-ID: <354160.c2461654375@nixpkgs.nixlore.dev>
+In-Reply-To: <354160@nixpkgs.nixlore.dev>
+References: <354160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#discussion_r1832276133
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354160#issuecomment-2461654375
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -215,6 +218,7 @@ rustPlatform.buildRustPackage rec {
->    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
->      patchelf --add-rpath ${gpu-lib}/lib $out/libexec/*
->      patchelf --add-rpath ${wayland}/lib $out/libexec/*
-> +    wrapProgram $out/libexec/zed-editor --prefix PATH : ${lib.makeBinPath [ nodejs_23 ]}
+> Does apple-sdk_14 work?
 
-this should be --suffix, so that local stuff is picked up over what Nix specifies.
+Just tried it and it does not work. The error is different however, with v14 the compiler complains that it could not build the module `LocalAuthentication`.
+
+Thanks again for your assistance, using the default SDK without the patch seems to work fine for now, so I'll go ahead and close the issue 😄

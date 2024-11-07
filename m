@@ -1,15 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] earbuds: init at 0.1.9-unstable-2024-06-28
-Date: Thu, 07 Nov 2024 13:22:01 +0000
-Message-ID: <351860.c2462228319@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 13:25:10 +0000
+Message-ID: <351860.r2420973174@nixpkgs.nixlore.dev>
 In-Reply-To: <351860@nixpkgs.nixlore.dev>
 References: <351860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351860#issuecomment-2462228319
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351860#pullrequestreview-2420973174
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage bump?
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

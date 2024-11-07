@@ -1,47 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemurs: fix build error caused by rust-lang/rust/issues/115010
-Date: Thu, 07 Nov 2024 01:58:48 +0000
-Message-ID: <353820.c2461159789@nixpkgs.nixlore.dev>
-In-Reply-To: <353820@nixpkgs.nixlore.dev>
-References: <353820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] project-lemonlime: add missing patch for non FHS env
+Date: Thu, 07 Nov 2024 02:10:06 +0000
+Message-ID: <353761.merged.1730945406@nixpkgs.nixlore.dev>
+In-Reply-To: <353761@nixpkgs.nixlore.dev>
+References: <353761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353820#issuecomment-2461159789
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353761
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353820`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lemurs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lemurs
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- lemurs
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- lemurs
+Merged into master as 4d96a6821e07a7cb81bc21ebfe645ee12e35fb38.

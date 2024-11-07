@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Thu, 07 Nov 2024 03:39:38 +0000
-Message-ID: <353709.c2461253603@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2024.06.30.0 -> 2024.11.05.0
+Date: Thu, 07 Nov 2024 06:30:18 +0000
+Message-ID: <354051.r2420058320@nixpkgs.nixlore.dev>
+In-Reply-To: <354051@nixpkgs.nixlore.dev>
+References: <354051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2461253603
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354051#pullrequestreview-2420058320
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No reason to report back further until you run at least Kernel 6.6.60 or 6.12.5
+Changes requested.
+
+Looks like the hash is wrong. We can't merge it as it is now and you need to fix the hash issue.
+
+Let me know if you need some assistance.

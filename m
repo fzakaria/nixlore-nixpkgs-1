@@ -1,47 +1,170 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
-Date: Thu, 07 Nov 2024 21:37:46 +0000
-Message-ID: <354332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
+Date: Thu, 07 Nov 2024 21:37:47 +0000
+Message-ID: <354332.patch.969485c326aa@nixpkgs.nixlore.dev>
+In-Reply-To: <354332@nixpkgs.nixlore.dev>
+References: <354332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332/commits/969485c326aa814f385a1c437e635c9dfe6206df
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/354234
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/wechat/package.nix | 145 +++++++++++++++++++++++++++++
+ 1 file changed, 145 insertions(+)
+ create mode 100644 pkgs/by-name/we/wechat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354332
-base-commit: 65857d967568884b9f03680fe1d7a2cab469fdff
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+new file mode 100644
+index 000000000000..f07521a280b9
+--- /dev/null
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -0,0 +1,145 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  undmg,
++  dpkg,
++  autoPatchelfHook,
++  makeBinaryWrapper,
++
++  glib,
++  bzip2,
++  zlib,
++  libxkbcommon,
++  fontconfig,
++  dbus,
++  nss,
++  nspr,
++  libGL,
++  atkmm,
++  at-spi2-atk,
++  mesa,
++  libdrm,
++  pango,
++  cairo,
++  alsa-lib,
++  libpulseaudio,
++  libjack2,
++  xorg,
++}:
++let
++  srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://web.archive.org/web/20241107205050/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb";
++      hash = "sha256-Dig0MQ4dMh2oQaTN6cZX2cCGxe6MgtCeR+q1NimlA48=";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://web.archive.org/web/20241107205052/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb";
++      hash = "sha256-3R9QKbsgJ03XkDoMW/d5bhOSJi4EjOiCZVMKiDKNcuw=";
++    };
++    loongarch64-linux = fetchurl {
++      url = "https://web.archive.org/web/20241106060406/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_LoongArch.deb";
++      hash = "sha256-UBdUOw/orSi/hi3uySxKf676e5W7ogXyAQehXGpaIJg=";
++    };
++    x86_64-darwin = fetchurl {
++      url = "https://web.archive.org/web/20241107193311/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac_x86_64.dmg";
++      hash = "sha256-IMG3By5CnZOwxjOyIUG79XZ8g1HrYY2GkuvUd4Ekpqs=";
++    };
++    aarch64-darwin = fetchurl {
++      url = "http://web.archive.org/web/20241107194014/https://dldir1v6.qq.com/weixin/Universal/Mac/WeChatMac_arm64.dmg";
++      hash = "sha256-1ocgPaOOn+FntBCuVcKsFJanhCKgQH3lqRuGsfOvp2c=";
++    };
++  };
++
++  # zerocallusedregs hardening breaks WeChat
++  glibcWithoutHardening = stdenv.cc.libc.overrideAttrs (old: {
++    hardeningDisable = (old.hardeningDisable or [ ]) ++ [ "zerocallusedregs" ];
++  });
++in
++stdenv.mkDerivation {
++  pname = "wechat";
++  version = if stdenv.hostPlatform.isDarwin then "4.0.0.5" else "4.0.0.30";
++
++  src = srcs.${stdenv.hostPlatform.system};
++
++  nativeBuildInputs =
++    if stdenv.hostPlatform.isDarwin then
++      [ undmg ]
++    else
++      [
++        dpkg
++        autoPatchelfHook
++        makeBinaryWrapper
++      ];
++
++  buildInputs = lib.optional stdenv.hostPlatform.isLinux [
++    glib
++    bzip2
++    zlib
++    libxkbcommon
++    fontconfig
++    dbus
++    nss
++    nspr
++    libGL
++    atkmm
++    at-spi2-atk
++    mesa
++    libdrm
++    pango.dev
++    cairo
++    alsa-lib
++    libpulseaudio
++    libjack2
++
++    xorg.libX11
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libxcb
++    xorg.xcbutilimage
++    xorg.xcbutilwm
++    xorg.xcbutilrenderutil
++    xorg.xcbutilkeysyms
++  ];
++
++  unpackCmd = lib.optionalString stdenv.hostPlatform.isLinux "dpkg-deb -x $src debcontents";
++
++  installPhase =
++    ''
++      runHook preInstall
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/Applications
++      cp -r *.app $out/Applications
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm644 opt/wechat/*.so* -t $out/lib
++      cp -r opt/wechat/{ocr_model,RadiumWMPF,vlc_plugins,XEditor,XFile} -t $out/lib
++      install -Dm755 opt/wechat/{wechat,wxocr,wxplayer,crashpad_handler} -t $out/bin
++      cp -r usr/share -t $out
++    ''
++    + ''
++      runHook postInstall
++    '';
++
++  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++    wrapProgram $out/bin/wechat \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ glibcWithoutHardening ]}
++
++    substituteInPlace $out/share/applications/wechat.desktop \
++      --replace-fail "Name=wechat" "Name=WeChat" \
++      --replace-fail "/usr/bin/wechat" "wechat" \
++      --replace-fail "/usr/share/icons/hicolor/256x256/apps/wechat.png" "wechat"
++  '';
++
++  meta = {
++    description = "Instant messaging, social media and mobile payment app by Tencent";
++    homepage = "https://wechat.com";
++    license = with lib.licenses; [ unfree ];
++    platforms = lib.attrNames srcs;
++    maintainers = with lib.maintainers; [ pluiedev ];
++    mainProgram = "wechat";
++  };
++}

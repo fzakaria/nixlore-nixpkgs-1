@@ -1,10 +1,12 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytubefix: test failures
-Date: Thu, 07 Nov 2024 02:53:45 +0000
-Message-ID: <354126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytubefix: test failures
+Date: Thu, 07 Nov 2024 02:53:46 +0000
+Message-ID: <354126.patch.b23f5362c52e@nixpkgs.nixlore.dev>
+In-Reply-To: <354126@nixpkgs.nixlore.dev>
+References: <354126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354126/commits/b23f5362c52efcc41e7046154be8db8ac1bce107
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,47 @@ Two kinds of test failures show in Hydra:
 1. tests failing due to lack of DNS
 1. tests genuinely failing
 
-The latter one has an open PR, which will likely fix this for an upcoming version. The first one now has an open issue upstream and which may or may not be fixed. Disabling those tests has been suggested in #351298 already, which ended up not being merged.
+The latter one has an open PR, which will likely fix this for an upcoming version, with the patch included here.
+The first one now has an open issue upstream and which may or may not be fixed.
+Disabling those tests has been suggested in #351298 already, which ended up not being merged.
 
-ZHF: #352882
-Hydra: https://hydra.nixos.org/build/276561053/nixlog/2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: benaryorg <binary@benary.org>
 ---
+ pkgs/development/python-modules/pytubefix/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354126
-base-commit: 14353fcbd673ef1045ad9517a061d69c30938263
+diff --git a/pkgs/development/python-modules/pytubefix/default.nix b/pkgs/development/python-modules/pytubefix/default.nix
+index 3610c50b3a00..6e9c0b80d450 100644
+--- a/pkgs/development/python-modules/pytubefix/default.nix
++++ b/pkgs/development/python-modules/pytubefix/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   setuptools,
+   pytestCheckHook,
+ }:
+@@ -22,6 +23,14 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  patches = [
++    # cipher test: correct function name resolution (https://github.com/JuanBindez/pytubefix/pull/316)
++    (fetchpatch {
++      url = "https://github.com/JuanBindez/pytubefix/commit/25a90fd3552c85944e140e8ba65ef0ded935dcf0.patch";
++      hash = "sha256-RXVA6XTrnI3N6/wYm8hSQAg0zXPWMdSairnKuCNlZBs=";
++    })
++  ];
++
+   disabledTestPaths = [
+     # require network access
+     "tests/test_captions.py"
+@@ -31,6 +40,7 @@ buildPythonPackage rec {
+     "tests/test_main.py"
+     "tests/test_query.py"
+     "tests/test_streams.py"
++    "tests/contrib/test_playlist.py"
+   ];
+ 
+   pythonImportsCheck = [ "pytubefix" ];

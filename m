@@ -1,44 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: 0.4.40 -> 0.4.41
-Date: Thu, 07 Nov 2024 22:25:41 +0000
-Message-ID: <354340.patch.47d5eeb56beb@nixpkgs.nixlore.dev>
-In-Reply-To: <354340@nixpkgs.nixlore.dev>
-References: <354340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/stdenv: accurately describe propagatedNativeBuildInputs
+Date: Thu, 07 Nov 2024 22:28:05 +0000
+Message-ID: <354341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354340/commits/47d5eeb56beb9ec5213c5fcc84b51215a123d998
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354341
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdbook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes #64992 by describing the status quo. As far as I can tell how it works, anyway.
 
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index 4734394cd7e7..75394d25c90d 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -9,7 +9,7 @@
-   installShellFiles,
- }:
- let
--  version = "0.4.40";
-+  version = "0.4.41";
- in
- rustPlatform.buildRustPackage {
-   inherit version;
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
-     owner = "rust-lang";
-     repo = "mdBook";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GGQK2Mf3EK1rwBMzQkAzWAaK6Fh0Qqqf8dtDjZPxOMA=";
-+    hash = "sha256-LhFJom1E7dyrma9bVuoLBcGsFW8Dsq9pkh+PzgsrQ/s=";
-   };
- 
--  cargoHash = "sha256-jriSQHn+Y+EWtwDJeMTAuCCHR7fEtWsErAxbG9a4pts=";
-+  cargoHash = "sha256-v5B9OVdqQPDrRviXDu8BkJyVK3jmTw100LkGbGUA+Ao=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+cc @roberth
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354341
+base-commit: a6678843d4c1386907f0405051a26e96e968773e

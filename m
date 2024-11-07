@@ -1,15 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.luit: refactor && migrate to pkgs/by-name
-Date: Thu, 07 Nov 2024 18:51:28 +0000
-Message-ID: <351492.c2462986217@nixpkgs.nixlore.dev>
-In-Reply-To: <351492@nixpkgs.nixlore.dev>
-References: <351492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
+Date: Thu, 07 Nov 2024 23:00:12 +0000
+Message-ID: <351392.c2463392480@nixpkgs.nixlore.dev>
+In-Reply-To: <351392@nixpkgs.nixlore.dev>
+References: <351392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351492#issuecomment-2462986217
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#issuecomment-2463392480
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Treewide only `xquartz` and `xterm` depends on `xorg.luit`, I suppose the large amounts of rebuilds are coming from the reverse dependencies of `xterm`, we should do something about this.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351392`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- packetry
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- packetry
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- packetry
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- packetry

@@ -1,15 +1,17 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire-pulse gets killed whenever something tries to use it
-Date: Thu, 07 Nov 2024 11:05:56 +0000
-Message-ID: <334140.c2461949255@nixpkgs.nixlore.dev>
-In-Reply-To: <334140@nixpkgs.nixlore.dev>
-References: <334140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capstone: 5.0.1 -> 5.0.3
+Date: Thu, 07 Nov 2024 11:39:56 +0000
+Message-ID: <334145.r2420728076@nixpkgs.nixlore.dev>
+In-Reply-To: <334145@nixpkgs.nixlore.dev>
+References: <334145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334140#issuecomment-2461949255
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334145#pullrequestreview-2420728076
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once again, this has nothing to do with Hyprland.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,33 +1,44 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] linux_latest-libre: 19643 -> 19663
-Date: Thu, 07 Nov 2024 12:24:38 +0000
-Message-ID: <354218.patch.7cd4ef2b4690@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] linux/update-mainline: fix oldest version check
+Date: Thu, 07 Nov 2024 12:24:39 +0000
+Message-ID: <354218.patch.528552acd9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/7cd4ef2b4690292cb34d411b1af1d3940dfd424e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/528552acd9b195812034bd672a6a23bb324e6211
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/update-mainline.py | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 4cdb819a6224..06adab0e0ac9 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19643";
--    sha256 = "1gnji0hglzh6kj9ssawlrix1vlbcyfjdjx5d9qwpnn2p0sgsq7nj";
-+    rev = "19663";
-+    sha256 = "126b05v6hcdag3pfaxwbabfwkrp4c7010v52rk2dqh9i631ykavd";
-   }
- , ...
- } @ args:
+diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+index 320d5065fefa..13e89d3df1e1 100755
+--- a/pkgs/os-specific/linux/kernel/update-mainline.py
++++ b/pkgs/os-specific/linux/kernel/update-mainline.py
+@@ -87,9 +87,8 @@ def get_hash(kernel: KernelRelease):
+     return f"sha256:{hash}"
+ 
+ 
+-def get_oldest_branch() -> Version:
+-    with open(VERSIONS_FILE) as f:
+-        return parse_version(sorted(json.load(f).keys())[0])
++def get_oldest_branch(kernels) -> Version:
++    return min(parse_version(v) for v in kernels.keys() if v != "testing")
+ 
+ 
+ def predates_oldest_branch(oldest: Version, to_compare: str) -> bool:
+@@ -118,8 +117,7 @@ def main():
+         if (parsed := parse_release(release)) is not None
+     ]
+     all_kernels = json.load(VERSIONS_FILE.open())
+-
+-    oldest_branch = get_oldest_branch()
++    oldest_branch = get_oldest_branch(all_kernels)
+ 
+     for (branch, kernels) in groupby(parsed_releases, lambda kernel: kernel.branch):
+         kernel = max(kernels, key=lambda kernel: kernel.parsed_version)

@@ -1,53 +1,47 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpm: fixup gpg path
-Date: Thu, 07 Nov 2024 08:38:27 +0000
-Message-ID: <354169.patch.91664c8fb3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <354169@nixpkgs.nixlore.dev>
-References: <354169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] protonvpn-gui: 4.6.0 -> 4.7.3
+Date: Thu, 07 Nov 2024 08:38:58 +0000
+Message-ID: <354170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354169/commits/91664c8fb3b4b0f0fc559d48ad685e26cdc1f0df
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354170
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When invoking `rpmsign` to sign packages, rpmsign will invoke
-`/usr/bin/gpg2` which may not exist.
+Updated protonvpn-gui version with all it's dependencies. Since all dependencies are updated at the same time by the developers, I would recommend to do the same in a single PR to make sure that everything is working as expected.
 
-This is because the path to gpg is looked up during the configure phase,
-and it's then placed in the `$out/lib/rpm/macros` file. Those macros are
-read at runtime.
+## Things done
 
-```
-$ grep __gpg result/lib/rpm/macros
-%__gpg			/usr/bin/gpg2
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-By providing gpg at build time, we make sure rpm will use a correct path
-for gpg.
 ---
- pkgs/tools/package-management/rpm/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/rpm/default.nix b/pkgs/tools/package-management/rpm/default.nix
-index c42bcca20c90..e013e82fc08e 100644
---- a/pkgs/tools/package-management/rpm/default.nix
-+++ b/pkgs/tools/package-management/rpm/default.nix
-@@ -26,6 +26,7 @@
- , libcap
- , apple-sdk_13
- , darwinMinVersionHook
-+, gnupg
- }:
- 
- stdenv.mkDerivation rec {
-@@ -60,7 +61,7 @@ stdenv.mkDerivation rec {
-   separateDebugInfo = true;
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config pandoc ];
--  buildInputs = [ cpio zlib zstd bzip2 file libarchive libgcrypt nspr nss db xz python lua sqlite ]
-+  buildInputs = [ cpio zlib zstd bzip2 file libarchive libgcrypt nspr nss db xz python lua sqlite gnupg ]
-     ++ lib.optional stdenv.cc.isClang llvmPackages.openmp
-     ++ lib.optional stdenv.hostPlatform.isLinux libcap
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 (darwinMinVersionHook "13.0") ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354170
+base-commit: 8991dc8e9dc52974d9cdf73ebd89e1f12ccb1eda

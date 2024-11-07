@@ -1,38 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "JuanoD" <JuanoD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: pin vulcan-api at 2.3.2
-Date: Thu, 07 Nov 2024 23:18:50 +0000
-Message-ID: <354351.patch.790bbf36da38@nixpkgs.nixlore.dev>
-In-Reply-To: <354351@nixpkgs.nixlore.dev>
-References: <354351@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Vagrant_2.4.1_=E2=86=92_2.4.3?=
+Date: Thu, 07 Nov 2024 23:19:05 +0000
+Message-ID: <354352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354351/commits/790bbf36da388768931a3222daee06ce9a1ad18b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354352
+X-GitHub-Login: JuanoD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+- Package name: Vagrant
+- Latest released version: [2.4.3](https://github.com/hashicorp/vagrant/releases/tag/v2.4.3)
+- Current version on the unstable channel: 2.4.1
+- Current version on the stable/release channel: 2.4.1
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 915f4bf10287..bb06d48683d0 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -362,6 +362,15 @@ let
-         };
-       });
- 
-+      vulcan-api = super.vulcan-api.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.3.2";
-+        src = fetchFromGitHub {
-+          inherit (oldAttrs.src) owner repo;
-+          rev = "refs/tags/v${version}";
-+          hash = "sha256-ebWKcRxAAkHVqV2RaftIHBRJe/TYSUxS+5Utxb0yhtw=";
-+        };
-+      });
-+
-       # Pinned due to API changes ~1.0
-       vultr = super.vultr.overridePythonAttrs (oldAttrs: rec {
-         version = "0.1.2";
+**Notify maintainers**
+
+@tylerjl
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354352

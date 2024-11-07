@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
-Date: Thu, 07 Nov 2024 12:26:11 +0000
-Message-ID: <353630.rc1832596625@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 12:40:22 +0000
+Message-ID: <353630.rc1832615446@nixpkgs.nixlore.dev>
 In-Reply-To: <353630.rc1832560558@nixpkgs.nixlore.dev>
 References: <353630@nixpkgs.nixlore.dev> <353630.rc1832560558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#discussion_r1832596625
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630#discussion_r1832615446
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pkg-config
 > +    (lib.getDev curl)
 
-Would you make its inclusion conditional here, or do we consider that it doesn't matter to include this path in the sandbox also on darwin and it will simply not be used then?
-
-For the cross-compilation, I also don't have much experience with this.
+I've been thinking about it a little more, and I think we should just keep it like this for now. There's probably a nice solution for this somewhere, but I'll mull it over some more separately.

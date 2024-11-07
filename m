@@ -1,44 +1,45 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "petertrotman" <petertrotman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.5.208 -> 1.5.220
-Date: Thu, 07 Nov 2024 10:57:17 +0000
-Message-ID: <354202.patch.5255c5614d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <354202@nixpkgs.nixlore.dev>
-References: <354202@nixpkgs.nixlore.dev>
+Subject: Thonny: ModuleNotFoundError: No module named 'distutils'
+Date: Thu, 07 Nov 2024 10:57:31 +0000
+Message-ID: <354203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354202/commits/5255c5614d3fade61e2a978f538e6bfb954e5584
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354203
+X-GitHub-Login: petertrotman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/divVerent/aaaaxy/releases/tag/v1.5.220
----
- pkgs/by-name/aa/aaaaxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Thonny uses the distutils module to fetch information about modules to install. However, since python312, distutils is no longer included as a standard module. Since Thonny depends on 'python3' it uses python312 by default. Either distutils needs to be explicitly included in the package.nix, or python311 should be specified.
 
-diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
-index 67f8ef1a71de..fbc93426f381 100644
---- a/pkgs/by-name/aa/aaaaxy/package.nix
-+++ b/pkgs/by-name/aa/aaaaxy/package.nix
-@@ -20,17 +20,17 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.5.208";
-+  version = "1.5.220";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-VfF8bQP7pFaTezOJpda4N9KbCHr5ST/wCvdNRiojio0=";
-+    hash = "sha256-XNLX5LDbL29Ko0zstgo+O5V0oe37dSChk8iJeVrYlLA=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-PBwI3S8ZvmVD57/ICALe+HvgtbPQpJKNPfkWo+uUeSo=";
-+  vendorHash = "sha256-tDQKU/1fKDPCrUHfFi79u4d2XwOqjvTuIlsUAB74e4c=";
- 
-   buildInputs = [
-     alsa-lib
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open Thonny
+2. Tools -> Manage packages...
+3. Inspect any package
+
+### Expected behavior
+Thonny should be able to retrieve information about the package.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@leenaars
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354203

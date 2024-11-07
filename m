@@ -1,27 +1,27 @@
-From: "Sakooooo" <Sakooooo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unnamed-sdvx-clone: init at 0.6.0
-Date: Thu, 07 Nov 2024 11:41:57 +0000
-Message-ID: <345325.rc1832534849@nixpkgs.nixlore.dev>
-In-Reply-To: <345325.rc1831599754@nixpkgs.nixlore.dev>
-References: <345325@nixpkgs.nixlore.dev> <345325.rc1831599754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mim-solvers: init at 0.0.5
+Date: Thu, 07 Nov 2024 13:23:47 +0000
+Message-ID: <345494.rc1832674782@nixpkgs.nixlore.dev>
+In-Reply-To: <345494.patch.f2800a6eb3b8@nixpkgs.nixlore.dev>
+References: <345494@nixpkgs.nixlore.dev> <345494.patch.f2800a6eb3b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345325#discussion_r1832534849
-X-GitHub-Login: Sakooooo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345494#discussion_r1832674782
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unnamed-sdvx-clone/package.nix b/pkgs/by-name/un/unnamed-sdvx-clone/package.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/by-name/mi/mim-solvers/package.nix b/pkgs/by-name/mi/mim-solvers/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "A game based on K-Shoot MANIA and Sound Voltex";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ sako ];
-> +    platforms = with lib.platforms; linux;
+> +  buildInputs = lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
+> +  propagatedBuildInputs =
+> +    lib.optionals pythonSupport [
+> +      python3Packages.crocoddyl
+> +      python3Packages.osqp
+> +      python3Packages.proxsuite
+> +      python3Packages.scipy
+> +      python3Packages.pythonImportsCheckHook
 
-done
+`pythonImportsCheckHook` should go to `nativeBuildInputs`.

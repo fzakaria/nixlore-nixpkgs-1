@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.22.0 -> 0.23.0
-Date: Thu, 07 Nov 2024 17:31:04 +0000
-Message-ID: <354139.c2462836306@nixpkgs.nixlore.dev>
-In-Reply-To: <354139@nixpkgs.nixlore.dev>
-References: <354139@nixpkgs.nixlore.dev>
+Subject: Re: Error when using `swiftc` to build a derivation
+Date: Thu, 07 Nov 2024 17:31:34 +0000
+Message-ID: <354160.c2462837274@nixpkgs.nixlore.dev>
+In-Reply-To: <354160@nixpkgs.nixlore.dev>
+References: <354160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354139#issuecomment-2462836306
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354160#issuecomment-2462837274
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, let's move on :)
+Yeah, I believe Swift should be giving you the macOS 13 SDK, so it’s not ancient at least.

@@ -1,27 +1,17 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blivet-gui: init at 2.5.0
-Date: Thu, 07 Nov 2024 09:20:12 +0000
-Message-ID: <276662.rc1832331615@nixpkgs.nixlore.dev>
-In-Reply-To: <276662.rc1832297732@nixpkgs.nixlore.dev>
-References: <276662@nixpkgs.nixlore.dev> <276662.rc1832297732@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 14:08:07 +0000
+Message-ID: <276662.r2421088160@nixpkgs.nixlore.dev>
+In-Reply-To: <276662@nixpkgs.nixlore.dev>
+References: <276662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#discussion_r1832331615
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276662#pullrequestreview-2421088160
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blivet-gui/package.nix b/pkgs/by-name/bl/blivet-gui/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    rev = version;
-> +    hash = "sha256-fKd2Vj8clZ6Q7bZipfN5umyMW2rBXMUnpAuDE70p67U=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace blivetgui/gui_utils.py --replace /usr/share $out/share
-> +    substituteInPlace blivet-gui --replace "pkexec blivet-gui-daemon" "pkexec $out/bin/blivet-gui-daemon"
-> +    substituteInPlace blivet-gui --replace "pkexec" "${pkexecPath}"
+Approved.
 
-Done, thanks.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

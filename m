@@ -1,60 +1,56 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "Matteo Pacini" <m@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] cloneit: init at 0-unstable-2024-06-28
-Date: Thu, 07 Nov 2024 12:23:30 +0000
-Message-ID: <354218.patch.bed01134fb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] jitterentropy: switch to cmake build, darwin support
+Date: Thu, 07 Nov 2024 12:23:31 +0000
+Message-ID: <354218.patch.01a06c648ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/bed01134fb12abeba9741f47ae28af3d3e17268f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/01a06c648ebd2c122ad91b500cf26cb07a447ad7
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cloneit/package.nix | 35 +++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/cl/cloneit/package.nix
+ .../libraries/jitterentropy/default.nix            | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cloneit/package.nix b/pkgs/by-name/cl/cloneit/package.nix
-new file mode 100644
-index 000000000000..844bbd22eff8
---- /dev/null
-+++ b/pkgs/by-name/cl/cloneit/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  unstableGitUpdater,
-+}:
-+rustPlatform.buildRustPackage {
-+  pname = "cloneit";
-+  version = "0-unstable-2024-06-28";
+diff --git a/pkgs/development/libraries/jitterentropy/default.nix b/pkgs/development/libraries/jitterentropy/default.nix
+index 3e5656ba7874..34c98c50156f 100644
+--- a/pkgs/development/libraries/jitterentropy/default.nix
++++ b/pkgs/development/libraries/jitterentropy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub }:
++{ lib, stdenv, cmake, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jitterentropy";
+@@ -11,24 +11,18 @@ stdenv.mkDerivation rec {
+     hash = "sha256-CPvgc/W5Z2OfbP9Lp2tQevUQZr+xlh6q5r5Fp2WUHhg=";
+   };
+ 
++  nativeBuildInputs = [ cmake ];
 +
-+  src = fetchFromGitHub {
-+    owner = "alok8bb";
-+    repo = "cloneit";
-+    rev = "6198556e810d964cc5938c446ef42fc21b55fe0b";
-+    sha256 = "sha256-RP0/kquAlSwRMeB6cjvS5JB9qfdkT8IKLVxaxrmzJ+0=";
-+  };
-+
-+  cargoHash = "sha256-XXcqmDPEQUm4YBqY5+06X55ym3o3RqE7fNSiR4n+iyc=";
-+
-+  strictDeps = true;
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl ];
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "CLI tool to download specific GitHub directories or files";
-+    homepage = "https://github.com/alok8bb/cloneit";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ NotAShelf ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+   outputs = [ "out" "dev" ];
+ 
+-  enableParallelBuilding = true;
+   hardeningDisable = [ "fortify" ]; # avoid warnings
+ 
+-  # prevent jitterentropy from builtin strip to allow controlling this from the derivation's
+-  # settings. Also fixes a strange issue, where this strip may fail when cross-compiling.
+-  installFlags = [
+-    "INSTALL_STRIP=install"
+-    "PREFIX=${placeholder "out"}"
+-  ];
+-
+   meta = with lib; {
+     description = "Provides a noise source using the CPU execution timing jitter";
+     homepage = "https://github.com/smuellerDD/jitterentropy-library";
+     changelog = "https://github.com/smuellerDD/jitterentropy-library/raw/v${version}/CHANGES.md";
+     license = with licenses; [ bsd3 /* OR */ gpl2Only ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ johnazoidberg c0bw3b ];
+   };
+ }

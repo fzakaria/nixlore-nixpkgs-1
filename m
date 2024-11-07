@@ -1,15 +1,51 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XWayland failing to start/Sway 1.10 crashing on latest nixos-unstable
-Date: Thu, 07 Nov 2024 12:38:20 +0000
-Message-ID: <354210.closed.1730983100@nixpkgs.nixlore.dev>
-In-Reply-To: <354210@nixpkgs.nixlore.dev>
-References: <354210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.19.0 -> 1.21.0
+Date: Thu, 07 Nov 2024 12:38:50 +0000
+Message-ID: <354204.c2462136387@nixpkgs.nixlore.dev>
+In-Reply-To: <354204@nixpkgs.nixlore.dev>
+References: <354204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354210
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354204#issuecomment-2462136387
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354204`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge

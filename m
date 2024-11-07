@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-signal: fix build with goolm, enable checks & version test
-Date: Thu, 07 Nov 2024 21:42:38 +0000
-Message-ID: <353730.c2463283060@nixpkgs.nixlore.dev>
-In-Reply-To: <353730@nixpkgs.nixlore.dev>
-References: <353730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
+Date: Thu, 07 Nov 2024 21:49:52 +0000
+Message-ID: <353928.rc1833414901@nixpkgs.nixlore.dev>
+In-Reply-To: <353928.rc1832967550@nixpkgs.nixlore.dev>
+References: <353928@nixpkgs.nixlore.dev> <353928.rc1832967550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353730#issuecomment-2463283060
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353928#discussion_r1833414901
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Except for that, the change looks good.
+> diff --git a/pkgs/development/python-modules/terminaltables3/default.nix b/pkgs/development/python-modules/terminaltables3/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    inherit pname version;
+> +    hash = "sha256-Tj7v4gmqiQBaCjTRUlc5QkVpcp7im15kqN1Rxevat38=";
+> +  };
+> +
+> +  pythonImportsCheck = [ "terminaltables3" ];
+> +
+> +  # doesn't have any tests
+> +  doCheck = false;
+
+looks like an autoformatting commit

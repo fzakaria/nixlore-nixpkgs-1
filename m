@@ -1,107 +1,75 @@
-From: "K900" <me@0upti.me>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python312Packages.pyside6: 6.8.0 -> 6.8.0.2, cherry-pick patch
-Date: Thu, 07 Nov 2024 12:23:19 +0000
-Message-ID: <354218.patch.7246134597b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] freebsd.mkimg: support openbsd partitions guids
+Date: Thu, 07 Nov 2024 12:23:20 +0000
+Message-ID: <354218.patch.27169e4a41ad@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/7246134597b74a801fd113c4e99b0a7ffaf40591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/27169e4a41ad219ce2f1e7d2add31b5edf2d3b97
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch fixes building Falkon and probably more things that use PySide.QtWebEngine.
----
- .../python-modules/pyside6/default.nix        | 10 +++++++-
- .../pyside6/fix-installing-docs.patch         | 25 +++++++++++++++++++
- .../python-modules/shiboken6/default.nix      |  8 +++---
- 3 files changed, 38 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyside6/fix-installing-docs.patch
+OpenBSD does not have a tool comparable to FreeBSD's
+`mkimg`, but we still need one to create OpenBSD install
+and VM images.
 
-diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-index 9464034178b2..652e84d9a366 100644
---- a/pkgs/development/python-modules/pyside6/default.nix
-+++ b/pkgs/development/python-modules/pyside6/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   cmake,
-   cups,
-   ninja,
-@@ -57,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   inherit (shiboken6) version src;
- 
--  sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/pyside6";
-+  sourceRoot = "pyside-setup-everywhere-src-6.8.0/sources/pyside6";
-+
-+  patches = [
-+    # Manual backport of https://code.qt.io/cgit/pyside/pyside-setup.git/patch/?id=cacc9c5803a6dec820dd46211a836453183c8dab
-+    # to fit our structure.
-+    # FIXME: remove for 6.8.1
-+    ./fix-installing-docs.patch
-+  ];
- 
-   # cmake/Macros/PySideModules.cmake supposes that all Qt frameworks on macOS
-   # reside in the same directory as QtCore.framework, which is not true for Nix.
-diff --git a/pkgs/development/python-modules/pyside6/fix-installing-docs.patch b/pkgs/development/python-modules/pyside6/fix-installing-docs.patch
+FreeBSD's mkimg already does what we need except setting
+the correct partition ID, so add a new `openbsd-ufs` type.
+---
+ .../freebsd/patches/14.1/mkimg-openbsd.patch  | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/freebsd/patches/14.1/mkimg-openbsd.patch
+
+diff --git a/pkgs/os-specific/bsd/freebsd/patches/14.1/mkimg-openbsd.patch b/pkgs/os-specific/bsd/freebsd/patches/14.1/mkimg-openbsd.patch
 new file mode 100644
-index 000000000000..4d8178f153e6
+index 000000000000..02f1c904cd88
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyside6/fix-installing-docs.patch
-@@ -0,0 +1,25 @@
-+--- a/cmake/Macros/PySideModules.cmake
-++++ b/cmake/Macros/PySideModules.cmake
-+@@ -176,6 +176,14 @@ macro(create_pyside_module)
-+         set(${module_NAME}_glue_dependency ${${module_NAME}_glue})
-+     endif()
++++ b/pkgs/os-specific/bsd/freebsd/patches/14.1/mkimg-openbsd.patch
+@@ -0,0 +1,44 @@
++diff --git a/usr.bin/mkimg/gpt.c b/usr.bin/mkimg/gpt.c
++index ed3f008c394f..b4fb98682a4c 100644
++--- a/usr.bin/mkimg/gpt.c
+++++ b/usr.bin/mkimg/gpt.c
++@@ -50,6 +50,7 @@ static mkimg_uuid_t gpt_uuid_freebsd_zfs = GPT_ENT_TYPE_FREEBSD_ZFS;
++ static mkimg_uuid_t gpt_uuid_mbr = GPT_ENT_TYPE_MBR;
++ static mkimg_uuid_t gpt_uuid_ms_basic_data = GPT_ENT_TYPE_MS_BASIC_DATA;
++ static mkimg_uuid_t gpt_uuid_prep_boot = GPT_ENT_TYPE_PREP_BOOT;
+++static mkimg_uuid_t gpt_uuid_openbsd_ufs = GPT_ENT_TYPE_OPENBSD_DATA;
 + 
-++    # Install module doc files.
-++    set(${module_NAME}_doc "${CMAKE_CURRENT_SOURCE_DIR}/../doc/${lower_module_name}.rst")
-++    set(${module_name}_doc_dependency "")
-++    if(EXISTS ${${module_NAME}_doc})
-++        install(FILES ${${module_NAME}_doc} DESTINATION share/PySide6${pyside6_SUFFIX}/doc)
-++        set(${module_NAME}_doc_dependency ${${module_NAME}_doc})
-++    endif()
-++
-+     # Install standalone glue files into typesystems subfolder, so that the resolved relative
-+     # paths remain correct.
-+     if (module_GLUE_SOURCES)
-+@@ -245,6 +253,7 @@ macro(create_pyside_module)
-+                         DEPENDS ${total_type_system_files}
-+                                 ${module_GLUE_SOURCES}
-+                                 ${${module_NAME}_glue_dependency}
-++                                ${${module_NAME}_doc_dependency}
-+                         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-+                         COMMENT "Running generator for ${module_NAME}...")
++ static struct mkimg_alias gpt_aliases[] = {
++     {	ALIAS_EFI, ALIAS_PTR2TYPE(&gpt_uuid_efi) },
++@@ -63,6 +64,7 @@ static struct mkimg_alias gpt_aliases[] = {
++     {	ALIAS_MBR, ALIAS_PTR2TYPE(&gpt_uuid_mbr) },
++     {	ALIAS_NTFS, ALIAS_PTR2TYPE(&gpt_uuid_ms_basic_data) },
++     {	ALIAS_PPCBOOT, ALIAS_PTR2TYPE(&gpt_uuid_prep_boot) },
+++    {	ALIAS_OPENBSD_UFS, ALIAS_PTR2TYPE(&gpt_uuid_openbsd_ufs) },
++     {	ALIAS_NONE, 0 }		/* Keep last! */
++ };
 + 
-\ No newline at end of file
-diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-index f49739d57c37..911f68900789 100644
---- a/pkgs/development/python-modules/shiboken6/default.nix
-+++ b/pkgs/development/python-modules/shiboken6/default.nix
-@@ -13,16 +13,16 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "shiboken6";
--  version = "6.8";
-+  version = "6.8.0.2";
- 
-   src = fetchurl {
-     # https://download.qt.io/official_releases/QtForPython/shiboken6/
-     # FIXME: inconsistent version numbers in directory name and tarball?
--    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-${finalAttrs.version}.0-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XAWtOufnJ51tudyUpG6woF/Qk1NzCfdDnDhnG9clUZA=";
-+    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-6.8.0.2-src/pyside-setup-everywhere-src-6.8.0.tar.xz";
-+    hash = "sha256-Ghohmo8yfjQNJYJ1+tOp8mG48EvFcEF0fnPdatJStOE=";
-   };
- 
--  sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/shiboken6";
-+  sourceRoot = "pyside-setup-everywhere-src-6.8.0/sources/shiboken6";
- 
-   patches = [ ./fix-include-qt-headers.patch ];
- 
++diff --git a/usr.bin/mkimg/scheme.c b/usr.bin/mkimg/scheme.c
++index 85ed94013e8d..00a3432c5328 100644
++--- a/usr.bin/mkimg/scheme.c
+++++ b/usr.bin/mkimg/scheme.c
++@@ -56,6 +56,7 @@ static struct {
++ 	{ "mbr", ALIAS_MBR },
++ 	{ "ntfs", ALIAS_NTFS },
++ 	{ "prepboot", ALIAS_PPCBOOT },
+++	{ "openbsd-ufs", ALIAS_OPENBSD_UFS },
++ 	{ NULL, ALIAS_NONE }		/* Keep last! */
++ };
++ 
++diff --git a/usr.bin/mkimg/scheme.h b/usr.bin/mkimg/scheme.h
++index 52614255595f..0c44f8653af2 100644
++--- a/usr.bin/mkimg/scheme.h
+++++ b/usr.bin/mkimg/scheme.h
++@@ -45,6 +45,7 @@ enum alias {
++ 	ALIAS_MBR,
++ 	ALIAS_NTFS,
++ 	ALIAS_PPCBOOT,
+++	ALIAS_OPENBSD_UFS,
++ 	/* end */
++ 	ALIAS_COUNT		/* Keep last! */
++ };

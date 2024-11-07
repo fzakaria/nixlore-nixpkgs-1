@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: remove hardening disable
-Date: Thu, 07 Nov 2024 20:01:08 +0000
-Message-ID: <353966.merged.1731009668@nixpkgs.nixlore.dev>
-In-Reply-To: <353966@nixpkgs.nixlore.dev>
-References: <353966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zellij: 0.40.1 -> 0.41.1
+Date: Thu, 07 Nov 2024 20:09:22 +0000
+Message-ID: <353630.merged.1731010162@nixpkgs.nixlore.dev>
+In-Reply-To: <353630@nixpkgs.nixlore.dev>
+References: <353630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353966
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353630
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0b1994850e968d6af133d149a340518a6687008b.
+Merged into master as c8ce709a65f77d7ef919a09719ff6c9e45e538a7.

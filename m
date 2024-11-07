@@ -1,27 +1,17 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sss_code: init at 0.2.0
-Date: Mon, 04 Nov 2024 01:05:42 +0000
-Message-ID: <302495.rc1827111606@nixpkgs.nixlore.dev>
-In-Reply-To: <302495.rc1704427872@nixpkgs.nixlore.dev>
-References: <302495@nixpkgs.nixlore.dev> <302495.rc1704427872@nixpkgs.nixlore.dev>
+Subject: Re: Package request: foliate on darwin
+Date: Thu, 07 Nov 2024 20:51:38 +0000
+Message-ID: <302294.c2463187394@nixpkgs.nixlore.dev>
+In-Reply-To: <302294@nixpkgs.nixlore.dev>
+References: <302294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495#discussion_r1827111606
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302294#issuecomment-2463187394
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sss_code/package.nix b/pkgs/by-name/ss/sss_code/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ fontconfig freetype libxcb ];
-> +
-> +  meta = with lib; {
-> +    description = "A CLI/Lib to take amazing screenshot of code";
+Webkitgtk used to build on darwin, but doesn't anymore which is why it supports darwin, but it also marked as broken. See https://github.com/NixOS/nixpkgs/pull/145115
 
-@afh it's ready. Thank you, I changed the description and also made changes to the code because the package was updated.
+TL;DR: Fixing webkitgtk for darwin probably requires understanding of the code to fix the compilation issues

@@ -1,19 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: 2.5.11 -> 2.6.0
-Date: Thu, 07 Nov 2024 13:06:26 +0000
-Message-ID: <354206.r2420929650@nixpkgs.nixlore.dev>
-In-Reply-To: <354206@nixpkgs.nixlore.dev>
-References: <354206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/labeler.yml: add automatic labeling for more topics
+Date: Thu, 07 Nov 2024 13:12:29 +0000
+Message-ID: <354060.c2462206353@nixpkgs.nixlore.dev>
+In-Reply-To: <354060@nixpkgs.nixlore.dev>
+References: <354060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354206#pullrequestreview-2420929650
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354060#issuecomment-2462206353
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> darwin and bsd labels are managed by ofborg. See #348183, #164517
 
-LGTM
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Will open a pr to fix that shortly.

@@ -1,65 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angular-language-server: remove overjealous templating
-Date: Thu, 07 Nov 2024 10:28:42 +0000
-Message-ID: <354195.patch.25be6b0c86a0@nixpkgs.nixlore.dev>
-In-Reply-To: <354195@nixpkgs.nixlore.dev>
-References: <354195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.6.3 -> 2.6.4
+Date: Thu, 07 Nov 2024 10:28:52 +0000
+Message-ID: <354155.merged.1730975332@nixpkgs.nixlore.dev>
+In-Reply-To: <354155@nixpkgs.nixlore.dev>
+References: <354155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354195/commits/25be6b0c86a0d80f9756dc205a7a7c5f75bf97e6
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354155
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Templating owner/repo just decreases readability; the pname in the
-update script just matches by accident, we really need the attr of the
-package here.
----
- .../by-name/an/angular-language-server/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-index 8c360e0ecb68..0cf1776ee82e 100644
---- a/pkgs/by-name/an/angular-language-server/package.nix
-+++ b/pkgs/by-name/an/angular-language-server/package.nix
-@@ -12,16 +12,12 @@
-   unzip,
- }:
- 
--let
--  owner = "angular";
--  repo = "vscode-ng-language-service";
--in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "angular-language-server";
-   version = "18.2.0";
-   src = fetchurl {
--    name = "${finalAttrs.pname}-${finalAttrs.version}.zip";
--    url = "https://github.com/${owner}/${repo}/releases/download/v${finalAttrs.version}/ng-template.vsix";
-+    name = "angular-language-server-${finalAttrs.version}.zip";
-+    url = "https://github.com/angular/vscode-ng-language-service/releases/download/v${finalAttrs.version}/ng-template.vsix";
-     hash = "sha256-rl04nqSSBMjZfPW8Y+UtFLFLDFd5FSxJs3S937mhDWE=";
-   };
- 
-@@ -56,7 +52,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     };
- 
-     updateScript = lib.getExe (writeShellApplication {
--      name = "update-${finalAttrs.pname}";
-+      name = "update-angular-language-server";
-       runtimeInputs = [
-         curl
-         common-updater-scripts
-@@ -68,9 +64,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-         LATEST_VERSION=$(curl -H "Accept: application/vnd.github+json" \
-             ''${GITHUB_TOKEN:+-H "Authorization: bearer $GITHUB_TOKEN"} \
--          -Lsf https://api.github.com/repos/${owner}/${repo}/releases/latest | \
-+          -Lsf https://api.github.com/repos/angular/vscode-ng-language-service/releases/latest | \
-           jq -r .tag_name | cut -c 2-)
--        update-source-version ${finalAttrs.pname} "$LATEST_VERSION"
-+        update-source-version angular-language-server "$LATEST_VERSION"
-       '';
-     });
-   };
+Merged into staging as c068f3c412017548c5d8f8477debcd81056dcb83.

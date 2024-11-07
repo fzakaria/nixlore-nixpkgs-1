@@ -1,27 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
-Date: Thu, 07 Nov 2024 00:37:18 +0000
-Message-ID: <354029.rc1831898131@nixpkgs.nixlore.dev>
-In-Reply-To: <354029.rc1831814663@nixpkgs.nixlore.dev>
-References: <354029@nixpkgs.nixlore.dev> <354029.rc1831814663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cantata: pin to ffmpeg_6; move to by-name; mark darwin as badPlatform
+Date: Thu, 07 Nov 2024 00:43:51 +0000
+Message-ID: <353982.c2461091187@nixpkgs.nixlore.dev>
+In-Reply-To: <353982@nixpkgs.nixlore.dev>
+References: <353982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#discussion_r1831898131
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353982#issuecomment-2461091187
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  src = fs.toSource {
-> +    root = ./.;
-> +    fileset = fs.unions [
-> +      ./nixos_rebuild
-> +      ./pyproject.toml
-> +      ./tests
-> +    ];
-> +  };
+## `nixpkgs-review` result
 
-Move all the source to `src`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353982`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- cantata
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- cantata

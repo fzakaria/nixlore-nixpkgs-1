@@ -1,82 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: =?utf-8?q?Guillaume_Cl=C3=A9roux?= <73357644+gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] dmlive: format with nixfmt
-Date: Thu, 07 Nov 2024 12:23:47 +0000
-Message-ID: <354218.patch.bc420d3c1a3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] bazecor: 1.5.2 -> 1.5.3
+Date: Thu, 07 Nov 2024 12:23:48 +0000
+Message-ID: <354218.patch.aa0f1e69a950@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/bc420d3c1a3f13d6c7d035b7e740619516eea68e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/aa0f1e69a950c28e5d9cd8a17dc3e72bb36fd97c
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Dygmalab/Bazecor/releases/tag/v1.5.3
 ---
- pkgs/by-name/dm/dmlive/package.nix | 43 +++++++++++++++++++-----------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+ pkgs/by-name/ba/bazecor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/dm/dmlive/package.nix b/pkgs/by-name/dm/dmlive/package.nix
-index bd01e1bcc4d2..1f6714afff20 100644
---- a/pkgs/by-name/dm/dmlive/package.nix
-+++ b/pkgs/by-name/dm/dmlive/package.nix
-@@ -1,12 +1,13 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, makeWrapper
--, openssl
--, mpv
--, ffmpeg
--, nodejs
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  makeWrapper,
-+  openssl,
-+  mpv,
-+  ffmpeg,
-+  nodejs,
+diff --git a/pkgs/by-name/ba/bazecor/package.nix b/pkgs/by-name/ba/bazecor/package.nix
+index 343aa8da9163..8465b19b4b1f 100644
+--- a/pkgs/by-name/ba/bazecor/package.nix
++++ b/pkgs/by-name/ba/bazecor/package.nix
+@@ -6,12 +6,12 @@
  }:
+ let
+   pname = "bazecor";
+-  version = "1.5.2";
++  version = "1.5.3";
+   src = appimageTools.extract {
+     inherit pname version;
+     src = fetchurl {
+       url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
+-      hash = "sha256-Eq66tuRP/+TPLNDQRox8/dMT/7fGGrxmUUML8wJ3v+M=";
++      hash = "sha256-96BHIOt9vA9sLpR8+XRKi8+h953VWMyAeE04A+4GR2Q=";
+     };
  
- rustPlatform.buildRustPackage rec {
-@@ -24,18 +25,30 @@ rustPlatform.buildRustPackage rec {
- 
-   OPENSSL_NO_VENDOR = true;
- 
--  nativeBuildInputs = [ pkg-config makeWrapper ];
--  buildInputs = [ openssl ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
- 
-   postInstall = ''
--    wrapProgram "$out/bin/dmlive" --prefix PATH : "${lib.makeBinPath [ mpv ffmpeg nodejs ]}"
-+    wrapProgram "$out/bin/dmlive" --prefix PATH : "${
-+      lib.makeBinPath [
-+        mpv
-+        ffmpeg
-+        nodejs
-+      ]
-+    }"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Tool to play and record videos or live streams with danmaku";
-     homepage = "https://github.com/THMonster/dmlive";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     mainProgram = "dmlive";
--    maintainers = with maintainers; [ nickcao ];
-+    maintainers = with lib.maintainers; [ nickcao ];
-   };
- }
+     # Workaround for https://github.com/Dygmalab/Bazecor/issues/370

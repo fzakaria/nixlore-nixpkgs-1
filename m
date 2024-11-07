@@ -1,13 +1,13 @@
-From: "apt-install-coffee" <apt-install-coffee@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nfs-utils: add musl compatibility patches
-Date: Thu, 07 Nov 2024 05:15:56 +0000
-Message-ID: <342711.rc1832064904@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 06:54:13 +0000
+Message-ID: <342711.rc1832146861@nixpkgs.nixlore.dev>
 In-Reply-To: <342711.rc1826574917@nixpkgs.nixlore.dev>
 References: <342711@nixpkgs.nixlore.dev> <342711.rc1826574917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342711#discussion_r1832064904
-X-GitHub-Login: apt-install-coffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342711#discussion_r1832146861
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      })
 > +    (fetchpatch {
 
-I would've thought line 53:
-`patches = lib.optionals stdenv.hostPlatform.isMusl`
-made the purpose of the changes clear? This is just additional patches for the same purpose as the original.
+Oh, yes that also works.

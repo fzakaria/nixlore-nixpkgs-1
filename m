@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cantata: pin to ffmpeg_6; move to by-name; mark darwin as badPlatform
-Date: Thu, 07 Nov 2024 00:45:44 +0000
-Message-ID: <353982.c2461092851@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 00:47:01 +0000
+Message-ID: <353982.c2461093944@nixpkgs.nixlore.dev>
 In-Reply-To: <353982@nixpkgs.nixlore.dev>
 References: <353982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353982#issuecomment-2461092851
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353982#issuecomment-2461093944
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 Thanks, could you split those meta changes into a separate commit, too?
+@khaneliman Done.

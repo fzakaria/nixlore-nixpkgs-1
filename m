@@ -1,60 +1,47 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] teamspeak3: drop 'arch' variable
-Date: Thu, 07 Nov 2024 07:24:11 +0000
-Message-ID: <354161.patch.93a01b05975a@nixpkgs.nixlore.dev>
-In-Reply-To: <354161@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.copyfile: use a bootstrap SDK
+Date: Thu, 07 Nov 2024 07:29:17 +0000
+Message-ID: <354162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161/commits/93a01b05975ad74b0b02cd409f5d0a2847b43949
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354162
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This variable is always set to "amd64", so there's no point keeping it.
-If there's an aarch64 version in future it can be added back.
----
- pkgs/by-name/te/teamspeak3/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+This is required to avoid an infinite recursion via `darwin.libutil` on `x86_64-darwin`.
 
-diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
-index d47810b46132..01e5739b169f 100644
---- a/pkgs/by-name/te/teamspeak3/package.nix
-+++ b/pkgs/by-name/te/teamspeak3/package.nix
-@@ -14,8 +14,6 @@
- }:
- 
- let
--  arch = "amd64";
--
-   pluginsdk = fetchzip {
-     url = "https://files.teamspeak-services.com/releases/sdk/3.3.1/ts_sdk_3.3.1.zip";
-     hash = "sha256-wx4pBZHpFPoNvEe4xYE80KnXGVda9XcX35ho4R8QxrQ=";
-@@ -28,7 +26,7 @@ stdenv.mkDerivation rec {
-   version = "3.6.2";
- 
-   src = fetchurl {
--    url = "https://files.teamspeak-services.com/releases/client/${version}/TeamSpeak3-Client-linux_${arch}-${version}.run";
-+    url = "https://files.teamspeak-services.com/releases/client/${version}/TeamSpeak3-Client-linux_amd64-${version}.run";
-     hash = "sha256-WfEQQ4lxoj+QSnAOfdCoEc+Z1Oa5dbo6pFli1DsAZCI=";
-   };
- 
-@@ -67,7 +65,7 @@ stdenv.mkDerivation rec {
-     # Run the installer script non-interactively
-     echo -e '\ny' | PAGER=cat sh -e $src
- 
--    mv TeamSpeak3-Client-linux_${arch}/* .
-+    cd TeamSpeak3-Client-linux_amd64
- 
-     runHook postUnpack
-   '';
-@@ -81,7 +79,7 @@ stdenv.mkDerivation rec {
-     rm QtWebEngineProcess
-     rm qt.conf
- 
--    mv ts3client_linux_${arch} ts3client
-+    mv ts3client_linux_amd64 ts3client
- 
-     # Our libquazip's so name has this suffix and there is no symlink
-     patchelf --replace-needed libquazip.so libquazip1-qt5.so ts3client error_report
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354162
+base-commit: b25a5d5ba7b7a892227cc166c0f36ddf14e8caf0

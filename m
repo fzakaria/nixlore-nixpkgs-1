@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] tailscale: 1.76.3 -> 1.76.6
-Date: Thu, 07 Nov 2024 06:10:24 +0000
-Message-ID: <354143.merged.1730959824@nixpkgs.nixlore.dev>
-In-Reply-To: <354143@nixpkgs.nixlore.dev>
-References: <354143@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: New Darwin SDK pattern migration
+Date: Thu, 07 Nov 2024 06:10:41 +0000
+Message-ID: <354146.c2461407203@nixpkgs.nixlore.dev>
+In-Reply-To: <354146@nixpkgs.nixlore.dev>
+References: <354146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354143
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354146#issuecomment-2461407203
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 3efbba06438ad7962122a725b316bc7c7a72981b.
+Some recent PRs that made good progress on this:
+
+- https://github.com/NixOS/nixpkgs/pull/354097
+- https://github.com/NixOS/nixpkgs/pull/352719
+- https://github.com/NixOS/nixpkgs/pull/352699

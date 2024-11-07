@@ -1,55 +1,40 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] .github/labeler.yml: remove darwin and bsd
-Date: Thu, 07 Nov 2024 12:24:17 +0000
-Message-ID: <354218.patch.4583d42d44b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python312Packages.aws-lambda-builders: 1.50.0 -> 1.51.0
+Date: Thu, 07 Nov 2024 12:24:18 +0000
+Message-ID: <354218.patch.b980e4ae0f31@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/4583d42d44b4f45fe540be426acbfd483766a6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/b980e4ae0f31233b38346333a64a1586e9276e97
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/labeler.yml | 15 +--------------
- 1 file changed, 1 insertion(+), 14 deletions(-)
+ .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index 77ed9da6df72..1d8e612d4ed3 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -1,3 +1,4 @@
-+# NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
- "6.topic: agda":
-   - any:
-     - changed-files:
-@@ -8,12 +9,6 @@
-         - pkgs/development/libraries/agda/**/*
-         - pkgs/top-level/agda-packages.nix
+diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+index 97257d6108ff..c95866a9b584 100644
+--- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
++++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+@@ -14,7 +14,7 @@
  
--"6.topic: bsd":
--  - any:
--    - changed-files:
--      - any-glob-to-any-file:
--        - pkgs/os-specific/bsd/**/*
--
- "6.topic: cinnamon":
-   - any:
-     - changed-files:
-@@ -55,14 +50,6 @@
-         - pkgs/development/cuda-modules/**/*
-         - pkgs/top-level/cuda-packages.nix
+ buildPythonPackage rec {
+   pname = "aws-lambda-builders";
+-  version = "1.50.0";
++  version = "1.51.0";
+   pyproject = true;
  
--"6.topic: darwin":
--  - any:
--    - changed-files:
--      - any-glob-to-any-file:
--        - pkgs/os-specific/darwin/**/*
--        - pkgs/top-level/darwin-aliases.nix
--        - pkgs/top-level/darwin-packages.nix
--
- "6.topic: deepin":
-   - any:
-     - changed-files:
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "awslabs";
+     repo = "aws-lambda-builders";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GXpyO+Qd6NP5yxWn1kw34x+P5uyR0rcNlzwivT6eHdE=";
++    hash = "sha256-9EmhOehkXf6aUu6GLhzE0nkfyx+8ovv+Hr7w7DszXTg=";
+   };
+ 
+   postPatch = ''

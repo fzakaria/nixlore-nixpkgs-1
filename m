@@ -1,43 +1,88 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.awkward: 2.6.9 -> 2.7.1
-Date: Thu, 07 Nov 2024 22:58:58 +0000
-Message-ID: <354346.patch.42196ae6e122@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.awkward-pandas: init at 2023.8.0
+Date: Thu, 07 Nov 2024 22:58:59 +0000
+Message-ID: <354346.patch.f002b218c2a4@nixpkgs.nixlore.dev>
 In-Reply-To: <354346@nixpkgs.nixlore.dev>
 References: <354346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354346/commits/42196ae6e12202148ffe3ec6f9054a041e77342e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354346/commits/f002b218c2a408e3bb6e7d77bc9b8b2cf9e98701
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff
-https://github.com/scikit-hep/awkward/compare/refs/tags/v2.6.9...v2.7.1
-
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.7.1
 ---
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/awkward-pandas/default.nix | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/awkward-pandas/default.nix
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index 086bd6a47035..3d7e6a72f982 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "awkward";
--  version = "2.6.9";
-+  version = "2.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "awkward";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kYDihmfzMH5LPXSgXpC64qMPqxIX59VzflhP0gWu92Y=";
-+    hash = "sha256-EcBSPW+us6RjxQu+rNc+++5vGsXyeJB27/Zuth3wacc=";
+diff --git a/pkgs/development/python-modules/awkward-pandas/default.nix b/pkgs/development/python-modules/awkward-pandas/default.nix
+new file mode 100644
+index 000000000000..fca22d234dee
+--- /dev/null
++++ b/pkgs/development/python-modules/awkward-pandas/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++
++  # build-system
++  hatch-vcs,
++  hatchling,
++
++  # dependencies
++  awkward,
++  pandas,
++}:
++
++buildPythonPackage rec {
++  pname = "awkward-pandas";
++  version = "2023.8.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "awkward_pandas";
++    inherit version;
++    hash = "sha256-Vre3NSQVAkI6ya+0nbDdO7WQWlGlPN/kdunUMWqXX94=";
++  };
++
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = [
++    awkward
++    pandas
++  ];
++
++  pythonImportsCheck = [
++    "awkward_pandas"
++  ];
++
++  # There are no tests in the Pypi archive
++  doCheck = false;
++
++  meta = {
++    description = "Awkward Array Pandas Extension";
++    homepage = "https://pypi.org/project/awkward-pandas/";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f4d6dea86887..b3199aac6d7e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1087,6 +1087,8 @@ self: super: with self; {
+     inherit (pkgs) cmake ninja;
    };
  
-   build-system = [
++  awkward-pandas = callPackage ../development/python-modules/awkward-pandas { };
++
+   aws-adfs = callPackage ../development/python-modules/aws-adfs { };
+ 
+   aws-encryption-sdk = callPackage ../development/python-modules/aws-encryption-sdk { };

@@ -1,39 +1,38 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arduino-cli: 1.0.4 -> 1.1.0
-Date: Thu, 07 Nov 2024 14:43:38 +0000
-Message-ID: <354244.patch.c8318492ca92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arduino-cli: 1.1.0 -> 1.1.1
+Date: Thu, 07 Nov 2024 14:43:39 +0000
+Message-ID: <354244.patch.0b43f970ec55@nixpkgs.nixlore.dev>
 In-Reply-To: <354244@nixpkgs.nixlore.dev>
 References: <354244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354244/commits/c8318492ca92940e77c68a5eedd1fd9e9222352d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354244/commits/0b43f970ec55c5138ad8035b1dd8bd33ccfd1cf3
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arduino-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ar/arduino-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ar/arduino-cli/package.nix b/pkgs/by-name/ar/arduino-cli/package.nix
-index 4eb9cabebac8..d323bf6e7215 100644
+index d323bf6e7215..eaf469e7d202 100644
 --- a/pkgs/by-name/ar/arduino-cli/package.nix
 +++ b/pkgs/by-name/ar/arduino-cli/package.nix
 @@ -12,13 +12,13 @@ let
  
    pkg = buildGoModule rec {
      pname = "arduino-cli";
--    version = "1.0.4";
-+    version = "1.1.0";
+-    version = "1.1.0";
++    version = "1.1.1";
  
      src = fetchFromGitHub {
        owner = "arduino";
--      repo = pname;
-+      repo = "arduino-cli";
+       repo = "arduino-cli";
        rev = "refs/tags/v${version}";
--      hash = "sha256-0a2YlgswjiZT1aPO513IZTb/Pba0IydvB0je3e6rN9M=";
-+      hash = "sha256-SZjk57YeVzID28ZEXyDVHs8SyIBklWx3/N5K5bwu09U=";
+-      hash = "sha256-SZjk57YeVzID28ZEXyDVHs8SyIBklWx3/N5K5bwu09U=";
++      hash = "sha256-eHDU1aoLBs3vDfFyM23R5wKNbbCmXrUgavP/JcdNCuM=";
      };
  
      nativeBuildInputs = [ installShellFiles ];
@@ -41,8 +40,8 @@ index 4eb9cabebac8..d323bf6e7215 100644
  
      subPackages = [ "." ];
  
--    vendorHash = "sha256-53gQrYgdQ/54+KAQwfUZWebz7Tb1cEt8jGd9PbhS87s=";
-+    vendorHash = "sha256-rZWLfwD4cdDdCmGFmdNTt6hC7udmX86Vy8aNJ7Rkiio=";
+-    vendorHash = "sha256-rZWLfwD4cdDdCmGFmdNTt6hC7udmX86Vy8aNJ7Rkiio=";
++    vendorHash = "sha256-3NG5+2qgCtmMxOmYS0RROoxajNiZorYL8+qXcDu4e+w=";
  
      postPatch =
        let

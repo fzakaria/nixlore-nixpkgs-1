@@ -1,64 +1,55 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "Bojun Ren" <bj.ren.coding@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] openbsd.stand: init
-Date: Thu, 07 Nov 2024 12:23:23 +0000
-Message-ID: <354218.patch.978465e03bb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] xmake: 2.9.5 -> 2.9.6
+Date: Thu, 07 Nov 2024 12:23:24 +0000
+Message-ID: <354218.patch.e543b8ea89cd@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/978465e03bb470193e2786d9633bf560c7bbd173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/e543b8ea89cd80a470cdfccd192621b902705437
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This stand package builds all variants of OpenBSD's
-`stand` bootloader, including both UEFI and BIOS versions.
-
-This package will likely need changes if we ever support
-`aarch64-openbsd`, but that isn't even a target yet.
-
-Co-Authored-By: Audrey Dutcher <audrey@rhelmot.io>
 ---
- pkgs/os-specific/bsd/openbsd/pkgs/stand.nix | 32 +++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/stand.nix
+ .../tools/build-managers/xmake/default.nix      | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/stand.nix b/pkgs/os-specific/bsd/openbsd/pkgs/stand.nix
-new file mode 100644
-index 000000000000..4ded2fb4c3fe
---- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/stand.nix
-@@ -0,0 +1,32 @@
-+{
-+  mkDerivation,
-+  stdenv,
-+  pkgsBuildTarget,
-+}:
+diff --git a/pkgs/development/tools/build-managers/xmake/default.nix b/pkgs/development/tools/build-managers/xmake/default.nix
+index 073ca4ac017f..537509a83b31 100644
+--- a/pkgs/development/tools/build-managers/xmake/default.nix
++++ b/pkgs/development/tools/build-managers/xmake/default.nix
+@@ -4,25 +4,22 @@
+   fetchurl,
+   fetchpatch,
+   CoreServices,
++  nix-update-script,
+ }:
+ stdenv.mkDerivation rec {
+   pname = "xmake";
+-  version = "2.9.5";
++  version = "2.9.6";
+   src = fetchurl {
+     url = "https://github.com/xmake-io/xmake/releases/download/v${version}/xmake-v${version}.tar.gz";
+-    hash = "sha256-A/61eH4i+rjdQEGew9hKvTWrzZ+KGyTEiMfrVx1nJMg=";
++    hash = "sha256-R/bvywD5DJigLDlflztNVb3TqP5FJnbc5XtVwFV1loY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "xmake-fix-configure-compatibility.patch";
+-      url = "https://github.com/xmake-io/xmake/commit/2a1220727a367e753b92131577ab0c2fd974bff8.patch";
+-      hash = "sha256-xknlyydHvdwqTl975VQogKozT8nAp5+gPZQuRl1yXKE=";
+-    })
+-  ];
+-
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin CoreServices;
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
 +
-+mkDerivation {
-+  path = "sys/arch/amd64/stand";
-+  extraPaths = [ "sys" ];
-+
-+  # gcc compat
-+  postPatch = ''
-+    find $BSDSRCDIR -name Makefile -print0 | xargs -0 sed -E -i -e 's/-nopie/-no-pie/g'
-+    substituteInPlace $BSDSRCDIR/sys/arch/*/stand/boot/check-boot.pl --replace-fail /usr/bin/objdump objdump
-+    substituteInPlace $BSDSRCDIR/sys/arch/*/stand/Makefile --replace-quiet " boot " " " --replace-quiet " fdboot " " "
-+  '';
-+
-+  # expects to be able to use unprefixed programs
-+  # needs gnu assembler + objdump + objcopy
-+  # this is really not designed for cross...
-+  preBuild = ''
-+    mkdir $TMP/bin
-+    export PATH=$TMP/bin:$PATH
-+    ln -s ${stdenv.cc}/bin/${stdenv.cc.targetPrefix}size $TMP/bin/size
-+    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}as $TMP/bin/as
-+    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objdump $TMP/bin/objdump
-+    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objcopy $TMP/bin/objcopy
-+    ln -s ${pkgsBuildTarget.binutils}/bin/${pkgsBuildTarget.binutils.targetPrefix}objcopy $TMP/bin/
-+
-+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-pointer-sign"
-+  '';
-+}
+   meta = with lib; {
+     description = "Cross-platform build utility based on Lua";
+     homepage = "https://xmake.io";

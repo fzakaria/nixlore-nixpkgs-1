@@ -1,27 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: revise Darwin SDK documentation
-Date: Thu, 07 Nov 2024 03:18:06 +0000
-Message-ID: <353439.rc1831996624@nixpkgs.nixlore.dev>
-In-Reply-To: <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
-References: <353439@nixpkgs.nixlore.dev> <353439.patch.b8b4cdc90390@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 03:19:03 +0000
+Message-ID: <353439.rc1831997133@nixpkgs.nixlore.dev>
+In-Reply-To: <353439.rc1827271784@nixpkgs.nixlore.dev>
+References: <353439@nixpkgs.nixlore.dev> <353439.rc1827271784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1831996624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353439#discussion_r1831997133
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-> @@ -2,242 +2,317 @@
+> @@ -59,79 +57,59 @@ Some common issues when packaging software for Darwin:
 > [...]
-> +      --replace-fail '/usr/bin/xcodebuild' 'xcodebuild' \
-> +      --replace-fail '/usr/bin/xcrun' 'xcrun' \
-> +      --replace-fail '/usr/bin/PListBuddy' 'PListBuddy'
-> +  '';
-> +}
-> +```
-> +
-> +#### Package requires a non-default SDK or fails to build due to missing frameworks or symbols {#sec-darwin-troubleshooting-using-sdks}
+> -    '';
+> -  }
+> -  ```
+> +When determining whether to use a non-default SDK, consider the following:
+>  
+> -  The following is a list of Xcode versions, the SDK version in nixpkgs, and the attribute to use to add it. Generally, only the last SDK release for a major version is packaged (each _x_ in 10._x_ until 10.15 is considered a major version).
+> +- Try building your derivation with the default SDK. If it works, you’re done.
+> +- If the package specifies a specific version, use that. See below for how to map Xcode version to SDK version.
 
-I’d be partial to moving this first, since I think it’s more common than `xcrun` issues or packages that use Xcode build systems, especially since it often affects non‐Darwin‐specific software, but will leave this up to your judgement.
+I’m a bit confused as to the overlap between this section and the later “Picking an SDK version”, now that this gives advice about… well… picking an SDK version – perhaps they could be merged?

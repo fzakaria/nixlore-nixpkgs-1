@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.async-upnp-client: 0.40.0 -> 0.41.0
-Date: Wed, 06 Nov 2024 20:04:42 +0000
-Message-ID: <348040.merged.1730923482@nixpkgs.nixlore.dev>
-In-Reply-To: <348040@nixpkgs.nixlore.dev>
-References: <348040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cvs: adopt and modernize
+Date: Thu, 07 Nov 2024 02:36:19 +0000
+Message-ID: <347762.c2461194597@nixpkgs.nixlore.dev>
+In-Reply-To: <347762@nixpkgs.nixlore.dev>
+References: <347762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348040
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347762#issuecomment-2461194597
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as 4f4c467590d805727fc77e7cea60108af23909ea.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4809

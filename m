@@ -1,33 +1,47 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "jonboh" <jonboh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.notion-client: disable http test to fix build
-Date: Thu, 07 Nov 2024 20:26:54 +0000
-Message-ID: <354315.patch.ba89dccdcda9@nixpkgs.nixlore.dev>
-In-Reply-To: <354315@nixpkgs.nixlore.dev>
-References: <354315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: fix service using pkgs.vector regardless package option
+Date: Thu, 07 Nov 2024 20:32:09 +0000
+Message-ID: <354316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354315/commits/ba89dccdcda9842284e5b128ad01adc9f9dc1a1c
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354316
+X-GitHub-Login: jonboh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/notion-client/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/notion-client/default.nix b/pkgs/development/python-modules/notion-client/default.nix
-index 6ec520c3ae47..ca931b8510d6 100644
---- a/pkgs/development/python-modules/notion-client/default.nix
-+++ b/pkgs/development/python-modules/notion-client/default.nix
-@@ -43,6 +43,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "notion_client" ];
- 
-+  disabledTests = [
-+    "test_api_http_response_error"
-+  ];
-+
-   meta = with lib; {
-     description = "Python client for the official Notion API";
-     homepage = "https://github.com/ramnes/notion-sdk-py";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+In the current state, the vector service will always try to build the default nixpkgs version of vector instead of using the provided one by the `services.vector.package` option. This is specially relevant if the package is broken and you try to use a package you know that will build, as no matter what you put on the option the broken package will still be a dependency and break your build.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354316
+base-commit: c8ce709a65f77d7ef919a09719ff6c9e45e538a7

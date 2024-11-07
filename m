@@ -1,51 +1,42 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.langgraph: Use correct test directory
-Date: Thu, 07 Nov 2024 22:52:38 +0000
-Message-ID: <354345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.langgraph: Fix unit tests that were breaking Hydra
+Date: Thu, 07 Nov 2024 22:52:39 +0000
+Message-ID: <354345.patch.b2945bc0a84f@nixpkgs.nixlore.dev>
+In-Reply-To: <354345@nixpkgs.nixlore.dev>
+References: <354345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354345/commits/b2945bc0a84fd55be39ba218fad4da2dbefe22b0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop pytest flags as they pointed to the wrong directory. (From a slightly off update).
-
-Fixes #354334
-
-Part of ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/langgraph/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354345
-base-commit: 7ff6d48ddcd12cdf1f85fd6ddd2c1d4fb1a45b3b
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 65f4e3aa23c7..3750ff262179 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -88,8 +88,6 @@ buildPythonPackage rec {
+     postgresqlTestHook
+   ];
+ 
+-  pytestFlagsArray = [ "tests/unit_tests" ];
+-
+   disabledTests = [
+     # test is flaky due to pydantic error on the exception
+     "test_doesnt_warn_valid_schema"
+@@ -116,9 +114,7 @@ buildPythonPackage rec {
+     "tests/test_pregel.py"
+   ];
+ 
+-  passthru = {
+-    updateScript = langgraph-sdk.updateScript;
+-  };
++  passthru.updateScript = langgraph-sdk.updateScript;
+ 
+   meta = {
+     description = "Build resilient language agents as graphs";

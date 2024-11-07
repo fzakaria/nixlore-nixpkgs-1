@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] apple-sdk: propagate the `libutil` library
-Date: Thu, 07 Nov 2024 01:08:58 +0000
-Message-ID: <353873.c2461114627@nixpkgs.nixlore.dev>
-In-Reply-To: <353873@nixpkgs.nixlore.dev>
-References: <353873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cantata: pin to ffmpeg_6; move to by-name; mark darwin as badPlatform
+Date: Thu, 07 Nov 2024 01:19:55 +0000
+Message-ID: <353982.c2461125403@nixpkgs.nixlore.dev>
+In-Reply-To: <353982@nixpkgs.nixlore.dev>
+References: <353982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353873#issuecomment-2461114627
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353982#issuecomment-2461125403
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantata
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cantata
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

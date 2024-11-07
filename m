@@ -1,15 +1,15 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs - ldconfig warnings
-Date: Thu, 07 Nov 2024 09:02:00 +0000
-Message-ID: <352717.c2461675566@nixpkgs.nixlore.dev>
-In-Reply-To: <352717@nixpkgs.nixlore.dev>
-References: <352717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.18.2 -> 1.19.7
+Date: Thu, 07 Nov 2024 10:07:27 +0000
+Message-ID: <352791.c2461818966@nixpkgs.nixlore.dev>
+In-Reply-To: <352791@nixpkgs.nixlore.dev>
+References: <352791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352717#issuecomment-2461675566
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352791#issuecomment-2461818966
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the same with `rambox`
+Upstream has .2 already.  Perhaps we should wait for them to stabilize stuff.

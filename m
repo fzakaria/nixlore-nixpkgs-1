@@ -1,51 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.19.0 -> 1.21.0
-Date: Thu, 07 Nov 2024 12:38:50 +0000
-Message-ID: <354204.c2462136387@nixpkgs.nixlore.dev>
-In-Reply-To: <354204@nixpkgs.nixlore.dev>
-References: <354204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] teamspeak3: modernise
+Date: Thu, 07 Nov 2024 12:39:09 +0000
+Message-ID: <354161.rc1832613845@nixpkgs.nixlore.dev>
+In-Reply-To: <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev> <354161.patch.4d98fc18e856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354204#issuecomment-2462136387
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1832613845
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+> @@ -90,34 +62,65 @@ stdenv.mkDerivation rec {
+> [...]
+> +    runHook preBuild
+>  
+>      echo -e '\ny' | PAGER=cat sh -xe $src
+> -    cd TeamSpeak*
+>  
+> -    runHook postUnpack
+> -  '';
+> +    # Delete unecessary libraries - these are provided by nixos.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354204`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
+```suggestion
+```

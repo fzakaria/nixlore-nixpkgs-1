@@ -1,47 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-poi: 0.10.1 -> 0.11.0
-Date: Thu, 07 Nov 2024 20:50:58 +0000
-Message-ID: <354324.patch.038b963062e5@nixpkgs.nixlore.dev>
-In-Reply-To: <354324@nixpkgs.nixlore.dev>
-References: <354324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.orange3: setup direct dependencies to fetch from GitHub + bump
+Date: Thu, 07 Nov 2024 20:51:10 +0000
+Message-ID: <354279.c2463186716@nixpkgs.nixlore.dev>
+In-Reply-To: <354279@nixpkgs.nixlore.dev>
+References: <354279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354324/commits/038b963062e5ee9d983584e5b570390272fbec4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354279#issuecomment-2463186716
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-poi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/gh-poi/package.nix b/pkgs/by-name/gh/gh-poi/package.nix
-index b1a72b88516b..f2fa0e9f5157 100644
---- a/pkgs/by-name/gh/gh-poi/package.nix
-+++ b/pkgs/by-name/gh/gh-poi/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "gh-poi";
--  version = "0.10.1";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "seachicken";
-     repo = "gh-poi";
-     rev = "v${version}";
--    hash = "sha256-ZQkXXaa4n88bJdgP2FSXtgBrUi39teO98SzZq+I5doM=";
-+    hash = "sha256-xLeIqTGwizvBmOgwisqoCrFY4KdWoWrA0YYgPWtQT/M=";
-   };
- 
-   ldflags = [ "-s" "-w" ];
-@@ -19,7 +19,7 @@ buildGoModule rec {
-   vendorHash = "sha256-D/YZLwwGJWCekq9mpfCECzJyJ/xSlg7fC6leJh+e8i0=";
- 
-   # Skip checks because some of test suites require fixture.
--  # See: https://github.com/seachicken/gh-poi/blob/v0.10.1/.github/workflows/contract-test.yml#L28-L29
-+  # See: https://github.com/seachicken/gh-poi/blob/v0.11.0/.github/workflows/contract-test.yml#L28-L29
-   doCheck = false;
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354279`
+
+---
+### `x86_64-linux`
+
+  :x: 12 packages failed to build:
+
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python312Packages.orange-canvas-core
+- python312Packages.orange-canvas-core.dist
+- python312Packages.orange-widget-base
+- python312Packages.orange-widget-base.dist
+- python312Packages.orange3
+- python312Packages.orange3.dist

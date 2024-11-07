@@ -1,15 +1,36 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.whispers
-Date: Thu, 07 Nov 2024 21:52:33 +0000
-Message-ID: <354317.c2463301991@nixpkgs.nixlore.dev>
-In-Reply-To: <354317@nixpkgs.nixlore.dev>
-References: <354317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonvpn-gui: 4.6.0 -> 4.7.3
+Date: Thu, 07 Nov 2024 21:52:39 +0000
+Message-ID: <354170.c2463302182@nixpkgs.nixlore.dev>
+In-Reply-To: <354170@nixpkgs.nixlore.dev>
+References: <354170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354317#issuecomment-2463301991
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354170#issuecomment-2463302182
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be resolved by #353077
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354170`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- proton-vpn-local-agent
+- protonvpn-gui
+- protonvpn-gui.dist
+- python311Packages.proton-vpn-api-core
+- python311Packages.proton-vpn-api-core.dist
+- python311Packages.proton-vpn-network-manager
+- python311Packages.proton-vpn-network-manager.dist
+- python312Packages.proton-vpn-api-core
+- python312Packages.proton-vpn-api-core.dist
+- python312Packages.proton-vpn-network-manager
+- python312Packages.proton-vpn-network-manager.dist

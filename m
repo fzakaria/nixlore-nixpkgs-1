@@ -1,32 +1,35 @@
-From: "Emily" <vcs@emily.moe>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jujutsu: mark as vulnerable
-Date: Thu, 07 Nov 2024 05:13:14 +0000
-Message-ID: <354140.patch.8a0904e26647@nixpkgs.nixlore.dev>
-In-Reply-To: <354140@nixpkgs.nixlore.dev>
-References: <354140@nixpkgs.nixlore.dev>
+Subject: Package request: lxqt-wayland-session
+Date: Thu, 07 Nov 2024 05:17:57 +0000
+Message-ID: <354141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354140/commits/8a0904e266470b6ce445f8b705a7df77076cd74d
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354141
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does not seem viable to backport the fix across half a year’s
-internal changes. Jujutsu users are unlikely to be using a version
-this old, anyway, given the current rapid pace of development.
----
- pkgs/applications/version-management/jujutsu/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/pkgs/applications/version-management/jujutsu/default.nix b/pkgs/applications/version-management/jujutsu/default.nix
-index 54a7617f2b0f..bfd29157b49c 100644
---- a/pkgs/applications/version-management/jujutsu/default.nix
-+++ b/pkgs/applications/version-management/jujutsu/default.nix
-@@ -84,5 +84,6 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ _0x4A6F thoughtpolice ];
-     mainProgram = "jj";
-+    knownVulnerabilities = [ "CVE-2024-51990" ];
-   };
- }
+The LXQt team announces the release of LXQt 2.1.0,  supports 7 Wayland sessions (with Labwc, KWin, Wayfire, Hyprland, Sway, River and Niri), has two Wayland back-ends in lxqt-panel (one for kwin_wayland and the other general)...
+https://lxqt-project.org/release/2024/11/05/release-lxqt-2-1-0/
+
+**Metadata**
+
+* homepage URL: https://github.com/lxqt/lxqt-wayland-session
+* source URL:  https://github.com/lxqt/lxqt-wayland-session
+* license:   GNU Lesser General Public License v2.1
+* platforms: unix, linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+@NixOS/lxqt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354141

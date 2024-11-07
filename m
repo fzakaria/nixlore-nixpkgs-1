@@ -1,47 +1,108 @@
 From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] apx-gui: 1.0.3 -> 1.0.4 Changelog: https://github.com/Vanilla-OS/apx-gui/releases/tag/v1.0.4
-Date: Thu, 07 Nov 2024 12:24:27 +0000
-Message-ID: <354218.patch.cecd3c90dc13@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] apx-gui: format with nixfmt
+Date: Thu, 07 Nov 2024 12:24:28 +0000
+Message-ID: <354218.patch.33d6717e7844@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/cecd3c90dc13b63d4ecedeca71d35814c0ff6644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/33d6717e7844725807aec5f55eb4aad520ec1271
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apx-gui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/apx-gui/package.nix | 56 +++++++++++++++++------------
+ 1 file changed, 33 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/by-name/ap/apx-gui/package.nix b/pkgs/by-name/ap/apx-gui/package.nix
-index 0034181cc9da..7c877dfd687d 100644
+index 7c877dfd687d..36494e074b14 100644
 --- a/pkgs/by-name/ap/apx-gui/package.nix
 +++ b/pkgs/by-name/ap/apx-gui/package.nix
-@@ -17,13 +17,13 @@
+@@ -1,18 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, appstream-glib
+-, desktop-file-utils
+-, gobject-introspection
+-, libadwaita
+-, meson
+-, ninja
+-, pkg-config
+-, python3
+-, wrapGAppsHook4
+-, apx
+-, gnome-console
+-, vte-gtk4
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  appstream-glib,
++  desktop-file-utils,
++  gobject-introspection,
++  libadwaita,
++  meson,
++  ninja,
++  pkg-config,
++  python3,
++  wrapGAppsHook4,
++  apx,
++  gnome-console,
++  vte-gtk4,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "apx-gui";
--  version = "1.0.3";
-+  version = "1.0.4";
+@@ -20,9 +21,9 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "1.0.4";
  
    src = fetchFromGitHub {
-     owner  = "Vanilla-OS";
-     repo   = "apx-gui";
-     rev    = "v${finalAttrs.version}";
--    hash = "sha256-UgDBDk4ChgWFUoz5BAXbn0b4Bngs9/hTmcu1Y4FXLU0=";
-+    hash = "sha256-nZMbVXeWEgfBsVgX2iESRzDgu0tjiqC1dTCaTlW0iWA=";
+-    owner  = "Vanilla-OS";
+-    repo   = "apx-gui";
+-    rev    = "v${finalAttrs.version}";
++    owner = "Vanilla-OS";
++    repo = "apx-gui";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-nZMbVXeWEgfBsVgX2iESRzDgu0tjiqC1dTCaTlW0iWA=";
    };
  
-   strictDeps = true;
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -35,7 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
      meson
      ninja
      pkg-config
--    (python3.withPackages (ps: [ ps.pygobject3 ps.requests ]))
-+    (python3.withPackages (ps: [ ps.pygobject3 ps.pyyaml ps.requests ]))
+-    (python3.withPackages (ps: [ ps.pygobject3 ps.pyyaml ps.requests ]))
++    (python3.withPackages (ps: [
++      ps.pygobject3
++      ps.pyyaml
++      ps.requests
++    ]))
      wrapGAppsHook4
    ];
  
+@@ -46,15 +51,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(
+-      --prefix PATH : "${lib.makeBinPath [ apx gnome-console ]}"
++      --prefix PATH : "${
++        lib.makeBinPath [
++          apx
++          gnome-console
++        ]
++      }"
+     )
+   '';
+ 
+   meta = {
+     description = "GUI frontend for Apx in GTK 4 and Libadwaita";
+-    homepage    = "https://github.com/Vanilla-OS/apx-gui";
+-    license     = lib.licenses.gpl3Only;
+-    platforms   = lib.platforms.linux;
++    homepage = "https://github.com/Vanilla-OS/apx-gui";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [ chewblacka ];
+     mainProgram = "apx-gui";
+   };

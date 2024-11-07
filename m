@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.docling-parse: init at 2.0.2
-Date: Thu, 07 Nov 2024 16:52:12 +0000
-Message-ID: <353183.rc1833028477@nixpkgs.nixlore.dev>
-In-Reply-To: <353183.rc1831451666@nixpkgs.nixlore.dev>
-References: <353183@nixpkgs.nixlore.dev> <353183.rc1831451666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple-sdk: only rewrite old SDK paths
+Date: Thu, 07 Nov 2024 16:52:32 +0000
+Message-ID: <353383.c2462753265@nixpkgs.nixlore.dev>
+In-Reply-To: <353383@nixpkgs.nixlore.dev>
+References: <353383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353183#discussion_r1833028477
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353383#issuecomment-2462753265
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +
-> +  dontUseCmakeConfigure = true;
-> +
-> +  build-system = [
-> +    cmake
-> +    poetry-core
-> +    pybind11
-> +    pkg-config
-
-Yes, I agree.
+Thanks to @lilyinstarlight for the pointer: it was removed because of a Python eval error on staging-next. Once that’s fixed, Zig and a bunch of other stuff that got dropped should be part of the eval after that on staging-next.

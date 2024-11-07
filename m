@@ -1,24 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/buildbot-master: allow merging extraConfig and extraImports
-Date: Mon, 04 Nov 2024 12:32:30 +0000
-Message-ID: <322469.c2454598187@nixpkgs.nixlore.dev>
-In-Reply-To: <322469@nixpkgs.nixlore.dev>
-References: <322469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promtail: configFile for passing path as config
+Date: Thu, 07 Nov 2024 16:44:16 +0000
+Message-ID: <322426.rc1833014227@nixpkgs.nixlore.dev>
+In-Reply-To: <322426.patch.518bc9c5b3c0@nixpkgs.nixlore.dev>
+References: <322426@nixpkgs.nixlore.dev> <322426.patch.518bc9c5b3c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322469#issuecomment-2454598187
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322426#discussion_r1833014227
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/logging/promtail.nix b/nixos/modules/services/logging/promtail.nix
+> @@ -10,15 +10,29 @@ let
+> [...]
+>      enable = mkEnableOption "the Promtail ingresser";
+>  
+> -
+>      configuration = mkOption {
+>        type = (pkgs.formats.json {}).type;
+>        description = ''
+>          Specify the configuration for Promtail in Nix.
+> +        This option is incompatible with `configFile`.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-322469-to-release-24.05 origin/release-24.05
-cd .worktree/backport-322469-to-release-24.05
-git switch --create backport-322469-to-release-24.05
-git cherry-pick -x f579c189a761139aacb2ca34d8a2d655046a0cfd
+In my opinion, it would be nice if the description made it clear that if `configFile` is present, `configuration` is ignored.
+And I would write out the names of the options.
+
+```suggestion
+        This option will be ignored if `services.promtail.configFile` is defined.
 ```

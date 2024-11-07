@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.76.3 -> 1.76.6
-Date: Thu, 07 Nov 2024 01:08:45 +0000
-Message-ID: <354112.r2419744259@nixpkgs.nixlore.dev>
-In-Reply-To: <354112@nixpkgs.nixlore.dev>
-References: <354112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.libffi: init at 35
+Date: Thu, 07 Nov 2024 01:08:57 +0000
+Message-ID: <354108.c2461114615@nixpkgs.nixlore.dev>
+In-Reply-To: <354108@nixpkgs.nixlore.dev>
+References: <354108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354112#pullrequestreview-2419744259
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354108#issuecomment-2461114615
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295/1

@@ -1,38 +1,52 @@
-From: =?utf-8?q?Guillaume_Cl=C3=A9roux?= <73357644+gcleroux@users.noreply.github.com>
+From: "arminius-smh" <armin@sprejz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] bazecor: 1.5.2 -> 1.5.3
-Date: Thu, 07 Nov 2024 12:23:48 +0000
-Message-ID: <354218.patch.aa0f1e69a950@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pwvucontrol: 0.4.5 -> 0.4.7
+Date: Thu, 07 Nov 2024 12:23:49 +0000
+Message-ID: <354218.patch.f7d3c110b32c@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/aa0f1e69a950c28e5d9cd8a17dc3e72bb36fd97c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/f7d3c110b32cfbbea78437a36e5b43d67d7d517f
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Dygmalab/Bazecor/releases/tag/v1.5.3
 ---
- pkgs/by-name/ba/bazecor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/pwvucontrol/Cargo.lock  | 2 +-
+ pkgs/applications/audio/pwvucontrol/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bazecor/package.nix b/pkgs/by-name/ba/bazecor/package.nix
-index 343aa8da9163..8465b19b4b1f 100644
---- a/pkgs/by-name/ba/bazecor/package.nix
-+++ b/pkgs/by-name/ba/bazecor/package.nix
-@@ -6,12 +6,12 @@
- }:
- let
-   pname = "bazecor";
--  version = "1.5.2";
-+  version = "1.5.3";
-   src = appimageTools.extract {
-     inherit pname version;
-     src = fetchurl {
-       url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
--      hash = "sha256-Eq66tuRP/+TPLNDQRox8/dMT/7fGGrxmUUML8wJ3v+M=";
-+      hash = "sha256-96BHIOt9vA9sLpR8+XRKi8+h953VWMyAeE04A+4GR2Q=";
-     };
+diff --git a/pkgs/applications/audio/pwvucontrol/Cargo.lock b/pkgs/applications/audio/pwvucontrol/Cargo.lock
+index d3df103deeca..9047b639e3ce 100644
+--- a/pkgs/applications/audio/pwvucontrol/Cargo.lock
++++ b/pkgs/applications/audio/pwvucontrol/Cargo.lock
+@@ -880,7 +880,7 @@ dependencies = [
  
-     # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
+ [[package]]
+ name = "pwvucontrol"
+-version = "0.4.5"
++version = "0.4.7"
+ dependencies = [
+  "anyhow",
+  "futures",
+diff --git a/pkgs/applications/audio/pwvucontrol/default.nix b/pkgs/applications/audio/pwvucontrol/default.nix
+index 2726f1bedcab..203315886168 100644
+--- a/pkgs/applications/audio/pwvucontrol/default.nix
++++ b/pkgs/applications/audio/pwvucontrol/default.nix
+@@ -34,13 +34,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pwvucontrol";
+-  version = "0.4.5";
++  version = "0.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "saivert";
+     repo = "pwvucontrol";
+     rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-s4sop1qmqPVOGX7erRfClUUcixNhi+wUY5MXSmv+zVk=";
++    hash = "sha256-v8xANTbaIPIAPoukP8rcVzM6NHNpS2Ej/nfdmg3Vgvg=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

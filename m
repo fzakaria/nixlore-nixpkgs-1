@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [24.05] linux_xanmod, linux_xanmod_latest: 2024-11-01
-Date: Thu, 07 Nov 2024 00:35:22 +0000
-Message-ID: <353899.merged.1730939722@nixpkgs.nixlore.dev>
-In-Reply-To: <353899@nixpkgs.nixlore.dev>
-References: <353899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
+Date: Thu, 07 Nov 2024 00:37:18 +0000
+Message-ID: <354029.rc1831898131@nixpkgs.nixlore.dev>
+In-Reply-To: <354029.rc1831814663@nixpkgs.nixlore.dev>
+References: <354029@nixpkgs.nixlore.dev> <354029.rc1831814663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353899
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#discussion_r1831898131
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 85afd86c615d11730e2f486956cf4151d55bf9ee.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  src = fs.toSource {
+> +    root = ./.;
+> +    fileset = fs.unions [
+> +      ./nixos_rebuild
+> +      ./pyproject.toml
+> +      ./tests
+> +    ];
+> +  };
+
+Move all the source to `src`.

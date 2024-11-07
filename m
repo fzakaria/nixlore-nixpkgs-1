@@ -1,29 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SandWoodJones" <SandWoodJones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cwe-client-cli: 0.3.2 -> 0.3.3
-Date: Wed, 06 Nov 2024 19:13:27 +0000
-Message-ID: <339629.rc1831581221@nixpkgs.nixlore.dev>
-In-Reply-To: <339629.patch.09c082cffeb5@nixpkgs.nixlore.dev>
-References: <339629@nixpkgs.nixlore.dev> <339629.patch.09c082cffeb5@nixpkgs.nixlore.dev>
+Subject: Re: Package request: XnViewMP Image and Video management
+Date: Thu, 07 Nov 2024 20:10:42 +0000
+Message-ID: <339634.c2463121395@nixpkgs.nixlore.dev>
+In-Reply-To: <339634@nixpkgs.nixlore.dev>
+References: <339634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339629#discussion_r1831581221
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339634#issuecomment-2463121395
+X-GitHub-Login: SandWoodJones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cw/cwe-client-cli/package.nix b/pkgs/by-name/cw/cwe-client-cli/package.nix
-> @@ -9,20 +9,20 @@
-> [...]
->    nativeBuildInputs = [ pkg-config ];
->    buildInputs = [
->      glib
->      dbus
->      openssl_3
->    ];
-> -  cargoHash = "sha256-VgbNwqDVcORWJB5QjH39gZZtW1n2Me9FxVUhb4vIg1A=";
-> +  cargoHash = "sha256-TqaS5zdYHYjHtf4NXX8TRlGlDogn9w6TntaATCNFxS4=";
-
-```suggestion
-  doCheck = false; # no tests
-```
+[There's a similar issue](https://github.com/NixOS/nixpkgs/issues/277560) that's made some progress with a module

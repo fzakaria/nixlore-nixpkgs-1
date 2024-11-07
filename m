@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] mdbook-katex: 0.9.0 -> 0.9.1
-Date: Thu, 07 Nov 2024 12:24:57 +0000
-Message-ID: <354218.patch.3366f4944066@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] inshellisense: 0.0.1-rc.16 -> 0.0.1-rc.18
+Date: Thu, 07 Nov 2024 12:24:58 +0000
+Message-ID: <354218.patch.65e3c94b31c5@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/3366f4944066b98b280c2e2e2cc820566fbbedbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/65e3c94b31c57178f81c5b6dc53db5efdf6f4580
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/microsoft/inshellisense/compare/refs/tags/0.0.1-rc.16...0.0.1-rc.18
 ---
- pkgs/tools/text/mdbook-katex/default.nix | 6 +++---
+ pkgs/by-name/in/inshellisense/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/text/mdbook-katex/default.nix b/pkgs/tools/text/mdbook-katex/default.nix
-index 0c2c53825b7e..f87e3491a184 100644
---- a/pkgs/tools/text/mdbook-katex/default.nix
-+++ b/pkgs/tools/text/mdbook-katex/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/by-name/in/inshellisense/package.nix b/pkgs/by-name/in/inshellisense/package.nix
+index 3b2a84ace0c5..115639aba3d3 100644
+--- a/pkgs/by-name/in/inshellisense/package.nix
++++ b/pkgs/by-name/in/inshellisense/package.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-katex";
--  version = "0.9.0";
-+  version = "0.9.1";
+ buildNpmPackage rec {
+   pname = "inshellisense";
+-  version = "0.0.1-rc.16";
++  version = "0.0.1-rc.18";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-OTMPf/ZlUtqKz8Lb0uFOhad33N6SaCIZ86I2ajZ19fU=";
-+    hash = "sha256-F+yNfXBTAg9S6R85bGStumr1OXdWN3o95TxC0qgUeME=";
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-jqLYN251ZvLOjYsSQJmvQ1TupO4jz3Q23aDpKX+Puvs=";
++    hash = "sha256-9cSygGQar2rD3lorehlNmUzd0ZnABNJSJwmoNH3MTmk=";
    };
  
--  cargoHash = "sha256-U8uDcNkEyz7zAqCTthY5SVGshsJRKRaoBLOpBpQ9sho=";
-+  cargoHash = "sha256-01lr6ZS+7MmgKmuP+xEX7j1x2qDofmzeevUqY/UqRUw=";
+-  npmDepsHash = "sha256-rGUyA0RLnNZ6ocmHPXfBLJ6ZmeeTN9w+TJTtfTQQ24M=";
++  npmDepsHash = "sha256-/FSzeHPgVb5OB6mjP5GYAYBdTmk93xyWJI+NH7L61Do=";
  
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ];
- 
+   # Needed for dependency `@homebridge/node-pty-prebuilt-multiarch`
+   # On Darwin systems the build fails with,

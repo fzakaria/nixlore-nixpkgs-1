@@ -1,124 +1,45 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/81] haskell.compiler.ghcHEAD: disable --hyperlinked-source on aarch64
-Date: Thu, 07 Nov 2024 16:49:14 +0000
-Message-ID: <354270.patch.ec3ec6038a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/81] haskellPackages: fix test suites on multiple stream libraries
+Date: Thu, 07 Nov 2024 16:49:15 +0000
+Message-ID: <354270.patch.a3775eb57d53@nixpkgs.nixlore.dev>
 In-Reply-To: <354270@nixpkgs.nixlore.dev>
 References: <354270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270/commits/ec3ec6038a01c6e22637565976ed82e1625fa006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270/commits/a3775eb57d53a3113d226e5266b6f9df4971cfa3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable enableHyperlinkedSource for GHC >= 9.11 to keep GHC under the
-3GB Hydra output limit. Note that we use a patch as opposed to the new
-extraArgs interfaces for the reasons given in the comments added in this
-commit.
 ---
- .../compilers/ghc/common-hadrian.nix          | 21 ++++++++++++-------
- ...isable-hyperlinked-source-extra-args.patch | 13 ++++++++++++
- .../disable-hyperlinked-source-pre-9.8.patch  | 12 +++++++++++
- .../hadrian/disable-hyperlinked-source.patch  | 12 -----------
- 4 files changed, 38 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
- create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
- delete mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
+ .../haskell-modules/configuration-darwin.nix     | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index b062a2d514d4..7bb2135779a4 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -169,10 +169,11 @@
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 1c432ce3c937..bf420a10ab95 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -331,6 +331,22 @@ self: super: ({
+   # Tests fail on macOS https://github.com/mrkkrp/zip/issues/112
+   zip = dontCheck super.zip;
  
-       patches =
-         let
--          # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
-           enableHyperlinkedSource =
--            lib.versionAtLeast version "9.8" ||
--            !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux);
-+            # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
-+            !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux)
-+            # 9.8 and 9.10 don't run into this problem for some reason
-+            || (lib.versionAtLeast version "9.8" && lib.versionOlder version "9.11");
-         in
-         [
-           # Fix docs build with Sphinx >= 7 https://gitlab.haskell.org/ghc/ghc/-/issues/24129
-@@ -207,12 +208,16 @@
-            then ./Cabal-at-least-3.6-paths-fix-cycle-aarch64-darwin.patch
-            else ./Cabal-3.12-paths-fix-cycle-aarch64-darwin.patch)
-         ]
--        # Prevents passing --hyperlinked-source to haddock. This is a custom
--        # workaround as we wait for this to be configurable via userSettings or
--        # similar. https://gitlab.haskell.org/ghc/ghc/-/issues/23625
-+        # Prevents passing --hyperlinked-source to haddock. Note that this can
-+        # be configured via a user defined flavour now. Unfortunately, it is
-+        # impossible to import an existing flavour in UserSettings, so patching
-+        # the defaults is actually simpler and less maintenance intensive
-+        # compared to keeping an entire flavour definition in sync with upstream
-+        # manually. See also https://gitlab.haskell.org/ghc/ghc/-/issues/23625
-         ++ lib.optionals (!enableHyperlinkedSource) [
--          # TODO(@sternenseemann): Doesn't apply for GHC >= 9.8
--          ../../tools/haskell/hadrian/disable-hyperlinked-source.patch
-+          (if lib.versionOlder version "9.8"
-+           then ../../tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
-+           else ../../tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch)
-         ]
-         # Incorrect bounds on Cabal in hadrian
-         # https://gitlab.haskell.org/ghc/ghc/-/issues/24100
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
-new file mode 100644
-index 000000000000..dbbf126a4425
---- /dev/null
-+++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
-@@ -0,0 +1,13 @@
-+diff --git a/hadrian/src/Settings/Default.hs b/hadrian/src/Settings/Default.hs
-+index 0b743788ec..a7ff841609 100644
-+--- a/hadrian/src/Settings/Default.hs
-++++ b/hadrian/src/Settings/Default.hs
-+@@ -249,7 +249,7 @@ defaultExtraArgs =
-+ 
-+ defaultHaddockExtraArgs :: Args
-+ defaultHaddockExtraArgs = builder (Haddock BuildPackage) ?
-+-  mconcat [ arg "--hyperlinked-source", arg "--hoogle", arg "--quickjump" ]
-++  mconcat [ arg "--hoogle", arg "--quickjump" ]
-+ 
-+ 
-+ -- | Default source arguments, e.g. optimisation settings.
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
-new file mode 100644
-index 000000000000..103871bb65e1
---- /dev/null
-+++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
-@@ -0,0 +1,12 @@
-+diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
-+index 902b2f85e2..429a441c3b 100644
-+--- a/hadrian/src/Settings/Builders/Haddock.hs
-++++ b/hadrian/src/Settings/Builders/Haddock.hs
-+@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
-+             , arg $ "--odir=" ++ takeDirectory output
-+             , arg $ "--dump-interface=" ++ output
-+             , arg "--html"
-+-            , arg "--hyperlinked-source"
-+             , arg "--hoogle"
-+             , arg "--quickjump"
-+             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-deleted file mode 100644
-index 103871bb65e1..000000000000
---- a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
--index 902b2f85e2..429a441c3b 100644
----- a/hadrian/src/Settings/Builders/Haddock.hs
--+++ b/hadrian/src/Settings/Builders/Haddock.hs
--@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
--             , arg $ "--odir=" ++ takeDirectory output
--             , arg $ "--dump-interface=" ++ output
--             , arg "--html"
---            , arg "--hyperlinked-source"
--             , arg "--hoogle"
--             , arg "--quickjump"
--             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version
++  http-streams = super.http-streams.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
++  io-streams = super.io-streams.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
++  io-streams-haproxy = super.io-streams-haproxy.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
++  openssl-streams = super.openssl-streams.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
+   snap = super.snap.overrideAttrs (drv: {
+     __darwinAllowLocalNetworking = true;
+   });

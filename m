@@ -1,39 +1,32 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "phrmendes" <phrmendes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npm-lockfile-fix: 0.1.0 -> 0.1.1
-Date: Thu, 07 Nov 2024 16:36:56 +0000
-Message-ID: <354262.patch.e5cc451d6f84@nixpkgs.nixlore.dev>
-In-Reply-To: <354262@nixpkgs.nixlore.dev>
-References: <354262@nixpkgs.nixlore.dev>
+Subject: Package request: one-small-step-for-vimkind
+Date: Thu, 07 Nov 2024 16:41:36 +0000
+Message-ID: <354263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354262/commits/e5cc451d6f84f35ecaa60457b70ff77c4218e0d4
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354263
+X-GitHub-Login: phrmendes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/by-name/np/npm-lockfile-fix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/np/npm-lockfile-fix/package.nix b/pkgs/by-name/np/npm-lockfile-fix/package.nix
-index 69c5d40756b7..db886f6821e3 100644
---- a/pkgs/by-name/np/npm-lockfile-fix/package.nix
-+++ b/pkgs/by-name/np/npm-lockfile-fix/package.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "npm-lockfile-fix";
--  version = "0.1.0";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "jeslie0";
-     repo = "npm-lockfile-fix";
-     rev = "v${version}";
--    hash = "sha256-0EGPCPmCf6bxbso3aHCeJ1XBOpYp3jtMXv8LGdwrsbs=";
-+    hash = "sha256-P93OowrVkkOfX5XKsRsg0c4dZLVn2ZOonJazPmHdD7g=";
-   };
- 
-   propagatedBuildInputs = [
+`one-small-step-for-vimkind` a.k.a. `osv` is an **adapter** for the Neovim lua language. See the [DAP protocol](https://microsoft.github.io/debug-adapter-protocol/overview) to know more about adapters. It allows you to debug any lua code running in a Neovim instance.
+
+**Metadata**
+
+* homepage URL: https://github.com/jbyuki/one-small-step-for-vimkind
+* source URL: https://github.com/jbyuki/one-small-step-for-vimkind
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354263

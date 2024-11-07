@@ -1,40 +1,55 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python312Packages.gremlinpython: 3.7.1 -> 3.7.3
-Date: Thu, 07 Nov 2024 12:24:16 +0000
-Message-ID: <354218.patch.e46ecf6f6bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] .github/labeler.yml: remove darwin and bsd
+Date: Thu, 07 Nov 2024 12:24:17 +0000
+Message-ID: <354218.patch.4583d42d44b4@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/e46ecf6f6bbbf8b62c75090091e04edf9acffc3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/4583d42d44b4f45fe540be426acbfd483766a6ca
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gremlinpython/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/labeler.yml | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
-index f6539af40f5f..78b823296725 100644
---- a/pkgs/development/python-modules/gremlinpython/default.nix
-+++ b/pkgs/development/python-modules/gremlinpython/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 77ed9da6df72..1d8e612d4ed3 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -1,3 +1,4 @@
++# NOTE: bsd, darwin and cross-compilation labels are handled by ofborg
+ "6.topic: agda":
+   - any:
+     - changed-files:
+@@ -8,12 +9,6 @@
+         - pkgs/development/libraries/agda/**/*
+         - pkgs/top-level/agda-packages.nix
  
- buildPythonPackage rec {
-   pname = "gremlinpython";
--  version = "3.7.1";
-+  version = "3.7.3";
-   format = "setuptools";
+-"6.topic: bsd":
+-  - any:
+-    - changed-files:
+-      - any-glob-to-any-file:
+-        - pkgs/os-specific/bsd/**/*
+-
+ "6.topic: cinnamon":
+   - any:
+     - changed-files:
+@@ -55,14 +50,6 @@
+         - pkgs/development/cuda-modules/**/*
+         - pkgs/top-level/cuda-packages.nix
  
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "apache";
-     repo = "tinkerpop";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2viZXksHNFynOm6+1Vo2a8xrXl4pQcAxAVgehp5y6us=";
-+    hash = "sha256-Yc0l3kE+6dM9v4QUZPFpm/yjDCrqVO35Vy5srEjAExE=";
-   };
- 
-   sourceRoot = "${src.name}/gremlin-python/src/main/python";
+-"6.topic: darwin":
+-  - any:
+-    - changed-files:
+-      - any-glob-to-any-file:
+-        - pkgs/os-specific/darwin/**/*
+-        - pkgs/top-level/darwin-aliases.nix
+-        - pkgs/top-level/darwin-packages.nix
+-
+ "6.topic: deepin":
+   - any:
+     - changed-files:

@@ -1,75 +1,50 @@
-From: "Bart van der Braak" <bart@vanderbraak.nl>
+From: "schrobingus" <schrobingus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linuxPackages.yt6801: remove unused components
-Date: Thu, 07 Nov 2024 23:01:42 +0000
-Message-ID: <354347.patch.40612787613f@nixpkgs.nixlore.dev>
-In-Reply-To: <354347@nixpkgs.nixlore.dev>
-References: <354347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] macmon: init at v0.3.3
+Date: Thu, 07 Nov 2024 23:08:58 +0000
+Message-ID: <354348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354347/commits/40612787613fff876d530fb17e7fd336e7c9897f
-X-GitHub-Login: bartvdbraak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354348
+X-GitHub-Login: schrobingus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes some unused inputs, dependencies,
-variables and simplifies install phase.
----
- pkgs/os-specific/linux/yt6801/default.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/yt6801/default.nix b/pkgs/os-specific/linux/yt6801/default.nix
-index 600bb4bdd4bb..8c040ac77c86 100644
---- a/pkgs/os-specific/linux/yt6801/default.nix
-+++ b/pkgs/os-specific/linux/yt6801/default.nix
-@@ -3,24 +3,21 @@
-   stdenv,
-   lib,
-   fetchzip,
--  bc,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "yt6801";
-   version = "1.0.29";
- 
-   src = fetchzip {
-     url = "https://www.motor-comm.com/Public/Uploads/uploadfile/files/20240812/yt6801-linux-driver-1.0.29.zip";
-     sha256 = "sha256-oz6CeOUN6QWKXxe3WUZljhGDTFArsknjzBuQ4IchGeU=";
-+    stripRoot = false;
-   };
- 
--  hardeningDisable = [
--    "pic"
--    "format"
--  ];
--  KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
--  nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  preConfigure = "cd src";
- 
-   configurePhase = "true";
- 
-@@ -29,10 +26,7 @@ stdenv.mkDerivation rec {
-   makeFlags =
-     [
-       "ARCH=${stdenv.hostPlatform.linuxArch}"
--      "KSRC_BASE=${KERNELDIR}"
--      "KSRC=${KERNELDIR}/build"
--      "KDST=kernel/drivers/net/ethernet/motorcomm"
--      "INSTALL_MOD_PATH=${placeholder "out"}"
-+      "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-     ]
-     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-       "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-@@ -40,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/motorcomm
--    find . -name "*.ko" -exec cp {} $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/motorcomm/ \;
-+    cp src/yt6801.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/ethernet/motorcomm/
-   '';
- 
-   enableParallelBuilding = true;
+Macmon is a sudoless performance monitor for Apple Silicon chips, built using Rust for macOS.
+
+https://github.com/vladkens/macmon
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354348
+base-commit: 77b0250bfcbd679b79b5ab4614003bfb4efedd8b

@@ -1,43 +1,22 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] OWNERS: Add fabianhjr to hardened kernel
-Date: Thu, 07 Nov 2024 08:42:39 +0000
-Message-ID: <354173.patch.69bb146aa9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <354173@nixpkgs.nixlore.dev>
-References: <354173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
+Date: Thu, 07 Nov 2024 08:47:19 +0000
+Message-ID: <354063.rc1832276133@nixpkgs.nixlore.dev>
+In-Reply-To: <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
+References: <354063@nixpkgs.nixlore.dev> <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354173/commits/69bb146aa9cc8fa05efa7441f7f68de1836ab7f7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#discussion_r1832276133
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Widen the scope under pkgs
-- Align like other parts of OWNERS file
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -215,6 +218,7 @@ rustPlatform.buildRustPackage rec {
+>    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+>      patchelf --add-rpath ${gpu-lib}/lib $out/libexec/*
+>      patchelf --add-rpath ${wayland}/lib $out/libexec/*
+> +    wrapProgram $out/libexec/zed-editor --prefix PATH : ${lib.makeBinPath [ nodejs_23 ]}
 
-(cherry picked from commit fddcebd4264c1c10fd0908f3f617e428f65653a0)
----
- ci/OWNERS | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/ci/OWNERS b/ci/OWNERS
-index b90b8b7699b3..c732b9d91c70 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -206,11 +206,11 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /nixos/tests/postgresql.nix @thoughtpolice
- 
- # Hardened profile & related modules
--/nixos/modules/profiles/hardened.nix @joachifm
--/nixos/modules/security/lock-kernel-modules.nix @joachifm
--/nixos/modules/security/misc.nix @joachifm
--/nixos/tests/hardened.nix @joachifm
--/pkgs/os-specific/linux/kernel/hardened/config.nix @joachifm
-+/nixos/modules/profiles/hardened.nix                       @joachifm
-+/nixos/modules/security/lock-kernel-modules.nix            @joachifm
-+/nixos/modules/security/misc.nix                           @joachifm
-+/nixos/tests/hardened.nix                                  @joachifm
-+/pkgs/os-specific/linux/kernel/hardened/        @fabianhjr @joachifm
- 
- # Home Automation
- /nixos/modules/services/home-automation/home-assistant.nix @mweinelt
+this should be --suffix, so that local stuff is picked up over what Nix specifies.

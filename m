@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cantata: pin to ffmpeg_6; move to by-name; mark darwin as badPlatform
-Date: Thu, 07 Nov 2024 01:50:33 +0000
-Message-ID: <353982.r2419781458@nixpkgs.nixlore.dev>
-In-Reply-To: <353982@nixpkgs.nixlore.dev>
-References: <353982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemurs: fix build error caused by rust-lang/rust/issues/115010
+Date: Thu, 07 Nov 2024 01:52:03 +0000
+Message-ID: <353820.r2419782594@nixpkgs.nixlore.dev>
+In-Reply-To: <353820@nixpkgs.nixlore.dev>
+References: <353820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353982#pullrequestreview-2419781458
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353820#pullrequestreview-2419782594
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM thanks, will merge after CI passes
+LGTM
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Reviewed-by: JeremiahSecrist <JeremiahSecrist@users.noreply.github.com>

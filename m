@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cargo-gra: init at 0.6.0; karlender: 0.9.2 -> 0.10.4, refactor
-Date: Thu, 07 Nov 2024 00:48:11 +0000
-Message-ID: <353793.merged.1730940491@nixpkgs.nixlore.dev>
-In-Reply-To: <353793@nixpkgs.nixlore.dev>
-References: <353793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] element-desktop: 1.11.82 -> 1.11.84
+Date: Thu, 07 Nov 2024 00:48:19 +0000
+Message-ID: <354053.r2419723073@nixpkgs.nixlore.dev>
+In-Reply-To: <354053@nixpkgs.nixlore.dev>
+References: <354053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353793
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354053#pullrequestreview-2419723073
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af0422bf3ec4234cf4f8365cb8acfa98b6a9c824.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

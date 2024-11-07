@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanjuuni: fix build with FFmpeg 7
-Date: Thu, 07 Nov 2024 01:12:31 +0000
-Message-ID: <354089.c2461118459@nixpkgs.nixlore.dev>
-In-Reply-To: <354089@nixpkgs.nixlore.dev>
-References: <354089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antiprism: 0.30 -> 0.32
+Date: Thu, 07 Nov 2024 01:12:48 +0000
+Message-ID: <354091.merged.1730941968@nixpkgs.nixlore.dev>
+In-Reply-To: <354091@nixpkgs.nixlore.dev>
+References: <354091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354089#issuecomment-2461118459
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354091
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that was my plan :) marked it as a draft until I had a moment to amend this PR to do so.
+Merged into master as ff95239d72b7f8883732e41290b579efda6b4fc3.

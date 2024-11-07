@@ -1,36 +1,19 @@
 From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] protonvpn-gui: 4.6.0 -> 4.7.3
-Date: Thu, 07 Nov 2024 21:52:39 +0000
-Message-ID: <354170.c2463302182@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 21:55:39 +0000
+Message-ID: <354170.r2422238273@nixpkgs.nixlore.dev>
 In-Reply-To: <354170@nixpkgs.nixlore.dev>
 References: <354170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354170#issuecomment-2463302182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354170#pullrequestreview-2422238273
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM 👍🏻 Did a quick test connecting to different countries via wireguard without issues
 
-Command: `nixpkgs-review pr 354170`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- proton-vpn-local-agent
-- protonvpn-gui
-- protonvpn-gui.dist
-- python311Packages.proton-vpn-api-core
-- python311Packages.proton-vpn-api-core.dist
-- python311Packages.proton-vpn-network-manager
-- python311Packages.proton-vpn-network-manager.dist
-- python312Packages.proton-vpn-api-core
-- python312Packages.proton-vpn-api-core.dist
-- python312Packages.proton-vpn-network-manager
-- python312Packages.proton-vpn-network-manager.dist
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] pkgs/by-name/[ab].+: migrate to new apple sdk
-Date: Thu, 07 Nov 2024 02:29:08 +0000
-Message-ID: <354097.c2461187943@nixpkgs.nixlore.dev>
-In-Reply-To: <354097@nixpkgs.nixlore.dev>
-References: <354097@nixpkgs.nixlore.dev>
+Subject: Re: python3: _decimal extension module gets removed on darwin
+Date: Thu, 07 Nov 2024 02:30:06 +0000
+Message-ID: <354088.c2461188843@nixpkgs.nixlore.dev>
+In-Reply-To: <354088@nixpkgs.nixlore.dev>
+References: <354088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354097#issuecomment-2461187943
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354088#issuecomment-2461188843
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy That should be everything
+> is there something funky with the libmpdec package’s install name?
+
+Yes:
+
+```
+Load command 3                                                                  
+          cmd LC_ID_DYLIB                                                       
+      cmdsize 48                                                                
+         name @rpath/libmpdec.4.dylib (offset 24)                               
+   time stamp 1 Thu Jan  1 01:00:01 1970                                        
+      current version 4.0.0                                                     
+compatibility version 4.0.0
+```

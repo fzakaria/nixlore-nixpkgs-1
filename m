@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Virtualbox: 7.0.22 -> 7.1.4 (Qt6 support)
-Date: Thu, 07 Nov 2024 10:12:55 +0000
-Message-ID: <353857.c2461832546@nixpkgs.nixlore.dev>
-In-Reply-To: <353857@nixpkgs.nixlore.dev>
-References: <353857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpx: 1.14.1 -> 1.15.0
+Date: Thu, 07 Nov 2024 10:17:09 +0000
+Message-ID: <353589.merged.1730974629@nixpkgs.nixlore.dev>
+In-Reply-To: <353589@nixpkgs.nixlore.dev>
+References: <353589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353857#issuecomment-2461832546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353589
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blitz fyi
+Merged into staging as dfa1d819c7c22d11a74dcbd698dc24f47710658f.

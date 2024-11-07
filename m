@@ -1,143 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Lagoja" <Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.docling-parse: init at 2.0.2
-Date: Wed, 06 Nov 2024 23:48:28 +0000
-Message-ID: <353183.c2461026075@nixpkgs.nixlore.dev>
-In-Reply-To: <353183@nixpkgs.nixlore.dev>
-References: <353183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.13.4 -> 0.13.6
+Date: Thu, 07 Nov 2024 01:07:38 +0000
+Message-ID: <353171.c2461113401@nixpkgs.nixlore.dev>
+In-Reply-To: <353171@nixpkgs.nixlore.dev>
+References: <353171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353183#issuecomment-2461026075
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353171#issuecomment-2461113401
+X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Result of `nixpkgs-review pr 353171` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  1 package built:
 
-Command: `nixpkgs-review pr 353183`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 25 packages built:
-
-- loguru
-- python311Packages.deepsearch-toolkit
-- python311Packages.deepsearch-toolkit.dist
-- python311Packages.docling-core
-- python311Packages.docling-core.dist
-- python311Packages.docling-ibm-models
-- python311Packages.docling-ibm-models.dist
-- python311Packages.marko
-- python311Packages.marko.dist
-- python311Packages.mean-average-precision
-- python311Packages.mean-average-precision.dist
-- python311Packages.objprint
-- python311Packages.objprint.dist
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.marko
-- python312Packages.marko.dist
-- python312Packages.mean-average-precision
-- python312Packages.mean-average-precision.dist
-- python312Packages.objprint
-- python312Packages.objprint.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 25 packages built:
-
-- loguru
-- python311Packages.deepsearch-toolkit
-- python311Packages.deepsearch-toolkit.dist
-- python311Packages.docling-core
-- python311Packages.docling-core.dist
-- python311Packages.docling-ibm-models
-- python311Packages.docling-ibm-models.dist
-- python311Packages.marko
-- python311Packages.marko.dist
-- python311Packages.mean-average-precision
-- python311Packages.mean-average-precision.dist
-- python311Packages.objprint
-- python311Packages.objprint.dist
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.marko
-- python312Packages.marko.dist
-- python312Packages.mean-average-precision
-- python312Packages.mean-average-precision.dist
-- python312Packages.objprint
-- python312Packages.objprint.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 25 packages built:
-
-- loguru
-- python311Packages.deepsearch-toolkit
-- python311Packages.deepsearch-toolkit.dist
-- python311Packages.docling-core
-- python311Packages.docling-core.dist
-- python311Packages.docling-ibm-models
-- python311Packages.docling-ibm-models.dist
-- python311Packages.marko
-- python311Packages.marko.dist
-- python311Packages.mean-average-precision
-- python311Packages.mean-average-precision.dist
-- python311Packages.objprint
-- python311Packages.objprint.dist
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.marko
-- python312Packages.marko.dist
-- python312Packages.mean-average-precision
-- python312Packages.mean-average-precision.dist
-- python312Packages.objprint
-- python312Packages.objprint.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 25 packages built:
-
-- loguru
-- python311Packages.deepsearch-toolkit
-- python311Packages.deepsearch-toolkit.dist
-- python311Packages.docling-core
-- python311Packages.docling-core.dist
-- python311Packages.docling-ibm-models
-- python311Packages.docling-ibm-models.dist
-- python311Packages.marko
-- python311Packages.marko.dist
-- python311Packages.mean-average-precision
-- python311Packages.mean-average-precision.dist
-- python311Packages.objprint
-- python311Packages.objprint.dist
-- python312Packages.deepsearch-toolkit
-- python312Packages.deepsearch-toolkit.dist
-- python312Packages.docling-core
-- python312Packages.docling-core.dist
-- python312Packages.docling-ibm-models
-- python312Packages.docling-ibm-models.dist
-- python312Packages.marko
-- python312Packages.marko.dist
-- python312Packages.mean-average-precision
-- python312Packages.mean-average-precision.dist
-- python312Packages.objprint
-- python312Packages.objprint.dist
+- devbox

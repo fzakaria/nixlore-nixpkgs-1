@@ -1,47 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] gh-poi: 0.10.1 -> 0.11.0
-Date: Thu, 07 Nov 2024 12:24:42 +0000
-Message-ID: <354218.patch.105710a06fec@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] lua-language-server: 3.11.1 -> 3.12.0
+Date: Thu, 07 Nov 2024 12:24:43 +0000
+Message-ID: <354218.patch.02a78a90a5bd@nixpkgs.nixlore.dev>
 In-Reply-To: <354218@nixpkgs.nixlore.dev>
 References: <354218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/105710a06fecf7d66877bcda594a8a1db95da3a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354218/commits/02a78a90a5bd596e7b642ea52b1069e6aac04a81
 X-GitHub-Login: yadokani389
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/gh-poi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/language-servers/lua-language-server/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gh/gh-poi/package.nix b/pkgs/by-name/gh/gh-poi/package.nix
-index b1a72b88516b..f2fa0e9f5157 100644
---- a/pkgs/by-name/gh/gh-poi/package.nix
-+++ b/pkgs/by-name/gh/gh-poi/package.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/language-servers/lua-language-server/default.nix b/pkgs/development/tools/language-servers/lua-language-server/default.nix
+index f3b40cfae31f..be9894aaff76 100644
+--- a/pkgs/development/tools/language-servers/lua-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/lua-language-server/default.nix
+@@ -12,13 +12,13 @@
  
- buildGoModule rec {
-   pname = "gh-poi";
--  version = "0.10.1";
-+  version = "0.11.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lua-language-server";
+-  version = "3.11.1";
++  version = "3.12.0";
  
    src = fetchFromGitHub {
-     owner = "seachicken";
-     repo = "gh-poi";
-     rev = "v${version}";
--    hash = "sha256-ZQkXXaa4n88bJdgP2FSXtgBrUi39teO98SzZq+I5doM=";
-+    hash = "sha256-xLeIqTGwizvBmOgwisqoCrFY4KdWoWrA0YYgPWtQT/M=";
+     owner = "luals";
+     repo = "lua-language-server";
+     rev = finalAttrs.version;
+-    hash = "sha256-ZYaiSBSnO9lPb/5pYa0OiL0KParuMb4/jIBtE3S/Ruo=";
++    hash = "sha256-wyQ4oXGemoT5QVZughFKd386RjzlW4ArtQL0ofMnhpU=";
+     fetchSubmodules = true;
    };
  
-   ldflags = [ "-s" "-w" ];
-@@ -19,7 +19,7 @@ buildGoModule rec {
-   vendorHash = "sha256-D/YZLwwGJWCekq9mpfCECzJyJ/xSlg7fC6leJh+e8i0=";
- 
-   # Skip checks because some of test suites require fixture.
--  # See: https://github.com/seachicken/gh-poi/blob/v0.10.1/.github/workflows/contract-test.yml#L28-L29
-+  # See: https://github.com/seachicken/gh-poi/blob/v0.11.0/.github/workflows/contract-test.yml#L28-L29
-   doCheck = false;
- 
-   meta = with lib; {

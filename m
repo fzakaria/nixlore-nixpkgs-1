@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] guymager: init at 0.8.13
-Date: Thu, 07 Nov 2024 14:45:28 +0000
-Message-ID: <278529.rc1832806347@nixpkgs.nixlore.dev>
-In-Reply-To: <278529.patch.bceebe8702d0@nixpkgs.nixlore.dev>
-References: <278529@nixpkgs.nixlore.dev> <278529.patch.bceebe8702d0@nixpkgs.nixlore.dev>
+Date: Thu, 07 Nov 2024 20:06:24 +0000
+Message-ID: <278529.rc1833302911@nixpkgs.nixlore.dev>
+In-Reply-To: <278529.rc1832806347@nixpkgs.nixlore.dev>
+References: <278529@nixpkgs.nixlore.dev> <278529.rc1832806347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1832806347
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1833302911
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = lib.platforms.unix;
 > +    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
 
-```suggestion
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-```
-Why not build from source?
-https://sourceforge.net/p/guymager/code/HEAD/tree/tags/guymager-0.8.13/
+Because the date of latest commit corresponds to the date of the latest stable release. So I guess they are the same.

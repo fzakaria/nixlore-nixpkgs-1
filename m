@@ -1,87 +1,48 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] unison: nixfmt
-Date: Thu, 07 Nov 2024 02:19:28 +0000
-Message-ID: <354120.patch.f9fdde592d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <354120@nixpkgs.nixlore.dev>
-References: <354120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metadata: Update ffmpeg-next dependency
+Date: Thu, 07 Nov 2024 02:27:15 +0000
+Message-ID: <354121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354120/commits/f9fdde592d1dcea1b3b6deb16fe92d8c2f36a90a
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354121
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unison/package.nix | 46 ++++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+See https://github.com/zmwangx/metadata/pull/11
 
-diff --git a/pkgs/by-name/un/unison/package.nix b/pkgs/by-name/un/unison/package.nix
-index 5ef00224f5c8..75ff3c4e2f51 100644
---- a/pkgs/by-name/un/unison/package.nix
-+++ b/pkgs/by-name/un/unison/package.nix
-@@ -1,12 +1,13 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, ocamlPackages
--, copyDesktopItems
--, makeDesktopItem
--, wrapGAppsHook3
--, gsettings-desktop-schemas
--, enableX11 ? !stdenv.hostPlatform.isDarwin
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ocamlPackages,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  wrapGAppsHook3,
-+  gsettings-desktop-schemas,
-+  enableX11 ? !stdenv.hostPlatform.isDarwin,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -22,12 +23,23 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib ]
--    ++ lib.optionals enableX11 [ copyDesktopItems wrapGAppsHook3 ];
--  buildInputs = lib.optionals enableX11 [ gsettings-desktop-schemas ocamlPackages.lablgtk3 ];
-+  nativeBuildInputs =
-+    [
-+      ocamlPackages.ocaml
-+      ocamlPackages.findlib
-+    ]
-+    ++ lib.optionals enableX11 [
-+      copyDesktopItems
-+      wrapGAppsHook3
-+    ];
-+  buildInputs = lib.optionals enableX11 [
-+    gsettings-desktop-schemas
-+    ocamlPackages.lablgtk3
-+  ];
- 
--  makeFlags = [ "PREFIX=$(out)" ]
--    ++ lib.optionals (!ocamlPackages.ocaml.nativeCompilers) [ "NATIVE=false" ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+  ] ++ lib.optionals (!ocamlPackages.ocaml.nativeCompilers) [ "NATIVE=false" ];
- 
-   postInstall = lib.optionalString enableX11 ''
-     install -D $src/icons/U.svg $out/share/icons/hicolor/scalable/apps/unison.svg
-@@ -42,7 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
-     genericName = "File synchronization tool";
-     exec = "unison-gui";
-     icon = "unison";
--    categories = [ "Utility" "FileTools" "GTK" ];
-+    categories = [
-+      "Utility"
-+      "FileTools"
-+      "GTK"
-+    ];
-     startupNotify = true;
-     startupWMClass = "Unison";
-   });
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - Note: nix-env took 15 GB of RAM, causing thrashing and reduced performance. I have 8 GB of RAM and ~12 GB of zram, and I am not willing to upgrade my system's RAM.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354121
+base-commit: b46372651a478358d47c496d5d7561a7b6be17fb

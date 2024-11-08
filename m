@@ -1,87 +1,48 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "deeengan" <deeengan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "python3Packages.biopython: 1.83 -> 1.84"
-Date: Fri, 08 Nov 2024 09:32:39 +0000
-Message-ID: <354437.patch.95aa3d12c670@nixpkgs.nixlore.dev>
-In-Reply-To: <354437@nixpkgs.nixlore.dev>
-References: <354437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add deeengan
+Date: Fri, 08 Nov 2024 09:37:55 +0000
+Message-ID: <354438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354437/commits/95aa3d12c670528f16d01262cad53a2c199c8814
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354438
+X-GitHub-Login: deeengan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a30bd9c1992ddce61e9ecb4add359011fd30f669.
----
- .../biopython/close_parser_on_time.patch       | 18 ++++++++++++++++++
- .../python-modules/biopython/default.nix       | 18 +++++++++++-------
- 2 files changed, 29 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/python-modules/biopython/close_parser_on_time.patch
+## Things done
 
-diff --git a/pkgs/development/python-modules/biopython/close_parser_on_time.patch b/pkgs/development/python-modules/biopython/close_parser_on_time.patch
-new file mode 100644
-index 000000000000..05d22e22ed9e
---- /dev/null
-+++ b/pkgs/development/python-modules/biopython/close_parser_on_time.patch
-@@ -0,0 +1,18 @@
-+diff --git a/Bio/SeqIO/SeqXmlIO.py b/Bio/SeqIO/SeqXmlIO.py
-+index 8fe75ebb728..6758317d05f 100644
-+--- a/Bio/SeqIO/SeqXmlIO.py
-++++ b/Bio/SeqIO/SeqXmlIO.py
-+@@ -498,11 +498,12 @@ def iterate(self, handle):
-+             if not text:
-+                 break
-+             parser.feed(text)
-++        # Closing the parser ensures that all XML data fed into it are processed
-++        parser.close()
-+         # We have reached the end of the XML file;
-+         # send out the remaining records
-+         yield from records
-+         records.clear()
-+-        parser.close()
-+ 
-+ 
-+ class SeqXmlWriter(SequenceWriter):
-diff --git a/pkgs/development/python-modules/biopython/default.nix b/pkgs/development/python-modules/biopython/default.nix
-index 900c3f019f28..051f66845dec 100644
---- a/pkgs/development/python-modules/biopython/default.nix
-+++ b/pkgs/development/python-modules/biopython/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchPypi,
-   pythonOlder,
-   setuptools,
-   numpy,
-@@ -9,18 +9,22 @@
- 
- buildPythonPackage rec {
-   pname = "biopython";
--  version = "1.84";
-+  version = "1.83";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
--  src = fetchFromGitHub {
--    owner = "biopython";
--    repo = "biopython";
--    rev = "refs/tags/biopython-${lib.replaceChars [ "." ] [ "" ] version}";
--    hash = "sha256-zXUB/AkWc/cY9M02WheSvXjT/nwM+lGXfXgCcWfu0G4=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-eOa/t43mMDQDev01/nfLbgqeW2Jwa+z3in2SKxbtg/c=";
-   };
- 
-+  patches = [
-+    # cherry-picked from https://github.com/biopython/biopython/commit/3f9bda7ef44f533dadbaa0de29ac21929bc0b2f1
-+    # fixes SeqXMLIO parser to process all data. remove on next update
-+    ./close_parser_on_time.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [ numpy ];
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+am wondering if i can be added for:
+
+https://github.com/NixOS/nixpkgs/pull/348730
+
+to maintain babelstone han.
+
+thank you.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354438
+base-commit: cd3adea1884501fc546a9783cff136a5087876a7

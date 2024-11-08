@@ -1,34 +1,33 @@
-From: "K900" <me@0upti.me>
+From: "ellyxir" <ellyxir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libreoffice: disable tests on Qt5
-Date: Fri, 08 Nov 2024 11:08:51 +0000
-Message-ID: <354456.patch.3fe7c149cbbb@nixpkgs.nixlore.dev>
-In-Reply-To: <354456@nixpkgs.nixlore.dev>
-References: <354456@nixpkgs.nixlore.dev>
+Subject: Package request: altirra
+Date: Fri, 08 Nov 2024 11:09:51 +0000
+Message-ID: <354457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354456/commits/3fe7c149cbbb23a04eb67362ed67e1c5737d762b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354457
+X-GitHub-Login: ellyxir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's breaking a lot and is not going to exist for long after 24.11 anyway.
----
- pkgs/applications/office/libreoffice/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 2a72a5060300..e9a97025455c 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -548,7 +548,9 @@ in stdenv.mkDerivation (finalAttrs: {
- 
-   buildTargets = [ "build-nocheck" ];
- 
--  doCheck = true;
-+  # Disable tests for the Qt5 build, as they seem even more flaky
-+  # than usual, and we will drop the Qt5 build after 24.11 anyway.
-+  doCheck = !(kdeIntegration && qtMajor == "5");
- 
-   preCheck = ''
-     export HOME=$(pwd)
+altirra is an 8-bit Atari computer emulator
+
+**Metadata**
+
+* homepage URL: https://www.virtualdub.org/altirra.html
+* source URL: on homepage, but arch made a copy here: https://aur.archlinux.org/altirra.git
+* license: GNU General Public License (GPL), version 2
+* platforms: wine
+* see arch package for more info: https://aur.archlinux.org/packages/altirra
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354457

@@ -1,58 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.pyvesync: 3.4.0 -> 3.4.1
-Date: Fri, 08 Nov 2024 22:41:14 +0000
-Message-ID: <354622.patch.31efdee164b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.todoist-api-python: 2.1.7 -> 3.2.1
+Date: Fri, 08 Nov 2024 22:41:15 +0000
+Message-ID: <354622.patch.69c93a6b02d5@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/31efdee164b04e4dff9f5b86761fcc61067a5524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/69c93a6b02d5c913b59ee6ca72eb267982ee0a68
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/webdjoe/pyvesync/compare/3.4.0...3.4.1
+Diff: https://github.com/Doist/todoist-api-python/compare/v2.1.7...v3.2.1
 
-Changelog: https://github.com/webdjoe/pyvesync/releases/tag/3.4.1
+Changelog: https://github.com/Doist/todoist-api-python/blob/v3.2.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyvesync/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../todoist-api-python/default.nix            | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index 0639287faf79..da98cf71ea0d 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/development/python-modules/todoist-api-python/default.nix b/pkgs/development/python-modules/todoist-api-python/default.nix
+index c832320646c8..3946537df1cf 100644
+--- a/pkgs/development/python-modules/todoist-api-python/default.nix
++++ b/pkgs/development/python-modules/todoist-api-python/default.nix
+@@ -1,8 +1,10 @@
+ {
+   lib,
++  annotated-types,
+   buildPythonPackage,
++  dataclass-wizard,
    fetchFromGitHub,
-   mashumaro,
+-  poetry-core,
++  hatchling,
+   pytest-asyncio,
    pytestCheckHook,
-+  python-dateutil,
-   pyyaml,
-   requests,
-   setuptools,
-@@ -12,14 +13,14 @@
+   pythonOlder,
+@@ -12,21 +14,23 @@
  
  buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "3.4.0";
-+  version = "3.4.1";
+   pname = "todoist-api-python";
+-  version = "2.1.7";
++  version = "3.2.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.11";
+-
    src = fetchFromGitHub {
-     owner = "webdjoe";
-     repo = "pyvesync";
-     tag = version;
--    hash = "sha256-G1Ov8xXIVkklxfLqhHiYbRgHEsjTQhG7k1V6Amtc+w4=";
-+    hash = "sha256-fruuFt7Zb5ZDX8MmEXB4rypuYON3UG50mExnMpMQct4=";
+     owner = "Doist";
+     repo = "todoist-api-python";
+     tag = "v${version}";
+-    hash = "sha256-qOb9qAwjQ0MqR+mdNEkt7W8SiBhZ8gRf01TsHDkLPS4=";
++    hash = "sha256-udYFWTrWW2G6JBKQUkiqKpyBz1D4dwq7Pix6bzuWnDY=";
    };
  
-   build-system = [ setuptools ];
-@@ -27,6 +28,7 @@ buildPythonPackage rec {
-   dependencies = [
-     aiohttp
-     mashumaro
-+    python-dateutil
-   ]
-   ++ mashumaro.optional-dependencies.orjson;
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
  
+-  dependencies = [ requests ];
++  dependencies = [
++    annotated-types
++    dataclass-wizard
++    requests
++  ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
+@@ -39,8 +43,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for the Todoist REST API";
+     homepage = "https://github.com/Doist/todoist-api-python";
+-    changelog = "https://github.com/Doist/todoist-api-python/blob/v${version}/CHANGELOG.md";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/Doist/todoist-api-python/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }

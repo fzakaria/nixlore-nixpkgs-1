@@ -1,47 +1,124 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghcHEAD: disable --hyperlinked-source on aarch64
-Date: Fri, 08 Nov 2024 14:36:46 +0000
-Message-ID: <354502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghcHEAD: disable --hyperlinked-source on aarch64
+Date: Fri, 08 Nov 2024 14:36:47 +0000
+Message-ID: <354502.patch.9e57b4ef3d76@nixpkgs.nixlore.dev>
+In-Reply-To: <354502@nixpkgs.nixlore.dev>
+References: <354502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354502/commits/9e57b4ef3d76ab5dcd39bcd009f6584fef396709
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable enableHyperlinkedSource for GHC >= 9.11 to keep GHC under the 3GB Hydra output limit. Note that we use a patch as opposed to the new extraArgs interfaces for the reasons given in the comments added in this commit.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Disable enableHyperlinkedSource for GHC >= 9.11 to keep GHC under the
+3GB Hydra output limit. Note that we use a patch as opposed to the new
+extraArgs interfaces for the reasons given in the comments added in this
+commit.
 ---
+ .../compilers/ghc/common-hadrian.nix          | 21 ++++++++++++-------
+ ...isable-hyperlinked-source-extra-args.patch | 13 ++++++++++++
+ .../disable-hyperlinked-source-pre-9.8.patch  | 12 +++++++++++
+ .../hadrian/disable-hyperlinked-source.patch  | 12 -----------
+ 4 files changed, 38 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
+ create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
+ delete mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354502
-base-commit: 7412728de8e766ffc3cc5918420a04d697be092b
+diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
+index b062a2d514d4..7bb2135779a4 100644
+--- a/pkgs/development/compilers/ghc/common-hadrian.nix
++++ b/pkgs/development/compilers/ghc/common-hadrian.nix
+@@ -169,10 +169,11 @@
+ 
+       patches =
+         let
+-          # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
+           enableHyperlinkedSource =
+-            lib.versionAtLeast version "9.8" ||
+-            !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux);
++            # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
++            !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux)
++            # 9.8 and 9.10 don't run into this problem for some reason
++            || (lib.versionAtLeast version "9.8" && lib.versionOlder version "9.11");
+         in
+         [
+           # Fix docs build with Sphinx >= 7 https://gitlab.haskell.org/ghc/ghc/-/issues/24129
+@@ -207,12 +208,16 @@
+            then ./Cabal-at-least-3.6-paths-fix-cycle-aarch64-darwin.patch
+            else ./Cabal-3.12-paths-fix-cycle-aarch64-darwin.patch)
+         ]
+-        # Prevents passing --hyperlinked-source to haddock. This is a custom
+-        # workaround as we wait for this to be configurable via userSettings or
+-        # similar. https://gitlab.haskell.org/ghc/ghc/-/issues/23625
++        # Prevents passing --hyperlinked-source to haddock. Note that this can
++        # be configured via a user defined flavour now. Unfortunately, it is
++        # impossible to import an existing flavour in UserSettings, so patching
++        # the defaults is actually simpler and less maintenance intensive
++        # compared to keeping an entire flavour definition in sync with upstream
++        # manually. See also https://gitlab.haskell.org/ghc/ghc/-/issues/23625
+         ++ lib.optionals (!enableHyperlinkedSource) [
+-          # TODO(@sternenseemann): Doesn't apply for GHC >= 9.8
+-          ../../tools/haskell/hadrian/disable-hyperlinked-source.patch
++          (if lib.versionOlder version "9.8"
++           then ../../tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
++           else ../../tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch)
+         ]
+         # Incorrect bounds on Cabal in hadrian
+         # https://gitlab.haskell.org/ghc/ghc/-/issues/24100
+diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
+new file mode 100644
+index 000000000000..dbbf126a4425
+--- /dev/null
++++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
+@@ -0,0 +1,13 @@
++diff --git a/hadrian/src/Settings/Default.hs b/hadrian/src/Settings/Default.hs
++index 0b743788ec..a7ff841609 100644
++--- a/hadrian/src/Settings/Default.hs
+++++ b/hadrian/src/Settings/Default.hs
++@@ -249,7 +249,7 @@ defaultExtraArgs =
++ 
++ defaultHaddockExtraArgs :: Args
++ defaultHaddockExtraArgs = builder (Haddock BuildPackage) ?
++-  mconcat [ arg "--hyperlinked-source", arg "--hoogle", arg "--quickjump" ]
+++  mconcat [ arg "--hoogle", arg "--quickjump" ]
++ 
++ 
++ -- | Default source arguments, e.g. optimisation settings.
+diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
+new file mode 100644
+index 000000000000..103871bb65e1
+--- /dev/null
++++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
+@@ -0,0 +1,12 @@
++diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
++index 902b2f85e2..429a441c3b 100644
++--- a/hadrian/src/Settings/Builders/Haddock.hs
+++++ b/hadrian/src/Settings/Builders/Haddock.hs
++@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
++             , arg $ "--odir=" ++ takeDirectory output
++             , arg $ "--dump-interface=" ++ output
++             , arg "--html"
++-            , arg "--hyperlinked-source"
++             , arg "--hoogle"
++             , arg "--quickjump"
++             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version
+diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
+deleted file mode 100644
+index 103871bb65e1..000000000000
+--- a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
+-index 902b2f85e2..429a441c3b 100644
+---- a/hadrian/src/Settings/Builders/Haddock.hs
+-+++ b/hadrian/src/Settings/Builders/Haddock.hs
+-@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
+-             , arg $ "--odir=" ++ takeDirectory output
+-             , arg $ "--dump-interface=" ++ output
+-             , arg "--html"
+--            , arg "--hyperlinked-source"
+-             , arg "--hoogle"
+-             , arg "--quickjump"
+-             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version

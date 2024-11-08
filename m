@@ -1,38 +1,48 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] base16-builder: Migrate to buildNpmPackage
-Date: Fri, 08 Nov 2024 10:31:18 +0000
-Message-ID: <354449.patch.bdec66682b82@nixpkgs.nixlore.dev>
-In-Reply-To: <354449@nixpkgs.nixlore.dev>
-References: <354449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.4.30 -> 0.5.1
+Date: Fri, 08 Nov 2024 10:32:12 +0000
+Message-ID: <354450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354449/commits/bdec66682b82aff1b654cb436067942872e5e8ed
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354450
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/astral-sh/uv/releases/tag/0.5.0
+https://github.com/astral-sh/uv/releases/tag/0.5.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/base16-builder/default.nix          |    33 +-
- pkgs/misc/base16-builder/generate.sh          |     7 -
- .../node-packages-generated.nix               |  1875 ---
- pkgs/misc/base16-builder/node-packages.json   |     3 -
- pkgs/misc/base16-builder/node-packages.nix    |    17 -
- pkgs/misc/base16-builder/package-lock.json    | 11605 ++++++++++++++++
- 6 files changed, 11632 insertions(+), 1908 deletions(-)
- delete mode 100755 pkgs/misc/base16-builder/generate.sh
- delete mode 100644 pkgs/misc/base16-builder/node-packages-generated.nix
- delete mode 100644 pkgs/misc/base16-builder/node-packages.json
- delete mode 100644 pkgs/misc/base16-builder/node-packages.nix
- create mode 100644 pkgs/misc/base16-builder/package-lock.json
 
-[nixlore: this patch is 520881 bytes, so its hunks are left out. The file headers below are complete.]
+Add a :+1: [reaction] to [pull requests you find important].
 
-diff --git a/pkgs/misc/base16-builder/default.nix b/pkgs/misc/base16-builder/default.nix
-diff --git a/pkgs/misc/base16-builder/generate.sh b/pkgs/misc/base16-builder/generate.sh
-diff --git a/pkgs/misc/base16-builder/node-packages-generated.nix b/pkgs/misc/base16-builder/node-packages-generated.nix
-diff --git a/pkgs/misc/base16-builder/node-packages.json b/pkgs/misc/base16-builder/node-packages.json
-diff --git a/pkgs/misc/base16-builder/node-packages.nix b/pkgs/misc/base16-builder/node-packages.nix
-diff --git a/pkgs/misc/base16-builder/package-lock.json b/pkgs/misc/base16-builder/package-lock.json
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/bdec66682b82aff1b654cb436067942872e5e8ed.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354450
+base-commit: 40a6c76e117f4d46327e370704cc6c08c8c2a776

@@ -1,35 +1,15 @@
-From: "Andreas Krath" <andreas.krath+github@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add thegrubster
-Date: Fri, 08 Nov 2024 19:09:47 +0000
-Message-ID: <354565.patch.400ab14b7a50@nixpkgs.nixlore.dev>
-In-Reply-To: <354565@nixpkgs.nixlore.dev>
-References: <354565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Linux kernel updates 2024-11-08
+Date: Fri, 08 Nov 2024 19:16:34 +0000
+Message-ID: <354564.c2465578101@nixpkgs.nixlore.dev>
+In-Reply-To: <354564@nixpkgs.nixlore.dev>
+References: <354564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354565/commits/400ab14b7a508d0a1dba48e411c4a7be97bedaaf
-X-GitHub-Login: andreaskrath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354564#issuecomment-2465578101
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5e2792825044..a68d5dccac4b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21839,6 +21839,12 @@
-     github = "thefossguy";
-     githubId = 44400303;
-   };
-+  thegrubster = {
-+    name = "Andreas Krath";
-+    email = "andreas.krath@gmail.com";
-+    github = "thegrubster";
-+    githubId = 70445343;
-+  };
-   thehans255 = {
-     name = "Hans Jorgensen";
-     email = "foss-contact@thehans255.com";
+This has the io_uring stall fix, so we want to fast-track this.

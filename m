@@ -1,47 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] adolc: modernize
-Date: Fri, 08 Nov 2024 23:55:52 +0000
-Message-ID: <354642.patch.5186ad13f487@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] adolc: fix clang build
+Date: Fri, 08 Nov 2024 23:55:53 +0000
+Message-ID: <354642.patch.b2f43234a2c3@nixpkgs.nixlore.dev>
 In-Reply-To: <354642@nixpkgs.nixlore.dev>
 References: <354642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354642/commits/5186ad13f48703d20c37583791b8afb42a03331f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354642/commits/b2f43234a2c304a50c4e784e453492cd0028ce33
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adolc/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ad/adolc/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ad/adolc/package.nix b/pkgs/by-name/ad/adolc/package.nix
-index 1d86d28cefa9..ecc920a2f8cf 100644
+index ecc920a2f8cf..31955562a767 100644
 --- a/pkgs/by-name/ad/adolc/package.nix
 +++ b/pkgs/by-name/ad/adolc/package.nix
-@@ -4,15 +4,15 @@
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
    fetchFromGitHub,
++  llvmPackages,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "adolc";
-   version = "2.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "coin-or";
-     repo = "ADOL-C";
--    sha256 = "1w0x0p32r1amfmh2lyx33j4cb5bpkwjr5z0ll43zi5wf5gsvckd1";
--    rev = "releases/${version}";
-+    rev = "refs/tags/releases/${finalAttrs.version}";
-+    hash = "sha256-oU229SuOl/gHoRT8kiWfd5XFiByjeypgdVWFLMYFHfA=";
-   };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -17,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    configureFlags = [ "--with-openmp-flag=-fopenmp" ];
-@@ -23,4 +23,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.bzizou ];
-     license = licenses.gpl2Plus;
-   };
--}
-+})
+ 
++  buildInputs = lib.optional stdenv.cc.isClang llvmPackages.openmp;
++
+   meta = with lib; {
+     description = "Automatic Differentiation of C/C++";
+     homepage = "https://github.com/coin-or/ADOL-C";

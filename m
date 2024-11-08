@@ -1,86 +1,114 @@
-From: "alazyworkaholic" <alazyworkaholic@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Suspend occurs after runing systemctl mask suspend.target
-Date: Fri, 08 Nov 2024 03:30:13 +0000
-Message-ID: <354385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Update LXQt to version 2.1.0
+Date: Fri, 08 Nov 2024 03:33:13 +0000
+Message-ID: <354205.c2463689381@nixpkgs.nixlore.dev>
+In-Reply-To: <354205@nixpkgs.nixlore.dev>
+References: <354205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354385
-X-GitHub-Login: alazyworkaholic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354205#issuecomment-2463689381
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Masking suspend or other power states via systemctl does not prevent a change in power state.
-In fact, the system suspends even after disabling suspend and while actively using the system via ssh.
+## `nixpkgs-review` result
 
-### Steps To Reproduce
-1) Run as root: `systemctl --runtime mask sleep.target suspend.target hybrid-sleep.target hibernate.target`
-or
-1) Run as root `systemctl disable sleep.target`
-then
-2) Wait, or use the system (e.g. actively edit a text file, doesn't matter)
-3) System suspends
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Expected behavior
-I expect the system will not suspend.
-
-### Additional context
-This occurs when I've ssh'd into the system that is sitting at GDM login screen.
-This was reported fixed [here](https://github.com/NixOS/nixpkgs/issues/79437) but I still have a problem.
-Terminal output:
-```
-[root@nixos:~]# systemctl --runtime mask sleep.target suspend.target hybrid-sleep.target hibernate.target
-Created symlink /run/systemd/system/sleep.target → /dev/null.
-Created symlink /run/systemd/system/suspend.target → /dev/null.
-Created symlink /run/systemd/system/hybrid-sleep.target → /dev/null.
-Created symlink /run/systemd/system/hibernate.target → /dev/null.
-
-[root@nixos:~]# systemctl --runtime status sleep.target suspend.target hybrid-sleep.target hibernate.target
-○ sleep.target - Sleep
-     Loaded: loaded (/etc/systemd/system/sleep.target; enabled-runtime; preset: enabled)
-     Active: inactive (dead) since Thu 2024-11-07 22:16:38 EST; 9min ago
-       Docs: man:systemd.special(7)
-
-Nov 07 22:09:31 nixos systemd[1]: Reached target Sleep.
-Nov 07 22:16:38 nixos systemd[1]: Stopped target Sleep.
-
-○ suspend.target - Suspend
-     Loaded: loaded (/etc/systemd/system/suspend.target; enabled-runtime; preset: enabled)
-     Active: inactive (dead) since Thu 2024-11-07 22:16:38 EST; 9min ago
-       Docs: man:systemd.special(7)
-
-Nov 07 22:16:38 nixos systemd[1]: Reached target Suspend.
-Nov 07 22:16:38 nixos systemd[1]: Stopped target Suspend.
-
-○ hybrid-sleep.target - Hybrid Suspend+Hibernate
-     Loaded: loaded (/etc/systemd/system/hybrid-sleep.target; enabled-runtime; preset: enabled)
-     Active: inactive (dead)
-       Docs: man:systemd.special(7)
-
-○ hibernate.target - System Hibernation
-     Loaded: loaded (/etc/systemd/system/hibernate.target; enabled-runtime; preset: enabled)
-     Active: inactive (dead)
-       Docs: man:systemd.special(7)
-```
-Note that the system suspended after running the first command to mask the targets.
-
-### Notify maintainers
-Dunno who.
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.52, NixOS, 24.05 (Uakari), 24.05.5385.1719f27dd95f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 354205`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354385
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- deepin.deepin-album
+- deepin.deepin-camera
+- deepin.deepin-image-viewer
+- deepin.deepin-screen-recorder
+- deepin.image-editor
+
+  :white_check_mark: 81 packages built:
+
+- deepin.dde-app-services
+- deepin.dde-appearance
+- deepin.dde-calendar
+- deepin.dde-clipboard
+- deepin.dde-control-center
+- deepin.dde-control-center.dev
+- deepin.dde-daemon
+- deepin.dde-device-formatter
+- deepin.dde-file-manager
+- deepin.dde-grand-search
+- deepin.dde-gsettings-schemas
+- deepin.dde-launchpad
+- deepin.dde-network-core
+- deepin.dde-polkit-agent
+- deepin.dde-session
+- deepin.dde-session-shell
+- deepin.dde-session-shell.dev
+- deepin.dde-session-ui
+- deepin.dde-shell
+- deepin.dde-tray-loader
+- deepin.dde-widgets
+- deepin.deepin-calculator
+- deepin.deepin-compressor
+- deepin.deepin-draw
+- deepin.deepin-editor
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- deepin.deepin-picker
+- deepin.deepin-reader
+- deepin.deepin-screensaver
+- deepin.deepin-shortcut-viewer
+- deepin.deepin-system-monitor
+- deepin.deepin-terminal
+- deepin.deepin-turbo
+- deepin.deepin-voice-note
+- deepin.dpa-ext-gnomekeyring
+- deepin.dtkdeclarative
+- deepin.dtkdeclarative.dev
+- deepin.dtkdeclarative.doc
+- deepin.dtkgui
+- deepin.dtkgui.dev
+- deepin.dtkgui.doc
+- deepin.dtkwidget
+- deepin.dtkwidget.dev
+- deepin.dtkwidget.doc
+- deepin.qt5integration
+- lxqt.libdbusmenu-lxqt
+- lxqt.libfm-qt
+- lxqt.libfm-qt_1_4
+- lxqt.liblxqt
+- lxqt.libqtxdg
+- lxqt.libsysstat
+- lxqt.lximage-qt
+- lxqt.lxqt-about
+- lxqt.lxqt-admin
+- lxqt.lxqt-archiver
+- lxqt.lxqt-build-tools
+- lxqt.lxqt-config
+- lxqt.lxqt-globalkeys
+- lxqt.lxqt-menu-data
+- lxqt.lxqt-notificationd
+- lxqt.lxqt-openssh-askpass
+- lxqt.lxqt-panel
+- lxqt.lxqt-policykit
+- lxqt.lxqt-powermanagement
+- lxqt.lxqt-qtplugin
+- lxqt.lxqt-qtplugin_1_4
+- lxqt.lxqt-runner
+- lxqt.lxqt-session
+- lxqt.lxqt-sudo
+- lxqt.lxqt-themes
+- lxqt.lxqt-wayland-session
+- lxqt.obconf-qt
+- lxqt.pavucontrol-qt
+- pcmanfm-qt (lxqt.pcmanfm-qt)
+- lxqt.qps
+- lxqt.qterminal
+- lxqt.qtermwidget
+- lxqt.qtxdg-tools
+- lxqt.screengrab
+- lxqt.xdg-desktop-portal-lxqt

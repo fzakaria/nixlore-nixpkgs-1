@@ -1,47 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python313Packages.coloredlogs: replace pipes module usage
-Date: Fri, 08 Nov 2024 22:49:40 +0000
-Message-ID: <354627.patch.8d171082ff2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python313Packages.coloredlogs: use pep517 builder
+Date: Fri, 08 Nov 2024 22:49:41 +0000
+Message-ID: <354627.patch.562de2dd84cf@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/8d171082ff2c4b44330b4b693bcd75ec481a8e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/562de2dd84cf174721ff2cfb5129a5a84eb8cbae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was deprecated in 3.11 and removed in 3.13.
 ---
- .../development/python-modules/coloredlogs/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/coloredlogs/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/coloredlogs/default.nix b/pkgs/development/python-modules/coloredlogs/default.nix
-index 182c5c370624..09dbc726cfc1 100644
+index 09dbc726cfc1..c3852dc4ad07 100644
 --- a/pkgs/development/python-modules/coloredlogs/default.nix
 +++ b/pkgs/development/python-modules/coloredlogs/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+@@ -4,6 +4,7 @@
    buildPythonPackage,
    fetchFromGitHub,
-+  fetchpatch2,
+   fetchpatch2,
++  setuptools,
    humanfriendly,
    verboselogs,
    capturer,
-@@ -23,6 +24,15 @@ buildPythonPackage rec {
-     hash = "sha256-TodI2Wh8M0qMM2K5jzqlLmUKILa5+5qq4ByLttmAA7E=";
-   };
+@@ -15,7 +16,7 @@
+ buildPythonPackage rec {
+   pname = "coloredlogs";
+   version = "15.0.1";
+-  format = "setuptools";
++  pyproject = true;
  
-+  patches = [
-+    # https://github.com/xolox/python-coloredlogs/pull/120
-+    (fetchpatch2 {
-+      name = "python313-compat.patch";
-+      url = "https://github.com/xolox/python-coloredlogs/commit/9d4f4020897fcf48d381de8e099dc29b53fc9531.patch?full_index=1";
-+      hash = "sha256-Z7MYzyoQBMLBS7c0r5zITuHpl5yn4Vg7Xf/CiG7jTSs=";
-+    })
-+  ];
+   src = fetchFromGitHub {
+     owner = "xolox";
+@@ -33,7 +34,9 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [ humanfriendly ];
++  build-system = [ setuptools ];
 +
-   propagatedBuildInputs = [ humanfriendly ];
++  dependencies = [ humanfriendly ];
  
    nativeCheckInputs = [
+     pytestCheckHook

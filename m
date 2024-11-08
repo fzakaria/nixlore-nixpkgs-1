@@ -1,17 +1,20 @@
-From: "jpalharini" <jpalharini@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_zfs=5Funstable_2.3.0-rc2_=E2=86=92_2.3.0-rc?= =?utf-8?q?3?=
-Date: Fri, 08 Nov 2024 20:17:58 +0000
-Message-ID: <354578.c2465682799@nixpkgs.nixlore.dev>
-In-Reply-To: <354578@nixpkgs.nixlore.dev>
-References: <354578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] palemoon-bin: 33.4.0.1 -> 33.4.1
+Date: Fri, 08 Nov 2024 20:20:08 +0000
+Message-ID: <354583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354578#issuecomment-2465682799
-X-GitHub-Login: jpalharini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354583
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that 2.3.0-rc2 already has direct IO.
+Bot-based backport to `release-24.05`, triggered by a label in #353932.
 
-You are right! Thanks for pointing that out.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354583
+base-commit: ce9e62a7896e20613a65570668d0f7b5b9cd948a

@@ -1,48 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.14.1 -> 1.15.0
-Date: Fri, 08 Nov 2024 11:50:48 +0000
-Message-ID: <354461.patch.a2fbf260c894@nixpkgs.nixlore.dev>
-In-Reply-To: <354461@nixpkgs.nixlore.dev>
-References: <354461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] opencommit: init at 3.2.1
+Date: Fri, 08 Nov 2024 11:53:12 +0000
+Message-ID: <354432.c2464542430@nixpkgs.nixlore.dev>
+In-Reply-To: <354432@nixpkgs.nixlore.dev>
+References: <354432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354461/commits/a2fbf260c894a51e6633b03f02197a3d0129c09c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354432#issuecomment-2464542430
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/velero/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/velero/package.nix b/pkgs/by-name/ve/velero/package.nix
-index 357c68d3c8c7..5c47803841d9 100644
---- a/pkgs/by-name/ve/velero/package.nix
-+++ b/pkgs/by-name/ve/velero/package.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "velero";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "velero";
-     rev = "v${version}";
--    hash = "sha256-rXWBTPM3dCGON1DvpCOsA4C4mAuVDqV9YbrvP5yDCa0=";
-+    hash = "sha256-Ba5Bjock3NmNI6XdnX7UOW35ytgnHzYAjX9Cu6iGILo=";
-   };
- 
-   ldflags = [
-@@ -20,7 +20,7 @@ buildGoModule rec {
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
-   ];
- 
--  vendorHash = "sha256-HpPJXYBrk5qfV01VOqXGpn4waEONJa61mqLbEsuwrEs=";
-+  vendorHash = "sha256-FcyqCnOZSdoyOjBIrEC1AKM5KqWSkNxbgvXeG3Y0CO4=";
- 
-   excludedPackages = [ "issue-template-gen" "release-tools" "v1" "velero-restic-restore-helper" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354432`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opencommit

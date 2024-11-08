@@ -1,42 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python313Packages.coreapi: disable
-Date: Fri, 08 Nov 2024 22:49:29 +0000
-Message-ID: <354627.patch.407bf75ac5b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python313Packages.djangorestframework: fix build
+Date: Fri, 08 Nov 2024 22:49:30 +0000
+Message-ID: <354627.patch.635bae7444c1@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/407bf75ac5b8637a31f43c91eb5d47713f447c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/635bae7444c190b54b8c2bf4b7f90b21c8b79480
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consumer of the retired cgi module. The upstream project is also
-archived.
+As coreapi does not support Python 3.13, make its consumption conditional
+on the python version.
 ---
- pkgs/development/python-modules/coreapi/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../djangorestframework/default.nix           | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coreapi/default.nix b/pkgs/development/python-modules/coreapi/default.nix
-index d620f6fb4e22..f70b8a73a65e 100644
---- a/pkgs/development/python-modules/coreapi/default.nix
-+++ b/pkgs/development/python-modules/coreapi/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
-+  pythonAtLeast,
-   django,
-   coreschema,
-   itypes,
-@@ -15,6 +16,9 @@ buildPythonPackage rec {
-   version = "2.3.3";
-   format = "setuptools";
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index 108ec71a2978..43a5c0779801 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -46,15 +46,19 @@ buildPythonPackage rec {
+   ] ++ (lib.optional (lib.versionOlder django.version "5.0.0") pytz);
  
-+  # cgi module was removed in 3.13, upstream repo archived since 2019
-+  disabled = pythonAtLeast "3.13";
-+
-   src = fetchFromGitHub {
-     repo = "python-client";
-     owner = "core-api";
+   optional-dependencies = {
+-    complete = [
+-      coreapi
+-      coreschema
+-      django-guardian
+-      inflection
+-      psycopg2
+-      pygments
+-      pyyaml
+-    ];
++    complete =
++      [
++        coreschema
++        django-guardian
++        inflection
++        psycopg2
++        pygments
++        pyyaml
++      ]
++      ++ lib.optionals (pythonOlder "3.13") [
++        # broken on 3.13
++        coreapi
++      ];
+   };
+ 
+   nativeCheckInputs = [

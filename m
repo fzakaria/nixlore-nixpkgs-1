@@ -1,45 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.compiler.ghcHEAD: update package set config and bootstrapping
-Date: Fri, 08 Nov 2024 23:52:16 +0000
-Message-ID: <354640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.compiler.ghcHEAD: bootstrap using GHC 9.10
+Date: Fri, 08 Nov 2024 23:52:17 +0000
+Message-ID: <354640.patch.1e4c1ca614c1@nixpkgs.nixlore.dev>
+In-Reply-To: <354640@nixpkgs.nixlore.dev>
+References: <354640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354640/commits/1e4c1ca614c1eb773974b569f24f397c6e8e4d57
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+GHC 9.6 can be used in a pinch, but not to build e.g. a cross compiler.
 ---
+ pkgs/top-level/haskell-packages.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354640
-base-commit: 7412728de8e766ffc3cc5918420a04d697be092b
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index b3f6a71d3315..82f5e9d9d4f0 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -429,13 +429,8 @@ in {
+     ghc910 = compiler.ghc9101;
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+       bootPkgs =
+-        # For GHC 9.6 no armv7l bindists are available.
+-        if stdenv.buildPlatform.isAarch32 then
+-          bb.packages.ghc963
+-        else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+-          bb.packages.ghc963
+-        else
+-          bb.packages.ghc963Binary;
++        # No suitable bindist packaged yet
++        bb.packages.ghc9101;
+       inherit (buildPackages.python3Packages) sphinx;
+       # Need to use apple's patched xattr until
+       # https://github.com/xattr/xattr/issues/44 and

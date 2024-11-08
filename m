@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngrok: 3.16.0 -> 3.18.1
-Date: Fri, 08 Nov 2024 18:21:22 +0000
-Message-ID: <351005.c2465483737@nixpkgs.nixlore.dev>
-In-Reply-To: <351005@nixpkgs.nixlore.dev>
-References: <351005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.defaultTypeMerge: refactor functor.{payload,wrapped} merging
+Date: Fri, 08 Nov 2024 22:45:18 +0000
+Message-ID: <350906.c2465863442@nixpkgs.nixlore.dev>
+In-Reply-To: <350906@nixpkgs.nixlore.dev>
+References: <350906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351005#issuecomment-2465483737
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350906#issuecomment-2465863442
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ngrok
-
-(your commit message did not include the ":" after the package name)
+The need to flip the order isn't obvious to me, can you explain that?

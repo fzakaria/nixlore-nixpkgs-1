@@ -1,35 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gose: init at 0.8.0
-Date: Fri, 08 Nov 2024 09:15:22 +0000
-Message-ID: <354159.rc1833986328@nixpkgs.nixlore.dev>
-In-Reply-To: <354159.patch.6347c8ba51d0@nixpkgs.nixlore.dev>
-References: <354159@nixpkgs.nixlore.dev> <354159.patch.6347c8ba51d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crates-tui: init at 0.1.20
+Date: Fri, 08 Nov 2024 09:16:42 +0000
+Message-ID: <354307.rc1833988142@nixpkgs.nixlore.dev>
+In-Reply-To: <354307.patch.19595c35d78c@nixpkgs.nixlore.dev>
+References: <354307@nixpkgs.nixlore.dev> <354307.patch.19595c35d78c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354159#discussion_r1833986328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354307#discussion_r1833988142
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gose/package.nix b/pkgs/by-name/go/gose/package.nix
-> @@ -0,0 +1,83 @@
+> diff --git a/pkgs/by-name/cr/crates-tui/package.nix b/pkgs/by-name/cr/crates-tui/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +
-> +    npmDepsHash = "sha256-p24s2SgCL8E9vUoZEyWSrd15IdkprneAXS7dwb7UbyA=";
-> +
-> +    installPhase = ''
-> +      find ./dist
-> +      mkdir $out
-> +      cp -r dist/* $out/
-> +    '';
+> +    # Other platforms may work but YMMV
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-darwin"
+> +      "x86_64-darwin"
+> +      "x86_64-windows"
+> +    ];
+> +    maintainers = with lib.maintainers; [ pluiedev ];
 
-```suggestion
-    installPhase = ''
-      runHook preInstall
-      find ./dist
-      mkdir $out
-      cp -r dist/* $out/
-      runHook postInstall
-    '';
-```
+Missing `mainProgram`

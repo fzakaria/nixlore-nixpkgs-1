@@ -1,19 +1,34 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "jorikvanveen" <jorikvanveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tools: Make the tools derivations overridable
-Date: Fri, 08 Nov 2024 15:14:41 +0000
-Message-ID: <353173.c2465008678@nixpkgs.nixlore.dev>
-In-Reply-To: <353173@nixpkgs.nixlore.dev>
-References: <353173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] posting: init at 2.3.0
+Date: Fri, 08 Nov 2024 16:33:24 +0000
+Message-ID: <353386.rc1834699010@nixpkgs.nixlore.dev>
+In-Reply-To: <353386.rc1829557958@nixpkgs.nixlore.dev>
+References: <353386@nixpkgs.nixlore.dev> <353386.rc1829557958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353173#issuecomment-2465008678
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386#discussion_r1834699010
+X-GitHub-Login: jorikvanveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just looked at this. However, `system.build` is a freeform submodule, so we can explicitly add these options and make them read only, but it feels a bit ad hoc.
+> diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  python3,
+> +}:
+> +let
+> +  py-pkgs = python.pkgs;
+> +  python = python3.override {
+> +    packageOverrides = self: super: {
+> +      # Current nixpkgs version is too outdated, posting maintainer
+> +      # explicitly warns against relaxing this dependency
 
-Is there a downside to the current commit that simply makes sure that we use the same derivation everywhere? It seems like the simpler solution to me.
+Thanks for reviewing. The pyproject.toml of posting contains this fragment:
+```
+"textual[syntax]==0.85.0",
+# pinned intentionally
+```
+I assume this means that older versions of textual will cause bugs. Though I suppose you're right in that nothing is stopping me from updating it. I'll see if I can get that working and update the PR today or tomorrow.
 
-But if you feel strongly about this, I will add the explicit options and make them read only. The most important is to avoid silent inconsistencies.
+EDIT: Textual is now bumped in this PR :+1:

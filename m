@@ -1,48 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python313Packages.orjson: 3.10.7 -> 3.10.11
-Date: Fri, 08 Nov 2024 22:48:58 +0000
-Message-ID: <354627.patch.6ec63d56ff76@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python313Packages.numpy: 2.1.2 -> 2.1.3
+Date: Fri, 08 Nov 2024 22:48:59 +0000
+Message-ID: <354627.patch.b0a6dbeffc28@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/6ec63d56ff76f28c22844ca6f9a21b8ae0de9d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/b0a6dbeffc28da6ff44c72cfa964badb2a2678fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ijl/orjson/blob/3.10.11/CHANGELOG.md
+https://github.com/numpy/numpy/releases/tag/v2.1.3
 ---
- pkgs/development/python-modules/orjson/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/numpy/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
-index 98ce76ed1480..5476d86dab19 100644
---- a/pkgs/development/python-modules/orjson/default.nix
-+++ b/pkgs/development/python-modules/orjson/default.nix
-@@ -31,7 +31,7 @@
- 
+diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+index 5acc21db4538..bbf8acbb3292 100644
+--- a/pkgs/development/python-modules/numpy/2.nix
++++ b/pkgs/development/python-modules/numpy/2.nix
+@@ -59,7 +59,7 @@ let
+ in
  buildPythonPackage rec {
-   pname = "orjson";
--  version = "3.10.7";
-+  version = "3.10.11";
+   pname = "numpy";
+-  version = "2.1.2";
++  version = "2.1.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -40,13 +40,13 @@ buildPythonPackage rec {
-     owner = "ijl";
-     repo = "orjson";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+ofDblSbaG8CjRXFfF0QFpq2yGmLF/2yILqk2m8PSl8=";
-+    hash = "sha256-RJcTyLf2pLb1kHd7+5K9dGMWja4KFdKIwdRAp6Ud+Ps=";
+   disabled = pythonOlder "3.10";
+@@ -67,7 +67,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit pname version;
+     extension = "tar.gz";
+-    hash = "sha256-E1MqCIIX+mJMmbhD7rVGQN4js0FLFKpm0COAXrcxBmw=";
++    hash = "sha256-qgjgTgiq+XTURY3vU53s4NKBRthmo52lY5WW9JIf12E=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-MACmdptHmnifBTfB5s+CY6npAOFIrh0zvrIImYghGsw=";
-+    hash = "sha256-HlvsV3Bsxa4Ud1+RrEnDWKX82DRyfgBS7GvK9827/wE=";
-   };
- 
-   maturinBuildFlags = [ "--interpreter ${python.executable}" ];
+   patches = lib.optionals python.hasDistutilsCxxPatch [

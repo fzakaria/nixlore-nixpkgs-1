@@ -1,47 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python313Packages.python-json-logger: migrate to PEP517 build
-Date: Fri, 08 Nov 2024 22:49:28 +0000
-Message-ID: <354627.patch.860bdf3aba8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python313Packages.coreapi: disable
+Date: Fri, 08 Nov 2024 22:49:29 +0000
+Message-ID: <354627.patch.407bf75ac5b8@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/860bdf3aba8fe2b9bd996bfd9a8de6fa3c533204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/407bf75ac5b8637a31f43c91eb5d47713f447c37
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Consumer of the retired cgi module. The upstream project is also
+archived.
 ---
- .../python-modules/python-json-logger/default.nix            | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/coreapi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
-index cd4499e20312..ba9de7ec3d1e 100644
---- a/pkgs/development/python-modules/python-json-logger/default.nix
-+++ b/pkgs/development/python-modules/python-json-logger/default.nix
+diff --git a/pkgs/development/python-modules/coreapi/default.nix b/pkgs/development/python-modules/coreapi/default.nix
+index d620f6fb4e22..f70b8a73a65e 100644
+--- a/pkgs/development/python-modules/coreapi/default.nix
++++ b/pkgs/development/python-modules/coreapi/default.nix
 @@ -2,6 +2,7 @@
    lib,
+   fetchFromGitHub,
    buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pytestCheckHook,
-   pythonAtLeast,
- }:
-@@ -9,13 +10,15 @@
- buildPythonPackage rec {
-   pname = "python-json-logger";
-   version = "2.0.7";
--  format = "setuptools";
-+  pyproject = true;
++  pythonAtLeast,
+   django,
+   coreschema,
+   itypes,
+@@ -15,6 +16,9 @@ buildPythonPackage rec {
+   version = "2.3.3";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-I+fsAtNCN8WqHimgcBk6Tqh1g7tOf4/QbT3oJkxLLhw=";
-   };
- 
-+  build-system = [ setuptools ];
++  # cgi module was removed in 3.13, upstream repo archived since 2019
++  disabled = pythonAtLeast "3.13";
 +
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   disabledTests =
+   src = fetchFromGitHub {
+     repo = "python-client";
+     owner = "core-api";

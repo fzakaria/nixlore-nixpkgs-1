@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Thu, 07 Nov 2024 12:50:05 +0000
-Message-ID: <272838.rc1832628249@nixpkgs.nixlore.dev>
-In-Reply-To: <272838.patch.850af2a8a6a6@nixpkgs.nixlore.dev>
-References: <272838@nixpkgs.nixlore.dev> <272838.patch.850af2a8a6a6@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 02:58:03 +0000
+Message-ID: <272838.rc1833634256@nixpkgs.nixlore.dev>
+In-Reply-To: <272838.rc1832628249@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev> <272838.rc1832628249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#discussion_r1832628249
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#discussion_r1833634256
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities,
 > +  cudaCapabilities ? lib.optionals (config.cudaSupport) cudaPackages.cudaFlags.cudaCapabilities,
 
-I am not sure you should change this.
+also curious why this change is necessary

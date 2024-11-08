@@ -1,40 +1,94 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python313Packages.pyodbc: 5.1.0 -> 5.2.0
-Date: Fri, 08 Nov 2024 22:49:02 +0000
-Message-ID: <354627.patch.e5c3b12b6a18@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python313Packagese.cattrs: disable failing tests, modernize
+Date: Fri, 08 Nov 2024 22:49:03 +0000
+Message-ID: <354627.patch.052de9f5973b@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/e5c3b12b6a1896673c7928f38efe7286ce43813a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/052de9f5973b3a2014622465c33f6a207e5bdde6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mkleehammer/pyodbc/releases/tag/5.2.0
 ---
- pkgs/development/python-modules/pyodbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cattrs/default.nix         | 37 ++++++++++---------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyodbc/default.nix b/pkgs/development/python-modules/pyodbc/default.nix
-index 5e224805d14d..f5e1da3ce897 100644
---- a/pkgs/development/python-modules/pyodbc/default.nix
-+++ b/pkgs/development/python-modules/pyodbc/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
+index b3bd55484b0f..edf8becd02fb 100644
+--- a/pkgs/development/python-modules/cattrs/default.nix
++++ b/pkgs/development/python-modules/cattrs/default.nix
+@@ -16,6 +16,7 @@
+   orjson,
+   pytest-xdist,
+   pytestCheckHook,
++  pythonAtLeast,
+   pythonOlder,
+   pyyaml,
+   tomlkit,
+@@ -55,12 +56,12 @@ buildPythonPackage rec {
+     })
+   ];
  
- buildPythonPackage rec {
-   pname = "pyodbc";
--  version = "5.1.0";
-+  version = "5.2.0";
-   format = "setuptools";
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+     hatch-vcs
+   ];
  
-   disabled = pythonOlder "3.7" || isPyPy; # use pypypdbc instead
+-  propagatedBuildInputs =
++  dependencies =
+     [ attrs ]
+     ++ lib.optionals (pythonOlder "3.11") [
+       exceptiongroup
+@@ -85,10 +86,10 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OX/u5EVhplgL4IztvphkNoWVY/S7N49IIkZVyOmH6mA=";
-+    hash = "sha256-3ovjmAnI3e7uJqS4dqZGNSnNSHpg0Tk+sqk+m81EqPU=";
-   };
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "-l --benchmark-sort=fullname --benchmark-warmup=true --benchmark-warmup-iterations=5  --benchmark-group-by=fullname" ""
++      --replace-fail "-l --benchmark-sort=fullname --benchmark-warmup=true --benchmark-warmup-iterations=5  --benchmark-group-by=fullname" ""
+     substituteInPlace tests/test_preconf.py \
+-      --replace "from orjson import dumps as orjson_dumps" "" \
+-      --replace "from orjson import loads as orjson_loads" ""
++      --replace-fail "from orjson import dumps as orjson_dumps" "" \
++      --replace-fail "from orjson import loads as orjson_loads" ""
+   '';
  
-   nativeBuildInputs = [
+   preCheck = ''
+@@ -97,21 +98,21 @@ buildPythonPackage rec {
+ 
+   disabledTestPaths = [
+     # Don't run benchmarking tests
+-    "bench/test_attrs_collections.py"
+-    "bench/test_attrs_nested.py"
+-    "bench/test_attrs_primitives.py"
+-    "bench/test_primitives.py"
++    "bench"
+   ];
+ 
+-  disabledTests = [
+-    # orjson is not available as it requires Rust nightly features to compile its requirements
+-    "test_orjson"
+-    # tomlkit is pinned to an older version and newer versions raise InvalidControlChar exception
+-    "test_tomlkit"
+-    # msgspec causes a segmentation fault for some reason
+-    "test_simple_classes"
+-    "test_msgspec_json_converter"
+-  ];
++  disabledTests =
++    [
++      # orjson is not available as it requires Rust nightly features to compile its requirements
++      "test_orjson"
++      # msgspec causes a segmentation fault for some reason
++      "test_simple_classes"
++      "test_msgspec_json_converter"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # https://github.com/python-attrs/cattrs/pull/543
++      "test_unstructure_deeply_nested_generics_list"
++    ];
+ 
+   pythonImportsCheck = [ "cattr" ];
+ 

@@ -1,17 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Fri, 08 Nov 2024 13:05:13 +0000
-Message-ID: <354161.rc1834375882@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.rc1832915237@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.rc1832915237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diebahn: 2.7.0 -> 2.7.1
+Date: Fri, 08 Nov 2024 13:10:32 +0000
+Message-ID: <354269.r2423767157@nixpkgs.nixlore.dev>
+In-Reply-To: <354269@nixpkgs.nixlore.dev>
+References: <354269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1834375882
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354269#pullrequestreview-2423767157
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
+Approved.
 
-I elaborated on this in the commit message.
+LGTM
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

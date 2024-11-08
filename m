@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.babelfont: 3.0.5 -> 3.0.6
-Date: Fri, 08 Nov 2024 19:45:17 +0000
-Message-ID: <354574.patch.c64c064437f5@nixpkgs.nixlore.dev>
-In-Reply-To: <354574@nixpkgs.nixlore.dev>
-References: <354574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwhois: unbreak darwin
+Date: Fri, 08 Nov 2024 19:50:00 +0000
+Message-ID: <354573.rc1834991296@nixpkgs.nixlore.dev>
+In-Reply-To: <354573.rc1834983017@nixpkgs.nixlore.dev>
+References: <354573@nixpkgs.nixlore.dev> <354573.rc1834983017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354574/commits/c64c064437f5119f616fd7a494dcffe6f30ecaf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354573#discussion_r1834991296
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/babelfont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/jwhois/default.nix b/pkgs/tools/networking/jwhois/default.nix
+> @@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    # TODO: this should probably be fixed at a lower level than this?
+>    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-undef-prefix";
 
-diff --git a/pkgs/development/python-modules/babelfont/default.nix b/pkgs/development/python-modules/babelfont/default.nix
-index cc64639537e1..cfaad9242396 100644
---- a/pkgs/development/python-modules/babelfont/default.nix
-+++ b/pkgs/development/python-modules/babelfont/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "babelfont";
--  version = "3.0.5";
-+  version = "3.0.6";
-   pyproject = true;
- 
-   # PyPI source tarballs omit tests, fetch from Github instead
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "simoncozens";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9PEOkkm7qH4ExiJJKrTZX5Ph/urtOyFsy7jjtFepncU=";
-+    hash = "sha256-kbL6z5610A41bfbDm0nyyh1tv+7SeXx8vvXxwLcTZL0=";
-   };
- 
-   build-system = [
+Yes, I tried removing it but it's load bearing 🫠 
+This is the full error, but I can't make sense of it:
+```
+jwhois> make[3]: Entering directory '/private/tmp/nix-build-jwhois-4.0.drv-0/jwhois-4.0/gl'
+jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c dummy.c
+jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c asnprintf.c
+jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c printf-args.c
+jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c printf-parse.c
+jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c vasnprintf.c
+jwhois> In file included from vasnprintf.c:38:
+jwhois> In file included from ./stdio.h:30:
+jwhois> ///nix/store/4s8z8il6zyq77ixy4b8kfzwsnz90vsrm-apple-sdk-11.3/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdio.h:220:5: error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
+jwhois> #if TARGET_OS_IPHONE
+```

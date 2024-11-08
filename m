@@ -1,43 +1,47 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python312Packages.cirq-core: 1.4.1 -> 1.4.1-unstable-2024-09-21
-Date: Fri, 08 Nov 2024 22:48:44 +0000
-Message-ID: <354627.patch.b01b543f41ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python312Packages.ase: fix compatibility with numpy>=2
+Date: Fri, 08 Nov 2024 22:48:45 +0000
+Message-ID: <354627.patch.a31c91d2e045@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/b01b543f41ab31d3411bf54ff1933f22f7a45fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/a31c91d2e0451a43f66c658d1b30fc94a9cac619
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix compatibility with numpy>=2
 ---
- pkgs/development/python-modules/cirq-core/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ase/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
-index c2e85c1f238d..e6ac6d5b5220 100644
---- a/pkgs/development/python-modules/cirq-core/default.nix
-+++ b/pkgs/development/python-modules/cirq-core/default.nix
-@@ -31,7 +31,7 @@
- 
- buildPythonPackage rec {
-   pname = "cirq-core";
--  version = "1.4.1";
-+  version = "1.4.1-unstable-2024-09-21";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -39,8 +39,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "quantumlib";
-     repo = "cirq";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-1GcRDVgYF+1igZQFlQbiWZmU1WNIJh4CcOftQe6OP6I=";
-+    rev = "3fefe2984a1203c0bf647c1ea84f4882b05f8477";
-+    hash = "sha256-/WDKVxNJ8pewTLAFTyAZ/nnYcJSLubEJcn7qoJslZ3U=";
+diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
+index dbdcbce06753..b4670c9cac70 100644
+--- a/pkgs/development/python-modules/ase/default.nix
++++ b/pkgs/development/python-modules/ase/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchPypi,
++  fetchpatch2,
+   buildPythonPackage,
+   isPy27,
+   pythonAtLeast,
+@@ -30,6 +31,16 @@ buildPythonPackage rec {
+     hash = "sha256-kaKqMdib2QsO/f5KfoQmTzKCiyq/yfOOZeBBrXb+yK4=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
++  patches = [
++    # https://gitlab.com/ase/ase/-/merge_requests/3400
++    (fetchpatch2 {
++      name = "numpy_2-compatibility.patch";
++      url = "https://gitlab.com/ase/ase/-/commit/5434193ad9dd2cb20a76b3d503fa2b50d7a8ed34.patch";
++      excludes = [ "pyproject.toml" ];
++      hash = "sha256-3hsyzYnFCrlZDT/jqJKKvj2UXjnjLU0U6PJqgOpA7CU=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [

@@ -1,63 +1,69 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] livepeer: add passthru.updateScript
-Date: Fri, 08 Nov 2024 04:29:31 +0000
-Message-ID: <354396.patch.bac24e86853b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] livepeer: 0.5.20 -> 0.8.0
+Date: Fri, 08 Nov 2024 04:29:32 +0000
+Message-ID: <354396.patch.98b7a76dc23f@nixpkgs.nixlore.dev>
 In-Reply-To: <354396@nixpkgs.nixlore.dev>
 References: <354396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396/commits/bac24e86853b476642a03ec74a9ec15837c53dcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396/commits/98b7a76dc23ffdf9fea9684bf9d2f23dcb10188b
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/livepeer/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/li/livepeer/package.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/li/livepeer/package.nix b/pkgs/by-name/li/livepeer/package.nix
-index 6fa1c4b8e6e8..945eae96d7ec 100644
+index 945eae96d7ec..c383ef140c8f 100644
 --- a/pkgs/by-name/li/livepeer/package.nix
 +++ b/pkgs/by-name/li/livepeer/package.nix
-@@ -5,6 +5,7 @@
+@@ -3,32 +3,40 @@
+   fetchFromGitHub,
+   buildGoModule,
    pkg-config,
-   ffmpeg,
+-  ffmpeg,
++  ffmpeg-livepeer,
    gnutls,
-+  nix-update-script,
+   nix-update-script,
  }:
  
  buildGoModule rec {
-@@ -17,13 +18,10 @@ buildGoModule rec {
+   pname = "livepeer";
+-  version = "0.5.20";
++  version = "0.8.0";
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-aRZoAEnRai8i5H08ReW8lEFlbmarYxU0lBRhR/Llw+M=";
++  vendorHash = "sha256-FCTdPVa10/DUYYuZDLtZsrCXCRoDRfuvnkzhmHJNvrk=";
+ 
    src = fetchFromGitHub {
      owner = "livepeer";
      repo = "go-livepeer";
--    rev = "v${version}";
--    sha256 = "sha256-cOxIL093Mi+g9Al/SQJ6vdaeBAXUN6ZGsSaVvEIiJpU=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-cOxIL093Mi+g9Al/SQJ6vdaeBAXUN6ZGsSaVvEIiJpU=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cOxIL093Mi+g9Al/SQJ6vdaeBAXUN6ZGsSaVvEIiJpU=";
++    hash = "sha256-UVL5y8z62pHi0mLueIp+iBxtzGf57LpGh+Czwg2pV0Q=";
    };
  
--  # livepeer_cli has a vendoring problem
--  subPackages = [ "cmd/livepeer" ];
--
-   nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
  
    buildInputs = [
-@@ -31,11 +29,13 @@ buildGoModule rec {
+-    ffmpeg
++    ffmpeg-livepeer
      gnutls
    ];
  
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
++  __darwinAllowLocalNetworking = true;
 +
-+  meta = {
-     description = "Official Go implementation of the Livepeer protocol";
-     homepage = "https://livepeer.org";
--    license = licenses.mit;
--    maintainers = with maintainers; [ elitak ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ elitak ];
-     mainProgram = "livepeer";
-   };
- }
++  postPatch = ''
++    rm -rf test/e2e # Require docker
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {

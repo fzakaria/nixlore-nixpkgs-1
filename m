@@ -1,29 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ts_query_ls: init at 1.0.1
-Date: Fri, 08 Nov 2024 08:14:35 +0000
-Message-ID: <350834.rc1833903573@nixpkgs.nixlore.dev>
-In-Reply-To: <350834.patch.c9a3c08a8a51@nixpkgs.nixlore.dev>
-References: <350834@nixpkgs.nixlore.dev> <350834.patch.c9a3c08a8a51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netlify-cli: 12.2.4 -> 17.37.1, migrate to buildNpmPackage
+Date: Fri, 08 Nov 2024 10:27:32 +0000
+Message-ID: <350891.rc1834098857@nixpkgs.nixlore.dev>
+In-Reply-To: <350891.patch.4c0227b02a65@nixpkgs.nixlore.dev>
+References: <350891@nixpkgs.nixlore.dev> <350891.patch.4c0227b02a65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350834#discussion_r1833903573
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350891#discussion_r1834098857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ts/ts_query_ls/package.nix b/pkgs/by-name/ts/ts_query_ls/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
+> @@ -1,18 +1,39 @@
 > [...]
-> +    owner = "ribru17";
-> +    repo = "ts_query_ls";
-> +    rev = "v${version}";
-> +    hash = "sha256-jhlFFNzGP9SNw4G2arGPQzQ7KQ4duCse/CQoK9lWaPk=";
 > +  };
 > +
-> +  nativeBuildInputs = [ cmake ];
-> +
+> +  meta = {
+> +    description = "Netlify command line tool";
+> +    homepage = "https://github.com/netlify/cli";
+> +    changelog = "https://github.com/netlify/cli/blob/v${version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ winter ];
 
-```suggestion
-  doCheck = false; # no tests
-```
+Thats not you, or is it?

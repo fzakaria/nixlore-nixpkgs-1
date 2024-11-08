@@ -1,15 +1,16 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: adds support for libtpms backend
-Date: Thu, 07 Nov 2024 17:21:25 +0000
-Message-ID: <331676.merged.1731000085@nixpkgs.nixlore.dev>
-In-Reply-To: <331676@nixpkgs.nixlore.dev>
-References: <331676@nixpkgs.nixlore.dev>
+Subject: Re: tree-sitter-nu grammar doesnt load in Neovim
+Date: Fri, 08 Nov 2024 09:09:56 +0000
+Message-ID: <331650.c2464190006@nixpkgs.nixlore.dev>
+In-Reply-To: <331650@nixpkgs.nixlore.dev>
+References: <331650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331676
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331650#issuecomment-2464190006
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 23f19a13200de634287fd441e970a233c60c7f17.
+https://github.com/nvim-treesitter/nvim-treesitter/commit/604aa5a7c8cf1fd0c4ad667a0cc7fb8aaf0be33e
+now nushell  has been merged into nvim-treesitter

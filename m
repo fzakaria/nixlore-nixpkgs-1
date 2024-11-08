@@ -1,62 +1,30 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/40] cargo-crev: use new darwin SDK pattern
-Date: Fri, 08 Nov 2024 05:11:23 +0000
-Message-ID: <354399.patch.34203a9ba102@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/40] cargo-duplicates: remove curl from nativeBuildInputs
+Date: Fri, 08 Nov 2024 05:11:24 +0000
+Message-ID: <354399.patch.778fd82baf1f@nixpkgs.nixlore.dev>
 In-Reply-To: <354399@nixpkgs.nixlore.dev>
 References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/34203a9ba10275a8e2dc7bf7457176ebe72b5eb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/778fd82baf1fee5affe9b1cabfc569fa7238779f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-crev/default.nix | 8 ++------
- pkgs/top-level/all-packages.nix                    | 4 +---
- 2 files changed, 3 insertions(+), 9 deletions(-)
+ pkgs/by-name/ca/cargo-duplicates/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-crev/default.nix b/pkgs/development/tools/rust/cargo-crev/default.nix
-index da46ef164fa6..90bf6ed5288a 100644
---- a/pkgs/development/tools/rust/cargo-crev/default.nix
-+++ b/pkgs/development/tools/rust/cargo-crev/default.nix
-@@ -1,13 +1,9 @@
--{ lib, stdenv
-+{ lib
- , fetchFromGitHub
- , rustPlatform
- , perl
- , pkg-config
--, SystemConfiguration
--, Security
--, CoreFoundation
- , curl
--, libiconv
- , openssl
- , git
- }:
-@@ -33,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/by-name/ca/cargo-duplicates/package.nix b/pkgs/by-name/ca/cargo-duplicates/package.nix
+index c04dc2ac571d..09447ead95db 100644
+--- a/pkgs/by-name/ca/cargo-duplicates/package.nix
++++ b/pkgs/by-name/ca/cargo-duplicates/package.nix
+@@ -24,7 +24,6 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-xkPvbC/ot4U3gca57pEEze0jaQhUAZV1MEX0E6E1BmE=";
  
-   nativeBuildInputs = [ perl pkg-config ];
+   nativeBuildInputs = [
+-    curl
+     pkg-config
+   ];
  
--  buildInputs = [ curl openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ SystemConfiguration Security CoreFoundation libiconv ];
-+  buildInputs = [ curl openssl ];
- 
-   nativeCheckInputs = [ git ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b779b859e92..dde5ef7bab0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7099,9 +7099,7 @@ with pkgs;
-   cargo-cache = callPackage ../development/tools/rust/cargo-cache {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
--  cargo-crev = callPackage ../development/tools/rust/cargo-crev {
--    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration CoreFoundation;
--  };
-+  cargo-crev = callPackage ../development/tools/rust/cargo-crev { };
-   cargo-fund = callPackage ../development/tools/rust/cargo-fund {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };

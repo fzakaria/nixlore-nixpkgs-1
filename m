@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] budgie-media-player-applet: 1.0.1 -> 1.1.1
-Date: Fri, 08 Nov 2024 14:21:01 +0000
-Message-ID: <354308.r2423908045@nixpkgs.nixlore.dev>
-In-Reply-To: <354308@nixpkgs.nixlore.dev>
-References: <354308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-focaltech-2808-a658: init at 1.94.4
+Date: Fri, 08 Nov 2024 14:21:54 +0000
+Message-ID: <354311.rc1834482038@nixpkgs.nixlore.dev>
+In-Reply-To: <354311.patch.8e67b23d40ba@nixpkgs.nixlore.dev>
+References: <354311@nixpkgs.nixlore.dev> <354311.patch.8e67b23d40ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354308#pullrequestreview-2423908045
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354311#discussion_r1834482038
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this works for me!
+> diff --git a/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix b/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +
+> +    Name: libfprint-2
+> +    Description: Generic C API for fingerprint reader access
+> +    Version: ${version}
+> +    Requires: gio-unix-2.0 >= 2.56, gobject-2.0 >= 2.56
+> +    Libs: -L${pout}/lib -lfprint-2
+> +    Cflags: -I${pout}/include/libfprint-2
+> +  '';
+
+I assume this is a modified copy of the original libfprint pkg-config file? Please add a comment.

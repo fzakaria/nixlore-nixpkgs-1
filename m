@@ -1,32 +1,26 @@
-From: "alienzj" <alienzj@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Watt Toolkit
-Date: Fri, 08 Nov 2024 14:11:41 +0000
-Message-ID: <354496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbeaver-bin: fix build on darwin
+Date: Fri, 08 Nov 2024 14:13:13 +0000
+Message-ID: <354490.c2464868878@nixpkgs.nixlore.dev>
+In-Reply-To: <354490@nixpkgs.nixlore.dev>
+References: <354490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354496
-X-GitHub-Login: alienzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354490#issuecomment-2464868878
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## `nixpkgs-review` result
 
-`Watt Toolkit` is an open source cross-platform multi-purpose game toolkit, most of its features require you to download and install Steam to use it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-**Metadata**
-
-* homepage URL: https://steampp.net/
-* source URL: https://github.com/BeyondDimension/SteamTools
-* license: GNU General Public License v3.0
-* platforms: linux
+Command: `nixpkgs-review pr 354490`
 
 ---
+### `x86_64-darwin`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1 package built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354496
+- dbeaver-bin

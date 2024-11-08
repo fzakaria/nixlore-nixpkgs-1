@@ -1,15 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubelogin-oidc: 1.30.1 -> 1.31.0
-Date: Fri, 08 Nov 2024 16:06:56 +0000
-Message-ID: <353577.c2465129402@nixpkgs.nixlore.dev>
-In-Reply-To: <353577@nixpkgs.nixlore.dev>
-References: <353577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openbsd.sys (OpenBSD kernel): init
+Date: Fri, 08 Nov 2024 16:09:28 +0000
+Message-ID: <353935.rc1834643797@nixpkgs.nixlore.dev>
+In-Reply-To: <353935.patch.d48f526db36c@nixpkgs.nixlore.dev>
+References: <353935@nixpkgs.nixlore.dev> <353935.patch.d48f526db36c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353577#issuecomment-2465129402
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353935#discussion_r1834643797
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you split those changes into 2 commits. One is a refactor and one is a version bump.
+> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/compatHook/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/compatHook/package.nix
+> @@ -0,0 +1,13 @@
+> [...]
+> +  makeSetupHook,
+> +  compat,
+> +}:
+> +
+> +makeSetupHook {
+> +  name = "openbsd-compat-hook";
+> +  substitutions = {
+> +    compat = "${compat}";
+
+```suggestion
+    compat = compat;
+```

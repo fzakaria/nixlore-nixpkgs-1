@@ -1,27 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.harlequin-mysql: init at 0.3.0
-Date: Fri, 08 Nov 2024 15:55:37 +0000
-Message-ID: <353633.rc1834624901@nixpkgs.nixlore.dev>
-In-Reply-To: <353633.patch.67ccf5a8ae5a@nixpkgs.nixlore.dev>
-References: <353633@nixpkgs.nixlore.dev> <353633.patch.67ccf5a8ae5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmlive: use new darwin sdk pattern, move to by-name
+Date: Fri, 08 Nov 2024 15:56:35 +0000
+Message-ID: <354013.r2424174440@nixpkgs.nixlore.dev>
+In-Reply-To: <354013@nixpkgs.nixlore.dev>
+References: <354013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#discussion_r1834624901
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354013#pullrequestreview-2424174440
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/harlequin-mysql/default.nix b/pkgs/development/python-modules/harlequin-mysql/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    "harlequin"
-> +  ];
-> +
-> +  meta = {
-> +    description = "A Harlequin adapter for MySQL";
-> +    homepage = "https://pypi.org/project/harlequin-mysql/";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ pcboy ];
+Approved.
 
-Did @pcboy agree to be listed as maintainer?
+LGTM, thanks!
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

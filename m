@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.xsdata: 24.9 -> 24.11
-Date: Fri, 08 Nov 2024 20:12:30 +0000
-Message-ID: <353475.merged.1731096750@nixpkgs.nixlore.dev>
-In-Reply-To: <353475@nixpkgs.nixlore.dev>
-References: <353475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hal-hardware-analyzer: 4.2.0 -> 4.4.1
+Date: Fri, 08 Nov 2024 20:34:25 +0000
+Message-ID: <353436.c2465705669@nixpkgs.nixlore.dev>
+In-Reply-To: <353436@nixpkgs.nixlore.dev>
+References: <353436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353475
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353436#issuecomment-2465705669
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 414ebf2a5580077e12f00552bf4370505654f700.
+Good spot. Addressed and reported upstream https://github.com/emsec/hal/issues/598

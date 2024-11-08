@@ -1,37 +1,40 @@
-From: "Arne Keller" <2012gdwu+github@posteo.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.uvloop: use system libuv (#351870)
-Date: Fri, 08 Nov 2024 22:49:42 +0000
-Message-ID: <354627.patch.9018643afd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python313Packages.pyarrow: use Cython 3
+Date: Fri, 08 Nov 2024 22:49:43 +0000
+Message-ID: <354627.patch.964bd997f242@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/9018643afd8b7c8330b44e4d4cbfbc37f93b8da2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/964bd997f24210c26ea78d9502bf0d2e87bfb66b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- pkgs/development/python-modules/uvloop/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/pyarrow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 8ef7730047d5..881be880d9d9 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -32,6 +32,13 @@ buildPythonPackage rec {
-     hash = "sha256-O/ErD9poRHgGp62Ee/pZFhMXcnXTW2ckse5XP6o3BOM=";
-   };
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index ba171e372c8b..46a1151edd04 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -9,7 +9,7 @@
+   cffi,
+   cloudpickle,
+   cmake,
+-  cython_0,
++  cython,
+   fsspec,
+   hypothesis,
+   numpy,
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    rm -rf vendor
-+
-+    substituteInPlace setup.py \
-+      --replace-fail "use_system_libuv = False" "use_system_libuv = True"
-+  '';
-+
-   build-system = [
-     cython
+   nativeBuildInputs = [
+     cmake
+-    cython_0
++    cython
+     pkg-config
      setuptools
+     setuptools-scm

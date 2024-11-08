@@ -1,12 +1,12 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] cargo-udeps: replace vendored with system libcurl
-Date: Fri, 08 Nov 2024 05:11:06 +0000
-Message-ID: <354399.patch.5e2be789a7a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] cargo-udeps: use new darwin SDK pattern
+Date: Fri, 08 Nov 2024 05:11:07 +0000
+Message-ID: <354399.patch.407f84fa429f@nixpkgs.nixlore.dev>
 In-Reply-To: <354399@nixpkgs.nixlore.dev>
 References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/5e2be789a7a4fdfd913cc31b66f7d8c3136699fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/407f84fa429f2f179c21355bbaa65a55bbf36951
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/development/tools/rust/cargo-udeps/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
-index 16ef0f6ea57b..dba026f28194 100644
+index dba026f28194..f0c9bd57ad58 100644
 --- a/pkgs/development/tools/rust/cargo-udeps/default.nix
 +++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, CoreServices, Security, libiconv, SystemConfiguration }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, curl, openssl, CoreServices, Security, libiconv, SystemConfiguration }:
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, curl, openssl, CoreServices, Security, libiconv, SystemConfiguration }:
++{ lib, rustPlatform, fetchFromGitHub, pkg-config, curl, openssl }:
  
  rustPlatform.buildRustPackage rec {
    pname = "cargo-udeps";
@@ -30,9 +31,24 @@ index 16ef0f6ea57b..dba026f28194 100644
  
    nativeBuildInputs = [ pkg-config ];
  
--  # TODO figure out how to use provided curl instead of compiling curl from curl-sys
--  buildInputs = [ openssl ]
-+  buildInputs = [ curl openssl ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices Security libiconv SystemConfiguration ];
+-  buildInputs = [ curl openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices Security libiconv SystemConfiguration ];
++  buildInputs = [ curl openssl ];
  
    # Requires network access
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9bc38e53e2e3..94bb51fb245c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7130,9 +7130,7 @@ with pkgs;
+   cargo-spellcheck = callPackage ../development/tools/rust/cargo-spellcheck {
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+-  cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+-  };
++  cargo-udeps = callPackage ../development/tools/rust/cargo-udeps { };
+   cargo-vet = callPackage ../development/tools/rust/cargo-vet {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

@@ -1,38 +1,18 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.linode-api: add missing dep, unbreak
-Date: Fri, 08 Nov 2024 13:19:25 +0000
-Message-ID: <354485.patch.546749a274a3@nixpkgs.nixlore.dev>
-In-Reply-To: <354485@nixpkgs.nixlore.dev>
-References: <354485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.7.0 -> 0.7.1
+Date: Fri, 08 Nov 2024 13:21:16 +0000
+Message-ID: <354419.c2464756802@nixpkgs.nixlore.dev>
+In-Reply-To: <354419@nixpkgs.nixlore.dev>
+References: <354419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354485/commits/546749a274a33333214c7b342302d919986c1b16
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354419#issuecomment-2464756802
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/linode-api/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Maybe I didn't spot it before but you committed as `nanari` instead of `aucub`?
 
-diff --git a/pkgs/development/python-modules/linode-api/default.nix b/pkgs/development/python-modules/linode-api/default.nix
-index 10d4f9aba790..e98a78f9bc1d 100644
---- a/pkgs/development/python-modules/linode-api/default.nix
-+++ b/pkgs/development/python-modules/linode-api/default.nix
-@@ -6,6 +6,7 @@
-   setuptools,
-   requests,
-   polling,
-+  deprecated,
-   pytestCheckHook,
-   mock,
-   httpretty,
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     requests
-     polling
-+    deprecated
-   ];
- 
-   nativeCheckInputs = [
+And a nitpick: please don't rebase onto a newer master unless necessary. Luckily your changes are small, because reviewing your [force-push](https://github.com/NixOS/nixpkgs/compare/7165a98cec07e6e2b1aa04c3770019e88631cbff..686ca545f1fec40ce771d3a49ff718a602ebb52d) with all the other changes is kinda hard ;)
+Just `git commit --amend` or `git rebase -i HEAD~1` will do.

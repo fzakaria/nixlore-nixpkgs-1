@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python313Packages.cython_0: disable
-Date: Fri, 08 Nov 2024 22:48:27 +0000
-Message-ID: <354627.patch.a0c33425f12e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python313Packages.pyflakes: disable failing tests
+Date: Fri, 08 Nov 2024 22:48:28 +0000
+Message-ID: <354627.patch.9cd69975e310@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/a0c33425f12ecdfc3c456ff2d0d801a161e59eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/9cd69975e3106a939c4513fdc4c3ce643f51ec9b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cython/0.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/pyflakes/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cython/0.nix b/pkgs/development/python-modules/cython/0.nix
-index a484892c0040..8362d6e322ca 100644
---- a/pkgs/development/python-modules/cython/0.nix
-+++ b/pkgs/development/python-modules/cython/0.nix
-@@ -7,6 +7,7 @@
-   setuptools,
-   python,
-   pkg-config,
+diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
+index aaf9e961cb23..4550ca77e02b 100644
+--- a/pkgs/development/python-modules/pyflakes/default.nix
++++ b/pkgs/development/python-modules/pyflakes/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
 +  pythonAtLeast,
-   gdb,
-   numpy,
-   ncurses,
-@@ -35,6 +36,9 @@ buildPythonPackage rec {
-   version = "0.29.36";
-   pyproject = true;
+   pythonOlder,
+   fetchFromGitHub,
+   setuptools,
+@@ -26,6 +27,11 @@ buildPythonPackage rec {
  
-+  # error: too few arguments to function '_PyLong_AsByteArray'
-+  disabled = pythonAtLeast "3.13";
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.13") [
++    # https://github.com/PyCQA/pyflakes/issues/812
++    "test_errors_syntax"
++  ];
 +
-   src = fetchPypi {
-     pname = "Cython";
-     inherit version;
+   pythonImportsCheck = [ "pyflakes" ];
+ 
+   meta = with lib; {

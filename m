@@ -1,29 +1,18 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcipy: init at 0.6.0
-Date: Thu, 07 Nov 2024 13:31:51 +0000
-Message-ID: <341906.rc1832686842@nixpkgs.nixlore.dev>
-In-Reply-To: <341906.patch.aa5a815549e1@nixpkgs.nixlore.dev>
-References: <341906@nixpkgs.nixlore.dev> <341906.patch.aa5a815549e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding crab hole
+Date: Fri, 08 Nov 2024 08:28:41 +0000
+Message-ID: <341598.c2464113233@nixpkgs.nixlore.dev>
+In-Reply-To: <341598@nixpkgs.nixlore.dev>
+References: <341598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341906#discussion_r1832686842
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341598#issuecomment-2464113233
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hcipy/default.nix b/pkgs/development/python-modules/hcipy/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest
-> +    pytest-cov
-> +    mpmath
-> +    dill
-> +    flake8
+> Shall I keep fixing merge issues and pushing them? Due to the force push, the commit ids will change and I am not sure if this would change the 'state' of the approval
 
-```suggestion
-```
-We don't want to waste a resource for lint. We want to test the package for correctness, not the quality.
+It's usually a release notes that gets conflicts. The easy fix is to add your entry somewhere in the middle, this should reduce the probability of conflicts. 24.11 could be released before this pull request is merged and release note will have to be moved to the new release-notes file.
+Don't worry about force push, but I suggest you make this pull request a draft before doing so since there could be issues e.g. it's possible to rebase onto a wrong branch and your pull request will ping a lot of people. Converting your pull request to draft first will prevent this.

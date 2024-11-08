@@ -1,48 +1,68 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.stumpy: fix build
-Date: Fri, 08 Nov 2024 16:57:59 +0000
-Message-ID: <354540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.stumpy: fix build
+Date: Fri, 08 Nov 2024 16:58:00 +0000
+Message-ID: <354540.patch.9479182a74ac@nixpkgs.nixlore.dev>
+In-Reply-To: <354540@nixpkgs.nixlore.dev>
+References: <354540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354540/commits/9479182a74ac9ad1b0fc494e44aa035016b10fd0
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-https://hydra.nixos.org/build/276638883
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/stumpy/default.nix            | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354540
-base-commit: 38076cdfb7a44aa4edb00b12f7ae1a993b022247
+diff --git a/pkgs/development/python-modules/stumpy/default.nix b/pkgs/development/python-modules/stumpy/default.nix
+index 5b6b4c31c913..03d5e87e8e4c 100644
+--- a/pkgs/development/python-modules/stumpy/default.nix
++++ b/pkgs/development/python-modules/stumpy/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
+   numpy,
+   scipy,
+   numba,
+@@ -15,7 +17,7 @@
+ buildPythonPackage rec {
+   pname = "stumpy";
+   version = "1.13.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -26,7 +28,12 @@ buildPythonPackage rec {
+     hash = "sha256-S+Rb6pHphXfbqz4VMnN1p7ZrlWB/g7XCdy/T5/Q8VD8=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
+     numpy
+     scipy
+     numba
+@@ -47,10 +54,11 @@ buildPythonPackage rec {
+     "tests/test_core.py"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library that can be used for a variety of time series data mining tasks";
++    changelog = "https://github.com/TDAmeritrade/stumpy/blob/${src.rev}/CHANGELOG.md";
+     homepage = "https://github.com/TDAmeritrade/stumpy";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+ }

@@ -1,49 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/minver: bump to 2.3.17
-Date: Fri, 08 Nov 2024 20:34:20 +0000
-Message-ID: <354586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/minver: bump to 2.3.17
+Date: Fri, 08 Nov 2024 20:34:21 +0000
+Message-ID: <354586.patch.086bfa238585@nixpkgs.nixlore.dev>
+In-Reply-To: <354586@nixpkgs.nixlore.dev>
+References: <354586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354586/commits/086bfa23858528d88acb6f700e09276546ca8a38
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first version that supports zstd compression, to create the option to eventually switch compression for the binary cache.
+The first version that supports zstd compression, to create the option
+to eventually switch compression for the binary cache.
 
-It was released one year ago on 2023-11-03 and first shipped in NixOS 23.11.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was released one year ago on 2023-11-03 and first shipped in NixOS
+23.11.
 ---
+ lib/minver.nix                                    | 2 +-
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354586
-base-commit: 717248d7283b98c0ab5d5f67cff1ceaffbdd81be
+diff --git a/lib/minver.nix b/lib/minver.nix
+index 507d45bba4dc..cb9c6ee3156f 100644
+--- a/lib/minver.nix
++++ b/lib/minver.nix
+@@ -1,2 +1,2 @@
+ # Expose the minimum required version for evaluating Nixpkgs
+-"2.3"
++"2.3.17"
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index d75a03e41ab9..d7a3cbc8f19f 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -195,6 +195,8 @@
+ 
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
+ 
++- Nixpkgs now requires Nix 2.3.17 or newer to allow for zstd compressed binary artifacts.
++
+ - The `sound` options have been removed or renamed, as they had a lot of unintended side effects. See [below](#sec-release-24.11-migration-sound) for details.
+ 
+ - The NVIDIA driver no longer defaults to the proprietary kernel module with versions >= 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open modules.

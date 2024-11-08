@@ -1,107 +1,49 @@
-From: "K900" <me@0upti.me>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pyside6: 6.8.0 -> 6.8.0.2, cherry-pick patch
-Date: Fri, 08 Nov 2024 09:30:54 +0000
-Message-ID: <354436.patch.28335ee34d50@nixpkgs.nixlore.dev>
-In-Reply-To: <354436@nixpkgs.nixlore.dev>
-References: <354436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.biopython: revert update 1.83 -> 1.84
+Date: Fri, 08 Nov 2024 09:32:37 +0000
+Message-ID: <354437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354436/commits/28335ee34d500fc48fe7b8ee69e016525d6062e1
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354437
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch fixes building Falkon and probably more things that use PySide.QtWebEngine.
----
- .../python-modules/pyside6/default.nix        | 10 +++++++-
- .../pyside6/fix-installing-docs.patch         | 25 +++++++++++++++++++
- .../python-modules/shiboken6/default.nix      |  8 +++---
- 3 files changed, 38 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyside6/fix-installing-docs.patch
+The last update of the package (here https://github.com/NixOS/nixpkgs/pull/345326, identified with git bisect) broke the build.
+I suggest to simply revert the update, until a fixed update is available.
+Closes https://github.com/NixOS/nixpkgs/issues/353639.
 
-diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-index 9464034178b2..652e84d9a366 100644
---- a/pkgs/development/python-modules/pyside6/default.nix
-+++ b/pkgs/development/python-modules/pyside6/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   cmake,
-   cups,
-   ninja,
-@@ -57,7 +58,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   inherit (shiboken6) version src;
- 
--  sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/pyside6";
-+  sourceRoot = "pyside-setup-everywhere-src-6.8.0/sources/pyside6";
-+
-+  patches = [
-+    # Manual backport of https://code.qt.io/cgit/pyside/pyside-setup.git/patch/?id=cacc9c5803a6dec820dd46211a836453183c8dab
-+    # to fit our structure.
-+    # FIXME: remove for 6.8.1
-+    ./fix-installing-docs.patch
-+  ];
- 
-   # cmake/Macros/PySideModules.cmake supposes that all Qt frameworks on macOS
-   # reside in the same directory as QtCore.framework, which is not true for Nix.
-diff --git a/pkgs/development/python-modules/pyside6/fix-installing-docs.patch b/pkgs/development/python-modules/pyside6/fix-installing-docs.patch
-new file mode 100644
-index 000000000000..4d8178f153e6
---- /dev/null
-+++ b/pkgs/development/python-modules/pyside6/fix-installing-docs.patch
-@@ -0,0 +1,25 @@
-+--- a/cmake/Macros/PySideModules.cmake
-++++ b/cmake/Macros/PySideModules.cmake
-+@@ -176,6 +176,14 @@ macro(create_pyside_module)
-+         set(${module_NAME}_glue_dependency ${${module_NAME}_glue})
-+     endif()
-+ 
-++    # Install module doc files.
-++    set(${module_NAME}_doc "${CMAKE_CURRENT_SOURCE_DIR}/../doc/${lower_module_name}.rst")
-++    set(${module_name}_doc_dependency "")
-++    if(EXISTS ${${module_NAME}_doc})
-++        install(FILES ${${module_NAME}_doc} DESTINATION share/PySide6${pyside6_SUFFIX}/doc)
-++        set(${module_NAME}_doc_dependency ${${module_NAME}_doc})
-++    endif()
-++
-+     # Install standalone glue files into typesystems subfolder, so that the resolved relative
-+     # paths remain correct.
-+     if (module_GLUE_SOURCES)
-+@@ -245,6 +253,7 @@ macro(create_pyside_module)
-+                         DEPENDS ${total_type_system_files}
-+                                 ${module_GLUE_SOURCES}
-+                                 ${${module_NAME}_glue_dependency}
-++                                ${${module_NAME}_doc_dependency}
-+                         WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-+                         COMMENT "Running generator for ${module_NAME}...")
-+ 
-\ No newline at end of file
-diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-index f49739d57c37..911f68900789 100644
---- a/pkgs/development/python-modules/shiboken6/default.nix
-+++ b/pkgs/development/python-modules/shiboken6/default.nix
-@@ -13,16 +13,16 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "shiboken6";
--  version = "6.8";
-+  version = "6.8.0.2";
- 
-   src = fetchurl {
-     # https://download.qt.io/official_releases/QtForPython/shiboken6/
-     # FIXME: inconsistent version numbers in directory name and tarball?
--    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-${finalAttrs.version}.0-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
--    hash = "sha256-XAWtOufnJ51tudyUpG6woF/Qk1NzCfdDnDhnG9clUZA=";
-+    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-6.8.0.2-src/pyside-setup-everywhere-src-6.8.0.tar.xz";
-+    hash = "sha256-Ghohmo8yfjQNJYJ1+tOp8mG48EvFcEF0fnPdatJStOE=";
-   };
- 
--  sourceRoot = "pyside-setup-everywhere-src-${finalAttrs.version}/sources/shiboken6";
-+  sourceRoot = "pyside-setup-everywhere-src-6.8.0/sources/shiboken6";
- 
-   patches = [ ./fix-include-qt-headers.patch ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354437
+base-commit: b5394df77e04dd7d3a5139ec203e2b087bd377ee

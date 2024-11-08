@@ -1,53 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] home-assistant-custom-components.powercalc: 1.20.3 -> 1.20.4
-Date: Fri, 08 Nov 2024 22:41:40 +0000
-Message-ID: <354622.patch.2584e47b6553@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.homeassistant-stubs: 2026.1.3 -> 2026.2.0
+Date: Fri, 08 Nov 2024 22:41:41 +0000
+Message-ID: <354622.patch.63e224fee8d1@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/2584e47b65535cfcedc348b004602210b8daa0b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/63e224fee8d15edde9932e74d799fc3ec2363e5b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bramstroker/homeassistant-powercalc/compare/v1.20.3...v1.20.4
+Diff: https://github.com/KapJI/homeassistant-stubs/compare/2026.1.3...2026.2.0
 
-Changelog: https://github.com/bramstroker/homeassistant-powercalc/releases/tag/v1.20.4
+Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.2.0
 ---
- .../custom-components/powercalc/package.nix              | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-index 1f9dd2efd282..ebc3973b6d85 100644
---- a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-@@ -17,13 +17,13 @@
- buildHomeAssistantComponent rec {
-   owner = "bramstroker";
-   domain = "powercalc";
--  version = "1.20.3";
-+  version = "1.20.4";
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 180bb49fdaf5..e6a5b40ea64f 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "homeassistant-powercalc";
-     tag = "v${version}";
--    hash = "sha256-z66VHJ/ZzQKvx4l00XGKvTBt9o4T+hv64oCGZNDRUng=";
-+    hash = "sha256-WtNUO7PIRqplGG/WQV1TJM+ta+4i1rNpfeFL9Q7uSdM=";
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
+-  version = "2026.1.3";
++  version = "2026.2.0";
+   pyproject = true;
+ 
+   disabled = python.version != home-assistant.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
+     tag = version;
+-    hash = "sha256-BfowhNb9A6zyCSsSJevjEal6PXkIwmnhm4a2tNt0Qg4=";
++    hash = "sha256-inB6ON75sX8L/DECt2jH/w+9i42+41zLmF0+UMAUwSg=";
    };
  
-   dependencies = [ numpy ];
-@@ -41,6 +41,11 @@ buildHomeAssistantComponent rec {
-     tests/setup.sh
-   '';
- 
-+  disabledTests = [
-+    # test contacts api.powercalc.nl
-+    "test_exception_is_raised_on_github_resource_unavailable"
-+  ];
-+
-   meta = {
-     changelog = "https://github.com/bramstroker/homeassistant-powercalc/releases/tag/${src.tag}";
-     description = "Custom Home Assistant component for virtual power sensors";
+   build-system = [

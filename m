@@ -1,15 +1,19 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ninja_1_11: init at 1.11.1
-Date: Fri, 08 Nov 2024 04:25:25 +0000
-Message-ID: <354367.c2463728872@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 04:25:37 +0000
+Message-ID: <354367.c2463729002@nixpkgs.nixlore.dev>
 In-Reply-To: <354367@nixpkgs.nixlore.dev>
 References: <354367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354367#issuecomment-2463728872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354367#issuecomment-2463729002
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to take the thumbs up as the closest thing we’ll get to Ninja maintainer approval here :)
+Result of `nixpkgs-review pr 354367` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ninja_1_11

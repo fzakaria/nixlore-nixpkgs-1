@@ -1,39 +1,38 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/40] wyvern: replace vendored with system libcurl
-Date: Fri, 08 Nov 2024 05:11:05 +0000
-Message-ID: <354399.patch.2c8e0bf62836@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/40] cargo-udeps: replace vendored with system libcurl
+Date: Fri, 08 Nov 2024 05:11:06 +0000
+Message-ID: <354399.patch.5e2be789a7a4@nixpkgs.nixlore.dev>
 In-Reply-To: <354399@nixpkgs.nixlore.dev>
 References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/2c8e0bf628368b3811058799d2aa956853e96ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/5e2be789a7a4fdfd913cc31b66f7d8c3136699fb
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wy/wyvern/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/rust/cargo-udeps/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wy/wyvern/package.nix b/pkgs/by-name/wy/wyvern/package.nix
-index 5afee81c6c0c..3e1f69dfb0a7 100644
---- a/pkgs/by-name/wy/wyvern/package.nix
-+++ b/pkgs/by-name/wy/wyvern/package.nix
-@@ -3,6 +3,7 @@
- , rustPlatform
- , cmake
- , pkg-config
-+, curl
- , openssl
- }:
+diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
+index 16ef0f6ea57b..dba026f28194 100644
+--- a/pkgs/development/tools/rust/cargo-udeps/default.nix
++++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, openssl, CoreServices, Security, libiconv, SystemConfiguration }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, curl, openssl, CoreServices, Security, libiconv, SystemConfiguration }:
  
-@@ -20,7 +21,7 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-cwk8yFt8JrYkYlNUW9n/bgMUA6jyOpG0TSh5C+eERLY=";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-udeps";
+@@ -15,8 +15,7 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ openssl ];
-+  buildInputs = [ curl openssl ];
+   nativeBuildInputs = [ pkg-config ];
  
-   meta = with lib; {
-     description = "Simple CLI client for installing and maintaining linux GOG games";
+-  # TODO figure out how to use provided curl instead of compiling curl from curl-sys
+-  buildInputs = [ openssl ]
++  buildInputs = [ curl openssl ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices Security libiconv SystemConfiguration ];
+ 
+   # Requires network access

@@ -1,47 +1,85 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: fix cross compilation for aarch64
-Date: Fri, 08 Nov 2024 19:50:55 +0000
-Message-ID: <354575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo: fix cross compilation for aarch64
+Date: Fri, 08 Nov 2024 19:50:56 +0000
+Message-ID: <354575.patch.7151986e2bae@nixpkgs.nixlore.dev>
+In-Reply-To: <354575@nixpkgs.nixlore.dev>
+References: <354575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354575/commits/7151986e2baef58094a0b131ae30453c04213117
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/354544
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/sudo/default.nix          |  4 ++
+ .../security/sudo/fix-cross-compilation.patch | 44 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/tools/security/sudo/fix-cross-compilation.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354575
-base-commit: fb465924dcb1e2e89ddcedf4bf6a16eec71ab78e
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index d238ef3166c6..4868724aac42 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-wNhNeX8GtzL8Vz0LeYroMSjCvDMFIFfwW1YOxry/oD0=";
+   };
+ 
++  # The bump to version 1.9.16 broke cross compilation for aarch64.
++  # This patch revert https://github.com/sudo-project/sudo/commit/920710b186ad11205b7f4969178555cd5fe23e20
++  patches = [ ./fix-cross-compilation.patch ];
++
+   prePatch = ''
+     # do not set sticky bit in nix store
+     substituteInPlace src/Makefile.in --replace 04755 0755
+diff --git a/pkgs/tools/security/sudo/fix-cross-compilation.patch b/pkgs/tools/security/sudo/fix-cross-compilation.patch
+new file mode 100644
+index 000000000000..bc2ea0c4c43e
+--- /dev/null
++++ b/pkgs/tools/security/sudo/fix-cross-compilation.patch
+@@ -0,0 +1,44 @@
++diff --git a/configure b/configure
++index 18eb2bdf2..8b349d18e 100755
++--- a/configure
+++++ b/configure
++@@ -24918,20 +24918,6 @@ printf "%s\n" "$as_me: WARNING: Replacing missing/broken (v)snprintf() with sudo
++ 
++ printf "%s\n" "#define PREFER_PORTABLE_SNPRINTF 1" >>confdefs.h
++ 
++-fi
++-if test X"$ac_cv_build_prog_cc_c99" != X"no"
++-then :
++-
++-    # If we have a C99 compiler and are cross-compiling, assume
++-    # C99-compliant v?snprintf().
++-    if test X"$ac_cv_have_working_snprintf$ac_cv_have_working_vsnprintf" = X"crosscross"
++-then :
++-
++-	ac_cv_have_working_snprintf=yes
++-	ac_cv_have_working_vsnprintf=yes
++-
++-fi
++-
++ fi
++ if test X"$ac_cv_have_working_snprintf$ac_cv_have_working_vsnprintf" = X"yesyes"
++ then :
++diff --git a/configure.ac b/configure.ac
++index 28b63ef0d..bceb9d6ff 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -3061,14 +3061,6 @@ AS_IF([test X"$sudo_mktemp" = X"yes"], [
++     COMPAT_TEST_PROGS="${COMPAT_TEST_PROGS}${COMPAT_TEST_PROGS+ }mktemp_test"
++ ])
++ AX_FUNC_SNPRINTF
++-AS_IF([test X"$ac_cv_prog_cc_c99" != X"no"], [
++-    # If we have a C99 compiler and are cross-compiling, assume
++-    # C99-compliant v?snprintf().
++-    AS_IF([test X"$ac_cv_have_working_snprintf$ac_cv_have_working_vsnprintf" = X"crosscross"], [
++-	ac_cv_have_working_snprintf=yes
++-	ac_cv_have_working_vsnprintf=yes
++-    ])
++-])
++ AS_IF([test X"$ac_cv_have_working_snprintf$ac_cv_have_working_vsnprintf" = X"yesyes"], [
++     # System has a C99-compliant v?snprintf(), check for v?asprintf()
++     AC_CHECK_FUNCS([asprintf], [], [

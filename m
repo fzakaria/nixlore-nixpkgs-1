@@ -1,27 +1,19 @@
-From: "knvpk" <knvpk@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.harlequin-mysql: init at 0.3.0
-Date: Fri, 08 Nov 2024 17:48:24 +0000
-Message-ID: <353633.rc1834835550@nixpkgs.nixlore.dev>
-In-Reply-To: <353633.rc1834624901@nixpkgs.nixlore.dev>
-References: <353633@nixpkgs.nixlore.dev> <353633.rc1834624901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galaxy-buds-client: 4.5.4 -> 5.1.0
+Date: Fri, 08 Nov 2024 17:49:18 +0000
+Message-ID: <353561.c2465424890@nixpkgs.nixlore.dev>
+In-Reply-To: <353561@nixpkgs.nixlore.dev>
+References: <353561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#discussion_r1834835550
-X-GitHub-Login: knvpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353561#issuecomment-2465424890
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/harlequin-mysql/default.nix b/pkgs/development/python-modules/harlequin-mysql/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    "harlequin"
-> +  ];
-> +
-> +  meta = {
-> +    description = "A Harlequin adapter for MySQL";
-> +    homepage = "https://pypi.org/project/harlequin-mysql/";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ pcboy ];
+> Alright, dotnet is a bit confusing. Because I am using `nix-build -A galaxy-buds-client` locally and the package builds just fine..
 
-Hi @FliegendeWurst , I want to maintain this, so shall i add it in `maintainers-list.nix`?
+This is the error thrown by the ofborg aarch64-linux check. I haven't looked if it was already broken on aarch64-linux, yet. 
+
+Actually, looks like it is https://hydra.nixos.org/build/277171811

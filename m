@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.0.7 -> 4.0.14
-Date: Mon, 04 Nov 2024 22:15:31 +0000
-Message-ID: <335740.c2455811100@nixpkgs.nixlore.dev>
-In-Reply-To: <335740@nixpkgs.nixlore.dev>
-References: <335740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gaphor: 2.8.2 -> 2.26.0
+Date: Fri, 08 Nov 2024 03:59:39 +0000
+Message-ID: <335627.c2463708606@nixpkgs.nixlore.dev>
+In-Reply-To: <335627@nixpkgs.nixlore.dev>
+References: <335627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335740#issuecomment-2455811100
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627#issuecomment-2463708606
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+ZHF: https://github.com/NixOS/nixpkgs/issues/352882

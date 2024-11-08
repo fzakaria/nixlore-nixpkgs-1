@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 318 -> 328
-Date: Thu, 07 Nov 2024 23:43:50 +0000
-Message-ID: <342328.merged.1731023030@nixpkgs.nixlore.dev>
-In-Reply-To: <342328@nixpkgs.nixlore.dev>
-References: <342328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: enable cdio_paranoia.
+Date: Fri, 08 Nov 2024 21:45:08 +0000
+Message-ID: <342358.merged.1731102308@nixpkgs.nixlore.dev>
+In-Reply-To: <342358@nixpkgs.nixlore.dev>
+References: <342358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342328
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342358
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a390a396dde7a2f7fe35b79a0fb06061318a2188.
+Merged into master as 1610bc14f2a36637da7192a2f1148b771021082c.

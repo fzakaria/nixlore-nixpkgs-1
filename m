@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.30 -> 0.5.1
-Date: Fri, 08 Nov 2024 21:58:39 +0000
-Message-ID: <354450.c2465814526@nixpkgs.nixlore.dev>
-In-Reply-To: <354450@nixpkgs.nixlore.dev>
-References: <354450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4-layer-shell: 1.0.3 -> 1.0.4
+Date: Fri, 08 Nov 2024 22:03:56 +0000
+Message-ID: <354550.r2424993843@nixpkgs.nixlore.dev>
+In-Reply-To: <354550@nixpkgs.nixlore.dev>
+References: <354550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354450#issuecomment-2465814526
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354550#pullrequestreview-2424993843
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maybe it needs to point `staging` branch because it's breaking release
+Approved.
 
-Yes, true.
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/81] haskellPackages: update stackage and hackage
-Date: Fri, 08 Nov 2024 07:50:51 +0000
-Message-ID: <354270.c2463980922@nixpkgs.nixlore.dev>
-In-Reply-To: <354270@nixpkgs.nixlore.dev>
-References: <354270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marktext: build from source
+Date: Fri, 08 Nov 2024 07:51:18 +0000
+Message-ID: <354253.rc1833858993@nixpkgs.nixlore.dev>
+In-Reply-To: <354253.patch.68e8a6ef35c0@nixpkgs.nixlore.dev>
+References: <354253@nixpkgs.nixlore.dev> <354253.patch.68e8a6ef35c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270#issuecomment-2463980922
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354253#discussion_r1833858993
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[OfBorg's estimate](https://gist.github.com/GrahamcOfBorg/ba3f884e397079971a8ee0361e6372a0) from that iteration was around 51k rebuilds total (all 4 platforms).  The haskell-updates jobset prepared about 14k, which is partially because we deactivated its darwin builds some time ago.
+> diff --git a/pkgs/by-name/ma/marktext/package.nix b/pkgs/by-name/ma/marktext/package.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +      "-L${lib.getLib xorg.libX11}/lib"
+> +      "-L${lib.getLib xorg.libxkbfile}/lib"
+> +      "-L${lib.getLib libsecret}/lib"
+> +      "-L${lib.getLib fontconfig}/lib"
+> +      "-L${lib.getLib xorg.xorgproto}/lib"
+> +    ];
+> +  };
+> +
+
+```suggestion
+```

@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aws-lambda-builders: 1.50.0 -> 1.51.0
-Date: Fri, 08 Nov 2024 08:36:30 +0000
-Message-ID: <354425.patch.90aec31ff502@nixpkgs.nixlore.dev>
-In-Reply-To: <354425@nixpkgs.nixlore.dev>
-References: <354425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syshud: 0-unstable-2024-09-26 -> 0-unstable-2024-11-04
+Date: Fri, 08 Nov 2024 08:39:47 +0000
+Message-ID: <354422.rc1833938581@nixpkgs.nixlore.dev>
+In-Reply-To: <354422.patch.51fc0761d208@nixpkgs.nixlore.dev>
+References: <354422@nixpkgs.nixlore.dev> <354422.patch.51fc0761d208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354425/commits/90aec31ff5024d3746f2c42994f46c29b97e1692
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354422#discussion_r1833938581
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
+> @@ -14,18 +14,22 @@
+> [...]
+> +    rev = "157b725a3f29d67f16c25fb3062b62ad6fec4e15";
+> +    hash = "sha256-q04xYOdnnyUyiFc72Gzk65fWzQgYSOACPUXIk7kvIP8=";
+>    };
+>  
+>    postPatch = ''
+>      substituteInPlace Makefile \
+> -      --replace-fail 'pkg-config' ''${PKG_CONFIG}
+> +      --replace-fail pkg-config ''${PKG_CONFIG}
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 97257d6108ff..c95866a9b584 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.50.0";
-+  version = "1.51.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GXpyO+Qd6NP5yxWn1kw34x+P5uyR0rcNlzwivT6eHdE=";
-+    hash = "sha256-9EmhOehkXf6aUu6GLhzE0nkfyx+8ovv+Hr7w7DszXTg=";
-   };
- 
-   postPatch = ''
+```suggestion
+      --replace-fail pkg-config ${PKG_CONFIG}
+```
+
+accident ?

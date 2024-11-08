@@ -1,21 +1,15 @@
-From: "dvishal485" <dvishal485@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-focaltech-2808-a658: init at 1.94.4
-Date: Fri, 08 Nov 2024 13:12:46 +0000
-Message-ID: <354311.c2464722607@nixpkgs.nixlore.dev>
-In-Reply-To: <354311@nixpkgs.nixlore.dev>
-References: <354311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp: v2.10.38 -> v3.0.0-RC1
+Date: Fri, 08 Nov 2024 13:21:55 +0000
+Message-ID: <354247.closed.1731072115@nixpkgs.nixlore.dev>
+In-Reply-To: <354247@nixpkgs.nixlore.dev>
+References: <354247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354311#issuecomment-2464722607
-X-GitHub-Login: dvishal485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354247
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So instead of 5 commits this should be 2 commits, one adding yourself to the maintainers list and the other is the package init.
-
-I understand the guidelines. But unfortunately the changes were made one by one independently. So changes were made in single branch. Also I didn't read about specific RFC style formatting earlier, which were pointed out by GitHub actions only after creation of PR.
-
-Being first time contributor, I don't think reviewers would mind :D
-
-Will take care of it in upcoming PRs.
+Closed without merging.

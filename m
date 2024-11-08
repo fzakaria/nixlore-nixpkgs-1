@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netlify-cli: 12.2.4 -> 17.37.1, migrate to buildNpmPackage
-Date: Fri, 08 Nov 2024 10:27:32 +0000
-Message-ID: <350891.rc1834098857@nixpkgs.nixlore.dev>
-In-Reply-To: <350891.patch.4c0227b02a65@nixpkgs.nixlore.dev>
-References: <350891@nixpkgs.nixlore.dev> <350891.patch.4c0227b02a65@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 12:25:28 +0000
+Message-ID: <350891.rc1834323560@nixpkgs.nixlore.dev>
+In-Reply-To: <350891.rc1834098857@nixpkgs.nixlore.dev>
+References: <350891@nixpkgs.nixlore.dev> <350891.rc1834098857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350891#discussion_r1834098857
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350891#discussion_r1834323560
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = with lib.maintainers; [ winter ];
 
-Thats not you, or is it?
+Whoops, would fix shortly. 😅

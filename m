@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] goku: 0.6.0 -> 0.7.2; refactor
-Date: Fri, 08 Nov 2024 05:17:32 +0000
-Message-ID: <353144.merged.1731043052@nixpkgs.nixlore.dev>
-In-Reply-To: <353144@nixpkgs.nixlore.dev>
-References: <353144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresqlPackages.pljava:init at version 1.6.7
+Date: Fri, 08 Nov 2024 07:20:02 +0000
+Message-ID: <353530.c2463938465@nixpkgs.nixlore.dev>
+In-Reply-To: <353530@nixpkgs.nixlore.dev>
+References: <353530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353144
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353530#issuecomment-2463938465
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e818264fe227ad8861e0598166cf1417297fdf54.
+Oof, take care and get well soon.
+When you're ready, I'll gladly help getting this merged.

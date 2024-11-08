@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sbom-utility: 0.16.0 -> 0.17.0
-Date: Fri, 08 Nov 2024 18:09:30 +0000
-Message-ID: <354420.c2465465294@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 18:09:44 +0000
+Message-ID: <354420.merged.1731089384@nixpkgs.nixlore.dev>
 In-Reply-To: <354420@nixpkgs.nixlore.dev>
 References: <354420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354420#issuecomment-2465465294
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354420
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d494c4c35a8a06a2e11fb30791942b7c4274e309.

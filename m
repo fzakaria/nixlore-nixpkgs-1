@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gaphor: 2.8.2 -> 2.26.0
-Date: Fri, 08 Nov 2024 03:59:39 +0000
-Message-ID: <335627.c2463708606@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 12:16:15 +0000
+Message-ID: <335627.r2423648074@nixpkgs.nixlore.dev>
 In-Reply-To: <335627@nixpkgs.nixlore.dev>
 References: <335627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627#issuecomment-2463708606
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627#pullrequestreview-2423648074
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

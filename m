@@ -1,34 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.shd101wyy.markdown-preview-enhanced: 0.8.14 -> 0.8.15
-Date: Fri, 08 Nov 2024 10:28:50 +0000
-Message-ID: <354447.patch.eeb52b79d149@nixpkgs.nixlore.dev>
-In-Reply-To: <354447@nixpkgs.nixlore.dev>
-References: <354447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages: Gear 24.08.2 -> 24.08.3
+Date: Fri, 08 Nov 2024 10:29:04 +0000
+Message-ID: <354436.rc1834106177@nixpkgs.nixlore.dev>
+In-Reply-To: <354436.rc1834088157@nixpkgs.nixlore.dev>
+References: <354436@nixpkgs.nixlore.dev> <354436.rc1834088157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354447/commits/eeb52b79d14988f95ed368b6cef80bef526070d2
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354436#discussion_r1834106177
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/shd101wyy/vscode-markdown-preview-enhanced/releases/tag/0.8.15
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+> @@ -13,16 +13,16 @@ let
+> [...]
+> +  version = "6.8.0.2";
+>  
+>    src = fetchurl {
+>      # https://download.qt.io/official_releases/QtForPython/shiboken6/
+>      # FIXME: inconsistent version numbers in directory name and tarball?
+> -    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-${finalAttrs.version}.0-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
+> -    hash = "sha256-XAWtOufnJ51tudyUpG6woF/Qk1NzCfdDnDhnG9clUZA=";
+> +    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-6.8.0.2-src/pyside-setup-everywhere-src-6.8.0.tar.xz";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0296d6d68b88..8666944154de 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4301,8 +4301,8 @@ let
-         mktplcRef = {
-           publisher = "shd101wyy";
-           name = "markdown-preview-enhanced";
--          version = "0.8.14";
--          hash = "sha256-vCuuPB/GTkM2xCBn1UF3CZwP49Ge/8eelHhg67EG7tQ=";
-+          version = "0.8.15";
-+          hash = "sha256-aW2Ri73xIl/1q/Yoi5qg25fjx7l55QfXAn+M+JuoN+A=";
-         };
-         meta = {
-           description = "Provides a live preview of markdown using either markdown-it or pandoc";
+They are exceptionally inconsistent with naming things. At this point I've just given up and hardcoded the version instead of trying to figure out the exact algorithm, since I'm pretty sure they actually just do it manually.

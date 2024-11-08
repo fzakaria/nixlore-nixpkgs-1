@@ -1,33 +1,19 @@
-From: "ellyxir" <ellyxir@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: altirra
-Date: Fri, 08 Nov 2024 11:09:51 +0000
-Message-ID: <354457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt2: 2.0.5 -> 2.1.0
+Date: Fri, 08 Nov 2024 11:11:05 +0000
+Message-ID: <354455.c2464431796@nixpkgs.nixlore.dev>
+In-Reply-To: <354455@nixpkgs.nixlore.dev>
+References: <354455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354457
-X-GitHub-Login: ellyxir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354455#issuecomment-2464431796
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-altirra is an 8-bit Atari computer emulator
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://www.virtualdub.org/altirra.html
-* source URL: on homepage, but arch made a copy here: https://aur.archlinux.org/altirra.git
-* license: GNU General Public License (GPL), version 2
-* platforms: wine
-* see arch package for more info: https://aur.archlinux.org/packages/altirra
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354457
+- treefmt2

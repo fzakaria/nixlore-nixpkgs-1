@@ -1,34 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "istudyatuni" <istudyatuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `kdePackages.plasma-camera`
-Date: Fri, 08 Nov 2024 19:32:12 +0000
-Message-ID: <354570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.0.8
+Date: Fri, 08 Nov 2024 19:33:41 +0000
+Message-ID: <354565.c2465607218@nixpkgs.nixlore.dev>
+In-Reply-To: <354565@nixpkgs.nixlore.dev>
+References: <354565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354570
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354565#issuecomment-2465607218
+X-GitHub-Login: istudyatuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Camera Application for Plasma Mobile.
-
-It supports different resolutions, different white balance modes and switching between different camera devices.
-
-**Metadata**
-
-* homepage URL: https://apps.kde.org/plasma.camera/
-* source URL: https://invent.kde.org/plasma-mobile/plasma-camera
-* license: gpl3+
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354570
+Please [include word fix/close](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests#linking-a-pull-request-to-an-issue) before issue mention to close it automatically on merge

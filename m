@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
-Date: Thu, 07 Nov 2024 07:01:57 +0000
-Message-ID: <285606.r2420101084@nixpkgs.nixlore.dev>
-In-Reply-To: <285606@nixpkgs.nixlore.dev>
-References: <285606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
+Date: Fri, 08 Nov 2024 07:00:15 +0000
+Message-ID: <285941.closed.1731049215@nixpkgs.nixlore.dev>
+In-Reply-To: <285941@nixpkgs.nixlore.dev>
+References: <285941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285606#pullrequestreview-2420101084
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed without merging.

@@ -1,29 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runInLinuxVM: fix for structured attrs
-Date: Fri, 08 Nov 2024 17:32:44 +0000
-Message-ID: <354535.rc1834813333@nixpkgs.nixlore.dev>
-In-Reply-To: <354535.patch.97ed6b4565e7@nixpkgs.nixlore.dev>
-References: <354535@nixpkgs.nixlore.dev> <354535.patch.97ed6b4565e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "haskellPackages: update stackage and hackage"
+Date: Fri, 08 Nov 2024 17:37:12 +0000
+Message-ID: <354547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#discussion_r1834813333
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354547
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-> @@ -233,6 +236,8 @@ rec {
->  
->  
->    vmRunCommand = qemuCommand: writeText "vm-run" ''
-> +    [ -f "''${NIX_ATTRS_SH_FILE-}" ] && source "$NIX_ATTRS_SH_FILE"
+Reverts NixOS/nixpkgs#351154
 
-Is it safe to assume that there won't be error when sourcing `"$NIX_ATTRS_SH_FILE"`?
+Let's move the merge to `staging-next` to make it somewhat easier on the infra.  This has been discussed a bit in #staging chat.
 
-Executing inside the `if` structure will stop the build upon errors:
-```suggestion
-    if [ -f "''${NIX_ATTRS_SH_FILE-}" ]; then
-      source "$NIX_ATTRS_SH_FILE"
-    fi
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354547
+base-commit: 8991dc8e9dc52974d9cdf73ebd89e1f12ccb1eda

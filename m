@@ -1,82 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python313Packages.audioop-lts: init at 0.2.1
-Date: Fri, 08 Nov 2024 22:49:50 +0000
-Message-ID: <354627.patch.6297a64a36e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python313Packages.aiohttp: 3.11.0 -> 3.11.2
+Date: Fri, 08 Nov 2024 22:49:51 +0000
+Message-ID: <354627.patch.98d9ddb0efb6@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/6297a64a36e1c613cc7f2c40979c8e7ce8a73d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/98d9ddb0efb62473c474fd5e34585c13461743cf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/aio-libs/aiohttp/blob/v3.11.2/CHANGES.rst
 ---
- .../python-modules/audioop-lts/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/audioop-lts/default.nix
+ pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/audioop-lts/default.nix b/pkgs/development/python-modules/audioop-lts/default.nix
-new file mode 100644
-index 000000000000..b25454bf0671
---- /dev/null
-+++ b/pkgs/development/python-modules/audioop-lts/default.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  fetchFromGitHub,
-+  setuptools,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "audioop-lts";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "AbstractUmbra";
-+    repo = "audioop";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-tx5/dcyEfHlYRohfYW/t0UkLiZ9LJHmI8g3sC3+DGAE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  preCheck = ''
-+    rm -rf audioop
-+  '';
-+
-+  pythonImportsCheck = [
-+    "audioop"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/AbstractUmbra/audioop/releases/tag/${version}";
-+    description = "An LTS port of Python's `audioop` module";
-+    homepage = "https://github.com/AbstractUmbra/audioop";
-+    license = lib.licenses.psfl;
-+    maintainers = with lib.maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9cd37049411a..594b9a9197e1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -984,6 +984,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 8d064d79d1e4..867a78484ad9 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -46,7 +46,7 @@
  
-   audio-metadata = callPackage ../development/python-modules/audio-metadata { };
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.11.0";
++  version = "3.11.2";
+   pyproject = true;
  
-+  audioop-lts = callPackage ../development/python-modules/audioop-lts { };
-+
-   audioread = callPackage ../development/python-modules/audioread { };
+   disabled = pythonOlder "3.8";
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-/BtXCB50zy+s8ZLdSumsIDy8JFyk+WgUN2hUgduasM0=";
++    hash = "sha256-+a5ok4jg6+eL8uQBqZ6AaaZ1wNqJyh6Fxe08VOoJxNM=";
+   };
  
-   audiotools = callPackage ../development/python-modules/audiotools {
+   patches = [

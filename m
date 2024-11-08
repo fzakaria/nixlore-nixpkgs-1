@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mim-solvers: init at 0.0.5
-Date: Fri, 08 Nov 2024 11:01:12 +0000
-Message-ID: <345494.merged.1731063672@nixpkgs.nixlore.dev>
-In-Reply-To: <345494@nixpkgs.nixlore.dev>
-References: <345494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesonlsp: 4.3.5 -> 4.3.7
+Date: Fri, 08 Nov 2024 21:20:55 +0000
+Message-ID: <345407.c2465768431@nixpkgs.nixlore.dev>
+In-Reply-To: <345407@nixpkgs.nixlore.dev>
+References: <345407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345494
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345407#issuecomment-2465768431
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6011527ff3414becb450a595b23273bc2fab1e32.
+darwin build still failing.

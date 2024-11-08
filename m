@@ -1,55 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python313Packages.trustme: 1.1.0 -> 1.2.0
-Date: Fri, 08 Nov 2024 22:48:22 +0000
-Message-ID: <354627.patch.fd30f2796b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python313Packages.watchdog: 4.0.2 -> 5.0.3
+Date: Fri, 08 Nov 2024 22:48:23 +0000
+Message-ID: <354627.patch.e5fb68f685aa@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/fd30f2796b08596646c9a43fd439c4177f53c0ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/e5fb68f685aa5f70cd578cc3c57eef79fbb0c231
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://trustme.readthedocs.io/en/latest/#trustme-1-2-0-2024-10-07
+https://github.com/gorakhargosh/watchdog/blob/v5.0.3/changelog.rst
 ---
- pkgs/development/python-modules/trustme/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/watchdog/default.nix            | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
-index 297a666dc5b3..dc7ff7816681 100644
---- a/pkgs/development/python-modules/trustme/default.nix
-+++ b/pkgs/development/python-modules/trustme/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   cryptography,
-   fetchPypi,
-+  hatchling,
-   idna,
-   pyopenssl,
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index f9c205f3c725..f12797a153c0 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -10,32 +10,32 @@
    pytestCheckHook,
-@@ -12,17 +13,19 @@
+   pythonOlder,
+   pyyaml,
++  setuptools,
+   apple-sdk_11,
+ }:
  
  buildPythonPackage rec {
-   pname = "trustme";
--  version = "1.1.0";
+   pname = "watchdog";
+-  version = "4.0.2";
 -  format = "setuptools";
-+  version = "1.2.0";
+-
+-  disabled = pythonOlder "3.7";
++  version = "5.0.3";
 +  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-U3Wtf7QnB0vslWWS4NTuKkz02miTThukvPQhcSa8ReY=";
-+    hash = "sha256-7SJk+0bDVFnm3p5FTtS6tzvkS2oqJq1Bf5toVK67ZEo=";
+-    hash = "sha256-tN+7bEkiG+RTViPqRHSk1u4KnO9KgLIMKNtNhYtk4nA=";
++    hash = "sha256-EI9Cp/A0UEKoVNTQrQg0t0HUITMNX1dbgcsnuINQAXY=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ hatchling ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-     cryptography
-     idna
-   ];
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11;
+ 
+   optional-dependencies.watchmedo = [ pyyaml ];
+ 
+   nativeCheckInputs = [
+-    eventlet
+     flaky
+     pytest-cov-stub
+     pytest-timeout
+     pytestCheckHook
+-  ] ++ optional-dependencies.watchmedo;
++  ] ++ optional-dependencies.watchmedo ++ lib.optionals (pythonOlder "3.13") [ eventlet ];
+ 
+   postPatch = ''
+     substituteInPlace setup.cfg \

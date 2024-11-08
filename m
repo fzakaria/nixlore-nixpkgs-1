@@ -1,23 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bruno: 1.34.0 -> 1.34.2
-Date: Fri, 08 Nov 2024 20:06:10 +0000
-Message-ID: <354103.c2465664278@nixpkgs.nixlore.dev>
-In-Reply-To: <354103@nixpkgs.nixlore.dev>
-References: <354103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-focaltech-2808-a658: init at 1.94.4
+Date: Fri, 08 Nov 2024 20:06:40 +0000
+Message-ID: <354311.rc1835006014@nixpkgs.nixlore.dev>
+In-Reply-To: <354311.patch.8e67b23d40ba@nixpkgs.nixlore.dev>
+References: <354311@nixpkgs.nixlore.dev> <354311.patch.8e67b23d40ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354103#issuecomment-2465664278
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354311#discussion_r1835006014
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @gepbird Were you wanting to get these in before the other PR?
+> diff --git a/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix b/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +      inherit (meta) description;
+> +      cflags = [ "-I${variables.includedir}/libfprint-2" ];
+> +      libs = [
+> +        "-L${variables.libdir}"
+> +        "-lfprint-2"
+> +      ];
+> +      variables = rec {
+> +        prefix = "${placeholder "out"}";
 
-@khaneliman
-
-We can either go with only https://github.com/NixOS/nixpkgs/pull/354339 created by @lucasew. We're waiting for his response to reviews.
-
-Or go with this and https://github.com/NixOS/nixpkgs/pull/354111 (in this order) created by me. If this is the case let me know and I'll update and undraft https://github.com/NixOS/nixpkgs/pull/354111.
-
-I'm happy with either :)
+So this just... works in `makePkgconfigItem`? What wizardry is this?

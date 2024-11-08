@@ -1,50 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.influxdb-client: 1.49.0 -> 1.50.0
-Date: Fri, 08 Nov 2024 22:41:02 +0000
-Message-ID: <354622.patch.5c8b21beda3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python313Packages.aioamazondevices: 11.0.2 -> 11.1.1
+Date: Fri, 08 Nov 2024 22:41:03 +0000
+Message-ID: <354622.patch.ba0d9af53ca9@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/5c8b21beda3f67bcde5c55de131502a9c3f27c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/ba0d9af53ca94897fc68abeff16995f0558e3f6d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/influxdata/influxdb-client-python/compare/v1.49.0...v1.50.0
+Diff: https://github.com/chemelli74/aioamazondevices/compare/v11.0.2...v11.1.1
 
-Changelog: https://github.com/influxdata/influxdb-client-python/blob/v1.50.0/CHANGELOG.md
+Changelog: https://github.com/chemelli74/aioamazondevices/blob/v11.1.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/influxdb-client/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aioamazondevices/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index ba0c5e43bc62..40eb8a11e7ee 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/aioamazondevices/default.nix b/pkgs/development/python-modules/aioamazondevices/default.nix
+index efbd55a78b3a..184b4c486d4b 100644
+--- a/pkgs/development/python-modules/aioamazondevices/default.nix
++++ b/pkgs/development/python-modules/aioamazondevices/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.49.0";
-+  version = "1.50.0";
+   pname = "aioamazondevices";
+-  version = "11.0.2";
++  version = "11.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
+     owner = "chemelli74";
+     repo = "aioamazondevices";
      tag = "v${version}";
--    hash = "sha256-lu3we/KXwP3oC9bfv6gzbwacOVLGSuPBf9giwmsHXgI=";
-+    hash = "sha256-39ioVlTgvICHArTNhfXZQ+WrUda2B5LxLtMwXWp6krU=";
+-    hash = "sha256-nxKWnNLmraPtMA+WZO4FOWbcbZr/HS6dhACKcFUq7D0=";
++    hash = "sha256-D0QxCnwyXtHvcx+BaO4mzGuZxLZtgogQpHXvFckX9f8=";
    };
  
-   build-system = [ setuptools ];
-@@ -32,7 +32,6 @@ buildPythonPackage rec {
-     certifi
-     python-dateutil
-     reactivex
--    setuptools
-     urllib3
-   ];
- 
+   build-system = [ poetry-core ];

@@ -1,64 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python313Packages.ipdb: disable failing tests
-Date: Fri, 08 Nov 2024 22:49:00 +0000
-Message-ID: <354627.patch.41b458bf839b@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python313Packages.pkginfo: 1.11.1 -> 1.11.2
+Date: Fri, 08 Nov 2024 22:49:01 +0000
+Message-ID: <354627.patch.59d776981717@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/41b458bf839b2311617d78c86ff7f40b94e20d18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/59d776981717f35ab70669b67f153a19fa7b8498
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipdb/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../development/python-modules/pkginfo/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipdb/default.nix b/pkgs/development/python-modules/ipdb/default.nix
-index 84123590fe1b..9d140f2bebfa 100644
---- a/pkgs/development/python-modules/ipdb/default.nix
-+++ b/pkgs/development/python-modules/ipdb/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/pkginfo/default.nix b/pkgs/development/python-modules/pkginfo/default.nix
+index 069ffd31a4ab..f21b2b38c844 100644
+--- a/pkgs/development/python-modules/pkginfo/default.nix
++++ b/pkgs/development/python-modules/pkginfo/default.nix
+@@ -2,21 +2,29 @@
    lib,
    buildPythonPackage,
    fetchPypi,
-+  pythonAtLeast,
-   pythonOlder,
-   decorator,
-   ipython,
-@@ -9,7 +10,8 @@
-   exceptiongroup,
-   tomli,
-   setuptools,
--  unittestCheckHook,
-+  pytestCheckHook,
-+  pytest-timeout,
++  setuptools,
+   pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-@@ -36,12 +38,22 @@ buildPythonPackage rec {
-       tomli
-     ];
+   pname = "pkginfo";
+-  version = "1.11.1";
+-  format = "setuptools";
++  version = "1.11.2";
++  pyproject = true;
  
--  nativeCheckInputs = [ unittestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Lg3KHPTI45ZE7tMkCOqZZu4V4NMkxiuomaOTs8a0Z6o=";
++    hash = "sha256-xryRa4KY0VnjHywhbjXuW4bafaGIdPh5eY0KGYNTfIY=";
+   };
  
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
- 
-+  disabledTestPaths =
-+    [
-+      # OSError: pytest: reading from stdin while output is captured!  Consider using `-s`.
-+      "manual_test.py"
-+    ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [
-+      # tests get stuck
-+      "tests/test_opts.py"
-+    ];
++  build-system = [ setuptools ];
 +
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = [
++    # wheel metadata version mismatch 2.1 vs 2.3
++    "test_installed_ctor_w_dist_info"
++  ];
++
+   pythonImportsCheck = [ "pkginfo" ];
+ 
    meta = with lib; {
-     homepage = "https://github.com/gotcha/ipdb";
-     description = "IPython-enabled pdb";

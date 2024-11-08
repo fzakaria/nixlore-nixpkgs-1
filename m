@@ -1,19 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
-Date: Fri, 08 Nov 2024 08:40:46 +0000
-Message-ID: <354332.c2464134862@nixpkgs.nixlore.dev>
-In-Reply-To: <354332@nixpkgs.nixlore.dev>
-References: <354332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx-gui: 1.0.3 -> 1.0.4
+Date: Fri, 08 Nov 2024 08:48:58 +0000
+Message-ID: <354370.c2464149848@nixpkgs.nixlore.dev>
+In-Reply-To: <354370@nixpkgs.nixlore.dev>
+References: <354370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332#issuecomment-2464134862
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354370#issuecomment-2464149848
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Currently segfaults and I have no idea why :(
-> 
-> Is it the same problem as #327860? Try the fix in #335658.
-
-I tried adding the fix but it doesn't seem to work — looking at the stacktrace the SIGSEGV appears to be caused by something else
+Closing PR as it needs a manual edit to fix.

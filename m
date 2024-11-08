@@ -1,52 +1,69 @@
-From: "kwaa" <kwaa@users.noreply.github.com>
+From: =?utf-8?q?=E8=97=8D+85CD?= <50108258+kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
-Date: Fri, 08 Nov 2024 06:07:17 +0000
-Message-ID: <354408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hatsu: 0.2.2 -> 0.3.0
+Date: Fri, 08 Nov 2024 06:07:18 +0000
+Message-ID: <354408.patch.2a4fc94d33fb@nixpkgs.nixlore.dev>
+In-Reply-To: <354408@nixpkgs.nixlore.dev>
+References: <354408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408/commits/2a4fc94d33fbc4ca2ba1a52e34779cb1f4f88bc5
 X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/importantimport/hatsu/releases/tag/v0.3.0
-
-Tested basic functionality of binary files via:
-```bash
-nix run .#hatsu -- --version
-HATSU_PRIMARY_ACCOUNT="kwaa.dev" HATSU_DOMAIN="hatsu.local" nix run .#hatsu
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ha/hatsu/package.nix | 26 ++++++++++----------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354408
-base-commit: 449ec96e20a27c467956b3d05356a4863427d93d
+diff --git a/pkgs/by-name/ha/hatsu/package.nix b/pkgs/by-name/ha/hatsu/package.nix
+index a5f5131d78ec..c395195a16a2 100644
+--- a/pkgs/by-name/ha/hatsu/package.nix
++++ b/pkgs/by-name/ha/hatsu/package.nix
+@@ -1,28 +1,21 @@
+-{ cmake
+-, fetchFromGitHub
+-, gitUpdater
+-, lib
+-, openssl
+-, pkg-config
+-, rustPlatform
++{
++  fetchFromGitHub,
++  gitUpdater,
++  lib,
++  rustPlatform,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "hatsu";
+-  version = "0.2.2";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "importantimport";
+     repo = "hatsu";
+-    rev = "v${version}";
+-    hash = "sha256-iQrwqv5q002rJMcvUhlsLVN3O7mHyL5zmLGjegZDVG0=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-K+8X/bNPdjxBSJdlFIXUUOXlTq7Cgol3fFToj5KzbeE=";
+   };
+ 
+-  cargoHash = "sha256-LkGkifmHy7cEGrPg0WCf1nCGfcW60AGWQSB0Zb01mk0=";
+-
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ openssl ];
+-
+-  env = { OPENSSL_NO_VENDOR = true; };
++  cargoHash = "sha256-+fNFy3WnQKtDjpNU3veoR2JrBNHj6/Wz2MQP38SR23I=";
+ 
+   passthru.updateScript = gitUpdater {
+     rev-prefix = "v";
+@@ -32,6 +25,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "Self-hosted and fully-automated ActivityPub bridge for static sites";
+     homepage = "https://github.com/importantimport/hatsu";
++    changelog = "https://github.com/importantimport/hatsu/releases/tag/v${version}";
+     license = lib.licenses.agpl3Only;
+     mainProgram = "hatsu";
+     maintainers = with lib.maintainers; [ kwaa ];

@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpalharini" <jpalharini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netmaker-full: 0.25.0 -> 0.26.0
-Date: Fri, 08 Nov 2024 19:58:19 +0000
-Message-ID: <354577.patch.7d05609d5b23@nixpkgs.nixlore.dev>
-In-Reply-To: <354577@nixpkgs.nixlore.dev>
-References: <354577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_zfs=5Funstable_2.3.0-rc2_=E2=86=92_2.3.0-rc3?=
+Date: Fri, 08 Nov 2024 20:00:40 +0000
+Message-ID: <354578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354577/commits/7d05609d5b234d3c3ab4f0d6cdb2f1a26cad0ca3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354578
+X-GitHub-Login: jpalharini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/netmaker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: zfs_unstable
+- Latest released version: 2.3.0-rc3
 
-diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
-index 20d4f831d78b..1a4edc965a7f 100644
---- a/pkgs/applications/networking/netmaker/default.nix
-+++ b/pkgs/applications/networking/netmaker/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "netmaker";
--  version = "0.25.0";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "gravitl";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-1mrodzW51nbqfWQjjmHYnInJd61FsWtQcYbKhJAiQ8Q=";
-+    hash = "sha256-f6R7Dc5M3MUjsCXvQAqamU9FFuqYEZoxYKwKhk4ilPc=";
-   };
- 
--  vendorHash = "sha256-/iuXnnO8OhGhQWg5nU/hza4yZMSIHKOTPFqojgY8w74=";
-+  vendorHash = "sha256-g9JyIuqYJZK47xQYM0+d1hcHcNBGLH3lW60hI6UkD84=";
- 
-   inherit subPackages;
- 
+- Current version on the unstable channel: 2.3.0-rc2
+- Current version on the stable/release channel: 2.2.6
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@amarshall
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354578

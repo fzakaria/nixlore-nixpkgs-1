@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regctl: 0.7.1 -> 0.7.2
-Date: Fri, 08 Nov 2024 02:59:23 +0000
-Message-ID: <354380.patch.af6b8116547c@nixpkgs.nixlore.dev>
-In-Reply-To: <354380@nixpkgs.nixlore.dev>
-References: <354380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Update LXQt to version 2.1.0
+Date: Fri, 08 Nov 2024 02:59:58 +0000
+Message-ID: <354205.rc1833635375@nixpkgs.nixlore.dev>
+In-Reply-To: <354205.rc1833615712@nixpkgs.nixlore.dev>
+References: <354205@nixpkgs.nixlore.dev> <354205.rc1833615712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354380/commits/af6b8116547c4434ed74f8ad7e9807d09631f90f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354205#discussion_r1833635375
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    qttools
+> +  ];
+> +
+> +  buildInputs = [
+> +    kwindowsystem
+> +    liblxqt
+> +    libqtxdg
+> +    qtsvg
 
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index 3251014f5bfd..7d1aad0fd752 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -11,16 +11,16 @@ let bins = [ "regbot" "regctl" "regsync" ]; in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.7.1";
-+  version = "0.7.2";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-QG0qwilYqsueyI3rzpNj9z8gYYRzIorlOID+baORgJU=";
-+    sha256 = "sha256-Py/SmCptVfSJ8JA4mOxLcrkHcoiGgHHcDCdgophEOkw=";
-   };
--  vendorHash = "sha256-gqnE3kfBLjV8CroYcJwa9QWCFOL/dBIblPQJZR2DW+4=";
-+  vendorHash = "sha256-9nPavlBdrQqvXp6yl8wgZtt8Qo7BfqwISBrb8AeH150=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Without qtsvg, one gets this error:
+```
+CMake Error at /nix/store/irwcgpm8csj7br49jih6kdpqkaqya3vf-cmake-3.30.4/share/cmake-3.30/Modules/CMakeFindDependencyMacro.cmake:76 (find_package):
+  By not providing "FindQt6Svg.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Qt6Svg", but
+  CMake did not find one.
+
+  Could not find a package configuration file provided by "Qt6Svg" with any
+  of the following names:
+
+    Qt6SvgConfig.cmake
+    qt6svg-config.cmake
+
+  Add the installation prefix of "Qt6Svg" to CMAKE_PREFIX_PATH or set
+  "Qt6Svg_DIR" to a directory containing one of the above files.  If "Qt6Svg"
+  provides a separate development package or SDK, be sure it has been
+  installed.
+```

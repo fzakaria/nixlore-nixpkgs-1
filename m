@@ -1,33 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "MaxHearnden" <MaxHearnden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: drop unused args, refactor darwin sdks
-Date: Fri, 08 Nov 2024 17:10:27 +0000
-Message-ID: <349052.c2465304466@nixpkgs.nixlore.dev>
-In-Reply-To: <349052@nixpkgs.nixlore.dev>
-References: <349052@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: frozen-bubble
+Date: Fri, 08 Nov 2024 23:59:14 +0000
+Message-ID: <348831.c2465916516@nixpkgs.nixlore.dev>
+In-Reply-To: <348831@nixpkgs.nixlore.dev>
+References: <348831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349052#issuecomment-2465304466
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348831#issuecomment-2465916516
+X-GitHub-Login: MaxHearnden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349052`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- koboldcpp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- koboldcpp
+Fixed by https://github.com/NixOS/nixpkgs/pull/353296

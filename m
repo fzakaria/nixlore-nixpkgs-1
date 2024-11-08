@@ -1,50 +1,78 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: =?utf-8?q?Stefan_N=C3=BCrnberger?= <stefan.nuernberger@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_009/100]_whatsapp-chat-exporter:_0.12.1_=E2=86=92_0.13.0?=
-Date: Fri, 08 Nov 2024 22:40:36 +0000
-Message-ID: <354622.patch.200072673725@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] linuxPackages.ply: 2.1.1+ -> 2.4.0
+Date: Fri, 08 Nov 2024 22:40:37 +0000
+Message-ID: <354622.patch.afb970bb13d2@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/2000726737259f9a3de88f09f0f808c9513f311e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/afb970bb13d2da0701ef29a45bdbdcdeed623112
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wh/whatsapp-chat-exporter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/ply/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix b/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
-index 33164edb834e..5ad15e58459d 100644
---- a/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-chat-exporter/package.nix
-@@ -5,7 +5,7 @@
+diff --git a/pkgs/os-specific/linux/ply/default.nix b/pkgs/os-specific/linux/ply/default.nix
+index b26faa7779ae..9da2d9be9d7b 100644
+--- a/pkgs/os-specific/linux/ply/default.nix
++++ b/pkgs/os-specific/linux/ply/default.nix
+@@ -8,11 +8,13 @@
+   flex,
+   p7zip,
+   rsync,
++  nix-update-script,
++  fetchpatch2,
  }:
  
- let
--  version = "0.12.1";
-+  version = "0.13.0";
- in
- python3Packages.buildPythonApplication {
-   pname = "whatsapp-chat-exporter";
-@@ -16,15 +16,15 @@ python3Packages.buildPythonApplication {
-     owner = "KnugiHK";
-     repo = "Whatsapp-Chat-Exporter";
-     tag = version;
--    hash = "sha256-AyxRIjcAGjxCe0m2cSESQWd75v5tzpsCmb+3wChbH7c=";
-+    hash = "sha256-nD8rpA1BbKbHpjAuIDdhaiMUjQCypDuo0pNAYbkoOxo=";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ply";
+-  version = "2.1.1-${lib.substring 0 7 src.rev}";
++  version = "2.4.0";
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+@@ -25,10 +27,18 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "iovisor";
+     repo = "ply";
+-    rev = "e25c9134b856cc7ffe9f562ff95caf9487d16b59";
+-    sha256 = "1178z7vvnjwnlxc98g2962v16878dy7bd0b2njsgn4vqgrnia7i5";
++    tag = finalAttrs.version;
++    sha256 = "sha256-PJaCEiM1BRUEtInd93bK+xZNJzO9EZy+JXkp9cdPrgs=";
    };
  
-   propagatedBuildInputs = with python3Packages; [
-     bleach
-+    javaobj-py3
-     jinja2
-     pycryptodome
--    javaobj-py3
--    vobject
-+    tqdm
-   ];
++  patches = [
++    # Fix union member initialization for GCC 15.
++    (fetchpatch2 {
++      url = "https://github.com/iovisor/ply/commit/5e78db85a625cff64e5714afcf3163c882a0435a.patch?full_index=1";
++      hash = "sha256-mKPHPIZy0KztyVgHuM/kzyLytKghv8c8XvKt3pYUYDU=";
++    })
++  ];
++
+   preAutoreconf = ''
+     # If kernel sources are a folder (i.e. fetched from git), we just copy them in
+     # Since they are owned by uid 0 and read-only, we need to fix permissions
+@@ -46,6 +56,8 @@ stdenv.mkDerivation rec {
+     ./autogen.sh --prefix=$out
+   '';
  
++  passthru.updateScript = nix-update-script { };
++
    meta = {
+     description = "Dynamic tracing in Linux";
+     mainProgram = "ply";
+@@ -54,7 +66,8 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [
+       mic92
+       mbbx6spp
++      snu
+     ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

@@ -1,38 +1,33 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] restic: 0.17.2 -> 0.17.3
-Date: Fri, 08 Nov 2024 20:13:28 +0000
-Message-ID: <354582.patch.120103ec7cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] restic: disable tests on non-linux
+Date: Fri, 08 Nov 2024 20:13:29 +0000
+Message-ID: <354582.patch.38a52bbfd430@nixpkgs.nixlore.dev>
 In-Reply-To: <354582@nixpkgs.nixlore.dev>
 References: <354582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354582/commits/120103ec7cc9a1b6e4f64d5c5db0810aef5ef55f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354582/commits/38a52bbfd43066c7cd28ffa4f1e3a8d59c13c3a6
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/restic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/restic/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index bf3c93ab518a..e3c96d10a239 100644
+index e3c96d10a239..b525d50d7dfe 100644
 --- a/pkgs/tools/backup/restic/default.nix
 +++ b/pkgs/tools/backup/restic/default.nix
-@@ -3,13 +3,13 @@
+@@ -25,7 +25,9 @@ buildGoModule rec {
  
- buildGoModule rec {
-   pname = "restic";
--  version = "0.17.2";
-+  version = "0.17.3";
+   nativeCheckInputs = [ python3 ];
  
-   src = fetchFromGitHub {
-     owner = "restic";
-     repo = "restic";
-     rev = "v${version}";
--    hash = "sha256-CNQUqhFnuxoZpkVKyp/tDEfX91R8kjC2R41o2HA9eaM=";
-+    hash = "sha256-PTy/YcojJGrYQhdp98e3rEMqHIWDMR5jiSC6BdzBT/M=";
-   };
+-  passthru.tests.restic = nixosTests.restic;
++  passthru.tests = lib.optionalAttrs stdenv.isLinux {
++    restic = nixosTests.restic;
++  };
  
-   patches = [
+   postPatch = ''
+     rm cmd/restic/cmd_mount_integration_test.go

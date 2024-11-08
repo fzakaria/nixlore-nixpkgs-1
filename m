@@ -1,32 +1,38 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] nixos/nextcloud: update test import
-Date: Fri, 08 Nov 2024 22:40:43 +0000
-Message-ID: <354622.patch.0e1e6cc841aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] pyenv: 2.6.14 -> 2.6.20
+Date: Fri, 08 Nov 2024 22:40:44 +0000
+Message-ID: <354622.patch.d60c2100703a@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/0e1e6cc841aa7a65f04935f6b31135242da36a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/d60c2100703a14220e485a632edb57593b3aa55a
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `stalwart` module refactored as part of https://github.com/NixOS/nixpkgs/pull/481815 resulted in rename of `../stalwart/stalwart-mail-config.nix` to `../stalwart/stalwart-config.nix`
 ---
- nixos/tests/nextcloud/with-mail.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/py/pyenv/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/nextcloud/with-mail.nix b/nixos/tests/nextcloud/with-mail.nix
-index 24f1ef283056..0a193ce76076 100644
---- a/nixos/tests/nextcloud/with-mail.nix
-+++ b/nixos/tests/nextcloud/with-mail.nix
-@@ -57,7 +57,7 @@ runTest (
-       stalwart =
-         { pkgs, ... }:
-         {
--          imports = [ ../stalwart/stalwart-mail-config.nix ];
-+          imports = [ ../stalwart/stalwart-config.nix ];
+diff --git a/pkgs/by-name/py/pyenv/package.nix b/pkgs/by-name/py/pyenv/package.nix
+index 1b9b75b9d0fd..efd57643936a 100644
+--- a/pkgs/by-name/py/pyenv/package.nix
++++ b/pkgs/by-name/py/pyenv/package.nix
+@@ -7,13 +7,13 @@
  
-           networking.firewall.allowedTCPPorts = [ 587 ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pyenv";
+-  version = "2.6.14";
++  version = "2.6.20";
  
+   src = fetchFromGitHub {
+     owner = "pyenv";
+     repo = "pyenv";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yE/D7ycD5IKZltSBUaH41Vg8xptosnJ9Py7SkCch36g=";
++    hash = "sha256-gbj7WI1OVfqDre5PdqEI3yVo/J5YyCexhL/bCa8aEK4=";
+   };
+ 
+   nativeBuildInputs = [

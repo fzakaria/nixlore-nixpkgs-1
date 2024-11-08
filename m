@@ -1,8 +1,8 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audacity: use default MacOS SDK
-Date: Fri, 08 Nov 2024 23:10:06 +0000
-Message-ID: <354631.closed.1731107406@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 23:10:08 +0000
+Message-ID: <354631.reopened.1731107408@nixpkgs.nixlore.dev>
 In-Reply-To: <354631@nixpkgs.nixlore.dev>
 References: <354631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dbeaver-bin
-Date: Fri, 08 Nov 2024 13:17:27 +0000
-Message-ID: <354475.c2464749015@nixpkgs.nixlore.dev>
-In-Reply-To: <354475@nixpkgs.nixlore.dev>
-References: <354475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-anywhere: 1.4.0 -> 1.5.0, nixos-facter: 0.1.1 -> 0.2.0
+Date: Fri, 08 Nov 2024 13:17:53 +0000
+Message-ID: <354477.r2423790570@nixpkgs.nixlore.dev>
+In-Reply-To: <354477@nixpkgs.nixlore.dev>
+References: <354477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354475#issuecomment-2464749015
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354477#pullrequestreview-2423790570
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting and bisecting it, I'll fix it in a few hours.
+Approved.
 
-Edit: I see you @mkg20001 already fixed it in your fork, I assume you'll open a PR soon.
+Reviewed-by: phaer <phaer@users.noreply.github.com>

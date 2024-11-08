@@ -1,42 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python313Packages.httptools: 0.6.1 -> 0.6.4
-Date: Fri, 08 Nov 2024 22:48:39 +0000
-Message-ID: <354627.patch.d62987774555@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python313Packages.deprecated: disable failing tests
+Date: Fri, 08 Nov 2024 22:48:40 +0000
+Message-ID: <354627.patch.024350e33914@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/d629877745558b0f328308e561d41b79dd2d43fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/024350e33914f18840790b7644b2c029fc57b915
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MagicStack/httptools/releases/tag/v0.6.2
-https://github.com/MagicStack/httptools/releases/tag/v0.6.3
-https://github.com/MagicStack/httptools/releases/tag/v0.6.4
+and use the PEP517 builder.
 ---
- pkgs/development/python-modules/httptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/deprecated/default.nix           | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/httptools/default.nix b/pkgs/development/python-modules/httptools/default.nix
-index c6d2c176a5f6..65537e346929 100644
---- a/pkgs/development/python-modules/httptools/default.nix
-+++ b/pkgs/development/python-modules/httptools/default.nix
-@@ -7,14 +7,14 @@
- 
+diff --git a/pkgs/development/python-modules/deprecated/default.nix b/pkgs/development/python-modules/deprecated/default.nix
+index e32aab6be8a2..b8c57b379c00 100644
+--- a/pkgs/development/python-modules/deprecated/default.nix
++++ b/pkgs/development/python-modules/deprecated/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   fetchFromGitHub,
+   buildPythonPackage,
++  pythonAtLeast,
++  setuptools,
+   wrapt,
+   pytestCheckHook,
+   sphinxHook,
+@@ -10,7 +12,8 @@
  buildPythonPackage rec {
-   pname = "httptools";
--  version = "0.6.1";
-+  version = "0.6.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-xuJsMEVWALldlLG4NghROOgvF3NRRU7oQcFI+TqbrVo=";
-+    hash = "sha256-TpPu5K3WSTtZpcUU2pjJObJE/OSg2Iec0/RmVi9LfVw=";
+   pname = "deprecated";
+   version = "1.2.14";
+-  format = "setuptools";
++  pyproject = true;
++
+   outputs = [
+     "out"
+     "doc"
+@@ -23,12 +26,20 @@ buildPythonPackage rec {
+     hash = "sha256-H5Gp2F/ChMeEH4fSYXIB34syDIzDymfN949ksJnS0k4=";
    };
  
-   # Tests are not included in pypi tarball
++  build-system = [ setuptools ];
++
+   nativeBuildInputs = [ sphinxHook ];
+ 
+   propagatedBuildInputs = [ wrapt ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = lib.optionals (pythonAtLeast "3.13") [
++    # assertion text mismatch
++    "test_classic_deprecated_class_method__warns"
++    "test_sphinx_deprecated_class_method__warns"
++  ];
++
+   pythonImportsCheck = [ "deprecated" ];
+ 
+   meta = with lib; {

@@ -1,47 +1,17 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
-Date: Thu, 07 Nov 2024 23:00:12 +0000
-Message-ID: <351392.c2463392480@nixpkgs.nixlore.dev>
-In-Reply-To: <351392@nixpkgs.nixlore.dev>
-References: <351392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyalsaaudio: init at 0.11.0
+Date: Fri, 08 Nov 2024 08:16:27 +0000
+Message-ID: <351536.r2423022244@nixpkgs.nixlore.dev>
+In-Reply-To: <351536@nixpkgs.nixlore.dev>
+References: <351536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#issuecomment-2463392480
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351536#pullrequestreview-2423022244
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 351392`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- packetry
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- packetry
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- packetry
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- packetry
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

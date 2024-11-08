@@ -1,63 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.hass-nabucasa: 1.7.0 -> 1.12.0
-Date: Fri, 08 Nov 2024 22:41:01 +0000
-Message-ID: <354622.patch.f57e2e1fb316@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.influxdb-client: 1.49.0 -> 1.50.0
+Date: Fri, 08 Nov 2024 22:41:02 +0000
+Message-ID: <354622.patch.5c8b21beda3f@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/f57e2e1fb316bf50879473cfefdff1bb9f9b4ab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/5c8b21beda3f67bcde5c55de131502a9c3f27c11
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nabucasa/hass-nabucasa/compare/1.7.0...1.12.0
+Diff: https://github.com/influxdata/influxdb-client-python/compare/v1.49.0...v1.50.0
 
-Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/1.12.0
+Changelog: https://github.com/influxdata/influxdb-client-python/blob/v1.50.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/hass-nabucasa/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/influxdb-client/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
-index a5af8eb18d02..9c615e7063cf 100644
---- a/pkgs/development/python-modules/hass-nabucasa/default.nix
-+++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
-@@ -11,8 +11,8 @@
-   fetchFromGitHub,
-   freezegun,
-   grpcio,
-+  icmplib,
-   josepy,
--  litellm,
-   pycognito,
-   pyjwt,
-   pytest-aiohttp,
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
+index ba0c5e43bc62..40eb8a11e7ee 100644
+--- a/pkgs/development/python-modules/influxdb-client/default.nix
++++ b/pkgs/development/python-modules/influxdb-client/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "hass-nabucasa";
--  version = "1.7.0";
-+  version = "1.12.0";
+   pname = "influxdb-client";
+-  version = "1.49.0";
++  version = "1.50.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "nabucasa";
-     repo = "hass-nabucasa";
-     tag = version;
--    hash = "sha256-22DCn6ITrpH4bevAvfogA1f4llwuk5vIn3rKieedVfg=";
-+    hash = "sha256-hBfO/dHsoMwUKcJf+6wGmS2+GWXauMu5FC527X3Ygow=";
+   src = fetchFromGitHub {
+     owner = "influxdata";
+     repo = "influxdb-client-python";
+     tag = "v${version}";
+-    hash = "sha256-lu3we/KXwP3oC9bfv6gzbwacOVLGSuPBf9giwmsHXgI=";
++    hash = "sha256-39ioVlTgvICHArTNhfXZQ+WrUda2B5LxLtMwXWp6krU=";
    };
  
-   postPatch = ''
-@@ -65,8 +65,8 @@ buildPythonPackage rec {
-     ciso8601
-     cryptography
-     grpcio
-+    icmplib
-     josepy
--    litellm
-     pycognito
-     pyjwt
-     sentence-stream
+   build-system = [ setuptools ];
+@@ -32,7 +32,6 @@ buildPythonPackage rec {
+     certifi
+     python-dateutil
+     reactivex
+-    setuptools
+     urllib3
+   ];
+ 

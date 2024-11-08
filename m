@@ -1,69 +1,52 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] clanlib: add passthru.updateScript
-Date: Fri, 08 Nov 2024 12:59:06 +0000
-Message-ID: <354481.patch.6d0d288cccb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] clanlib: 4.1.0 -> 4.2.0
+Date: Fri, 08 Nov 2024 12:59:07 +0000
+Message-ID: <354481.patch.a4e49326e724@nixpkgs.nixlore.dev>
 In-Reply-To: <354481@nixpkgs.nixlore.dev>
 References: <354481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481/commits/6d0d288cccb1be3aba5c7b05c971663a6306b70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481/commits/a4e49326e724949b9678eb467d623ee503260b78
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clanlib/package.nix | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+ pkgs/by-name/cl/clanlib/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/cl/clanlib/package.nix b/pkgs/by-name/cl/clanlib/package.nix
-index 6369128d5a05..7ad09a7458ec 100644
+index 7ad09a7458ec..d3053408815a 100644
 --- a/pkgs/by-name/cl/clanlib/package.nix
 +++ b/pkgs/by-name/cl/clanlib/package.nix
-@@ -12,27 +12,20 @@
+@@ -12,18 +12,19 @@
    fontconfig,
    alsa-lib,
    libXrender,
-+  nix-update-script,
++  libXinerama,
+   nix-update-script,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "clanlib";
-   version = "4.1.0";
+-  version = "4.1.0";
++  version = "4.2.0";
  
    src = fetchFromGitHub {
      repo = "ClanLib";
      owner = "sphair";
--    rev = "v${version}";
--    sha256 = "sha256-SVsLWcTP+PCIGDWLkadMpJPj4coLK9dJrW4sc2+HotE=";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-SVsLWcTP+PCIGDWLkadMpJPj4coLK9dJrW4sc2+HotE=";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-SVsLWcTP+PCIGDWLkadMpJPj4coLK9dJrW4sc2+HotE=";
++    hash = "sha256-sRHRkT8NiKVfa9YgP6DYV9WzCZoH7f0phHpoYMnCk98=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "clanlib-add-support-for-riscv.patch";
--      url = "https://github.com/sphair/ClanLib/commit/f5f694205054b66dc800135c9b01673f69a7a671.patch";
--      hash = "sha256-/1XLFaTZDQAlT2mG9P6SJzXtTg7IWYGQ18Sx0e9zh0s=";
--    })
--  ];
--
    nativeBuildInputs = [
-     pkg-config
-     autoreconfHook
-@@ -48,6 +41,8 @@ stdenv.mkDerivation rec {
+@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fontconfig
+     alsa-lib
      libXrender
++    libXinerama
    ];
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://github.com/sphair/ClanLib";
-     description = "Cross platform toolkit library with a primary focus on game creation";
-@@ -55,4 +50,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ nixinator ];
-     platforms = with lib.platforms; lib.intersectLists linux (x86 ++ arm ++ aarch64 ++ riscv);
-   };
--}
-+})
+   passthru.updateScript = nix-update-script { };

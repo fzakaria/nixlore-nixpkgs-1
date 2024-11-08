@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ruhrozz" <Ruhrozz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-focaltech-2808-a658: init at 1.94.4
-Date: Fri, 08 Nov 2024 19:06:24 +0000
-Message-ID: <354311.rc1834918318@nixpkgs.nixlore.dev>
-In-Reply-To: <354311.rc1834478432@nixpkgs.nixlore.dev>
-References: <354311@nixpkgs.nixlore.dev> <354311.rc1834478432@nixpkgs.nixlore.dev>
+Subject: Re: Package request: neohtop
+Date: Fri, 08 Nov 2024 19:13:09 +0000
+Message-ID: <354387.closed.1731093189@nixpkgs.nixlore.dev>
+In-Reply-To: <354387@nixpkgs.nixlore.dev>
+References: <354387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354311#discussion_r1834918318
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354387
+X-GitHub-Login: Ruhrozz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix b/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +  pkg-config,
-> +  autoPatchelfHook,
-> +}:
-> +
-> +# https://discourse.nixos.org/t/request-for-libfprint-port-for-2808-a658/55474
-> +stdenv.mkDerivation rec {
-> +  pname = "libfprint-focaltech-2808-a658";
-> +  libso = "libfprint-2.so.2.0.0";
-
-You may have forgotten to push that change.
+Closed.

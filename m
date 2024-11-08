@@ -1,15 +1,17 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.binwalk: 2.4.2 -> 2.4.3
-Date: Fri, 08 Nov 2024 08:07:49 +0000
-Message-ID: <354362.c2464026228@nixpkgs.nixlore.dev>
-In-Reply-To: <354362@nixpkgs.nixlore.dev>
-References: <354362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
+Date: Fri, 08 Nov 2024 08:33:12 +0000
+Message-ID: <354332.c2464121195@nixpkgs.nixlore.dev>
+In-Reply-To: <354332@nixpkgs.nixlore.dev>
+References: <354332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354362#issuecomment-2464026228
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332#issuecomment-2464121195
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me :+1: .
+> By the way, we may also support loongarch64-linux since you are using the deb as the source.
+
+Does Nixpkgs even have loongarch support, like, at all...?

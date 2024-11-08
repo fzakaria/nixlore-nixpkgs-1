@@ -1,45 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python313Packages.testfixtures: fix tests
-Date: Fri, 08 Nov 2024 22:49:44 +0000
-Message-ID: <354627.patch.738202573aaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python313Packages.patsy: 0.5.6 -> 1.0.1
+Date: Fri, 08 Nov 2024 22:49:45 +0000
+Message-ID: <354627.patch.926794941f92@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/738202573aaad4c4fa81bcd082f29df85ad4de31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/926794941f92c8377edd9e5509c8e6db727387d3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/testfixtures/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/pydata/patsy/compare/refs/tags/v0.5.6...v1.0.1
 
-diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
-index e95952f94010..409435d4a533 100644
---- a/pkgs/development/python-modules/testfixtures/default.nix
-+++ b/pkgs/development/python-modules/testfixtures/default.nix
-@@ -1,6 +1,7 @@
+Changelog: https://github.com/pydata/patsy/releases/tag/v1.0.0
+           https://github.com/pydata/patsy/releases/tag/v1.0.1
+---
+ .../python-modules/patsy/default.nix          | 29 +++++++------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/patsy/default.nix b/pkgs/development/python-modules/patsy/default.nix
+index 00fed6f6e199..5db6c74916f1 100644
+--- a/pkgs/development/python-modules/patsy/default.nix
++++ b/pkgs/development/python-modules/patsy/default.nix
+@@ -1,10 +1,8 @@
  {
    lib,
+-  fetchPypi,
+-  fetchpatch2,
++  fetchFromGitHub,
    buildPythonPackage,
-+  fetchpatch2,
-   fetchPypi,
-   mock,
+   setuptools,
+-  six,
+   numpy,
+   scipy, # optional, allows spline-related features (see patsy's docs)
    pytestCheckHook,
-@@ -28,6 +29,14 @@ buildPythonPackage rec {
-     hash = "sha256-1MC4SvLyZ2EPkIAJtQ1vmDpOWK3iLGe6tnh7WkAtWcA=";
+@@ -12,27 +10,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "patsy";
+-  version = "0.5.6";
++  version = "1.0.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-lcbUenIiU1+Ev/f2PXMD8uKXdHpZjbic9cZ/DAx9LNs=";
++  src = fetchFromGitHub {
++    owner = "pydata";
++    repo = "patsy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-gtkvFxNzMFiBBiuKhelSSsTilA/fLJSC5QHqDLiRrWE=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "python313-compat.patch";
-+      url = "https://github.com/simplistix/testfixtures/commit/a23532c7bc685589cce6a5037821a74da48959e7.patch?full_index=1";
-+      hash = "sha256-k0j/WgA+6LNTYJ233GJjeRU403bJJRxbpOu+BUsMeyQ=";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
+-  patches = [
+-    # https://github.com/pydata/patsy/pull/212
+-    (fetchpatch2 {
+-      name = "numpy_2-compatibility.patch";
+-      url = "https://github.com/pydata/patsy/commit/251951dd7a4116be1cd34963780b87b4a67b79ae.patch";
+-      hash = "sha256-bgHqa8eygf9ADLmDY/8uebuYSFzkKG667BuXvQC4WB4=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-   nativeCheckInputs = [
+-  propagatedBuildInputs = [
+-    six
++  dependencies = [
+     numpy
+     scipy
+   ];
+@@ -42,6 +32,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "patsy" ];
+ 
+   meta = {
++    changelog = "https://github.com/pydata/patsy/releases/tag/${lib.removePrefix "refs/tags/" src.rev}";
+     description = "Python package for describing statistical models";
+     homepage = "https://github.com/pydata/patsy";
+     license = lib.licenses.bsd2;

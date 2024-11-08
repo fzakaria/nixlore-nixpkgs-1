@@ -1,26 +1,15 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimble: 0-unstable-2024-05-14 -> 0.16.2
-Date: Fri, 08 Nov 2024 13:18:31 +0000
-Message-ID: <352652.c2464750974@nixpkgs.nixlore.dev>
-In-Reply-To: <352652@nixpkgs.nixlore.dev>
-References: <352652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
+Date: Fri, 08 Nov 2024 13:24:20 +0000
+Message-ID: <352979.r2423805455@nixpkgs.nixlore.dev>
+In-Reply-To: <352979@nixpkgs.nixlore.dev>
+References: <352979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352652#issuecomment-2464750974
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#pullrequestreview-2423805455
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352652`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nimble
+Would be good to squash the commits. Please remove the merge commit and rebase instead

@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kwaa" <kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showmethekey: 1.14.0 -> 1.15.0
-Date: Fri, 08 Nov 2024 08:20:11 +0000
-Message-ID: <354402.merged.1731054011@nixpkgs.nixlore.dev>
-In-Reply-To: <354402@nixpkgs.nixlore.dev>
-References: <354402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
+Date: Fri, 08 Nov 2024 08:20:51 +0000
+Message-ID: <354408.c2464098055@nixpkgs.nixlore.dev>
+In-Reply-To: <354408@nixpkgs.nixlore.dev>
+References: <354408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354402
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408#issuecomment-2464098055
+X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7150b43a80469432abe828322ac49f0025c44ed8.
+> @kwaa can you also add link to release notes to commit
+
+done

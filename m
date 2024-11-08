@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tulip: fix build
-Date: Fri, 08 Nov 2024 08:50:41 +0000
-Message-ID: <354236.rc1833952802@nixpkgs.nixlore.dev>
-In-Reply-To: <354236.patch.27c93e95f9a8@nixpkgs.nixlore.dev>
-References: <354236@nixpkgs.nixlore.dev> <354236.patch.27c93e95f9a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 0.9.46 -> 0.9.53
+Date: Fri, 08 Nov 2024 08:52:11 +0000
+Message-ID: <354212.merged.1731055931@nixpkgs.nixlore.dev>
+In-Reply-To: <354212@nixpkgs.nixlore.dev>
+References: <354212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354236#discussion_r1833952802
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354212
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/tulip/default.nix b/pkgs/applications/science/misc/tulip/default.nix
-> @@ -11,21 +25,37 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # fatal error: 'Python.h' file not found
-> -    "-I${python3}/include/${python3.libPrefix}"
-> -    # error: format string is not a string literal (potentially insecure)
-> -    "-Wno-format-security"
-> -  ]);
-> +  env.NIX_CFLAGS_COMPILE =
-> +    # error: invalid conversion from 'unsigned char*' to 'char*'
-> +    "-fpermissive"
-
-```suggestion
-    "-fpermissive "
-```
+Merged into master as 25a4a31472be07f9546305034c85da4f82e72a5a.

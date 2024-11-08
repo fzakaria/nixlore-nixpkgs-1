@@ -1,47 +1,19 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-gammarelay-rs: 0.4.1 -> 1.0.0
-Date: Fri, 08 Nov 2024 18:45:36 +0000
-Message-ID: <353023.c2465520539@nixpkgs.nixlore.dev>
-In-Reply-To: <353023@nixpkgs.nixlore.dev>
-References: <353023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua-language-server: 3.11.1 -> 3.12.0
+Date: Fri, 08 Nov 2024 19:09:29 +0000
+Message-ID: <352961.r2424698058@nixpkgs.nixlore.dev>
+In-Reply-To: <352961@nixpkgs.nixlore.dev>
+References: <352961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353023#issuecomment-2465520539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352961#pullrequestreview-2424698058
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, i think my emulated aarch64-linux just struggles in the check phase.
 
-Command: `nixpkgs-review pr 353023`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wl-gammarelay-rs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wl-gammarelay-rs
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- wl-gammarelay-rs
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- wl-gammarelay-rs
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

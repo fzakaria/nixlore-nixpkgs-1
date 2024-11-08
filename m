@@ -1,42 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python313Packages.pyflakes: disable failing tests
-Date: Fri, 08 Nov 2024 22:48:28 +0000
-Message-ID: <354627.patch.9cd69975e310@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python313Packages.oauthlib: disable failing test
+Date: Fri, 08 Nov 2024 22:48:29 +0000
+Message-ID: <354627.patch.c6d7e26b9f24@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/9cd69975e3106a939c4513fdc4c3ce643f51ec9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/c6d7e26b9f24f8f9a71b0599def49fc8d535c407
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Python 3.13 started dedenting multiline strings, which made this test fail.
 ---
- pkgs/development/python-modules/pyflakes/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../development/python-modules/oauthlib/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
-index aaf9e961cb23..4550ca77e02b 100644
---- a/pkgs/development/python-modules/pyflakes/default.nix
-+++ b/pkgs/development/python-modules/pyflakes/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/oauthlib/default.nix b/pkgs/development/python-modules/oauthlib/default.nix
+index fbbc8a6a1ad9..ea504ea4f621 100644
+--- a/pkgs/development/python-modules/oauthlib/default.nix
++++ b/pkgs/development/python-modules/oauthlib/default.nix
+@@ -7,6 +7,7 @@
+   mock,
+   pyjwt,
+   pytestCheckHook,
 +  pythonAtLeast,
    pythonOlder,
-   fetchFromGitHub,
    setuptools,
-@@ -26,6 +27,11 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [ pytestCheckHook ];
+@@ -47,10 +48,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
  
-+  disabledTests = lib.optionals (pythonAtLeast "3.13") [
-+    # https://github.com/PyCQA/pyflakes/issues/812
-+    "test_errors_syntax"
-+  ];
-+
-   pythonImportsCheck = [ "pyflakes" ];
+-  disabledTests = [
+-    # https://github.com/oauthlib/oauthlib/issues/877
+-    "test_rsa_bad_keys"
+-  ];
++  disabledTests =
++    [
++      # https://github.com/oauthlib/oauthlib/issues/877
++      "test_rsa_bad_keys"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      "test_filter_params"
++    ];
  
-   meta = with lib; {
+   pythonImportsCheck = [ "oauthlib" ];
+ 

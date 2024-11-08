@@ -1,41 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bruno-cli: init at 1.34.2, bruno: 1.34 -> 1.34.2
-Date: Fri, 08 Nov 2024 05:42:06 +0000
-Message-ID: <354339.rc1833732513@nixpkgs.nixlore.dev>
-In-Reply-To: <354339.patch.3649bd752c8d@nixpkgs.nixlore.dev>
-References: <354339@nixpkgs.nixlore.dev> <354339.patch.3649bd752c8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: Workaround Hydra darwin build problem
+Date: Fri, 08 Nov 2024 05:53:58 +0000
+Message-ID: <354192.r2422761011@nixpkgs.nixlore.dev>
+In-Reply-To: <354192@nixpkgs.nixlore.dev>
+References: <354192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354339#discussion_r1833732513
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354192#pullrequestreview-2422761011
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  dontNpmBuild = true;
-> +  postBuild = ''
-> +    npm run build --workspace=packages/bruno-common
-> +    npm run build --workspace=packages/bruno-query
-> +    npm run build --workspace=packages/bruno-graphql-docs
-> +
-> +    npm run sandbox:bundle-libraries --workspace=packages/bruno-js
-> +  '';
+Approved.
 
-Minor nit, feel free to ignore if you prefer the current style
-(same thing for `bruno`)
-```suggestion
-  buildPhase = ''
-   runHook preBuild
+The community builder is happy. Let’s see if Hydra is.
 
-    npm run build --workspace=packages/bruno-common
-    npm run build --workspace=packages/bruno-query
-    npm run build --workspace=packages/bruno-graphql-docs
+Thank you again for putting in the work to track this down 💜
 
-    npm run sandbox:bundle-libraries --workspace=packages/bruno-js
-
-    runHook postBuild
-  '';
-```
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

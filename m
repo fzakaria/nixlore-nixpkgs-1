@@ -1,75 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python312Packages.agent-py: 0.0.23 -> 0.0.24
-Date: Fri, 08 Nov 2024 20:20:34 +0000
-Message-ID: <354584.patch.a2e51f878695@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python312Packages.google-nest-sdm: 6.1.3 -> 6.1.4
+Date: Fri, 08 Nov 2024 20:20:35 +0000
+Message-ID: <354584.patch.621e35138176@nixpkgs.nixlore.dev>
 In-Reply-To: <354584@nixpkgs.nixlore.dev>
 References: <354584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354584/commits/a2e51f8786959b5fa9dd598df781034e0cf4c618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354584/commits/621e3513817699cbed7957ba7f0a020c906723b9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ispysoftware/agent-py/compare/refs/tags/agent-py.0.0.23...0.0.24
+https://github.com/allenporter/python-google-nest-sdm/releases/tag/6.1.4
 ---
- .../python-modules/agent-py/default.nix       | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/agent-py/default.nix b/pkgs/development/python-modules/agent-py/default.nix
-index eb1702d32709..8c9ef8be3c58 100644
---- a/pkgs/development/python-modules/agent-py/default.nix
-+++ b/pkgs/development/python-modules/agent-py/default.nix
-@@ -1,33 +1,33 @@
- {
-   aiohttp,
-   buildPythonPackage,
--  fetchPypi,
--  isPy3k,
-+  fetchFromGitHub,
-   lib,
--  python,
--  requests,
-+  setuptools,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
+index 1f4e2ef3cdc4..6bdda8efbc1d 100644
+--- a/pkgs/development/python-modules/google-nest-sdm/default.nix
++++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "agent-py";
--  version = "0.0.23";
--  format = "setuptools";
-+  version = "0.0.24";
-+  pyproject = true;
+   pname = "google-nest-sdm";
+-  version = "6.1.3";
++  version = "6.1.4";
+   pyproject = true;
  
--  disabled = !isPy3k;
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1hx88m8b8kfb2gm6hii5ldjv7hlvqf99cz0w2vj0d0grrxcbn5cz";
-+  src = fetchFromGitHub {
-+    owner = "ispysoftware";
-+    repo = "agent-py";
-+    rev = "refs/tags/agent-py.${version}";
-+    hash = "sha256-PP4gQ3AFYLJPUt9jhhiV9HkfBhIzd+JIsGpgK6FNmaE=";
+   disabled = pythonOlder "3.10";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = "python-google-nest-sdm";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-X/jiers05zNAEUau6SVKGyyIx9HCs7yI0HsuZ7/tXfo=";
++    hash = "sha256-F/vpyg3EYgKCsq/0yL3uP+1azu8bbHOMsf85Yabl0KQ=";
    };
  
--  propagatedBuildInputs = [
--    requests
--    aiohttp
--  ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ aiohttp ];
-+
-+  doCheck = false; # only test is outdated
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  checkPhase = ''
--    ${python.interpreter} tests/test_agent.py
--  '';
-+  pythonImportsCheck = [ "agent" ];
- 
-   meta = with lib; {
-     description = "Python wrapper around the Agent REST API";
+   build-system = [ setuptools ];

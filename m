@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lavalink: init at 4.0.8; nixos/lavalink: init
-Date: Thu, 07 Nov 2024 15:50:42 +0000
-Message-ID: <344687.c2462584126@nixpkgs.nixlore.dev>
-In-Reply-To: <344687@nixpkgs.nixlore.dev>
-References: <344687@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 - Feature Freeze & Release Blockers
+Date: Fri, 08 Nov 2024 15:37:36 +0000
+Message-ID: <344920.c2465064289@nixpkgs.nixlore.dev>
+In-Reply-To: <344920@nixpkgs.nixlore.dev>
+References: <344920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344687#issuecomment-2462584126
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344920#issuecomment-2465064289
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nanoyaki According to manual, we'd better build from source. But now it's ok if you don't want to do it.
+I hope to bump `libchewing` onto a stable version (#314538). This package is the basis of Chewing Input Method on all IM frameworks and is crucial for zh-TW users.

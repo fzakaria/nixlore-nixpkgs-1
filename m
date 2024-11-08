@@ -1,27 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ninja_1_11: init at 1.11.1
-Date: Fri, 08 Nov 2024 02:54:54 +0000
-Message-ID: <354367.rc1833632308@nixpkgs.nixlore.dev>
-In-Reply-To: <354367.rc1833630800@nixpkgs.nixlore.dev>
-References: <354367@nixpkgs.nixlore.dev> <354367.rc1833630800@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 02:56:32 +0000
+Message-ID: <354367.c2463659191@nixpkgs.nixlore.dev>
+In-Reply-To: <354367@nixpkgs.nixlore.dev>
+References: <354367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354367#discussion_r1833632308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354367#issuecomment-2463659191
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
-> @@ -11,18 +11,35 @@
-> [...]
-> +    "1.11" = fetchFromGitHub {
-> +      owner = "ninja-build";
-> +      repo = "ninja";
-> +      rev = "v1.11.1";
-> +      hash = "sha256-LvV/Fi2ARXBkfyA1paCRmLUwCh/rTyz+tGMg2/qEepI=";
-> +    };
-> +
-> +    "1.12" = fetchFromGitHub {
-
-Fair enough; pushed. Hopefully this is gone by the time 1.13 comes around either way.
+De jure Ninja maintainers don’t seem to be actively involved; cc @JohnRTitor @vcunat @NickCao @AndersonTorres who worked on this derivation since 2023.

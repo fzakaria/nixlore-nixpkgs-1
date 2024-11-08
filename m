@@ -1,15 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.clickclick: 1.2.2 -> 20.10.2, update upstream location
-Date: Fri, 08 Nov 2024 13:12:05 +0000
-Message-ID: <350156.merged.1731071525@nixpkgs.nixlore.dev>
-In-Reply-To: <350156@nixpkgs.nixlore.dev>
-References: <350156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: enable vulkan support
+Date: Fri, 08 Nov 2024 18:41:23 +0000
+Message-ID: <350091.rc1834893179@nixpkgs.nixlore.dev>
+In-Reply-To: <350091.patch.5cd68d33bbcd@nixpkgs.nixlore.dev>
+References: <350091@nixpkgs.nixlore.dev> <350091.patch.5cd68d33bbcd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350156
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350091#discussion_r1834893179
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f1f987c198a0b788959b2b17685f8c93d258575.
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -375,6 +380,8 @@ buildPythonPackage rec {
+>        (lib.cmakeFeature "CMAKE_CUDA_COMPILER_TOOLKIT_VERSION" cudaPackages.cudaVersion)
+>      ];
+>  
+> +  USE_VULKAN = setBool vulkanSupport;
+
+```suggestion
+  env.USE_VULKAN = setBool vulkanSupport;
+```

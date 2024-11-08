@@ -1,55 +1,48 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin: remove -arch from cc/ld wrapper
-Date: Fri, 08 Nov 2024 15:00:01 +0000
-Message-ID: <354511.patch.a1185a888a54@nixpkgs.nixlore.dev>
-In-Reply-To: <354511@nixpkgs.nixlore.dev>
-References: <354511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.tskit: relax numpy build-time constraint, unbreak
+Date: Fri, 08 Nov 2024 15:00:22 +0000
+Message-ID: <354512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354511/commits/a1185a888a54b5fda890be24ca6d17737ed2b7ed
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354512
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-arch` in the cc/ld wrapper causes problems when specifying different
-`--target` options, which would succeed except for the conflicting
-`-arch` specifier.
+fixes https://hydra.nixos.org/build/276661406
+zhf https://github.com/NixOS/nixpkgs/issues/352882
 
-Reverts fc0456bed1372ccff51fc6fd578e5d2a09d64534 and
-b26e0bac8dab068e54b0c8ee1bf8fd5fe5683b39
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 4 ----
- pkgs/build-support/cc-wrapper/default.nix       | 4 ----
- 2 files changed, 8 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 736494b5ee55..1d907aa31f48 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -343,10 +343,6 @@ stdenvNoCC.mkDerivation {
-       done
-     ''
- 
--    + optionalString targetPlatform.isDarwin ''
--      echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/libc-ldflags
--    ''
--
-     ##
-     ## GNU specific extra strip flags
-     ##
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 001123fe3d85..60bff7cf305b 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -682,10 +682,6 @@ stdenvNoCC.mkDerivation {
-       done
-     ''
- 
--    + optionalString targetPlatform.isDarwin ''
--        echo "-arch ${targetPlatform.darwinArch}" >> $out/nix-support/cc-cflags
--    ''
--
-     + optionalString targetPlatform.isAndroid ''
-       echo "-D__ANDROID_API__=${targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
-     ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354512
+base-commit: 4eb5e32fd8683364be75609a67d01b1ade5910f1

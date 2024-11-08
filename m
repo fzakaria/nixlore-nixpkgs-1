@@ -1,13 +1,13 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] packetry: init at 0.4.0
-Date: Fri, 08 Nov 2024 20:01:31 +0000
-Message-ID: <351392.c2465657596@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 20:10:17 +0000
+Message-ID: <351392.c2465670296@nixpkgs.nixlore.dev>
 In-Reply-To: <351392@nixpkgs.nixlore.dev>
 References: <351392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#issuecomment-2465657596
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351392#issuecomment-2465670296
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

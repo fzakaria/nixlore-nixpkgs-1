@@ -1,16 +1,19 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.*: Expose meta.version and meta.rev
-Date: Fri, 08 Nov 2024 12:55:10 +0000
-Message-ID: <354478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.*: Expose meta.version and meta.rev
+Date: Fri, 08 Nov 2024 12:55:11 +0000
+Message-ID: <354478.patch.36b7f424118c@nixpkgs.nixlore.dev>
+In-Reply-To: <354478@nixpkgs.nixlore.dev>
+References: <354478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354478/commits/36b7f424118c73cc2291a8353191b9e6bac9e442
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add a way to determine the exact version of a package from the package itself.
+
 ```
 nix eval --json .#llvmPackages_18.llvm.meta.version | jq .
 "18.1.8"
@@ -22,38 +25,23 @@ nix eval --json .#llvmPackages_git.llvm.meta.version | jq .
 nix eval --json .#llvmPackages_git.llvm.meta.rev | jq .
 "0e8555d4dbfdfeddc01dc2ecf9a9b6e804f7b645"
 ```
+
 Signed-off-by: Peter Waller <p@pwaller.net>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common/common-let.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354478
-base-commit: 14353fcbd673ef1045ad9517a061d69c30938263
+diff --git a/pkgs/development/compilers/llvm/common/common-let.nix b/pkgs/development/compilers/llvm/common/common-let.nix
+index f87af997361c..0d8b69bc2223 100644
+--- a/pkgs/development/compilers/llvm/common/common-let.nix
++++ b/pkgs/development/compilers/llvm/common/common-let.nix
+@@ -24,6 +24,9 @@ rec {
+       lib.optionals (lib.versionAtLeast release_version "7") lib.platforms.riscv ++
+       lib.optionals (lib.versionAtLeast release_version "14") lib.platforms.m68k ++
+       lib.optionals (lib.versionAtLeast release_version "16") lib.platforms.loongarch64;
++
++    version = releaseInfo.version;
++    rev = releaseInfo.original.rev or null;
+   };
+ 
+   releaseInfo =

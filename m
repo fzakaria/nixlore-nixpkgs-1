@@ -1,29 +1,21 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nix-forecast
-Date: Fri, 08 Nov 2024 20:50:17 +0000
-Message-ID: <354590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/minver: bump to 2.3.17
+Date: Fri, 08 Nov 2024 20:52:42 +0000
+Message-ID: <354586.r2424901032@nixpkgs.nixlore.dev>
+In-Reply-To: <354586@nixpkgs.nixlore.dev>
+References: <354586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354590
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354586#pullrequestreview-2424901032
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Check the forecast for today's Nix builds
+Technically this is a breaking change, *but* I think this is fine -- realistically, nobody is still evaluating Nixpkgs with 2.3.16 or below.
 
-**Metadata**
+I can see arguments for and against a changelog entry, given we're just bumping to a patch version, so that's up to you.
 
-* homepage URL: https://github.com/getchoo/nix-forecast
-* source URL: https://github.com/getchoo/nix-forecast
-* license: mpl2
-* platforms: unix, linux, darwin, ...
-
-note the repo has an existing flake :)
-
-  (also, pinging author @getchoo)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354590
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

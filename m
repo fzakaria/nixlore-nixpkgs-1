@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] scap-security-guide: 0.1.78 -> 0.1.79
-Date: Fri, 08 Nov 2024 22:40:30 +0000
-Message-ID: <354622.patch.4b513a1145ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] xed: 2025.06.08 -> 2025.12.14
+Date: Fri, 08 Nov 2024 22:40:31 +0000
+Message-ID: <354622.patch.66f971785ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/4b513a1145ca84b12002d6152291368e1e051e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/66f971785ce9f502029ae6f36bfecf80fd6e0ef5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scap-security-guide/package.nix | 4 ++--
+ pkgs/by-name/xe/xed/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scap-security-guide/package.nix b/pkgs/by-name/sc/scap-security-guide/package.nix
-index 28da1073caa4..08b925509a62 100644
---- a/pkgs/by-name/sc/scap-security-guide/package.nix
-+++ b/pkgs/by-name/sc/scap-security-guide/package.nix
-@@ -17,13 +17,13 @@
- 
+diff --git a/pkgs/by-name/xe/xed/package.nix b/pkgs/by-name/xe/xed/package.nix
+index a6a46769f879..c5cb47409e1e 100644
+--- a/pkgs/by-name/xe/xed/package.nix
++++ b/pkgs/by-name/xe/xed/package.nix
+@@ -34,13 +34,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "scap-security-guide";
--  version = "0.1.78";
-+  version = "0.1.79";
+   pname = "xed";
+-  version = "2025.06.08";
++  version = "2025.12.14";
  
    src = fetchFromGitHub {
-     owner = "ComplianceAsCode";
-     repo = "content";
+     owner = "intelxed";
+     repo = "xed";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-4A/nM2aJcmWMxvK8/3isyDn/wPS9V+1CHO6Pfy+0FTc=";
-+    hash = "sha256-GRjolHyNmgzv5ZBMaVG1mzIX9VsSXzWrgeJxegepjxc=";
+-    hash = "sha256-FXVWCq7ykuSsVx8iB7WkFD7DDq6o/4bgsS0YJQWE+XM=";
++    hash = "sha256-af0PYWMFLCrDyX7lkyhH1t5obYm9VTIyMtV2BwHhIBo=";
    };
  
    postPatch = ''

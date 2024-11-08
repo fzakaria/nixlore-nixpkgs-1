@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyalsaaudio: init at 0.11.0
-Date: Fri, 08 Nov 2024 08:16:27 +0000
-Message-ID: <351536.r2423022244@nixpkgs.nixlore.dev>
-In-Reply-To: <351536@nixpkgs.nixlore.dev>
-References: <351536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fim: unpin from gcc-9
+Date: Fri, 08 Nov 2024 08:18:25 +0000
+Message-ID: <351469.r2423030379@nixpkgs.nixlore.dev>
+In-Reply-To: <351469@nixpkgs.nixlore.dev>
+References: <351469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351536#pullrequestreview-2423022244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351469#pullrequestreview-2423030379
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.netbox-qrcode: init at 0.0.11
-Date: Thu, 07 Nov 2024 10:20:25 +0000
-Message-ID: <301273.rc1832424167@nixpkgs.nixlore.dev>
-In-Reply-To: <301273.patch.c82191d848e7@nixpkgs.nixlore.dev>
-References: <301273@nixpkgs.nixlore.dev> <301273.patch.c82191d848e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmenu-extended: init at 1.2.1
+Date: Fri, 08 Nov 2024 12:17:51 +0000
+Message-ID: <301107.rc1834310025@nixpkgs.nixlore.dev>
+In-Reply-To: <301107.patch.30c1750c6f6a@nixpkgs.nixlore.dev>
+References: <301107@nixpkgs.nixlore.dev> <301107.patch.30c1750c6f6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301273#discussion_r1832424167
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301107#discussion_r1834310025
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/netbox-qrcode/default.nix b/pkgs/development/python-modules/netbox-qrcode/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/dm/dmenu-extended/package.nix b/pkgs/by-name/dm/dmenu-extended/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
+> +    wheel
 > +  ];
 > +
-> +  propagatedBuildInputs = [
-> +    qrcode
-> +    pillow
+> +  dependencies = [
+> +    python3Packages.setuptools
+> +    dmenu
 > +  ];
 > +
-> +  checkInputs = [
 
 ```suggestion
-  nativeCheckInputs = [
+  doCheck = false; # tests modify system
 ```

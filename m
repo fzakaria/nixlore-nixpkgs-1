@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver-bin: fix build on darwin
-Date: Fri, 08 Nov 2024 16:09:19 +0000
-Message-ID: <354490.r2424204944@nixpkgs.nixlore.dev>
-In-Reply-To: <354490@nixpkgs.nixlore.dev>
-References: <354490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlib: enable parallel build
+Date: Fri, 08 Nov 2024 16:10:46 +0000
+Message-ID: <354520.c2465144290@nixpkgs.nixlore.dev>
+In-Reply-To: <354520@nixpkgs.nixlore.dev>
+References: <354520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354490#pullrequestreview-2424204944
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354520#issuecomment-2465144290
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+This `gnuk` failure is unrelated. It's already broken on `nixos-unstable`.

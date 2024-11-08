@@ -1,49 +1,40 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/40] git-series: remove curl dependency
-Date: Fri, 08 Nov 2024 05:11:32 +0000
-Message-ID: <354399.patch.3321b9fb3b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/40] journaldriver: replace vendored with system libcurl
+Date: Fri, 08 Nov 2024 05:11:33 +0000
+Message-ID: <354399.patch.3f939a650ef6@nixpkgs.nixlore.dev>
 In-Reply-To: <354399@nixpkgs.nixlore.dev>
 References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/3321b9fb3b6c5b26b3af8f4a63b4b033639dcefc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/3f939a650ef6fbb6fcb8f0edee406253e12d4102
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version doesn't depend on curl-sys anymore.
 ---
- pkgs/by-name/gi/git-series/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/jo/journaldriver/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-series/package.nix b/pkgs/by-name/gi/git-series/package.nix
-index 86277614bc4c..808e7192ebbb 100644
---- a/pkgs/by-name/gi/git-series/package.nix
-+++ b/pkgs/by-name/gi/git-series/package.nix
-@@ -3,8 +3,6 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
--  stdenv,
--  curl,
-   installShellFiles,
-   libgit2,
-   libssh2,
-@@ -28,14 +26,14 @@ rustPlatform.buildRustPackage {
-   nativeBuildInputs = [
-     pkg-config
-     installShellFiles
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
-+  ];
+diff --git a/pkgs/by-name/jo/journaldriver/package.nix b/pkgs/by-name/jo/journaldriver/package.nix
+index 89806e5443a9..ebf444928933 100644
+--- a/pkgs/by-name/jo/journaldriver/package.nix
++++ b/pkgs/by-name/jo/journaldriver/package.nix
+@@ -1,6 +1,6 @@
+-{ lib, fetchgit, rustPlatform, pkg-config, openssl, systemd }:
++{ lib, fetchgit, rustPlatform, pkg-config, curl, openssl, systemd }:
  
-   buildInputs = [
-     libgit2
-     libssh2
-     openssl
-     zlib
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
-+  ];
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "journaldriver";
+   version = "5656.0.0";
+   cargoHash = "sha256-uNzgH9UM2DuC+dBn5N9tC1/AosUP6C+RkGLOh6c+u0s=";
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+     rev = "4e191353228197ce548d63cb9955e53661244f9c";
+   };
  
-   env = {
-     LIBGIT2_SYS_USE_PKG_CONFIG = true;
+-  buildInputs = [ openssl systemd ];
++  buildInputs = [ curl openssl systemd ];
+   nativeBuildInputs = [ pkg-config ];
+ 
+   meta = with lib; {

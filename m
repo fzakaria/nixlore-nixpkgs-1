@@ -1,17 +1,20 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aftix" <aftix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] cygwin: add as a cross-compilation target, and get bash.exe to compile
-Date: Fri, 08 Nov 2024 22:42:20 +0000
-Message-ID: <354137.rc1835125210@nixpkgs.nixlore.dev>
-In-Reply-To: <354137.rc1834634638@nixpkgs.nixlore.dev>
-References: <354137@nixpkgs.nixlore.dev> <354137.rc1834634638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghstack: init at 0.9.4
+Date: Fri, 08 Nov 2024 22:56:56 +0000
+Message-ID: <354100.c2465873299@nixpkgs.nixlore.dev>
+In-Reply-To: <354100@nixpkgs.nixlore.dev>
+References: <354100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137#discussion_r1835125210
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354100#issuecomment-2465873299
+X-GitHub-Login: aftix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/cygwin/after-autogen.patch b/pkgs/os-specific/windows/cygwin/after-autogen.patch
+Result of `nixpkgs-review pr 354100` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-oh probably because they are lazy af lol
+  2 packages built:
+
+- ghstack
+- ghstack.dist

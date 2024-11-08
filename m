@@ -1,23 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litecli: 1.11.0 -> 1.12.3
-Date: Fri, 08 Nov 2024 19:52:58 +0000
-Message-ID: <354267.rc1834993845@nixpkgs.nixlore.dev>
-In-Reply-To: <354267.rc1834993359@nixpkgs.nixlore.dev>
-References: <354267@nixpkgs.nixlore.dev> <354267.rc1834993359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.oddsprout: 0.1.0 -> 0.1.1
+Date: Fri, 08 Nov 2024 19:53:14 +0000
+Message-ID: <354313.c2465642999@nixpkgs.nixlore.dev>
+In-Reply-To: <354313@nixpkgs.nixlore.dev>
+References: <354313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354267#discussion_r1834993845
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354313#issuecomment-2465642999
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/litecli/package.nix b/pkgs/by-name/li/litecli/package.nix
-> @@ -21,8 +24,9 @@ python3Packages.buildPythonApplication rec {
->      sqlparse
->    ];
->  
-> -  nativeCheckInputs = with python3Packages; [
-> +  build-system = with python3Packages; [
+Result of `nixpkgs-review pr 354313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`setuptools` should be in `build-system`, while the rest is still `nativeCheckInputs`
+  4 packages built:
+
+- python311Packages.oddsprout
+- python311Packages.oddsprout.dist
+- python312Packages.oddsprout
+- python312Packages.oddsprout.dist

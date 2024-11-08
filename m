@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] guymager: init at 0.8.13
-Date: Fri, 08 Nov 2024 19:49:59 +0000
-Message-ID: <278529.rc1834991282@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 20:00:12 +0000
+Message-ID: <278529.rc1835000461@nixpkgs.nixlore.dev>
 In-Reply-To: <278529.rc1834932301@nixpkgs.nixlore.dev>
 References: <278529@nixpkgs.nixlore.dev> <278529.rc1834932301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1834991282
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1835000461
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ d3vil0p3r ];
 > +    platforms = lib.platforms.unix;
 
-The build failure is just due to GHC not being present in the cache. (and it doesn't build in the timeout for PRs)
+How can we proceed?

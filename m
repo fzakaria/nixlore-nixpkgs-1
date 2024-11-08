@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burpsuite: 2024.8.5 -> 2024.9.3
-Date: Fri, 08 Nov 2024 22:06:46 +0000
-Message-ID: <351118.r2424996628@nixpkgs.nixlore.dev>
-In-Reply-To: <351118@nixpkgs.nixlore.dev>
-References: <351118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpd: 1.35 -> 1.3.7-windows-alpha
+Date: Fri, 08 Nov 2024 22:07:21 +0000
+Message-ID: <351139.r2424997216@nixpkgs.nixlore.dev>
+In-Reply-To: <351139@nixpkgs.nixlore.dev>
+References: <351139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351118#pullrequestreview-2424996628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351139#pullrequestreview-2424997216
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

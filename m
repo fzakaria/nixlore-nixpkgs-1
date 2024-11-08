@@ -1,32 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: redumper
-Date: Fri, 08 Nov 2024 13:51:15 +0000
-Message-ID: <354494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages: Gear 24.08.2 -> 24.08.3
+Date: Fri, 08 Nov 2024 13:55:03 +0000
+Message-ID: <354436.r2423873658@nixpkgs.nixlore.dev>
+In-Reply-To: <354436@nixpkgs.nixlore.dev>
+References: <354436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354494
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354436#pullrequestreview-2423873658
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-redumper is a low-level byte perfect CD disc dumper. It supports incremental dumps, advanced SCSI/C2 repair, intelligent audio CD offset detection and a lot of other features. redumper also is a general purpose DVD/HD-DVD/Blu-ray disc dumper.
-
-**Metadata**
-
-* homepage URL: https://github.com/superg/redumper
-* source URL: https://github.com/superg/redumper
-* license: GPLv3
-* platforms: unix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354494
+Reviewed-by: mjm <mjm@users.noreply.github.com>

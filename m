@@ -1,57 +1,460 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: 1.2.45.454.gc16ec9f6 -> 1.2.48.405.gf2c48e6f
-Date: Fri, 08 Nov 2024 16:15:23 +0000
-Message-ID: <354529.patch.a5980a48fbd3@nixpkgs.nixlore.dev>
-In-Reply-To: <354529@nixpkgs.nixlore.dev>
-References: <354529@nixpkgs.nixlore.dev>
+Subject: Build failure: akkuPackages.chez-srfi on darwin
+Date: Fri, 08 Nov 2024 16:27:29 +0000
+Message-ID: <354530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354529/commits/a5980a48fbd3ca9b15a1f77d02bf3ead8651021c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354530
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 409f723e01cafc995b9d1f9adcb821c2c8f82491)
----
- pkgs/applications/audio/spotify/linux.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/4aa36568d413aca0ea84a1684d2d46f55dbabad7/pkgs/tools/package-management/akku/deps.toml#L2509-L2517
 
-diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
-index 2a457c96b751..41477785ff78 100644
---- a/pkgs/applications/audio/spotify/linux.nix
-+++ b/pkgs/applications/audio/spotify/linux.nix
-@@ -14,14 +14,14 @@ let
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.45.454.gc16ec9f6";
-+  version = "1.2.48.405.gf2c48e6f";
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-   # To get general information:
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "79";
-+  rev = "80";
- 
-   deps = [
-     alsa-lib
-@@ -88,7 +88,7 @@ stdenv.mkDerivation {
-   src = fetchurl {
-     name = "spotify-${version}-${rev}.snap";
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
--    hash = "sha512-F1Npz/oKCsMKaQx2M5dm1dhWhaSlt8422tpRWnwuk2yjwLWrOYDY2uKYph8YFXfOdS3mV6u5yVlzgFdDqAFmCQ==";
-+    hash = "sha512-Ej9SEhZhssQiH1srcgUW5lQuUNg+htudV7mcnK6o0pW5PiBYZ6qOPEIZ/1tZzD9xkUJ8hCq08fJMB8NQ12KXMg==";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook3 makeShellWrapper squashfsTools ];
-@@ -146,6 +146,7 @@ stdenv.mkDerivation {
- 
-       rpath="$out/share/spotify:$libdir"
- 
-+      chmod +w "$out/share/spotify/spotify"
-       patchelf \
-         --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-         --set-rpath $rpath $out/share/spotify/spotify
+I think this is fixed upstream, in arcfide/chez-srfi#91
+
+Log output:
+
+Preamble
+```console
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+no configure script, doing nothing
+Running phase: buildPhase
+@nix { "action": "setPhase", "phase": "buildPhase" }
+[[32minfo[0m] Solving dependencies...
+[[32minfo[0m] Wrote Akku.lock
+[[32minfo[0m] Installing the current project
+[[32minfo[0m] Writing .akku/list
+[[32minfo[0m] Installing .akku/bin/activate
+[[32minfo[0m] Installing .akku/bin/activate.fish
+[[32minfo[0m] Installing .akku/env
+Running phase: checkPhase
+@nix { "action": "setPhase", "phase": "checkPhase" }
+Running test: tests/lazy.sps
+Running test: tests/vectors.sps
+Done.
+Running test: tests/regexp.sps
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("y")
+=>
+("y")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("fooxbarfbar" "fooxbarf" "bar")
+=>
+("fooxbarfbar" "fooxbarf" "bar")
+;; correct
+
+'("abcd" "abcd")
+=>
+("abcd" "abcd")
+;; correct
+
+'("abcdc" (("ab") ("cd")) "cd")
+=>
+("abcdc" (("ab") ("cd")) "cd")
+;; correct
+
+"ab"
+=>
+"ab"
+;; correct
+
+"cd"
+=>
+"cd"
+;; correct
+
+'("1:45:02-2:06:13")
+=>
+("1:45:02-2:06:13")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("\nabc\n" "abc")
+=>
+("\nabc\n" "abc")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+'("ababc" "abab")
+=>
+("ababc" "abab")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("  abc  " "abc")
+=>
+("  abc  " "abc")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("abc  " "abc")
+=>
+("abc  " "abc")
+;; correct
+
+'("abc  " "")
+=>
+("abc  " "")
+;; correct
+
+'("<em>Hello World</em>" "em>Hello World</em")
+=>
+("<em>Hello World</em>" "em>Hello World</em")
+;; correct
+
+'("<em>Hello World</em>" "em")
+=>
+("<em>Hello World</em>" "em")
+;; correct
+
+'("foo")
+=>
+("foo")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("foo")
+=>
+("foo")
+;; correct
+
+'("beef")
+=>
+("beef")
+;; correct
+
+'("12345beef" "beef")
+=>
+("12345beef" "beef")
+;; correct
+
+'("555" "867" "5309")
+=>
+("555" "867" "5309")
+;; correct
+
+'("555" "5309")
+=>
+("555" "5309")
+;; correct
+
+'("12345BeeF" "BeeF")
+=>
+("12345BeeF" "BeeF")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("abcD")
+=>
+("abcD")
+;; correct
+
+'("σζ")
+=>
+("σζ")
+;; correct
+
+'("Σ")
+=>
+("Σ")
+;; correct
+
+'("ǅ")
+=>
+("ǅ")
+;; correct
+
+'("σζǅ")
+=>
+("σζǅ")
+;; correct
+
+'("кириллица")
+=>
+("кириллица")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("кириллица")
+=>
+("кириллица")
+;; correct
+
+'("１２３４５")
+=>
+("１２３４５")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("한")
+=>
+("한")
+;; correct
+
+'("글")
+=>
+("글")
+;; correct
+
+'("한")
+=>
+("한")
+;; correct
+
+#f
+=>
+#f
+;; correct
+
+'("123" "456" "789")
+=>
+("123" "456" "789")
+;; correct
+
+'("123" "456" "789")
+=>
+("123" "456" "789")
+;; correct
+
+'("abc" "def" "ghi" "")
+=>
+("abc" "def" "ghi" "")
+;; correct
+
+'("abc" "def" "ghi" "")
+=>
+("abc" "def" "ghi" "")
+;; correct
+
+'("a" "b")
+=>
+("a" "b")
+;; correct
+
+'("a" "" "b")
+=>
+("a" "" "b")
+;; correct
+
+'("a" "" "b" "")
+=>
+("a" "" "b" "")
+;; correct
+
+'("")
+=>
+("")
+;; correct
+
+'("abc" "123" "def" "456" "ghi")
+=>
+("abc" "123" "def" "456" "ghi")
+;; correct
+
+'("abc" "123" "def" "456" "ghi" "789")
+=>
+("abc" "123" "def" "456" "ghi" "789")
+;; correct
+
+'("한" "글")
+=>
+("한" "글")
+;; correct
+
+"abc def"
+=>
+"abc def"
+;; correct
+
+"  abc-abc"
+=>
+"  abc-abc"
+;; correct
+
+"  abc-  abc"
+=>
+"  abc-  abc"
+;; correct
+
+"-abc \t\n d ef  "
+=>
+"-abc \t\n d ef  "
+;; correct
+
+"-abc \t\n d ef  "
+=>
+"-abc \t\n d ef  "
+;; correct
+
+"  abc-d ef  "
+=>
+"  abc-d ef  "
+;; correct
+
+"  abc \t\n d-ef  "
+=>
+"  abc \t\n d-ef  "
+;; correct
+
+"  abc \t\n d ef-"
+=>
+"  abc \t\n d ef-"
+;; correct
+
+"  abc \t\n d ef  "
+=>
+"  abc \t\n d ef  "
+;; correct
+
+" abc d ef "
+=>
+" abc d ef "
+;; correct
+Running test: tests/rec.sps
+3628800
+Running test: tests/fixnums.sps
+%%%% Starting test fixnums
+# of expected passes      141
+```
+```console
+Running test: tests/os-environment-variables.sps
+Exception in get-environment-variables: currently unsupoorted on ~s with irritant tarm64osx
+```
+I've commented on the upstream PR to ask about a new release. The upstream repository is about two years and 25 commits ahead of the source used by nixpkgs; if there's no release, would it be possible to switch to the github source?
+
+(I assume @konst-aa is the best person to tag.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354530

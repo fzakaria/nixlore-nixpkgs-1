@@ -1,17 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "knvpk" <knvpk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebview: build fix for tests
-Date: Fri, 08 Nov 2024 17:20:53 +0000
-Message-ID: <353833.r2424446352@nixpkgs.nixlore.dev>
-In-Reply-To: <353833@nixpkgs.nixlore.dev>
-References: <353833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.harlequin-mysql: init at 0.3.0
+Date: Fri, 08 Nov 2024 17:38:12 +0000
+Message-ID: <353633.rc1834823367@nixpkgs.nixlore.dev>
+In-Reply-To: <353633.rc1834624901@nixpkgs.nixlore.dev>
+References: <353633@nixpkgs.nixlore.dev> <353633.rc1834624901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353833#pullrequestreview-2424446352
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#discussion_r1834823367
+X-GitHub-Login: knvpk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/harlequin-mysql/default.nix b/pkgs/development/python-modules/harlequin-mysql/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    "harlequin"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A Harlequin adapter for MySQL";
+> +    homepage = "https://pypi.org/project/harlequin-mysql/";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ pcboy ];
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+oops, its a copy paste problem, let me change it.

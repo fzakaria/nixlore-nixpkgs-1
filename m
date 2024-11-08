@@ -1,53 +1,38 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.libcxx: Include libc sources in input
-Date: Fri, 08 Nov 2024 12:36:03 +0000
-Message-ID: <354470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.libcxx: Include libc sources in input
+Date: Fri, 08 Nov 2024 12:36:04 +0000
+Message-ID: <354470.patch.801a9a90db2b@nixpkgs.nixlore.dev>
+In-Reply-To: <354470@nixpkgs.nixlore.dev>
+References: <354470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354470/commits/801a9a90db2bc4e6408423141be661f772e53c7d
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, after llvm 6c4267fb1779bc5550bb413f33250f9365acfbc6 you
+Without this, after llvm 6c4267fb1779bc5550bb413f33250f9365acfbc6  you
 get a build failure because libcxx can't find headers which now live in
 the libc tree.
 
 Ref: https://discourse.llvm.org/t/rfc-project-hand-in-hand-llvm-libc-libc-code-sharing/77701/18
 Ref: https://github.com/llvm/llvm-project/commit/6c4267fb1779bc5550bb413f33250f9365acfbc6
 Signed-off-by: Peter Waller <p@pwaller.net>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common/libcxx/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354470
-base-commit: 73794b4d2d5c9751558aafa7f074c24125ca7b27
+diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+index d4b727bd50d2..453013cdbd27 100644
+--- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+@@ -44,6 +44,8 @@ let
+       cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
+     '' + (lib.optionalString (lib.versionAtLeast release_version "14") ''
+       cp -r ${monorepoSrc}/third-party "$out"
++    '') + (lib.optionalString (lib.versionAtLeast release_version "20") ''
++      cp -r ${monorepoSrc}/libc "$out"
+     '') + ''
+       cp -r ${monorepoSrc}/runtimes "$out"
+     '' + (lib.optionalString (cxxabi == null) ''

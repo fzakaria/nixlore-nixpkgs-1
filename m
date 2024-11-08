@@ -1,33 +1,47 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwhois: unbreak darwin
-Date: Fri, 08 Nov 2024 19:50:00 +0000
-Message-ID: <354573.rc1834991296@nixpkgs.nixlore.dev>
-In-Reply-To: <354573.rc1834983017@nixpkgs.nixlore.dev>
-References: <354573@nixpkgs.nixlore.dev> <354573.rc1834983017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: fix cross compilation for aarch64
+Date: Fri, 08 Nov 2024 19:50:55 +0000
+Message-ID: <354575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354573#discussion_r1834991296
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354575
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/jwhois/default.nix b/pkgs/tools/networking/jwhois/default.nix
-> @@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
->    # TODO: this should probably be fixed at a lower level than this?
->    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-undef-prefix";
+See https://github.com/NixOS/nixpkgs/issues/354544
 
-Yes, I tried removing it but it's load bearing 🫠 
-This is the full error, but I can't make sense of it:
-```
-jwhois> make[3]: Entering directory '/private/tmp/nix-build-jwhois-4.0.drv-0/jwhois-4.0/gl'
-jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c dummy.c
-jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c asnprintf.c
-jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c printf-args.c
-jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c printf-parse.c
-jwhois> clang -DHAVE_CONFIG_H -I. -I. -I..     -g -O2 -c vasnprintf.c
-jwhois> In file included from vasnprintf.c:38:
-jwhois> In file included from ./stdio.h:30:
-jwhois> ///nix/store/4s8z8il6zyq77ixy4b8kfzwsnz90vsrm-apple-sdk-11.3/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdio.h:220:5: error: 'TARGET_OS_IPHONE' is not defined, evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
-jwhois> #if TARGET_OS_IPHONE
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354575
+base-commit: fb465924dcb1e2e89ddcedf4bf6a16eec71ab78e

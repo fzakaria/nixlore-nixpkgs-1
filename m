@@ -1,19 +1,15 @@
-From: "luckymachi" <luckymachi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Fri, 08 Nov 2024 00:58:31 +0000
-Message-ID: <325511.r2422473129@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceptre: move to by-name; add license field; cleanup; update to 0-unstable-2024-8-26
+Date: Fri, 08 Nov 2024 15:26:07 +0000
+Message-ID: <325113.c2465037055@nixpkgs.nixlore.dev>
+In-Reply-To: <325113@nixpkgs.nixlore.dev>
+References: <325113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2422473129
-X-GitHub-Login: luckymachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#issuecomment-2465037055
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: luckymachi <luckymachi@users.noreply.github.com>
+Please rebase

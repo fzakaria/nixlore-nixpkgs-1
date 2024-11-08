@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] arrow-cpp: 17.0.0 -> 18.0.0
-Date: Thu, 07 Nov 2024 21:14:20 +0000
-Message-ID: <351868.merged.1731014060@nixpkgs.nixlore.dev>
-In-Reply-To: <351868@nixpkgs.nixlore.dev>
-References: <351868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: switch to apple-sdk_13
+Date: Fri, 08 Nov 2024 03:00:31 +0000
+Message-ID: <351778.c2463662499@nixpkgs.nixlore.dev>
+In-Reply-To: <351778@nixpkgs.nixlore.dev>
+References: <351778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351868
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351778#issuecomment-2463662499
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c687a95f1aa178be3f679d359074aa9dcaf3b2d.
+It would have to be so ancient that I think it's outside our support window. Even in the off chance this gets built and run on a machine w/o Metal, that would be a runtime error avoidable by setting `device=` correctly, no?

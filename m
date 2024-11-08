@@ -1,46 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python313Packages.parameterized: fix tests
-Date: Fri, 08 Nov 2024 22:48:21 +0000
-Message-ID: <354627.patch.d390c9ee82ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python313Packages.trustme: 1.1.0 -> 1.2.0
+Date: Fri, 08 Nov 2024 22:48:22 +0000
+Message-ID: <354627.patch.fd30f2796b08@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/d390c9ee82cececccfee9f914e05eb83c80b0ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/fd30f2796b08596646c9a43fd439c4177f53c0ac
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kudos to the Gentoo folks for the patch.
+https://trustme.readthedocs.io/en/latest/#trustme-1-2-0-2024-10-07
 ---
- .../development/python-modules/parameterized/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/trustme/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parameterized/default.nix b/pkgs/development/python-modules/parameterized/default.nix
-index 8af2b491701d..0379d5c7cb0d 100644
---- a/pkgs/development/python-modules/parameterized/default.nix
-+++ b/pkgs/development/python-modules/parameterized/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+index 297a666dc5b3..dc7ff7816681 100644
+--- a/pkgs/development/python-modules/trustme/default.nix
++++ b/pkgs/development/python-modules/trustme/default.nix
+@@ -3,6 +3,7 @@
    buildPythonPackage,
+   cryptography,
    fetchPypi,
-+  fetchpatch2,
-   mock,
++  hatchling,
+   idna,
+   pyopenssl,
    pytestCheckHook,
-   pythonOlder,
-@@ -20,6 +21,14 @@ buildPythonPackage rec {
-     hash = "sha256-f8kFJyzvpPNkwaNCnLvpwPmLeTmI77W/kKrIDwjbCbE=";
+@@ -12,17 +13,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "trustme";
+-  version = "1.1.0";
+-  format = "setuptools";
++  version = "1.2.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-U3Wtf7QnB0vslWWS4NTuKkz02miTThukvPQhcSa8ReY=";
++    hash = "sha256-7SJk+0bDVFnm3p5FTtS6tzvkS2oqJq1Bf5toVK67ZEo=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "parameterized-docstring-3.13-compat.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-python/parameterized/files/parameterized-0.9.0-py313-test.patch";
-+      hash = "sha256-tWcN0eRC0oRHrOaa/cctXLhi1WapDKvxO36e6gU6UIk=";
-+    })
-+  ];
+-  propagatedBuildInputs = [
++  build-system = [ hatchling ];
 +
-   postPatch = ''
-     # broken with pytest 7 and python 3.12
-     # https://github.com/wolever/parameterized/issues/167
++  dependencies = [
+     cryptography
+     idna
+   ];

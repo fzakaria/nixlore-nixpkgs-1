@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kube-state-metrics: 2.13.0 -> 2.14.0
-Date: Fri, 08 Nov 2024 14:37:07 +0000
-Message-ID: <354503.patch.ee27c02106f3@nixpkgs.nixlore.dev>
-In-Reply-To: <354503@nixpkgs.nixlore.dev>
-References: <354503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 2.9.5 -> 2.9.6
+Date: Fri, 08 Nov 2024 14:37:10 +0000
+Message-ID: <354463.merged.1731076630@nixpkgs.nixlore.dev>
+In-Reply-To: <354463@nixpkgs.nixlore.dev>
+References: <354463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354503/commits/ee27c02106f38864f27aabae5b3948e18c18efb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354463
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kube-state-metrics/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kube-state-metrics/package.nix b/pkgs/by-name/ku/kube-state-metrics/package.nix
-index ec7c3f59c8b2..f44df084eb89 100644
---- a/pkgs/by-name/ku/kube-state-metrics/package.nix
-+++ b/pkgs/by-name/ku/kube-state-metrics/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kube-state-metrics";
--  version = "2.13.0";
-+  version = "2.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kube-state-metrics";
-     rev = "v${version}";
--    hash = "sha256-7lI1RRC/Lw3OcYs3RA3caNvLYS7xEaCoxCM/ioa0goY=";
-+    hash = "sha256-qLn+2znmfIdBkoVkCJ0tFAPVRYc+qAJWKbDP2FqMocg=";
-   };
- 
--  vendorHash = "sha256-Db7GTIC594yfp9gNn+hochpafqiRkLQIM/MTkX2S6E0=";
-+  vendorHash = "sha256-KyEGmtSQO0EERLb0I7NBmxv1Jz+bYMrCZVwjJ1Jt+Ik=";
- 
-   excludedPackages = [
-     "./tests/e2e"
+Merged into master as ae63778eb7c0b11e191ebc10f2e46c32d99bf698.

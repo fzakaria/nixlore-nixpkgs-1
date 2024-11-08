@@ -1,17 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "kik4444" <kik4444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: add post-1.5.0 commits
-Date: Thu, 07 Nov 2024 13:29:18 +0000
-Message-ID: <345713.r2420985221@nixpkgs.nixlore.dev>
-In-Reply-To: <345713@nixpkgs.nixlore.dev>
-References: <345713@nixpkgs.nixlore.dev>
+Subject: Re: Dolphin doesn't show all (WEBP) image previews
+Date: Fri, 08 Nov 2024 12:37:46 +0000
+Message-ID: <345723.c2464659038@nixpkgs.nixlore.dev>
+In-Reply-To: <345723@nixpkgs.nixlore.dev>
+References: <345723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345713#pullrequestreview-2420985221
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345723#issuecomment-2464659038
+X-GitHub-Login: kik4444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Moredread <Moredread@users.noreply.github.com>
+This is fixed for me now on unstable

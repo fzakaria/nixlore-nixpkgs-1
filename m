@@ -1,24 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skeditor: add desktopitem
-Date: Fri, 08 Nov 2024 09:20:23 +0000
-Message-ID: <352836.c2464210031@nixpkgs.nixlore.dev>
-In-Reply-To: <352836@nixpkgs.nixlore.dev>
-References: <352836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmark: fix build
+Date: Fri, 08 Nov 2024 11:15:51 +0000
+Message-ID: <352579.c2464441791@nixpkgs.nixlore.dev>
+In-Reply-To: <352579@nixpkgs.nixlore.dev>
+References: <352579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352836#issuecomment-2464210031
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#issuecomment-2464441791
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Why do you request a review from me again?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-352836-to-release-24.05 origin/release-24.05
-cd .worktree/backport-352836-to-release-24.05
-git switch --create backport-352836-to-release-24.05
-git cherry-pick -x efab9a3e06f5af88fda6c619941218206b68eb73
-```
+I already wrote after your last request:
+> Ideally @urandom2 would have some insight on this.
+> Otherwise @luftmensch-luftmensch as maintainer and @Aleksanaa can probably better decide 🤷‍♂️
+
+Please stop doing that without at least answering/reacting to my comment, thanks.

@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] grpc-health-probe: 0.4.44 -> 0.4.45
-Date: Fri, 08 Nov 2024 22:41:56 +0000
-Message-ID: <354622.patch.25b068d96f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] whosthere: fix version display
+Date: Fri, 08 Nov 2024 22:41:57 +0000
+Message-ID: <354622.patch.37c369c6f847@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/25b068d96f6b4cc4b49858da34e240f0ce67e8ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/37c369c6f847e8a87b11e5a3560ed5d0f73aeeca
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Switched to `versionCheckHook` to prevent similar issues,
+as we easily miss running `passthru.tests`.
 ---
- pkgs/by-name/gr/grpc-health-probe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wh/whosthere/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grpc-health-probe/package.nix b/pkgs/by-name/gr/grpc-health-probe/package.nix
-index 0a0dca826a3a..cc70b77db279 100644
---- a/pkgs/by-name/gr/grpc-health-probe/package.nix
-+++ b/pkgs/by-name/gr/grpc-health-probe/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/wh/whosthere/package.nix b/pkgs/by-name/wh/whosthere/package.nix
+index bb64af813231..f45311d62f01 100644
+--- a/pkgs/by-name/wh/whosthere/package.nix
++++ b/pkgs/by-name/wh/whosthere/package.nix
+@@ -3,8 +3,7 @@
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
+-  testers,
+-  whosthere,
++  versionCheckHook,
+ }:
  
  buildGoModule (finalAttrs: {
-   pname = "grpc-health-probe";
--  version = "0.4.44";
-+  version = "0.4.45";
+@@ -20,6 +19,12 @@ buildGoModule (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-health-probe";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3WzT4lUZUocBr+3BbVoOFlYHtJ+2wmRmytf2V3PlYv0=";
-+    hash = "sha256-kzliXJJHVw75wBJ7GKkCxKiuE7tnprIrm1ss9FoHKB8=";
-   };
+   vendorHash = "sha256-YVPsWpIXC5SLm+T2jEGqF4MBcKOAAk0Vpc7zCIFkNw8=";
  
-   tags = [
++  ldflags = [
++    "-s"
++    "-X"
++    "main.versionStr=${finalAttrs.version}"
++  ];
++
+   checkFlags =
+     let
+       # Skip tests that require filesystem access
+@@ -30,8 +35,12 @@ buildGoModule (finalAttrs: {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
+   passthru.updateScript = nix-update-script { };
+-  passthru.tests.version = testers.testVersion { package = whosthere; };
+ 
+   meta = {
+     description = "Local Area Network discovery tool";

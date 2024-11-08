@@ -1,35 +1,39 @@
-From: =?utf-8?q?David_Wei=C3=9Fe?= <david.weisse@gmx.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] maintainers: add davidweisse
-Date: Fri, 08 Nov 2024 22:40:50 +0000
-Message-ID: <354622.patch.1bf2f2ee94f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] gnome-commander: 1.18.4 -> 1.18.5
+Date: Fri, 08 Nov 2024 22:40:51 +0000
+Message-ID: <354622.patch.fc66f648038d@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/1bf2f2ee94f917d8a2a02a748edd30dbd054f451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/fc66f648038da5a90240f9bd9b90d5aa3cce3acb
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/gn/gnome-commander/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 58100f94b444..d1b95ac5de0a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6094,6 +6094,12 @@
-     name = "David Wood";
-     keys = [ { fingerprint = "5B08 313C 6853 E5BF FA91  A817 0176 0B4F 9F53 F154"; } ];
+diff --git a/pkgs/by-name/gn/gnome-commander/package.nix b/pkgs/by-name/gn/gnome-commander/package.nix
+index 0e9b29b98274..eb3698d76dce 100644
+--- a/pkgs/by-name/gn/gnome-commander/package.nix
++++ b/pkgs/by-name/gn/gnome-commander/package.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-commander";
+-  version = "1.18.4";
++  version = "1.18.5";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gnome-commander";
+     tag = finalAttrs.version;
+-    hash = "sha256-4l+hw9zPYhkaOpXMEnn4vXF1q0JLE0CB4oRGr2iXqtw=";
++    hash = "sha256-op9EeBj6axgIPvpwoG3aQF3DOQUVGMlBGHhuXsdG+AU=";
    };
-+  davidweisse = {
-+    name = "David Weiße";
-+    github = "davidweisse";
-+    githubId = 98460960;
-+    email = "david.weisse@gmx.net";
-+  };
-   davisrichard437 = {
-     email = "davisrichard437@gmail.com";
-     github = "davisrichard437";
+ 
+   # hard-coded schema paths

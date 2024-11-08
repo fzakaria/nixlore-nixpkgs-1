@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] linux-firmware: fix build when cross-compiling
-Date: Fri, 08 Nov 2024 05:56:06 +0000
-Message-ID: <354376.merged.1731045366@nixpkgs.nixlore.dev>
-In-Reply-To: <354376@nixpkgs.nixlore.dev>
-References: <354376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marktext: build from source
+Date: Fri, 08 Nov 2024 06:00:44 +0000
+Message-ID: <354253.rc1833751939@nixpkgs.nixlore.dev>
+In-Reply-To: <354253.patch.68e8a6ef35c0@nixpkgs.nixlore.dev>
+References: <354253@nixpkgs.nixlore.dev> <354253.patch.68e8a6ef35c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354376
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354253#discussion_r1833751939
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4bc273a2af06dde1f77dff1200bacf614aa552d4.
+> diff --git a/pkgs/by-name/ma/marktext/package.nix b/pkgs/by-name/ma/marktext/package.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +  fetchFromGitHub,
+> +  lib,
+> +  fetchYarnDeps,
+> +  yarn,
+> +  fixup-yarn-lock,
+> +  nodejs,
+> +  electron,
+> +  node-gyp,
+
+```suggestion
+```

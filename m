@@ -1,55 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php: 8.2 -> 8.3
-Date: Fri, 08 Nov 2024 19:23:31 +0000
-Message-ID: <354568.patch.d2ed89833bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <354568@nixpkgs.nixlore.dev>
-References: <354568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_{13,14,15,16,17}.compiler-rt: reorder cfi_startproc after label
+Date: Fri, 08 Nov 2024 19:25:42 +0000
+Message-ID: <354569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354568/commits/d2ed89833bd7b354dfbb08f544fcf229a0a63129
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354569
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PHP 8.2 will only receive security patches starting at the end of
-November[1], so it makes sense to bump the default version forward.
+fixes building with llvm_18+
 
-I looked through all modules with the substring `pkgs.php`[2] and all of
-the usages looked fine or were fixed in a commit before this one.
+applies https://github.com/llvm/llvm-project/commit/7939ce39dac0078fef7183d6198598b99c652c88
 
-[1] https://www.php.net/supported-versions.php
-[2] I didn't take `with`/`let ... in` things into account, but honestly,
-    if an application doesn't work with a newer PHP, it should probably
-    be pinned down instead of blindly relying on `pkgs.php`.
+supersedes: https://github.com/NixOS/nixpkgs/pull/309405
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 +-
- pkgs/top-level/all-packages.nix                   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index d55b5bfd42a7..10645d55e838 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -4,7 +4,7 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- The default PHP version has been updated to 8.3.
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 691601e3aa3f..c49b7b3b181d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7439,7 +7439,7 @@ with pkgs;
-   # PHP interpreters, packages and extensions.
-   #
-   # Set default PHP interpreter, extensions and packages
--  php = php82;
-+  php = php83;
-   phpExtensions = php.extensions;
-   phpPackages = php.packages;
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354569
+base-commit: 3f2008cf0cabefd7ae35db5f277084fba2a98a05

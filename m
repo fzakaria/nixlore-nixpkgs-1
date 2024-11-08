@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flashmq:_1.17.2_=E2=86=92_1.17.3?=
-Date: Fri, 08 Nov 2024 19:28:34 +0000
-Message-ID: <354507.merged.1731094114@nixpkgs.nixlore.dev>
-In-Reply-To: <354507@nixpkgs.nixlore.dev>
-References: <354507@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql_17
+Date: Fri, 08 Nov 2024 19:30:34 +0000
+Message-ID: <354497.c2465600694@nixpkgs.nixlore.dev>
+In-Reply-To: <354497@nixpkgs.nixlore.dev>
+References: <354497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354507
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354497#issuecomment-2465600694
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a70897fdf47187e707f44b958b174c409943a06d.
+> A bit disappointed here after:
+
+Sowwy :see_no_evil: 
+
+Too much actual WTF moments this week already, hence the bias :D 
+
+Anyways, going to apply the patch now.

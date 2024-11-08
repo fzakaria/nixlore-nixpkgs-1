@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.9.1 -> 3.10.0
-Date: Fri, 08 Nov 2024 19:40:36 +0000
-Message-ID: <354322.merged.1731094836@nixpkgs.nixlore.dev>
-In-Reply-To: <354322@nixpkgs.nixlore.dev>
-References: <354322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.oddsprout: 0.1.0 -> 0.1.1
+Date: Fri, 08 Nov 2024 19:41:21 +0000
+Message-ID: <354313.c2465624210@nixpkgs.nixlore.dev>
+In-Reply-To: <354313@nixpkgs.nixlore.dev>
+References: <354313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354322
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354313#issuecomment-2465624210
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e48f09d9d010ab7c859b5f3e94a0a7a54d81113f.
+@itepastra It might be worth adding yourself as a maintainer.

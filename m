@@ -1,22 +1,30 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-card-tools: Add shell completions and man pages
-Date: Fri, 08 Nov 2024 19:49:11 +0000
-Message-ID: <354287.rc1834990472@nixpkgs.nixlore.dev>
-In-Reply-To: <354287.patch.5db8bf44deb0@nixpkgs.nixlore.dev>
-References: <354287@nixpkgs.nixlore.dev> <354287.patch.5db8bf44deb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ox: 0.6.7 -> 0.6.10
+Date: Fri, 08 Nov 2024 19:50:10 +0000
+Message-ID: <354280.rc1834991453@nixpkgs.nixlore.dev>
+In-Reply-To: <354280@nixpkgs.nixlore.dev>
+References: <354280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354287#discussion_r1834990472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354280#discussion_r1834991453
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openpgp-card-tools/package.nix b/pkgs/by-name/op/openpgp-card-tools/package.nix
-> @@ -37,6 +38,13 @@ rustPlatform.buildRustPackage rec {
->      };
+> diff --git a/pkgs/applications/editors/ox/default.nix b/pkgs/applications/editors/ox/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> -    hash = "sha256-UFNOW/INV/65C6UysKi9lGw+PIj2NXF6ejG5UY702/I=";
+> +    hash = "sha256-7PaAcVatm/gqeZRuzCjoF6ZGDP6mIjDTuhmJQ5wt7x8=";
 >    };
 >  
-> +  postInstall = ''
+> -  cargoHash = "sha256-sy/RNMXJn5k9qw0ghCQA7PqZokpDw0xns4abwa938Gk=";
+> +  cargoHash = "sha256-2Jk8uDiTGUQqLOOQVlYm5R7qQXIqP0PkFvv5E5qTzT0=";
+>  
+>    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.AppKit ];
 
-Please make this conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`, otherwise it breaks cross compilation.
+```suggestion
+```
+
+Please switch to the new darwin sdk pattern: https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295

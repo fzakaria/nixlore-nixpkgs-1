@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutagen-compose: 0.17.6 -> 0.18.0
-Date: Fri, 08 Nov 2024 21:19:18 +0000
-Message-ID: <351078.c2465766403@nixpkgs.nixlore.dev>
-In-Reply-To: <351078@nixpkgs.nixlore.dev>
-References: <351078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2024.8.5 -> 2024.9.3
+Date: Fri, 08 Nov 2024 22:06:46 +0000
+Message-ID: <351118.r2424996628@nixpkgs.nixlore.dev>
+In-Reply-To: <351118@nixpkgs.nixlore.dev>
+References: <351118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351078#issuecomment-2465766403
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351118#pullrequestreview-2424996628
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/354597
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

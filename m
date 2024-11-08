@@ -1,15 +1,27 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: Workaround Hydra darwin build problem
-Date: Fri, 08 Nov 2024 02:26:12 +0000
-Message-ID: <354192.c2463630361@nixpkgs.nixlore.dev>
-In-Reply-To: <354192@nixpkgs.nixlore.dev>
-References: <354192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Update LXQt to version 2.1.0
+Date: Fri, 08 Nov 2024 02:26:32 +0000
+Message-ID: <354205.rc1833615712@nixpkgs.nixlore.dev>
+In-Reply-To: <354205.patch.081c63905b49@nixpkgs.nixlore.dev>
+References: <354205@nixpkgs.nixlore.dev> <354205.patch.081c63905b49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354192#issuecomment-2463630361
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354205#discussion_r1833615712
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just confirmed the problem can be reproduced in your local machines using `nix --option cores 2 -L build -f . swiftPackages.swift-unwrapped`.
+> diff --git a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    qttools
+> +  ];
+> +
+> +  buildInputs = [
+> +    kwindowsystem
+> +    liblxqt
+> +    libqtxdg
+> +    qtsvg
+
+Does this project require qtsvg?

@@ -1,17 +1,15 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.7.0 -> 0.7.1
-Date: Fri, 08 Nov 2024 20:41:47 +0000
-Message-ID: <354419.r2424887082@nixpkgs.nixlore.dev>
-In-Reply-To: <354419@nixpkgs.nixlore.dev>
-References: <354419@nixpkgs.nixlore.dev>
+Subject: Re: deprecate pkgs.light?
+Date: Fri, 08 Nov 2024 20:42:12 +0000
+Message-ID: <354405.c2465715662@nixpkgs.nixlore.dev>
+In-Reply-To: <354405@nixpkgs.nixlore.dev>
+References: <354405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354419#pullrequestreview-2424887082
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354405#issuecomment-2465715662
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zi3m5f <zi3m5f@users.noreply.github.com>
++1 on the drop. I'll also add that I actually also use this app (I've been lazy to move off). The repo had been abandoned for a while even before its deletion, and I don't see anyone who's willing to maintain that source anymore anyways. The sooner we rip the bandaid off the better it would be for everyone who uses the app.

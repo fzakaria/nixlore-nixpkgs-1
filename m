@@ -1,17 +1,17 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Fri, 08 Nov 2024 16:26:38 +0000
-Message-ID: <354161.rc1834690892@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.rc1832915237@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.rc1832915237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bambu-studio: fix build deps
+Date: Fri, 08 Nov 2024 16:35:40 +0000
+Message-ID: <354265.c2465229017@nixpkgs.nixlore.dev>
+In-Reply-To: <354265@nixpkgs.nixlore.dev>
+References: <354265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1834690892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354265#issuecomment-2465229017
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
+I don't use this software and don't remember ever being involved with packaging it meaningfully.
 
-I don't maintain the server and have never used it, so I don't see that as part of my responsibility.
+Is the build currently broken or why is this change necessary?

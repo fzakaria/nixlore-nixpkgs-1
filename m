@@ -1,21 +1,23 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland-satellite: 0.4-unstable-2024-09-15 -> 0.5
-Date: Fri, 08 Nov 2024 15:56:32 +0000
-Message-ID: <354326.c2465105609@nixpkgs.nixlore.dev>
-In-Reply-To: <354326@nixpkgs.nixlore.dev>
-References: <354326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budgie-media-player-applet: 1.0.1 -> 1.1.1
+Date: Fri, 08 Nov 2024 15:58:15 +0000
+Message-ID: <354308.rc1834628541@nixpkgs.nixlore.dev>
+In-Reply-To: <354308.rc1834463321@nixpkgs.nixlore.dev>
+References: <354308@nixpkgs.nixlore.dev> <354308.rc1834463321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354326#issuecomment-2465105609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354308#discussion_r1834628541
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did this issue manifest for you at all?
+> diff --git a/pkgs/by-name/bu/budgie-media-player-applet/package.nix b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
+> @@ -34,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    postPatch = ''
+>      substituteInPlace meson.build --replace-fail "/usr" "$out"
+> -    substituteInPlace meson_post_install.py --replace-fail '"/", "usr"' "\"$out\""
+> +    substituteInPlace meson_post_install.py --replace-fail MESON_INSTALL_PREFIX out
 
-Nope
-
-> Is the package actually broken with new mesa or is it just because the version was newer than my system driver?
-
-I can't really be sure since I tested on NVIDIA. I can't find any bug reports about this upstream though, so I wouldn't be surprised if it's the latter
+You're totally right. For some reason I thought `MESON_INSTALL_PREFIX` would be the install prefix of Meson itself 😆

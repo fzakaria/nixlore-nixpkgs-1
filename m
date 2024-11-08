@@ -1,15 +1,47 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rockbox-utility: 1.4.1 -> 1.5.1
-Date: Fri, 08 Nov 2024 17:30:38 +0000
-Message-ID: <353311.c2465386176@nixpkgs.nixlore.dev>
-In-Reply-To: <353311@nixpkgs.nixlore.dev>
-References: <353311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hal-hardware-analyzer: 4.2.0 -> 4.4.1
+Date: Fri, 08 Nov 2024 18:20:56 +0000
+Message-ID: <353436.c2465483067@nixpkgs.nixlore.dev>
+In-Reply-To: <353436@nixpkgs.nixlore.dev>
+References: <353436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353311#issuecomment-2465386176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353436#issuecomment-2465483067
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you split the formatting changes from the version bump commit, please.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353436`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hal-hardware-analyzer
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- hal-hardware-analyzer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hal-hardware-analyzer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hal-hardware-analyzer

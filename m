@@ -1,36 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python313Packages.django_4: disable failing test
-Date: Fri, 08 Nov 2024 22:49:06 +0000
-Message-ID: <354627.patch.19908dd50f6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python313Packages.importlib-resources: backport 3.13 compat
+Date: Fri, 08 Nov 2024 22:49:07 +0000
+Message-ID: <354627.patch.ad54759c98a9@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/19908dd50f6e5eec156db7193032d99a0e3d776e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/ad54759c98a96596f11b88ad48d2e28b378c7a27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django/4.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/importlib-resources/default.nix     | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index 3e79caf80134..ad174e933528 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -85,6 +85,13 @@ buildPythonPackage rec {
-       # https://hydra.nixos.org/build/254630990
-       substituteInPlace tests/view_tests/tests/test_debug.py \
-         --replace-fail "test_files" "dont_test_files"
-+    ''
-+    + lib.optionalString (pythonAtLeast "3.13") ''
-+      # Fixed CommandTypes.test_help_default_options_with_custom_arguments test on Python 3.13+.
-+      # https://github.com/django/django/commit/3426a5c33c36266af42128ee9eca4921e68ea876
-+      substituteInPlace tests/admin_scripts/tests.py --replace-fail \
-+        "test_help_default_options_with_custom_arguments" \
-+        "dont_test_help_default_options_with_custom_arguments"
-     '';
+diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
+index b9f05dda461c..529f03a806ea 100644
+--- a/pkgs/development/python-modules/importlib-resources/default.nix
++++ b/pkgs/development/python-modules/importlib-resources/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  fetchpatch2,
+   pythonOlder,
  
-   nativeBuildInputs = [ setuptools ];
+   # build-system
+@@ -33,6 +34,15 @@ buildPythonPackage rec {
+     hash = "sha256-mAhiodFsnhR6WWA2d/oqpf2CuH8iO2y4cGlbz86DAGU=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/python/importlib_resources/issues/318
++      name = "python-3.13-compat.patch";
++      url = "https://github.com/python/importlib_resources/commit/8684c7a028b65381ec6c6724e2f9c9bea7df0aee.patch";
++      hash = "sha256-mb2V4rQPKyi5jMQ+yCf9fY3vHxB54BhvLzy2NNc0zNc=";
++    })
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm

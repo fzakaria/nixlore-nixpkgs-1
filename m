@@ -1,48 +1,44 @@
-From: "MalteJanz" <MalteJanz@users.noreply.github.com>
+From: "Malte Janz" <service.malte.j@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ludtwig: 0.8.3 -> 0.9.0
-Date: Fri, 08 Nov 2024 13:50:54 +0000
-Message-ID: <354493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ludtwig: 0.8.3 -> 0.9.0
+Date: Fri, 08 Nov 2024 13:50:55 +0000
+Message-ID: <354493.patch.a431e9d6b93f@nixpkgs.nixlore.dev>
+In-Reply-To: <354493@nixpkgs.nixlore.dev>
+References: <354493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354493/commits/a431e9d6b93f96139ddc3b2c617da33911237404
 X-GitHub-Login: MalteJanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Changelog
-https://github.com/MalteJanz/ludtwig/releases/tag/v0.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/ludtwig/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354493
-base-commit: ae63778eb7c0b11e191ebc10f2e46c32d99bf698
+diff --git a/pkgs/by-name/lu/ludtwig/package.nix b/pkgs/by-name/lu/ludtwig/package.nix
+index 18145c63a676..f4ab5b57ee6e 100644
+--- a/pkgs/by-name/lu/ludtwig/package.nix
++++ b/pkgs/by-name/lu/ludtwig/package.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ludtwig";
+-  version = "0.8.3";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MalteJanz";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-nkyi6X9W92yLaSPCg3zk0z/Pwue6dGK09iCDmWliFeg=";
++    hash = "sha256-J5UTVXUExVApA8VVTyhkO2JhpVCK45li9VBN+oM9TBI=";
+   };
+ 
+   checkType = "debug";
+ 
+-  cargoHash = "sha256-CZOdxrQ/50xznc8cfvi+6QFmMpPOS1st+yVPtAkZ3/A=";
++  cargoHash = "sha256-czofgV5a9aQoLn4JaBUbytY/aHfgJv3Q8RU2j+fbXo8=";
+ 
+   meta = with lib; {
+     description = "Linter / Formatter for Twig template files which respects HTML and your time";

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 1.84.12 -> 1.85.0
-Date: Fri, 08 Nov 2024 15:52:38 +0000
-Message-ID: <354011.c2465097054@nixpkgs.nixlore.dev>
-In-Reply-To: <354011@nixpkgs.nixlore.dev>
-References: <354011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.harlequin-mysql: init at 0.3.0
+Date: Fri, 08 Nov 2024 15:54:27 +0000
+Message-ID: <353633.c2465101363@nixpkgs.nixlore.dev>
+In-Reply-To: <353633@nixpkgs.nixlore.dev>
+References: <353633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354011#issuecomment-2465097054
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#issuecomment-2465101363
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #354524
+@ofborg build python312Packages.harlequin-mysql

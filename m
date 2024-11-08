@@ -1,49 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python313Packages.pynina: migrate to finalAttrs
-Date: Fri, 08 Nov 2024 22:41:10 +0000
-Message-ID: <354622.patch.1581895a5c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python314Packages.python-roborock: 4.2.1 -> 4.8.0
+Date: Fri, 08 Nov 2024 22:41:11 +0000
+Message-ID: <354622.patch.292bc95bd57a@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/1581895a5c3abffcd0e185eac49bc588289833e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/292bc95bd57add8bb9882bf1700511b708183bf6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynina/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/Python-roborock/python-roborock/compare/v4.2.1...v4.8.0
 
-diff --git a/pkgs/development/python-modules/pynina/default.nix b/pkgs/development/python-modules/pynina/default.nix
-index c252e94677bf..73d3f3a23807 100644
---- a/pkgs/development/python-modules/pynina/default.nix
-+++ b/pkgs/development/python-modules/pynina/default.nix
-@@ -6,13 +6,13 @@
-   setuptools,
- }:
+Changelog: https://github.com/Python-roborock/python-roborock/blob/v4.8.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
+index 7aaf322d74c3..54d37383620d 100644
+--- a/pkgs/development/python-modules/python-roborock/default.nix
++++ b/pkgs/development/python-modules/python-roborock/default.nix
+@@ -23,14 +23,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pynina";
-   version = "1.0.2";
+ buildPythonPackage rec {
+   pname = "python-roborock";
+-  version = "4.2.1";
++  version = "4.8.0";
    pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-ypbfvhXKu4pKr/DrWFnAhwMoqShJzWLqlA7/YQzJ9r4=";
+   src = fetchFromGitHub {
+     owner = "Python-roborock";
+     repo = "python-roborock";
+     tag = "v${version}";
+-    hash = "sha256-DdygXq2AZz/W1NoM0wjqJ+ftrvM+D1PnQc+nzpWicxE=";
++    hash = "sha256-eOvadiJ0zLwCJDK22qb/ZPsNi+d6lI5+lzn05EHWB7I=";
    };
  
-@@ -30,8 +30,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API wrapper to retrieve warnings from the german NINA app";
-     homepage = "https://gitlab.com/DeerMaximum/pynina";
--    changelog = "https://gitlab.com/DeerMaximum/pynina/-/releases/v${version}";
-+    changelog = "https://gitlab.com/DeerMaximum/pynina/-/releases/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   pythonRelaxDeps = [ "pycryptodome" ];

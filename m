@@ -1,27 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crates-tui: init at 0.1.20
-Date: Fri, 08 Nov 2024 09:56:18 +0000
-Message-ID: <354307.rc1834048973@nixpkgs.nixlore.dev>
-In-Reply-To: <354307.rc1833990871@nixpkgs.nixlore.dev>
-References: <354307@nixpkgs.nixlore.dev> <354307.rc1833990871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.277 -> 3.2.281
+Date: Fri, 08 Nov 2024 10:14:56 +0000
+Message-ID: <354156.c2464317060@nixpkgs.nixlore.dev>
+In-Reply-To: <354156@nixpkgs.nixlore.dev>
+References: <354156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354307#discussion_r1834048973
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354156#issuecomment-2464317060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crates-tui/package.nix b/pkgs/by-name/cr/crates-tui/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  buildInputs = [ openssl ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "TUI for exploring crates.io using Ratatui";
-> +    homepage = "https://github.com/ratatui/crates-tui";
-> +    license = with lib.licenses; [ mit ];
+## `nixpkgs-review` result
 
-I prefer it this way since it allows for more licenses to be added in the future (besides, `meta.license` is a misleading name anyway)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354156`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

@@ -1,41 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.dask-expr: 1.1.16 -> 1.1.19
-Date: Fri, 08 Nov 2024 23:27:16 +0000
-Message-ID: <354636.patch.b594649f43fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.distributed: 2024.10.0 -> 2024.11.2
+Date: Fri, 08 Nov 2024 23:27:17 +0000
+Message-ID: <354636.patch.c5facb4c7df9@nixpkgs.nixlore.dev>
 In-Reply-To: <354636@nixpkgs.nixlore.dev>
 References: <354636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354636/commits/b594649f43fa3b01b77e98f2a58554b034a63583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354636/commits/c5facb4c7df92a6ca48c416b49a368503e7e2e93
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff:
-https://github.com/dask/dask-expr/compare/refs/tags/v1.1.16...v1.1.19
+https://github.com/dask/distributed/compare/refs/tags/2024.10.0...2024.11.2
+
+Changelog: https://github.com/dask/distributed/releases/tag/2024.11.2
 ---
- pkgs/development/python-modules/dask-expr/default.nix | 4 ++--
+ pkgs/development/python-modules/distributed/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask-expr/default.nix b/pkgs/development/python-modules/dask-expr/default.nix
-index 5f66528967e0..5c09c76daccb 100644
---- a/pkgs/development/python-modules/dask-expr/default.nix
-+++ b/pkgs/development/python-modules/dask-expr/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
+index e652d8276034..4103bf1d0582 100644
+--- a/pkgs/development/python-modules/distributed/default.nix
++++ b/pkgs/development/python-modules/distributed/default.nix
+@@ -28,14 +28,14 @@
  
  buildPythonPackage rec {
-   pname = "dask-expr";
--  version = "1.1.16";
-+  version = "1.1.19";
+   pname = "distributed";
+-  version = "2024.10.0";
++  version = "2024.11.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "dask";
-     repo = "dask-expr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HHoUQ6LfrlUnZNvvbPbQbNW6WLabGa88RsC9M8hlARI=";
-+    hash = "sha256-Uze6YxNEuy5izx4tqORgCjD+ItH9Hf1vrbXU7fn4o1M=";
+     repo = "distributed";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-pdVqPzz66CueGuha66RTykrLtEGx9i6aScR+NHIYWg0=";
++    hash = "sha256-V+SObUbzrfSI6h5HinyzvffsbcjvXZ8IZss67qIwxKM=";
    };
  
    postPatch = ''

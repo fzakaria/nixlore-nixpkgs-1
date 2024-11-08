@@ -1,51 +1,64 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: drop build-time dependency on GHC
-Date: Fri, 08 Nov 2024 16:51:43 +0000
-Message-ID: <354538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: drop build-time dependency on GHC
+Date: Fri, 08 Nov 2024 16:51:44 +0000
+Message-ID: <354538.patch.4cd083a3cdf2@nixpkgs.nixlore.dev>
+In-Reply-To: <354538@nixpkgs.nixlore.dev>
+References: <354538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354538/commits/4cd083a3cdf25fce6d1c0bb232e241681fad34ca
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces `writeShellApplication` with `writeShellScriptBin` that doesn't perform a shellcheck. This makes it way easier to build postgresql on staging since GHC is super slow to build, even with pretty powerful machines.
+This replaces `writeShellApplication` with `writeShellScriptBin` that
+doesn't perform a shellcheck. This makes it way easier to build
+postgresql on staging since GHC is super slow to build, even with pretty
+powerful machines.
 
-Also Haskell updates are currently merged straight into master which means that postgresql and all reverse dependencies require a rebuild on master then[1].
+Also Haskell updates are currently merged straight into master which
+means that postgresql and all reverse dependencies require a rebuild on
+master then[1].
 
 [1] https://github.com/NixOS/nixpkgs/pull/354270#issuecomment-2463196665
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/generic.nix  | 7 ++-----
+ pkgs/servers/sql/postgresql/pg_config.sh | 2 ++
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354538
-base-commit: 3e6cdbcf5dccf582e07f592a8f99b63405b8a87b
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index b24140c438a2..bbc373ac9d38 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -7,7 +7,7 @@ let
+       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
+       , linux-pam, bison, flex, perl, docbook_xml_dtd_45, docbook-xsl-nons, libxslt
+ 
+-      , removeReferencesTo, writeShellApplication
++      , removeReferencesTo, writeShellScriptBin
+ 
+       , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs
+       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
+@@ -53,10 +53,7 @@ let
+       else
+         stdenv;
+ 
+-    pg_config = writeShellApplication {
+-      name = "pg_config";
+-      text = builtins.readFile ./pg_config.sh;
+-    };
++    pg_config = writeShellScriptBin "pg_config" (builtins.readFile ./pg_config.sh);
+   in stdenv'.mkDerivation (finalAttrs: {
+     inherit version;
+     pname = pname + lib.optionalString jitSupport "-jit";
+diff --git a/pkgs/servers/sql/postgresql/pg_config.sh b/pkgs/servers/sql/postgresql/pg_config.sh
+index 9538b213fb97..d6293999a12d 100644
+--- a/pkgs/servers/sql/postgresql/pg_config.sh
++++ b/pkgs/servers/sql/postgresql/pg_config.sh
+@@ -1,3 +1,5 @@
++set -euo pipefail
++
+ # The real pg_config needs to be in the same path as the "postgres" binary
+ # to return proper paths. However, we want it in the -dev output to prevent
+ # cyclic references and to prevent blowing up the runtime closure. Thus, we

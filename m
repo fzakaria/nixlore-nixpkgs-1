@@ -1,28 +1,29 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Fri, 08 Nov 2024 12:52:51 +0000
-Message-ID: <353709.c2464685470@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add adafruit board toolkit
+Date: Fri, 08 Nov 2024 13:20:43 +0000
+Message-ID: <353849.rc1834398315@nixpkgs.nixlore.dev>
+In-Reply-To: <353849.patch.f0fa6364de59@nixpkgs.nixlore.dev>
+References: <353849@nixpkgs.nixlore.dev> <353849.patch.f0fa6364de59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709#issuecomment-2464685470
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353849#discussion_r1834398315
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This is a kernel bug, specifically with io_uring.
-> > Edit: source: [lore.kernel.org/io-uring/2024110620-stretch-custodian-0e7d@gregkh/T#u](https://lore.kernel.org/io-uring/2024110620-stretch-custodian-0e7d@gregkh/T/#u)
-> 
-> I'm using this as a workaround for now:
-> 
-> ```nix
-> boot.kernelPackages = pkgs.linuxPackages_latest;
-> ```
+> diff --git a/pkgs/development/python-modules/adafruit-board-toolkit/default.nix b/pkgs/development/python-modules/adafruit-board-toolkit/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  # dependencies
+> +  pyserial,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "adafruit-board-toolkit";
+> +  version = "1.1.1";
+> +  format = "setuptools";
 
-~~There's no ZFS in the current `pkgs.linuxPackages_latest` so pinning to a nixpkgs with 6.6.56 will have to do, for me, until 6.6.60 is out.~~ [edit: I see I missed the discussion of this — serves me right for not re-reading latest messages before posting. Try 5633bcff0c6162b9e4b5f1264264611e950c8ec7 from October 9th.]
-
-In my case (laptop, 6.6.59) shutdown is fine but delayed, (deep) sleep does not appear to resume.
-
-Thanks, everyone.
+```suggestion
+  pyproject = true;
+```

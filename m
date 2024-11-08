@@ -1,21 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.quarto-nvim: add dependencies
-Date: Fri, 08 Nov 2024 23:33:13 +0000
-Message-ID: <354634.c2465899796@nixpkgs.nixlore.dev>
-In-Reply-To: <354634@nixpkgs.nixlore.dev>
-References: <354634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: use default MacOS SDK
+Date: Fri, 08 Nov 2024 23:36:22 +0000
+Message-ID: <354631.c2465902269@nixpkgs.nixlore.dev>
+In-Reply-To: <354631@nixpkgs.nixlore.dev>
+References: <354631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354634#issuecomment-2465899796
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354631#issuecomment-2465902269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We usually don't add optional dependencies, even if they are listed as required, but sure
+The default SDK on x86_64-darwin being `apple-sdk_10_12`, would these lines then be needed again?
 
-I do agree, but being able to run `require('foo')` without a dependency doesn't mean that it is not a required dependency.
-Maybe as soon as you try to use the plugin, it will crash if the dependency is missing.
-This is why I refer to the documentation in this case. Although it is true than in many cases, the install section of plugins' READMEs also list the non-required dependencies.
-
-Ideally, one would have to check in the code whether the dependency is required or not.
+https://github.com/NixOS/nixpkgs/blob/d7f8e5b19dd85235d765713934dad80a37fc6fb4/pkgs/by-name/au/audacity/package.nix#L84-L89

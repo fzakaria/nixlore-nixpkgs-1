@@ -1,17 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
-Date: Fri, 08 Nov 2024 02:10:51 +0000
-Message-ID: <354332.c2463616984@nixpkgs.nixlore.dev>
-In-Reply-To: <354332@nixpkgs.nixlore.dev>
-References: <354332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.30.0 -> 2.30.3
+Date: Fri, 08 Nov 2024 02:11:09 +0000
+Message-ID: <354373.merged.1731031869@nixpkgs.nixlore.dev>
+In-Reply-To: <354373@nixpkgs.nixlore.dev>
+References: <354373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332#issuecomment-2463616984
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354373
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently segfaults and I have no idea why :(
-
-Is it the same problem as #327860? Try the fix in #335658.
+Merged into master as 65cf1d7ca8496b54a2f13677f71b9c9623dce69b.

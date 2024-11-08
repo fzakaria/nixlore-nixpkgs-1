@@ -1,117 +1,47 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "jmatsushita" <jmatsushita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ch9344: 2.0 -> 0-unstable-2024-11-15
-Date: Fri, 08 Nov 2024 16:49:48 +0000
-Message-ID: <354536.patch.c353ff94025b@nixpkgs.nixlore.dev>
-In-Reply-To: <354536@nixpkgs.nixlore.dev>
-References: <354536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release.nix: add haskell.packages.ghc910.haskell-language-server
+Date: Fri, 08 Nov 2024 16:50:03 +0000
+Message-ID: <354537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354536/commits/c353ff94025bc23bd4a1124fbc36ec21ebaeee52
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354537
+X-GitHub-Login: jmatsushita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub repository does not contain versioned tags. The version mentioned
-in the commit message also does not match the change log embedded in the
-source code, which seems to be where the official version came from.
+As per https://github.com/NixOS/nixpkgs/pull/345947 ghc9101 is suppported by haskell-language-server so this should add it to hydra and the cache.
 
-Since this is such a mess, treat the package as no versioning.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/ch9344/default.nix     | 20 +++++++++----------
- .../fix-incompatible-pointer-types.patch      | 16 ---------------
- .../linux/ch9344/fix-linux-6-12-build.patch   | 16 +++++++++++++++
- 3 files changed, 26 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch
- create mode 100644 pkgs/os-specific/linux/ch9344/fix-linux-6-12-build.patch
 
-diff --git a/pkgs/os-specific/linux/ch9344/default.nix b/pkgs/os-specific/linux/ch9344/default.nix
-index 42c26503ea15..094460b115e7 100644
---- a/pkgs/os-specific/linux/ch9344/default.nix
-+++ b/pkgs/os-specific/linux/ch9344/default.nix
-@@ -1,17 +1,18 @@
--{ stdenv, lib, fetchzip, kernel }:
-+{ stdenv, lib, fetchFromGitHub, kernel }:
- 
- stdenv.mkDerivation rec {
-   pname = "ch9344";
--  version = "2.0";
-+  version = "0-unstable-2024-11-15";
- 
--  src = fetchzip {
--    name = "CH9344SER_LINUX.zip";
--    url = "https://www.wch.cn/downloads/file/386.html#CH9344SER_LINUX.zip";
--    hash = "sha256-YKNMYpap7CjhgTIpd/M9+nB11NtpwGYT/P14J6q3XZg=";
-+  src = fetchFromGitHub {
-+    owner = "WCHSoftGroup";
-+    repo = "ch9344ser_linux";
-+    rev = "4ea8973886989d67acdd01dba213e355eacc9088";
-+    hash = "sha256-ZZ/8s26o7wRwHy6c0m1vZ/DtRW5od+NgiU6aXZBVfc4=";
-   };
- 
-   patches = [
--    ./fix-incompatible-pointer-types.patch
-+    ./fix-linux-6-12-build.patch
-   ];
- 
-   sourceRoot = "${src.name}/driver";
-@@ -34,13 +35,12 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     homepage = "https://www.wch-ic.com/";
--    downloadPage = "https://www.wch.cn/downloads/CH9344SER_LINUX_ZIP.html";
-+    downloadPage = "https://github.com/WCHSoftGroup/ch9344ser_linux";
-     description = "WCH CH9344/CH348 UART driver";
-     longDescription = ''
-       A kernel module for WinChipHead CH9344/CH348 USB To Multi Serial Ports controller.
-     '';
--    # Archive contains no license.
--    license = licenses.unfree;
-+    license = licenses.gpl2Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ MakiseKurisu ];
-   };
-diff --git a/pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch b/pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch
-deleted file mode 100644
-index 89c95347ed65..000000000000
---- a/pkgs/os-specific/linux/ch9344/fix-incompatible-pointer-types.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/ch9344.c b/ch9344.c
--index bfa10bb..76a94a7 100644
----- a/ch9344.c
--+++ b/ch9344.c
--@@ -837,7 +837,11 @@ static void ch9344_tty_close(struct tty_struct *tty, struct file *filp)
-- 	}
-- }
-- 
--+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 0))
--+static ssize_t ch9344_tty_write(struct tty_struct *tty, const u8 *buf, size_t count)
--+#else
-- static int ch9344_tty_write(struct tty_struct *tty, const unsigned char *buf, int count)
--+#endif
-- {
-- 	struct ch9344 *ch9344 = tty->driver_data;
-- 	int stat;
-diff --git a/pkgs/os-specific/linux/ch9344/fix-linux-6-12-build.patch b/pkgs/os-specific/linux/ch9344/fix-linux-6-12-build.patch
-new file mode 100644
-index 000000000000..a9ae61d51aa7
---- /dev/null
-+++ b/pkgs/os-specific/linux/ch9344/fix-linux-6-12-build.patch
-@@ -0,0 +1,16 @@
-+diff --git a/ch9344.c b/ch9344.c
-+index 8130334..b017faa 100644
-+--- a/ch9344.c
-++++ b/ch9344.c
-+@@ -62,7 +62,11 @@
-+ #include <linux/timer.h>
-+ #include <linux/kfifo.h>
-+ #include <asm/byteorder.h>
-++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0))
-++#include <linux/unaligned.h>
-++#else
-+ #include <asm/unaligned.h>
-++#endif
-+ 
-+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0))
-+ #include <linux/sched/signal.h>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354537
+base-commit: 9860c3b760b59f3bf20d9174e2cecc6d5945b57b

@@ -1,57 +1,35 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "Thore Sommer" <thore.sommer@tum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] whosthere: add shell completions
-Date: Fri, 08 Nov 2024 22:41:58 +0000
-Message-ID: <354622.patch.4c330a12dbbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] maintainers: add THS-on
+Date: Fri, 08 Nov 2024 22:41:59 +0000
+Message-ID: <354622.patch.3ae34bbb8e58@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/4c330a12dbbe72254a094889694f84d6aaf7f2a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/3ae34bbb8e5833da0dee316dc012d1371db14c17
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wh/whosthere/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/wh/whosthere/package.nix b/pkgs/by-name/wh/whosthere/package.nix
-index f45311d62f01..1555abe0b225 100644
---- a/pkgs/by-name/wh/whosthere/package.nix
-+++ b/pkgs/by-name/wh/whosthere/package.nix
-@@ -1,7 +1,9 @@
- {
-   buildGoModule,
-   fetchFromGitHub,
-+  installShellFiles,
-   lib,
-+  stdenv,
-   nix-update-script,
-   versionCheckHook,
- }:
-@@ -19,6 +21,10 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-YVPsWpIXC5SLm+T2jEGqF4MBcKOAAk0Vpc7zCIFkNw8=";
- 
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-   ldflags = [
-     "-s"
-     "-X"
-@@ -35,6 +41,13 @@ buildGoModule (finalAttrs: {
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd whosthere \
-+      --bash <("$out/bin/whosthere" completion bash) \
-+      --fish <("$out/bin/whosthere" completion fish) \
-+      --zsh <("$out/bin/whosthere" completion zsh)
-+  '';
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 44811202a450..e508d144c9a2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26606,6 +26606,12 @@
+     githubId = 633969;
+     name = "Miroslav Vadkerti";
+   };
++  ths-on = {
++    email = "thore.sommer@tum.de";
++    github = "THS-on";
++    githubId = 10854414;
++    name = "Thore Sommer";
++  };
+   thtrf = {
+     email = "thtrf@proton.me";
+     github = "thtrf";

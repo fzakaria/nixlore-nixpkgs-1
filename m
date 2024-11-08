@@ -1,18 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add deeengan
-Date: Fri, 08 Nov 2024 10:15:20 +0000
-Message-ID: <354438.r2423302095@nixpkgs.nixlore.dev>
-In-Reply-To: <354438@nixpkgs.nixlore.dev>
-References: <354438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages: Gear 24.08.2 -> 24.08.3
+Date: Fri, 08 Nov 2024 10:21:23 +0000
+Message-ID: <354436.rc1834088157@nixpkgs.nixlore.dev>
+In-Reply-To: <354436.patch.28335ee34d50@nixpkgs.nixlore.dev>
+References: <354436@nixpkgs.nixlore.dev> <354436.patch.28335ee34d50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354438#pullrequestreview-2423302095
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354436#discussion_r1834088157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+> @@ -13,16 +13,16 @@ let
+> [...]
+> +  version = "6.8.0.2";
+>  
+>    src = fetchurl {
+>      # https://download.qt.io/official_releases/QtForPython/shiboken6/
+>      # FIXME: inconsistent version numbers in directory name and tarball?
+> -    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-${finalAttrs.version}.0-src/pyside-setup-everywhere-src-${finalAttrs.version}.tar.xz";
+> -    hash = "sha256-XAWtOufnJ51tudyUpG6woF/Qk1NzCfdDnDhnG9clUZA=";
+> +    url = "mirror://qt/official_releases/QtForPython/shiboken6/PySide6-6.8.0.2-src/pyside-setup-everywhere-src-6.8.0.tar.xz";
 
-I believe this two sections may not be changed? Can you also name your commit:
-"maintainers: add deeengan". Thanks
+Shouldn't we just take the first 3 digits of the version instead?

@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: 3.11.1 -> 3.12.0
-Date: Fri, 08 Nov 2024 19:21:07 +0000
-Message-ID: <352961.c2465584386@nixpkgs.nixlore.dev>
-In-Reply-To: <352961@nixpkgs.nixlore.dev>
-References: <352961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.45.0 -> 1.46.0
+Date: Fri, 08 Nov 2024 20:44:46 +0000
+Message-ID: <352849.c2465720855@nixpkgs.nixlore.dev>
+In-Reply-To: <352849@nixpkgs.nixlore.dev>
+References: <352849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352961#issuecomment-2465584386
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352849#issuecomment-2465720855
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,46 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 352961`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+Command: `nixpkgs-review pr 352849`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 8 packages built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- lua-language-server
-- lua51Packages.llscheck
-- luaPackages.llscheck (lua52Packages.llscheck)
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+- rstudioServerWrapper
+- rstudioWrapper
+
+  :white_check_mark: 10 packages built:
+
+- buf
+- dart-sass
+- dart-sass.pubcache
+- ignite-cli
+- jekyll
+- jsonnet
+- jsonnet.doc
+- quarto
+- quartoMinimal
+- shopware-cli

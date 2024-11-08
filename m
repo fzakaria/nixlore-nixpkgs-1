@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] guymager: init at 0.8.13
-Date: Fri, 08 Nov 2024 19:19:59 +0000
-Message-ID: <278529.rc1834932301@nixpkgs.nixlore.dev>
-In-Reply-To: <278529.patch.168d5617a278@nixpkgs.nixlore.dev>
-References: <278529@nixpkgs.nixlore.dev> <278529.patch.168d5617a278@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 19:24:16 +0000
+Message-ID: <278529.rc1834936321@nixpkgs.nixlore.dev>
+In-Reply-To: <278529.rc1834932301@nixpkgs.nixlore.dev>
+References: <278529@nixpkgs.nixlore.dev> <278529.rc1834932301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1834932301
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278529#discussion_r1834936321
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ d3vil0p3r ];
 > +    platforms = lib.platforms.unix;
 
-https://github.com/NixOS/nixpkgs/pull/278529/checks?check_run_id=32689131906
-
-is darwin supported ?
+I don't have an endpoint where to actually test it.

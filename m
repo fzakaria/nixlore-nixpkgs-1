@@ -1,57 +1,35 @@
-From: "andreaskrath" <andreaskrath@users.noreply.github.com>
+From: "Andreas Krath" <andreas.krath+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neohtop: init at 1.0.8
-Date: Fri, 08 Nov 2024 19:09:46 +0000
-Message-ID: <354565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add thegrubster
+Date: Fri, 08 Nov 2024 19:09:47 +0000
+Message-ID: <354565.patch.400ab14b7a50@nixpkgs.nixlore.dev>
+In-Reply-To: <354565@nixpkgs.nixlore.dev>
+References: <354565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354565/commits/400ab14b7a508d0a1dba48e411c4a7be97bedaaf
 X-GitHub-Login: andreaskrath
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NeoHtop is a new cross-platform desktop application for system monitoring.
-
-It was released recently and has already gotten quite a bit of attention, including requests for it to be packaged.
-
-Close #354007
-
-I have pretty much just followed the approach of [Hoppscotch](https://github.com/NixOS/nixpkgs/blob/b50cd02c4e76f111c38fe9ac11ff8ba326de416a/pkgs/by-name/ho/hoppscotch/package.nix#L4), as they are both Tauri applications and they should function similarly.
-
-I would also appreciate feedback on darwin, as I have no way to test that myself.
-
-This is my first time contributing, so I appreciate any and all feedback.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354565
-base-commit: f281060cd4780d81be250434844680f33809a933
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e2792825044..a68d5dccac4b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -21839,6 +21839,12 @@
+     github = "thefossguy";
+     githubId = 44400303;
+   };
++  thegrubster = {
++    name = "Andreas Krath";
++    email = "andreas.krath@gmail.com";
++    github = "thegrubster";
++    githubId = 70445343;
++  };
+   thehans255 = {
+     name = "Hans Jorgensen";
+     email = "foss-contact@thehans255.com";

@@ -1,73 +1,47 @@
-From: "DrymarchonShaun" <40149778+DrymarchonShaun@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arma3-unix-launcher: remove unused dependencies
-Date: Fri, 08 Nov 2024 06:52:44 +0000
-Message-ID: <354414.patch.3ab2140c5798@nixpkgs.nixlore.dev>
-In-Reply-To: <354414@nixpkgs.nixlore.dev>
-References: <354414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ell: 0.69 -> 0.70
+Date: Fri, 08 Nov 2024 06:53:55 +0000
+Message-ID: <354415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354414/commits/3ab2140c5798083f6436ee5887653137b4ad3490
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354415
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arma3-unix-launcher/package.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+Changes: https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.70
 
-diff --git a/pkgs/by-name/ar/arma3-unix-launcher/package.nix b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-index 0a9a933c1c86..6c15df4cd33a 100644
---- a/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-+++ b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-@@ -4,7 +4,6 @@
-   cmake,
-   curl,
-   curlpp,
--  doctest,
-   srcOnly,
-   fetchFromGitHub,
-   fetchurl,
-@@ -13,7 +12,6 @@
-   qt5,
-   spdlog,
-   substituteAll,
--  trompeloeil,
-   buildDayZLauncher ? false,
- }:
- stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
-         rev = "45664c4e9f05ff287731a9ff8b724d0c89fb6e77";
-         hash = "sha256-qLD9zD6hbItDn6ZHHWBXrAWhySvqcs40xA5+C/5Fkhw=";
-       };
--      doctest_src = doctest;
-       curlpp_src = srcOnly curlpp;
-       fmt_src = fmt;
-       nlohmann_json_src = nlohmann_json;
-@@ -52,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
-         url = "https://github.com/julianxhokaxhiu/SteamworksSDKCI/releases/download/1.53/SteamworksSDK-v1.53.0_x64.zip";
-         hash = "sha256-6PQGaPsaxBg/MHVWw2ynYW6LaNSrE9Rd9Q9ZLKFGPFA=";
-       };
--      trompeloeil_src = trompeloeil;
-+      # Only required for testing?
-+      doctest_src = null;
-+      trompeloeil_src = null;
-     })
-     # game won't launch with steam integration anyways, disable it
-     ./disable_steam_integration.patch
-@@ -61,14 +60,9 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     qt5.wrapQtAppsHook
-     cmake
--  ];
--
--  buildInputs = [
-     spdlog
--    curlpp.src
-     curl
--    qt5.qtbase
--    qt5.qtsvg
-+    curlpp
-   ];
- 
-   cmakeFlags = [ "-Wno-dev" ] ++ lib.optionals buildDayZLauncher [ "-DBUILD_DAYZ_LAUNCHER=ON" ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354415
+base-commit: bd6de6fc37e8f2a69ede8ab89cc47bad2925714f

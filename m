@@ -1,47 +1,152 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbconvert: 1.0.4 -> 1.1.0
-Date: Fri, 08 Nov 2024 14:09:58 +0000
-Message-ID: <354495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbconvert: 1.0.4 -> 1.1.0
+Date: Fri, 08 Nov 2024 14:09:59 +0000
+Message-ID: <354495.patch.45599a3be468@nixpkgs.nixlore.dev>
+In-Reply-To: <354495@nixpkgs.nixlore.dev>
+References: <354495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354495/commits/45599a3be468204c76bd10751abd067bce4dbd0e
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gen2brain/cbconvert/releases/tag/v1.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cb/cbconvert/gui.nix     | 27 ++++++++++++++----------
+ pkgs/by-name/cb/cbconvert/package.nix | 30 +++------------------------
+ 2 files changed, 19 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354495
-base-commit: 48606544973247161139ba9fa44611c401f647c3
+diff --git a/pkgs/by-name/cb/cbconvert/gui.nix b/pkgs/by-name/cb/cbconvert/gui.nix
+index a5721401d31e..8c0c0fba4039 100644
+--- a/pkgs/by-name/cb/cbconvert/gui.nix
++++ b/pkgs/by-name/cb/cbconvert/gui.nix
+@@ -1,7 +1,10 @@
+ {
+   buildGoModule,
+   cbconvert,
++  cbconvert-gui,
+   gtk3,
++  pkg-config,
++  testers,
+   wrapGAppsHook3,
+ }:
+ 
+@@ -10,18 +13,18 @@ buildGoModule rec {
+ 
+   inherit (cbconvert)
+     patches
+-    proxyVendor
+     src
+     tags
+     version
+     ;
+ 
+-  nativeBuildInputs = cbconvert.nativeBuildInputs ++ [
++  nativeBuildInputs = [
++    pkg-config
+     wrapGAppsHook3
+   ];
+   buildInputs = cbconvert.buildInputs ++ [ gtk3 ];
+ 
+-  vendorHash = "sha256-vvCvKecPszhNCQdgm3mQMb5+486BGZ9sz3R0b70eLeQ=";
++  vendorHash = "sha256-oMW5zfAw2VQSVaB+Z1pE51OtNIFr+PnRMM+oBYNLWxk=";
+   modRoot = "cmd/cbconvert-gui";
+ 
+   ldflags = [
+@@ -31,16 +34,18 @@ buildGoModule rec {
+   ];
+ 
+   postInstall = ''
+-    install -D --mode=0644 --target-directory=$out/share/applications/ dist/linux/cbconvert.desktop
+-    install -D --mode=0644 --target-directory=$out/icons/hicolor/256x256/apps dist/linux/cbconvert.png
+-    install -D --mode=0644 --target-directory=$out/share/thumbnailers dist/linux/cbconvert.thumbnailer
+-    install -D --mode=0644 dist/linux/flatpak/io.github.gen2brain.cbconvert.metainfo.xml $out/share/metainfo/cbconvert.metainfo.xml
++    install -D --mode=0644 --target-directory=$out/icons/hicolor/256x256/apps dist/linux/io.github.gen2brain.cbconvert.png
++    install -D --mode=0644 --target-directory=$out/share/applications/ dist/linux/io.github.gen2brain.cbconvert.desktop
++    install -D --mode=0644 --target-directory=$out/share/metainfo dist/linux/io.github.gen2brain.cbconvert.metainfo.xml
++    install -D --mode=0644 --target-directory=$out/share/thumbnailers dist/linux/io.github.gen2brain.cbconvert.thumbnailer
+   '';
+ 
+-  postFixup = ''
+-    substituteInPlace $out/share/metainfo/cbconvert.metainfo.xml \
+-      --replace-fail "io.github.gen2brain.cbconvert" "cbconvert"
+-  '';
++  passthru = {
++    tests.version = testers.testVersion {
++      package = cbconvert-gui;
++      command = "cbconvert-gui version";
++    };
++  };
+ 
+   meta = cbconvert.meta // {
+     mainProgram = "cbconvert-gui";
+diff --git a/pkgs/by-name/cb/cbconvert/package.nix b/pkgs/by-name/cb/cbconvert/package.nix
+index 9ab25d493c07..43af077e79c2 100644
+--- a/pkgs/by-name/cb/cbconvert/package.nix
++++ b/pkgs/by-name/cb/cbconvert/package.nix
+@@ -4,47 +4,28 @@
+   callPackage,
+   cbconvert,
+   fetchFromGitHub,
+-  fetchpatch2,
+-  imagemagick,
+   lib,
+   libunarr,
+   mupdf-headless,
+   nix-update-script,
+-  pkg-config,
+   testers,
+   zlib,
+ }:
+ 
+ buildGoModule rec {
+   pname = "cbconvert";
+-  version = "1.0.4";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gen2brain";
+     repo = "cbconvert";
+     rev = "v${version}";
+-    hash = "sha256-9x7RXyiQoV2nIVFnG1XHcYfTQiMZ88Ck7uuY7NLK8CA=";
++    hash = "sha256-C2Eox6fpKS0fPB7KFgBn62HKbWYacSVMJK0CkT6+FBU=";
+   };
+ 
+-  # Update dependencies in order to use the extlib tag.
+-  patches = [
+-    (fetchpatch2 {
+-      name = "update-dependencies-1.patch";
+-      url = "https://github.com/gen2brain/cbconvert/commit/1a36ec17b2c012f278492d60d469b8e8457a6110.patch";
+-      hash = "sha256-E+HWYPz9FtU3JAktzIRflF/pHdLfoaciBmjb7UOQYLo=";
+-    })
+-    (fetchpatch2 {
+-      name = "update-dependencies-2.patch";
+-      url = "https://github.com/gen2brain/cbconvert/commit/74c5de699413e95133f97666b64a1866f88fedd5.patch";
+-      hash = "sha256-rrJsYJHcfNWF90vwUAT3J/gqg22e1gk6I48LsTrYbmU=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-aVInsWvygNH+/h7uQs4hAPOO2gsSkBx+tI+TK77M/hg=";
++  vendorHash = "sha256-uV8aIUKy9HQdZvR3k8CTTrHsh9TyBw21gFTdjR1XJlg=";
+   modRoot = "cmd/cbconvert";
+ 
+-  proxyVendor = true;
+-
+   # The extlib tag forces the github.com/gen2brain/go-unarr module to use external libraries instead of bundled ones.
+   tags = [ "extlib" ];
+ 
+@@ -54,13 +35,8 @@ buildGoModule rec {
+     "-X main.appVersion=${version}"
+   ];
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+   buildInputs = [
+     bzip2
+-    imagemagick
+     libunarr
+     mupdf-headless
+     zlib

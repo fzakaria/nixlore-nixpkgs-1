@@ -1,168 +1,47 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.4.30 -> 0.5.1
-Date: Fri, 08 Nov 2024 10:32:13 +0000
-Message-ID: <354450.patch.82b28965d4cc@nixpkgs.nixlore.dev>
-In-Reply-To: <354450@nixpkgs.nixlore.dev>
-References: <354450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk: remove references also in CA-derivations
+Date: Fri, 08 Nov 2024 10:34:33 +0000
+Message-ID: <354451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354450/commits/82b28965d4cce19bb41d4cf7a187596d47b3a23e
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354451
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/uv/uv/Cargo.lock  | 37 ++++++++++++++++++++--------------
- pkgs/by-name/uv/uv/package.nix |  4 ++--
- 2 files changed, 24 insertions(+), 17 deletions(-)
+analog to #350137
 
-diff --git a/pkgs/by-name/uv/uv/Cargo.lock b/pkgs/by-name/uv/uv/Cargo.lock
-index 651d4c41cc0b..3d75a6f0f9fe 100644
---- a/pkgs/by-name/uv/uv/Cargo.lock
-+++ b/pkgs/by-name/uv/uv/Cargo.lock
-@@ -914,15 +914,6 @@ dependencies = [
-  "crypto-common",
- ]
- 
--[[package]]
--name = "directories"
--version = "5.0.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9a49173b84e034382284f27f1af4dcbbd231ffa358c0fe316541a7337f376a35"
--dependencies = [
-- "dirs-sys",
--]
--
- [[package]]
- name = "dirs"
- version = "5.0.1"
-@@ -3523,6 +3514,17 @@ version = "0.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "eddb6b06d20fba9ed21fca3d696ee1b6e870bca0bcf9fa2971f6ae2436de576a"
- 
-+[[package]]
-+name = "tar"
-+version = "0.4.43"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "c65998313f8e17d0d553d28f91a0df93e4dbbbf770279c7bc21ca0f09ea1a1f6"
-+dependencies = [
-+ "filetime",
-+ "libc",
-+ "xattr",
-+]
-+
- [[package]]
- name = "target-lexicon"
- version = "0.12.16"
-@@ -4172,7 +4174,7 @@ checksum = "f8c5f0a0af699448548ad1a2fbf920fb4bee257eae39953ba95cb84891a0446a"
- 
- [[package]]
- name = "uv"
--version = "0.4.30"
-+version = "0.5.1"
- dependencies = [
-  "anstream",
-  "anyhow",
-@@ -4204,6 +4206,7 @@ dependencies = [
-  "rayon",
-  "regex",
-  "reqwest",
-+ "rkyv",
-  "rustc-hash",
-  "serde",
-  "serde_json",
-@@ -4259,6 +4262,7 @@ dependencies = [
-  "uv-virtualenv",
-  "uv-warnings",
-  "uv-workspace",
-+ "walkdir",
-  "which",
-  "zip",
- ]
-@@ -4320,14 +4324,17 @@ name = "uv-build-backend"
- version = "0.1.0"
- dependencies = [
-  "csv",
-+ "flate2",
-  "fs-err",
-  "glob",
-+ "globset",
-  "indoc",
-  "insta",
-  "itertools 0.13.0",
-  "serde",
-  "sha2",
-  "spdx",
-+ "tar",
-  "tempfile",
-  "thiserror",
-  "toml",
-@@ -4583,8 +4590,6 @@ dependencies = [
- name = "uv-dirs"
- version = "0.0.1"
- dependencies = [
-- "directories",
-- "dirs-sys",
-  "etcetera",
-  "uv-static",
- ]
-@@ -4791,7 +4796,9 @@ dependencies = [
-  "reflink-copy",
-  "regex",
-  "rustc-hash",
-+ "same-file",
-  "schemars",
-+ "self-replace",
-  "serde",
-  "serde_json",
-  "sha2",
-@@ -5220,7 +5227,7 @@ version = "0.0.1"
- dependencies = [
-  "assert_fs",
-  "clap",
-- "dirs-sys",
-+ "etcetera",
-  "fs-err",
-  "indoc",
-  "schemars",
-@@ -5337,7 +5344,7 @@ dependencies = [
- 
- [[package]]
- name = "uv-version"
--version = "0.4.30"
-+version = "0.5.1"
- 
- [[package]]
- name = "uv-virtualenv"
-@@ -5616,7 +5623,7 @@ version = "0.1.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "cf221c93e13a30d793f7645a0e7762c55d169dbb0a49671918a2319d289b10bb"
- dependencies = [
-- "windows-sys 0.59.0",
-+ "windows-sys 0.48.0",
- ]
- 
- [[package]]
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 2652cbbc3e89..e552ae5de560 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -12,14 +12,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "uv";
--  version = "0.4.30";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xy/fgy3+YvSdfq5ngPVbAmRpYyJH27Cft5QxBwFQumU=";
-+    hash = "sha256-K70Vj3Y4+jZSMUkgM9mX8GYn8cZ3BieJ+5x/VbSK0C8=";
-   };
- 
-   cargoDeps = rustPlatform.importCargoLock {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354451
+base-commit: 15bb2bfa54b493ac8786f243a6a11e6cd41dbdea

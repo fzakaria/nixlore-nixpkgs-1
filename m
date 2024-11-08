@@ -1,15 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.luit: refactor && migrate to pkgs/by-name
-Date: Fri, 08 Nov 2024 11:23:37 +0000
-Message-ID: <351492.c2464466037@nixpkgs.nixlore.dev>
-In-Reply-To: <351492@nixpkgs.nixlore.dev>
-References: <351492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Enable systemd-machine-id-commit.service
+Date: Fri, 08 Nov 2024 14:26:19 +0000
+Message-ID: <351151.c2464897524@nixpkgs.nixlore.dev>
+In-Reply-To: <351151@nixpkgs.nixlore.dev>
+References: <351151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351492#issuecomment-2464466037
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351151#issuecomment-2464897524
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All xorg packages have been updated in the last 3.5 years, e.g. `xf86-video-voodoo` in 2023. This doesn't seem like dead upstream to me. Also, even though X11 is being replaced with Wayland, I think it will continue to stick around for at least 10 years, maybe even 20. (Assuming the world doesn't end before that.)
+> We should add the `uninitialized\n` thing to nixpkgs though
+
+Would you mind explaining the intention of that? I don't understand how this helps in any of the reported issues in the PR.
+
+As I understand, impermanence creates a bindmount for an already persisted `/etc/machine-id` triggering `systemd-machine-id-commit.service` That won't change.

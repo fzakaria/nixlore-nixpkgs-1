@@ -1,87 +1,51 @@
-From: "Brian May" <brian@linuxpenguins.xyz>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openbao: init at 2.1.0
-Date: Fri, 08 Nov 2024 00:52:44 +0000
-Message-ID: <354366.patch.ad2e433d0a00@nixpkgs.nixlore.dev>
-In-Reply-To: <354366@nixpkgs.nixlore.dev>
-References: <354366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ninja_1_11: init at 1.11.1
+Date: Fri, 08 Nov 2024 00:54:22 +0000
+Message-ID: <354367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366/commits/ad2e433d0a0089a28a0b4fee03f6a819b9a35ec9
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354367
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes - https://github.com/openbao/openbao/releases/tag/v2.1.0
-Changelog - https://github.com/openbao/openbao/blob/main/CHANGELOG.md
----
- pkgs/by-name/op/openbao/package.nix | 60 +++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/op/openbao/package.nix
+Swift 5.8 doesn’t reliably build with Ninja 1.12, and apparently neither do old versions of ROCm, due to a build scheduling change breaking builds with undeclared dependencies. Upstream Swift have pinned 1.11 for now.
 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-new file mode 100644
-index 000000000000..6990e97cca54
---- /dev/null
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  testers,
-+  openbao,
-+}:
-+buildGoModule rec {
-+  pname = "openbao";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "openbao";
-+    repo = "openbao";
-+    rev = "v${version}";
-+    hash = "sha256-QzUNb4T9uau9bWZX6ulUDyfdInGd86iClBAG72C+7mo=";
-+  };
-+
-+  vendorHash = "sha256-Lg58NbwO7vLNRCBwJujcoVcrV018FevvdrUassnAg3k=";
-+
-+  proxyVendor = true;
-+
-+  subPackages = [ "." ];
-+
-+  tags = [
-+    "openbao"
-+    "bao"
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/openbao/openbao/version.GitCommit=${src.rev}"
-+    "-X github.com/openbao/openbao/version.fullVersion=${version}"
-+  ];
-+
-+  postInstall = ''
-+    mv $out/bin/openbao $out/bin/bao
-+  '';
-+
-+  # TODO: Enable the NixOS tests after adding OpenBao as a NixOS service in an upcoming PR and
-+  # adding NixOS tests
-+  #
-+  # passthru.tests = { inherit (nixosTests) vault vault-postgresql vault-dev vault-agent; };
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = openbao;
-+    command = "HOME=$(mktemp -d) bao --version";
-+    version = "v${version}";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://www.openbao.org/";
-+    description = "Open source, community-driven fork of Vault managed by the Linux Foundation";
-+    changelog = "https://github.com/openbao/openbao/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mpl20;
-+    mainProgram = "bao";
-+    maintainers = with maintainers; [ brianmay ];
-+  };
-+}
+Reintroducing it isn’t a good long‐term solution, but seems like the easiest way to avoid shipping 24.11 with a broken Swift on Darwin. The patch for 32‐bit systems has not been restored, as Swift doesn’t support them anyway.
+
+cc @azuwis @JohnRTitor. I think this is a better approach than `overrideAttrs`. I confirmed that `nix-update` can still update the package in this form.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354367
+base-commit: daedb92c7ff1059b7f53a45e8bce954874ba790e

@@ -1,32 +1,15 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] distribution: add katexochen as maintainer
-Date: Fri, 08 Nov 2024 08:58:07 +0000
-Message-ID: <354430.patch.910a10db55e9@nixpkgs.nixlore.dev>
-In-Reply-To: <354430@nixpkgs.nixlore.dev>
-References: <354430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaprompt: install man page
+Date: Fri, 08 Nov 2024 09:00:32 +0000
+Message-ID: <354424.c2464170968@nixpkgs.nixlore.dev>
+In-Reply-To: <354424@nixpkgs.nixlore.dev>
+References: <354424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354430/commits/910a10db55e98f97a5c4b1436de6ee68c3601a58
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354424#issuecomment-2464170968
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- pkgs/by-name/di/distribution/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/di/distribution/package.nix b/pkgs/by-name/di/distribution/package.nix
-index c88851553530..1db56b79cbde 100644
---- a/pkgs/by-name/di/distribution/package.nix
-+++ b/pkgs/by-name/di/distribution/package.nix
-@@ -45,7 +45,7 @@ buildGoModule rec {
-     homepage = "https://distribution.github.io/distribution/";
-     changelog = "https://github.com/distribution/distribution/releases/tag/v${version}";
-     license = licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ katexochen ];
-     mainProgram = "registry";
-     platforms = platforms.unix;
-   };
+Oops. Thanks again and sorry I missed that. The generated package works fine but I noticed it's missing the man page, so I changed this MR by dropping the new package and adding the man page to the overrides instead.

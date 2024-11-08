@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: fix build when cross-compiling
-Date: Fri, 08 Nov 2024 02:11:55 +0000
-Message-ID: <349895.c2463617932@nixpkgs.nixlore.dev>
-In-Reply-To: <349895@nixpkgs.nixlore.dev>
-References: <349895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glab: 1.47.0 -> 1.48.0
+Date: Fri, 08 Nov 2024 06:39:31 +0000
+Message-ID: <349813.c2463890874@nixpkgs.nixlore.dev>
+In-Reply-To: <349813@nixpkgs.nixlore.dev>
+References: <349813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349895#issuecomment-2463617932
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349813#issuecomment-2463890874
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #354376
+Result of `nixpkgs-review pr 349813` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- glab

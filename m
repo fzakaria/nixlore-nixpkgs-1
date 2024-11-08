@@ -1,40 +1,37 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] journaldriver: replace vendored with system libcurl
-Date: Fri, 08 Nov 2024 05:11:33 +0000
-Message-ID: <354399.patch.3f939a650ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] transmission-rss: replace vendored with system libcurl
+Date: Fri, 08 Nov 2024 05:11:34 +0000
+Message-ID: <354399.patch.392cf1817d9c@nixpkgs.nixlore.dev>
 In-Reply-To: <354399@nixpkgs.nixlore.dev>
 References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/3f939a650ef6fbb6fcb8f0edee406253e12d4102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/392cf1817d9c03d4d208b586daf578c7d999dbb3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/journaldriver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/transmission-rss/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jo/journaldriver/package.nix b/pkgs/by-name/jo/journaldriver/package.nix
-index 89806e5443a9..ebf444928933 100644
---- a/pkgs/by-name/jo/journaldriver/package.nix
-+++ b/pkgs/by-name/jo/journaldriver/package.nix
-@@ -1,6 +1,6 @@
--{ lib, fetchgit, rustPlatform, pkg-config, openssl, systemd }:
-+{ lib, fetchgit, rustPlatform, pkg-config, curl, openssl, systemd }:
+diff --git a/pkgs/by-name/tr/transmission-rss/package.nix b/pkgs/by-name/tr/transmission-rss/package.nix
+index 859b8acb5b10..e9f89937e51e 100644
+--- a/pkgs/by-name/tr/transmission-rss/package.nix
++++ b/pkgs/by-name/tr/transmission-rss/package.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, darwin }:
++{ stdenv, lib, rustPlatform, fetchFromGitHub, pkg-config, curl, openssl, darwin }:
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage {
-   pname = "journaldriver";
-   version = "5656.0.0";
-   cargoHash = "sha256-uNzgH9UM2DuC+dBn5N9tC1/AosUP6C+RkGLOh6c+u0s=";
-@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
-     rev = "4e191353228197ce548d63cb9955e53661244f9c";
-   };
+ rustPlatform.buildRustPackage rec {
+   version = "0.3.1";
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-QNMdqoxxY8ao2O44hJxZNgLrPwzu9+ieweTPc7pfFY4=";
  
--  buildInputs = [ openssl systemd ];
-+  buildInputs = [ curl openssl systemd ];
-   nativeBuildInputs = [ pkg-config ];
- 
-   meta = with lib; {
+   nativeBuildInputs = [pkg-config];
+-  buildInputs = [openssl]
++  buildInputs = [curl openssl]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [
+       Security
+       SystemConfiguration

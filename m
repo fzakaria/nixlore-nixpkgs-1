@@ -1,60 +1,167 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/40] cargo: add curl-sys build script override to hooks
-Date: Fri, 08 Nov 2024 05:10:55 +0000
-Message-ID: <354399@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/40] cargo: add curl-sys build script override to hooks
+Date: Fri, 08 Nov 2024 05:10:56 +0000
+Message-ID: <354399.patch.57f3a8d54c24@nixpkgs.nixlore.dev>
+In-Reply-To: <354399@nixpkgs.nixlore.dev>
+References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/57f3a8d54c24ee4cb295c2aedb3d5fca693bb2c6
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an initial POC of an idea I had to ensure that Rust programs that depend on the `curl-sys` crate link against our curl instead  of building a vendored version. I learned about [the possibility to override a build script](https://doc.rust-lang.org/cargo/reference/build-scripts.html#overriding-build-scripts) and wondered if we can make it so that `curl-sys` is always overridden to link against our libcurl.
+This will force projects that use these hooks and depend on curl-sys to
+link against curl which we will provide in buildInputs.
 
-This seems to work, at least for projects built using the cargo hooks. It has the following properties:
+We'll no longer silently statically compile against a vendored libcurl,
+and we won't need pkg-config and curl.dev in nativeBuildInputs on Linux
+(unless pkg-config is used for something else).
 
-1. It will cause packages to break if libcurl was being vendored before. (I'll do my best to fix packages as I find them if this PR moves forward.)
-2. It means we can clean up on Linux the inclusion of `curl.dev` in nativeBuildInputs, which used to be necessary so that the `curl-sys` build script can find our curl using pkg-config. It was confusing also to me which version of `curl.dev` was needed during cross-compilation.
-3. We also no longer need to patch any projects that had enabled the `static-curl` feature (such as zellij in 0.41.0) since we completely replace the build script.
-
-I believe this is the best way to handle `curl-sys`, since it does not contain any environment variables to guarantee that we do not use vendored libcurl, and the crate owner [suggests this method](https://github.com/alexcrichton/curl-rust/pull/192).
-
-I was also floating around the idea of using this approach for other -sys crates: even if some of them have environment variable overrides or ways to specify dependencies using pkg-config, since those are quite bespoke and can be complex, but I'm not sure it's a good idea yet. One downside of this approach is that any crate with a build script that does more than selecting a library to link might still need to run. Some examples:
-
-1. openssl-sys conditionally links against openssl only if the unstable_boringssl feature is disabled.
-2. some crates can also generate bindings against whichever system library we provide through rust-bindgen, which feels like it would be nice to run.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This can perhaps also be used for some under -sys libraries too if their
+build scripts only handle linking to system libraries.
 ---
+ pkgs/build-support/rust/cargo-config-overrides.toml    | 2 ++
+ pkgs/build-support/rust/hooks/cargo-build-hook.sh      | 5 +++++
+ pkgs/build-support/rust/hooks/cargo-check-hook.sh      | 5 +++++
+ pkgs/build-support/rust/hooks/cargo-nextest-hook.sh    | 5 +++++
+ pkgs/build-support/rust/hooks/default.nix              | 5 +++--
+ pkgs/development/compilers/rust/make-rust-platform.nix | 2 +-
+ pkgs/os-specific/darwin/apple-sdk-11.0/default.nix     | 2 +-
+ 7 files changed, 22 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/build-support/rust/cargo-config-overrides.toml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354399
-base-commit: 9d10d593cfc71424536df07a09329331daa502a6
+diff --git a/pkgs/build-support/rust/cargo-config-overrides.toml b/pkgs/build-support/rust/cargo-config-overrides.toml
+new file mode 100644
+index 000000000000..b2b18a741395
+--- /dev/null
++++ b/pkgs/build-support/rust/cargo-config-overrides.toml
+@@ -0,0 +1,2 @@
++[target.@target@.curl]
++rustc-link-lib = ["curl"]
+diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+index 749ebed8b01b..cd0d060fc7bd 100644
+--- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+@@ -17,10 +17,15 @@ cargoBuildHook() {
+         pushd "${buildAndTestSubdir}"
+     fi
+ 
++    CONFIG_OVERRIDES_FILE=$(mktemp --tmpdir cargo-config-overrides.XXXXXXXXXX)
++    substitute "@configOverrides@" "$CONFIG_OVERRIDES_FILE" \
++        --subst-var-by "target" "@rustHostPlatformSpec@"
++
+     local flagsArray=(
+         "-j" "$NIX_BUILD_CORES"
+         "--target" "@rustHostPlatformSpec@"
+         "--offline"
++        "--config" "$CONFIG_OVERRIDES_FILE"
+     )
+ 
+     if [ "${cargoBuildType}" != "debug" ]; then
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 965e2b451447..ee6c1b09e7e3 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -9,6 +9,10 @@ cargoCheckHook() {
+         pushd "${buildAndTestSubdir}"
+     fi
+ 
++    CONFIG_OVERRIDES_FILE=$(mktemp --tmpdir cargo-config-overrides.XXXXXXXXXX)
++    substitute "@configOverrides@" "$CONFIG_OVERRIDES_FILE" \
++        --subst-var-by "target" "@rustHostPlatformSpec@"
++
+     local flagsArray=("-j" "$NIX_BUILD_CORES")
+ 
+     if [[ -z ${dontUseCargoParallelTests-} ]]; then
+@@ -32,6 +36,7 @@ cargoCheckHook() {
+     flagsArray+=(
+         "--target" "@rustHostPlatformSpec@"
+         "--offline"
++        "--config" "$CONFIG_OVERRIDES_FILE"
+     )
+ 
+     prependToVar checkFlags "--"
+diff --git a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+index 4719d1bad8ae..669762e14587 100644
+--- a/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-nextest-hook.sh
+@@ -9,9 +9,14 @@ cargoNextestHook() {
+         pushd "${buildAndTestSubdir}"
+     fi
+ 
++    CONFIG_OVERRIDES_FILE=$(mktemp --tmpdir cargo-config-overrides.XXXXXXXXXX)
++    substitute "@configOverrides@" "$CONFIG_OVERRIDES_FILE" \
++        --subst-var-by "target" "@rustHostPlatformSpec@"
++
+     local flagsArray=(
+         "--target" "@rustHostPlatformSpec@"
+         "--offline"
++        "--config" "$CONFIG_OVERRIDES_FILE"
+     )
+ 
+     if [[ -z ${dontUseCargoParallelTests-} ]]; then
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 37d1b6686255..00bb99fdda9a 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -5,9 +5,7 @@
+ , clang
+ , lib
+ , makeSetupHook
+-, maturin
+ , rust
+-, rustc
+ , stdenv
+ 
+ # This confusingly-named parameter indicates the *subdirectory of
+@@ -23,6 +21,7 @@
+       propagatedBuildInputs = [ cargo ];
+       substitutions = {
+         inherit (rust.envVars) rustHostPlatformSpec setEnv;
++        configOverrides = ../cargo-config-overrides.toml;
+       };
+     } ./cargo-build-hook.sh) {};
+ 
+@@ -32,6 +31,7 @@
+       propagatedBuildInputs = [ cargo ];
+       substitutions = {
+         inherit (rust.envVars) rustHostPlatformSpec setEnv;
++        configOverrides = ../cargo-config-overrides.toml;
+       };
+     } ./cargo-check-hook.sh) {};
+ 
+@@ -50,6 +50,7 @@
+       propagatedBuildInputs = [ cargo cargo-nextest ];
+       substitutions = {
+         inherit (rust.envVars) rustHostPlatformSpec;
++        configOverrides = ../cargo-config-overrides.toml;
+       };
+     } ./cargo-nextest-hook.sh) {};
+ 
+diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
+index 6ed724aae821..19f4696d00d0 100644
+--- a/pkgs/development/compilers/rust/make-rust-platform.nix
++++ b/pkgs/development/compilers/rust/make-rust-platform.nix
+@@ -35,6 +35,6 @@ rec {
+ 
+   # Hooks
+   inherit (callPackages ../../../build-support/rust/hooks {
+-    inherit stdenv cargo rustc;
++    inherit stdenv cargo;
+   }) cargoBuildHook cargoCheckHook cargoInstallHook cargoNextestHook cargoSetupHook maturinBuildHook bindgenHook;
+ }
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+index c3547aae44ed..a451c91967e4 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+@@ -291,7 +291,7 @@ stdenvs
+       inherit
+         (pkgs.callPackage ../../../build-support/rust/hooks {
+           inherit (pkgs.darwin.apple_sdk_11_0) stdenv;
+-          inherit (pkgs) cargo rustc;
++          inherit (pkgs) cargo;
+         })
+         bindgenHook
+         ;

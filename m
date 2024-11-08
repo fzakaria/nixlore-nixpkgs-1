@@ -1,20 +1,43 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] factorio: 2.0.8 -> 2.0.10
-Date: Fri, 08 Nov 2024 14:27:39 +0000
-Message-ID: <353803.c2464900342@nixpkgs.nixlore.dev>
-In-Reply-To: <353803@nixpkgs.nixlore.dev>
-References: <353803@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-pywebview-5.2.drv
+Date: Fri, 08 Nov 2024 14:36:52 +0000
+Message-ID: <353686.c2464919736@nixpkgs.nixlore.dev>
+In-Reply-To: <353686@nixpkgs.nixlore.dev>
+References: <353686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353803#issuecomment-2464900342
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353686#issuecomment-2464919736
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* The diff lgtm. Thanks a lot!
-* I tested the regular and experimental versions of 1.x, 2.x and space-age as well as the demo.
+I don't know if I did it wrong, but I can't seem to build jellyfin-mpv-shim using the following overlay:
+```nix
+  nixpkgs.overlays = [
+    (self: super: {
+      python312 = super.python312.override {
+        packageOverrides = python-self: python-super: {
+          pywebview = python-super.pywebview.overrideAttrs (old: {
+            checkPhase = ''
+              # Cannot create directory /homeless-shelter/.... Error: FILE_ERROR_ACCESS_DENIED
+              export HOME=$TMPDIR
+              # QStandardPaths: XDG_RUNTIME_DIR not set
+              export XDG_RUNTIME_DIR=$HOME/xdg-runtime-dir
+              cat > tests/run.sh <<"END"
+              #!/usr/bin/env bash
+              export PYWEBVIEW_LOG=debug
+              python3 -m pytest --deselect tests/test_js_api.py::test_concurrent
+              END
+              patchShebangs tests/run.sh
+              wrapQtApp tests/run.sh
+              xvfb-run -s '-screen 0 800x600x24' tests/run.sh
+            '';
+          });
+        };
+      };
 
-Have not tested the headless versions yet.
-
-Edit: I have not used the headless version(s) in a while, I don't have the time to test them at the moment.
+      python312Packages = self.python312.pkgs;
+    })
+  ];
+```

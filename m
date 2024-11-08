@@ -1,32 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python313Packages.aiohttp-fast-zlib: disable tests
-Date: Fri, 08 Nov 2024 22:49:34 +0000
-Message-ID: <354627.patch.707d3848923b@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python313Packages.aioresponses: fix compat with aiohttp 3.11.0
+Date: Fri, 08 Nov 2024 22:49:35 +0000
+Message-ID: <354627.patch.dce41cc5e8f1@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/707d3848923b813b21a05c620b489dae636708e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/dce41cc5e8f1124a3f69d4a033ad7d3df9586c3a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-API changes in aiohttp 3.11.0 caused the test suite to break.
 ---
- pkgs/development/python-modules/aiohttp-fast-zlib/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/aioresponses/default.nix            | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-index 3cea7804918e..ea89f7d67c38 100644
---- a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-@@ -34,6 +34,8 @@ buildPythonPackage rec {
-     zlib_ng = [ zlib-ng ];
+diff --git a/pkgs/development/python-modules/aioresponses/default.nix b/pkgs/development/python-modules/aioresponses/default.nix
+index 5b102d463171..929432d91e74 100644
+--- a/pkgs/development/python-modules/aioresponses/default.nix
++++ b/pkgs/development/python-modules/aioresponses/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  fetchpatch2,
+   pythonOlder,
+ 
+   # build-system
+@@ -28,6 +29,15 @@ buildPythonPackage rec {
+     hash = "sha256-95XZ29otYXdIQOfjL1Nm9FdS0a3Bt0yTYq/QFylsfuE=";
    };
  
-+  doCheck = false; # tests fail with aiohttp 3.11.0; https://github.com/bdraco/aiohttp-fast-zlib/issues/2
++  patches = [
++    (fetchpatch2 {
++      # https://github.com/pnuckowski/aioresponses/pull/262
++      name = "aiohttp-3.11.0-compat.patch";
++      url = "https://github.com/pnuckowski/aioresponses/commit/e909123c5a70180a54443899d26b44ada511cd39.patch";
++      hash = "sha256-i/2rPtX64buVrVDSdB06NMOJCTdgENsxZDyphXWRwJI=";
++    })
++  ];
 +
-   nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "aiohttp_fast_zlib" ];
+   nativeBuildInputs = [
+     pbr
+     setuptools

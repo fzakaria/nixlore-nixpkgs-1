@@ -1,51 +1,33 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python312Packages.plotly: fix compatibility with numpy>=2
-Date: Fri, 08 Nov 2024 22:48:48 +0000
-Message-ID: <354627.patch.4a4e321ffdc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python3.pkgs.pythonRuntimeDepsCheckHook: don't validate wheel metadata
+Date: Fri, 08 Nov 2024 22:48:49 +0000
+Message-ID: <354627.patch.40f89c6e0d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/4a4e321ffdc1378540f883b6c4ce632621e22a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/40f89c6e0d0cd9e47c14183d3bee21e815785151
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Metadata can have issues that the packaging library will complain about,
+but that should not prevent us from building any package.
 ---
- pkgs/development/python-modules/plotly/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../interpreters/python/hooks/python-runtime-deps-check-hook.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index ab177fa01b32..9823c41c4fec 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -38,9 +38,18 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.py b/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.py
+index e620a17a5d7b..77a6f33d49dd 100644
+--- a/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.py
++++ b/pkgs/development/interpreters/python/hooks/python-runtime-deps-check-hook.py
+@@ -55,7 +55,7 @@ def get_metadata(wheel: str) -> Metadata:
+     """
+     text = get_manifest_text_from_wheel(wheel)
+     raw, _ = parse_email(text)
+-    metadata = Metadata.from_raw(raw)
++    metadata = Metadata.from_raw(raw, validate=False)
  
-   sourceRoot = "${src.name}/packages/python/plotly";
+     return metadata
  
-+  # tracking numpy 2 issue: https://github.com/plotly/plotly.py/pull/4622
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "\"jupyterlab~=3.0;python_version>='3.6'\"," ""
-+
-+    substituteInPlace plotly/tests/test_optional/test_utils/test_utils.py \
-+      --replace-fail "np.NaN" "np.nan" \
-+      --replace-fail "np.NAN" "np.nan" \
-+      --replace-fail "np.Inf" "np.inf"
-+
-+    substituteInPlace plotly/tests/test_optional/test_px/test_imshow.py \
-+      --replace-fail "- 255 * img.max()" "- np.int64(255) * img.max()"
-   '';
- 
-   env.SKIP_NPM = true;
-@@ -91,6 +100,9 @@ buildPythonPackage rec {
-     # AssertionError: assert "plotly" not in sys.modules
-     "test_dependencies_not_imported"
-     "test_lazy_imports"
-+    # numpy2 related error, RecursionError
-+    # https://github.com/plotly/plotly.py/pull/4622#issuecomment-2452886352
-+    "test_masked_constants_example"
-   ];
-   disabledTestPaths =
-     [

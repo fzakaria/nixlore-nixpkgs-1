@@ -1,17 +1,26 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-anywhere: 1.4.0 -> 1.5.0, nixos-facter: 0.1.1 -> 0.2.0
-Date: Fri, 08 Nov 2024 17:00:02 +0000
-Message-ID: <354477.r2424389908@nixpkgs.nixlore.dev>
-In-Reply-To: <354477@nixpkgs.nixlore.dev>
-References: <354477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2024-09-12 -> nightly-2024-11-07
+Date: Fri, 08 Nov 2024 17:00:38 +0000
+Message-ID: <354516.c2465286153@nixpkgs.nixlore.dev>
+In-Reply-To: <354516@nixpkgs.nixlore.dev>
+References: <354516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354477#pullrequestreview-2424389908
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354516#issuecomment-2465286153
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: brianmcgee <brianmcgee@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354516`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ruffle

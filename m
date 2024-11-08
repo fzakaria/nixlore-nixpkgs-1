@@ -1,41 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python313Packages.future: disable
-Date: Fri, 08 Nov 2024 22:49:26 +0000
-Message-ID: <354627.patch.bb6c4217865f@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python313Packages.python-json-logger: disable failing test
+Date: Fri, 08 Nov 2024 22:49:27 +0000
+Message-ID: <354627.patch.9e3e01e254df@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/bb6c4217865f98b132ba927aee11a26ca5874c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/9e3e01e254df04d5fbd2e86ae5d4c5d9a31a9141
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No compatibility has been established as of 2024-11.
 ---
- pkgs/development/python-modules/future/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-json-logger/default.nix              | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/future/default.nix b/pkgs/development/python-modules/future/default.nix
-index 47ed954e1b1a..730274bc19d3 100644
---- a/pkgs/development/python-modules/future/default.nix
-+++ b/pkgs/development/python-modules/future/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pythonAtLeast,
+diff --git a/pkgs/development/python-modules/python-json-logger/default.nix b/pkgs/development/python-modules/python-json-logger/default.nix
+index c56428e33c4a..cd4499e20312 100644
+--- a/pkgs/development/python-modules/python-json-logger/default.nix
++++ b/pkgs/development/python-modules/python-json-logger/default.nix
+@@ -18,12 +18,17 @@ buildPythonPackage rec {
  
-   # build-system
-   setuptools,
-@@ -12,6 +13,9 @@ buildPythonPackage rec {
-   version = "1.0.0";
-   pyproject = true;
+   nativeCheckInputs = [ pytestCheckHook ];
  
-+  # https://github.com/PythonCharmers/python-future/issues/640
-+  disabled = pythonAtLeast "3.13";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-vSloMJMHhh7a4UWKT4pPNZjAO+Q7l1IQdq6/XZTAewU=";
+-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
+-    # https://github.com/madzak/python-json-logger/issues/185
+-    "test_custom_object_serialization"
+-    "test_percentage_format"
+-    "test_rename_reserved_attrs"
+-  ];
++  disabledTests =
++    lib.optionals (pythonAtLeast "3.12") [
++      # https://github.com/madzak/python-json-logger/issues/185
++      "test_custom_object_serialization"
++      "test_percentage_format"
++      "test_rename_reserved_attrs"
++    ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # https://github.com/madzak/python-json-logger/issues/198
++      "test_json_default_encoder_with_timestamp"
++    ];
+ 
+   meta = with lib; {
+     description = "Json Formatter for the standard python logger";

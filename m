@@ -1,47 +1,213 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ivpn: 3.10.15 -> 3.14.29
-Date: Fri, 08 Nov 2024 08:55:33 +0000
-Message-ID: <354428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ivpn: nixfmt
+Date: Fri, 08 Nov 2024 08:55:34 +0000
+Message-ID: <354428.patch.09a6d41fdc5f@nixpkgs.nixlore.dev>
+In-Reply-To: <354428@nixpkgs.nixlore.dev>
+References: <354428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354428/commits/09a6d41fdc5f666d33d3e49790953a93d34d86c0
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ivpn/default.nix | 178 ++++++++++++++-----------
+ 1 file changed, 98 insertions(+), 80 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354428
-base-commit: fa5c424e099778302aeca602725fbb5dee3f50b4
+diff --git a/pkgs/tools/networking/ivpn/default.nix b/pkgs/tools/networking/ivpn/default.nix
+index cdc3035e57a6..818f66ae02db 100644
+--- a/pkgs/tools/networking/ivpn/default.nix
++++ b/pkgs/tools/networking/ivpn/default.nix
+@@ -1,92 +1,110 @@
+-{ buildGoModule
+-, fetchFromGitHub
+-, lib
+-, wirelesstools
+-, makeWrapper
+-, wireguard-tools
+-, openvpn
+-, obfs4
+-, iproute2
+-, dnscrypt-proxy
+-, iptables
+-, gawk
+-, util-linux
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++  wirelesstools,
++  makeWrapper,
++  wireguard-tools,
++  openvpn,
++  obfs4,
++  iproute2,
++  dnscrypt-proxy,
++  iptables,
++  gawk,
++  util-linux,
+ }:
+ 
+-builtins.mapAttrs (pname: attrs: buildGoModule (attrs // rec {
+-  inherit pname;
+-  version = "3.10.15";
++builtins.mapAttrs
++  (
++    pname: attrs:
++    buildGoModule (
++      attrs
++      // rec {
++        inherit pname;
++        version = "3.10.15";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ivpn";
+-    repo = "desktop-app";
+-    rev = "v${version}";
+-    hash = "sha256-3yVRVM98tVjot3gIkUb/CDwmwKdOOBjBjzGL6htDtpk=";
+-  };
++        src = fetchFromGitHub {
++          owner = "ivpn";
++          repo = "desktop-app";
++          rev = "v${version}";
++          hash = "sha256-3yVRVM98tVjot3gIkUb/CDwmwKdOOBjBjzGL6htDtpk=";
++        };
+ 
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/ivpn/desktop-app/daemon/version._version=${version}"
+-    "-X github.com/ivpn/desktop-app/daemon/version._time=1970-01-01"
+-  ];
++        ldflags = [
++          "-s"
++          "-w"
++          "-X github.com/ivpn/desktop-app/daemon/version._version=${version}"
++          "-X github.com/ivpn/desktop-app/daemon/version._time=1970-01-01"
++        ];
+ 
+-  postInstall = ''
+-    mv $out/bin/{${attrs.modRoot},${pname}}
+-  '';
++        postInstall = ''
++          mv $out/bin/{${attrs.modRoot},${pname}}
++        '';
+ 
+-  meta = with lib; {
+-    description = "Official IVPN Desktop app";
+-    homepage = "https://www.ivpn.net/apps";
+-    changelog = "https://github.com/ivpn/desktop-app/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ urandom ataraxiasjel ];
+-    mainProgram = "ivpn";
+-  };
+-})) {
+-  ivpn = {
+-    modRoot = "cli";
+-    vendorHash = "sha256-T49AE3SUmdP3Tu9Sp5C/QryKDto/NzEqRuUQ3+aJFL0=";
+-  };
+-  ivpn-service = {
+-    modRoot = "daemon";
+-    vendorHash = "sha256-9Rk6ruMpyWtQe+90kw4F8OLq7/JcDSrG6ufkfcrS4W8=";
+-    nativeBuildInputs = [ makeWrapper ];
+-    buildInputs = [ wirelesstools ];
++        meta = with lib; {
++          description = "Official IVPN Desktop app";
++          homepage = "https://www.ivpn.net/apps";
++          changelog = "https://github.com/ivpn/desktop-app/releases/tag/v${version}";
++          license = licenses.gpl3Only;
++          maintainers = with maintainers; [
++            urandom
++            ataraxiasjel
++          ];
++          mainProgram = "ivpn";
++        };
++      }
++    )
++  )
++  {
++    ivpn = {
++      modRoot = "cli";
++      vendorHash = "sha256-T49AE3SUmdP3Tu9Sp5C/QryKDto/NzEqRuUQ3+aJFL0=";
++    };
++    ivpn-service = {
++      modRoot = "daemon";
++      vendorHash = "sha256-9Rk6ruMpyWtQe+90kw4F8OLq7/JcDSrG6ufkfcrS4W8=";
++      nativeBuildInputs = [ makeWrapper ];
++      buildInputs = [ wirelesstools ];
+ 
+-    patches = [ ./permissions.patch ];
+-    postPatch = ''
+-      substituteInPlace daemon/service/platform/platform_linux.go \
+-        --replace 'openVpnBinaryPath = "/usr/sbin/openvpn"' \
+-        'openVpnBinaryPath = "${openvpn}/bin/openvpn"' \
+-        --replace 'routeCommand = "/sbin/ip route"' \
+-        'routeCommand = "${iproute2}/bin/ip route"'
++      patches = [ ./permissions.patch ];
++      postPatch = ''
++        substituteInPlace daemon/service/platform/platform_linux.go \
++          --replace 'openVpnBinaryPath = "/usr/sbin/openvpn"' \
++          'openVpnBinaryPath = "${openvpn}/bin/openvpn"' \
++          --replace 'routeCommand = "/sbin/ip route"' \
++          'routeCommand = "${iproute2}/bin/ip route"'
+ 
+-      substituteInPlace daemon/netinfo/netinfo_linux.go \
+-        --replace 'retErr := shell.ExecAndProcessOutput(log, outParse, "", "/sbin/ip", "route")' \
+-        'retErr := shell.ExecAndProcessOutput(log, outParse, "", "${iproute2}/bin/ip", "route")'
++        substituteInPlace daemon/netinfo/netinfo_linux.go \
++          --replace 'retErr := shell.ExecAndProcessOutput(log, outParse, "", "/sbin/ip", "route")' \
++          'retErr := shell.ExecAndProcessOutput(log, outParse, "", "${iproute2}/bin/ip", "route")'
+ 
+-      substituteInPlace daemon/service/platform/platform_linux_release.go \
+-        --replace 'installDir := "/opt/ivpn"' "installDir := \"$out\"" \
+-        --replace 'obfsproxyStartScript = path.Join(installDir, "obfsproxy/obfs4proxy")' \
+-        'obfsproxyStartScript = "${lib.getExe obfs4}"' \
+-        --replace 'wgBinaryPath = path.Join(installDir, "wireguard-tools/wg-quick")' \
+-        'wgBinaryPath = "${wireguard-tools}/bin/wg-quick"' \
+-        --replace 'wgToolBinaryPath = path.Join(installDir, "wireguard-tools/wg")' \
+-        'wgToolBinaryPath = "${wireguard-tools}/bin/wg"' \
+-        --replace 'dnscryptproxyBinPath = path.Join(installDir, "dnscrypt-proxy/dnscrypt-proxy")' \
+-        'dnscryptproxyBinPath = "${dnscrypt-proxy}/bin/dnscrypt-proxy"'
+-    '';
++        substituteInPlace daemon/service/platform/platform_linux_release.go \
++          --replace 'installDir := "/opt/ivpn"' "installDir := \"$out\"" \
++          --replace 'obfsproxyStartScript = path.Join(installDir, "obfsproxy/obfs4proxy")' \
++          'obfsproxyStartScript = "${lib.getExe obfs4}"' \
++          --replace 'wgBinaryPath = path.Join(installDir, "wireguard-tools/wg-quick")' \
++          'wgBinaryPath = "${wireguard-tools}/bin/wg-quick"' \
++          --replace 'wgToolBinaryPath = path.Join(installDir, "wireguard-tools/wg")' \
++          'wgToolBinaryPath = "${wireguard-tools}/bin/wg"' \
++          --replace 'dnscryptproxyBinPath = path.Join(installDir, "dnscrypt-proxy/dnscrypt-proxy")' \
++          'dnscryptproxyBinPath = "${dnscrypt-proxy}/bin/dnscrypt-proxy"'
++      '';
+ 
+-    postFixup = ''
+-      mkdir -p $out/etc
+-      cp -r $src/daemon/References/Linux/etc/* $out/etc/
+-      cp -r $src/daemon/References/common/etc/* $out/etc/
++      postFixup = ''
++        mkdir -p $out/etc
++        cp -r $src/daemon/References/Linux/etc/* $out/etc/
++        cp -r $src/daemon/References/common/etc/* $out/etc/
+ 
+-      patchShebangs --build $out/etc/firewall.sh $out/etc/splittun.sh $out/etc/client.down $out/etc/client.up
++        patchShebangs --build $out/etc/firewall.sh $out/etc/splittun.sh $out/etc/client.down $out/etc/client.up
+ 
+-      wrapProgram "$out/bin/ivpn-service" \
+-        --suffix PATH : ${lib.makeBinPath [ iptables gawk util-linux ]}
+-    '';
+-  };
+-}
++        wrapProgram "$out/bin/ivpn-service" \
++          --suffix PATH : ${
++            lib.makeBinPath [
++              iptables
++              gawk
++              util-linux
++            ]
++          }
++      '';
++    };
++  }

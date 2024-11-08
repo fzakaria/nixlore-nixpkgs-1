@@ -1,49 +1,34 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-stage-1: Don't activate when emergency mode is triggered
-Date: Fri, 08 Nov 2024 07:02:18 +0000
-Message-ID: <354417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-stage-1: Don't activate when emergency mode is triggered
+Date: Fri, 08 Nov 2024 07:02:19 +0000
+Message-ID: <354417.patch.14ee3086304f@nixpkgs.nixlore.dev>
+In-Reply-To: <354417@nixpkgs.nixlore.dev>
+References: <354417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354417/commits/14ee3086304ff71b66d4cc535898d51562a2f2e1
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's technically possible for something to trigger emergency mode without failing any of `initrd-nixos-activation`'s dependencies. Unusual, but it seems like it should not be attempted in such cases. There are probably other services we should do this with as well.
-
-I need to come up with a test for this, and, well, for emergency mode in general.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's technically possible for something to trigger emergency mode
+without failing any of `initrd-nixos-activation`'s
+dependencies. Unusual, but it seems like it should not be attempted in
+such cases.
 ---
+ nixos/modules/system/boot/systemd/initrd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354417
-base-commit: f2fd33a198a58c4f3d53213f01432e4d88474956
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 1915fef59cc4..aa896ca23811 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -585,6 +585,7 @@ in {
+           "initrd-fs.target"
+           config.boot.initrd.systemd.services.initrd-find-nixos-closure.name
+         ];
++        conflicts = [ "emergency.service" "emergency.target" ];
+         requiredBy = [ "initrd.target" ];
+         unitConfig = {
+           AssertPathExists = "/etc/initrd-release";

@@ -1,15 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xdg-desktop-portal
-Date: Fri, 08 Nov 2024 15:19:41 +0000
-Message-ID: <354510.c2465020261@nixpkgs.nixlore.dev>
-In-Reply-To: <354510@nixpkgs.nixlore.dev>
-References: <354510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ludtwig: 0.8.3 -> 0.9.0
+Date: Fri, 08 Nov 2024 15:20:49 +0000
+Message-ID: <354493.r2424086637@nixpkgs.nixlore.dev>
+In-Reply-To: <354493@nixpkgs.nixlore.dev>
+References: <354493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354510#issuecomment-2465020261
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354493#pullrequestreview-2424086637
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to repro on `026f3ce` or `cfe735b` (current master). All tests pass and `xdg-desktop-portal` builds successfully.
+Approved.
+
+Reviewed-by: shyim <shyim@users.noreply.github.com>

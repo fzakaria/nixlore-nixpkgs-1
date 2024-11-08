@@ -1,17 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] manga-tui: 0.3.1 -> 0.4.0
-Date: Fri, 08 Nov 2024 14:44:36 +0000
-Message-ID: <353060.c2464936780@nixpkgs.nixlore.dev>
-In-Reply-To: <353060@nixpkgs.nixlore.dev>
-References: <353060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tools: Make the tools derivations overridable
+Date: Fri, 08 Nov 2024 15:14:41 +0000
+Message-ID: <353173.c2465008678@nixpkgs.nixlore.dev>
+In-Reply-To: <353173@nixpkgs.nixlore.dev>
+References: <353173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353060#issuecomment-2464936780
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353173#issuecomment-2465008678
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you and welcome to nixpkgs!
+I just looked at this. However, `system.build` is a freeform submodule, so we can explicitly add these options and make them read only, but it feels a bit ad hoc.
 
-Now that you've added yourself to `maintainer-list.nix` you should in short time be invited to join the `nixos/nixpkgs-maintainers` group. That invite email will expire in a week. Joining the group will give you additional permissions in nixpkgs, like the ability to change labels on issues and pull requests.
+Is there a downside to the current commit that simply makes sure that we use the same derivation everywhere? It seems like the simpler solution to me.
+
+But if you feel strongly about this, I will add the explicit options and make them read only. The most important is to avoid silent inconsistencies.

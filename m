@@ -1,55 +1,60 @@
-From: "74k1" <git.t@betsumei.com>
+From: "manuher" <manuher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goodvibes: 0.8.0 -> 0.8.1
-Date: Fri, 08 Nov 2024 12:42:24 +0000
-Message-ID: <354474.patch.4761b61b1efd@nixpkgs.nixlore.dev>
-In-Reply-To: <354474@nixpkgs.nixlore.dev>
-References: <354474@nixpkgs.nixlore.dev>
+Subject: Build failure: dbeaver-bin
+Date: Fri, 08 Nov 2024 12:44:06 +0000
+Message-ID: <354475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354474/commits/4761b61b1efdedfb14d08f05952a08f9665b5fc2
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354475
+X-GitHub-Login: manuher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/goodvibes/goodvibes/-/compare/v0.8.0...v0.8.1
----
- pkgs/by-name/go/goodvibes/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/go/goodvibes/package.nix b/pkgs/by-name/go/goodvibes/package.nix
-index 165bf2b88653..005198ae57bf 100644
---- a/pkgs/by-name/go/goodvibes/package.nix
-+++ b/pkgs/by-name/go/goodvibes/package.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitLab
--, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -18,21 +17,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "goodvibes";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-KflLEc6BFA3pBY9HukEm5NluGi2igFNP6joOMdmZ0Ds=";
-+    hash = "sha256-zqJbtCqdwKXy13WWoAwSRYVhAOJsHqOF0DriSDEigbI=";
-   };
--  patches = [
--    # Fixes a compilation error
--    (fetchpatch {
--      url = "https://gitlab.com/goodvibes/goodvibes/-/commit/e332f831b91ee068a1a58846d7607b30ab010116.patch";
--      hash = "sha256-PzbTltbD0xWJAytCGg1TAwBLrICP+9QZbCbG1QQ8Qmw=";
--    })
--  ];
- 
-   nativeBuildInputs = [
-     meson
+Steps to reproduce the behavior:
+1. build *dbeaver-bin* on aarch64_darwin
+
+### Build log
+```
+error: builder for '/nix/store/dnp9lklrqprn1xvj0s5b8rqnf5p8hx4h-dbeaver-bin-24.2.3.drv' failed with exit code 1;                                                                                                      
+       last 7 log lines:                                                                                                                                                                                              
+       > Running phase: unpackPhase                                                                                                                                                                                   
+       > unpacking source archive /nix/store/cf9z13r1vvffw85naaxqkq78jylmn0zc-dbeaver-ce-24.2.3-macos-aarch64.dmg                                                                                                     
+       > source root is dbeaver.app                                                                                                                                                                                   
+       > setting SOURCE_DATE_EPOCH to timestamp 1730999811 of file dbeaver.app/Contents/Eclipse/plugins/org.jkiss.bundle.jfreechart_1.5.4/README.md                                                                   
+       > warning: file dbeaver.app/Contents/Eclipse/plugins/org.jkiss.bundle.jfreechart_1.5.4/README.md may be generated; SOURCE_DATE_EPOCH may be non-deterministic
+       > Running phase: patchPhase
+       > substitute(): ERROR: file 'dbeaver.ini' does not exist
+```
+### Additional context
+
+It seems like [this commit](https://github.com/NixOS/nixpkgs/commit/100a0fa0af68b1146bda1c94e7ff0c9ef577488b) broke the build at least for darwin aarch64.
+
+### Notify maintainers
+
+@GuillaumeDesforges
+
+@gepbird
+@mkg20001
+@yzx9
+
+### Metadata
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.0.0, macOS 15.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/y8pbnccb8bc1p8fchx7zkb0874yblrg3-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354475

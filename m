@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nokazn" <nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evremap: init at 0-unstable-2024-06-17, nixos/evremap: init module
-Date: Thu, 07 Nov 2024 23:41:49 +0000
-Message-ID: <352720.c2463437377@nixpkgs.nixlore.dev>
-In-Reply-To: <352720@nixpkgs.nixlore.dev>
-References: <352720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proto: 0.41.3 -> 0.42.0
+Date: Fri, 08 Nov 2024 03:10:12 +0000
+Message-ID: <352993.r2422596783@nixpkgs.nixlore.dev>
+In-Reply-To: <352993@nixpkgs.nixlore.dev>
+References: <352993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352720#issuecomment-2463437377
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352993#pullrequestreview-2422596783
+X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2087
+Reviewed-by: nokazn <nokazn@users.noreply.github.com>

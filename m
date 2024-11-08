@@ -1,13 +1,13 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] JDK updates and removals
-Date: Fri, 08 Nov 2024 23:18:55 +0000
-Message-ID: <344544.rc1835149121@nixpkgs.nixlore.dev>
-In-Reply-To: <344544.patch.81c3d76c5e0c@nixpkgs.nixlore.dev>
-References: <344544@nixpkgs.nixlore.dev> <344544.patch.81c3d76c5e0c@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 23:56:08 +0000
+Message-ID: <344544.rc1835164643@nixpkgs.nixlore.dev>
+In-Reply-To: <344544.rc1835149121@nixpkgs.nixlore.dev>
+References: <344544@nixpkgs.nixlore.dev> <344544.rc1835149121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344544#discussion_r1835149121
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344544#discussion_r1835164643
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Not yet updated for JDK 23
 > +    broken = true;
 
-It would be more respectful to jextract users to wait with the jdk22 removal
+I think keeping older versions of Java that are possible insecure is more of an issue than having one specific package to break. We could just have marked the JDK22 (and all packages that depend on it) as insecure instead and keep it for longer, but I concur that we should, if anything, to reduce the number of Java packages in the tree to make sure that the ones that we have are up to date.

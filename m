@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.0 -> 1.9.2
-Date: Fri, 08 Nov 2024 17:19:20 +0000
-Message-ID: <354300.c2465326334@nixpkgs.nixlore.dev>
-In-Reply-To: <354300@nixpkgs.nixlore.dev>
-References: <354300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_less:_`-R`_is_meant_to_be_set_by_default_but_it_isn?= =?utf-8?q?=E2=80=99t?=
+Date: Fri, 08 Nov 2024 17:24:16 +0000
+Message-ID: <354377.c2465350532@nixpkgs.nixlore.dev>
+In-Reply-To: <354377@nixpkgs.nixlore.dev>
+References: <354377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354300#issuecomment-2465326334
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354377#issuecomment-2465350532
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumped to 1.9.2 which has security fixes
+Seems likely. cc @azuwis?

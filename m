@@ -1,38 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cli11: 2.5.0 -> 2.6.1
-Date: Fri, 08 Nov 2024 22:40:28 +0000
-Message-ID: <354622.patch.b0c63dce78b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] thin-provisioning-tools: 1.3.0 -> 1.3.1
+Date: Fri, 08 Nov 2024 22:40:29 +0000
+Message-ID: <354622.patch.9da02e909329@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/b0c63dce78b3c701b5acce6f22d138b38291c270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/9da02e90932901a647c7528ef4045887fcbfee50
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/cli11/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/th/thin-provisioning-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cl/cli11/package.nix b/pkgs/by-name/cl/cli11/package.nix
-index b9a807ce0e7a..c91eeaf6fdd9 100644
---- a/pkgs/by-name/cl/cli11/package.nix
-+++ b/pkgs/by-name/cl/cli11/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cli11";
--  version = "2.5.0";
-+  version = "2.6.1";
+diff --git a/pkgs/by-name/th/thin-provisioning-tools/package.nix b/pkgs/by-name/th/thin-provisioning-tools/package.nix
+index 8a6e1def88de..6e8e8906082b 100644
+--- a/pkgs/by-name/th/thin-provisioning-tools/package.nix
++++ b/pkgs/by-name/th/thin-provisioning-tools/package.nix
+@@ -9,13 +9,13 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "thin-provisioning-tools";
+-  version = "1.3.0";
++  version = "1.3.1";
  
    src = fetchFromGitHub {
-     owner = "CLIUtils";
-     repo = "CLI11";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-73dfpZDnKl0cADM4LTP3/eDFhwCdiHbEaGRF7ZyWsdQ=";
-+    hash = "sha256-q5q6TgSex0xjdWFf/4e6dhrN0qWPDjIgWBpdkCTlLys=";
+     owner = "jthornber";
+     repo = "thin-provisioning-tools";
+     rev = "v${version}";
+-    hash = "sha256-KjX+qAiHkbv3DicAfJxEFv/4CKdE0ZeB9Ktia93oiaU=";
++    hash = "sha256-hOwW2zda/KdA22A+94A5r2LIezQTZ71eewhkc72u5kI=";
    };
  
-   buildInputs = [ catch2 ];
+   strictDeps = true;
+@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
+     udev
+   ];
+ 
+-  cargoHash = "sha256-IgP5JehP/mlsjYSTn5hepWVgZmPGoyZix83rgO08WfA=";
++  cargoHash = "sha256-f417GApMA1R7nX75Zkfv28aZskbpTkUHWePX30X22FU=";
+ 
+   passthru.tests = {
+     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;

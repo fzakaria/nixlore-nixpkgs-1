@@ -1,243 +1,53 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: Workaround Hydra darwin build problem
-Date: Fri, 08 Nov 2024 00:51:30 +0000
-Message-ID: <354192.c2463528020@nixpkgs.nixlore.dev>
-In-Reply-To: <354192@nixpkgs.nixlore.dev>
-References: <354192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openbao: init at 2.0.3
+Date: Fri, 08 Nov 2024 00:52:42 +0000
+Message-ID: <354366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354192#issuecomment-2463528020
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add OpenBao as a package with the initial version as 2.0.1.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Homepage: https://openbao.org/
+GitHub: https://github.com/openbao/openbao
+Changelog: https://github.com/openbao/openbao/blob/main/CHANGELOG.md
 
-Command: `nixpkgs-review pr 354192`
+This is has updates from <https://github.com/NixOS/nixpkgs/pull/334485>. Will close this PR if/when changes get merged there.
 
----
-### `aarch64-darwin`
+## Things done
 
-  :fast_forward: 30 packages marked as broken and skipped:
-
-- anilibria-winmaclinux
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- deepin.dde-gsettings-schemas
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- haruna
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- ki
-- ki.dist
-- libsForQt5.tokodon
-- mnemosyne
-- mnemosyne.dist
-- mpc-qt
-- plasma5Packages.tokodon
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- sublime-music
-- sublime-music.dist
-- ytui-music
-
-  :x: 11 packages failed to build:
-
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.vmr
-- gonic
-- hydrus
-- hydrus.doc
-- mov-cli
-- mov-cli.dist
-- termusic
-
-  :white_check_mark: 60 packages built:
-
-- ani-cli
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- dark-mode-notify
-- darwin.openwith
-- dmlive
-- dockutil
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.vmr
-- dra-cla
-- ff2mpv
-- ff2mpv-go
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- invidtui
-- jellyfin-media-player
-- klipperscreen
-- mpv
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- needle
-- pipe-viewer
-- pipe-viewer.devdoc
-- plex-media-player
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- somafm-cli
-- sourcekit-lsp (swiftPackages.sourcekit-lsp)
-- subtitleedit
-- supersonic
-- swift (swiftPackages.swift)
-- swift-format (swiftPackages.swift-format)
-- swift.man (swiftPackages.swift.man)
-- swiftPackages.XCTest
-- swiftPackages.swift-docc
-- swiftPackages.swift-driver
-- swiftPackages.swift-unwrapped
-- swiftPackages.swift-unwrapped.dev
-- swiftPackages.swift-unwrapped.doc
-- swiftPackages.swift-unwrapped.lib
-- swiftPackages.swift-unwrapped.man
-- swiftPackages.swiftNoSwiftDriver
-- swiftPackages.swiftNoSwiftDriver.man
-- swiftpm (swiftPackages.swiftpm)
-- tomato-c
-- wtwitch
-- xcodes
-- yafc-ce
-- youtube-tui
-- ytfzf
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :fast_forward: 30 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- anilibria-winmaclinux
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- deepin.dde-gsettings-schemas
-- flet-client-flutter
-- flet-client-flutter.debug
-- flet-client-flutter.pubcache
-- haruna
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- ki
-- ki.dist
-- libsForQt5.tokodon
-- mnemosyne
-- mnemosyne.dist
-- mpc-qt
-- plasma5Packages.tokodon
-- python311Packages.flet
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python312Packages.flet
-- python312Packages.flet-runtime
-- python312Packages.flet-runtime.dist
-- python312Packages.flet.dist
-- sublime-music
-- sublime-music.dist
-- ytui-music
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 18 packages failed to build:
-
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.vmr
-- gonic
-- hydrus
-- hydrus.doc
-- mov-cli
-- mov-cli.dist
-- needle
-- termusic
-- yafc-ce
-
-  :white_check_mark: 51 packages built:
-
-- ani-cli
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- darwin.openwith
-- dmlive
-- dra-cla
-- ff2mpv
-- ff2mpv-go
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- invidtui
-- jellyfin-media-player
-- klipperscreen
-- mpv
-- mpv-unwrapped
-- mpv-unwrapped.dev
-- mpv-unwrapped.doc
-- mpv-unwrapped.man
-- pipe-viewer
-- pipe-viewer.devdoc
-- plex-media-player
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- somafm-cli
-- sourcekit-lsp (swiftPackages.sourcekit-lsp)
-- subtitleedit
-- supersonic
-- swift (swiftPackages.swift)
-- swift-format (swiftPackages.swift-format)
-- swift.man (swiftPackages.swift.man)
-- swiftPackages.XCTest
-- swiftPackages.swift-docc
-- swiftPackages.swift-driver
-- swiftPackages.swift-unwrapped
-- swiftPackages.swift-unwrapped.dev
-- swiftPackages.swift-unwrapped.doc
-- swiftPackages.swift-unwrapped.lib
-- swiftPackages.swift-unwrapped.man
-- swiftPackages.swiftNoSwiftDriver
-- swiftPackages.swiftNoSwiftDriver.man
-- swiftpm (swiftPackages.swiftpm)
-- tomato-c
-- wtwitch
-- xcodes
-- youtube-tui
-- ytfzf
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354366
+base-commit: 3321862ab0fc46f8b60a13602e6d84605fdd2713

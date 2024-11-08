@@ -1,46 +1,43 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python312Packages.seaborn: fix compatibility with numpy>=2
-Date: Fri, 08 Nov 2024 22:48:43 +0000
-Message-ID: <354627.patch.221b4c4d4ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python312Packages.cirq-core: 1.4.1 -> 1.4.1-unstable-2024-09-21
+Date: Fri, 08 Nov 2024 22:48:44 +0000
+Message-ID: <354627.patch.b01b543f41ab@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/221b4c4d4ead3274855a0bb88831639d77355cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/b01b543f41ab31d3411bf54ff1933f22f7a45fb4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix compatibility with numpy>=2
 ---
- pkgs/development/python-modules/seaborn/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/cirq-core/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/seaborn/default.nix b/pkgs/development/python-modules/seaborn/default.nix
-index 74987d59dcc4..bfb17ca01015 100644
---- a/pkgs/development/python-modules/seaborn/default.nix
-+++ b/pkgs/development/python-modules/seaborn/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   flit-core,
-   matplotlib,
-   pytest-xdist,
-@@ -28,6 +29,15 @@ buildPythonPackage rec {
-     hash = "sha256-aGIVcdG/XN999nYBHh3lJqGa3QVt0j8kmzaxdkULznY=";
+diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
+index c2e85c1f238d..e6ac6d5b5220 100644
+--- a/pkgs/development/python-modules/cirq-core/default.nix
++++ b/pkgs/development/python-modules/cirq-core/default.nix
+@@ -31,7 +31,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cirq-core";
+-  version = "1.4.1";
++  version = "1.4.1-unstable-2024-09-21";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -39,8 +39,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "quantumlib";
+     repo = "cirq";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-1GcRDVgYF+1igZQFlQbiWZmU1WNIJh4CcOftQe6OP6I=";
++    rev = "3fefe2984a1203c0bf647c1ea84f4882b05f8477";
++    hash = "sha256-/WDKVxNJ8pewTLAFTyAZ/nnYcJSLubEJcn7qoJslZ3U=";
    };
  
-+  patches = [
-+    # https://github.com/mwaskom/seaborn/pull/3685
-+    (fetchpatch2 {
-+      name = "numpy_2-compatibility.patch";
-+      url = "https://github.com/mwaskom/seaborn/commit/58f170fe799ef496adae19925d7d4f0f14f8da95.patch";
-+      hash = "sha256-/a3G+kNIRv8Oa4a0jPGnL2Wvx/9umMoiq1BXcXpehAg=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ flit-core ];
- 
-   propagatedBuildInputs = [
+   sourceRoot = "${src.name}/${pname}";

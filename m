@@ -1,51 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python312Packages.pyvirtualdisplay: test without xdist
-Date: Fri, 08 Nov 2024 22:49:25 +0000
-Message-ID: <354627.patch.256fa808b50e@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python313Packages.future: disable
+Date: Fri, 08 Nov 2024 22:49:26 +0000
+Message-ID: <354627.patch.bb6c4217865f@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/256fa808b50ef711a3ce7cb0c9a00ab56c46e963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/bb6c4217865f98b132ba927aee11a26ca5874c13
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-High core counts tend to produce hangs and defunct python processes. And
-while upstream has put pytest-xdist into its test requirements they don't
-actually use it themselves either.
+No compatibility has been established as of 2024-11.
 ---
- pkgs/development/python-modules/pyvirtualdisplay/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/future/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyvirtualdisplay/default.nix b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
-index 9905ee45e367..ac2a3bf68f69 100644
---- a/pkgs/development/python-modules/pyvirtualdisplay/default.nix
-+++ b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
-@@ -14,6 +14,7 @@
-   entrypoint2,
-   pillow,
-   psutil,
-+  pytest-timeout,
-   pytest-xdist,
-   pytestCheckHook,
-   vncdo,
-@@ -47,7 +48,7 @@ buildPythonPackage rec {
-     entrypoint2
-     pillow
-     psutil
--    pytest-xdist
-+    pytest-timeout
-     pytestCheckHook
-     (vncdo.overridePythonAttrs { doCheck = false; })
-     xorg.xorgserver
-@@ -55,6 +56,8 @@ buildPythonPackage rec {
-     xorg.xvfb
-   ];
+diff --git a/pkgs/development/python-modules/future/default.nix b/pkgs/development/python-modules/future/default.nix
+index 47ed954e1b1a..730274bc19d3 100644
+--- a/pkgs/development/python-modules/future/default.nix
++++ b/pkgs/development/python-modules/future/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  pythonAtLeast,
  
-+  pytestFlagsArray = [ "-v" ];
+   # build-system
+   setuptools,
+@@ -12,6 +13,9 @@ buildPythonPackage rec {
+   version = "1.0.0";
+   pyproject = true;
+ 
++  # https://github.com/PythonCharmers/python-future/issues/640
++  disabled = pythonAtLeast "3.13";
 +
-   meta = with lib; {
-     description = "Python wrapper for Xvfb, Xephyr and Xvnc";
-     homepage = "https://github.com/ponty/pyvirtualdisplay";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-vSloMJMHhh7a4UWKT4pPNZjAO+Q7l1IQdq6/XZTAewU=";

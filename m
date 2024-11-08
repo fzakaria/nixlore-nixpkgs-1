@@ -1,36 +1,27 @@
-From: "Matteo Pacini" <m@matteopacini.me>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsx2-bin: 2.1.231 -> 2.3.10
-Date: Fri, 08 Nov 2024 17:02:33 +0000
-Message-ID: <354542.patch.656e14918fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <354542@nixpkgs.nixlore.dev>
-References: <354542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wings: format via nixfmt; bump to 2.3
+Date: Fri, 08 Nov 2024 17:04:17 +0000
+Message-ID: <354534.rc1834758342@nixpkgs.nixlore.dev>
+In-Reply-To: <354534@nixpkgs.nixlore.dev>
+References: <354534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354542/commits/656e14918fbdcbe369013ab155ed2798cd2bd22f
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354534#discussion_r1834758342
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcsx2-bin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/wings/default.nix b/pkgs/applications/graphics/wings/default.nix
+> @@ -25,14 +28,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # Remove external dependency rules (such as libigl, eigen, cl)
+> +    find . -type f -name "Makefile" -exec sed -i 's,libigl: _deps/libigl,,g' {} \;
+> +    find . -type f -name "Makefile" -exec sed -i 's,eigen: _deps/eigen,,g' {} \;
+> +    find . -type f -name "Makefile" -exec sed -i 's,cl: _deps/cl,,g' {} \;
+> +    # The following lines were added during an update to 2.3 due to changes to the Makefile. Chances are
+> +    # there are better ways to do this, but I'm not aware if there are. PRs welcome.
+> +    # Remove any targets that depend on these dependencies (e.g., c_src)
+> +    find . -type f -name "Makefile" -exec sed -i 's,c_src: $(DEPS),c_src:,g' {} \;
 
-diff --git a/pkgs/by-name/pc/pcsx2-bin/package.nix b/pkgs/by-name/pc/pcsx2-bin/package.nix
-index 71b64e23672f..11d008c559f2 100644
---- a/pkgs/by-name/pc/pcsx2-bin/package.nix
-+++ b/pkgs/by-name/pc/pcsx2-bin/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "pcsx2-bin";
--  version = "2.1.231";
-+  version = "2.3.10";
- 
-   src = fetchurl {
-     url = "https://github.com/PCSX2/pcsx2/releases/download/v${finalAttrs.version}/pcsx2-v${finalAttrs.version}-macos-Qt.tar.xz";
--    hash = "sha256-c1Tvti8NatGct0OAwcWdFNBQhv6Zwiy2ECJ2qyCs9qA=";
-+    hash = "sha256-szQgGIBH+h/mH18zY3RQGiyhoYwQ07+rq/zX3uNfgME=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Maybe you can just set `DEPS=` in makeFlags for this one?

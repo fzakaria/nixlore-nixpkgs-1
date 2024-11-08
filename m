@@ -1,43 +1,57 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] luaPackages.rocks-nvim: 2.47.2-1 -> 2.47.3-1
-Date: Fri, 08 Nov 2024 22:40:54 +0000
-Message-ID: <354622.patch.65705422accb@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.aiosyncthing: 0.6.3 -> 0.7.1
+Date: Fri, 08 Nov 2024 22:40:55 +0000
+Message-ID: <354622.patch.40e4c56cd502@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/65705422accb928ed54709db842440a975c0468b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/40e4c56cd502ccd508996c1dd17fdb5e93776b33
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/zhulik/aiosyncthing/compare/v0.6.3...v0.7.1
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 5a74a11b0542..3f045a2ab6f4 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4575,15 +4575,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "rocks.nvim";
--      version = "2.47.2-1";
-+      version = "2.47.3-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/rocks.nvim-2.47.2-1.rockspec";
--          sha256 = "01h368ckrpdq8yrczb0lx6bmj3vv1hlj22y784p6isypxma5iyrf";
-+          url = "mirror://luarocks/rocks.nvim-2.47.3-1.rockspec";
-+          sha256 = "1a4bcbrmf77wdsly4czc21h3v4sdmpph4j1m263sfm0vdbrw1ny3";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.2.zip";
--        sha256 = "1kzhn02zhydb0shha6lhb2ddqhbvldjhpk3h4fmr0kcfv7sf0r99";
-+        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.47.3.zip";
-+        sha256 = "0smk9vk402wxnx0fksl0dh3s0wa564d1szi5lgwsa9ywysld1nxs";
-       };
+Changelog: https://github.com/zhulik/aiosyncthing/releases/tag/v0.7.1
+---
+ pkgs/development/python-modules/aiosyncthing/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosyncthing/default.nix b/pkgs/development/python-modules/aiosyncthing/default.nix
+index 88cfe9f96ebe..801e8a05e27c 100644
+--- a/pkgs/development/python-modules/aiosyncthing/default.nix
++++ b/pkgs/development/python-modules/aiosyncthing/default.nix
+@@ -3,6 +3,7 @@
+   aiohttp,
+   aioresponses,
+   buildPythonPackage,
++  deprecated,
+   fetchFromGitHub,
+   expects,
+   pytest-asyncio,
+@@ -15,20 +16,21 @@
  
-       disabled = lua.luaversion != "5.1";
+ buildPythonPackage rec {
+   pname = "aiosyncthing";
+-  version = "0.6.3";
++  version = "0.7.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zhulik";
+     repo = "aiosyncthing";
+     tag = "v${version}";
+-    hash = "sha256-vn8S2/kRW5C2Hbes9oLM4LGm1jWWK0zeLdujR14y6EI=";
++    hash = "sha256-0jx61zs6yQqAIwSOO1zCUOkoZES+K/POtIGoWzr29bI=";
+   };
+ 
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     aiohttp
++    deprecated
+     yarl
+   ];
+ 

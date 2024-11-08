@@ -1,30 +1,27 @@
-From: "dvishal485" <dvishal485@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-focaltech-2808-a658: init at 1.94.4
-Date: Fri, 08 Nov 2024 20:16:52 +0000
-Message-ID: <354311.rc1835015979@nixpkgs.nixlore.dev>
-In-Reply-To: <354311.rc1835006014@nixpkgs.nixlore.dev>
-References: <354311@nixpkgs.nixlore.dev> <354311.rc1835006014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cunicu: init at 0.5.53
+Date: Fri, 08 Nov 2024 20:20:36 +0000
+Message-ID: <354164.rc1835019375@nixpkgs.nixlore.dev>
+In-Reply-To: <354164.rc1833998274@nixpkgs.nixlore.dev>
+References: <354164@nixpkgs.nixlore.dev> <354164.rc1833998274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354311#discussion_r1835015979
-X-GitHub-Login: dvishal485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354164#discussion_r1835019375
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix b/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/by-name/cu/cunicu/package.nix b/pkgs/by-name/cu/cunicu/package.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +      inherit (meta) description;
-> +      cflags = [ "-I${variables.includedir}/libfprint-2" ];
-> +      libs = [
-> +        "-L${variables.libdir}"
-> +        "-lfprint-2"
-> +      ];
-> +      variables = rec {
-> +        prefix = "${placeholder "out"}";
+> +    description = "A zeroconf peer-to-peer mesh VPN using Wireguard® and Interactive Connectivity Establishment (ICE)";
+> +    homepage = "https://cunicu.li";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ stv0g ];
+> +    platforms = [
+> +      "aarch64-linux"
+> +      "x86_64-linux"
+> +    ];
 
-Yeah, referred it from https://github.com/NixOS/nixpkgs/blob/8bba3c2d4607ae405deb1bff6c8247bfd48454fd/pkgs/development/compilers/tinycc/default.nix#L32-L51 and https://github.com/NixOS/nixpkgs/blob/8bba3c2d4607ae405deb1bff6c8247bfd48454fd/pkgs/development/libraries/stb/default.nix#L16-L27
-
-This makes our custom pkg-config file, just like we wanted.
-Yes, this just works!
+Fixed in 295d96d041d31a0301f5f7b5599a232e5a537f3c

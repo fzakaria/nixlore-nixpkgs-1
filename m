@@ -1,70 +1,51 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] methane: add passthru.updateScript
-Date: Fri, 08 Nov 2024 12:59:09 +0000
-Message-ID: <354481.patch.1bdfbcd3e849@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] methane: 2.0.1 -> 2.1.0
+Date: Fri, 08 Nov 2024 12:59:10 +0000
+Message-ID: <354481.patch.c327b0c60d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <354481@nixpkgs.nixlore.dev>
 References: <354481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481/commits/1bdfbcd3e849900cb2b266f0e052a5c7ff65c24b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481/commits/c327b0c60d9b807e816c12e9f894244ed03558a3
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/methane/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/me/methane/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/me/methane/package.nix b/pkgs/by-name/me/methane/package.nix
-index 9464343b9ca1..3e41cad96afd 100644
+index 3e41cad96afd..e1590859837f 100644
 --- a/pkgs/by-name/me/methane/package.nix
 +++ b/pkgs/by-name/me/methane/package.nix
-@@ -18,23 +18,25 @@
-   libXrender,
+@@ -19,17 +19,18 @@
    libmikmod,
    alsa-lib,
-+  nix-update-script,
+   nix-update-script,
++  libXinerama,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs:{
+ stdenv.mkDerivation (finalAttrs:{
    pname = "methane";
-   version = "2.0.1";
+-  version = "2.0.1";
++  version = "2.1.0";
  
    src = fetchFromGitHub {
      repo = "methane";
      owner = "rombust";
--    rev = "v${version}";
--    sha256 = "sha256-STS2+wfZ8E1jpr0PYQOBQsztxhJU0Dt3IhWBE3sjdWE=";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-STS2+wfZ8E1jpr0PYQOBQsztxhJU0Dt3IhWBE3sjdWE=";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-STS2+wfZ8E1jpr0PYQOBQsztxhJU0Dt3IhWBE3sjdWE=";
++    hash = "sha256-rByJqkhYsRuv0gTug+vP2qgkRY8TnX+Qx4/MbAmPTOU=";
    };
  
    nativeBuildInputs = [
-     gettext
-     pkg-config
+@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs:{
+     quesoglc
+     clanlib
+     libXrender
++    libXinerama
+     libmikmod
+     alsa-lib
    ];
-+
-   buildInputs = [
-     SDL2
-     SDL2_image
-@@ -61,12 +63,14 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     homepage = "https://github.com/rombust/methane";
-     description = "Clone of Taito's Bubble Bobble arcade game released for Amiga in 1993 by Apache Software";
-     mainProgram = "methane";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ nixinator ];
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ nixinator ];
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+})

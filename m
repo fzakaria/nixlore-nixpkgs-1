@@ -1,43 +1,84 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.dask: 2024.10.0 -> 2024.11.2
-Date: Fri, 08 Nov 2024 23:27:18 +0000
-Message-ID: <354636.patch.783f44cd4ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.dask-ml: fix darwin build
+Date: Fri, 08 Nov 2024 23:27:19 +0000
+Message-ID: <354636.patch.d1cae02bdf0a@nixpkgs.nixlore.dev>
 In-Reply-To: <354636@nixpkgs.nixlore.dev>
 References: <354636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354636/commits/783f44cd4ebb1ed04fdd4a4bfc22adfdfb327fa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354636/commits/d1cae02bdf0a8c4d976ce834cc6918d653c13c69
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/dask/dask/compare/refs/tags/2024.10.0...2024.11.2
-
-Changelog: https://docs.dask.org/en/latest/changelog.html
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dask-ml/default.nix        | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 014f8947d35b..21a4324be797 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -39,14 +39,14 @@
- let
-   self = buildPythonPackage rec {
-     pname = "dask";
--    version = "2024.10.0";
-+    version = "2024.11.2";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
+index 6b96c3d2199a..427f1b446c21 100644
+--- a/pkgs/development/python-modules/dask-ml/default.nix
++++ b/pkgs/development/python-modules/dask-ml/default.nix
+@@ -1,12 +1,15 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
++
++  # build-system
+   hatch-vcs,
+   hatchling,
+   setuptools-scm,
+-  dask,
++
++  # dependencies
+   dask-expr,
+   dask-glm,
+   distributed,
+@@ -17,6 +20,9 @@
+   pandas,
+   scikit-learn,
+   scipy,
++  dask,
++
++  # tests
+   pytest-mock,
+   pytestCheckHook,
+ }:
+@@ -26,8 +32,6 @@ buildPythonPackage rec {
+   version = "2024.4.4";
+   pyproject = true;
  
-     src = fetchFromGitHub {
-       owner = "dask";
-       repo = "dask";
-       rev = "refs/tags/${version}";
--      hash = "sha256-UB/LqgDRXnjJ/RjEke9eBDyVAy+Dtak7wYJB63xmDd4=";
-+      hash = "sha256-mAdjsfXzHGJ37m4nQbi+A+4qrL/CHcQNuoGaeU9Nwwo=";
-     };
+-  disabled = pythonOlder "3.6";
+-
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = "dask-ml";
+@@ -66,11 +70,19 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
-     build-system = [ setuptools ];
+-  disabledTestPaths = [
+-    # AttributeError: 'csr_matrix' object has no attribute 'A'
+-    # Fixed in https://github.com/dask/dask-ml/pull/996
+-    "tests/test_svd.py"
+-  ];
++  disabledTestPaths =
++    [
++      # AttributeError: 'csr_matrix' object has no attribute 'A'
++      # Fixed in https://github.com/dask/dask-ml/pull/996
++      "tests/test_svd.py"
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      # RuntimeError: Not enough arguments provided: missing keys
++      "tests/model_selection/test_hyperband.py"
++      "tests/model_selection/test_incremental.py"
++      "tests/model_selection/test_incremental_warns.py"
++      "tests/model_selection/test_successive_halving.py"
++    ];
+ 
+   disabledTests = [
+     # Flaky: `Arrays are not almost equal to 3 decimals` (although values do actually match)

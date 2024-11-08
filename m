@@ -1,30 +1,29 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ox: 0.6.7 -> 0.6.10
-Date: Fri, 08 Nov 2024 19:50:10 +0000
-Message-ID: <354280.rc1834991453@nixpkgs.nixlore.dev>
-In-Reply-To: <354280@nixpkgs.nixlore.dev>
-References: <354280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litecli: 1.11.0 -> 1.12.3
+Date: Fri, 08 Nov 2024 19:50:53 +0000
+Message-ID: <354267.rc1834992175@nixpkgs.nixlore.dev>
+In-Reply-To: <354267.patch.d2e1e70038a0@nixpkgs.nixlore.dev>
+References: <354267@nixpkgs.nixlore.dev> <354267.patch.d2e1e70038a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354280#discussion_r1834991453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354267#discussion_r1834992175
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/ox/default.nix b/pkgs/applications/editors/ox/default.nix
-> @@ -2,16 +2,16 @@
+> diff --git a/pkgs/by-name/li/litecli/package.nix b/pkgs/by-name/li/litecli/package.nix
+> @@ -1,18 +1,21 @@
 > [...]
-> -    hash = "sha256-UFNOW/INV/65C6UysKi9lGw+PIj2NXF6ejG5UY702/I=";
-> +    hash = "sha256-7PaAcVatm/gqeZRuzCjoF6ZGDP6mIjDTuhmJQ5wt7x8=";
->    };
+>  }:
 >  
-> -  cargoHash = "sha256-sy/RNMXJn5k9qw0ghCQA7PqZokpDw0xns4abwa938Gk=";
-> +  cargoHash = "sha256-2Jk8uDiTGUQqLOOQVlYm5R7qQXIqP0PkFvv5E5qTzT0=";
->  
->    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.AppKit ];
+>  python3Packages.buildPythonApplication rec {
+>    pname = "litecli";
+> -  version = "1.11.0";
+> +  version = "1.12.3";
+> +
+> +  format = "pyproject";
 
 ```suggestion
+  pyproject = true;
 ```
-
-Please switch to the new darwin sdk pattern: https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295

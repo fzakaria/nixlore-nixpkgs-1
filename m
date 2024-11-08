@@ -1,15 +1,15 @@
-From: "phrmendes" <phrmendes@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: one-small-step-for-vimkind
-Date: Fri, 08 Nov 2024 13:44:56 +0000
-Message-ID: <354263.closed.1731073496@nixpkgs.nixlore.dev>
-In-Reply-To: <354263@nixpkgs.nixlore.dev>
-References: <354263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wechat-uos: 4.0.0.21 -> 4.0.0.23
+Date: Fri, 08 Nov 2024 13:53:36 +0000
+Message-ID: <354378.c2464823484@nixpkgs.nixlore.dev>
+In-Reply-To: <354378@nixpkgs.nixlore.dev>
+References: <354378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354263
-X-GitHub-Login: phrmendes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354378#issuecomment-2464823484
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested on x86-linux

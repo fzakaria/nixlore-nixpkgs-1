@@ -1,19 +1,25 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "josvazg" <josvazg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add option in nix-ld module to load all libraries installed in the system
-Date: Fri, 08 Nov 2024 20:21:02 +0000
-Message-ID: <354513.c2465688721@nixpkgs.nixlore.dev>
-In-Reply-To: <354513@nixpkgs.nixlore.dev>
-References: <354513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix lima vz support by forcing Apple SDK 15 usage
+Date: Fri, 08 Nov 2024 20:22:22 +0000
+Message-ID: <354552.c2465690318@nixpkgs.nixlore.dev>
+In-Reply-To: <354552@nixpkgs.nixlore.dev>
+References: <354552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354513#issuecomment-2465688721
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354552#issuecomment-2465690318
+X-GitHub-Login: josvazg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be completely honest with you, this is a very bad decision. **nix-ld** was designed to help simplify the execution of apps that would require some form of wrapping/rebuilding to work in Nix/NixOS. It's a great tool to use when you want to avoid headaches, but you've genuinely used it too far. NixOS is _not_ intended to be used in this manner, because youre really just fighting NixOS to work in an FHS-compliant manner when it does everything against that principle. At this point you would generally be better off using a standard FHS distro and avoiding Nix/NixOS entirely.
+> You want `buildInputs` , not `nativeBuildInputs`.
+> 
+> If the SDK version QEMU is built with matters, it should be changed in the QEMU package rather than overridden here.
 
-I dont mean this in a disrespectful way at all, just want to point out that this is really making more work for you than its worth, and would cement a very bad practice for _NixOS_ users by encouraging this usage. You're practically ditching all the benefits of NixOS and Nix by proxy, to try and make FHS-compliant things work this way. It's really no different than just using any other distro with its package manager.
+Thanks for the help and guidance? a few questions:
 
-I should also add I'm very against this type of addition, it encourages people to just set and forget nix-ld, which is _not_ a practice NixOS users should get comfortable with.
+- Why not `nativeBuildInputs`? I guess `apple-sdk` does not apply to non `darwin` platforms.
+
+- If `qemu` default build is stuck at `apple_sdk` 11 they might have a reason, right? Which means an override will fix this package that needs the newer SDK and to use `vz` rather than only have the option of `qemu` as a VM. On the other hand, if they are stuck with 11 it might mean that `qemu` nix package might not work without further effort on a newer SDK.
+
+This can get into a deep rabbit hole.

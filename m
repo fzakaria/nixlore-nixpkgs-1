@@ -1,20 +1,29 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains Pycharm Community version mismatch
-Date: Sun, 03 Nov 2024 19:10:39 +0000
-Message-ID: <304755.c2453544679@nixpkgs.nixlore.dev>
-In-Reply-To: <304755@nixpkgs.nixlore.dev>
-References: <304755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logpipe: init at 0.0.5
+Date: Fri, 08 Nov 2024 08:17:41 +0000
+Message-ID: <304596.rc1833909883@nixpkgs.nixlore.dev>
+In-Reply-To: <304596.patch.9e77f8c28903@nixpkgs.nixlore.dev>
+References: <304596@nixpkgs.nixlore.dev> <304596.patch.9e77f8c28903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304755#issuecomment-2453544679
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304596#discussion_r1833909883
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems I am also affected. 
+> diff --git a/pkgs/by-name/lo/logpipe/package.nix b/pkgs/by-name/lo/logpipe/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  '';
+> +  forceEmptyCache = true;
+> +
+> +  # dontNpmInstall = true;
+> +  dontNpmBuild = true;
+> +
+> +  meta = with lib; {
+> +    description = "Inspect your logs";
 
-symlink of idea-community points to a directory named with the latest version from nixos-unstable.
-But what actually launches is the version from nixos-stable.
-
--bin installs the latest version from the correct channel.
+```suggestion
+    description = "Web UI for development logs";
+```

@@ -1,38 +1,39 @@
-From: "_luc" <lukas@luftamt-hersbruck.de>
+From: "Uzlkav" <177883133+Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] ptouch-print: 1.5-unstable-2024-02-11 -> 1.7-unstable-2026-01-23
-Date: Fri, 08 Nov 2024 22:40:41 +0000
-Message-ID: <354622.patch.270415bf390c@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] pywal16: 3.18.13 -> 3.18.14
+Date: Fri, 08 Nov 2024 22:40:42 +0000
+Message-ID: <354622.patch.77fc6c405b92@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/270415bf390cbdabb6bdb7830bbc7e19af6b9944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/77fc6c405b92096a1193d3dce1c122ae415ea3ea
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pt/ptouch-print/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/py/pywal16/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pt/ptouch-print/package.nix b/pkgs/by-name/pt/ptouch-print/package.nix
-index 1434c666886b..5c5437d69e72 100644
---- a/pkgs/by-name/pt/ptouch-print/package.nix
-+++ b/pkgs/by-name/pt/ptouch-print/package.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
+index b7a340e45819..5bffaf44d41e 100644
+--- a/pkgs/by-name/py/pywal16/package.nix
++++ b/pkgs/by-name/py/pywal16/package.nix
+@@ -17,14 +17,14 @@
  
- stdenv.mkDerivation {
-   pname = "ptouch-print";
--  version = "1.5-unstable-2024-02-11";
-+  version = "1.7-unstable-2026-01-23";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "pywal16";
+-  version = "3.8.13";
++  version = "3.8.14";
+   pyproject = true;
  
-   src = fetchgit {
-     url = "https://git.familie-radermacher.ch/linux/ptouch-print.git";
--    rev = "8aaeecd84b619587dc3885dd4fea4b7310c82fd4";
--    hash = "sha256-IIq3SmMfsgwSYbgG1w/wrBnFtb6xdFK2lkK27Qqk6mw=";
-+    rev = "3e026ef26b48dda338bb983132494935d6aeb626";
-+    hash = "sha256-LpBgZWpbOiEf+yA/fDNwsSPxkgMVLnOsrE65Q3lvhwg";
+   src = fetchFromGitHub {
+     owner = "eylles";
+     repo = "pywal16";
+     tag = version;
+-    hash = "sha256-BKLvEmasMTcuH5olgZHzFN3DZT4lXD1FNBU8l8QGQAM=";
++    hash = "sha256-68HbYH4wydaM1yY8kGHNIHTOZuUQRl+9o5ZPaemTlUE=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ python3.pkgs.setuptools ];

@@ -1,21 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql_17
-Date: Fri, 08 Nov 2024 19:30:34 +0000
-Message-ID: <354497.c2465600694@nixpkgs.nixlore.dev>
-In-Reply-To: <354497@nixpkgs.nixlore.dev>
-References: <354497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ivpn: 3.10.15 -> 3.14.29
+Date: Fri, 08 Nov 2024 19:45:30 +0000
+Message-ID: <354428.c2465630822@nixpkgs.nixlore.dev>
+In-Reply-To: <354428@nixpkgs.nixlore.dev>
+References: <354428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354497#issuecomment-2465600694
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354428#issuecomment-2465630822
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A bit disappointed here after:
+## `nixpkgs-review` result
 
-Sowwy :see_no_evil: 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Too much actual WTF moments this week already, hence the bias :D 
+Command: `nixpkgs-review pr 354428`
 
-Anyways, going to apply the patch now.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ivpn
+- ivpn-service

@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
-Date: Thu, 07 Nov 2024 23:10:49 +0000
-Message-ID: <352129.c2463404653@nixpkgs.nixlore.dev>
-In-Reply-To: <352129@nixpkgs.nixlore.dev>
-References: <352129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2024.04.22-11.50.26 -> 2024.08.05-18.16.00
+Date: Fri, 08 Nov 2024 13:25:21 +0000
+Message-ID: <352186.r2423807454@nixpkgs.nixlore.dev>
+In-Reply-To: <352186@nixpkgs.nixlore.dev>
+References: <352186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129#issuecomment-2463404653
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352186#pullrequestreview-2423807454
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s an unrelated eval issue that I’ve just fixed, sorry! Rebased accordingly.
+Approved.
 
-That said, this will rebuild literally every package, so running a full `nixpkgs-review` cycle is somewhat hopeless :) (But it can still help check for eval problems!)
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

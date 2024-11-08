@@ -1,26 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phash: compilation fixes
-Date: Fri, 08 Nov 2024 08:53:25 +0000
-Message-ID: <354135.rc1833956403@nixpkgs.nixlore.dev>
-In-Reply-To: <354135@nixpkgs.nixlore.dev>
-References: <354135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marktext: build from source
+Date: Fri, 08 Nov 2024 08:53:37 +0000
+Message-ID: <354253.rc1833956656@nixpkgs.nixlore.dev>
+In-Reply-To: <354253.patch.68e8a6ef35c0@nixpkgs.nixlore.dev>
+References: <354253@nixpkgs.nixlore.dev> <354253.patch.68e8a6ef35c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354135#discussion_r1833956403
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354253#discussion_r1833956656
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/phash/default.nix b/pkgs/development/libraries/phash/default.nix
-> @@ -24,6 +24,15 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-frISiZ89ei7XfI5F2nJJehfQZsk0Mlb4n91q/AiZ2vA=";
->    };
->  
-> +  NIX_LDFLAGS = "-lfftw3_threads";
+> diff --git a/pkgs/by-name/ma/marktext/package.nix b/pkgs/by-name/ma/marktext/package.nix
+> @@ -0,0 +1,153 @@
+> [...]
+> +  };
 > +
-> +  patches = [
-> +    (fetchpatch {
+> +  nativeBuildInputs = [
+> +    yarn
+> +    fixup-yarn-lock
+> +    makeShellWrapper
+> +    yarnBuildHook
+> +    python311
 
-1. Please add comment like `# Add proper pthread return value to fix build`
-2. Seems like this is not merged, better to put patch file here because you may be required to force push
+```suggestion
+    (python3.withPackages (ps: with ps; [ packaging ]))
+```

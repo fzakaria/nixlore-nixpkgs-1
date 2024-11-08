@@ -1,27 +1,22 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gower: init at 0.1.2
-Date: Thu, 07 Nov 2024 17:07:01 +0000
-Message-ID: <350747.rc1833049447@nixpkgs.nixlore.dev>
-In-Reply-To: <350747.rc1824639269@nixpkgs.nixlore.dev>
-References: <350747@nixpkgs.nixlore.dev> <350747.rc1824639269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ts_query_ls: init at 1.0.1
+Date: Fri, 08 Nov 2024 08:12:23 +0000
+Message-ID: <350834.rc1833897356@nixpkgs.nixlore.dev>
+In-Reply-To: <350834.patch.4a5fbe7489c1@nixpkgs.nixlore.dev>
+References: <350834@nixpkgs.nixlore.dev> <350834.patch.4a5fbe7489c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747#discussion_r1833049447
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350834#discussion_r1833897356
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gower/default.nix b/pkgs/development/python-modules/gower/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  pythonImportsCheck = [ "gower" ];
-> +
-> +  dependencies = [
-> +    setuptools
-> +    scipy
-> +    pandas
-> +  ];
-> +
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18251,6 +18251,12 @@
+>      github = "ribose-jeffreylau";
+>      githubId = 2649467;
+>    };
+> +  ribru17 = {
 
-@natsukium should we skip the `pytestCheckhook`?
+This should be a separate commit

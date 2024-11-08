@@ -1,46 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python313Packages.importlib-resources: backport 3.13 compat
-Date: Fri, 08 Nov 2024 22:49:07 +0000
-Message-ID: <354627.patch.ad54759c98a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python313Packages.hatchling: 1.25.0 -> 1.26.1
+Date: Fri, 08 Nov 2024 22:49:08 +0000
+Message-ID: <354627.patch.3b5710835c31@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/ad54759c98a96596f11b88ad48d2e28b378c7a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/3b5710835c31dbfc7048a3cf13e4647d5afae9c8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pypa/hatch/releases/tag/hatchling-v1.26.0
+https://github.com/pypa/hatch/releases/tag/hatchling-v1.26.1
 ---
- .../python-modules/importlib-resources/default.nix     | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/hatchling/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/importlib-resources/default.nix b/pkgs/development/python-modules/importlib-resources/default.nix
-index b9f05dda461c..529f03a806ea 100644
---- a/pkgs/development/python-modules/importlib-resources/default.nix
-+++ b/pkgs/development/python-modules/importlib-resources/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch2,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/hatchling/default.nix b/pkgs/development/python-modules/hatchling/default.nix
+index 069cd5374b4c..19daf7262e18 100644
+--- a/pkgs/development/python-modules/hatchling/default.nix
++++ b/pkgs/development/python-modules/hatchling/default.nix
+@@ -21,13 +21,13 @@
  
-   # build-system
-@@ -33,6 +34,15 @@ buildPythonPackage rec {
-     hash = "sha256-mAhiodFsnhR6WWA2d/oqpf2CuH8iO2y4cGlbz86DAGU=";
+ buildPythonPackage rec {
+   pname = "hatchling";
+-  version = "1.25.0";
++  version = "1.26.1";
+   format = "pyproject";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cGRjGlEmELUiUKTT/xvYFVHW0UMcTre3LnNN9sdPQmI=";
++    hash = "sha256-jZVlkubF1d8fWRvh6XqUHHuexv0Dn0yGJMKVV7rANOk=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      # https://github.com/python/importlib_resources/issues/318
-+      name = "python-3.13-compat.patch";
-+      url = "https://github.com/python/importlib_resources/commit/8684c7a028b65381ec6c6724e2f9c9bea7df0aee.patch";
-+      hash = "sha256-mb2V4rQPKyi5jMQ+yCf9fY3vHxB54BhvLzy2NNc0zNc=";
-+    })
-+  ];
-+
-   build-system = [
-     setuptools
-     setuptools-scm
+   # listed in backend/pyproject.toml

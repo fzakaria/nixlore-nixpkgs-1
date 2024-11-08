@@ -1,43 +1,35 @@
-From: "Mark Hakansson" <mark.hakansson@kiteshield.com>
+From: =?utf-8?q?David_Wei=C3=9Fe?= <david.weisse@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] mdbook-plantuml: 0.8.0 -> 2.0.0
-Date: Fri, 08 Nov 2024 22:40:49 +0000
-Message-ID: <354622.patch.4ca7c7e30e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] maintainers: add davidweisse
+Date: Fri, 08 Nov 2024 22:40:50 +0000
+Message-ID: <354622.patch.1bf2f2ee94f9@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/4ca7c7e30e48c57c7189aaca5f380d714c30b9fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/1bf2f2ee94f917d8a2a02a748edd30dbd054f451
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/md/mdbook-plantuml/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/md/mdbook-plantuml/package.nix b/pkgs/by-name/md/mdbook-plantuml/package.nix
-index b7b7ce338a91..6ee9fdbb62b3 100644
---- a/pkgs/by-name/md/mdbook-plantuml/package.nix
-+++ b/pkgs/by-name/md/mdbook-plantuml/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "mdbook-plantuml";
--  version = "0.8.0-unstable-2022-12-28";
-+  version = "v2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "sytsereitsma";
-     repo = "mdbook-plantuml";
--    rev = "c156b53aad6d7bce8479e5406a4a3465c12714ef";
--    hash = "sha256-5/6NQO++MsV7GS69jGkdpkiRhadtQyYZeHreft4h6hQ=";
-+    rev = "dae70cfd3deb8438127cc369a92ecefe24acb6a2";
-+    hash = "sha256-PNVWeXbYDX/PYFCSPKKeqdbhLl9hmDOK7i7lWQlbEK0=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 58100f94b444..d1b95ac5de0a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6094,6 +6094,12 @@
+     name = "David Wood";
+     keys = [ { fingerprint = "5B08 313C 6853 E5BF FA91  A817 0176 0B4F 9F53 F154"; } ];
    };
- 
--  cargoHash = "sha256-LzzAaWLDODbqGNVeEULLOgrpyLGKzaknIbLjKyF2zBw=";
-+  cargoHash = "sha256-8DKnINclcX0WwRtCTv7DUBx/6omRvda3qg3a1g1lyFA=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
++  davidweisse = {
++    name = "David Weiße";
++    github = "davidweisse";
++    githubId = 98460960;
++    email = "david.weisse@gmx.net";
++  };
+   davisrichard437 = {
+     email = "davisrichard437@gmail.com";
+     github = "davisrichard437";

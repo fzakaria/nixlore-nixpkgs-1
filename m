@@ -1,22 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add missing sourceProvenance
-Date: Fri, 08 Nov 2024 03:47:54 +0000
-Message-ID: <354383.c2463700246@nixpkgs.nixlore.dev>
-In-Reply-To: <354383@nixpkgs.nixlore.dev>
-References: <354383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Update LXQt to version 2.1.0
+Date: Fri, 08 Nov 2024 03:48:15 +0000
+Message-ID: <354205.r2422622266@nixpkgs.nixlore.dev>
+In-Reply-To: <354205@nixpkgs.nixlore.dev>
+References: <354205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354383#issuecomment-2463700246
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354205#pullrequestreview-2422622266
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM,  Wayland session can be completed in a separate PR
 
-Command: `nixpkgs-review pr 354383`
-
----
-### `x86_64-linux`
+Reviewed-by: wineee <wineee@users.noreply.github.com>

@@ -1,51 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] home-assistant-custom-lovelace-modules.material-you-utilities: 2.0.28 -> 2.0.31
-Date: Fri, 08 Nov 2024 22:41:50 +0000
-Message-ID: <354622.patch.aad4ed850606@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] home-assistant-custom-lovelace-modules.universal-remote-card: 4.9.7 -> 4.9.8
+Date: Fri, 08 Nov 2024 22:41:51 +0000
+Message-ID: <354622.patch.660b12b462db@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/aad4ed8506061048f7b67cb9f1e9fb1c8bff243e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/660b12b462db59a870c2c59d634bb3e5f7bf4dd0
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Nerwyn/material-you-utilities/compare/2.0.28...2.0.31
-
-Changelog: https://github.com/Nerwyn/material-you-utilities/releases/tag/2.0.31
+Diff: https://github.com/Nerwyn/android-tv-card/compare/4.9.7...4.9.8
 ---
- .../material-you-utilities/package.nix               | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ .../universal-remote-card/package.nix                       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-index 569974b444ab..6b7c720d819b 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-@@ -6,22 +6,16 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+index 5be97d77376e..717e4f5403c8 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/package.nix
+@@ -6,16 +6,16 @@
  
  buildNpmPackage rec {
-   pname = "material-you-utilities";
--  version = "2.0.28";
-+  version = "2.0.31";
+   pname = "universal-remote-card";
+-  version = "4.9.7";
++  version = "4.9.8";
  
    src = fetchFromGitHub {
      owner = "Nerwyn";
-     repo = "material-you-utilities";
-     tag = version;
--    hash = "sha256-tyB4oHQjhrWt0AXN+5ivzJVO5rUjlxK1T69vKfE+U00=";
-+    hash = "sha256-0WI8qSxll64w4sohAtVpEB73hjCvZme/O8uzzCr6IrQ=";
+     repo = "android-tv-card";
+     rev = version;
+-    hash = "sha256-vEQtpoafjMCkpeOnfPa1u5pDo34LapLkRFUoblZ5ntg=";
++    hash = "sha256-STFHbPY4LVHe/YRLS9TY+dGOnxvtboCHpo/7APsno/Y=";
    };
  
--  npmDepsHash = "sha256-e9gsv8ykjNTguuu0PK4JDdcVo3c1Oqe/bR00nVXidus=";
--
--  postPatch = ''
--    # Remove git dependency from rspack config
--    substituteInPlace rspack.config.js \
--      --replace-fail "execSync('git branch --show-current').toString().trim() == 'main'" "false"
--  '';
-+  npmDepsHash = "sha256-H0ro2n+PQTlXJlqh3k0HCzkl1yESSjP6ZSWlAM52tRY=";
+-  npmDepsHash = "sha256-iTyiPtzKld8Lx1k2GtZ4rwPl79OgHf4bMbAkAeD/8uY=";
++  npmDepsHash = "sha256-urxholQl5UWMqZwlArHaqvAE0FHTrNxZlS9wmU4Zpk8=";
  
    installPhase = ''
      runHook preInstall

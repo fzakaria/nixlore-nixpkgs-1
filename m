@@ -1,47 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Livshin" <mlivshin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] fluidd: 1.34.4 -> 1.36.2
-Date: Fri, 08 Nov 2024 22:40:33 +0000
-Message-ID: <354622.patch.2ffafc0016a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] rassumfrassum: init at 0.3.3
+Date: Fri, 08 Nov 2024 22:40:34 +0000
+Message-ID: <354622.patch.e84c95f6240d@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/2ffafc0016a35953f88487e8133aba85e9d573cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/e84c95f6240d1cb13e6d0c7aa373af2aa9ad9a72
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Build with checks disabled, at least for the time being.
 ---
- pkgs/by-name/fl/fluidd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ra/rassumfrassum/package.nix | 58 +++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rassumfrassum/package.nix
 
-diff --git a/pkgs/by-name/fl/fluidd/package.nix b/pkgs/by-name/fl/fluidd/package.nix
-index 853ced2f816d..684a2e4bd57f 100644
---- a/pkgs/by-name/fl/fluidd/package.nix
-+++ b/pkgs/by-name/fl/fluidd/package.nix
-@@ -8,13 +8,13 @@
- 
- buildNpmPackage rec {
-   pname = "fluidd";
--  version = "1.34.4";
-+  version = "1.36.2";
- 
-   src = fetchFromGitHub {
-     owner = "fluidd-core";
-     repo = "fluidd";
-     tag = "v${version}";
--    hash = "sha256-EixAax+Bd0IoGdk6Q9FoMQoWAa1U+O3SYeYEnuonHEI=";
-+    hash = "sha256-nf0H1yk+BczzvSMw5mcXz6LfcvyMF5q4teYBtwsrLOk=";
-   };
- 
-   patches = [
-@@ -23,7 +23,7 @@ buildNpmPackage rec {
-     })
-   ];
- 
--  npmDepsHash = "sha256-08tm+NuDLwilwo7SCmncIGAbEIW0tJLZi1HaoWGgAJA=";
-+  npmDepsHash = "sha256-uyrfPXm+bIjjKn4eABlfNowYzvEME0ahVvwlM9+e2Kc=";
- 
-   installPhase = ''
-     mkdir -p $out/share/fluidd
+diff --git a/pkgs/by-name/ra/rassumfrassum/package.nix b/pkgs/by-name/ra/rassumfrassum/package.nix
+new file mode 100644
+index 000000000000..888e4271c98b
+--- /dev/null
++++ b/pkgs/by-name/ra/rassumfrassum/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  basedpyright,
++  # codebook,
++  ruff,
++  ty,
++}:
++
++let
++  version = "0.3.3";
++in
++python3Packages.buildPythonApplication {
++  pname = "rassumfrassum";
++  inherit version;
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "joaotavora";
++    repo = "rassumfrassum";
++    tag = "v${version}";
++    hash = "sha256-3Hcews5f7o45GUmFdpLwkAHf0bthC1tUikkxau952Ec=";
++  };
++
++  postPatch = ''
++    patchShebangs rass test/
++  '';
++
++  build-system = [ python3Packages.setuptools ];
++
++  # The test suite is timing-sensitive at present and running it on
++  # Hydra does not add much value in any case, given that this package
++  # depends on nothing but core Python, and that nothing depends on
++  # this package...
++  doCheck = false;
++
++  # ...but let's have the plumbing in place for if/when it becomes
++  # possible to run tests on Hydra reliably.
++  nativeCheckInputs = [
++    # codebook (does not work in sandbox)
++    basedpyright
++    ruff
++    ty
++  ];
++
++  checkPhase = ''
++    test/run-all.sh
++  '';
++
++  meta = {
++    description = "Connect an LSP client to multiple LSP servers";
++    homepage = "https://github.com/joaotavora/rassumfrassum";
++    changelog = "https://github.com/joaotavora/rassumfrassum/releases/tag/v${version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = [ lib.maintainers.cmm ];
++  };
++}

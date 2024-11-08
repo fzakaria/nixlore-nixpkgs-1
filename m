@@ -1,30 +1,40 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/40] cargo-duplicates: remove curl from nativeBuildInputs
-Date: Fri, 08 Nov 2024 05:11:24 +0000
-Message-ID: <354399.patch.778fd82baf1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/40] cargo-duplicates: use new darwin SDK pattern
+Date: Fri, 08 Nov 2024 05:11:25 +0000
+Message-ID: <354399.patch.7c0e7fc7e4f6@nixpkgs.nixlore.dev>
 In-Reply-To: <354399@nixpkgs.nixlore.dev>
 References: <354399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/778fd82baf1fee5affe9b1cabfc569fa7238779f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354399/commits/7c0e7fc7e4f6a8e5a92ef540c03334263bf87143
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-duplicates/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/ca/cargo-duplicates/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-duplicates/package.nix b/pkgs/by-name/ca/cargo-duplicates/package.nix
-index c04dc2ac571d..09447ead95db 100644
+index 09447ead95db..da98809b3b1c 100644
 --- a/pkgs/by-name/ca/cargo-duplicates/package.nix
 +++ b/pkgs/by-name/ca/cargo-duplicates/package.nix
-@@ -24,7 +24,6 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-xkPvbC/ot4U3gca57pEEze0jaQhUAZV1MEX0E6E1BmE=";
+@@ -6,8 +6,6 @@
+ , libgit2
+ , openssl
+ , zlib
+-, stdenv
+-, darwin
+ }:
  
-   nativeBuildInputs = [
--    curl
-     pkg-config
+ rustPlatform.buildRustPackage rec {
+@@ -32,8 +30,6 @@ rustPlatform.buildRustPackage rec {
+     libgit2
+     openssl
+     zlib
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
    ];
  
+   meta = with lib; {

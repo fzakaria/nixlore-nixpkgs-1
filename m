@@ -1,26 +1,39 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver-bin: fix build on darwin
-Date: Fri, 08 Nov 2024 14:13:13 +0000
-Message-ID: <354490.c2464868878@nixpkgs.nixlore.dev>
-In-Reply-To: <354490@nixpkgs.nixlore.dev>
-References: <354490@nixpkgs.nixlore.dev>
+Subject: Build failure: postgresql_17
+Date: Fri, 08 Nov 2024 14:14:50 +0000
+Message-ID: <354497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354490#issuecomment-2464868878
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354497
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Steps To Reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Steps to reproduce the behavior:
+1. build postgresql_17
+2. test failure on testcase `jsonb_jsonpath`
+### Build log
+```
+not ok 182   + jsonb_jsonpath                             65 ms
+```
+### Additional context
 
-Command: `nixpkgs-review pr 354490`
+Add any other context about the problem here.
+
+### Notify maintainers
+@NixOS/postgres
+
+### Metadata
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [issues you find important].
 
-- dbeaver-bin
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354497

@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pywikibot: init at 9.5.0
-Date: Fri, 08 Nov 2024 07:22:56 +0000
-Message-ID: <333068.rc1833823741@nixpkgs.nixlore.dev>
-In-Reply-To: <333068.patch.6bb49a52f3d6@nixpkgs.nixlore.dev>
-References: <333068@nixpkgs.nixlore.dev> <333068.patch.6bb49a52f3d6@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 07:29:34 +0000
+Message-ID: <333068.rc1833830556@nixpkgs.nixlore.dev>
+In-Reply-To: <333068.rc1833823741@nixpkgs.nixlore.dev>
+References: <333068@nixpkgs.nixlore.dev> <333068.rc1833823741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333068#discussion_r1833823741
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333068#discussion_r1833830556
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  doCheck = false;
 > +
 
-```suggestion
-  pythonImportsCheck = [ "pywikibot" ];
-```
+Good catch, sanity checks are always good 🙂

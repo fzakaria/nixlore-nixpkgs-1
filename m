@@ -1,56 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.pyjvcprojector: 1.1.3 -> 2.0.0
-Date: Fri, 08 Nov 2024 22:41:13 +0000
-Message-ID: <354622.patch.e7619776b7d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.pyvesync: 3.4.0 -> 3.4.1
+Date: Fri, 08 Nov 2024 22:41:14 +0000
+Message-ID: <354622.patch.31efdee164b0@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/e7619776b7d3ffe6bba022c5d1acfe5fd3cbcad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/31efdee164b04e4dff9f5b86761fcc61067a5524
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SteveEasley/pyjvcprojector/compare/v1.1.3...v2.0.0
+Diff: https://github.com/webdjoe/pyvesync/compare/3.4.0...3.4.1
 
-Changelog: https://github.com/SteveEasley/pyjvcprojector/releases/tag/v2.0.0
+Changelog: https://github.com/webdjoe/pyvesync/releases/tag/3.4.1
 ---
- .../python-modules/pyjvcprojector/default.nix            | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyvesync/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyjvcprojector/default.nix b/pkgs/development/python-modules/pyjvcprojector/default.nix
-index a511231f6fec..3fdb3414f2c3 100644
---- a/pkgs/development/python-modules/pyjvcprojector/default.nix
-+++ b/pkgs/development/python-modules/pyjvcprojector/default.nix
-@@ -1,5 +1,4 @@
- {
--  aiodns,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+index 0639287faf79..da98cf71ea0d 100644
+--- a/pkgs/development/python-modules/pyvesync/default.nix
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -5,6 +5,7 @@
    fetchFromGitHub,
-   lib,
-@@ -10,22 +9,18 @@
+   mashumaro,
+   pytestCheckHook,
++  python-dateutil,
+   pyyaml,
+   requests,
+   setuptools,
+@@ -12,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "pyjvcprojector";
--  version = "1.1.3";
-+  version = "2.0.0";
+   pname = "pyvesync";
+-  version = "3.4.0";
++  version = "3.4.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "SteveEasley";
-     repo = "pyjvcprojector";
-     tag = "v${version}";
--    hash = "sha256-j8/PHGElJf45SptvIWDt1M1PEkbtHCW3XDQezUHdOM4=";
-+    hash = "sha256-c8xhpcr8HmTDTzoGn9vwsvNl2O+EamRbG9Nf6lgqw7c=";
+     owner = "webdjoe";
+     repo = "pyvesync";
+     tag = version;
+-    hash = "sha256-G1Ov8xXIVkklxfLqhHiYbRgHEsjTQhG7k1V6Amtc+w4=";
++    hash = "sha256-fruuFt7Zb5ZDX8MmEXB4rypuYON3UG50mExnMpMQct4=";
    };
  
    build-system = [ setuptools ];
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     mashumaro
++    python-dateutil
+   ]
+   ++ mashumaro.optional-dependencies.orjson;
  
--  dependencies = [
--    aiodns
--  ];
--
-   pythonImportsCheck = [ "jvcprojector" ];
- 
-   nativeCheckInputs = [

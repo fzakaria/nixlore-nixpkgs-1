@@ -1,89 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python313Packages.compreffor: 0.5.5 -> 0.5.6
-Date: Fri, 08 Nov 2024 22:49:47 +0000
-Message-ID: <354627.patch.56224891d28b@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python313Packages.falcon: 3.1.3 -> 4.0.2
+Date: Fri, 08 Nov 2024 22:49:48 +0000
+Message-ID: <354627.patch.7e6ea1b67f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <354627@nixpkgs.nixlore.dev>
 References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/56224891d28b0122c6b82ad74af4df20e3594ae6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627/commits/7e6ea1b67f4f22a6c8a817a8659c179710e5604c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://falcon.readthedocs.io/en/stable/changes/4.0.0.html
+https://falcon.readthedocs.io/en/stable/changes/4.0.1.html
+https://falcon.readthedocs.io/en/stable/changes/4.0.2.html
 ---
- .../python-modules/compreffor/default.nix     | 35 +++++++++----------
- 1 file changed, 17 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/falcon/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/compreffor/default.nix b/pkgs/development/python-modules/compreffor/default.nix
-index 76cd8caa1a9a..5cf9169bb1a3 100644
---- a/pkgs/development/python-modules/compreffor/default.nix
-+++ b/pkgs/development/python-modules/compreffor/default.nix
-@@ -2,49 +2,48 @@
-   lib,
-   buildPythonPackage,
-   cython,
--  fetchpatch,
-   fetchPypi,
-   setuptools-scm,
-   fonttools,
-   pytestCheckHook,
--  wheel,
- }:
+diff --git a/pkgs/development/python-modules/falcon/default.nix b/pkgs/development/python-modules/falcon/default.nix
+index cb2ff6942eb2..27492073c580 100644
+--- a/pkgs/development/python-modules/falcon/default.nix
++++ b/pkgs/development/python-modules/falcon/default.nix
+@@ -30,18 +30,19 @@
  
  buildPythonPackage rec {
-   pname = "compreffor";
--  version = "0.5.5";
+   pname = "falcon";
+-  version = "3.1.3";
 -  format = "pyproject";
-+  version = "0.5.6";
++  version = "4.0.2";
 +  pyproject = true;
++
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9NMmIJC8Q4hRC/H2S7OrgoWSQ9SRIPHxHvZpPrPCvHo=";
-+    hash = "sha256-icE9GDf5SD/gmqZrGe30SQ7ghColye3VIytSXaI/EA4=";
+   src = fetchFromGitHub {
+     owner = "falconry";
+-    repo = pname;
++    repo = "falcon";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-7719gOM8WQVjODwOSo7HpH3HMFFeCGQQYBKktBAevig=";
++    hash = "sha256-umNuHyZrdDGyrhQEG9+f08D4Wwrz6bVJ6ysw8pfbHv4=";
    };
  
--  patches = [
--    # https://github.com/googlefonts/compreffor/pull/153
--    (fetchpatch {
--      name = "remove-setuptools-git-ls-files.patch";
--      url = "https://github.com/googlefonts/compreffor/commit/10f563564390568febb3ed1d0f293371cbd86953.patch";
--      hash = "sha256-wNQMJFJXTFILGzAgzUXzz/rnK67/RU+exYP6MhEQAkA=";
--    })
--  ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"setuptools_git_ls_files",' ""
-+    substituteInPlace setup.py \
-+      --replace-fail ', "setuptools_git_ls_files"' ""
-+  '';
+-  nativeBuildInputs = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];
++  build-system = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];
  
--  nativeBuildInputs = [
-+  build-system = [
-     cython
-     setuptools-scm
--    wheel
-   ];
+   __darwinAllowLocalNetworking = true;
  
--  propagatedBuildInputs = [ fonttools ];
-+  dependencies = [ fonttools ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  # Tests cannot seem to open the cpython module.
--  doCheck = false;
-+  preCheck = ''
-+    # import from $out
-+    mv src/python/compreffor/test .
-+    rm -r src tools
-+  '';
- 
-   pythonImportsCheck = [ "compreffor" ];
+@@ -90,7 +91,8 @@ buildPythonPackage rec {
+     ];
  
    meta = with lib; {
-+    changelog = "https://github.com/googlefonts/compreffor/releases/tag/${version}";
-     description = "CFF table subroutinizer for FontTools";
-     mainProgram = "compreffor";
-     homepage = "https://github.com/googlefonts/compreffor";
+-    description = "Unladen web framework for building APIs and app backends";
++    changelog = "https://falcon.readthedocs.io/en/stable/changes/${version}.html";
++    description = "Ultra-reliable, fast ASGI+WSGI framework for building data plane APIs at scale";
+     homepage = "https://falconframework.org/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ desiderius ];

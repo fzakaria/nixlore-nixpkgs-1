@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crates-tui: init at 0.1.20
-Date: Fri, 08 Nov 2024 09:16:42 +0000
-Message-ID: <354307.rc1833988142@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 09:17:11 +0000
+Message-ID: <354307.rc1833988771@nixpkgs.nixlore.dev>
 In-Reply-To: <354307.patch.19595c35d78c@nixpkgs.nixlore.dev>
 References: <354307@nixpkgs.nixlore.dev> <354307.patch.19595c35d78c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354307#discussion_r1833988142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354307#discussion_r1833988771
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cr/crates-tui/package.nix b/pkgs/by-name/cr/crates-tui/package.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +    # Other platforms may work but YMMV
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-darwin"
-> +      "x86_64-darwin"
-> +      "x86_64-windows"
-> +    ];
-> +    maintainers = with lib.maintainers; [ pluiedev ];
+> +
+> +  cargoHash = "sha256-ztLBM6CR2WMKR9cfBY95BvSaD05C+AEa6C/nOdDxqf0=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
 
-Missing `mainProgram`
+Would be better to add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook

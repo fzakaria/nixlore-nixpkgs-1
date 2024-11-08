@@ -1,26 +1,19 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra-bin: 10.4 -> 11.2.1, add aarch64
-Date: Fri, 08 Nov 2024 01:56:33 +0000
-Message-ID: <354359.c2463601741@nixpkgs.nixlore.dev>
-In-Reply-To: <354359@nixpkgs.nixlore.dev>
-References: <354359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse: move env vars to `env.*`
+Date: Fri, 08 Nov 2024 02:02:36 +0000
+Message-ID: <354368.r2422539257@nixpkgs.nixlore.dev>
+In-Reply-To: <354368@nixpkgs.nixlore.dev>
+References: <354368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354359#issuecomment-2463601741
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354368#pullrequestreview-2422539257
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It causes no rebuild.
 
-Command: `nixpkgs-review pr 354359`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ghidra-bin
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>

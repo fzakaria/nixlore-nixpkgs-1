@@ -1,35 +1,30 @@
-From: "Dee Engan" <writing@deeengan.com>
+From: "willbush" <willbush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add deeengan
-Date: Fri, 08 Nov 2024 09:37:56 +0000
-Message-ID: <354438.patch.a51bd410393a@nixpkgs.nixlore.dev>
-In-Reply-To: <354438@nixpkgs.nixlore.dev>
-References: <354438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update willbush
+Date: Fri, 08 Nov 2024 09:39:15 +0000
+Message-ID: <354439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354438/commits/a51bd410393ad4c3b1492abcb915be25ae2414eb
-X-GitHub-Login: deeengan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354439
+X-GitHub-Login: willbush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Remove GPG keys.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f419fa734a09..84bd30dab2ec 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5134,6 +5134,12 @@
-     github = "DeclanRixon";
-     githubId = 57464835;
-   };
-+  deeengan = {
-+    github = "deeengan";
-+    githubId = 87693324;
-+    name = "Dee Engan";
-+    keys = [ { fingerprint = "9C24 79F5 F0CE 48F4 00EE  4A5B B8ED 46EB 468B F72D"; } ];
-+  };
-   deejayem = {
-     email = "nixpkgs.bu5hq@simplelogin.com";
-     github = "deejayem";
+I decided GPG is no longer worth the hassle for me. I was using gopass / unix pass, but moved away from it since the Android app is no longer maintained.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354439
+base-commit: b5394df77e04dd7d3a5139ec203e2b087bd377ee

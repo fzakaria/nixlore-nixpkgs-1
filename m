@@ -1,15 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-tab-macos: 6.73.0 -> 7.2.0
-Date: Fri, 08 Nov 2024 15:45:44 +0000
-Message-ID: <354364.merged.1731080744@nixpkgs.nixlore.dev>
+Date: Fri, 08 Nov 2024 15:46:45 +0000
+Message-ID: <354364.c2465083629@nixpkgs.nixlore.dev>
 In-Reply-To: <354364@nixpkgs.nixlore.dev>
 References: <354364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354364
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354364#issuecomment-2465083629
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4e289ee1b68e7ff2eb1f43e6e3b196aee568059.
+Successfully created backport PR for `release-24.05`:
+- #354522

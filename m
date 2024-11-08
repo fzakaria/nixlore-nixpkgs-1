@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clanlib: 4.1.0 -> 4.2.0; methane: 2.0.1 -> 2.1.0
-Date: Fri, 08 Nov 2024 13:11:51 +0000
-Message-ID: <354481.c2464720817@nixpkgs.nixlore.dev>
-In-Reply-To: <354481@nixpkgs.nixlore.dev>
-References: <354481@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dbeaver-bin
+Date: Fri, 08 Nov 2024 13:17:27 +0000
+Message-ID: <354475.c2464749015@nixpkgs.nixlore.dev>
+In-Reply-To: <354475@nixpkgs.nixlore.dev>
+References: <354475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481#issuecomment-2464720817
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354475#issuecomment-2464749015
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build clanlib
+Thanks for reporting and bisecting it, I'll fix it in a few hours.
+
+Edit: I see you @mkg20001 already fixed it in your fork, I assume you'll open a PR soon.

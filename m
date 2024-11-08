@@ -1,58 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.pyfirefly: 0.1.9 -> 0.1.13
-Date: Fri, 08 Nov 2024 22:41:05 +0000
-Message-ID: <354622.patch.5b59a1535255@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.pyicloud: 2.2.0 -> 2.3.0
+Date: Fri, 08 Nov 2024 22:41:06 +0000
+Message-ID: <354622.patch.5bd84de4f2a0@nixpkgs.nixlore.dev>
 In-Reply-To: <354622@nixpkgs.nixlore.dev>
 References: <354622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/5b59a1535255a3370e964fa30b59becd16dd7543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354622/commits/5bd84de4f2a03217f57d598504b91a7313f116f6
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/erwindouna/pyfirefly/compare/v0.1.9...v0.1.13
-
-Changelog: https://github.com/erwindouna/pyfirefly/releases/tag/v0.1.13
 ---
- pkgs/development/python-modules/pyfirefly/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyicloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfirefly/default.nix b/pkgs/development/python-modules/pyfirefly/default.nix
-index d88ffc487328..c937b3f8509d 100644
---- a/pkgs/development/python-modules/pyfirefly/default.nix
-+++ b/pkgs/development/python-modules/pyfirefly/default.nix
-@@ -3,10 +3,10 @@
-   aresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hatchling,
-   lib,
-   mashumaro,
-   orjson,
--  poetry-core,
-   pytest-cov-stub,
-   pytestCheckHook,
-   syrupy,
-@@ -15,17 +15,17 @@
+diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
+index e5b3c20e46ea..5d4f00956e14 100644
+--- a/pkgs/development/python-modules/pyicloud/default.nix
++++ b/pkgs/development/python-modules/pyicloud/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "pyfirefly";
--  version = "0.1.9";
-+  version = "0.1.13";
+   pname = "pyicloud";
+-  version = "2.2.0";
++  version = "2.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "erwindouna";
-     repo = "pyfirefly";
-     tag = "v${version}";
--    hash = "sha256-VPtXk4sObN5mvZTtmXW+myQ4+Slb285zHMotRkLyhJM=";
-+    hash = "sha256-h3p1uP8K/M2DNLapnBlaYmRcYDNzhqdx8507nm7ugqY=";
+     owner = "timlaing";
+     repo = "pyicloud";
+     tag = version;
+-    hash = "sha256-Lkabmeh+D+nv30DyVRTQhnoyEt6cp2003uGn/GyOrHs=";
++    hash = "sha256-sejOJOzgZD531U5tHMoTwDH0ZkAi0sZ/nPp7uQDIZvU=";
    };
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     aiohttp
+   build-system = [

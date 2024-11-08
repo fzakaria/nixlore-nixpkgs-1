@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dvishal485" <dvishal485@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: migrate to new darwin SDK pattern
-Date: Fri, 08 Nov 2024 12:48:18 +0000
-Message-ID: <354281.c2464677193@nixpkgs.nixlore.dev>
-In-Reply-To: <354281@nixpkgs.nixlore.dev>
-References: <354281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-focaltech-2808-a658: init at 1.94.4
+Date: Fri, 08 Nov 2024 12:49:07 +0000
+Message-ID: <354311.rc1834355332@nixpkgs.nixlore.dev>
+In-Reply-To: <354311.rc1833957921@nixpkgs.nixlore.dev>
+References: <354311@nixpkgs.nixlore.dev> <354311.rc1833957921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354281#issuecomment-2464677193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354311#discussion_r1834355332
+X-GitHub-Login: dvishal485
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of darwin
+> diff --git a/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix b/pkgs/by-name/li/libfprint-focaltech-2808-a658/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    install -Dm444 usr/lib64/${libso} -t $out/lib
+> +
+> +    # create this symlink as it was there in libfprint
+> +    ln -s -T $out/lib/${libso} $out/lib/libfprint-2.so
+> +    ln -s -T $out/lib/${libso} $out/lib/libfprint-2.so.2
+> +
+> +    mkdir $out/lib/pkgconfig
+> +    echo -e "prefix=$out\nincludedir=$out/include\nlibdir=$out/lib\n\nName: libfprint-2\nDescription: Generic C API for fingerprint reader access\nVersion: 1.94.6\nRequires: gio-unix-2.0 >= 2.56, gobject-2.0 >= 2.56\nLibs: -L$out/lib -lfprint-2 \nCflags: -I$out/include/libfprint-2\n" > $out/lib/pkgconfig/libfprint-2.pc
+
+Thank you for the suggestion and PR! Changes merged.

@@ -1,43 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "evilae" <evilae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.spotifyaio: 0.8.5 -> 0.8.7
-Date: Fri, 08 Nov 2024 21:29:33 +0000
-Message-ID: <354602.patch.93c999c0cc31@nixpkgs.nixlore.dev>
-In-Reply-To: <354602@nixpkgs.nixlore.dev>
-References: <354602@nixpkgs.nixlore.dev>
+Subject: Package request: Catnap
+Date: Fri, 08 Nov 2024 21:30:01 +0000
+Message-ID: <354603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354602/commits/93c999c0cc315322d4abb963bd81af7a7ef71c2d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354603
+X-GitHub-Login: evilae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joostlek/python-spotify/compare/refs/tags/v0.8.5...v0.8.7
+**Project description**
 
-Changelog: https://github.com/joostlek/python-spotify/releases/tag/v0.8.7
+Catnap (originally known as `catnip`) is a playful, simple system-information concatenation tool using nim. It is quite customizable and has possibilities to alter the names and colors of the statistics.
+
+**Metadata**
+
+* homepage URL: https://catnap-fetch.xyz/
+* source URL: https://github.com/iinsertNameHere/catnap
+* license: MIT
+* platforms: UNIX
+
 ---
- pkgs/development/python-modules/spotifyaio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/spotifyaio/default.nix b/pkgs/development/python-modules/spotifyaio/default.nix
-index de088932713e..54308db1a8b0 100644
---- a/pkgs/development/python-modules/spotifyaio/default.nix
-+++ b/pkgs/development/python-modules/spotifyaio/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "spotifyaio";
--  version = "0.8.5";
-+  version = "0.8.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "joostlek";
-     repo = "python-spotify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-6OX9awRmy2DT8SHvoVsLcsZ6LxTek/HgXNG9b2wSfGU=";
-+    hash = "sha256-8CvXh3lU6CWOIFyfKQv4TX4R9O9BzwEu/Cua0MRdma4=";
-   };
- 
-   build-system = [ poetry-core ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/354603

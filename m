@@ -1,15 +1,17 @@
 From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland-satellite: 0.4-unstable-2024-09-15 -> 0.5
-Date: Fri, 08 Nov 2024 07:58:29 +0000
-Message-ID: <354326.c2463991711@nixpkgs.nixlore.dev>
-In-Reply-To: <354326@nixpkgs.nixlore.dev>
-References: <354326@nixpkgs.nixlore.dev>
+Subject: Re: XWayland failing to start/Sway 1.10 crashing on latest nixos-unstable
+Date: Fri, 08 Nov 2024 08:03:00 +0000
+Message-ID: <354210.c2464000569@nixpkgs.nixlore.dev>
+In-Reply-To: <354210@nixpkgs.nixlore.dev>
+References: <354210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354326#issuecomment-2463991711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354210#issuecomment-2464000569
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was going to make this same upgrade, but when testing the package on my system (from a newly forked branch), it didn't actually work for me. see #352725. So i never submitted the PR. Did this issue manifest for you at all? Is the package actually broken with new mesa or is it just because the version was newer than my system driver? (and, if it is just that it was newer, would you happen to know why that doesn't work? a patch release ought to be backwards compatible for a non-DRM master?)
+> possibly related to https://github.com/NixOS/nixpkgs/issues/352725
+
+likely unrelated, because you state that you "noticed that no `XWayland` process is running"; but in my issue i noticed that the `Xwayland` process stayed around after terminating `xwayland-satellite`. so when bisecting the issue, i had to include `kill -9 Xwayland` to not just spawn arbitrarily many Xwayland instances.

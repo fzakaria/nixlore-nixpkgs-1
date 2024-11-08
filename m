@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest-cli: 10.4.5 -> 10.4.7
-Date: Fri, 08 Nov 2024 10:35:36 +0000
-Message-ID: <354452.patch.08c2eb8e894e@nixpkgs.nixlore.dev>
-In-Reply-To: <354452@nixpkgs.nixlore.dev>
-References: <354452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.7.0 -> 0.7.1
+Date: Fri, 08 Nov 2024 10:36:30 +0000
+Message-ID: <354419.rc1834117176@nixpkgs.nixlore.dev>
+In-Reply-To: <354419.patch.931f25ebdf30@nixpkgs.nixlore.dev>
+References: <354419@nixpkgs.nixlore.dev> <354419.patch.931f25ebdf30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354452/commits/08c2eb8e894e5fe07bcf7e38bf9e41c43f822fc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354419#discussion_r1834117176
+X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nest-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+> @@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+>        "rustls-0.23.12" = "sha256-grt94JG44MljRQRooVZbXL4h4XLI1/KoIdwGv03MoIU=";
+>        "tokio-rustls-0.26.0" = "sha256-Bmi36j8hbR4kkY/xnHbluaInk+YH5/eTln0VYfHulGA=";
+>        "tracing-oslog-0.2.0" = "sha256-JYaCslbVOgsyBhjeBkplPWcjSgFccjr4s6OAGIUu5kg=";
+> -      "tuic-1.3.1" = "sha256-WMd+O2UEu0AEI+gNeQtdBhEgIB8LPanoIpMcDAUUWrM=";
+> +      "tuic-1.3.1" = "sha256-g1O4uUZZmz5aCHGX7ltTCBAPVf14rYJOYhi6pVVtbXE=";
 
-diff --git a/pkgs/by-name/ne/nest-cli/package.nix b/pkgs/by-name/ne/nest-cli/package.nix
-index c9d422781827..99a3f53c6dc8 100644
---- a/pkgs/by-name/ne/nest-cli/package.nix
-+++ b/pkgs/by-name/ne/nest-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "nest-cli";
--  version = "10.4.5";
-+  version = "10.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "nestjs";
-     repo = pname;
-     rev = version;
--    hash = "sha256-F/Oi7ra+UE4YKXHZalH5qFk4coaGfHRpWaxamYunRuw=";
-+    hash = "sha256-DVLmB4WE+8p2i2l2aq7u/YefeEykKd3B7ekaq5vKUjI=";
-   };
- 
--  npmDepsHash = "sha256-6yh8TKfq3fuq4QcnA4uM49/G0Kp1sccRyTcV5s9dVck=";
-+  npmDepsHash = "sha256-bgnbf2YyjndJQ4jX08gW6htGPLV+znARuaJBuh8Kwa8=";
- 
-   env = {
-     npm_config_build_from_source = true;
+That looks suspicious but seems like ~~`dependabot` changed the source tag without adjusting the version~~ `tuic` didn't update the version:
+https://github.com/Watfaq/clash-rs/pull/645#issuecomment-2464653792

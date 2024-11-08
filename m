@@ -1,31 +1,19 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: twig-language-server
-Date: Fri, 08 Nov 2024 13:48:04 +0000
-Message-ID: <354492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-chip-core: fix native dependencies
+Date: Fri, 08 Nov 2024 13:49:01 +0000
+Message-ID: <354491.r2423860414@nixpkgs.nixlore.dev>
+In-Reply-To: <354491@nixpkgs.nixlore.dev>
+References: <354491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354492
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354491#pullrequestreview-2423860414
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Language server for Twig templates. 
+Approved.
 
-**Metadata**
+Quick fix, thank you for looking into it!
 
-* homepage URL: https://github.com/kaermorchen/twig-language-server
-* source URL: https://github.com/kaermorchen/twig-language-server
-* license: none
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354492
+Reviewed-by: leonm1 <leonm1@users.noreply.github.com>

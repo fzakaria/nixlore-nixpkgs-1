@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "cottand" <cottand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.binwalk-full: 2.4.2 -> 2.4.3
-Date: Fri, 08 Nov 2024 19:31:41 +0000
-Message-ID: <354365.closed.1731094301@nixpkgs.nixlore.dev>
-In-Reply-To: <354365@nixpkgs.nixlore.dev>
-References: <354365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.0 -> 1.9.2
+Date: Fri, 08 Nov 2024 19:32:15 +0000
+Message-ID: <354300.r2424755368@nixpkgs.nixlore.dev>
+In-Reply-To: <354300@nixpkgs.nixlore.dev>
+References: <354300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354365
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354300#pullrequestreview-2424755368
+X-GitHub-Login: cottand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: cottand <cottand@users.noreply.github.com>

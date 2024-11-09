@@ -1,19 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus: add mqtt-exporter
-Date: Thu, 07 Nov 2024 14:00:25 +0000
-Message-ID: <289395.r2421065812@nixpkgs.nixlore.dev>
-In-Reply-To: <289395@nixpkgs.nixlore.dev>
-References: <289395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpcwebproxy: init at 0.15.0
+Date: Sat, 09 Nov 2024 14:06:41 +0000
+Message-ID: <289071.c2466231107@nixpkgs.nixlore.dev>
+In-Reply-To: <289071@nixpkgs.nixlore.dev>
+References: <289071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289395#pullrequestreview-2421065812
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289071#issuecomment-2466231107
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 289071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Would be good to have a prometheus maintainer review
+  1 package built:
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+- grpcwebproxy

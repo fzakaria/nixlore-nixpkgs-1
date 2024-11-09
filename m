@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karma: 0.115 -> 0.119
-Date: Sat, 02 Nov 2024 15:28:07 +0000
-Message-ID: <265185.c2453023303@nixpkgs.nixlore.dev>
-In-Reply-To: <265185@nixpkgs.nixlore.dev>
-References: <265185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.grub2_coreboot: init
+Date: Sat, 09 Nov 2024 18:27:11 +0000
+Message-ID: <265418.c2466402883@nixpkgs.nixlore.dev>
+In-Reply-To: <265418@nixpkgs.nixlore.dev>
+References: <265418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265185#issuecomment-2453023303
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265418#issuecomment-2466402883
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[0.120](https://github.com/prymitive/karma/releases/tag/v0.120) was released
+Result of `nixpkgs-review pr 265418` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- grub2_coreboot
+- grub2_coreboot.debug

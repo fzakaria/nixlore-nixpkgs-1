@@ -1,19 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg-dump-anon: use latest postgresql available
-Date: Sat, 09 Nov 2024 17:18:46 +0000
-Message-ID: <354526.c2466303698@nixpkgs.nixlore.dev>
-In-Reply-To: <354526@nixpkgs.nixlore.dev>
-References: <354526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
+Date: Sat, 09 Nov 2024 17:33:32 +0000
+Message-ID: <354543.rc1835476976@nixpkgs.nixlore.dev>
+In-Reply-To: <354543.rc1835445747@nixpkgs.nixlore.dev>
+References: <354543@nixpkgs.nixlore.dev> <354543.rc1835445747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354526#issuecomment-2466303698
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#discussion_r1835476976
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah no, my mistake, the culprit wasn't the `psql` invocation, but the `pg_dump` which makes a lot more sense given that we indeed had postgresql_16 packaged for a while with 15 being the default.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4609,8 +4609,6 @@ with pkgs;
+>  
+>    navilu-font = callPackage ../data/fonts/navilu { stdenv = stdenvNoCC; };
+>  
+> -  nerdfonts = callPackage ../data/fonts/nerdfonts { };
 
-Apologies!
+> I see. I just can't figure out what are actually scanned and recorded by search.nixos.org. Intuitively I guess putting everything in `passthru` (the current solution) not be a good idea.
 
-But in that case, we can keep it that way and add new majors early (as we've done already). Sorry for the noise :see_no_evil:
+You can also try out using `nix search . nerd-fonts` to test your changes. Basically, if you'd do something like this I think it should work:
+
+```nix
+  nerd-fonts = lib.recurseIntoAttrs (callPackage ../data/fonts/nerd-fonts { })
+```
+
+I haven't suggested in the above example to use `pkgs/by-name` because I suspect it might cause issues but perhaps I'm wrong.

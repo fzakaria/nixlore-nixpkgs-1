@@ -1,29 +1,15 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dashy-ui: init at 3.1.1-unstable-2024-07-14
-Date: Sat, 09 Nov 2024 05:17:27 +0000
-Message-ID: <349149.rc1835279634@nixpkgs.nixlore.dev>
-In-Reply-To: <349149.patch.60bc80aa5cd7@nixpkgs.nixlore.dev>
-References: <349149@nixpkgs.nixlore.dev> <349149.patch.60bc80aa5cd7@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 05:23:12 +0000
+Message-ID: <349149.r2425218832@nixpkgs.nixlore.dev>
+In-Reply-To: <349149@nixpkgs.nixlore.dev>
+References: <349149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349149#discussion_r1835279634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349149#pullrequestreview-2425218832
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  pname = "dashy-ui";
-> +  # This is like 3.1.1 but the latest working yarn.lock.
-> +  # All other changes are for docs with the exception of 768d746cbfcf365c58ad1194c5ccc74c14f3ed3a, which simply adds no-referrer meta tag
-> +  version = "0b1af9db483f80323e782e7834da2a337393e111";
-> +  src = fetchFromGitHub {
-> +    owner = "lissy93";
-> +    repo = "dashy";
-> +    rev = "${finalAttrs.version}";
-
-```suggestion
-    rev = "0b1af9db483f80323e782e7834da2a337393e111";
-```
+Looks pretty good overall. Just some description readability suggestion, take what you want there. Otherwise, recommend adding yourself as a maintainer for the module to also be made aware of changes there and to update the versioning to match our unstable format.

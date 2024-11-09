@@ -1,19 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "evilae" <evilae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/minver: bump to 2.3.17
-Date: Sat, 09 Nov 2024 11:32:20 +0000
-Message-ID: <354586.r2425296692@nixpkgs.nixlore.dev>
-In-Reply-To: <354586@nixpkgs.nixlore.dev>
-References: <354586@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Catnap
+Date: Sat, 09 Nov 2024 11:35:09 +0000
+Message-ID: <354603.c2466182158@nixpkgs.nixlore.dev>
+In-Reply-To: <354603@nixpkgs.nixlore.dev>
+References: <354603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354586#pullrequestreview-2425296692
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354603#issuecomment-2466182158
+X-GitHub-Login: evilae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I think this is the best way to express that. People using older versions can indeed eval, but shouldn't expect the cache to work. Which is one of the things people find very valuable, I think.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+A few months ago the package [microfetch](https://github.com/NotAShelf/microfetch) was added to the unstable repos, that package currently has 31 stars while the package we are talking about has 167 stars. I don't think it's too small.

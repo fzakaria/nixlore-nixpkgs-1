@@ -1,16 +1,17 @@
-From: "simon-bueler" <simon-bueler@users.noreply.github.com>
+From: "youwen5" <youwen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Fri, 08 Nov 2024 12:27:07 +0000
-Message-ID: <347222.c2464638393@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 05:10:10 +0000
+Message-ID: <347222.c2466053544@nixpkgs.nixlore.dev>
 In-Reply-To: <347222@nixpkgs.nixlore.dev>
 References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2464638393
-X-GitHub-Login: simon-bueler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2466053544
+X-GitHub-Login: youwen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update on the OOM build issue:
-I upgraded my memory to 64GB and build ran without issues (build was with zen-browser-1.0.1-a.13 version of repo) and took ~45min. So the threads to memory ratio should be around 1 thread to 2GB memory to be safe (less can work but not sure). gkrust alone consumed arount 12GB memory during build, whereas other packages maxed around 6GB and most packages stayed below 800MB.
+> I've got an aarch64-linux build working on my fork now [rbraley@fde82a2](https://github.com/rbraley/nixpkgs/commit/fde82a2472143c6a476fe7866529e2a8bf8d6786)
+
+I got this built and working on my M1 macbook pro running NixOS (linux-asahi). We should merge it into this PR.

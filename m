@@ -1,27 +1,27 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Sat, 09 Nov 2024 23:12:49 +0000
-Message-ID: <337212.rc1835543508@nixpkgs.nixlore.dev>
-In-Reply-To: <337212.rc1835543353@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev> <337212.rc1835543353@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 23:20:15 +0000
+Message-ID: <337212.rc1835545785@nixpkgs.nixlore.dev>
+In-Reply-To: <337212.patch.3d0e3156eafb@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev> <337212.patch.3d0e3156eafb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1835543508
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1835545785
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
-> @@ -0,0 +1,68 @@
+> @@ -0,0 +1,67 @@
 > [...]
-> +  };
+> +    "cmd/amazon-cloudwatch-agent-config-wizard"
+> +  ];
 > +
-> +  meta = {
-> +    description = "CloudWatch Agent enables you to collect and export host-level metrics and logs on instances running Linux or Windows server.";
-> +    homepage = "https://github.com/aws/amazon-cloudwatch-agent";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "amazon-cloudwatch-agent";
-> +    platforms = lib.platforms.unix;
+> +  # See https://github.com/aws/amazon-cloudwatch-agent/blob/v1.300048.1/Makefile#L57-L64.
+> +  #
+> +  # Needed for "amazon-cloudwatch-agent -version" to not show "Unknown".
+> +  postInstall = ''
+> +    mkdir --parents $out/bin
 
-Removed `meta.platforms`.
+is $out/bin not present in post install ?

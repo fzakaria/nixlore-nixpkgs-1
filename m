@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qualisys-cpp-sdk: init at 2024.2
-Date: Sat, 09 Nov 2024 20:56:22 +0000
-Message-ID: <354254.c2466457441@nixpkgs.nixlore.dev>
-In-Reply-To: <354254@nixpkgs.nixlore.dev>
-References: <354254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] teamspeak3: modernise
+Date: Sat, 09 Nov 2024 20:56:31 +0000
+Message-ID: <354161.c2466457479@nixpkgs.nixlore.dev>
+In-Reply-To: <354161@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354254#issuecomment-2466457441
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#issuecomment-2466457479
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2107
+I'll have to check that the desktop item is unchanged. Some start menus require a restart for new nix desktop items to become available, have you done that?

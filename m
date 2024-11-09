@@ -1,22 +1,15 @@
-From: "hxtmdev" <hxtmdev@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma6 plasmashell: task manager icons break with nixos rebuild
-Date: Fri, 08 Nov 2024 16:23:12 +0000
-Message-ID: <322023.c2465204587@nixpkgs.nixlore.dev>
-In-Reply-To: <322023@nixpkgs.nixlore.dev>
-References: <322023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
+Date: Sat, 09 Nov 2024 21:15:57 +0000
+Message-ID: <321607.c2466462167@nixpkgs.nixlore.dev>
+In-Reply-To: <321607@nixpkgs.nixlore.dev>
+References: <321607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322023#issuecomment-2465204587
-X-GitHub-Login: hxtmdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#issuecomment-2466462167
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `applications:steam.desktop`
-
-Nice!
-
-A crude one-liner to rewrite the line
-```
-sed '/^launchers=/s/file:\/\/[^,]*\/\([^,/]*\)/applications:\1/g' -i ~/.config/plasma-org.kde.plasma.desktop-appletsrc
-```
+@afh Resurrecting this PR as Swift seems to work okay now.

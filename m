@@ -1,41 +1,120 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [24.05] Build failure: python3Packages.imap-tools
-Date: Sat, 09 Nov 2024 09:25:09 +0000
-Message-ID: <354725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.magic-wormhole-transit-relay: 0.3.1 -> 0.4.0
+Date: Sat, 09 Nov 2024 09:26:34 +0000
+Message-ID: <354726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354725
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354726
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-1. build `python3Packages.imap-tools`
+https://github.com/magic-wormhole/magic-wormhole-transit-relay/compare/refs/tags/0.3.1...refs/tags/0.4.0
+https://github.com/magic-wormhole/magic-wormhole-transit-relay/blob/0.4.0/NEWS.md
 
-### Build log
+## `nixpkgs-review` result
 
-https://hydra.nixos.org/build/277429374/nixlog/1
+`tahoe-lafs` is already broken on master
 
-### Additional context
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The package does *not* fail to build on master / unstable.
+Command: `nixpkgs-review`
 
-### Notify maintainers
+---
+### `x86_64-linux`
 
-@dotlambda
+  :x: 4 packages failed to build:
 
-### Metadata
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
 
-Build done on Hydra. Linux + Darwin affected.
+  :white_check_mark: 6 packages built:
+
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole-transit-relay
+- python311Packages.magic-wormhole-transit-relay.dist
+- python311Packages.magic-wormhole.dist
+- python312Packages.magic-wormhole-transit-relay
+- python312Packages.magic-wormhole-transit-relay.dist
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354725
+GitHub: https://github.com/NixOS/nixpkgs/pull/354726
+base-commit: 54baabae77a702ce328480ba03939583d6dc6d74

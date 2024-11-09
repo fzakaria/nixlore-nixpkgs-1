@@ -1,26 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hypridle: hypridle incorrectly starts on other DEs as it is wantedBy `graphical-session.target`
-Date: Sat, 09 Nov 2024 01:21:49 +0000
-Message-ID: <347651.c2465966456@nixpkgs.nixlore.dev>
-In-Reply-To: <347651@nixpkgs.nixlore.dev>
-References: <347651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: stop depending on gnome-settings-daemon at runtime
+Date: Sat, 09 Nov 2024 10:51:52 +0000
+Message-ID: <347739.rc1835338557@nixpkgs.nixlore.dev>
+In-Reply-To: <347739.rc1795977363@nixpkgs.nixlore.dev>
+References: <347739@nixpkgs.nixlore.dev> <347739.rc1795977363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347651#issuecomment-2465966456
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#discussion_r1835338557
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hypridle needs `WAYLAND_DISPLAY`. Usually this is guaranteed by `After=graphical-session.target`, but since you want it before that, there needs to be another `After` that is still ordered after compositor's unit. It's either compositor's unit itself, or an intermediary target.
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+> @@ -36,8 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (runCommand "gnome-settings-daemon-${gnome-settings-daemon.version}-gsettings-schemas" {} ''
+> +      mkdir -p $out/share
+> +      cp -r ${gnome-settings-daemon}/share/gsettings-schemas/ $out/share/
+> +    '')
+> +  ];
+> +
+> +  mesonFlags = [
+> +    # only useful on Gnome which uses xdg-desktop-portal-gnome
 
-That was what I intended to do using `after = [ "wayland-wm@Hyprland.service" ];`. That should work, right?
-
-I should probably also make it a `Requisite=` though.
-
-> `background.slice` is canonical, `background-graphical.slice` is uwsm-specific (nested in `background.slice` because of name, dashes have special meaning), it also receives deactivation actions.
-
-I see, thanks.
-
-The systemd documentation on this is a bit ...sparse. What does it actually do in terms of cgroup settings?  
-It's unrelated to this but I've been wanting to effectively curb a background process (compilation) so that it cannot cause latency spikes for any other process but `CPUSchedulingPolicy` of `batch` or `idle` seemingly didn't help with "foreground" latency at all, only throughput.
+maybe we can just have a `-minimal` and `-full` version of this?

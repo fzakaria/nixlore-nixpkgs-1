@@ -1,47 +1,39 @@
-From: "ehedges03" <ehedges03@users.noreply.github.com>
+From: "Eli Hedges" <ehedges03@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shotcut: fix reference to ffmpeg in patch
-Date: Sat, 09 Nov 2024 21:49:02 +0000
-Message-ID: <354862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotcut: fix reference to ffmpeg in patch
+Date: Sat, 09 Nov 2024 21:49:03 +0000
+Message-ID: <354862.patch.025394c3f67c@nixpkgs.nixlore.dev>
+In-Reply-To: <354862@nixpkgs.nixlore.dev>
+References: <354862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354862/commits/025394c3f67caab255ac69ae2fe8195b0e478664
 X-GitHub-Login: ehedges03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-In the Shotcut package.nix there was patch for mlt and ffmpeg, but the ffmpeg was not passed in so when I used it the ffmpeg command would fail because `@ffmpeg@` is not a valid location. It was being read in as `~/@ffmpeg@/bin/ffmepg`, which did not work. Adding ffmpeg as an input into the patch solved this issue. I added my branch into my NixOS configuration as another overlay and had Shotcut downloaded from it and it solved the problem.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sh/shotcut/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354862
-base-commit: d4f2666ce0d93ac7959e2d18f0d40aac6622c522
+diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
+index 293f000a09ba..b19dd9422f06 100644
+--- a/pkgs/by-name/sh/shotcut/package.nix
++++ b/pkgs/by-name/sh/shotcut/package.nix
+@@ -15,6 +15,7 @@
+   cmake,
+   darwin,
+   gitUpdater,
++  ffmpeg,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shotcut";
+@@ -52,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     (substituteAll {
+-      inherit mlt;
++      inherit mlt ffmpeg;
+       src = ./fix-mlt-ffmpeg-path.patch;
+     })
+   ];

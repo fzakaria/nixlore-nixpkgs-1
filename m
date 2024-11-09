@@ -1,45 +1,143 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] texturepacker: 7.4.0 -> 7.5.0, migrate to pkgs/by-name
-Date: Sat, 09 Nov 2024 21:54:03 +0000
-Message-ID: <354865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] texturepacker: migrate to pkgs/by-name
+Date: Sat, 09 Nov 2024 21:54:04 +0000
+Message-ID: <354865.patch.e393fe8e343a@nixpkgs.nixlore.dev>
+In-Reply-To: <354865@nixpkgs.nixlore.dev>
+References: <354865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354865/commits/e393fe8e343a2424917f05dc2e357f7987d37d6e
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/texturepacker/default.nix        | 49 -------------------
+ pkgs/by-name/te/texturepacker/package.nix     | 47 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 47 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/texturepacker/default.nix
+ create mode 100644 pkgs/by-name/te/texturepacker/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354865
-base-commit: 2ad379b1c350f789a99c651b8733545838641b0d
+diff --git a/pkgs/applications/graphics/texturepacker/default.nix b/pkgs/applications/graphics/texturepacker/default.nix
+deleted file mode 100644
+index 37f07e9657a2..000000000000
+--- a/pkgs/applications/graphics/texturepacker/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, dpkg
+-, autoPatchelfHook
+-, wrapQtAppsHook
+-, qtbase
+-, qtdeclarative
+-, qtsvg
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "texturepacker";
+-  version = "7.4.0";
+-
+-  src = fetchurl {
+-    url = "https://www.codeandweb.com/download/texturepacker/${finalAttrs.version}/TexturePacker-${finalAttrs.version}.deb";
+-    hash = "sha256-v+azjIIscmp72WB3gki0CKb+z+FYsuJxIx9jvdfs+qM=";
+-  };
+-
+-  nativeBuildInputs = [
+-    dpkg
+-    autoPatchelfHook
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    qtdeclarative
+-    qtsvg
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin $out/lib
+-    cp usr/lib/texturepacker/{libGrantlee_Templates.so.5,libHQX.so.1.0.0,libPVRTexLib.so} $out/lib
+-    cp usr/lib/texturepacker/TexturePacker $out/bin
+-    cp -r usr/share $out
+-  '';
+-
+-  meta = {
+-    changelog = "https://www.codeandweb.com/texturepacker/download";
+-    description = "Sprite sheet creator and game graphics optimizer";
+-    homepage = "https://www.codeandweb.com/texturepacker";
+-    license = lib.licenses.unfree;
+-    mainProgram = "TexturePacker";
+-    maintainers = with lib.maintainers; [ tomasajt ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-})
+diff --git a/pkgs/by-name/te/texturepacker/package.nix b/pkgs/by-name/te/texturepacker/package.nix
+new file mode 100644
+index 000000000000..902f9e5f27e6
+--- /dev/null
++++ b/pkgs/by-name/te/texturepacker/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  dpkg,
++  autoPatchelfHook,
++  qt6,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "texturepacker";
++  version = "7.4.0";
++
++  src = fetchurl {
++    url = "https://www.codeandweb.com/download/texturepacker/${finalAttrs.version}/TexturePacker-${finalAttrs.version}.deb";
++    hash = "sha256-v+azjIIscmp72WB3gki0CKb+z+FYsuJxIx9jvdfs+qM=";
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtsvg
++  ];
++
++  installPhase = ''
++    mkdir -p $out/bin $out/lib
++    cp usr/lib/texturepacker/{libGrantlee_Templates.so.5,libHQX.so.1.0.0,libPVRTexLib.so} $out/lib
++    cp usr/lib/texturepacker/TexturePacker $out/bin
++    cp -r usr/share $out
++  '';
++
++  meta = {
++    changelog = "https://www.codeandweb.com/texturepacker/download";
++    description = "Sprite sheet creator and game graphics optimizer";
++    homepage = "https://www.codeandweb.com/texturepacker";
++    license = lib.licenses.unfree;
++    mainProgram = "TexturePacker";
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3226511390c..36db12d410fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16105,8 +16105,6 @@ with pkgs;
+ 
+   terminaltexteffects = with python3Packages; toPythonApplication terminaltexteffects ;
+ 
+-  texturepacker = qt6.callPackage ../applications/graphics/texturepacker { };
+-
+   inherit (callPackage ../applications/graphics/tesseract {
+     inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
+   })

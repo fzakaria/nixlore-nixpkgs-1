@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
-Date: Sat, 09 Nov 2024 20:50:20 +0000
-Message-ID: <354063.r2425582536@nixpkgs.nixlore.dev>
-In-Reply-To: <354063@nixpkgs.nixlore.dev>
-References: <354063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbao: init at 2.0.3
+Date: Sat, 09 Nov 2024 20:51:50 +0000
+Message-ID: <354366.c2466456061@nixpkgs.nixlore.dev>
+In-Reply-To: <354366@nixpkgs.nixlore.dev>
+References: <354366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#pullrequestreview-2425582536
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366#issuecomment-2466456061
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+@cipherboy Can I please get you to review this PR?

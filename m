@@ -1,39 +1,24 @@
-From: "bpatel347" <bpatel347@gatech.edu>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.neoconf-nvim: add dependencies
-Date: Sat, 09 Nov 2024 03:24:42 +0000
-Message-ID: <354673.patch.c4f452f621f6@nixpkgs.nixlore.dev>
-In-Reply-To: <354673@nixpkgs.nixlore.dev>
-References: <354673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [python-updates] Recurse into python313Packages
+Date: Sat, 09 Nov 2024 03:31:05 +0000
+Message-ID: <354627.c2466017930@nixpkgs.nixlore.dev>
+In-Reply-To: <354627@nixpkgs.nixlore.dev>
+References: <354627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354673/commits/c4f452f621f67accb4f96db70414499efcc243e7
-X-GitHub-Login: bkp5190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627#issuecomment-2466017930
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add smoke test for neoconf-nvim
+Regarding numpy2, when will we update it? Since python313 package set adopts numpy2 by default, I think it would be a good idea to bump it here to avoid confusion.
 
-Co-authored-by: Perchun Pak <github@perchun.it>
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+I have a few fixes and here is my local hydra evaluation as of about a week ago.
+I'm a little concerned about jax, but the rest looks good.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 2c677d1c250b..0c6a0c1091df 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1532,6 +1532,13 @@ in
-     dependencies = with self; [ ultisnips ];
-   };
- 
-+  neoconf-nvim = super.neoconf-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-lspconfig ];
-+
-+    doInstallCheck = true;
-+    nvimRequireCheck = "neoconf";
-+  };
-+
-   neogit = super.neogit.overrideAttrs {
-     dependencies = with self; [ plenary-nvim ];
-     nvimRequireCheck = "neogit";
+Diff:
+https://github.com/NixOS/nixpkgs/compare/master...natsukium:nixpkgs:numpy2
+
+Hydra evaluation report:
+https://gist.github.com/natsukium/e4362b577d41ac8f8b7962446c0c4c44

@@ -1,45 +1,187 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trimage: migrate to pkgs/by-name
-Date: Sat, 09 Nov 2024 21:52:25 +0000
-Message-ID: <354864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trimage: migrate to pkgs/by-name
+Date: Sat, 09 Nov 2024 21:52:26 +0000
+Message-ID: <354864.patch.77cbf2a1b176@nixpkgs.nixlore.dev>
+In-Reply-To: <354864@nixpkgs.nixlore.dev>
+References: <354864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354864/commits/77cbf2a1b176be674f1d12ce1b1eb01f33ca102e
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/graphics/trimage/default.nix | 69 ------------------
+ pkgs/by-name/tr/trimage/package.nix           | 71 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 71 insertions(+), 71 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/trimage/default.nix
+ create mode 100644 pkgs/by-name/tr/trimage/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354864
-base-commit: 2ad379b1c350f789a99c651b8733545838641b0d
+diff --git a/pkgs/applications/graphics/trimage/default.nix b/pkgs/applications/graphics/trimage/default.nix
+deleted file mode 100644
+index 6f38e22de14f..000000000000
+--- a/pkgs/applications/graphics/trimage/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-
+-, python3
+-, installShellFiles
+-, makeWrapper
+-, wrapQtAppsHook
+-
+-, advancecomp
+-, jpegoptim
+-, optipng
+-, pngcrush
+-}:
+-
+-let
+-  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5 ]);
+-  binPath = lib.makeBinPath [
+-    advancecomp
+-    jpegoptim
+-    optipng
+-    pngcrush
+-  ];
+-in
+-stdenv.mkDerivation {
+-  pname = "trimage";
+-  version = "1.0.7-dev";
+-
+-  src = fetchFromGitHub {
+-    owner = "Kilian";
+-    repo = "Trimage";
+-    rev = "ad74684272a31eee6af289cc59fd90fd962d2806";
+-    hash = "sha256-jdcGGTqr3f3Xnp6thYmASQYiZh9nagLUTmlFnJ5Hqmc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-    makeWrapper
+-    wrapQtAppsHook
+-  ];
+-
+-  dontWrapQtApps = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir $out
+-    cp -R trimage $out
+-
+-    installManPage doc/trimage.1
+-    install -Dm444 desktop/trimage.desktop -t $out/share/applications
+-    install -Dm444 desktop/trimage.svg -t $out/share/icons/hicolor/scalable/apps
+-
+-    makeWrapper ${pythonEnv}/bin/python $out/bin/trimage \
+-          --add-flags "$out/trimage/trimage.py" \
+-          --prefix PATH : ${binPath} \
+-          "''${qtWrapperArgs[@]}"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Cross-platform tool for optimizing PNG and JPG files";
+-    homepage = "https://github.com/Kilian/Trimage";
+-    license = lib.licenses.mit;
+-    mainProgram = "trimage";
+-    maintainers = with lib.maintainers; [ tomasajt ];
+-  };
+-}
+diff --git a/pkgs/by-name/tr/trimage/package.nix b/pkgs/by-name/tr/trimage/package.nix
+new file mode 100644
+index 000000000000..594930775a1c
+--- /dev/null
++++ b/pkgs/by-name/tr/trimage/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  python3,
++  installShellFiles,
++  makeWrapper,
++  qt5,
++
++  advancecomp,
++  jpegoptim,
++  optipng,
++  pngcrush,
++}:
++
++let
++  pythonEnv = python3.withPackages (ps: with ps; [ pyqt5 ]);
++
++  binPath = lib.makeBinPath [
++    advancecomp
++    jpegoptim
++    optipng
++    pngcrush
++  ];
++in
++stdenv.mkDerivation {
++  pname = "trimage";
++  version = "1.0.7-dev";
++
++  src = fetchFromGitHub {
++    owner = "Kilian";
++    repo = "Trimage";
++    rev = "ad74684272a31eee6af289cc59fd90fd962d2806";
++    hash = "sha256-jdcGGTqr3f3Xnp6thYmASQYiZh9nagLUTmlFnJ5Hqmc=";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++    qt5.wrapQtAppsHook
++  ];
++
++  dontWrapQtApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp -R trimage $out
++
++    installManPage doc/trimage.1
++    install -Dm444 desktop/trimage.desktop -t $out/share/applications
++    install -Dm444 desktop/trimage.svg -t $out/share/icons/hicolor/scalable/apps
++
++    makeWrapper ${pythonEnv}/bin/python $out/bin/trimage \
++          --add-flags "$out/trimage/trimage.py" \
++          --prefix PATH : ${binPath} \
++          "''${qtWrapperArgs[@]}"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Cross-platform tool for optimizing PNG and JPG files";
++    homepage = "https://github.com/Kilian/Trimage";
++    license = lib.licenses.mit;
++    mainProgram = "trimage";
++    maintainers = with lib.maintainers; [ tomasajt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b3226511390c..0d0f20c92215 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1143,8 +1143,6 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreAudio CoreGraphics Foundation IOKit MediaPlayer Security;
+   };
+ 
+-  trimage = callPackage ../applications/graphics/trimage { inherit (qt5) wrapQtAppsHook; };
+-
+   ufolint = with python3Packages; toPythonApplication ufolint;
+ 
+   valeronoi = qt6Packages.callPackage ../tools/misc/valeronoi { };

@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik-certs-dumper: 2.8.3 -> 2.9.1
-Date: Sat, 09 Nov 2024 09:33:59 +0000
-Message-ID: <354730.patch.251b27056647@nixpkgs.nixlore.dev>
-In-Reply-To: <354730@nixpkgs.nixlore.dev>
-References: <354730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neoconf-nvim: add dependencies
+Date: Sat, 09 Nov 2024 09:37:17 +0000
+Message-ID: <354673.rc1835328241@nixpkgs.nixlore.dev>
+In-Reply-To: <354673.patch.c4f452f621f6@nixpkgs.nixlore.dev>
+References: <354673@nixpkgs.nixlore.dev> <354673.patch.c4f452f621f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354730/commits/251b27056647476213257789c5477088b1030e99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354673#discussion_r1835328241
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/traefik-certs-dumper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -1532,6 +1532,10 @@ in
+>      dependencies = with self; [ ultisnips ];
+>    };
+>  
+> +  neoconf-nvim = super.neoconf-nvim.overrideAttrs {
+> +    dependencies = with self; [ nvim-lspconfig ];
 
-diff --git a/pkgs/tools/misc/traefik-certs-dumper/default.nix b/pkgs/tools/misc/traefik-certs-dumper/default.nix
-index 60cc47969afa..0fc066d04001 100644
---- a/pkgs/tools/misc/traefik-certs-dumper/default.nix
-+++ b/pkgs/tools/misc/traefik-certs-dumper/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "traefik-certs-dumper";
--  version = "2.8.3";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "ldez";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dSVtowebmDA0X/PtLKktvb1+FhQ+evMoxFBXIXqZujw=";
-+    sha256 = "sha256-ezZ1/hx3BpCPXTo6d+EUAjYgkPLJ6SPweWYihuvr+zo=";
-   };
- 
--  vendorHash = "sha256-a23kTtjIaMYs3+S9rYZ6ttyCyyK6Wm2wUZQw+In/hG4=";
-+  vendorHash = "sha256-/JZvxPR2Faf/cgV+cMCSlrjTuvQw3TNjXRbQeB2nxNQ=";
-   excludedPackages = "integrationtest";
- 
-   meta = with lib; {
+It's a good practice to also add a smoke test
+
+```suggestion
+    dependencies = with self; [ nvim-lspconfig ];
+
+    doInstallCheck = true;
+    nvimRequireCheck = "neoconf";
+```

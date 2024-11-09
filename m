@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mitogen: 0.3.16 -> 0.3.18
-Date: Sat, 09 Nov 2024 09:12:04 +0000
-Message-ID: <354717.c2466139831@nixpkgs.nixlore.dev>
-In-Reply-To: <354717@nixpkgs.nixlore.dev>
-References: <354717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 2.9.9 -> 3.0.0
+Date: Sat, 09 Nov 2024 09:18:08 +0000
+Message-ID: <354719.c2466141477@nixpkgs.nixlore.dev>
+In-Reply-To: <354719@nixpkgs.nixlore.dev>
+References: <354719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354717#issuecomment-2466139831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354719#issuecomment-2466141477
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 354717`
+Command: `nixpkgs-review pr 354719`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python311Packages.mitogen
-- python311Packages.mitogen.dist
-- python312Packages.mitogen
-- python312Packages.mitogen.dist
+- python311Packages.cyclopts
+- python311Packages.cyclopts.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist

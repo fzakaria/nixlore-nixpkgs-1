@@ -1,141 +1,65 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/34] darker: init at 2.1.1
-Date: Sat, 09 Nov 2024 20:02:22 +0000
-Message-ID: <354836.patch.2937b046dd1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/34] codespell: Make python module in python3Packages
+Date: Sat, 09 Nov 2024 20:02:23 +0000
+Message-ID: <354836.patch.3d73d00cc9a8@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/2937b046dd1a44d02bdfa3d5c5b9ad3bf4e14187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/3d73d00cc9a84ead26fc2a649bee8aa23194d3fc
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/darker/package.nix            |  1 +
- .../python-modules/darker/default.nix         | 93 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/da/darker/package.nix
- create mode 100644 pkgs/development/python-modules/darker/default.nix
+ pkgs/by-name/co/codespell/package.nix | 8 ++++----
+ pkgs/top-level/python-packages.nix    | 4 ++++
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/da/darker/package.nix b/pkgs/by-name/da/darker/package.nix
-new file mode 100644
-index 000000000000..ba3148357026
---- /dev/null
-+++ b/pkgs/by-name/da/darker/package.nix
-@@ -0,0 +1 @@
-+{ python3Packages }: python3Packages.toPythonApplication python3Packages.darker
-diff --git a/pkgs/development/python-modules/darker/default.nix b/pkgs/development/python-modules/darker/default.nix
-new file mode 100644
-index 000000000000..325bb344ddb1
---- /dev/null
-+++ b/pkgs/development/python-modules/darker/default.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch2,
-+  setuptools,
-+  black,
-+  darkgraylib,
-+  graylint,
-+  toml,
-+  typing-extensions,
-+  flynt,
-+  isort,
-+  pygments,
-+  pytestCheckHook,
-+  pytest-kwparametrize,
-+  pip-requirements-parser,
-+  regex,
-+  gitMinimal,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "darker";
-+  version = "2.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "akaihola";
-+    repo = "darker";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-uh9PUuEO9XpDcbSwhCz6evAP6KUfgU2j3JH8aW8rHek=";
-+  };
-+
-+  patches = [
-+    (fetchpatch2 {
-+      name = "darkgraylib-2.0.0-fix.patch";
-+      url = "https://github.com/akaihola/darker/commit/cc96c66cab8e7887f462d274784e1126feb02a99.patch?full_index=1";
-+      hash = "sha256-EIupMBohSPgFFQNyt7o0enOpyhkWHlXTEPpCvCyLOwA=";
-+    })
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "darkgraylib"
-+    "graylint"
-+  ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    black
-+    darkgraylib
-+    graylint
-+    toml
-+    typing-extensions
-+  ];
-+
-+  optional-dependencies = {
-+    flynt = [ flynt ];
-+    isort = [ isort ];
-+    color = [ pygments ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-kwparametrize
-+    regex
-+    pip-requirements-parser
-+    flynt
-+    isort
-+    pygments
-+    gitMinimal
-+  ];
-+
-+  disabledTests = [
-+    # Always fails because it doesn't account for nix-injected shell variables
-+    "test_git_exists_in_revision_git_call"
-+    # argparse.ArgumentError: the following arguments are required: PATH
-+    "test_main_stdin_filename"
-+  ];
-+
-+  pythonImportsCheck = [ "darker" ];
-+
-+  meta = {
-+    changelog = "https://github.com/akaihola/darker/releases/tag/v${version}";
-+    description = "Apply Black formatting only in regions changed since last commit";
-+    homepage = "https://github.com/akaihola/darker";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ pyrox0 ];
-+    mainProgram = "darker";
-+  };
-+}
+diff --git a/pkgs/by-name/co/codespell/package.nix b/pkgs/by-name/co/codespell/package.nix
+index d46e98116855..64bc8f741feb 100644
+--- a/pkgs/by-name/co/codespell/package.nix
++++ b/pkgs/by-name/co/codespell/package.nix
+@@ -2,10 +2,10 @@
+   lib,
+   fetchFromGitHub,
+   aspellDicts,
+-  python3,
++  python3Packages,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "codespell";
+   version = "2.3.0";
+   format = "pyproject";
+@@ -17,11 +17,11 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "sha256-X3Pueu0E7Q57sbKSXqCZki4/PUb1WyWk/Zmj+lhVTM8=";
+   };
+ 
+-  nativeBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with python3Packages; [
+     setuptools-scm
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     aspell-python
+     chardet
+     pytestCheckHook
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 16946c9d86e6..1503e3ff24a0 100644
+index 1503e3ff24a0..cd299e6d1e9a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2910,6 +2910,8 @@ self: super: with self; {
+@@ -2500,6 +2500,10 @@ self: super: with self; {
  
-   darkdetect = callPackage ../development/python-modules/darkdetect { };
+   codepy = callPackage ../development/python-modules/codepy { };
  
-+  darker = callPackage ../development/python-modules/darker { };
++  codespell = toPythonModule (pkgs.codespell.override {
++    python3Packages = self;
++  });
 +
-   darkgraylib = callPackage ../development/python-modules/darkgraylib { };
+   cogapp = callPackage ../development/python-modules/cogapp { };
  
-   dasbus = callPackage ../development/python-modules/dasbus { };
+   coinmetrics-api-client = callPackage ../development/python-modules/coinmetrics-api-client { };

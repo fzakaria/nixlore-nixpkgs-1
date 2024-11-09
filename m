@@ -1,48 +1,51 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] python3Packages.pytest-kwparametrize: init at 0.0.3
-Date: Sat, 09 Nov 2024 20:02:19 +0000
-Message-ID: <354836.patch.0a3bf46af331@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] python3Packages.darkgraylib: init at 2.0.1
+Date: Sat, 09 Nov 2024 20:02:20 +0000
+Message-ID: <354836.patch.6db69ed7a198@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/0a3bf46af3314a073727bd2eca9bb02eaa19aa80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/6db69ed7a1982f405218dd554eaac560efe5d17a
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-kwparametrize/default.nix          | 43 +++++++++++++++++++
+ .../python-modules/darkgraylib/default.nix    | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-kwparametrize/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/darkgraylib/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-kwparametrize/default.nix b/pkgs/development/python-modules/pytest-kwparametrize/default.nix
+diff --git a/pkgs/development/python-modules/darkgraylib/default.nix b/pkgs/development/python-modules/darkgraylib/default.nix
 new file mode 100644
-index 000000000000..204c8b3452e3
+index 000000000000..b61e1ccc383d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-kwparametrize/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/darkgraylib/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pytest,
++  toml,
++  pygments,
 +  pytestCheckHook,
++  pytest-kwparametrize,
++  gitMinimal,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-kwparametrize";
-+  version = "0.0.3";
++  pname = "darkgraylib";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "akaihola";
-+    repo = "pytest-kwparametrize";
++    repo = "darkgraylib";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-khTe4Qi5e8yIDBwVl+rsME3IE3ig+cDzM5ZN8hX0SUE=";
++    hash = "sha256-095k+ExvOMfGQdoVEI4EnAvFWzw81wYsBO9ATYH/V8E=";
 +  };
 +
 +  build-system = [
@@ -50,33 +53,45 @@ index 000000000000..204c8b3452e3
 +  ];
 +
 +  dependencies = [
-+    pytest
++    toml
 +  ];
++
++  optional-dependencies = {
++    color = [ pygments ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-kwparametrize
++    gitMinimal
++  ] ++ optional-dependencies.color;
++
++  disabledTestPaths = [
++    "src/darkgraylib/*.py"
++    "src/darkgraylib/highlighting/*.py"
++    "src/darkgraylib/testtools/*.py"
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_kwparametrize" ];
++  pythonImportsCheck = [ "darkgraylib" ];
 +
 +  meta = {
-+    changelog = "https://github.com/akaihola/pytest-kwparametrize/releases/tag/v${version}";
-+    description = "Alternate syntax for @pytest.mark.parametrize with test cases as dictionaries and default value fallbacks";
-+    homepage = "https://github.com/akaihola/pytest-kwparametrize";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/akaihola/darkgraylib/releases/tag/v${version}";
++    description = "Common supporting code for Darker and Graylint";
++    homepage = "https://github.com/akaihola/darkgraylib";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c211de563e0a..e20af97b1d01 100644
+index e20af97b1d01..84ed0e5b1352 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12884,6 +12884,8 @@ self: super: with self; {
+@@ -2910,6 +2910,8 @@ self: super: with self; {
  
-   pytest-jupyter = callPackage ../development/python-modules/pytest-jupyter { };
+   darkdetect = callPackage ../development/python-modules/darkdetect { };
  
-+  pytest-kwparametrize = callPackage ../development/python-modules/pytest-kwparametrize { };
++  darkgraylib = callPackage ../development/python-modules/darkgraylib { };
 +
-   pytest-lazy-fixture = callPackage ../development/python-modules/pytest-lazy-fixture { };
+   dasbus = callPackage ../development/python-modules/dasbus { };
  
-   pytest-lazy-fixtures = callPackage ../development/python-modules/pytest-lazy-fixtures { };
+   dash = callPackage ../development/python-modules/dash { };

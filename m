@@ -1,15 +1,15 @@
-From: "mhanberg" <mhanberg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vte-0.78.1 on apple silicon
-Date: Sat, 09 Nov 2024 19:21:07 +0000
-Message-ID: <354048.closed.1731180067@nixpkgs.nixlore.dev>
-In-Reply-To: <354048@nixpkgs.nixlore.dev>
-References: <354048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: Fix cross for most versions
+Date: Sat, 09 Nov 2024 19:21:20 +0000
+Message-ID: <353952.merged.1731180080@nixpkgs.nixlore.dev>
+In-Reply-To: <353952@nixpkgs.nixlore.dev>
+References: <353952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354048
-X-GitHub-Login: mhanberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353952
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 74dd18743fa453aaa0f2c8647e1f4cf092af439e.

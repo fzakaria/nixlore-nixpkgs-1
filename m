@@ -1,36 +1,29 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] slint-lsp: remove obsolete libXrandr input
-Date: Sat, 09 Nov 2024 20:49:43 +0000
-Message-ID: <354847.patch.031786067bea@nixpkgs.nixlore.dev>
-In-Reply-To: <354847@nixpkgs.nixlore.dev>
-References: <354847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
+Date: Sat, 09 Nov 2024 20:50:04 +0000
+Message-ID: <354836.rc1835522268@nixpkgs.nixlore.dev>
+In-Reply-To: <354836.patch.a0416cfd2c12@nixpkgs.nixlore.dev>
+References: <354836@nixpkgs.nixlore.dev> <354836.patch.a0416cfd2c12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354847/commits/031786067beaa2f54a5cd65377c302684de4b1ba
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835522268
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libXrandr has not been required since winit 0.30.0[1] (slint-lsp 1.7.0).
+> diff --git a/pkgs/development/python-modules/graylint/default.nix b/pkgs/development/python-modules/graylint/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  optional-dependencies = {
+> +    color = [ pygments ];
+> +  };
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-kwparametrize
+> +    pkgs.git
 
-Tested that previews still work on X11.
-
-[1]: https://github.com/rust-windowing/winit/commit/bb9b629bc34c6db8fa1ebda24a03ce0ddbc1d51e
----
- pkgs/by-name/sl/slint-lsp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sl/slint-lsp/package.nix b/pkgs/by-name/sl/slint-lsp/package.nix
-index 969457481da7..a65350cac598 100644
---- a/pkgs/by-name/sl/slint-lsp/package.nix
-+++ b/pkgs/by-name/sl/slint-lsp/package.nix
-@@ -20,7 +20,7 @@
- }:
- 
- let
--  rpathLibs = [ fontconfig libGL xorg.libxcb xorg.libX11 xorg.libXcursor xorg.libXrandr xorg.libXi ]
-+  rpathLibs = [ fontconfig libGL xorg.libxcb xorg.libX11 xorg.libXcursor xorg.libXi ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ libxkbcommon wayland ];
- in
- rustPlatform.buildRustPackage rec {
+```suggestion
+    git
+```

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-configtool propagates some packages
-Date: Sat, 09 Nov 2024 07:20:03 +0000
-Message-ID: <354026.c2466093783@nixpkgs.nixlore.dev>
-In-Reply-To: <354026@nixpkgs.nixlore.dev>
-References: <354026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: fix compilation on aarch64-linux
+Date: Sat, 09 Nov 2024 08:03:03 +0000
+Message-ID: <353983.c2466110314@nixpkgs.nixlore.dev>
+In-Reply-To: <353983@nixpkgs.nixlore.dev>
+References: <353983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354026#issuecomment-2466093783
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353983#issuecomment-2466110314
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm open to removing that hack for 25.05, but we'll need to actually investigate the impact.
+Hydra builds also affected on 24.05 now: https://hydra.nixos.org/build/277504634

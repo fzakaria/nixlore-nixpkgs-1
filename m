@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlock: init at 0-unstable-2024-09-13
-Date: Sat, 09 Nov 2024 18:47:05 +0000
-Message-ID: <347893.c2466408343@nixpkgs.nixlore.dev>
-In-Reply-To: <347893@nixpkgs.nixlore.dev>
-References: <347893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openwebrxplus: init at 1.2.70
+Date: Sat, 09 Nov 2024 19:52:32 +0000
+Message-ID: <347566.rc1835508146@nixpkgs.nixlore.dev>
+In-Reply-To: <347566.patch.84733506970a@nixpkgs.nixlore.dev>
+References: <347566@nixpkgs.nixlore.dev> <347566.patch.84733506970a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347893#issuecomment-2466408343
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347566#discussion_r1835508146
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/openwebrxplus/package.nix b/pkgs/by-name/op/openwebrxplus/package.nix
+> @@ -0,0 +1,279 @@
+> [...]
+> +
+> +    propagatedBuildInputs = [
+> +      fftwFloat
+> +      libsamplerate
+> +    ];
+> +    buildInputs = [ csdr ];
+> +
+> +    hardeningDisable = lib.optional stdenv.isAarch64 "format";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2101
+```suggestion
+    hardeningDisable = lib.optional stdenv.hostPlatform.isAarch64 "format";
+```

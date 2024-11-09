@@ -1,114 +1,82 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] python3Packages.tyro: init at 0.8.14
-Date: Sat, 09 Nov 2024 20:02:18 +0000
-Message-ID: <354836.patch.92aa7ca01481@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] python3Packages.pytest-kwparametrize: init at 0.0.3
+Date: Sat, 09 Nov 2024 20:02:19 +0000
+Message-ID: <354836.patch.0a3bf46af331@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/92aa7ca014817358c361f6a9ed536fe3c6351329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/0a3bf46af3314a073727bd2eca9bb02eaa19aa80
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tyro/default.nix           | 75 +++++++++++++++++++
+ .../pytest-kwparametrize/default.nix          | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/tyro/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-kwparametrize/default.nix
 
-diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
+diff --git a/pkgs/development/python-modules/pytest-kwparametrize/default.nix b/pkgs/development/python-modules/pytest-kwparametrize/default.nix
 new file mode 100644
-index 000000000000..8a5ef0dc4ee0
+index 000000000000..204c8b3452e3
 --- /dev/null
-+++ b/pkgs/development/python-modules/tyro/default.nix
-@@ -0,0 +1,75 @@
++++ b/pkgs/development/python-modules/pytest-kwparametrize/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  pythonOlder,
 +  fetchFromGitHub,
 +  setuptools,
-+  docstring-parser,
-+  typing-extensions,
-+  colorama,
-+  rich,
-+  shtab,
++  pytest,
 +  pytestCheckHook,
-+  pyyaml,
-+  frozendict,
-+  omegaconf,
-+  attrs,
-+  torch,
-+  numpy,
-+  pydantic,
-+  jax,
-+  flax,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tyro";
-+  version = "0.8.14";
++  pname = "pytest-kwparametrize";
++  version = "0.0.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "brentyi";
-+    repo = "tyro";
++    owner = "akaihola";
++    repo = "pytest-kwparametrize";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-ipkAgeHvKDbprRPNIC8XQtEi7TNo0rXgjs9TyM7mjPg=";
++    hash = "sha256-khTe4Qi5e8yIDBwVl+rsME3IE3ig+cDzM5ZN8hX0SUE=";
 +  };
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  pythonRelaxDeps = [ "docstring-parser" ];
-+
 +  dependencies = [
-+    docstring-parser
-+    typing-extensions
-+    colorama
-+    rich
-+    shtab
++    pytest
 +  ];
-+
-+  # torch and such are currently only supported on 3.11 and below.
-+  doCheck = pythonOlder "3.12";
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pyyaml
-+    frozendict
-+    omegaconf
-+    attrs
-+    torch
-+    numpy
-+    pydantic
-+    jax
-+    flax
 +  ];
 +
-+  pythonImportsCheck = [ "tyro" ];
++  pythonImportsCheck = [ "pytest_kwparametrize" ];
 +
 +  meta = {
-+    changelog = "https://github.com/brentyi/tyro/releases/tag/v${version}";
-+    description = "CLI interfaces & config objects, from types";
-+    homepage = "https://brentyi.github.io/tyro/";
++    changelog = "https://github.com/akaihola/pytest-kwparametrize/releases/tag/v${version}";
++    description = "Alternate syntax for @pytest.mark.parametrize with test cases as dictionaries and default value fallbacks";
++    homepage = "https://github.com/akaihola/pytest-kwparametrize";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e51891aa3c6..c211de563e0a 100644
+index c211de563e0a..e20af97b1d01 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17374,6 +17374,8 @@ self: super: with self; {
+@@ -12884,6 +12884,8 @@ self: super: with self; {
  
-   typogrify = callPackage ../development/python-modules/typogrify { };
+   pytest-jupyter = callPackage ../development/python-modules/pytest-jupyter { };
  
-+  tyro = callPackage ../development/python-modules/tyro { };
++  pytest-kwparametrize = callPackage ../development/python-modules/pytest-kwparametrize { };
 +
-   tzdata = callPackage ../development/python-modules/tzdata { };
+   pytest-lazy-fixture = callPackage ../development/python-modules/pytest-lazy-fixture { };
  
-   tzlocal = callPackage ../development/python-modules/tzlocal { };
+   pytest-lazy-fixtures = callPackage ../development/python-modules/pytest-lazy-fixtures { };

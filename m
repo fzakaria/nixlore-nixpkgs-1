@@ -1,35 +1,31 @@
-From: "detroyejr" <detroyejr@outlook.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] positron-bin: fix darwin not unpacking the .dmg
-Date: Sat, 09 Nov 2024 20:43:16 +0000
-Message-ID: <354846.patch.499926182ad1@nixpkgs.nixlore.dev>
-In-Reply-To: <354846@nixpkgs.nixlore.dev>
-References: <354846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
+Date: Sat, 09 Nov 2024 20:45:19 +0000
+Message-ID: <354836.rc1835521552@nixpkgs.nixlore.dev>
+In-Reply-To: <354836.patch.6db69ed7a198@nixpkgs.nixlore.dev>
+References: <354836@nixpkgs.nixlore.dev> <354836.patch.6db69ed7a198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354846/commits/499926182ad1803ee5168a3678f311d154f63a3c
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835521552
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/positron-bin/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/darkgraylib/default.nix b/pkgs/development/python-modules/darkgraylib/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  fetchFromGitHub,
+> +  setuptools,
+> +  toml,
+> +  pygments,
+> +  pytestCheckHook,
+> +  pytest-kwparametrize,
+> +  pkgs,
+> +}:
 
-diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index c399ba32f752..c26e54e5b3d1 100644
---- a/pkgs/by-name/po/positron-bin/package.nix
-+++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -72,11 +72,7 @@ stdenv.mkDerivation {
-     (lib.getLib systemd)
-   ];
- 
--  unpackPhase = ''
--    runHook preUnpack
--    ${lib.optionalString stdenv.hostPlatform.isLinux ''dpkg-deb --fsys-tarfile "$src" | tar -x --no-same-owner''}
--    runHook postUnpack
--  '';
-+  postUnpack = lib.optionalString stdenv.hostPlatform.isLinux ''dpkg-deb --fsys-tarfile "$src" | tar -x --no-same-owner'';
- 
-   installPhase =
-     if stdenv.hostPlatform.isDarwin then
+```suggestion
+}:
+
+```
+nitpick

@@ -1,21 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
-Date: Sat, 09 Nov 2024 22:19:25 +0000
-Message-ID: <351790.rc1835536733@nixpkgs.nixlore.dev>
-In-Reply-To: <351790.rc1835433118@nixpkgs.nixlore.dev>
-References: <351790@nixpkgs.nixlore.dev> <351790.rc1835433118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
+Date: Sat, 09 Nov 2024 23:13:41 +0000
+Message-ID: <351933.r2425601389@nixpkgs.nixlore.dev>
+In-Reply-To: <351933@nixpkgs.nixlore.dev>
+References: <351933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#discussion_r1835536733
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#pullrequestreview-2425601389
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+Approved.
 
-Yes, this must be the new SDK. I rebased your PR as soon as I heard it went live and found the issue that way.
+Lgtm. Thanks for including tests (and the Among Us Easter egg, which made my day 😆).
 
-Fontconfig already picks up system fonts (assuming makeFontsConf is still fully functional, there were some accidents there apparently!) so I figure we should avoid the breaking change for now, this close to release, even though it requires a hack (the variable tricks configure into thinking the test result is already in the cache).
-
-The ideal solution is to find an equivalent of `FONTCONFIG_FILE` for Cocoa, of course.
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

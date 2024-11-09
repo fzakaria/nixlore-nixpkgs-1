@@ -1,19 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rioxarray: 0.17.0 -> 0.18.1
-Date: Sat, 09 Nov 2024 06:40:47 +0000
-Message-ID: <354630.r2425234502@nixpkgs.nixlore.dev>
-In-Reply-To: <354630@nixpkgs.nixlore.dev>
-References: <354630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM.gettext: fixup clang compilation
+Date: Sat, 09 Nov 2024 06:44:02 +0000
+Message-ID: <354682.c2466081316@nixpkgs.nixlore.dev>
+In-Reply-To: <354682@nixpkgs.nixlore.dev>
+References: <354682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354630#pullrequestreview-2425234502
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354682#issuecomment-2466081316
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, that could be.
 
-LGTM; untested.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+In any case, that patch is required until 0.22.5, and we just merged 0.22.4.

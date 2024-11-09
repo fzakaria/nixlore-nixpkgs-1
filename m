@@ -1,15 +1,27 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Sat, 09 Nov 2024 22:48:08 +0000
-Message-ID: <337212.c2466488314@nixpkgs.nixlore.dev>
-In-Reply-To: <337212@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 23:11:07 +0000
+Message-ID: <337212.rc1835543353@nixpkgs.nixlore.dev>
+In-Reply-To: <337212.patch.3d0e3156eafb@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev> <337212.patch.3d0e3156eafb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#issuecomment-2466488314
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1835543353
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still no bites. Need to rebase anyways to fix a merge conflict with the release notes. Will bump the version as well.
+> diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "CloudWatch Agent enables you to collect and export host-level metrics and logs on instances running Linux or Windows server.";
+> +    homepage = "https://github.com/aws/amazon-cloudwatch-agent";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "amazon-cloudwatch-agent";
+> +    platforms = lib.platforms.unix;
+
+`buildGoModule` doesn't support all platforms in `lib.platform.unix`, `meta.platforms` can be omitted in which case it will default to platforms supported by go

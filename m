@@ -1,27 +1,15 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
-Date: Sat, 09 Nov 2024 10:00:13 +0000
-Message-ID: <324183.rc1835331499@nixpkgs.nixlore.dev>
-In-Reply-To: <324183.rc1784866932@nixpkgs.nixlore.dev>
-References: <324183@nixpkgs.nixlore.dev> <324183.rc1784866932@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 19:03:40 +0000
+Message-ID: <324183.c2466412886@nixpkgs.nixlore.dev>
+In-Reply-To: <324183@nixpkgs.nixlore.dev>
+References: <324183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#discussion_r1835331499
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#issuecomment-2466412886
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/share/avdump3 $out/bin
-> +    mv * $out/share/avdump3
-> +    cat > $out/bin/avdump3 <<EOF
-> +    #!/bin/sh
-
-I implemented my above suggestion.
+Testing the program seems to make my terminal cursor pointer disappear (the blinking '|' line). I don't know if that's an upstream issue or not, just figured I'd drop that here as an fyi.

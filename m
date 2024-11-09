@@ -1,78 +1,120 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] python3Packages.base32-crockford: init at 0.3.0
-Date: Sat, 09 Nov 2024 20:02:31 +0000
-Message-ID: <354836.patch.f1fc037786f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] python3Packages.abx-pkg: init at 0.6.0
+Date: Sat, 09 Nov 2024 20:02:32 +0000
+Message-ID: <354836.patch.05f4cc8c6bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/f1fc037786f0b2649e01225d0437372dd082fe5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/05f4cc8c6bcf8cf7fe58f348c420c38ea78e201b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../base32-crockford/default.nix              | 39 +++++++++++++++++++
+ .../python-modules/abx-pkg/default.nix        | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/base32-crockford/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/abx-pkg/default.nix
 
-diff --git a/pkgs/development/python-modules/base32-crockford/default.nix b/pkgs/development/python-modules/base32-crockford/default.nix
+diff --git a/pkgs/development/python-modules/abx-pkg/default.nix b/pkgs/development/python-modules/abx-pkg/default.nix
 new file mode 100644
-index 000000000000..eacc0039938f
+index 000000000000..ebba2e50dd81
 --- /dev/null
-+++ b/pkgs/development/python-modules/base32-crockford/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/abx-pkg/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  hatchling,
++  pip,
++  typing-extensions,
++  platformdirs,
++  pydantic,
++  pydantic-core,
++  pyinfra,
++  ansible,
++  ansible-core,
++  ansible-runner,
 +  pytestCheckHook,
++  django,
++  django-stubs,
++  django-admin-data-views,
++  django-pydantic-field,
++  django-jsonform,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "base32-crockford";
-+  version = "0.3.0";
++  pname = "abx-pkg";
++  version = "0.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "jbittel";
-+    repo = "base32-crockford";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Msy5xHG0mIm8CEEvUVOmczAndjpyp9ZakHrqc9LxKAs=";
++    owner = "ArchiveBox";
++    repo = "abx-pkg";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-CBHNDXhoiwLRLUJzavV7A3eG5/qfAta1x/b27IyoFIQ=";
 +  };
 +
++  pythonRelaxDeps = [ "pip" ];
++
 +  build-system = [
-+    setuptools
++    hatchling
 +  ];
++
++  dependencies = [
++    pip
++    typing-extensions
++    platformdirs
++    pydantic
++    pydantic-core
++  ];
++
++  optional-dependencies = {
++    pyinfra = [ pyinfra ];
++    ansible = [
++      ansible
++      ansible-core
++      ansible-runner
++    ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    django
++    django-stubs
++    django-admin-data-views
++    django-pydantic-field
++    django-jsonform
 +  ];
 +
-+  pytestFlagsArray = [ "test.py" ];
++  pytestFlagsArray = [ "tests.py" ];
 +
-+  pythonImportsCheck = [ "base32_crockford" ];
++  # Tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [ "abx_pkg" ];
 +
 +  meta = {
-+    description = "Python implementation of Douglas Crockford's base32 encoding scheme";
-+    homepage = "https://github.com/jbittel/base32-crockford";
-+    license = lib.licenses.bsd3;
++    changelog = "https://github.com/ArchiveBox/pydantic-pkgr/releases/tag/v${version}";
++    description = "Modern Python library for managing system dependencies with package managers like apt, brew, pip, npm, etc.";
++    homepage = "https://github.com/ArchiveBox/pydantic-pkgr";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c73f5f5f2e4..503e3b9f71e9 100644
+index 503e3b9f71e9..1a4794ffb424 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1494,6 +1494,8 @@ self: super: with self; {
+@@ -35,6 +35,8 @@ self: super: with self; {
  
-   base2048 = callPackage ../development/python-modules/base2048 { };
+   absl-py = callPackage ../development/python-modules/absl-py { };
  
-+  base32-crockford = callPackage ../development/python-modules/base32-crockford { };
++  abx-pkg = callPackage ../development/python-modules/abx-pkg { };
 +
-   base36 = callPackage ../development/python-modules/base36 { };
+   accessible-pygments = callPackage ../development/python-modules/accessible-pygments { };
  
-   base58 = callPackage ../development/python-modules/base58 { };
+   accelerate = callPackage ../development/python-modules/accelerate { };

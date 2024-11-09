@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeve: 0.5.0 -> 0.5.1
-Date: Fri, 01 Nov 2024 20:49:20 +0000
-Message-ID: <322990.closed.1730494160@nixpkgs.nixlore.dev>
-In-Reply-To: <322990@nixpkgs.nixlore.dev>
-References: <322990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
+Date: Sat, 09 Nov 2024 11:26:17 +0000
+Message-ID: <322957.c2466179688@nixpkgs.nixlore.dev>
+In-Reply-To: <322957@nixpkgs.nixlore.dev>
+References: <322957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322990
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#issuecomment-2466179688
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Why is this never passing the formatting check? I am trying locally with the exact same commands and see no problems
+
+You need to rebase locally first.

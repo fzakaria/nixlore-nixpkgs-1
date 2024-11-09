@@ -1,59 +1,50 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/34] python3Packages.django-pydantic-field: init at 0.3.10
-Date: Sat, 09 Nov 2024 20:02:14 +0000
-Message-ID: <354836.patch.0c92bf4d7b2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/34] python3Packages.django-jsonform: init at 2.23.1
+Date: Sat, 09 Nov 2024 20:02:15 +0000
+Message-ID: <354836.patch.316955a62654@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/0c92bf4d7b2b9b1db9c8198a838138ebe6c83750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/316955a626548f11b167c26b28e792eefa9404c4
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-pydantic-field/default.nix         | 70 +++++++++++++++++++
+ .../django-jsonform/default.nix               | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-pydantic-field/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-jsonform/default.nix
 
-diff --git a/pkgs/development/python-modules/django-pydantic-field/default.nix b/pkgs/development/python-modules/django-pydantic-field/default.nix
+diff --git a/pkgs/development/python-modules/django-jsonform/default.nix b/pkgs/development/python-modules/django-jsonform/default.nix
 new file mode 100644
-index 000000000000..a096b2806683
+index 000000000000..f1cfb1c76b73
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-pydantic-field/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/django-jsonform/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  django,
-+  pydantic,
-+  typing-extensions,
-+  uritemplate,
-+  inflection,
-+  coreapi,
-+  django-jsonform,
 +  pytestCheckHook,
 +  pytest-django,
-+  dj-database-url,
-+  djangorestframework,
-+  pyyaml,
-+  syrupy,
++  psycopg2,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-pydantic-field";
-+  version = "0.3.10";
++  pname = "django-jsonform";
++  version = "2.23.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "surenkov";
-+    repo = "django-pydantic-field";
++    owner = "bhch";
++    repo = "django-jsonform";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-ctG/cDTRGFGYyG1LJ+bOAcyzftrg40r+vCiRzCVeKD8=";
++    hash = "sha256-QWs9/i1sWvfXTFxvsI4LmTLNcOmzb6OA20HL9gH2qUs=";
 +  };
 +
 +  build-system = [
@@ -62,48 +53,38 @@ index 000000000000..a096b2806683
 +
 +  dependencies = [
 +    django
-+    pydantic
-+    typing-extensions
 +  ];
-+
-+  optional-dependencies = {
-+    openapi = [
-+      uritemplate
-+      inflection
-+    ];
-+    coreapi = [ coreapi ];
-+    jsonform = [ django-jsonform ];
-+  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-django
-+    dj-database-url
-+    djangorestframework
-+    pyyaml
-+    syrupy
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
++    psycopg2
++  ];
 +
-+  pythonImportsCheck = [ "django_pydantic_field" ];
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE="tests.django_settings"
++  '';
++
++  pythonImportsCheck = [ "django_jsonform" ];
 +
 +  meta = {
-+    changelog = "https://github.com/surenkov/django-pydantic-field/releases/tag/v${version}";
-+    description = "Add webhooks to django using signals";
-+    homepage = "https://github.com/surenkov/django-pydantic-field";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/bhch/django-jsonform/releases/tag/v${version}";
++    description = "User-friendly JSON editing form for Django admin.";
++    homepage = "https://github.com/bhch/django-jsonform";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ef534258f08..c1a3b7bf76d0 100644
+index c1a3b7bf76d0..059c08488685 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3591,6 +3591,8 @@ self: super: with self; {
+@@ -3517,6 +3517,8 @@ self: super: with self; {
  
-   django-pwa = callPackage ../development/python-modules/django-pwa { };
+   django-jquery-js = callPackage ../development/python-modules/django-jquery-js { };
  
-+  django-pydantic-field = callPackage ../development/python-modules/django-pydantic-field { };
++  django-jsonform = callPackage ../development/python-modules/django-jsonform { };
 +
-   django-q2 = callPackage ../development/python-modules/django-q2 { };
+   django-json-widget = callPackage ../development/python-modules/django-json-widget { };
  
-   django-scheduler = callPackage ../development/python-modules/django-scheduler { };
+   django-js-asset = callPackage ../development/python-modules/django-js-asset { };

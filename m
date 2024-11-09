@@ -1,24 +1,21 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch.tests: MPS tests for darwin
-Date: Sat, 09 Nov 2024 22:12:06 +0000
-Message-ID: <351782.rc1835535991@nixpkgs.nixlore.dev>
-In-Reply-To: <351782.rc1835275885@nixpkgs.nixlore.dev>
-References: <351782@nixpkgs.nixlore.dev> <351782.rc1835275885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
+Date: Sat, 09 Nov 2024 22:19:25 +0000
+Message-ID: <351790.rc1835536733@nixpkgs.nixlore.dev>
+In-Reply-To: <351790.rc1835433118@nixpkgs.nixlore.dev>
+References: <351790@nixpkgs.nixlore.dev> <351790.rc1835433118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#discussion_r1835535991
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#discussion_r1835536733
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/tests.nix b/pkgs/development/python-modules/torch/tests.nix
-> @@ -28,4 +28,7 @@ rec {
->      feature = "rocm";
->      libraries = ps: [ ps.torchWithRocm ];
->    };
-> +  tester-darwin = callPackage ./mk-darwin-check.nix {
-> +    libraries = ps: [ ps.torch ];
-> +  };
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
 
-Can we somehow also add this as part of the tests for the package?
+Yes, this must be the new SDK. I rebased your PR as soon as I heard it went live and found the issue that way.
+
+Fontconfig already picks up system fonts (assuming makeFontsConf is still fully functional, there were some accidents there apparently!) so I figure we should avoid the breaking change for now, this close to release, even though it requires a hack (the variable tricks configure into thinking the test result is already in the cache).
+
+The ideal solution is to find an equivalent of `FONTCONFIG_FILE` for Cocoa, of course.

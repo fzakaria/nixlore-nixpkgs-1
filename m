@@ -1,42 +1,59 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] mihomo-party: 1.5.7 -> 1.5.8
-Date: Sat, 09 Nov 2024 21:28:08 +0000
-Message-ID: <354854.patch.88a75ac388de@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] mihomo-party: 1.5.8 -> 1.5.10
+Date: Sat, 09 Nov 2024 21:28:09 +0000
+Message-ID: <354854.patch.284f1370b8d5@nixpkgs.nixlore.dev>
 In-Reply-To: <354854@nixpkgs.nixlore.dev>
 References: <354854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354854/commits/88a75ac388de1f798508f7c1f3c5b9fa7b637fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354854/commits/284f1370b8d56aa6887cb6802863c250f82bcc83
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mihomo-party/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/mihomo-party/package.nix | 8 ++++----
+ pkgs/by-name/mi/mihomo-party/update.sh   | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/mi/mihomo-party/package.nix b/pkgs/by-name/mi/mihomo-party/package.nix
-index ca721934fa9e..04f536af2b7e 100644
+index 04f536af2b7e..322587f92a44 100644
 --- a/pkgs/by-name/mi/mihomo-party/package.nix
 +++ b/pkgs/by-name/mi/mihomo-party/package.nix
-@@ -15,7 +15,7 @@
+@@ -15,18 +15,18 @@
    libGL,
  }:
  let
--  version = "1.5.7";
-+  version = "1.5.8";
+-  version = "1.5.8";
++  version = "1.5.10";
    src =
      let
        inherit (stdenv.hostPlatform) system;
-@@ -25,8 +25,8 @@ let
+-      selectSystem = attrs: attrs.${system} or (throw "Unsupported system: ${system}");
++      selectSystem = attrs: attrs.${system};
+       suffix = selectSystem {
+         x86_64-linux = "amd64";
          aarch64-linux = "arm64";
        };
        hash = selectSystem {
--        x86_64-linux = "sha256-2qaKkBA1dav3dTKEPBfjkFO6NxngAFMoYCLl7HgTubg=";
--        aarch64-linux = "sha256-VBSx7RLMatYP0v37gec510jP4mdojOLA2To6UZ28dLY=";
-+        x86_64-linux = "sha256-zfvvyOZt8PHEkcPad4fHK6IXvn9MKiK+XkmvjZpVXuE=";
-+        aarch64-linux = "sha256-aRl6HEwWsNLg3FNha5b61kEDty65VKVTjsS7cBjDMNQ=";
+-        x86_64-linux = "sha256-zfvvyOZt8PHEkcPad4fHK6IXvn9MKiK+XkmvjZpVXuE=";
+-        aarch64-linux = "sha256-aRl6HEwWsNLg3FNha5b61kEDty65VKVTjsS7cBjDMNQ=";
++        x86_64-linux = "sha256-G3EomRE4hb6qSqFd6WctqBttWJVTpprsEq+V+1jIqEc=";
++        aarch64-linux = "sha256-coWnfTYY97Ga38+WdFMihgitg8WTvwpYdF5CUA12d5A=";
        };
      in
      fetchurl {
+diff --git a/pkgs/by-name/mi/mihomo-party/update.sh b/pkgs/by-name/mi/mihomo-party/update.sh
+index f096a7b942f2..380b997c2512 100755
+--- a/pkgs/by-name/mi/mihomo-party/update.sh
++++ b/pkgs/by-name/mi/mihomo-party/update.sh
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i bash -p bash nixVersions.latest curl coreutils jq common-updater-scripts
+ 
+-latestTag=$(curl -s ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} https://api.github.com/repos/mihomo-party-org/mihomo-party/releases/latest | jq -r ".tag_name")
++latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/mihomo-party-org/mihomo-party/releases/latest | jq -r ".tag_name")
+ latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
+ currentVersion=$(nix-instantiate --eval -E "with import ./. {}; mihomo-party.version" | tr -d '"')
+ 

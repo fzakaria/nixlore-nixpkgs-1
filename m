@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmw: 0.9.1 -> 0.9.4, canfigger: init at 0.3.0
-Date: Fri, 08 Nov 2024 12:57:00 +0000
-Message-ID: <319544.r2423736404@nixpkgs.nixlore.dev>
-In-Reply-To: <319544@nixpkgs.nixlore.dev>
-References: <319544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stack_master: init at 2.14.1
+Date: Sat, 09 Nov 2024 13:42:06 +0000
+Message-ID: <319545.c2466220866@nixpkgs.nixlore.dev>
+In-Reply-To: <319545@nixpkgs.nixlore.dev>
+References: <319545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319544#pullrequestreview-2423736404
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319545#issuecomment-2466220866
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 319545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+  1 package built:
+
+- stack_master

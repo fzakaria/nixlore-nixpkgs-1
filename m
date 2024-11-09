@@ -1,55 +1,52 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/34] python3Packages.django-signal-webhooks: init at 0.3.0
-Date: Sat, 09 Nov 2024 20:02:10 +0000
-Message-ID: <354836.patch.34fc43c99066@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/34] python3Packages.django-admin-data-views: init at 0.4.2
+Date: Sat, 09 Nov 2024 20:02:11 +0000
+Message-ID: <354836.patch.f9e7594b32d7@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/34fc43c99066c5e630d4ed68339d3e3711306671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/f9e7594b32d778c24efaa4471f1e103ef69e87e7
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-signal-webhooks/default.nix        | 68 +++++++++++++++++++
+ .../django-admin-data-views/default.nix       | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-signal-webhooks/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-admin-data-views/default.nix
 
-diff --git a/pkgs/development/python-modules/django-signal-webhooks/default.nix b/pkgs/development/python-modules/django-signal-webhooks/default.nix
+diff --git a/pkgs/development/python-modules/django-admin-data-views/default.nix b/pkgs/development/python-modules/django-admin-data-views/default.nix
 new file mode 100644
-index 000000000000..e8acce6cda4b
+index 000000000000..edec3fe9c21a
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-signal-webhooks/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/development/python-modules/django-admin-data-views/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  poetry-core,
 +  django,
-+  asgiref,
-+  httpx,
-+  cryptography,
 +  django-settings-holder,
 +  pytestCheckHook,
 +  pytest-django,
 +  freezegun,
-+  djangorestframework,
++  beautifulsoup4,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-signal-webhooks";
-+  version = "0.3.0";
++  pname = "django-admin-data-views";
++  version = "0.4.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "MrThearMan";
-+    repo = "django-signal-webhooks";
++    repo = "django-admin-data-views";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-Ag2cCKG9IayKh2bHv/bS0na/c6FgyDnQcOwUc6TWr9A=";
++    hash = "sha256-+QfIibqN6+TnEDcnMwvEePi7BpX+g7JXmczdWxEjzzE=";
 +  };
 +
 +  build-system = [
@@ -57,51 +54,37 @@ index 000000000000..e8acce6cda4b
 +  ];
 +
 +  dependencies = [
-+    asgiref
-+    cryptography
 +    django
 +    django-settings-holder
-+    httpx
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-django
 +    freezegun
-+    djangorestframework
++    beautifulsoup4
 +  ];
 +
-+  disabledTests = [
-+    # Require network access
-+    "test_webhook__single_webhook__sending_timeout"
-+    "test_webhook__multiple_webhooks__sending_timeout"
-+    "test_webhook_e2e__single_webhook__timeout"
-+    "test_webhook_e2e__single_webhook__ngrok"
-+    "test_webhook_api__exists"
-+    # TypeErorr: 'str' object is not callable
-+    "test_webhook__custom_setup"
-+  ];
-+
-+  # Cannot do pythonImportsCheck as it requires Django settings to be configured.
++  pythonImportsCheck = [ "admin_data_views" ];
 +
 +  meta = {
-+    changelog = "https://github.com/MrThearMan/django-signal-webhooks/releases/tag/v${version}";
-+    description = "Add webhooks to django using signals";
-+    homepage = "https://github.com/MrThearMan/django-signal-webhooks";
++    changelog = "https://github.com/MrThearMan/django-admin-data-views/releases/tag/v${version}";
++    description = "Add custom data views to django admin panel";
++    homepage = "https://github.com/MrThearMan/django-admin-data-views";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 604914ad8724..81653faeeebb 100644
+index 81653faeeebb..22e03024d9f8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3647,6 +3647,8 @@ self: super: with self; {
+@@ -3371,6 +3371,8 @@ self: super: with self; {
  
-   django-settings-holder = callPackage ../development/python-modules/django-settings-holder { };
+   djangocms-alias = callPackage ../development/python-modules/djangocms-alias { };
  
-+  django-signal-webhooks = callPackage ../development/python-modules/django-signal-webhooks { };
++  django-admin-data-views = callPackage ../development/python-modules/django-admin-data-views { };
 +
-   django-silk = callPackage ../development/python-modules/django-silk { };
+   django-admin-datta = callPackage ../development/python-modules/django-admin-datta { };
  
-   django-simple-captcha = callPackage ../development/python-modules/django-simple-captcha { };
+   django-admin-sortable2 = callPackage ../development/python-modules/django-admin-sortable2 { };

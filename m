@@ -1,15 +1,17 @@
-From: "steinuil" <steinuil@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal: build failure when `doCheck = false`
-Date: Mon, 28 Oct 2024 09:29:36 +0000
-Message-ID: <275863.c2441045426@nixpkgs.nixlore.dev>
-In-Reply-To: <275863@nixpkgs.nixlore.dev>
-References: <275863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-redis: init at 4.3.1
+Date: Sat, 09 Nov 2024 21:46:49 +0000
+Message-ID: <275738.r2425592454@nixpkgs.nixlore.dev>
+In-Reply-To: <275738@nixpkgs.nixlore.dev>
+References: <275738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275863#issuecomment-2441045426
-X-GitHub-Login: steinuil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275738#pullrequestreview-2425592454
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`test-portals-inhibit` also fails non-deterministically on my system; maybe we can open another bug for this?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

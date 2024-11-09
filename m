@@ -1,39 +1,19 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adolc: modernize; fix clang build
-Date: Sat, 09 Nov 2024 00:24:04 +0000
-Message-ID: <354642.c2465934843@nixpkgs.nixlore.dev>
-In-Reply-To: <354642@nixpkgs.nixlore.dev>
-References: <354642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.quarto-nvim: add dependencies
+Date: Sat, 09 Nov 2024 00:25:32 +0000
+Message-ID: <354634.c2465935901@nixpkgs.nixlore.dev>
+In-Reply-To: <354634@nixpkgs.nixlore.dev>
+References: <354634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354642#issuecomment-2465934843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354634#issuecomment-2465935901
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> [It appears that](https://github.com/nix-community/nixvim/pull/2492#discussion_r1835151759) `otter-nvim` is actually needed for the well-functioning of this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/quarto-dev/quarto-nvim/blob/8e65ef463320545b16cff318d9bb717d003efe81/lua/quarto/runner/init.lua#L4
 
-Command: `nixpkgs-review pr 354642`
-
----
-### `x86_64-linux`
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- adolc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- adolc
+Otter is required for the code runner and is also mentioned that it will try to activate it https://github.com/quarto-dev/quarto-nvim?tab=readme-ov-file#language-support

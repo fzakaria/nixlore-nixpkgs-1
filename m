@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imap-tools: 1.7.3 -> 1.7.4
-Date: Sat, 09 Nov 2024 15:53:25 +0000
-Message-ID: <354754.r2425467937@nixpkgs.nixlore.dev>
-In-Reply-To: <354754@nixpkgs.nixlore.dev>
-References: <354754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] url-parser: 2.0.5 -> 2.1.0
+Date: Sat, 09 Nov 2024 15:53:33 +0000
+Message-ID: <354752.c2466265599@nixpkgs.nixlore.dev>
+In-Reply-To: <354752@nixpkgs.nixlore.dev>
+References: <354752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354754#pullrequestreview-2425467937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354752#issuecomment-2466265599
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merge conflict, closing to allow the bot to create a correct one.

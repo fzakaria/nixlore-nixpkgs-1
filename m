@@ -1,21 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates 2024-11-05
-Date: Sat, 09 Nov 2024 23:30:27 +0000
-Message-ID: <353824.r2425604822@nixpkgs.nixlore.dev>
-In-Reply-To: <353824@nixpkgs.nixlore.dev>
-References: <353824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roboto-flex: init at 3.200
+Date: Sat, 09 Nov 2024 23:48:22 +0000
+Message-ID: <353851.c2466513362@nixpkgs.nixlore.dev>
+In-Reply-To: <353851@nixpkgs.nixlore.dev>
+References: <353851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353824#pullrequestreview-2425604822
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353851#issuecomment-2466513362
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Another package depends on roboto. You need to adjust all dependent packages' inputs for the new game.
 
-Went through the upstream commit logs, the changes look okay:
+It has nothing to do with `rec`.
 
-- Looking at <https://gitlab.gnome.org/GNOME/mutter/-/commit/11fca7df256258192aad6ea659ed6aa4fd634f3b>, we might want to cherry-pick [X11 patch](https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/264) like Fedora does
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Your rebase looks fine to me.

@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nzportable: init at 2.0.0-indev+20241012190425
-Date: Sat, 09 Nov 2024 02:40:56 +0000
-Message-ID: <312424.rc1835228995@nixpkgs.nixlore.dev>
-In-Reply-To: <312424.patch.c548504474ae@nixpkgs.nixlore.dev>
-References: <312424@nixpkgs.nixlore.dev> <312424.patch.c548504474ae@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 08:44:27 +0000
+Message-ID: <312424.rc1835318674@nixpkgs.nixlore.dev>
+In-Reply-To: <312424.rc1835228995@nixpkgs.nixlore.dev>
+References: <312424@nixpkgs.nixlore.dev> <312424.rc1835228995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312424#discussion_r1835228995
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312424#discussion_r1835318674
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  sqlite,
 > +  addOpenGLRunpath,
 
-```suggestion
-  addDriverRunpath,
-```
-see ofborg eval error.
-
-Besides this, LGTM.
+🤦🏼‍♀️ I keep forgetting that it's called something else now, maybe we should add an eval warning whenever someone uses it

@@ -1,15 +1,27 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-shell trying to execute /bin/bash in loop
-Date: Wed, 06 Nov 2024 20:53:16 +0000
-Message-ID: <326886.c2460757233@nixpkgs.nixlore.dev>
-In-Reply-To: <326886@nixpkgs.nixlore.dev>
-References: <326886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
+Date: Sat, 09 Nov 2024 19:59:04 +0000
+Message-ID: <326945.rc1835509788@nixpkgs.nixlore.dev>
+In-Reply-To: <326945.rc1789057094@nixpkgs.nixlore.dev>
+References: <326945@nixpkgs.nixlore.dev> <326945.rc1789057094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326886#issuecomment-2460757233
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#discussion_r1835509788
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello! It's been awhile... is anything missing to be able to merge that PR? Thanks 😄
+> diff --git a/pkgs/applications/misc/timew-sync-client/default.nix b/pkgs/applications/misc/timew-sync-client/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    jwcrypto
+> +    pyjwt
+> +    six
+> +    colorama
+> +  ];
+> +
+> +  # no tests
+> +  doCheck = false;
+
+It is good to document why checks are disabled.

@@ -1,17 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.gettext: fixup clang compilation
-Date: Sat, 09 Nov 2024 06:40:37 +0000
-Message-ID: <354682.c2466079948@nixpkgs.nixlore.dev>
-In-Reply-To: <354682@nixpkgs.nixlore.dev>
-References: <354682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rioxarray: 0.17.0 -> 0.18.1
+Date: Sat, 09 Nov 2024 06:40:47 +0000
+Message-ID: <354630.r2425234502@nixpkgs.nixlore.dev>
+In-Reply-To: <354630@nixpkgs.nixlore.dev>
+References: <354630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354682#issuecomment-2466079948
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354630#pullrequestreview-2425234502
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I mean, `master` has been broken for 11 hours now. I'm not against bumping the version, but waiting for staging seems a bit far.
+Approved.
 
-fair enough. tho I was under the impression it never worked for pkgsLLVM given the previous commit was supposed to fix the build.
+LGTM; untested.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ab-av1: 0.7.18 -> 0.7.19
-Date: Sat, 09 Nov 2024 04:59:53 +0000
-Message-ID: <354684.patch.78b5698555d8@nixpkgs.nixlore.dev>
-In-Reply-To: <354684@nixpkgs.nixlore.dev>
-References: <354684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 8.2 -> 8.3
+Date: Sat, 09 Nov 2024 05:06:05 +0000
+Message-ID: <354568.r2425218604@nixpkgs.nixlore.dev>
+In-Reply-To: <354568@nixpkgs.nixlore.dev>
+References: <354568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354684/commits/78b5698555d80270b790397e699083284ca48ce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354568#pullrequestreview-2425218604
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/ab-av1/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ab/ab-av1/package.nix b/pkgs/by-name/ab/ab-av1/package.nix
-index 5c2a5f8f43e6..d31a67f36409 100644
---- a/pkgs/by-name/ab/ab-av1/package.nix
-+++ b/pkgs/by-name/ab/ab-av1/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ab-av1";
--  version = "0.7.18";
-+  version = "0.7.19";
- 
-   src = fetchFromGitHub {
-     owner = "alexheretic";
-     repo = "ab-av1";
-     rev = "v${version}";
--    hash = "sha256-n8yclhjeEkkge9xHuM4ZW+7aubIiLWwxCmmGTI1bE9I=";
-+    hash = "sha256-5gDPbljvy5Kp3s+oo5LkI0rUR2zSVK2wDh4k2HrsLFc=";
-   };
- 
--  cargoHash = "sha256-Rn+y1W2Cimt5JrD2dLmvLmZshxyLO7N+oIALwGjxhvM=";
-+  cargoHash = "sha256-MIZGAlcBeQ03ScleOcM0WxgQEfjpFbRq1dK1/PjZbCQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+LGTM. Agreed that we should indeed wait for 25.05.
+
+Not checking `with` and `let` is fine I think. I skimmed through it and couldn't find stuff that could potentionally break. If there is, it's indeed a good opportunity to pin versions, like you said.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>

@@ -1,28 +1,29 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc983.haskell-language-server: unbreak
-Date: Sat, 09 Nov 2024 18:02:05 +0000
-Message-ID: <354305.c2466346124@nixpkgs.nixlore.dev>
-In-Reply-To: <354305@nixpkgs.nixlore.dev>
-References: <354305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cmsdials: 1.3.0 -> 1.4.0
+Date: Sat, 09 Nov 2024 18:08:05 +0000
+Message-ID: <354397.c2466360826@nixpkgs.nixlore.dev>
+In-Reply-To: <354397@nixpkgs.nixlore.dev>
+References: <354397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354305#issuecomment-2466346124
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354397#issuecomment-2466360826
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing the patch :+1:
+## `nixpkgs-review` result
 
-I ran the following to test locally:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```bash
-cd nixpkgs
-nix build .#haskell.packages.ghc98.haskell-language-server
-```
+Command: `nixpkgs-review pr 354397`
 
-after a long while it produced a working binary. That got me to think that this patch works.
+---
+### `aarch64-darwin`
 
-How did you test this patch / what commands do you typically run to test a PR like this? This way I'll try to test it more carefully next time.
+  :white_check_mark: 4 packages built:
 
-(Now from reading over it, I guess `ghc98` is not ghc 9.8.3 but ghc 9.8.2. But then the patch should still have failed, right?)
+- python311Packages.cmsdials
+- python311Packages.cmsdials.dist
+- python312Packages.cmsdials
+- python312Packages.cmsdials.dist

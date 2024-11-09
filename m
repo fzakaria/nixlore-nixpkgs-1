@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.66.0-55166 -> 1.67.0-55463
-Date: Sat, 09 Nov 2024 16:14:43 +0000
-Message-ID: <354594.merged.1731168883@nixpkgs.nixlore.dev>
-In-Reply-To: <354594@nixpkgs.nixlore.dev>
-References: <354594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpgme: 1.23.2 -> 1.24.0
+Date: Sat, 09 Nov 2024 16:17:32 +0000
+Message-ID: <354635.c2466272966@nixpkgs.nixlore.dev>
+In-Reply-To: <354635@nixpkgs.nixlore.dev>
+References: <354635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354594
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354635#issuecomment-2466272966
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f21b6e553f1f1dbb7e9be7640a247e2e1028a9fa.
+The question is: Is this acceptable for staging-next? Otherwise it won't land in 24.11.
+I tried only applying the second commit but ran into the same problem as https://github.com/NixOS/nixpkgs/issues/354166, even after adding `distutils` to `build-system`.
+cc @NixOS/nixos-release-managers

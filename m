@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gothaa" <gothaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteto: 3.0.0 -> 3.1.0
-Date: Sat, 09 Nov 2024 07:49:26 +0000
-Message-ID: <354702.patch.7c69e10ceb1b@nixpkgs.nixlore.dev>
-In-Reply-To: <354702@nixpkgs.nixlore.dev>
-References: <354702@nixpkgs.nixlore.dev>
+Subject: Package request: recon-ng
+Date: Sat, 09 Nov 2024 07:56:20 +0000
+Message-ID: <354703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354702/commits/7c69e10ceb1bc7df2446e4937c0380f5091178b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354703
+X-GitHub-Login: gothaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/okteto/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Open Source Intelligence gathering tool aimed at reducing the time spent harvesting information from open sources.
 
-diff --git a/pkgs/by-name/ok/okteto/package.nix b/pkgs/by-name/ok/okteto/package.nix
-index 0970b4f0f011..7bc8d6c2695b 100644
---- a/pkgs/by-name/ok/okteto/package.nix
-+++ b/pkgs/by-name/ok/okteto/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "okteto";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "okteto";
-     repo = "okteto";
-     rev = version;
--    hash = "sha256-TxZdHR6SNHrIAdrrg3X9TnWCR8bjos93d7k7eaKpvQ8=";
-+    hash = "sha256-hs09DdTIcORd+Ys8QPsemEsC6PXzm3GkB3gtgE3ARPs=";
-   };
- 
-   vendorHash = "sha256-GiA/fmLT9x3gGF066bHTBWDd1yhygeG9snwCpwhOlMM=";
+**Metadata**
+
+* source URL: https://github.com/lanmaster53/recon-ng
+* license: gpl3.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354703

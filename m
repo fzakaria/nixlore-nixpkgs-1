@@ -1,57 +1,115 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
-Date: Sat, 09 Nov 2024 12:30:51 +0000
-Message-ID: <354755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clang-tools: add support for --query-driver
+Date: Sat, 09 Nov 2024 12:30:52 +0000
+Message-ID: <354755.patch.f9c27d12ca47@nixpkgs.nixlore.dev>
+In-Reply-To: <354755@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755/commits/f9c27d12ca4774b74135c7f0a5f222d7e52f4325
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clang-tools invokes clangd through a wrapper script whose sole purpose is to extend `CPATH` and `CPLUS_INCLUDE_PATH` envs, so that clangd is later able to find built-in and stdlib headers.
-
-This script does two things wrong:
-
-1. We extend `CPATH` et al with entries from both `@clang@/nix-support/libc-cflags` and `@clang@/resource-root/include`, which is kind of a self-made problem, since clangd already has some header auto-detection logic which we (used to) circumvent (for more details, see the diff).
-
-2. We extend `CPATH` et al unconditionally, breaking the `--query-driver` option. I'm not sure what's the perfect solution here, but skipping this logic when we detect `--query-driver` should be good enough. I mean, ideally we wouldn't be playing with `CPATH` etc. whatsoever, but well.
-
-Closes https://github.com/NixOS/nixpkgs/issues/351962
-Closes https://github.com/NixOS/nixpkgs/issues/348791
-Closes https://github.com/NixOS/nixpkgs/issues/345704
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../llvm/common/clang-tools/default.nix       | 38 +++++++++----------
+ .../compilers/llvm/common/clang-tools/wrapper | 25 +++++++++---
+ 2 files changed, 36 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354755
-base-commit: e2a96da485dfb790b81eb72e5afcc42fd3ca5458
+diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+index 7ecf0c5c431d..8f07cacfe522 100644
+--- a/pkgs/development/compilers/llvm/common/clang-tools/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+@@ -11,8 +11,6 @@
+ }:
+ 
+ stdenv.mkDerivation {
+-  unwrapped = clang-unwrapped;
+-
+   pname = "clang-tools";
+   version = lib.getVersion clang-unwrapped;
+   dontUnpack = true;
+@@ -23,31 +21,29 @@ stdenv.mkDerivation {
+ 
+     mkdir -p $out/bin
+ 
+-    for tool in $unwrapped/bin/clang-*; do
+-      tool=$(basename "$tool")
++    for toolPath in ${clang-unwrapped}/bin/clangd ${clang-unwrapped}/bin/clang-*; do
++      toolName=$(basename "$toolPath")
+ 
+-      # Compilers have their own derivation, no need to include them here:
+-      if [[ $tool == "clang-cl" || $tool == "clang-cpp" ]]; then
++      # Compilers have their own derivations, no need to include them here
++      if [[ $toolName == "clang-cl" || $toolName == "clang-cpp" || $toolName =~ ^clang\-[0-9]+$ ]]; then
+         continue
+       fi
+ 
+-      # Clang's derivation produces a lot of binaries, but the tools we are
+-      # interested in follow the `clang-something` naming convention - except
+-      # for clang-$version (e.g. clang-13), which is the compiler again:
+-      if [[ ! $tool =~ ^clang\-[a-zA-Z_\-]+$ ]]; then
+-        continue
+-      fi
+-
+-      ln -s $out/bin/clangd $out/bin/$tool
++      cp $toolPath $out/bin/$toolName-unwrapped
++      substituteAll ${./wrapper} $out/bin/$toolName
++      chmod +x $out/bin/$toolName
+     done
+ 
+-    if [[ -z "$(ls -A $out/bin)" ]]; then
+-      echo "Found no binaries - maybe their location or naming convention changed?"
+-      exit 1
+-    fi
+-
+-    substituteAll ${./wrapper} $out/bin/clangd
+-    chmod +x $out/bin/clangd
++    # clangd etc. find standard header files by looking at the directory the
++    # tool is located in and appending `../lib` to the search path. Since we
++    # are copying the binaries, they expect to find `$out/lib` present right
++    # within this derivation, containing `stddef.h` and so on.
++    #
++    # Note that using `ln -s` instead of `cp` in the loop above wouldn't avoid
++    # this problem, since it's `clang-unwrapped` which separates libs into a
++    # different output in the first place - here we are merely "merging" the
++    # directories back together, as expected by the tools.
++    ln -s ${clang-unwrapped.lib}/lib $out/lib
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+index 2cb84ece693b..fa74a18b3c9f 100755
+--- a/pkgs/development/compilers/llvm/common/clang-tools/wrapper
++++ b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+@@ -18,10 +18,23 @@ buildcpath() {
+   echo $path${after:+':'}$after
+ }
+ 
+-export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+-                                               $(<@clang@/nix-support/libc-cflags)):@clang@/resource-root/include
+-export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
+-                                                                                      $(<@clang@/nix-support/libcxx-cxxflags) \
+-                                                                                      $(<@clang@/nix-support/libc-cflags)):@clang@/resource-root/include
++# When user passes `--query-driver`, avoid extending `CPATH` et al, since we
++# don't want to infect user-specified toolchain and headers with our stuff.
++extendcpath=true
+ 
+-exec -a "$0" @unwrapped@/bin/$(basename $0) "$@"
++for arg in "$@"; do
++  if [[ "${arg}" == \-\-query\-driver* ]]; then
++    extendcpath=false
++  fi
++done
++
++if [ "$extendcpath" = true ]; then
++  export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
++                                                 $(<@clang@/nix-support/libc-cflags))
++
++  export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
++                                                                                        $(<@clang@/nix-support/libcxx-cxxflags) \
++                                                                                        $(<@clang@/nix-support/libc-cflags))
++fi
++
++@out@/bin/$(basename $0)-unwrapped "$@"

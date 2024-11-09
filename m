@@ -1,19 +1,24 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "mikatammi" <mikatammi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
-Date: Sat, 09 Nov 2024 23:13:41 +0000
-Message-ID: <351933.r2425601389@nixpkgs.nixlore.dev>
-In-Reply-To: <351933@nixpkgs.nixlore.dev>
-References: <351933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch.tests: MPS tests for darwin
+Date: Sat, 09 Nov 2024 23:22:09 +0000
+Message-ID: <351782.rc1835545923@nixpkgs.nixlore.dev>
+In-Reply-To: <351782.rc1835275885@nixpkgs.nixlore.dev>
+References: <351782@nixpkgs.nixlore.dev> <351782.rc1835275885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#pullrequestreview-2425601389
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351782#discussion_r1835545923
+X-GitHub-Login: mikatammi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/torch/tests.nix b/pkgs/development/python-modules/torch/tests.nix
+> @@ -28,4 +28,7 @@ rec {
+>      feature = "rocm";
+>      libraries = ps: [ ps.torchWithRocm ];
+>    };
+> +  tester-darwin = callPackage ./mk-darwin-check.nix {
+> +    libraries = ps: [ ps.torch ];
+> +  };
 
-Lgtm. Thanks for including tests (and the Among Us Easter egg, which made my day 😆).
-
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Is this good to go in now?

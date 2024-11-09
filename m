@@ -1,21 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roboto-flex: init at 3.200
-Date: Sat, 09 Nov 2024 21:38:23 +0000
-Message-ID: <353851.c2466467617@nixpkgs.nixlore.dev>
-In-Reply-To: <353851@nixpkgs.nixlore.dev>
-References: <353851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfn-electron: init at 2.1.2
+Date: Sat, 09 Nov 2024 21:58:12 +0000
+Message-ID: <353887.c2466475383@nixpkgs.nixlore.dev>
+In-Reply-To: <353887@nixpkgs.nixlore.dev>
+References: <353887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353851#issuecomment-2466467617
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353887#issuecomment-2466475383
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A package apparently depends on roboto, please fix that. See the CI eval error.
+Result of `nixpkgs-review pr 353887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not understanding the issue reported by the CI eval error.
+  1 package built:
 
-Is it related to the use of `rec` in the derivation?
-
-Also after https://github.com/NixOS/nixpkgs/pull/354531 was merged today, I had to redo the undo and redo the changes, in order to solve merge conflicts. May it be related?
+- gfn-electron

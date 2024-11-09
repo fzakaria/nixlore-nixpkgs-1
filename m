@@ -1,47 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cmsdials: 1.3.0 -> 1.4.0
-Date: Sat, 09 Nov 2024 03:13:14 +0000
-Message-ID: <354397.r2425174065@nixpkgs.nixlore.dev>
-In-Reply-To: <354397@nixpkgs.nixlore.dev>
-References: <354397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytubefix: test failures
+Date: Sat, 09 Nov 2024 03:57:40 +0000
+Message-ID: <354126.c2466030896@nixpkgs.nixlore.dev>
+In-Reply-To: <354126@nixpkgs.nixlore.dev>
+References: <354126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354397#pullrequestreview-2425174065
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354126#issuecomment-2466030896
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> more failures
 
-LGTM.
+Yeah no. Those aren't "more" failures in a technical sense.
+The commit which introduced the new version with the failing test suite (feeaf70c4d207045565b7c375086cdf5ee25c0ca) was literally reverted (327821b9c0cf465e60a5277223a92c5579b90f69) in #354094.
 
-I ran the PyTest checks with my "client secret key", and all the tests pass.
-
-```
-Running phase: pytestCheckPhase
-Executing pytestCheckPhase
-========================= test session starts =========================
-platform linux -- Python 3.12.7, pytest-8.3.3, pluggy-1.5.0
-rootdir: /dev/shm/source
-configfile: pyproject.toml
-collected 44 items                                                    
-
-tests/integration/test_auth_client.py ...                       [  6%]
-tests/integration/test_file_index_client.py ......              [ 20%]
-tests/integration/test_h1d_client.py ......                     [ 34%]
-tests/integration/test_h2d_client.py ......                     [ 47%]
-tests/integration/test_lumisection_client.py ......             [ 61%]
-tests/integration/test_mes_client.py ......                     [ 75%]
-tests/integration/test_oms_proxy_client.py ...                  [ 81%]
-tests/integration/test_resume.py ..                             [ 86%]
-tests/integration/test_run_client.py ......                     [100%]
-
-=================== 44 passed in 695.71s (0:11:35) ====================
-Finished executing pytestCheckPhase
-pytestCheckPhase completed in 11 minutes 36 seconds
-```
-
-I also checked the source checksum manually with `nix-prefetch-github`, and the hash matches.
-
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Suffice to say I am *not* happy about me fixing things being side-stepped by someone merging their own **66 commit PR** without review as far as I can tell (in the non-breaking changes only ZHF phase of the NixOS release cycle no less), which means that I will henceforth abandon this PR.
+If anyone wants to pick it up, do me a favour and put me in a *Co-authored-by*, or even better upgrade to ≥[v8.3.2](https://github.com/JuanBindez/pytubefix/releases/tag/v8.3.2) which already has the fix merged anyways.

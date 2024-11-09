@@ -1,31 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dvcorreia" <dvcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
-Date: Sat, 09 Nov 2024 04:20:17 +0000
-Message-ID: <349714.rc1835272139@nixpkgs.nixlore.dev>
-In-Reply-To: <349714.rc1826610842@nixpkgs.nixlore.dev>
-References: <349714@nixpkgs.nixlore.dev> <349714.rc1826610842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copywrite: init at 0.19.0
+Date: Sat, 09 Nov 2024 13:25:14 +0000
+Message-ID: <349654.rc1835361885@nixpkgs.nixlore.dev>
+In-Reply-To: <349654.rc1826948084@nixpkgs.nixlore.dev>
+References: <349654@nixpkgs.nixlore.dev> <349654.rc1826948084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1835272139
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349654#discussion_r1835361885
+X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
-> @@ -1,21 +1,26 @@
+> diff --git a/pkgs/by-name/co/copywrite/package.nix b/pkgs/by-name/co/copywrite/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> -  dependencies = with pythonPackages; [ configparser pyqt6 psutil requests
-> +  dependencies = with pythonPackages; [ arrow configparser pyqt6 psutil requests
->       beautifulsoup4 keyring requests-kerberos lxml dbus-python python-dateutil pysocks ];
->  
-> +  # Use wrapQtAppsHook to wrap the app properly
-> +  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
+> +buildGoModule rec {
+> +  pname = "copywrite";
+> +  version = "0.19.0";
 > +
->    meta = with lib; {
+> +  src = fetchFromGitHub {
+> +    owner = "hashicorp";
+> +    repo = "copywrite";
+> +    rev = "6ed520a710166c6094098b786c63f212604654a4"; # matches tag release
 
-Platforms should represent what upstream supports. If it doesn't build we should mark it as a badPlatforms. The error looks like it just might need tweaking to fix. 
-
-```bash
-    >               ^^^^^^^^^^^^^^^^^
-       > NameError: name 'bdist_rpm_options' is not defined. Did you mean: 'bdist_mac_options'?
+I worked on this a bit, but wasn't able to get `leaveDotGit` to be deterministic, the hash kept changing.
+The `-X github.com/hashicorp/copywrite/cmd.commit` is not super important, is just metadata the `copywriter --version` command outputs.
+Made some changes to use the tagged revision and the commit hash is set manually.

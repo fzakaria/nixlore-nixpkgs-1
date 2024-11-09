@@ -1,87 +1,51 @@
-From: "Moraxyc" <i@qaq.li>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tsfresh: fix build on darwin
-Date: Sat, 09 Nov 2024 02:51:48 +0000
-Message-ID: <354667.patch.39769f9fc86f@nixpkgs.nixlore.dev>
-In-Reply-To: <354667@nixpkgs.nixlore.dev>
-References: <354667@nixpkgs.nixlore.dev>
+Subject: systemd-boot does not install/update if efiSysMountPoint != bootMountPoint and a XBOOTLDR partition exists
+Date: Sat, 09 Nov 2024 02:53:27 +0000
+Message-ID: <354668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354667/commits/39769f9fc86fa5901be6d60bb58223ef855e59f1
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354668
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tsfresh/default.nix        | 38 ++++++++++++-------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
-index 96403101d851..3b8b7d75c447 100644
---- a/pkgs/development/python-modules/tsfresh/default.nix
-+++ b/pkgs/development/python-modules/tsfresh/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  stdenv,
-   pythonOlder,
-   requests,
-   numpy,
-@@ -45,7 +46,7 @@ buildPythonPackage rec {
-     ./remove-pytest-coverage-flags.patch
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     requests
-     numpy
-     pandas
-@@ -71,25 +72,34 @@ buildPythonPackage rec {
-     pandas-datareader
-   ];
- 
--  disabledTests = [
--    # touches network
--    "test_relevant_extraction"
--    "test_characteristics_downloaded_robot_execution_failures"
--    "test_index"
--    "test_binary_target_is_default"
--    "test_characteristics_downloaded_robot_execution_failures"
--    "test_extraction_runs_through"
--    "test_multilabel_target_on_request"
--  ];
-+  disabledTests =
-+    [
-+      # touches network
-+      "test_relevant_extraction"
-+      "test_characteristics_downloaded_robot_execution_failures"
-+      "test_index"
-+      "test_binary_target_is_default"
-+      "test_characteristics_downloaded_robot_execution_failures"
-+      "test_extraction_runs_through"
-+      "test_multilabel_target_on_request"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # RuntimeError: Cluster failed to start: [Errno 1] Operation not permitted
-+      # may require extra privileges on darwin
-+      "test_local_dask_cluster_extraction_one_worker"
-+      "test_local_dask_cluster_extraction_two_worker"
-+      "test_dask_cluster_extraction_one_worker"
-+      "test_dask_cluster_extraction_two_workers"
-+    ];
- 
-   pythonImportsCheck = [ "tsfresh" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Automatic extraction of relevant features from time series";
-     mainProgram = "run_tsfresh";
-     homepage = "https://github.com/blue-yonder/tsfresh";
-     changelog = "https://github.com/blue-yonder/tsfresh/blob/${src.rev}/CHANGES.rst";
--    license = licenses.mit;
--    maintainers = with maintainers; [ mbalatsko ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mbalatsko ];
-   };
- }
+0. I have `efiSysMountPoint = /efi`
+1. I have an xbooldr partition, but don't have systemd-boot configured to try to use it.
+2. I had it mounted via `fileSystems`, though my understanding is that the generator would end up mounting it anyway.
+3. A cursory review of bootctl code indicates that it auto-sniffs out my xbootldr partition mounted at /boot, and presumptively uses it, (and/or particularly when efiSysMountPoint is set to something else.
+
+This results in it trying to install some loader files to `/boot`, when that is not the intent I've expressed (to some arguable extent) in my nixos configuration.
+
+I think there's a guard in `systemd-boot-builder.py` that doesn't set the boot location flag under a condition. Relaxing that conditional so it's more/always explicitly set, could be a simple fix, I think. This is assuming bootctl will handle the efi and boot flags both being set to (again, in my case `/efi`)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+5. ...
+6. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354668

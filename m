@@ -1,28 +1,50 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ox: 0.6.7 -> 0.6.10
-Date: Sat, 09 Nov 2024 00:46:07 +0000
-Message-ID: <354280.rc1835180280@nixpkgs.nixlore.dev>
-In-Reply-To: <354280.rc1834991453@nixpkgs.nixlore.dev>
-References: <354280@nixpkgs.nixlore.dev> <354280.rc1834991453@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vte-0.78.0 on Darwin
+Date: Sat, 09 Nov 2024 01:26:05 +0000
+Message-ID: <354092.c2465968332@nixpkgs.nixlore.dev>
+In-Reply-To: <354092@nixpkgs.nixlore.dev>
+References: <354092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354280#discussion_r1835180280
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354092#issuecomment-2465968332
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/ox/default.nix b/pkgs/applications/editors/ox/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> -    hash = "sha256-UFNOW/INV/65C6UysKi9lGw+PIj2NXF6ejG5UY702/I=";
-> +    hash = "sha256-7PaAcVatm/gqeZRuzCjoF6ZGDP6mIjDTuhmJQ5wt7x8=";
->    };
->  
-> -  cargoHash = "sha256-sy/RNMXJn5k9qw0ghCQA7PqZokpDw0xns4abwa938Gk=";
-> +  cargoHash = "sha256-2Jk8uDiTGUQqLOOQVlYm5R7qQXIqP0PkFvv5E5qTzT0=";
->  
->    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.AppKit ];
-
-Thank you for the suggestion, I didn't know the tread. 
-Applied the changes in https://github.com/NixOS/nixpkgs/pull/354280/commits/0b94b53f034019c24d8d5345b78fdaf3a88b222b 🙏
+It does, I'm using an overlay in the meantime:
+```nix
+_: _final: prev: {
+  # TODO: remove after https://github.com/NixOS/nixpkgs/pull/353204 is available
+  vte = prev.vte.overrideAttrs (oldAttrs: rec {
+    version = "0.78.1";
+    src = prev.fetchFromGitLab {
+      domain = "gitlab.gnome.org";
+      owner = "GNOME";
+      repo = "vte";
+      rev = version;
+      hash = "sha256-dVCvf4eTIJlrSzG6xLdKU47N9uAtHDwRrGkWtSmqbEU=";
+    };
+    nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ prev.fast-float ];
+    patches = oldAttrs.patches or [ ] ++ [
+      # build: Add fast_float dependency
+      # https://gitlab.gnome.org/GNOME/vte/-/issues/2823
+      (prev.fetchpatch {
+        name = "0003-build-Add-fast_float-dependency.patch";
+        url = "https://gitlab.gnome.org/GNOME/vte/-/commit/f6095fca4d1baf950817e7010e6f1e7c313b9e2e.patch";
+        hash = "sha256-EL9PPiI5pDJOXf4Ck4nkRte/jHx/QWbxkjDFRSsp+so=";
+      })
+      (prev.fetchpatch {
+        name = "0003-widget-termprops-Use-fast_float.patch";
+        url = "https://gitlab.gnome.org/GNOME/vte/-/commit/6c2761f51a0400772f443f12ea23a75576e195d3.patch";
+        hash = "sha256-jjM9bhl8EhtylUIQ2nMSNX3ugnkZQP/2POvSUDW0LM0=";
+      })
+      (prev.fetchpatch {
+        name = "0003-build-Use-correct-path-to-include-fast_float.h.patch";
+        url = "https://gitlab.gnome.org/GNOME/vte/-/commit/d09330585e648b5c9991dffab4a06d1f127bf916.patch";
+        hash = "sha256-YGVXt2VojljYgTcmahQ2YEZGEysyUSwk+snQfoipJ+E=";
+      })
+    ];
+  });
+}
+```

@@ -1,37 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pkgs.formats.yaml: create an alias for yaml_1_1
-Date: Sat, 09 Nov 2024 05:33:40 +0000
-Message-ID: <354687.patch.29fbef9adbe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pkgs/lib/formats: test more explicitly for YAML 1.1 compat
+Date: Sat, 09 Nov 2024 05:33:41 +0000
+Message-ID: <354687.patch.80a4fc03f030@nixpkgs.nixlore.dev>
 In-Reply-To: <354687@nixpkgs.nixlore.dev>
 References: <354687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354687/commits/29fbef9adbe8c4851d0b00649adf885ccab0aafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354687/commits/80a4fc03f030c340f3d3190f6d99e541e6f33b5f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To keep assumptions about pkgs.formats.yaml in tact we pin it to a format
-that will emit YAML 1.1.
-
-Future usage should specify the YAML version explicitly.
 ---
- pkgs/pkgs-lib/formats.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/pkgs-lib/tests/formats.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 556290be5f4e..8afccf3e0348 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -76,8 +76,9 @@ rec {
- 
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index 5f6f3b93e280..1c6f741353fa 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -118,7 +118,7 @@ in runBuildTests {
+     '';
    };
  
--  yaml = {}: {
-+  yaml = yaml_1_1;
- 
-+  yaml_1_1 = {}: {
-     generate = name: value: pkgs.callPackage ({ runCommand, remarshal_0_17 }: runCommand name {
-       nativeBuildInputs = [ remarshal_0_17 ];
-       value = builtins.toJSON value;
+-  yamlAtoms = shouldPass {
++  yaml_1_1Atoms = shouldPass {
+     format = formats.yaml {};
+     input = {
+       null = null;
+@@ -129,6 +129,8 @@ in runBuildTests {
+       attrs.foo = null;
+       list = [ null null ];
+       path = ./formats.nix;
++      no = "no";
++      time = "22:30:00";
+     };
+     expected = ''
+       attrs:
+@@ -138,9 +140,11 @@ in runBuildTests {
+       list:
+       - null
+       - null
++      'no': 'no'
+       'null': null
+       path: ${./formats.nix}
+       str: foo
++      time: '22:30:00'
+       'true': true
+     '';
+   };

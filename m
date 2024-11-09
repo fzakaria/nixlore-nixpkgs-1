@@ -1,15 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispc: 1.25.0 -> 1.25.3
-Date: Sat, 09 Nov 2024 14:50:30 +0000
-Message-ID: <354585.merged.1731163830@nixpkgs.nixlore.dev>
-In-Reply-To: <354585@nixpkgs.nixlore.dev>
-References: <354585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roave-backward-compatibility-check: 8.9.0 -> 8.10.0
+Date: Sat, 09 Nov 2024 14:53:19 +0000
+Message-ID: <354705.merged.1731163999@nixpkgs.nixlore.dev>
+In-Reply-To: <354705@nixpkgs.nixlore.dev>
+References: <354705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354585
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354705
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f72b6930e8680af498141475b23e96749b396b.
+Merged into master as 6fb6032d36ef8aeb45d17cff836c1987af1e6e0d.

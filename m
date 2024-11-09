@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zepp-simulator: init at 2.0.2
-Date: Sat, 09 Nov 2024 11:15:21 +0000
-Message-ID: <346379.rc1835342007@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 11:16:28 +0000
+Message-ID: <346379.rc1835342169@nixpkgs.nixlore.dev>
 In-Reply-To: <346379.patch.6791b9d24963@nixpkgs.nixlore.dev>
 References: <346379@nixpkgs.nixlore.dev> <346379.patch.6791b9d24963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346379#discussion_r1835342007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346379#discussion_r1835342169
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ze/zepp-simulator/package.nix b/pkgs/by-name/ze/zepp-simulator/package.nix
 > @@ -0,0 +1,189 @@
 > [...]
+> +    asar pack app_unpacked $out/opt/simulator/resources/app.asar
+> +    rm -rf app_unpacked
+> +
+> +    runHook postInstall
 > +  '';
 > +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "simulator";
-> +      genericName = "Simulator";
-> +      desktopName = "Zepp OS Simulator";
-> +      comment = "Zepp OS Simulator";
+> +  # ignore missing libsasl2.so.2
+> +  autoPatchelfIgnoreMissingDeps = true;
 
-`warning: value "Zepp OS Simulator" for key "Comment" in group "Desktop Entry" looks the same as that of key "Name"`
+This isn't needed anymore

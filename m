@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifski: 1.14.4 -> 1.32.0
-Date: Sat, 09 Nov 2024 14:08:07 +0000
-Message-ID: <346255.merged.1731161287@nixpkgs.nixlore.dev>
-In-Reply-To: <346255@nixpkgs.nixlore.dev>
-References: <346255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teamviewer: add services.teamviewer.package Option + misc improvemens
+Date: Sat, 09 Nov 2024 20:05:33 +0000
+Message-ID: <346365.r2425571347@nixpkgs.nixlore.dev>
+In-Reply-To: <346365@nixpkgs.nixlore.dev>
+References: <346365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346255
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346365#pullrequestreview-2425571347
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ef132b3585e21aa4dc50f0e0bb9955c1e0d7505.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,57 +1,47 @@
-From: "Daniel Rolls" <daniel.rolls.27@googlemail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-spend-summary: init
-Date: Sat, 09 Nov 2024 16:17:01 +0000
-Message-ID: <354805.patch.c64e1dc196e2@nixpkgs.nixlore.dev>
-In-Reply-To: <354805@nixpkgs.nixlore.dev>
-References: <354805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 10.0.1 -> 10.1.0
+Date: Sat, 09 Nov 2024 16:17:46 +0000
+Message-ID: <354806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354805/commits/c64e1dc196e2e5a419b496c70f960180f28ad47f
-X-GitHub-Login: danielrolls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354806
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-nix.nix | 1 +
- pkgs/top-level/all-packages.nix                        | 2 ++
- pkgs/top-level/release-haskell.nix                     | 1 +
- 3 files changed, 4 insertions(+)
+Changes: https://github.com/harfbuzz/harfbuzz/releases/tag/10.1.0
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 3480076bb178..15e8b152507e 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -465,6 +465,7 @@ self: super: builtins.intersectAttrs super {
- 
-   shellify = enableSeparateBinOutput super.shellify;
-   specup = enableSeparateBinOutput super.specup;
-+  aws-spend-summary = enableSeparateBinOutput super.aws-spend-summary;
- 
-   # Test suite wants to connect to $DISPLAY.
-   bindings-GLFW = dontCheck super.bindings-GLFW;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 87b3ffa672b6..9c9d759d31b9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18718,6 +18718,8 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreAudio AudioToolbox;
-   };
- 
-+  aws-spend-summary = haskellPackages.aws-spend-summary.bin;
-+
-   ayatana-webmail = callPackage ../applications/networking/mailreaders/ayatana-webmail { };
- 
-   azmq = callPackage ../development/libraries/azmq { };
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 7a5a87ccf42e..1b260f5512a3 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -269,6 +269,7 @@ let
-         agda
-         alex
-         arion
-+        aws-spend-summary
-         bench
-         blucontrol
-         cabal-install
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354806
+base-commit: 9d10d593cfc71424536df07a09329331daa502a6

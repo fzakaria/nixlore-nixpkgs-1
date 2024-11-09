@@ -1,123 +1,114 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/34] python3Packages.bx-django-utils: init at 81
-Date: Sat, 09 Nov 2024 20:02:17 +0000
-Message-ID: <354836.patch.c8f091ebc8b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/34] python3Packages.tyro: init at 0.8.14
+Date: Sat, 09 Nov 2024 20:02:18 +0000
+Message-ID: <354836.patch.92aa7ca01481@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/c8f091ebc8b10c55fa1c4f311f8683c6217978e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/92aa7ca014817358c361f6a9ed536fe3c6351329
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bx-django-utils/default.nix               | 84 +++++++++++++++++++
+ .../python-modules/tyro/default.nix           | 75 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/bx-django-utils/default.nix
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tyro/default.nix
 
-diff --git a/pkgs/development/python-modules/bx-django-utils/default.nix b/pkgs/development/python-modules/bx-django-utils/default.nix
+diff --git a/pkgs/development/python-modules/tyro/default.nix b/pkgs/development/python-modules/tyro/default.nix
 new file mode 100644
-index 000000000000..9897c36d678c
+index 000000000000..8a5ef0dc4ee0
 --- /dev/null
-+++ b/pkgs/development/python-modules/bx-django-utils/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/development/python-modules/tyro/default.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  pythonOlder,
 +  fetchFromGitHub,
-+  setuptools-scm,
-+  django,
-+  python-stdnum,
-+  bx-py-utils,
++  setuptools,
++  docstring-parser,
++  typing-extensions,
++  colorama,
++  rich,
++  shtab,
 +  pytestCheckHook,
-+  pytest-django,
-+  model-bakery,
-+  typeguard,
-+  playwright,
-+  django-debug-toolbar,
-+  django-polymorphic,
-+  lxml,
-+  beautifulsoup4,
++  pyyaml,
++  frozendict,
++  omegaconf,
++  attrs,
++  torch,
++  numpy,
++  pydantic,
++  jax,
++  flax,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bx-django-utils";
-+  version = "81";
++  pname = "tyro";
++  version = "0.8.14";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "boxine";
-+    repo = "bx_django_utils";
++    owner = "brentyi";
++    repo = "tyro";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-xXiyPBzsvzrKbLcRVVNLNhVSuEJx1Ek0w4X3z2BMnDI=";
++    hash = "sha256-ipkAgeHvKDbprRPNIC8XQtEi7TNo0rXgjs9TyM7mjPg=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace bx_django_utils_tests/tests/test_translation.py \
-+      --replace-fail "assertQuerysetEqual" "assertQuerySetEqual"
-+  '';
-+
 +  build-system = [
-+    setuptools-scm
++    setuptools
 +  ];
++
++  pythonRelaxDeps = [ "docstring-parser" ];
 +
 +  dependencies = [
-+    django
-+    python-stdnum
-+    bx-py-utils
++    docstring-parser
++    typing-extensions
++    colorama
++    rich
++    shtab
 +  ];
++
++  # torch and such are currently only supported on 3.11 and below.
++  doCheck = pythonOlder "3.12";
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-django
-+    model-bakery
-+    typeguard
-+    playwright
-+    django-debug-toolbar
-+    django-polymorphic
-+    lxml
-+    beautifulsoup4
++    pyyaml
++    frozendict
++    omegaconf
++    attrs
++    torch
++    numpy
++    pydantic
++    jax
++    flax
 +  ];
 +
-+  disabledTestPaths = [
-+    # playwright._impl._errors.Error: It looks like you are using Playwright Sync API inside the asyncio loop.
-+    # Please use the Async API instead.
-+    "bx_django_utils_tests/tests/test_playwright_helper.py"
-+    "bx_django_utils_tests/tests/test_user_timezone/test_admin.py"
-+    # No need to test meta things such as project setup and the readme
-+    "bx_django_utils_tests/tests/test_project_setup.py"
-+    "bx_django_utils_tests/tests/test_readme.py"
-+
-+    "bx_django_utils_tests/tests/test_doctests.py"
-+  ];
-+
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE="bx_django_utils_tests.test_project.settings"
-+    export SKIP_TEST_MIGRATION=true
-+  '';
-+
-+  pythonImportsCheck = [ "bx_django_utils" ];
++  pythonImportsCheck = [ "tyro" ];
 +
 +  meta = {
-+    description = "Various Django utility functions";
-+    homepage = "https://github.com/boxine/bx_django_utils";
++    changelog = "https://github.com/brentyi/tyro/releases/tag/v${version}";
++    description = "CLI interfaces & config objects, from types";
++    homepage = "https://brentyi.github.io/tyro/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64143868dc09..8e51891aa3c6 100644
+index 8e51891aa3c6..c211de563e0a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1978,6 +1978,8 @@ self: super: with self; {
+@@ -17374,6 +17374,8 @@ self: super: with self; {
  
-   busypie = callPackage ../development/python-modules/busypie { };
+   typogrify = callPackage ../development/python-modules/typogrify { };
  
-+  bx-django-utils = callPackage ../development/python-modules/bx-django-utils { };
++  tyro = callPackage ../development/python-modules/tyro { };
 +
-   bx-py-utils = callPackage ../development/python-modules/bx-py-utils { };
+   tzdata = callPackage ../development/python-modules/tzdata { };
  
-   bx-python = callPackage ../development/python-modules/bx-python { };
+   tzlocal = callPackage ../development/python-modules/tzlocal { };

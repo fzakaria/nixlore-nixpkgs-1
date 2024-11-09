@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpgme: 1.23.2 -> 1.24.0
-Date: Sat, 09 Nov 2024 06:49:33 +0000
-Message-ID: <354635.rc1835292762@nixpkgs.nixlore.dev>
-In-Reply-To: <354635.rc1835178205@nixpkgs.nixlore.dev>
-References: <354635@nixpkgs.nixlore.dev> <354635.rc1835178205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/acme: explicitly start the targets we wait for
+Date: Sat, 09 Nov 2024 06:51:42 +0000
+Message-ID: <354629.c2466083138@nixpkgs.nixlore.dev>
+In-Reply-To: <354629@nixpkgs.nixlore.dev>
+References: <354629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354635#discussion_r1835292762
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354629#issuecomment-2466083138
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gpgme/default.nix b/pkgs/development/python-modules/gpgme/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "gpg" ];
-> +
-> +  meta = {
-> +    description = "Python bindings to the GPGME API of the GnuPG cryptography library";
-> +    homepage = "https://dev.gnupg.org/source/gpgme/browse/master/lang/python/";
-> +    inherit (gpgme.meta) changelog license maintainers;
-
-But removing `gpgme.meta //` yields the same `meta.position`.
+Pushed a hacky workaround for now, until we can sort out the ordering issues properly.

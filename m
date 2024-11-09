@@ -1,17 +1,33 @@
-From: "Anifyuli" <Anifyuli@users.noreply.github.com>
+From: "luislve17" <luislve17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: icu4c
-Date: Sat, 09 Nov 2024 22:50:44 +0000
-Message-ID: <354871.c2466488843@nixpkgs.nixlore.dev>
-In-Reply-To: <354871@nixpkgs.nixlore.dev>
-References: <354871@nixpkgs.nixlore.dev>
+Subject: Package request: `tinyfetch`
+Date: Sat, 09 Nov 2024 22:54:43 +0000
+Message-ID: <354873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354871#issuecomment-2466488843
-X-GitHub-Login: Anifyuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354873
+X-GitHub-Login: luislve17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for reporting this, @Anifyuli, it would be helpful to have the full build log attached to this issue and also add the `config.log` mentioned in this issue's description build log.
+**Project description**
 
-Sorry, I changed my system build to 24.05 release because I get this problem. How to get it?
+Fetch tool to display system info
+> "A simple fetch in C which is tiny and fast.. it takes 0.001 to 0.004s to fetch"
+
+**Metadata**
+
+* homepage URL: https://github.com/abrik1/tinyfetch
+* source URL: https://github.com/abrik1/tinyfetch
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354873

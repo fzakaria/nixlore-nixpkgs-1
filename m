@@ -1,17 +1,33 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Use consistent (and correct) formatting across issue templates
-Date: Sat, 09 Nov 2024 20:56:09 +0000
-Message-ID: <354721.r2425583512@nixpkgs.nixlore.dev>
-In-Reply-To: <354721@nixpkgs.nixlore.dev>
-References: <354721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] adolc: modernize; fix clang build
+Date: Sat, 09 Nov 2024 20:59:17 +0000
+Message-ID: <354642.c2466458143@nixpkgs.nixlore.dev>
+In-Reply-To: <354642@nixpkgs.nixlore.dev>
+References: <354642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354721#pullrequestreview-2425583512
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354642#issuecomment-2466458143
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354642`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- adolc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- adolc

@@ -1,70 +1,53 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] lib/modules: Minor performance optimisation
-Date: Sat, 09 Nov 2024 10:23:00 +0000
-Message-ID: <354738.patch.14f4431d123b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] lib/types: standardise attrsOf functor.wrapped warning and add a test
+Date: Sat, 09 Nov 2024 10:23:01 +0000
+Message-ID: <354738.patch.d5eccbbbae7b@nixpkgs.nixlore.dev>
 In-Reply-To: <354738@nixpkgs.nixlore.dev>
 References: <354738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354738/commits/14f4431d123be35ed23e49c23b3e3332b2dd4996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354738/commits/d5eccbbbae7b781552d0e18ff54a3231b4e295ec
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Johannes Kirschbauer <hsjobeki@gmail.com>
 ---
- lib/modules.nix | 31 +++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ lib/tests/modules.sh | 4 ++++
+ lib/types.nix        | 8 ++------
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 2294585723ba..f5b8af0e9858 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -763,17 +763,24 @@ let
-               };
-             };
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 4c00ecaab605..6085d4b7984a 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -391,6 +391,10 @@ checkConfigError 'The option `mergedLazyNonLazy'\'' in `.*'\'' is already declar
+ checkConfigOutput '^11$' config.lazyResult ./lazy-attrsWith.nix
+ checkConfigError 'infinite recursion encountered' config.nonLazyResult ./lazy-attrsWith.nix
  
--          mergedType' =
--            if mergedType ? functor.wrappedDeprecationMessage then
--              addDeprecatedWrapped mergedType
--            else
--              mergedType;
++# Test the attrsOf functor.wrapped warning
++# shellcheck disable=2016
++NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `type.functor.wrapped` attribute of the option `mergedLazyLazy` is accessed, use `nestedTypes.elemType` instead.' options.mergedLazyLazy.type.functor.wrapped ./lazy-attrsWith.nix
++
+ # Even with multiple assignments, a type error should be thrown if any of them aren't valid
+ checkConfigError 'A definition for option .* is not of type .*' \
+   config.value ./declare-int-unsigned-value.nix ./define-value-list.nix ./define-value-int-positive.nix
+diff --git a/lib/types.nix b/lib/types.nix
+index 41c53ec89ba6..caa7b6e7b5f2 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -636,12 +636,8 @@ rec {
+       substSubModules = m: attrsWith { elemType = elemType.substSubModules m; inherit lazy; };
+       functor = defaultFunctor "attrsWith" // {
+         wrappedDeprecationMessage = { loc }: lib.warn ''
+-            Using 'functor.wrapped' on option types will be deprecated.
 -
-           typeSet =
--            if (bothHave "type") && typesMergeable then
--              { type = mergedType'; }
--            else if opt.options ? type && opt.options.type ? functor.wrappedDeprecationMessage then
--              { type = addDeprecatedWrapped opt.options.type; }
-+            if opt.options ? type then
-+              if res ? type then
-+                if typesMergeable then
-+                  {
-+                    type =
-+                      if mergedType ? functor.wrappedDeprecationMessage then
-+                        addDeprecatedWrapped mergedType
-+                      else
-+                        mergedType;
-+                  }
-+                else
-+                  # Keep in sync with the same error below!
-+                  throw "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-+              else if opt.options.type ? functor.wrappedDeprecationMessage then
-+                { type = addDeprecatedWrapped opt.options.type; }
-+              else
-+                {}
-             else
-               {};
- 
-@@ -782,9 +789,9 @@ let
-       if bothHave "default" ||
-          bothHave "example" ||
-          bothHave "description" ||
--         bothHave "apply" ||
--         (bothHave "type" && (! typesMergeable))
-+         bothHave "apply"
-       then
-+        # Keep in sync with the same error above!
-         throw "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
-       else
-         let
+-            Use 'nestedTypes.elemType' instead.
+-
+-            option: '${showOption loc}'
+-          '' elemType;
++          The deprecated `type.functor.wrapped` attribute of the option `${showOption loc}` is accessed, use `type.nestedTypes.elemType` instead.
++        '' elemType;
+         payload = {
+           # Important!: Add new function attributes here in case of future changes
+           inherit elemType lazy;

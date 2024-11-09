@@ -1,49 +1,35 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "detroyejr" <detroyejr@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] positron-bin: fix darwin not unpacking the dmg
-Date: Sat, 09 Nov 2024 20:43:15 +0000
-Message-ID: <354846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] positron-bin: fix darwin not unpacking the .dmg
+Date: Sat, 09 Nov 2024 20:43:16 +0000
+Message-ID: <354846.patch.499926182ad1@nixpkgs.nixlore.dev>
+In-Reply-To: <354846@nixpkgs.nixlore.dev>
+References: <354846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354846/commits/499926182ad1803ee5168a3678f311d154f63a3c
 X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed a phase in https://github.com/NixOS/nixpkgs/pull/345140 that prevents the .DMG file on macOS from unpacking properly.
-
-## Things done
-
-Tested this change on NixOS and Darwin.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/positron-bin/package.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354846
-base-commit: f641f65b03b4b8c9f76383573d4e43845cf38c3e
+diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
+index c399ba32f752..c26e54e5b3d1 100644
+--- a/pkgs/by-name/po/positron-bin/package.nix
++++ b/pkgs/by-name/po/positron-bin/package.nix
+@@ -72,11 +72,7 @@ stdenv.mkDerivation {
+     (lib.getLib systemd)
+   ];
+ 
+-  unpackPhase = ''
+-    runHook preUnpack
+-    ${lib.optionalString stdenv.hostPlatform.isLinux ''dpkg-deb --fsys-tarfile "$src" | tar -x --no-same-owner''}
+-    runHook postUnpack
+-  '';
++  postUnpack = lib.optionalString stdenv.hostPlatform.isLinux ''dpkg-deb --fsys-tarfile "$src" | tar -x --no-same-owner'';
+ 
+   installPhase =
+     if stdenv.hostPlatform.isDarwin then

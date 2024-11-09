@@ -1,190 +1,60 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "bkp5190" <bkp5190@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quarto: apply deno 2 compatibility patch
-Date: Sat, 09 Nov 2024 03:19:40 +0000
-Message-ID: <354672.patch.4f0337923244@nixpkgs.nixlore.dev>
-In-Reply-To: <354672@nixpkgs.nixlore.dev>
-References: <354672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.neoconf-nvim: add dependencies
+Date: Sat, 09 Nov 2024 03:24:41 +0000
+Message-ID: <354673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354672/commits/4f0337923244e8d6d6cd723b2971abb12f986f8c
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354673
+X-GitHub-Login: bkp5190
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quarto/default.nix |   4 +
- pkgs/development/libraries/quarto/deno2.patch | 149 ++++++++++++++++++
- 2 files changed, 153 insertions(+)
- create mode 100644 pkgs/development/libraries/quarto/deno2.patch
+neoconf.nvim states nvim-lspconfig as a required dependency and fails to build without it. When attempting to add this package to nixvim, it fails to build with the following output:
 
-diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
-index 8384ebbf3b5c..acdb76cc52b2 100644
---- a/pkgs/development/libraries/quarto/default.nix
-+++ b/pkgs/development/libraries/quarto/default.nix
-@@ -26,6 +26,10 @@ stdenv.mkDerivation (final: {
-     hash = "sha256-0qCQswtBC8R1Q7pHLhJtqCncllqgXo1t9pG97VwCtAI=";
-   };
- 
-+  patches = [
-+    ./deno2.patch
-+  ];
-+
-   nativeBuildInputs = [
-     makeWrapper
-   ];
-diff --git a/pkgs/development/libraries/quarto/deno2.patch b/pkgs/development/libraries/quarto/deno2.patch
-new file mode 100644
-index 000000000000..1ece9ae95450
---- /dev/null
-+++ b/pkgs/development/libraries/quarto/deno2.patch
-@@ -0,0 +1,149 @@
-+diff --git a/bin/quarto.js b/bin/quarto.js
-+index f854281..0b78f6e 100644
-+--- a/bin/quarto.js
-++++ b/bin/quarto.js
-+@@ -28511,7 +28511,7 @@ function jupyterHubServicePrefix() {
-+     return Deno.env.get("JUPYTERHUB_SERVICE_PREFIX");
-+ }
-+ function isInteractiveTerminal() {
-+-    return Deno.isatty(Deno.stderr.rid);
-++    return Deno.stderr.isTerminal();
-+ }
-+ function isInteractiveSession() {
-+     return isRStudio() || isInteractiveTerminal() || isVSCodeOutputChannel();
-+@@ -83562,7 +83562,7 @@ function writeFileToStdout(file) {
-+     });
-+     const contents = readAllSync(df);
-+     writeAllSync1(Deno.stdout, contents);
-+-    Deno.close(df.rid);
-++    df.close();
-+ }
-+ function clearLine() {
-+     info(ansi.eraseLine.cursorLeft(), {
-+@@ -96154,6 +96154,7 @@ class ParserBase {
-+ class SAXParser extends ParserBase {
-+     _listeners = {};
-+     _controller;
-++    _encoding;
-+     fireListeners(event) {
-+         const [name, ...args] = event;
-+         const list = this._listeners[name] || [];
-+@@ -96189,33 +96190,23 @@ class SAXParser extends ParserBase {
-+     write(chunk, controller) {
-+         try {
-+             this._controller = controller;
-+-            this.chunk = new TextDecoder().decode(chunk);
-++            this.chunk = new TextDecoder(this._encoding).decode(chunk);
-+             this.run();
-+         } finally{
-+             this._controller = undefined;
-+         }
-+     }
-+-    getStream() {
-+-        return new WritableStream(this);
-+-    }
-+-    getWriter() {
-+-        const streamWriter = this.getStream().getWriter();
-+-        return {
-+-            async write (p) {
-+-                await streamWriter.ready;
-+-                await streamWriter.write(p);
-+-                return p.length;
-+-            }
-+-        };
-+-    }
-+-    async parse(source) {
-++    async parse(source, encoding) {
-++        this._encoding = encoding;
-+         if (typeof source === 'string') {
-+             this.chunk = source;
-+             this.run();
-+         } else if (source instanceof Uint8Array) {
-+             this.write(source);
-+         } else {
-+-            await Deno.copy(source, this.getWriter());
-++            await source.pipeThrough(new TextDecoderStream(this._encoding)).pipeTo(new WritableStream({
-++                write: (str)=>this.parse(str, encoding)
-++            }));
-+         }
-+     }
-+     on(event, listener) {
-+@@ -96326,8 +96317,7 @@ async function readSitemap(sitemapPath) {
-+         }
-+     });
-+     const reader = await Deno.open(sitemapPath);
-+-    await parser.parse(reader);
-+-    reader.close();
-++    await parser.parse(reader.readable);
-+     return urlset;
-+ }
-+ function writeSitemap(sitemapPath, urlset, draftMode) {
-+@@ -98407,21 +98397,21 @@ async function generateFeed(feed, feedItems, path) {
-+             feed,
-+             escape: __VIRTUAL_FILE172
-+         });
-+-        await Deno.write(feedFile.rid, textEncoder.encode(preamble));
-++        await feedFile.write(textEncoder.encode(preamble));
-+         for (const feedItem of feedItems){
-+             const item = renderEjs(resourcePath("projects/website/listing/feed/item.ejs.md"), {
-+                 item: feedItem,
-+                 escape: __VIRTUAL_FILE172
-+             });
-+-            await Deno.write(feedFile.rid, textEncoder.encode(item));
-++            await feedFile.write(textEncoder.encode(item));
-+         }
-+         const postamble = renderEjs(resourcePath("projects/website/listing/feed/postamble.ejs.md"), {
-+             feed,
-+             escape: __VIRTUAL_FILE172
-+         });
-+-        await Deno.write(feedFile.rid, textEncoder.encode(postamble));
-++        await feedFile.write(textEncoder.encode(postamble));
-+     } finally{
-+-        Deno.close(feedFile.rid);
-++        feedFile.close();
-+     }
-+ }
-+ function prepareItems(items, options) {
-+@@ -112277,7 +112267,7 @@ async function renderForPublish(render, providerName, type, title, siteUrl) {
-+ }
-+ function stageDocumentPublish(title, publishFiles) {
-+     const publishDir = globalTempContext().createDir();
-+-    const stagedFiles = window.structuredClone(publishFiles);
-++    const stagedFiles = globalThis.structuredClone(publishFiles);
-+     stagedFiles.baseDir = publishDir;
-+     for (const file of publishFiles.files){
-+         const src = join2(publishFiles.baseDir, file);
-+@@ -126377,33 +126367,6 @@ function reportPeformanceMetrics() {
-+     console.log("Performance metrics");
-+     console.log("Quarto:");
-+     console.log(JSON.stringify(quartoPerformanceMetrics(), null, 2));
-+-    console.log();
-+-    console.log("Deno:");
-+-    const denoMetrics = JSON.parse(JSON.stringify(Deno.metrics()));
-+-    denoMetrics.ops = Object.fromEntries(Object.entries(denoMetrics.ops).map(([key, opMetrics])=>{
-+-        for (const key of Object.keys(opMetrics)){
-+-            if (opMetrics[key] === 0) {
-+-                delete opMetrics[key];
-+-            }
-+-        }
-+-        return [
-+-            key,
-+-            opMetrics
-+-        ];
-+-    }).filter(([_key, opMetrics])=>Object.keys(opMetrics).length > 0).map(([key, opMetrics])=>{
-+-        if (opMetrics.opsDispatched === opMetrics.opsDispatchedSync && opMetrics.opsDispatched === opMetrics.opsCompleted && opMetrics.opsDispatched === opMetrics.opsCompletedSync || opMetrics.opsDispatched === opMetrics.opsDispatchedAsync && opMetrics.opsDispatched === opMetrics.opsCompleted && opMetrics.opsDispatched === opMetrics.opsCompletedAsync) {
-+-            return [
-+-                key,
-+-                opMetrics.opsDispatched
-+-            ];
-+-        } else {
-+-            return [
-+-                key,
-+-                opMetrics
-+-            ];
-+-        }
-+-    }));
-+-    console.log(JSON.stringify(denoMetrics, null, 2));
-+ }
-+ async function mainRunner(runner) {
-+     try {
+~~~
+error: builder for '/nix/store/b6gmbzv9m1bv0x3nyldqw23zs687f85s-empty.drv' failed with exit code 1;
+       last 19 log lines:
+       > ERROR: Error detected while processing /nix/store/4qwwwlv6l847bz4n8rw0m1gxqars0mgp-init.lua:
+       > ...myNeovimPackages/start/neoconf.nvim/lua/neoconf/util.lua:28: module 'lspconfig.util' not found:
+       > ^Ino field package.preload['lspconfig.util']
+
+~~~
+
+Once the nvim-lspconfig dependency was added in the nixvim config, the neovim package was able to build successfully, however, the dependency should be defined upstream in nixpkgs.
+
+neoconf docs: https://github.com/folke/neoconf.nvim?tab=readme-ov-file#-setup
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354673
+base-commit: 3b91a81423cd1bff1bb173d3d45718bd38177fea

@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clangd can't find stdlib headers when run in darwin stdenv
-Date: Sat, 09 Nov 2024 15:18:55 +0000
-Message-ID: <354768.c2466254952@nixpkgs.nixlore.dev>
-In-Reply-To: <354768@nixpkgs.nixlore.dev>
-References: <354768@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_prusa-slicer,_super-slicer,_mediathekview:_remove_M?= =?utf-8?q?oredread_as_mainta=E2=80=A6?=
+Date: Sat, 09 Nov 2024 15:20:40 +0000
+Message-ID: <354794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354768#issuecomment-2466254952
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354794
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I would like to merge `clang-tools`/`clang-analyzer` into just the normal `clang` package. So hopefully soon you won’t have to know that!
+Remove myself as maintainer of packages I maintained.
+
+Will contribute in the future if time permits and the general situation improves.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354794
+base-commit: d2d4c4f350b98e3940bd733768948149426f022f

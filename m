@@ -1,89 +1,49 @@
-From: "webframp" <webframp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nodePackages_latest.cdktf-cli
-Date: Sat, 09 Nov 2024 20:07:20 +0000
-Message-ID: <354841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: fix build on 32 bit platforms
+Date: Sat, 09 Nov 2024 20:09:48 +0000
+Message-ID: <354842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354841
-X-GitHub-Login: webframp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354842
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+this test is failing on both armv7 and i686 and is related to year 2038 issue so it probably affects all 32 bit platforms
 
-Steps to reproduce the behavior:
-1. build cdktf-cli
+built rebased on another nixpkgs commit on armv7
 
-### Build log
-Short version:
+## Things done
 
-Short build error
-```
-error: builder for '/nix/store/0aabvkhsiahx78aaxw3sqxjhqg73hxyw-cdktf-cli-0.20.8.drv' failed with exit code 1;
-       last 25 log lines:
-       > npm error ../../../nan/nan_persistent_12_inl.h:12:40: note: 'class Nan::Persistent<v8::Function>' declared here
-       > npm error    12 | template<typename T, typename M> class Persistent :
-       > npm error       |                                        ^~~~~~~~~~
-       > npm error ../src/unix/pty.cc: At global scope:
-       > npm error /nix/store/737ndilqdjq5ki46ifs1b59iw541wz72-node-sources/src/node.h:1232:7: warning: cast between incompatible function types from 'void (*)(Nan::ADDON_REGISTER_FUNCTION_ARGS_TYPE)' {aka 'void (*)(v8::Local<v8::Object>)'} to 'node::addon_register_func' {aka 'void (*)(v8::Local<v8::Object>, v8::Local<v8::Value>, void*)'} [-Wcast-function-type]
-       > npm error  1232 |       (node::addon_register_func) (regfunc),
-  \
-       > npm error       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > npm error /nix/store/737ndilqdjq5ki46ifs1b59iw541wz72-node-sources/src/node.h:1266:3: note: in expansion of macro 'NODE_MODULE_X'
-       > npm error  1266 |   NODE_MODULE_X(modname, regfunc, NULL, 0)  // NOLINT (readability/null_usage)
-       > npm error       |   ^~~~~~~~~~~~~
-       > npm error ../src/unix/pty.cc:734:1: note: in expansion of macro 'NODE_MODULE'
-       > npm error   734 | NODE_MODULE(pty, init)
-       > npm error       | ^~~~~~~~~~~
-       > npm error make: *** [pty.target.mk:106: Release/obj.target/pty/src/unix/pty.o] Error 1
-       > npm error gyp ERR! build error
-       > npm error gyp ERR! stack Error: `make` failed with exit code: 2
-       > npm error gyp ERR! stack at ChildProcess.<anonymous> (/nix/store/bc1blqcb391vjj251had3dbrnq5rb7md-nodejs-23.1.0/lib/node_modules/npm/node_modules/node-gyp/lib/build.js:216:23)
-       > npm error gyp ERR! System Linux 5.15.153.1-microsoft-standard-WSL2
-       > npm error gyp ERR! command "/nix/store/bc1blqcb391vjj251had3dbrnq5rb7md-nodejs-23.1.0/bin/node" "/nix/store/bc1blqcb391vjj251had3dbrnq5rb7md-nodejs-23.1.0/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" "rebuild"
-       > npm error gyp ERR! cwd /nix/store/371yc8jzhafs2w3gqfhjsx00srcggr2i-cdktf-cli-0.20.8/lib/node_modules/cdktf-cli/node_modules/@cdktf/node-pty-prebuilt-multiarch
-       > npm error gyp ERR! node -v v23.1.0
-       > npm error gyp ERR! node-gyp -v v10.2.0
-       > npm error gyp ERR! not ok
-       > |npm error A complete log of this run can be found in: /build/.npm/_logs/2024-11-09T19_36_26_140Z-debug-0.log
-       > |
-       For full logs, run 'nix log /nix/store/0aabvkhsiahx78aaxw3sqxjhqg73hxyw-cdktf-cli-0.20.8.drv'.
-```
-Full log: https://gist.github.com/webframp/c3f9a8c1bc2c1764cedf256c746cdd08
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-Broken on latest, unclear how to debug
-
-### Notify maintainers
-No maintainers
-
-### Metadata
-```
-these 5 paths will be fetched (0.68 MiB download, 9.98 MiB unpacked):
-  /nix/store/a6nsbir3y5ni3wwkw933aqvcmyyywnnz-file-5.45
-  /nix/store/ga0gqnv6qyzvg08jqw0pc2fkyzlv1qrv-gnu-config-2024-01-01
-  /nix/store/21y3gqgm2a3w94m0wcrz1xxshks80z7p-gnumake-4.4.1
-  /nix/store/ncv68hjnidcd2bm5abkhklrijhn0cgn6-stdenv-linux
-  /nix/store/n9iajmgf6z1rvwrdxy3fp8q9xa16j7x7-update-autotools-gnu-config-scripts-hook
-copying path '/nix/store/a6nsbir3y5ni3wwkw933aqvcmyyywnnz-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/ga0gqnv6qyzvg08jqw0pc2fkyzlv1qrv-gnu-config-2024-01-01' from 'https://cache.nixos.org'...
-copying path '/nix/store/21y3gqgm2a3w94m0wcrz1xxshks80z7p-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/n9iajmgf6z1rvwrdxy3fp8q9xa16j7x7-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/ncv68hjnidcd2bm5abkhklrijhn0cgn6-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.153.1-microsoft-standard-WSL2, NixOS, 24.11 (Vicuna), 24.11.20241014.a3c0b3b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.9`
- - nixpkgs: `/nix/store/xnjw9gmfmpppdj6bxpw6cfkspc3h6xwl-source`
- ```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354841
+GitHub: https://github.com/NixOS/nixpkgs/pull/354842
+base-commit: 50cff47c417ca9530671786e14038d39a9e08762

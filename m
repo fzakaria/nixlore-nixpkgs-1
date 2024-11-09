@@ -1,84 +1,57 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "stefanidzedev" <stefanidzedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions: set pname
-Date: Sat, 09 Nov 2024 10:30:57 +0000
-Message-ID: <354740.patch.7b47ad2dfd84@nixpkgs.nixlore.dev>
-In-Reply-To: <354740@nixpkgs.nixlore.dev>
-References: <354740@nixpkgs.nixlore.dev>
+Subject: Build failure: purerref
+Date: Sat, 09 Nov 2024 10:32:17 +0000
+Message-ID: <354741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354740/commits/7b47ad2dfd84863fb3a8d4f83e8b93ddd892fa16
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354741
+X-GitHub-Login: stefanidzedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2505.section.md     |  1 +
- .../extensions/rust-lang.rust-analyzer/default.nix    |  3 +--
- .../editors/vscode/extensions/vscode-utils.nix        | 11 +++++++----
- 3 files changed, 9 insertions(+), 6 deletions(-)
+### Steps To Reproduce
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 29af283010c9..2e40fb998124 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -24,6 +24,7 @@
-   See the release notes of
-   [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
-   for more information.
-+- `vscode-utils.buildVscodeExtension` now requires pname as an argument
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-index e937da9c44b3..bcb076135ae1 100644
---- a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
-@@ -72,8 +72,7 @@ let
-   };
- in
- vscode-utils.buildVscodeExtension {
--  inherit version vsix;
--  name = "${pname}-${version}";
-+  inherit version vsix pname;
-   src = "${vsix}/${pname}.zip";
-   vscodeExtUniqueId = "${publisher}.${pname}";
-   vscodeExtPublisher = publisher;
-diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-index d457b156aa97..bd0390eaa84b 100644
---- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-+++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-@@ -11,7 +11,7 @@
- let
-   buildVscodeExtension =
-     a@{
--      name,
-+      pname,
-       src,
-       # Same as "Unique Identifier" on the extension's web page.
-       # For the moment, only serve as unique extension dir.
-@@ -33,10 +33,13 @@ let
-       ...
-     }:
-     stdenv.mkDerivation (
--      (removeAttrs a [ "vscodeExtUniqueId" ])
-+      (removeAttrs a [
-+        "vscodeExtUniqueId"
-+        "pname"
-+      ])
-       // {
- 
--        name = "vscode-extension-${name}";
-+        pname = "vscode-extension-${pname}";
- 
-         passthru = passthru // {
-           inherit vscodeExtPublisher vscodeExtName vscodeExtUniqueId;
-@@ -88,7 +91,7 @@ let
-         "vsix"
-       ])
-       // {
--        name = "${mktplcRef.publisher}-${mktplcRef.name}-${mktplcRef.version}";
-+        pname = "${mktplcRef.publisher}-${mktplcRef.name}";
-         version = mktplcRef.version;
-         src = if (vsix != null) then vsix else fetchVsixFromVscodeMarketplace mktplcRef;
-         vscodeExtPublisher = mktplcRef.publisher;
+Steps to reproduce the behavior:
+1. build *PureRef* from the stable nixos 24.05 channel
+
+### Build log
+```
+error: hash mismatch in fixed-output derivation '/nix/store/j6l5zssx7qiwan39q5w44k579c4wwflm-PureRef-1.11.1_x64.Appimage.drv':
+         specified: sha256-da/dH0ruI562JylpvE9f2zMUSJ56+T7Y0xlP/xr3yhY=
+            got:    sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=
+error: 1 dependencies of derivation '/nix/store/31xlc73446ydi4rmhzc225jnjqkcwd0b-pureref-1.11.1-extracted.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/g7h6vi4hrar2zps1wqpxci1syc72p8iv-pureref-1.11.1-init.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/n9hgg845npfgn7fsnm1zmgkf4gv5f79v-pureref-1.11.1-bwrap.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5p4mjmr2704yks7w8cqdkjv3djqqgq0r-pureref-1.11.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/b0xgjdirwcjmwg3pq16cz31s8qj52fs8-user-environment.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kzppamikvj4q4n425lr859icnwss5nmd-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/9f19d85x87r2m30szx915s9xcb0m81q2-nixos-system-nixos-24.05.6206.d063c1dd113c.drv' failed to build
+
+```
+### Additional context
+
+There seems to be a hash mismatch, pureref probably patched something going back older versions, should be a simple problem to fix
+### Notify maintainers
+
+@ElnuDev
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.59, NixOS, 24.05 (Uakari), 24.05.6206.d063c1dd113c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixos-24.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354741

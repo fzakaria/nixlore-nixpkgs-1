@@ -1,15 +1,15 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isync: add post-1.5.0 commits
-Date: Sat, 09 Nov 2024 15:06:32 +0000
-Message-ID: <345713.c2466251207@nixpkgs.nixlore.dev>
-In-Reply-To: <345713@nixpkgs.nixlore.dev>
-References: <345713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libratbag: 0.17 -> 0.18; piper: 0.7 -> 0.8; format with nixfmt
+Date: Sat, 09 Nov 2024 15:27:03 +0000
+Message-ID: <345782.c2466257476@nixpkgs.nixlore.dev>
+In-Reply-To: <345782@nixpkgs.nixlore.dev>
+References: <345782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345713#issuecomment-2466251207
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345782#issuecomment-2466257476
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be nice to have those fixes included as there are a few breaking changes without them.
+Rebased to resolve the merge conflict.

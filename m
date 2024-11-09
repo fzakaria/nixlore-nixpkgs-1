@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.6.57+ io_uring stall ("yarn install takes indefinitely")
-Date: Sat, 09 Nov 2024 06:06:54 +0000
-Message-ID: <353709.closed.1731132414@nixpkgs.nixlore.dev>
-In-Reply-To: <353709@nixpkgs.nixlore.dev>
-References: <353709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin: don't inherit libsForQt5 scope
+Date: Sat, 09 Nov 2024 06:11:50 +0000
+Message-ID: <354028.merged.1731132710@nixpkgs.nixlore.dev>
+In-Reply-To: <354028@nixpkgs.nixlore.dev>
+References: <354028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353709
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354028
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 019690580c201adec4af78d79a7e6ad565a6c9e1.

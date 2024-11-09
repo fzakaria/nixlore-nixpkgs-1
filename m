@@ -1,39 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.pyvex: 9.2.126 -> 9.2.127
-Date: Sat, 09 Nov 2024 10:32:51 +0000
-Message-ID: <354742.patch.82870db16ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.claripy: 9.2.126 -> 9.2.127
+Date: Sat, 09 Nov 2024 10:32:52 +0000
+Message-ID: <354742.patch.7a83dade0a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <354742@nixpkgs.nixlore.dev>
 References: <354742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354742/commits/82870db16ad246b618d4a65eb11524ff29cdbe25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354742/commits/7a83dade0a7d3c6f9b4aa479e02f8bf4e86d1bb0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.126...v9.2.127
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
+ pkgs/development/python-modules/claripy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index eb0b5a212c60..acebbd90ef9f 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index a182aaf8da47..1b474003ad60 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "claripy";
 -  version = "9.2.126";
 +  version = "9.2.127";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-bi4DKqT+MFLCJgVN+EegED0d6XbUuZ2GS/vsHU6FMgw=";
-+    hash = "sha256-pBbbYtI2ITky6xw09/MSMvCk7HZUCJaMP86GSFkSa1o=";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "claripy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-clS7O0WVY9jtuG1RF8c+14nlN9/U/29fEtVNnmGslQU=";
++    hash = "sha256-uiB67+5zfLig1TgAzniWaRhibJKmdOPMDAfDVVfMs/0=";
    };
  
-   build-system = [ setuptools ];
+   # z3 does not provide a dist-info, so python-runtime-deps-check will fail

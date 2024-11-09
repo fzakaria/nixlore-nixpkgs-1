@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pluginupdate.py: fix bugs and add improvements; vimPlugins: sort properly
-Date: Fri, 08 Nov 2024 23:53:59 +0000
-Message-ID: <353786.r2425081396@nixpkgs.nixlore.dev>
-In-Reply-To: <353786@nixpkgs.nixlore.dev>
-References: <353786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.isgx: mark as broken for kernels >= 6.4
+Date: Sat, 09 Nov 2024 00:09:20 +0000
+Message-ID: <353876.merged.1731110960@nixpkgs.nixlore.dev>
+In-Reply-To: <353876@nixpkgs.nixlore.dev>
+References: <353876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353786#pullrequestreview-2425081396
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353876
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM ! Good job :)
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 8cccca1f90fcf50bc6d1b061e95b839b84a46a64.

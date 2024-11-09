@@ -1,27 +1,32 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nzportable: init at 2.0.0-indev+20241012190425
-Date: Thu, 07 Nov 2024 22:07:39 +0000
-Message-ID: <312424.rc1833431370@nixpkgs.nixlore.dev>
-In-Reply-To: <312424.rc1829020029@nixpkgs.nixlore.dev>
-References: <312424@nixpkgs.nixlore.dev> <312424.rc1829020029@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 02:40:56 +0000
+Message-ID: <312424.rc1835228995@nixpkgs.nixlore.dev>
+In-Reply-To: <312424.patch.c548504474ae@nixpkgs.nixlore.dev>
+References: <312424@nixpkgs.nixlore.dev> <312424.patch.c548504474ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312424#discussion_r1833431370
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312424#discussion_r1835228995
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fastcrc/default.nix b/pkgs/development/python-modules/fastcrc/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/nz/nzportable/fteqw.nix b/pkgs/by-name/nz/nzportable/fteqw.nix
+> @@ -0,0 +1,176 @@
 > [...]
-> +  ];
-> +
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit src;
-> +    name = "${pname}-${version}";
-> +    hash = "sha256-HSYntwCIHtfAaIdEqw7kofO3lpeYcCiGlafOgI5K7mk=";
-> +  };
-> +
+> +  libopus,
+> +  dbus,
+> +  fontconfig,
+> +  SDL2,
+> +  bullet,
+> +  openexr,
+> +  sqlite,
+> +  addOpenGLRunpath,
 
-That does it! Many thanks ❤️
+```suggestion
+  addDriverRunpath,
+```
+see ofborg eval error.
+
+Besides this, LGTM.

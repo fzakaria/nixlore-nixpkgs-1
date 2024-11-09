@@ -1,23 +1,30 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnuradioPackages.bladeRF: init at 0-unstable-2023-11-20
-Date: Sat, 09 Nov 2024 19:29:37 +0000
-Message-ID: <345249.c2466420551@nixpkgs.nixlore.dev>
-In-Reply-To: <345249@nixpkgs.nixlore.dev>
-References: <345249@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 20:37:08 +0000
+Message-ID: <345249.rc1835520197@nixpkgs.nixlore.dev>
+In-Reply-To: <345249.patch.27d0dee29843@nixpkgs.nixlore.dev>
+References: <345249@nixpkgs.nixlore.dev> <345249.patch.27d0dee29843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345249#issuecomment-2466420551
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345249#discussion_r1835520197
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 345249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/gnuradio-modules/bladeRF/default.nix b/pkgs/development/gnuradio-modules/bladeRF/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      spdlog
+> +    ]
+> +    ++ lib.optionals (gnuradio.hasFeature "python-support") [
+> +      python.pkgs.numpy
+> +      python.pkgs.pybind11
+> +    ];
+> +  cmakeFlags = [
+> +    (if (gnuradio.hasFeature "python-support") then "-DENABLE_PYTHON=ON" else "-DENABLE_PYTHON=OFF")
 
-  1 package failed to build:
-
-- gnuradio3_8Packages.bladeRF
-
-  1 package built:
-
-- gnuradioPackages.bladeRF
+```suggestion
+    (lib.cmakeBool "ENABLE_PYTHON" (gnuradio.hasFeature "python-support"))
+```
+Should also work

@@ -1,109 +1,185 @@
 From: "octvs" <octvs@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.arxiv: init at 2.1.0
-Date: Sat, 09 Nov 2024 18:18:37 +0000
-Message-ID: <354823.patch.89281cba811d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.papis: 0.13 -> 0.14
+Date: Sat, 09 Nov 2024 18:18:38 +0000
+Message-ID: <354823.patch.bfec9ac86589@nixpkgs.nixlore.dev>
 In-Reply-To: <354823@nixpkgs.nixlore.dev>
 References: <354823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823/commits/89281cba811ddd2f18cabe1b11bb21d8c19b82b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823/commits/bfec9ac865899a6d6f86b3e9bd9c0b773f51f3dc
 X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arxiv/default.nix          | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/arxiv/default.nix
+ .../python-modules/papis/default.nix          | 93 ++++++++++---------
+ 1 file changed, 47 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/development/python-modules/arxiv/default.nix b/pkgs/development/python-modules/arxiv/default.nix
-new file mode 100644
-index 000000000000..87628f6d2cb6
---- /dev/null
-+++ b/pkgs/development/python-modules/arxiv/default.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
+diff --git a/pkgs/development/python-modules/papis/default.nix b/pkgs/development/python-modules/papis/default.nix
+index f7f36edfb201..c2f4b8f21d6d 100644
+--- a/pkgs/development/python-modules/papis/default.nix
++++ b/pkgs/development/python-modules/papis/default.nix
+@@ -1,62 +1,65 @@
+ {
+   lib,
+-  stdenv,
+-  arxiv2bib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  setuptools,
++  hatchling,
 +
 +  # dependencies
-+  feedparser,
-+  requests,
-+
++  arxiv,
+   beautifulsoup4,
+   bibtexparser,
+-  buildPythonPackage,
+-  chardet,
+   click,
+   colorama,
+-  configparser,
+   dominate,
+-  fetchFromGitHub,
+   filetype,
+   habanero,
+   isbnlib,
+   lxml,
++  platformdirs,
+   prompt-toolkit,
+   pygments,
+   pyparsing,
+-  pytestCheckHook,
+   python-doi,
+   python-slugify,
+-  pythonOlder,
+   pyyaml,
+   requests,
+   stevedore,
+-  tqdm,
+-  typing-extensions,
+-  whoosh,
+-}:
+ 
 +  # tests
-+  mock,
++  docutils,
++  git,
 +  pytestCheckHook,
++  sphinx,
++  sphinx-click,
 +}:
-+buildPythonPackage rec {
-+  pname = "arxiv";
-+  version = "2.1.3";
+ buildPythonPackage rec {
+   pname = "papis";
+-  version = "0.13";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
++  version = "0.14";
 +  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lukasschwab";
-+    repo = "arxiv.py";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Niu3N0QTVxucboQx1FQq1757Hjj1VVWeDZn7O7YtjWY=";
-+  };
-+
-+  build-system = [ setuptools ];
+ 
+   src = fetchFromGitHub {
+     owner = "papis";
+-    repo = pname;
++    repo = "papis";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iRrf37hq+9D01JRaQIqg7yTPbLX6I0ZGnzG3r1DX464=";
++    hash = "sha256-UpZoMYk4URN8tSFGIynVzWMk+9S0izROAgbx6uI2cN8=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    arxiv2bib
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    feedparser
-+    requests
-+  ];
++    arxiv
+     beautifulsoup4
+     bibtexparser
+-    chardet
+     click
+     colorama
+-    configparser
+     dominate
+     filetype
+     habanero
+     isbnlib
+     lxml
++    platformdirs
+     prompt-toolkit
+     pygments
+     pyparsing
+@@ -65,52 +68,50 @@ buildPythonPackage rec {
+     pyyaml
+     requests
+     stevedore
+-    tqdm
+-    typing-extensions
+-    whoosh
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=papis" ""
++    substituteInPlace pyproject.toml \
++      --replace-fail "--cov=papis" ""
+   '';
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "papis" ];
 +
 +  nativeCheckInputs = [
++    docutils
++    git
 +    pytestCheckHook
-+    mock
++    sphinx
++    sphinx-click
 +  ];
-+
-+  disabledTests = [
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d);
+   '';
+ 
+-  pytestFlagsArray = [ "papis tests" ];
++  pytestFlagsArray = [
++    "papis"
++    "tests"
++  ];
+ 
+   disabledTestPaths = [
 +    # Require network access
-+    "test_from_feed_entry"
-+    "test_download_from_query"
-+    "test_download_tarfile_from_query"
-+    "test_download_with_custom_slugify_from_query"
-+    "test_get_short_id"
-+    "test_invalid_format_id"
-+    "test_invalid_id"
-+    "test_legacy_ids"
-+    "test_max_results"
-+    "test_missing_title"
-+    "test_no_duplicates"
-+    "test_nonexistent_id_in_list"
-+    "test_offset"
-+    "test_query_page_count"
-+    "test_result_shape"
-+    "test_search_results_offset"
+     "tests/downloaders"
+     "papis/downloaders/usenix.py"
+   ];
+ 
+   disabledTests = [
+-    "get_document_url"
+-    "match"
+-    "test_doi_to_data"
+-    "test_downloader_getter"
+-    "test_general"
+-    "test_get_config_dirs"
+-    "test_get_configuration"
+-    "test_get_data"
+-    "test_valid_dblp_key"
+-    "test_validate_arxivid"
+-    "test_yaml"
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_default_opener" ];
+-
+-  pythonImportsCheck = [ "papis" ];
++    # Require network access
++    "test_yaml_unicode_dump"
 +  ];
-+
-+  pythonImportsCheck = [ "arxiv" ];
-+
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "Python wrapper for the arXiv API";
-+    homepage = "https://github.com/lukasschwab/arxiv.py";
-+    changelog = "https://github.com/lukasschwab/arxiv.py/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.octvs ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3781cbfb0b26..4b60e32fc0e1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -810,6 +810,8 @@ self: super: with self; {
- 
-   arviz = callPackage ../development/python-modules/arviz { };
- 
-+  arxiv = callPackage ../development/python-modules/arxiv { };
-+
-   arxiv2bib = callPackage ../development/python-modules/arxiv2bib { };
- 
-   asana = callPackage ../development/python-modules/asana { };
+     description = "Powerful command-line document and bibliography manager";
+     mainProgram = "papis";
+     homepage = "https://papis.readthedocs.io/";
+     changelog = "https://github.com/papis/papis/blob/v${version}/CHANGELOG.md";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
+       nico202
+       teto
+     ];

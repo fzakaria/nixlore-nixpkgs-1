@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tools: 1.8-unstable-2024-03-18 -> 1.9
-Date: Sat, 09 Nov 2024 09:24:18 +0000
-Message-ID: <353042.merged.1731144258@nixpkgs.nixlore.dev>
-In-Reply-To: <353042@nixpkgs.nixlore.dev>
-References: <353042@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Acter
+Date: Sat, 09 Nov 2024 10:24:05 +0000
+Message-ID: <352997.c2466161886@nixpkgs.nixlore.dev>
+In-Reply-To: <352997@nixpkgs.nixlore.dev>
+References: <352997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352997#issuecomment-2466161886
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54baabae77a702ce328480ba03939583d6dc6d74.
+Just a small correction - Acter is not GPLv3 but uses its own custom (non-FOSS) license that would turn into AGPLv3 after a given date. I'm not sure how to model this in Nixpkgs but it's pretty similar to MariaDB's Business Source License which I believe we already have here.

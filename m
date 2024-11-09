@@ -1,26 +1,46 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "shriv" <shriv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] positron-bin: init at 2024.11.0-116
-Date: Sat, 09 Nov 2024 04:06:54 +0000
-Message-ID: <345140.c2466034206@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 05:17:31 +0000
+Message-ID: <345140.c2466055558@nixpkgs.nixlore.dev>
 In-Reply-To: <345140@nixpkgs.nixlore.dev>
 References: <345140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345140#issuecomment-2466034206
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345140#issuecomment-2466055558
+X-GitHub-Login: shriv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This probably has to do with how the wrapper works. Try using this set of `buildInputs`:
+Thanks for testing @detroyejr  and @rpodcast :-) Much appreciated! 
+I tried the following `flake.nix` on two different Macs; one with Sonoma 14.5 and the other with Seqouia 15.1 (my original test laptop) since I only upgraded OS a couple of days ago. The error appears on both, even with the addition of `httr` as suggested above. Let me know if there is anything else I can test :-) 
 
-```nix
-buildInputs = with pkgs; [
-  pkgs.R
-  pkgs.rPackages.httr
-  positron-bin
-];
 ```
-At least on NixOS, I get a working positron + and R installation with the one package.
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+  outputs = { self, nixpkgs, flake-utils }:
 
-@shriv if you're still having issues on MacOS, I'll try to take a look in a VM if I can.
+  flake-utils.lib.eachDefaultSystem (system:
+    let
+	allow-unfree = pkg: builtins.elem (nixpkgs.lib.getName pkg) [ "positron-bin" ];
+	pkgs = import nixpkgs { inherit system;
+							config.allowUnfreePredicate = allow-unfree;
+							};
+	R-dev = pkgs.rWrapper.override {
+        packages = with pkgs.rPackages; [
+          httr
+        ];
+      };
+    in {
+      devShells.default = pkgs.mkShell {
+        buildInputs = with pkgs; [
+          R-dev
+          positron-bin
+        ];
+      };
+    });
+}
+```

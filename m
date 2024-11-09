@@ -1,51 +1,62 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/34] python3Packages.darkgraylib: init at 2.0.1
-Date: Sat, 09 Nov 2024 20:02:20 +0000
-Message-ID: <354836.patch.6db69ed7a198@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/34] graylint: init at 2.0.0
+Date: Sat, 09 Nov 2024 20:02:21 +0000
+Message-ID: <354836.patch.a0416cfd2c12@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/6db69ed7a1982f405218dd554eaac560efe5d17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/a0416cfd2c12a239ec8bd4595345b6c65693dcb7
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/darkgraylib/default.nix    | 58 +++++++++++++++++++
+ pkgs/by-name/gr/graylint/package.nix          |  1 +
+ .../python-modules/graylint/default.nix       | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/darkgraylib/default.nix
+ 3 files changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/gr/graylint/package.nix
+ create mode 100644 pkgs/development/python-modules/graylint/default.nix
 
-diff --git a/pkgs/development/python-modules/darkgraylib/default.nix b/pkgs/development/python-modules/darkgraylib/default.nix
+diff --git a/pkgs/by-name/gr/graylint/package.nix b/pkgs/by-name/gr/graylint/package.nix
 new file mode 100644
-index 000000000000..b61e1ccc383d
+index 000000000000..e630c5c0fc2c
 --- /dev/null
-+++ b/pkgs/development/python-modules/darkgraylib/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/gr/graylint/package.nix
+@@ -0,0 +1 @@
++{ python3Packages }: python3Packages.toPythonApplication python3Packages.graylint
+diff --git a/pkgs/development/python-modules/graylint/default.nix b/pkgs/development/python-modules/graylint/default.nix
+new file mode 100644
+index 000000000000..4cc54b62d887
+--- /dev/null
++++ b/pkgs/development/python-modules/graylint/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  toml,
++  darkgraylib,
 +  pygments,
 +  pytestCheckHook,
 +  pytest-kwparametrize,
++  mypy,
++  pip-requirements-parser,
 +  gitMinimal,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "darkgraylib";
-+  version = "2.0.1";
++  pname = "graylint";
++  version = "2.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "akaihola";
-+    repo = "darkgraylib";
++    repo = "graylint";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-095k+ExvOMfGQdoVEI4EnAvFWzw81wYsBO9ATYH/V8E=";
++    hash = "sha256-AAdU0PyZUGb07EvrexDn75RpZ7F7XeWcNf0KYVn0E5o=";
 +  };
 +
 +  build-system = [
@@ -53,7 +64,7 @@ index 000000000000..b61e1ccc383d
 +  ];
 +
 +  dependencies = [
-+    toml
++    darkgraylib
 +  ];
 +
 +  optional-dependencies = {
@@ -63,35 +74,32 @@ index 000000000000..b61e1ccc383d
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-kwparametrize
++    pip-requirements-parser
++    mypy
 +    gitMinimal
-+  ] ++ optional-dependencies.color;
-+
-+  disabledTestPaths = [
-+    "src/darkgraylib/*.py"
-+    "src/darkgraylib/highlighting/*.py"
-+    "src/darkgraylib/testtools/*.py"
 +  ];
 +
-+  pythonImportsCheck = [ "darkgraylib" ];
++  pythonImportsCheck = [ "graylint" ];
 +
 +  meta = {
-+    changelog = "https://github.com/akaihola/darkgraylib/releases/tag/v${version}";
-+    description = "Common supporting code for Darker and Graylint";
-+    homepage = "https://github.com/akaihola/darkgraylib";
++    changelog = "https://github.com/akaihola/graylint/releases/tag/v${version}";
++    description = "Run linters and show only new errors compared to an older commit";
++    homepage = "https://github.com/akaihola/graylint";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
++    mainProgram = "graylint";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e20af97b1d01..84ed0e5b1352 100644
+index 84ed0e5b1352..16946c9d86e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2910,6 +2910,8 @@ self: super: with self; {
+@@ -5601,6 +5601,8 @@ self: super: with self; {
  
-   darkdetect = callPackage ../development/python-modules/darkdetect { };
+   graspologic-native = callPackage ../development/python-modules/graspologic-native { };
  
-+  darkgraylib = callPackage ../development/python-modules/darkgraylib { };
++  graylint = callPackage ../development/python-modules/graylint { };
 +
-   dasbus = callPackage ../development/python-modules/dasbus { };
+   greatfet = callPackage ../development/python-modules/greatfet { };
  
-   dash = callPackage ../development/python-modules/dash { };
+   great-expectations = callPackage ../development/python-modules/great-expectations { };

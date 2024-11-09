@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ssh: disable `authorizedKeysInHomedir` by default (v2)
-Date: Sat, 09 Nov 2024 13:49:59 +0000
-Message-ID: <350097.c2466223811@nixpkgs.nixlore.dev>
-In-Reply-To: <350097@nixpkgs.nixlore.dev>
-References: <350097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wtforms: 3.1.2 -> 3.2.1
+Date: Sat, 09 Nov 2024 20:48:19 +0000
+Message-ID: <350180.merged.1731185299@nixpkgs.nixlore.dev>
+In-Reply-To: <350180@nixpkgs.nixlore.dev>
+References: <350180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350097#issuecomment-2466223811
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350180
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> breaking change, will have to wait until after stable release
-
-The change is gated on stateVersion, it's okay.
+Merged into master as d429e8592fb8fc2b3efaeb9959ed937b89a94436.

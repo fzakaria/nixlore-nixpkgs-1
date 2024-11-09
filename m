@@ -1,33 +1,96 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] icdiff: Make python module in python3Packages
-Date: Sat, 09 Nov 2024 20:02:34 +0000
-Message-ID: <354836.patch.637219c1ae52@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] python3Packages.python-statemachine: init at 2.4.0
+Date: Sat, 09 Nov 2024 20:02:35 +0000
+Message-ID: <354836.patch.70e322a9b3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/637219c1ae5263c62ed8c4416373d26d2dc9fa8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/70e322a9b3d1fffa638d2988b1ac94aaeeae2177
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-statemachine/default.nix           | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-statemachine/default.nix
 
+diff --git a/pkgs/development/python-modules/python-statemachine/default.nix b/pkgs/development/python-modules/python-statemachine/default.nix
+new file mode 100644
+index 000000000000..0a195066aeff
+--- /dev/null
++++ b/pkgs/development/python-modules/python-statemachine/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  pydot,
++  pytestCheckHook,
++  pytest-cov-stub,
++  pytest-sugar,
++  pytest-mock,
++  pytest-benchmark,
++  pytest-asyncio,
++  django,
++  pytest-django,
++}:
++
++buildPythonPackage rec {
++  pname = "python-statemachine";
++  version = "2.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fgmacedo";
++    repo = "python-statemachine";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ykC0jTPgCikHx+oKSqv+tKtlWZDQ1KBqf6G4qJelcQc=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  optional-dependencies = {
++    diagrams = [ pydot ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++    pytest-sugar
++    pytest-mock
++    pytest-benchmark
++    pytest-asyncio
++    django
++    pytest-django
++    pydot
++  ];
++
++  pythonImportsCheck = [ "statemachine" ];
++
++  meta = {
++    description = "Python Finite State Machines made easy";
++    homepage = "https://github.com/fgmacedo/python-statemachine";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pyrox0 ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7bbabeca794..fdaa49536d73 100644
+index fdaa49536d73..eb6bf7a1c479 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6182,6 +6182,10 @@ self: super: with self; {
+@@ -13352,6 +13352,8 @@ self: super: with self; {
  
-   icalevents = callPackage ../development/python-modules/icalevents { };
+   python-sql = callPackage ../development/python-modules/python-sql { };
  
-+  icdiff = toPythonModule (pkgs.icdiff.override {
-+    python3Packages = self;
-+  });
++  python-statemachine = callPackage ../development/python-modules/python-statemachine { };
 +
-   icecream = callPackage ../development/python-modules/icecream { };
+   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
  
-   iceportal = callPackage ../development/python-modules/iceportal { };
+   python-technove = callPackage ../development/python-modules/python-technove { };

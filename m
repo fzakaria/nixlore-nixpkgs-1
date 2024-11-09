@@ -1,55 +1,40 @@
-From: "Louis Thevenet" <louis.tvnt@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-tasks: init at 0.4.0
-Date: Sat, 09 Nov 2024 10:45:39 +0000
-Message-ID: <354744.patch.e36c592733b2@nixpkgs.nixlore.dev>
-In-Reply-To: <354744@nixpkgs.nixlore.dev>
-References: <354744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-forecast: init at 0.1.0
+Date: Sat, 09 Nov 2024 10:48:10 +0000
+Message-ID: <354661.c2466169294@nixpkgs.nixlore.dev>
+In-Reply-To: <354661@nixpkgs.nixlore.dev>
+References: <354661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354744/commits/e36c592733b2928e7b6d3d33782a383e1d49d173
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354661#issuecomment-2466169294
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vault-tasks/package.nix | 30 +++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/va/vault-tasks/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
-new file mode 100644
-index 000000000000..a2fe3177c89e
---- /dev/null
-+++ b/pkgs/by-name/va/vault-tasks/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "vault-tasks";
-+  version = "0.4.0";
-+  src = fetchFromGitHub {
-+    owner = "louis-thevenet";
-+    repo = "vault-tasks";
-+    rev = "v${version}";
-+    hash = "sha256-owpdBkJwSTLtRhPdQMybZpfrZyww1zwFIydFdZb76Uo=";
-+  };
-+  cargoHash = "sha256-7AZItl459Gsqd6I5MNhJm6cH7Oze3wCsejJGztPSICw=";
-+
-+  postInstall = "install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications";
-+
-+  meta = {
-+    description = "TUI Markdown Task Manager";
-+    longDescription = ''
-+      vault-tasks is a TUI Markdown task manager.
-+      It will parse any Markdown file or vault and display the tasks it contains.
-+    '';
-+    homepage = "https://github.com/louis-thevenet/vault-tasks";
-+    license = lib.licenses.mit;
-+    mainProgram = "vault-tasks";
-+    maintainers = with lib.maintainers; [ louis-thevenet ];
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354661`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-forecast
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-forecast
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nix-forecast

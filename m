@@ -1,33 +1,32 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ixhbinphoenix" <ixhbinphoenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psutil: use placeholder "out" instead of $out
-Date: Sat, 09 Nov 2024 14:57:39 +0000
-Message-ID: <354785.patch.17a4a3632194@nixpkgs.nixlore.dev>
-In-Reply-To: <354785@nixpkgs.nixlore.dev>
-References: <354785@nixpkgs.nixlore.dev>
+Subject: Package request: Zipline
+Date: Sat, 09 Nov 2024 15:01:59 +0000
+Message-ID: <354786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354785/commits/17a4a36321947c3c35d0eb1a1507cc836899025d
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354786
+X-GitHub-Login: ixhbinphoenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid depending on bash eval behavior of pytestFlagsArray, which we'd
-like to remove.
----
- pkgs/development/python-modules/psutil/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index ee3f390b79af..ee79e250e1d7 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-   # - the other disabled tests are likely due to sanboxing (missing specific errors)
-   pytestFlagsArray = [
-     # Note: $out must be referenced as test import paths are relative
--    "$out/${python.sitePackages}/psutil/tests/test_system.py"
-+    "${placeholder "out"}/${python.sitePackages}/psutil/tests/test_system.py"
-   ];
- 
-   disabledTests = [
+A ShareX/file upload server, with link shortening, password protection, 2FA, oauth and lots more
+
+**Metadata**
+
+* homepage URL: https://zipline.diced.sh/
+* source URL: https://github.com/diced/zipline
+* license: MIT
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354786

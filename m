@@ -1,22 +1,34 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
-Date: Sat, 09 Nov 2024 09:31:42 +0000
-Message-ID: <354063.rc1835327394@nixpkgs.nixlore.dev>
-In-Reply-To: <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
-References: <354063@nixpkgs.nixlore.dev> <354063.patch.7cb44f20f6b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno-cli: init at 1.34.2
+Date: Sat, 09 Nov 2024 09:39:32 +0000
+Message-ID: <354111.rc1835328490@nixpkgs.nixlore.dev>
+In-Reply-To: <354111.patch.358c74b3328b@nixpkgs.nixlore.dev>
+References: <354111@nixpkgs.nixlore.dev> <354111.patch.358c74b3328b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#discussion_r1835327394
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354111#discussion_r1835328490
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -148,6 +150,7 @@ rustPlatform.buildRustPackage rec {
->      protobuf
->      rustPlatform.bindgenHook
->      cargo-about
-> +    makeWrapper
+> diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  buildInputs =
+> +    [
+> +      pango
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      # fix for: https://github.com/NixOS/nixpkgs/issues/272156
+> +      apple-sdk_11
+> +    ];
 
-This should be wrapped by `lib.optional stdenv.hostPlatform.isLinux` (although it builds fine on darwin either way, just to avoid an unnecessary dependency)
+@mattpolzin can you check if this necessary? Also a quick test on darwin would be welcome :)
+
+```suggestion
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      # fix for: https://github.com/NixOS/nixpkgs/issues/272156
+      apple-sdk_11
+    ];
+```

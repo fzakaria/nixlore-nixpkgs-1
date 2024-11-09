@@ -1,27 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] teamspeak3: modernise
-Date: Sat, 09 Nov 2024 20:55:23 +0000
-Message-ID: <354161.rc1835523113@nixpkgs.nixlore.dev>
-In-Reply-To: <354161.rc1835352444@nixpkgs.nixlore.dev>
-References: <354161@nixpkgs.nixlore.dev> <354161.rc1835352444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qualisys-cpp-sdk: init at 2024.2
+Date: Sat, 09 Nov 2024 20:56:07 +0000
+Message-ID: <354254.c2466457387@nixpkgs.nixlore.dev>
+In-Reply-To: <354254@nixpkgs.nixlore.dev>
+References: <354254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1835523113
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354254#issuecomment-2466457387
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +  # sure the dep is in nativeBuildInputs.
-> +  unpackPhase = ''
-> +    runHook preUnpack
-> +
-> +    # Run the installer script non-interactively
-> +    echo -e '\ny' | PAGER=cat sh -e $src
-> +
-> +    mv TeamSpeak3-Client-linux_${arch}/* .
+Result of `nixpkgs-review pr 354254` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can see where you're coming from but I think it's just a lot simpler to do it this way.
+  1 package built:
+
+- qualisys-cpp-sdk

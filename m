@@ -1,19 +1,17 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.28.1 -> 11.29.0
-Date: Sat, 09 Nov 2024 15:48:55 +0000
-Message-ID: <354722.r2425467044@nixpkgs.nixlore.dev>
-In-Reply-To: <354722@nixpkgs.nixlore.dev>
-References: <354722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.multiscale-spatial-image: 2.0.0 -> 2.0.1
+Date: Sat, 09 Nov 2024 15:49:17 +0000
+Message-ID: <354720.r2425467107@nixpkgs.nixlore.dev>
+In-Reply-To: <354720@nixpkgs.nixlore.dev>
+References: <354720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354722#pullrequestreview-2425467044
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354720#pullrequestreview-2425467107
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

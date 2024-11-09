@@ -1,47 +1,349 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aider-chat: add playwright version
-Date: Sat, 09 Nov 2024 15:48:39 +0000
-Message-ID: <354796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aider-chat: add playwright version
+Date: Sat, 09 Nov 2024 15:48:40 +0000
+Message-ID: <354796.patch.4f101cae7065@nixpkgs.nixlore.dev>
+In-Reply-To: <354796@nixpkgs.nixlore.dev>
+References: <354796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354796/commits/4f101cae7065eefedba458cadf99c0f103e6decf
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add a variant with playwright to make it more convenient to use the full features.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ai/aider-chat/package.nix | 310 +++++++++++++------------
+ 1 file changed, 160 insertions(+), 150 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354796
-base-commit: df67f3f7b25a86dbc6e02399a6860e5a68410d87
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index 0218dcd0830d..ab55239d814e 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -13,166 +13,176 @@ let
+     packageOverrides = _: super: { tree-sitter = super.tree-sitter_0_21; };
+   };
+   version = "0.62.0";
+-in
+-python3.pkgs.buildPythonApplication {
+-  pname = "aider-chat";
+-  inherit version;
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "Aider-AI";
+-    repo = "aider";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-o5vyOaJSUcdwuHBbzgpo5RDpZLnIur5dM+b7Y7PVBXA=";
+-  };
++  aider-chat = python3.pkgs.buildPythonApplication {
++    pname = "aider-chat";
++    inherit version;
++    pyproject = true;
+ 
+-  pythonRelaxDeps = true;
++    src = fetchFromGitHub {
++      owner = "Aider-AI";
++      repo = "aider";
++      rev = "refs/tags/v${version}";
++      hash = "sha256-o5vyOaJSUcdwuHBbzgpo5RDpZLnIur5dM+b7Y7PVBXA=";
++    };
+ 
+-  build-system = with python3.pkgs; [ setuptools-scm ];
++    pythonRelaxDeps = true;
+ 
+-  dependencies = with python3.pkgs; [
+-    aiohappyeyeballs
+-    aiohttp
+-    aiosignal
+-    annotated-types
+-    anyio
+-    attrs
+-    backoff
+-    beautifulsoup4
+-    certifi
+-    cffi
+-    charset-normalizer
+-    click
+-    configargparse
+-    diff-match-patch
+-    diskcache
+-    distro
+-    filelock
+-    flake8
+-    frozenlist
+-    fsspec
+-    gitdb
+-    gitpython
+-    grep-ast
+-    h11
+-    httpcore
+-    httpx
+-    huggingface-hub
+-    idna
+-    importlib-resources
+-    jinja2
+-    jiter
+-    json5
+-    jsonschema
+-    jsonschema-specifications
+-    litellm
+-    markdown-it-py
+-    markupsafe
+-    mccabe
+-    mdurl
+-    multidict
+-    networkx
+-    numpy
+-    openai
+-    packaging
+-    pathspec
+-    pexpect
+-    pillow
+-    prompt-toolkit
+-    psutil
+-    ptyprocess
+-    pycodestyle
+-    pycparser
+-    pydantic
+-    pydantic-core
+-    pydub
+-    pyflakes
+-    pygments
+-    pypandoc
+-    pyperclip
+-    python-dotenv
+-    pyyaml
+-    referencing
+-    regex
+-    requests
+-    rich
+-    rpds-py
+-    scipy
+-    smmap
+-    sniffio
+-    sounddevice
+-    soundfile
+-    soupsieve
+-    tiktoken
+-    tokenizers
+-    tqdm
+-    tree-sitter
+-    tree-sitter-languages
+-    typing-extensions
+-    urllib3
+-    wcwidth
+-    yarl
+-    zipp
++    build-system = with python3.pkgs; [ setuptools-scm ];
+ 
+-    # Not listed in requirements
+-    mixpanel
+-    monotonic
+-    posthog
+-    propcache
+-    python-dateutil
+-  ];
++    dependencies = with python3.pkgs; [
++      aiohappyeyeballs
++      aiohttp
++      aiosignal
++      annotated-types
++      anyio
++      attrs
++      backoff
++      beautifulsoup4
++      certifi
++      cffi
++      charset-normalizer
++      click
++      configargparse
++      diff-match-patch
++      diskcache
++      distro
++      filelock
++      flake8
++      frozenlist
++      fsspec
++      gitdb
++      gitpython
++      grep-ast
++      h11
++      httpcore
++      httpx
++      huggingface-hub
++      idna
++      importlib-resources
++      jinja2
++      jiter
++      json5
++      jsonschema
++      jsonschema-specifications
++      litellm
++      markdown-it-py
++      markupsafe
++      mccabe
++      mdurl
++      multidict
++      networkx
++      numpy
++      openai
++      packaging
++      pathspec
++      pexpect
++      pillow
++      prompt-toolkit
++      psutil
++      ptyprocess
++      pycodestyle
++      pycparser
++      pydantic
++      pydantic-core
++      pydub
++      pyflakes
++      pygments
++      pypandoc
++      pyperclip
++      python-dotenv
++      pyyaml
++      referencing
++      regex
++      requests
++      rich
++      rpds-py
++      scipy
++      smmap
++      sniffio
++      sounddevice
++      soundfile
++      soupsieve
++      tiktoken
++      tokenizers
++      tqdm
++      tree-sitter
++      tree-sitter-languages
++      typing-extensions
++      urllib3
++      wcwidth
++      yarl
++      zipp
+ 
+-  buildInputs = [ portaudio ];
++      # Not listed in requirements
++      mixpanel
++      monotonic
++      posthog
++      propcache
++      python-dateutil
++    ];
+ 
+-  nativeCheckInputs = (with python3.pkgs; [ pytestCheckHook ]) ++ [ gitMinimal ];
++    buildInputs = [ portaudio ];
+ 
+-  disabledTestPaths = [
+-    # Tests require network access
+-    "tests/scrape/test_scrape.py"
+-    # Expected 'mock' to have been called once
+-    "tests/help/test_help.py"
+-  ];
++    nativeCheckInputs = (with python3.pkgs; [ pytestCheckHook ]) ++ [ gitMinimal ];
+ 
+-  disabledTests =
+-    [
+-      # Tests require network
+-      "test_urls"
+-      "test_get_commit_message_with_custom_prompt"
+-      # FileNotFoundError
+-      "test_get_commit_message"
+-      # Expected 'launch_gui' to have been called once
+-      "test_browser_flag_imports_streamlit"
+-      # AttributeError
+-      "test_simple_send_with_retries"
+-      # Expected 'check_version' to have been called once
+-      "test_main_exit_calls_version_check"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # Tests fails on darwin
+-      "test_dark_mode_sets_code_theme"
+-      "test_default_env_file_sets_automatic_variable"
++    disabledTestPaths = [
++      # Tests require network access
++      "tests/scrape/test_scrape.py"
++      # Expected 'mock' to have been called once
++      "tests/help/test_help.py"
+     ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    export AIDER_CHECK_UPDATE=false
+-  '';
++    disabledTests =
++      [
++        # Tests require network
++        "test_urls"
++        "test_get_commit_message_with_custom_prompt"
++        # FileNotFoundError
++        "test_get_commit_message"
++        # Expected 'launch_gui' to have been called once
++        "test_browser_flag_imports_streamlit"
++        # AttributeError
++        "test_simple_send_with_retries"
++        # Expected 'check_version' to have been called once
++        "test_main_exit_calls_version_check"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        # Tests fails on darwin
++        "test_dark_mode_sets_code_theme"
++        "test_default_env_file_sets_automatic_variable"
++      ];
+ 
+-  optional-dependencies = with python3.pkgs; {
+-    playwright = [
+-      greenlet
+-      playwright
+-      pyee
+-      typing-extensions
+-    ];
+-  };
++    preCheck = ''
++      export HOME=$(mktemp -d)
++      export AIDER_CHECK_UPDATE=false
++    '';
++
++    optional-dependencies = with python3.pkgs; {
++      playwright = [
++        greenlet
++        playwright
++        pyee
++        typing-extensions
++      ];
++    };
+ 
+-  meta = {
+-    description = "AI pair programming in your terminal";
+-    homepage = "https://github.com/paul-gauthier/aider";
+-    changelog = "https://github.com/paul-gauthier/aider/blob/v${version}/HISTORY.md";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ taha-yassine ];
+-    mainProgram = "aider";
++    passthru = {
++      withPlaywright = aider-chat.overridePythonAttrs (
++        { dependencies, ... }:
++        {
++          dependencies = dependencies ++ aider-chat.optional-dependencies.playwright;
++        }
++      );
++    };
++
++    meta = {
++      description = "AI pair programming in your terminal";
++      homepage = "https://github.com/paul-gauthier/aider";
++      changelog = "https://github.com/paul-gauthier/aider/blob/v${version}/HISTORY.md";
++      license = lib.licenses.asl20;
++      maintainers = with lib.maintainers; [ taha-yassine ];
++      mainProgram = "aider";
++    };
+   };
+-}
++in
++aider-chat

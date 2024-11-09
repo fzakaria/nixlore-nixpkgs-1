@@ -1,49 +1,79 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-isns: 0.102 -> 0.103
-Date: Sat, 09 Nov 2024 16:15:13 +0000
-Message-ID: <354804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-isns: 0.102 -> 0.103
+Date: Sat, 09 Nov 2024 16:15:14 +0000
+Message-ID: <354804.patch.c91af3b51c48@nixpkgs.nixlore.dev>
+In-Reply-To: <354804@nixpkgs.nixlore.dev>
+References: <354804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354804/commits/c91af3b51c481cbef61476e42d960045d0db390d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-* https://github.com/open-iscsi/open-isns/releases/tag/v0.103
-* https://github.com/open-iscsi/open-isns/blob/master/ChangeLog
+switch to meson/ninja builds and fix split output
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+openiscsi: fix open-isns input
 ---
+ pkgs/by-name/op/open-isns/package.nix | 22 +++++++++++++++-------
+ pkgs/by-name/op/openiscsi/package.nix |  2 +-
+ 2 files changed, 16 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354804
-base-commit: dc460ec76cbff0e66e269457d7b728432263166c
+diff --git a/pkgs/by-name/op/open-isns/package.nix b/pkgs/by-name/op/open-isns/package.nix
+index 7afe13eea86a..8f892f19ff2c 100644
+--- a/pkgs/by-name/op/open-isns/package.nix
++++ b/pkgs/by-name/op/open-isns/package.nix
+@@ -1,24 +1,32 @@
+-{ lib, stdenv, openssl, fetchFromGitHub }:
++{ lib, stdenv, pkg-config, meson, ninja, openssl, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "open-isns";
+-  version = "0.102";
++  version = "0.103";
+ 
+   src = fetchFromGitHub {
+     owner = "open-iscsi";
+     repo = "open-isns";
+     rev = "v${version}";
+-    sha256 = "sha256-Vz6VqqvEr0f8AdN9NcVnruapswmoOgvAXxXSfrM3yRA=";
++    sha256 = "sha256-buqQMsoxRCbWiBDq0XAg93J7bjbdxeIernV8sDVxCAA=";
+   };
+ 
++  # The location of /var/lib is not made configurable in the meson.build file
++  postPatch = ''
++    substituteInPlace meson.build \
++        --replace-fail "/var/lib" "$out/var/lib" \
++  '';
++
++  nativeBuildInputs = [ meson ninja pkg-config ];
+   propagatedBuildInputs = [ openssl ];
+-  outputs = [ "out" "lib" ];
+-  outputInclude = "lib";
++  outputs = [ "out" "lib" "dev" "man" ];
+ 
+   configureFlags = [ "--enable-shared" ];
+ 
+-  installFlags = [ "etcdir=$(out)/etc" "vardir=$(out)/var/lib/isns" ];
+-  installTargets = [ "install" "install_hdrs" "install_lib" ];
++  mesonFlags = [
++    "-Dslp=disabled" # openslp is not maintained and labeled unsafe
++    "-Dsystemddir=${placeholder "out"}/lib/systemd"
++  ];
+ 
+   meta = with lib; {
+     description = "iSNS server and client for Linux";
+diff --git a/pkgs/by-name/op/openiscsi/package.nix b/pkgs/by-name/op/openiscsi/package.nix
+index 9bb98fbeea3b..d1074588b97f 100644
+--- a/pkgs/by-name/op/openiscsi/package.nix
++++ b/pkgs/by-name/op/openiscsi/package.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   ];
+   buildInputs = [
+     kmod
+-    (lib.getLib open-isns)
++    open-isns
+     openssl
+     systemd
+     util-linux

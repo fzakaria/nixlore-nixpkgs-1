@@ -1,17 +1,29 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymc: fix hash
-Date: Sat, 09 Nov 2024 20:51:01 +0000
-Message-ID: <354840.r2425582847@nixpkgs.nixlore.dev>
-In-Reply-To: <354840@nixpkgs.nixlore.dev>
-References: <354840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
+Date: Sat, 09 Nov 2024 20:51:02 +0000
+Message-ID: <354836.rc1835522510@nixpkgs.nixlore.dev>
+In-Reply-To: <354836.patch.2e2f1df613ae@nixpkgs.nixlore.dev>
+References: <354836@nixpkgs.nixlore.dev> <354836.patch.2e2f1df613ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354840#pullrequestreview-2425582847
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835522510
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/manage-django-project/default.nix b/pkgs/development/python-modules/manage-django-project/default.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    typeguard
+> +    pip
+> +    pip-tools
+> +    coverage
+> +    tox
+> +    darker
+> +    flake8
+> +    pkgs.pip-audit
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+```suggestion
+    pip-audit
+```

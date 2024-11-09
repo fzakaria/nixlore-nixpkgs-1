@@ -1,47 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "skeuchel" <skeuchel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nhost-cli: 1.24.5 -> 1.27.0
-Date: Sat, 09 Nov 2024 02:39:40 +0000
-Message-ID: <352589.c2466001850@nixpkgs.nixlore.dev>
-In-Reply-To: <352589@nixpkgs.nixlore.dev>
-References: <352589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-tools: 1.8-unstable-2024-03-18 -> 1.9
+Date: Sat, 09 Nov 2024 06:13:59 +0000
+Message-ID: <353042.r2425230742@nixpkgs.nixlore.dev>
+In-Reply-To: <353042@nixpkgs.nixlore.dev>
+References: <353042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352589#issuecomment-2466001850
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353042#pullrequestreview-2425230742
+X-GitHub-Login: skeuchel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Also compiles on `aarch64-linux`, `x86_64-darwin` and `riscv64-linux`. Tested basic functionality of each command.
 
-Command: `nixpkgs-review pr 352589`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nhost-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nhost-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nhost-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nhost-cli
+Reviewed-by: skeuchel <skeuchel@users.noreply.github.com>

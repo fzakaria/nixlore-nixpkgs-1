@@ -1,22 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyldavis: init at 3.4.1
-Date: Sat, 09 Nov 2024 22:08:26 +0000
-Message-ID: <354505.c2466477948@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 22:09:16 +0000
+Message-ID: <354505.c2466478111@nixpkgs.nixlore.dev>
 In-Reply-To: <354505@nixpkgs.nixlore.dev>
 References: <354505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354505#issuecomment-2466477948
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354505#issuecomment-2466478111
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 354505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built:
-
-- python311Packages.pyldavis
-- python311Packages.pyldavis.dist
-- python312Packages.pyldavis
-- python312Packages.pyldavis.dist
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2109

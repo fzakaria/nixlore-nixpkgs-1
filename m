@@ -1,63 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] igraph: 0.10.13 -> 0.10.15
-Date: Sat, 09 Nov 2024 17:08:30 +0000
-Message-ID: <354144.c2466300897@nixpkgs.nixlore.dev>
-In-Reply-To: <354144@nixpkgs.nixlore.dev>
-References: <354144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc983.haskell-language-server: unbreak
+Date: Sat, 09 Nov 2024 18:02:05 +0000
+Message-ID: <354305.c2466346124@nixpkgs.nixlore.dev>
+In-Reply-To: <354305@nixpkgs.nixlore.dev>
+References: <354305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354144#issuecomment-2466300897
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354305#issuecomment-2466346124
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 354144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for fixing the patch :+1:
 
-  45 packages built:
+I ran the following to test locally:
 
-- checkov
-- checkov.dist
-- hal-hardware-analyzer
-- igraph
-- igraph.dev
-- igraph.doc
-- libleidenalg
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.igraph
-- python311Packages.igraph.dist
-- python311Packages.kmapper
-- python311Packages.kmapper.dist
-- python311Packages.leidenalg
-- python311Packages.leidenalg.dist
-- python311Packages.scikit-tda
-- python311Packages.scikit-tda.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.igraph
-- python312Packages.igraph.dist
-- python312Packages.kmapper
-- python312Packages.kmapper.dist
-- python312Packages.leidenalg
-- python312Packages.leidenalg.dist
-- python312Packages.scikit-tda
-- python312Packages.scikit-tda.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
-- skytemple
-- skytemple.dist
+```bash
+cd nixpkgs
+nix build .#haskell.packages.ghc98.haskell-language-server
+```
+
+after a long while it produced a working binary. That got me to think that this patch works.
+
+How did you test this patch / what commands do you typically run to test a PR like this? This way I'll try to test it more carefully next time.
+
+(Now from reading over it, I guess `ghc98` is not ghc 9.8.3 but ghc 9.8.2. But then the patch should still have failed, right?)

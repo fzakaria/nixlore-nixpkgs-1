@@ -1,29 +1,20 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensuperclone: init at 2.4.1
-Date: Thu, 07 Nov 2024 07:32:18 +0000
-Message-ID: <279900.rc1832183162@nixpkgs.nixlore.dev>
-In-Reply-To: <279900.patch.712b3988accf@nixpkgs.nixlore.dev>
-References: <279900@nixpkgs.nixlore.dev> <279900.patch.712b3988accf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] v4l2-to-ndi: init at 0-unstable-2022-09-14
+Date: Sat, 09 Nov 2024 13:37:43 +0000
+Message-ID: <279586.rc1835368344@nixpkgs.nixlore.dev>
+In-Reply-To: <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
+References: <279586@nixpkgs.nixlore.dev> <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279900#discussion_r1832183162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279586#discussion_r1835368344
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensuperclone/package.nix b/pkgs/by-name/op/opensuperclone/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    gtk3
-> +    libconfig
-> +    libusb1
-> +    libusb-compat-0_1
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    (lib.cmakeFeature "GIT_REVISION" "nixpkgs")
+> diff --git a/pkgs/by-name/v4/v4l2-to-ndi/package.nix b/pkgs/by-name/v4/v4l2-to-ndi/package.nix
+> @@ -0,0 +1,54 @@
+> +{ lib
+> +, stdenv
 
-```suggestion
-    (lib.cmakeFeature "GIT_REVISION" finalAttrs.src.rev)
-```
+Please format with the new formatter

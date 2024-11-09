@@ -1,19 +1,25 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Sat, 09 Nov 2024 13:40:13 +0000
-Message-ID: <353513.c2466219910@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 13:41:54 +0000
+Message-ID: <353513.rc1835373158@nixpkgs.nixlore.dev>
+In-Reply-To: <353513.rc1835076598@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev> <353513.rc1835076598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2466219910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1835373158
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hsjobeki: @GetPsyched  and I discussed a bunch of alternatives, and I'd be happy to get your input on it, too.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/README.md b/pkgs/tools/nix/nixos-render-docs/README.md
+> @@ -0,0 +1,82 @@
+> +# nixos-render-docs
+> +
+> +A [CommonMark](https://commonmark.org/) and [`man-pages`](https://www.man7.org/linux/man-pages/man7/man-pages.7.html) renderer for the NixOS and Nixpkgs manuals.
+> +
+> +## Summary
+> +
+> +NixOS Render Docs is a renderer originally made for documentation written in the [DocBook](https://docbook.org/whatis) format, which was then dropped in support for CommonMark, a flavour of markdown, following [this RFC](https://github.com/NixOS/rfcs/pull/72). This shift aligns the project with more accessible documentation formats and community standards (along with the recent shift to [Diátaxis](https://diataxis.fr/)), enabling easier contributions and enhancing readability for new users.
 
-In a sense, keeping the checked-in file is a maximum-fidelity maximum-speed solution at the cost of file size and risk of merge conflicts. One possible trade for Git repo size against fidelity would be only guaranteeing stable URLs against the past two stable releases -- but that comes at the cost build time (as we'd have to fetch the release branches and run `nixos-render-docs` to extract identifiers and locations) and the requirement to keep the pointers to the release branches up to date. While we can make the checks optional and only enforce them in CI, we'd increase the contributor feedback cycle by a great deal.
-
-I'd be glad if we found a solution that does the important things well.
+This is only half-true. The conversion was definitely lossy for the Nix manual, and also broke tons of URLs and workflows. `nixos-render-docs` was tested against the DocBook output and did not loose output fidelity, at least to my knowledge.

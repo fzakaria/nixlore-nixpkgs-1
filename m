@@ -1,47 +1,125 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "Karolis Stasaitis" <contact@carlossless.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scopehal-apps: darwin support
-Date: Sat, 09 Nov 2024 17:33:38 +0000
-Message-ID: <354815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scopehal-apps: darwin support
+Date: Sat, 09 Nov 2024 17:33:39 +0000
+Message-ID: <354815.patch.5b74eb9b909e@nixpkgs.nixlore.dev>
+In-Reply-To: <354815@nixpkgs.nixlore.dev>
+References: <354815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354815/commits/5b74eb9b909e652fb27452074c071bb18c588e4e
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added support for aarch64-darwin and x86_64-darwin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scopehal-apps/package.nix | 75 +++++++++++++++--------
+ 1 file changed, 49 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354815
-base-commit: 71734a22978f744e554df1b64bd896f5986c7e57
+diff --git a/pkgs/by-name/sc/scopehal-apps/package.nix b/pkgs/by-name/sc/scopehal-apps/package.nix
+index 9b13dcf52be5..aae1cbb53f04 100644
+--- a/pkgs/by-name/sc/scopehal-apps/package.nix
++++ b/pkgs/by-name/sc/scopehal-apps/package.nix
+@@ -21,9 +21,13 @@
+   glslang,
+   spirv-tools,
+   ffts,
++  moltenvk,
++  apple-sdk_11,
++  darwinMinVersionHook,
++  llvmPackages,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "scopehal-apps";
+   version = "0-unstable-2024-09-16";
+ 
+@@ -37,30 +41,42 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    shaderc
+-    spirv-tools
+-    wrapGAppsHook4
+-  ];
++  nativeBuildInputs =
++    [
++      cmake
++      pkg-config
++      shaderc
++      spirv-tools
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      wrapGAppsHook4
++    ];
+ 
+-  buildInputs = [
+-    cairomm
+-    ffts
+-    glew
+-    glfw
+-    glslang
+-    gtkmm3
+-    liblxi
+-    libsigcxx
+-    libtirpc
+-    vulkan-headers
+-    vulkan-loader
+-    vulkan-tools
+-    yaml-cpp
+-    zstd
+-  ];
++  buildInputs =
++    [
++      cairomm
++      glew
++      glfw
++      glslang
++      liblxi
++      libsigcxx
++      vulkan-headers
++      vulkan-loader
++      vulkan-tools
++      yaml-cpp
++      zstd
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      ffts
++      gtkmm3
++      libtirpc
++    ]
++    ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ]
++    ++ lib.optionals stdenv.isDarwin [
++      apple-sdk_11
++      (darwinMinVersionHook "10.15")
++      moltenvk
++    ];
+ 
+   # Targets InitializeSearchPaths
+   postPatch = ''
+@@ -68,12 +84,19 @@ stdenv.mkDerivation rec {
+       --replace-fail '"/share/' '"/../share/'
+   '';
+ 
++  cmakeFlags = lib.optionals stdenv.isDarwin [
++    "-DCMAKE_INSTALL_RPATH=${lib.strings.makeLibraryPath [ vulkan-loader ]}"
++  ];
++
+   meta = {
+     description = "Advanced test & measurement remote control and analysis suite";
+     homepage = "https://www.ngscopeclient.org/";
+     license = lib.licenses.bsd3;
+     mainProgram = "ngscopeclient";
+-    maintainers = with lib.maintainers; [ bgamari ];
+-    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      bgamari
++      carlossless
++    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }

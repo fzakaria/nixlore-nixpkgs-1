@@ -1,19 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sccmhunter: Init at 1.0.6-unstable-2024-10-30
-Date: Sat, 09 Nov 2024 01:32:53 +0000
-Message-ID: <353121.r2425120078@nixpkgs.nixlore.dev>
-In-Reply-To: <353121@nixpkgs.nixlore.dev>
-References: <353121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-oauth-toolkit: 2.4.0 -> 3.0.1
+Date: Sat, 09 Nov 2024 02:37:40 +0000
+Message-ID: <353483.c2466001154@nixpkgs.nixlore.dev>
+In-Reply-To: <353483@nixpkgs.nixlore.dev>
+References: <353483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353121#pullrequestreview-2425120078
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353483#issuecomment-2466001154
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, thanks!
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Oops, sorry, my bad.

@@ -1,15 +1,17 @@
-From: "vandrw" <vandrw@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] hexpatch: init at 1.9.3
-Date: Sat, 09 Nov 2024 12:59:54 +0000
-Message-ID: <346040.c2466206300@nixpkgs.nixlore.dev>
-In-Reply-To: <346040@nixpkgs.nixlore.dev>
-References: <346040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: add post-1.5.0 commits
+Date: Sat, 09 Nov 2024 15:04:51 +0000
+Message-ID: <345713.c2466250734@nixpkgs.nixlore.dev>
+In-Reply-To: <345713@nixpkgs.nixlore.dev>
+References: <345713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040#issuecomment-2466206300
-X-GitHub-Login: vandrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345713#issuecomment-2466250734
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Scrumplex ! Thanks for the suggestions. I have moved the package to the suggested location and updated it to the latest version. Please let me know if you see anything else that needs fixes.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2097

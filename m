@@ -1,28 +1,24 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kindle Comic Converter (kcc) : 5.5.1 -> 7.3.3
-Date: Fri, 08 Nov 2024 11:14:32 +0000
-Message-ID: <323382.rc1834166343@nixpkgs.nixlore.dev>
-In-Reply-To: <323382.rc1832814158@nixpkgs.nixlore.dev>
-References: <323382@nixpkgs.nixlore.dev> <323382.rc1832814158@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Sat, 09 Nov 2024 12:49:16 +0000
+Message-ID: <323144.c2466202314@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382#discussion_r1834166343
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2466202314
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mozjpeg_lossless_optimization/default.nix b/pkgs/development/python-modules/mozjpeg_lossless_optimization/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  nixosTests,
-> +  buildPythonPackage,
-> +  mozjpeg,
-> +  cmake,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "mozjpeg_lossless_optimization";
-> +  version = "1.1.3";
+I would like to become a Darwin maintainer.
 
-In fact, in works with your other recommendation:
-`build-system = [ setuptools ];`
+- Have [97 merged PRs](https://github.com/NixOS/nixpkgs/pulls?page=1&q=is%3Apr+author%3Aazuwis+is%3Amerged)
+- Create and maintain Darwin only packages: `sketchybar` `blueutil`
+- Initial Darwin support for packages: `moonlight-qt`, `MIDIVisualizer`, `sslh`, `zsh-fzf-tab`
+- Various Darwin build fixes or improvements: `kitty`, `mpv`, `rtorrent`, `torch`, `soundfile`, `python-rtmidi`, etc.
+- Fix pytorch performance problem on aarch64-darwin https://github.com/NixOS/nixpkgs/pull/220017
+- Fix the swift Hydra build problem ([broken for 5 months](https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.aarch64-darwin/all)), https://github.com/NixOS/nixpkgs/pull/354192
+
+and have been daily using nix+nix-darwin on an `aarch64-darwin` machine since 2021.

@@ -1,17 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: fixup gpg path
-Date: Sat, 09 Nov 2024 06:16:23 +0000
-Message-ID: <354169.r2425231125@nixpkgs.nixlore.dev>
-In-Reply-To: <354169@nixpkgs.nixlore.dev>
-References: <354169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marktext: build from source
+Date: Sat, 09 Nov 2024 06:17:25 +0000
+Message-ID: <354253.c2466073503@nixpkgs.nixlore.dev>
+In-Reply-To: <354253@nixpkgs.nixlore.dev>
+References: <354253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354169#pullrequestreview-2425231125
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354253#issuecomment-2466073503
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+@ofborg build marktext

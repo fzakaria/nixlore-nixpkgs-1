@@ -1,45 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stardust-xr-flatland: 0-unstable-2024-04-13 -> 0.50.1-unstable-2026-03-01
-Date: Sat, 09 Nov 2024 14:25:55 +0000
-Message-ID: <354780.patch.df0158b91984@nixpkgs.nixlore.dev>
-In-Reply-To: <354780@nixpkgs.nixlore.dev>
-References: <354780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosmic-settings-daemon: 1.0.0-alpha.2 -> 1.0.0-alpha.3
+Date: Sat, 09 Nov 2024 14:26:31 +0000
+Message-ID: <354781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354780/commits/df0158b919840addb342fcb002b8f0a16425bcc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354781
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stardust-xr-flatland/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/st/stardust-xr-flatland/package.nix b/pkgs/by-name/st/stardust-xr-flatland/package.nix
-index 18e6eb4136e0..0a0dbeb6b950 100644
---- a/pkgs/by-name/st/stardust-xr-flatland/package.nix
-+++ b/pkgs/by-name/st/stardust-xr-flatland/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stardust-xr-flatland";
--  version = "0-unstable-2024-04-13";
-+  version = "0.50.1-unstable-2026-03-01";
- 
-   src = fetchFromGitHub {
-     owner = "stardustxr";
-     repo = "flatland";
--    rev = "b3b0f29c4ea1b82c96cf9de507837bf15a5e4c0e";
--    hash = "sha256-m7c6XpmpTM1URuqMG2KqtaWbL2Vt8vJFJtmvq123BmY=";
-+    rev = "599c7b11eae996ae02a4706bd281bde19254dfd2";
-+    hash = "sha256-CkohNzi3zXG5yW5c++GDZtrUqqpjEQskL8gpOTKNMZc=";
-   };
- 
-   env.STARDUST_RES_PREFIXES = "${finalAttrs.src}/res";
- 
--  cargoHash = "sha256-oM4nQUEc3iq1x4uRp8Kw5WtE/L5b6VlLOfElMT9Tk98=";
-+  cargoHash = "sha256-QBhIb5RxZh80gY3gj/+6ul3h0Qkptt53Q41+mn81ciY=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version=branch" ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354781
+base-commit: a31f2a7b37f2c0cc463768c2637413838da0f35b

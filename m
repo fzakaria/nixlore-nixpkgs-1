@@ -1,50 +1,50 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/34] python3Packages.django-jsonform: init at 2.23.1
-Date: Sat, 09 Nov 2024 20:02:15 +0000
-Message-ID: <354836.patch.316955a62654@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/34] python3Packages.django-huey: init at 1.2.1
+Date: Sat, 09 Nov 2024 20:02:16 +0000
+Message-ID: <354836.patch.68a8544af726@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/316955a626548f11b167c26b28e792eefa9404c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/68a8544af726c33b567a895f509deabc8ef5cee7
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-jsonform/default.nix               | 51 +++++++++++++++++++
+ .../python-modules/django-huey/default.nix    | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-jsonform/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-huey/default.nix
 
-diff --git a/pkgs/development/python-modules/django-jsonform/default.nix b/pkgs/development/python-modules/django-jsonform/default.nix
+diff --git a/pkgs/development/python-modules/django-huey/default.nix b/pkgs/development/python-modules/django-huey/default.nix
 new file mode 100644
-index 000000000000..f1cfb1c76b73
+index 000000000000..f04413535687
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-jsonform/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/django-huey/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
 +  django,
++  huey,
 +  pytestCheckHook,
 +  pytest-django,
-+  psycopg2,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-jsonform";
-+  version = "2.23.1";
++  pname = "django-huey";
++  version = "1.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "bhch";
-+    repo = "django-jsonform";
++    owner = "gaiacoop";
++    repo = "django-huey";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-QWs9/i1sWvfXTFxvsI4LmTLNcOmzb6OA20HL9gH2qUs=";
++    hash = "sha256-O135Gi3al+IskMLoEegav2v66zNpu8S5DeiguHPla9k=";
 +  };
 +
 +  build-system = [
@@ -53,38 +53,42 @@ index 000000000000..f1cfb1c76b73
 +
 +  dependencies = [
 +    django
++    huey
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-django
-+    psycopg2
++  ];
++
++  pytestFlagsArray = [
++    "tests/tests_*.py"
 +  ];
 +
 +  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE="tests.django_settings"
++    export DJANGO_SETTINGS_MODULE="tests.settings.base"
 +  '';
 +
-+  pythonImportsCheck = [ "django_jsonform" ];
++  # Requires django working to import, so don't run pythonImportsCheck
 +
 +  meta = {
-+    changelog = "https://github.com/bhch/django-jsonform/releases/tag/v${version}";
-+    description = "User-friendly JSON editing form for Django admin.";
-+    homepage = "https://github.com/bhch/django-jsonform";
-+    license = lib.licenses.bsd3;
++    changelog = "https://github.com/gaiacoop/django-huey/releases/tag/v${version}";
++    description = "Django integration for huey task queue that supports multi queue management";
++    homepage = "https://github.com/gaiacoop/django-huey";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1a3b7bf76d0..059c08488685 100644
+index 059c08488685..64143868dc09 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3517,6 +3517,8 @@ self: super: with self; {
+@@ -3507,6 +3507,8 @@ self: super: with self; {
  
-   django-jquery-js = callPackage ../development/python-modules/django-jquery-js { };
+   django-htmx = callPackage ../development/python-modules/django-htmx { };
  
-+  django-jsonform = callPackage ../development/python-modules/django-jsonform { };
++  django-huey = callPackage ../development/python-modules/django-huey { };
 +
-   django-json-widget = callPackage ../development/python-modules/django-json-widget { };
+   django-i18nfield = callPackage ../development/python-modules/django-i18nfield { };
  
-   django-js-asset = callPackage ../development/python-modules/django-js-asset { };
+   django-import-export = callPackage ../development/python-modules/django-import-export { };

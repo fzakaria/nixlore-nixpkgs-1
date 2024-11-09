@@ -1,53 +1,49 @@
-From: "SandWoodJones" <SandWoodJones@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nifskope is broken on Wayland and unresponsive on X11
-Date: Sat, 09 Nov 2024 09:05:24 +0000
-Message-ID: <354718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.cyclopts: 2.9.9 -> 3.0.0
+Date: Sat, 09 Nov 2024 09:05:37 +0000
+Message-ID: <354719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354718
-X-GitHub-Login: SandWoodJones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354719
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Launching Nifskope on Wayland causes heavy flickering, mouse cursor trailing and unusability.
-Launching it in X11 gives better results but the render view is unresponsive. If I drag the mouse to move the camera or toggle options such as wireframing then manually trigger an update by, for example, minimizing and maximizing the screen, I'll see the reflected changes
+Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v2.9.9...v3.0.0
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `nifskope` by adding it to `environment.systemPackages`.
-2. Launch it on Wayland and notice problems.
-3. Switch to X11, load some .NIF file, notice how the render view wasn't updated, manually update the window, notice how the model is now loaded.
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.0.0
 
-### Expected behavior
-Ideally the program would work on Wayland but as long as it's usable in X11 I'd consider this fixed.
+## Things done
 
-### Screenshots
-![Exemple of a frozen screen on Wayland](https://github.com/user-attachments/assets/87065cb3-a934-4abe-a4a9-cea6c9bc7ff9)
-
-### Additional context
-I'm using NixOS's plasma6 desktop environment for both Wayland and X11 tests.
-I've tested on an unstable system and using a 24.05 overlay for this package and both versions presented these problems. Additionally, the stable version did not launch at all on Wayland and crashed initially on X11.
-
-### Notify maintainers
-It seems like this package is maintainer-less as both individuals who were previously responsible for it were removed and there have been no other changes apart from treewide
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20241105.4aa3656`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/sh0v21n9zc03b94qjj4jkkg5mbsjkpzr-source`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354718
+GitHub: https://github.com/NixOS/nixpkgs/pull/354719
+base-commit: b7c678532145cba45e243b12cce35a0c6dfee86c

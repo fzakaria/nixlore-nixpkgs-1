@@ -1,30 +1,62 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradioPackages.bladeRF: init at 0-unstable-2023-11-20
-Date: Sat, 09 Nov 2024 20:37:08 +0000
-Message-ID: <345249.rc1835520197@nixpkgs.nixlore.dev>
-In-Reply-To: <345249.patch.27d0dee29843@nixpkgs.nixlore.dev>
-References: <345249@nixpkgs.nixlore.dev> <345249.patch.27d0dee29843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: init at 2024.11.0-116
+Date: Sat, 09 Nov 2024 20:55:09 +0000
+Message-ID: <345140.c2466457187@nixpkgs.nixlore.dev>
+In-Reply-To: <345140@nixpkgs.nixlore.dev>
+References: <345140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345249#discussion_r1835520197
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345140#issuecomment-2466457187
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/gnuradio-modules/bladeRF/default.nix b/pkgs/development/gnuradio-modules/bladeRF/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      spdlog
-> +    ]
-> +    ++ lib.optionals (gnuradio.hasFeature "python-support") [
-> +      python.pkgs.numpy
-> +      python.pkgs.pybind11
-> +    ];
-> +  cmakeFlags = [
-> +    (if (gnuradio.hasFeature "python-support") then "-DENABLE_PYTHON=ON" else "-DENABLE_PYTHON=OFF")
+Fix should be coming soon (see the PR linked above). In the meantime I think this works:
 
-```suggestion
-    (lib.cmakeBool "ENABLE_PYTHON" (gnuradio.hasFeature "python-support"))
 ```
-Should also work
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      flake-utils,
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfreePredicate =
+            pkg:
+            builtins.elem (pkgs.lib.getName pkg) [
+              "positron-bin"
+            ];
+        };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            R
+            rPackages.httr
+            (positron-bin.overrideAttrs {
+              unpackPhase = ''
+                runHook preUnpack
+                runHook unpackPhase
+                ${lib.optionalString stdenv.hostPlatform.isLinux ''dpkg-deb --fsys-tarfile "$src" | tar -x --no-same-owner''}
+                runHook postUnpack
+              '';
+            })
+          ];
+        };
+      }
+    );
+}
+```
+
+And since the `rWrapper` implementation isn't compatible use pkgs.R and just list your `rPackages` in the `buildInputs`.

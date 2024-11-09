@@ -1,50 +1,62 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ibus:_1.5.30_=E2=86=92_1.5.31?=
-Date: Sat, 09 Nov 2024 16:14:06 +0000
-Message-ID: <354803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ibus:_1.5.30_=E2=86=92_1.5.31?=
+Date: Sat, 09 Nov 2024 16:14:07 +0000
+Message-ID: <354803.patch.aa38b72f5146@nixpkgs.nixlore.dev>
+In-Reply-To: <354803@nixpkgs.nixlore.dev>
+References: <354803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354803/commits/aa38b72f51467ae613facdb3e00446cb80255a67
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [Release notes](https://github.com/ibus/ibus/releases/tag/1.5.31)
-- [Diff](https://github.com/ibus/ibus/compare/1.5.30...1.5.31)
-
-Close #354605
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/ibus/ibus/compare/1.5.30...1.5.31
 ---
+ pkgs/tools/inputmethods/ibus/default.nix     | 4 ++--
+ pkgs/tools/inputmethods/ibus/fix-paths.patch | 9 +++++----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354803
-base-commit: 5c44f6f77c96110c3af02b970876dc604d4e7f26
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index e396b6f06444..c5b8b1c6e00a 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -58,13 +58,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus";
+-  version = "1.5.30";
++  version = "1.5.31";
+ 
+   src = fetchFromGitHub {
+     owner = "ibus";
+     repo = "ibus";
+     rev = version;
+-    sha256 = "sha256-VgSjeKF9DCkDfE9lHEaWpgZb6ibdgoDf/I6qeJf8Ah4=";
++    sha256 = "sha256-YMCtLIK/9iUdS37Oiow7WMhFFPKhomNXvzWbLzlUkdQ=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/tools/inputmethods/ibus/fix-paths.patch b/pkgs/tools/inputmethods/ibus/fix-paths.patch
+index 340ec22130f0..a97f22171c1e 100644
+--- a/pkgs/tools/inputmethods/ibus/fix-paths.patch
++++ b/pkgs/tools/inputmethods/ibus/fix-paths.patch
+@@ -2,12 +2,13 @@ diff --git a/configure.ac b/configure.ac
+ index a3cdb2da..cade9466 100644
+ --- a/configure.ac
+ +++ b/configure.ac
+-@@ -469,11 +469,11 @@ PKG_CHECK_EXISTS([pygobject-3.0 >= $PYGOBJECT_REQUIRED],
+- if test "x$enable_pygobject" = "xyes"; then
++@@ -531,12 +531,12 @@
+      PKG_CHECK_MODULES(PYTHON, [pygobject-3.0 >= $PYGOBJECT_REQUIRED])
+  
+--    pyoverridesdir=`$PYTHON -c "import gi; print(gi._overridesdir)"`
+-+    pyoverridesdir="$prefix/@pythonSitePackages@/gi/overrides"
++     if test x"$pyoverridesdir" = x""; then
++-        pyoverridesdir=`$PYTHON -c "import gi; print(gi._overridesdir)"`
+++        pyoverridesdir="$prefix/@pythonSitePackages@/gi/overrides"
++     fi
+      AC_SUBST(pyoverridesdir)
+  
+      if test x"$enable_python2" = x"yes"; then

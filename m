@@ -1,47 +1,69 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] waylock: 1.2.1 -> 1.3.0
-Date: Sat, 09 Nov 2024 05:07:38 +0000
-Message-ID: <354685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] waylock: port update script to bash
+Date: Sat, 09 Nov 2024 05:07:39 +0000
+Message-ID: <354685.patch.7fa514f53139@nixpkgs.nixlore.dev>
+In-Reply-To: <354685@nixpkgs.nixlore.dev>
+References: <354685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354685/commits/7fa514f531392f8b3e363cd68227ce1b2add9edd
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/ifreund/waylock/releases/tag/v1.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/waylock/package.nix |  2 +-
+ pkgs/by-name/wa/waylock/update.nu   |  8 --------
+ pkgs/by-name/wa/waylock/update.sh   | 14 ++++++++++++++
+ 3 files changed, 15 insertions(+), 9 deletions(-)
+ delete mode 100755 pkgs/by-name/wa/waylock/update.nu
+ create mode 100755 pkgs/by-name/wa/waylock/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354685
-base-commit: a31f2a7b37f2c0cc463768c2637413838da0f35b
+diff --git a/pkgs/by-name/wa/waylock/package.nix b/pkgs/by-name/wa/waylock/package.nix
+index 42e5df06185c..91530b277364 100644
+--- a/pkgs/by-name/wa/waylock/package.nix
++++ b/pkgs/by-name/wa/waylock/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace pam.d/waylock --replace-fail "system-auth" "login"
+   '';
+ 
+-  passthru.updateScript = ./update.nu;
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     homepage = "https://codeberg.org/ifreund/waylock";
+diff --git a/pkgs/by-name/wa/waylock/update.nu b/pkgs/by-name/wa/waylock/update.nu
+deleted file mode 100755
+index e227fb646517..000000000000
+--- a/pkgs/by-name/wa/waylock/update.nu
++++ /dev/null
+@@ -1,8 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i nu -p nushell common-updater-scripts zon2nix
+-
+-let latest_tag = list-git-tags --url=https://codeberg.org/ifreund/waylock | lines | sort --natural | str replace v '' | last
+-update-source-version waylock $latest_tag
+-
+-http get $"https://codeberg.org/ifreund/waylock/raw/tag/v($latest_tag)/build.zig.zon" | save build.zig.zon
+-zon2nix > pkgs/by-name/wa/waylock/build.zig.zon.nix
+diff --git a/pkgs/by-name/wa/waylock/update.sh b/pkgs/by-name/wa/waylock/update.sh
+new file mode 100755
+index 000000000000..5916fa443945
+--- /dev/null
++++ b/pkgs/by-name/wa/waylock/update.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash common-updater-scripts gnused nixfmt-rfc-style zon2nix
++
++latest_tag=$(list-git-tags --url=https://codeberg.org/ifreund/waylock | sed 's/^v//' | tail -n 1)
++
++update-source-version waylock "$latest_tag"
++
++wget "https://codeberg.org/ifreund/waylock/raw/tag/v${latest_tag}/build.zig.zon"
++nix --extra-experimental-features 'nix-command flakes' run github:Cloudef/zig2nix#zon2nix -- build.zig.zon >pkgs/by-name/wa/waylock/build.zig.zon.nix
++# strip file protocol
++sed -i '\|file = unpackZigArtifact { inherit name; artifact = /. + path; };|d' pkgs/by-name/wa/waylock/build.zig.zon.nix
++nixfmt pkgs/by-name/wa/waylock/build.zig.zon.nix
++
++rm -f build.zig.zon build.zig.zon2json-lock

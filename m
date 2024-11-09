@@ -1,30 +1,47 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writers: make babashka interpreter and check configurable
-Date: Sat, 09 Nov 2024 16:57:28 +0000
-Message-ID: <354760.r2425473603@nixpkgs.nixlore.dev>
-In-Reply-To: <354760@nixpkgs.nixlore.dev>
-References: <354760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.anthropic: 0.35.0 -> 0.39.0
+Date: Sat, 09 Nov 2024 17:04:28 +0000
+Message-ID: <354808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354760#pullrequestreview-2425473603
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354808
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Update the anthropic python sdk package to 0.39.0, [changelog](https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.39.0).
 
-Thanks, I like the idea. It makes a lot of sense to make it configurable. (In fact, I was thinking of creating a similar PR myself. )
+## Things done
 
-I have some comments:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- Regarding passing an empty attribute set: See my suggestion. It would be better to not require an empty attribute set to use the defaults.
-- Documentation for check: Since check is now configurable, we could update the documentation to reflect this, including a section explaining how to disable the check (mentioning that passing an empty string `""` disables it).
-- I'd keep the doc string for `writeBabashkaBin`. I know that is basically the same as in `writeBabashka`, but then we can see it on https://noogle.dev/f/pkgs/writers/writeBabashkaBin. Or maybe we can just add a link to `writeBabashka` (but I'm unsure how, I'm not familiar with the doc string format)
-- Documentation for wrapped version: With the unwrapped version being the default, it would be helpful to mention in the documentation that using the wrapped version is necessary if dependencies are required. You can provide an example like this dummy script to illustrate this point:
-```clojure
-(require '[babashka.deps :as deps])
-(deps/add-deps '{:deps {medley/medley {:mvn/version "1.3.0"}}})
-(require '[medley.core :as m])
-(prn (m/index-by :id [{:id 1} {:id 2}]))
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354808
+base-commit: f11b5ff8a21a5dbc6dd34baccfbb7a60a6069b1e

@@ -1,17 +1,22 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] adolc: modernize; fix clang build
-Date: Sat, 09 Nov 2024 20:14:25 +0000
-Message-ID: <354642.c2466441761@nixpkgs.nixlore.dev>
-In-Reply-To: <354642@nixpkgs.nixlore.dev>
-References: <354642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify-player: 0.20.0 -> 0.20.1
+Date: Sat, 09 Nov 2024 20:24:06 +0000
+Message-ID: <354593.c2466444449@nixpkgs.nixlore.dev>
+In-Reply-To: <354593@nixpkgs.nixlore.dev>
+References: <354593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354642#issuecomment-2466441761
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354593#issuecomment-2466444449
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merge conflict due to Merge conflict due to #354531. Just cherry-pick away the commit that moves the package to by-name and the conflict should be resolved.
-
-Thanks for letting me know :)
+While this PR is open, do you mind updating this package to support automatic updates in the future? 
+You will need to add the pass through script, which should look like this
+```nix
+passthru = {
+  updateScript = nix-update-script { };
+};
+```
+You will also need to add `nix-update-script` as an input. See https://github.com/NixOS/nixpkgs/blob/f3cced0b682e40e2950ea9248119cece285d1b93/pkgs/by-name/ry/rye/package.nix as an example.

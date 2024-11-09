@@ -1,22 +1,17 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify-player: 0.20.0 -> 0.20.1
-Date: Sat, 09 Nov 2024 20:24:06 +0000
-Message-ID: <354593.c2466444449@nixpkgs.nixlore.dev>
-In-Reply-To: <354593@nixpkgs.nixlore.dev>
-References: <354593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.11.1 -> 6.12.1
+Date: Sat, 09 Nov 2024 20:32:38 +0000
+Message-ID: <354655.r2425579410@nixpkgs.nixlore.dev>
+In-Reply-To: <354655@nixpkgs.nixlore.dev>
+References: <354655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354593#issuecomment-2466444449
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354655#pullrequestreview-2425579410
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this PR is open, do you mind updating this package to support automatic updates in the future? 
-You will need to add the pass through script, which should look like this
-```nix
-passthru = {
-  updateScript = nix-update-script { };
-};
-```
-You will also need to add `nix-update-script` as an input. See https://github.com/NixOS/nixpkgs/blob/f3cced0b682e40e2950ea9248119cece285d1b93/pkgs/by-name/ry/rye/package.nix as an example.
+Approved.
+
+Reviewed-by: angaz <angaz@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyton312Packages.arelle: 18.3 -> 2.30.25, unbreak, refactor
-Date: Sat, 09 Nov 2024 22:17:08 +0000
-Message-ID: <337284.merged.1731190628@nixpkgs.nixlore.dev>
-In-Reply-To: <337284@nixpkgs.nixlore.dev>
-References: <337284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
+Date: Sat, 09 Nov 2024 22:48:08 +0000
+Message-ID: <337212.c2466488314@nixpkgs.nixlore.dev>
+In-Reply-To: <337212@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337284
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#issuecomment-2466488314
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b3acacf085623ce11c678fbb1e91327353de916.
+Still no bites. Need to rebase anyways to fix a merge conflict with the release notes. Will bump the version as well.

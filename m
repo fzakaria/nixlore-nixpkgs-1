@@ -1,17 +1,75 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] clickhouse: fix compilation on aarch64-linux
-Date: Sat, 09 Nov 2024 21:31:31 +0000
-Message-ID: <354745.r2425590672@nixpkgs.nixlore.dev>
-In-Reply-To: <354745@nixpkgs.nixlore.dev>
-References: <354745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.{consonance,yowsup}: fix build; refactor
+Date: Sat, 09 Nov 2024 21:34:15 +0000
+Message-ID: <354690.c2466466569@nixpkgs.nixlore.dev>
+In-Reply-To: <354690@nixpkgs.nixlore.dev>
+References: <354690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354745#pullrequestreview-2425590672
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354690#issuecomment-2466466569
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354690`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.consonance
+- python311Packages.consonance.dist
+- python311Packages.yowsup
+- python311Packages.yowsup.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.consonance
+- python311Packages.consonance.dist
+- python311Packages.yowsup
+- python311Packages.yowsup.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.consonance
+- python311Packages.consonance.dist
+- python311Packages.yowsup
+- python311Packages.yowsup.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.consonance
+- python311Packages.consonance.dist
+- python311Packages.yowsup
+- python311Packages.yowsup.dist
+- python312Packages.consonance
+- python312Packages.consonance.dist
+- python312Packages.yowsup
+- python312Packages.yowsup.dist

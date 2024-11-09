@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msi-ec: 0-unstable-2024-09-19 -> 0-unstable-2024-11-04
-Date: Sat, 09 Nov 2024 15:54:28 +0000
-Message-ID: <353627.merged.1731167668@nixpkgs.nixlore.dev>
-In-Reply-To: <353627@nixpkgs.nixlore.dev>
-References: <353627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.playwrightcapture: 1.26.3 -> 1.27.0, python312Packages.lacuscore: 1.11.3 -> 1.12.0
+Date: Sat, 09 Nov 2024 16:10:25 +0000
+Message-ID: <353963.c2466270994@nixpkgs.nixlore.dev>
+In-Reply-To: <353963@nixpkgs.nixlore.dev>
+References: <353963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353627
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353963#issuecomment-2466270994
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 807e43e55923200dd07d0311b3798eff3936ab19.
+@ofborg eval

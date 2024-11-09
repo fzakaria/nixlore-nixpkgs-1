@@ -1,29 +1,18 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
-Date: Sat, 09 Nov 2024 20:52:20 +0000
-Message-ID: <354836.rc1835522728@nixpkgs.nixlore.dev>
-In-Reply-To: <354836.patch.558d85a584d5@nixpkgs.nixlore.dev>
-References: <354836@nixpkgs.nixlore.dev> <354836.patch.558d85a584d5@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `sheepit-client`
+Date: Sat, 09 Nov 2024 20:53:54 +0000
+Message-ID: <354832.c2466456480@nixpkgs.nixlore.dev>
+In-Reply-To: <354832@nixpkgs.nixlore.dev>
+References: <354832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835522728
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354832#issuecomment-2466456480
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manageprojects/default.nix b/pkgs/development/python-modules/manageprojects/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    python-gnupg
-> +    bx-py-utils
-> +    urllib3
-> +    pip-tools
-> +    typeguard
-> +    pkgs.git
+Existing client runs under java, but fails to start blender (even with e.g. steam-run), so clearly some further work/patches are required to package it and make it work
+![image](https://github.com/user-attachments/assets/333de714-2a5b-4bf2-b391-634271ef5d60)
 
-```suggestion
-    git
-```
+![image](https://github.com/user-attachments/assets/6b05eb98-d7b7-481e-89d9-a2f6e45bc99c)

@@ -1,23 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remarshal_0_17: init at 0.17.1; pkgs.formats.yaml_1_1: rename from pkgs.formats.yaml
-Date: Sat, 09 Nov 2024 23:30:35 +0000
-Message-ID: <354687.rc1835546845@nixpkgs.nixlore.dev>
-In-Reply-To: <354687.rc1835443630@nixpkgs.nixlore.dev>
-References: <354687@nixpkgs.nixlore.dev> <354687.rc1835443630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] restic: 0.17.2 -> 0.17.3
+Date: Sat, 09 Nov 2024 23:30:51 +0000
+Message-ID: <354582.c2466501771@nixpkgs.nixlore.dev>
+In-Reply-To: <354582@nixpkgs.nixlore.dev>
+References: <354582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354687#discussion_r1835546845
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354582#issuecomment-2466501771
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -76,10 +76,11 @@ rec {
->  
->    };
->  
-> -  yaml = {}: {
-> +  yaml = lib.warn "`pkgs.formats.yaml` is deprecated in favor of explicitly versioned YAML formatters instead. Use `pkgs.formats.yaml_1_1` for YAML 1.1." yaml_1_1;
-
-sure. I agree
+Thanks!

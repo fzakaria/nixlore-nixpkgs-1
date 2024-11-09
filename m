@@ -1,51 +1,37 @@
 From: "Person1873" <87143469+Person1873@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] Update package.nix
-Date: Sat, 09 Nov 2024 07:44:11 +0000
-Message-ID: <354700.patch.6d6bdeedb9bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] Add meta data to package.nix
+Date: Sat, 09 Nov 2024 07:44:12 +0000
+Message-ID: <354700.patch.d1f1d7110dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <354700@nixpkgs.nixlore.dev>
 References: <354700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354700/commits/6d6bdeedb9bb6ecce5e8681d3f97f214d0cfbe6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354700/commits/d1f1d7110dc9afebce347a75de0bfd1864c9478c
 X-GitHub-Login: Person1873
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apply nixfmt
+added missing meta info for package
 ---
- pkgs/by-name/dw/dwlmsg/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/by-name/dw/dwlmsg/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/dw/dwlmsg/package.nix b/pkgs/by-name/dw/dwlmsg/package.nix
-index 4ee50e2026e4..c5e91d7bbb4a 100644
+index c5e91d7bbb4a..24c72a125f23 100644
 --- a/pkgs/by-name/dw/dwlmsg/package.nix
 +++ b/pkgs/by-name/dw/dwlmsg/package.nix
-@@ -21,20 +21,18 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-   ];
+@@ -39,4 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
+   # required for whitespaces in makeFlags
+   __structuredAttrs = true;
  
--  buildInputs =
--    [
--      wayland
--    ];
-+  buildInputs = [
-+    wayland
-+  ];
- 
-   outputs = [
-     "out"
-   ];
- 
--  makeFlags =
--    [
--      "PKG_CONFIG=${stdenv.cc.targetPrefix}pkg-config"
--      "PREFIX=$(out)"
--    ];
-+  makeFlags = [
-+    "PKG_CONFIG=${stdenv.cc.targetPrefix}pkg-config"
-+    "PREFIX=$(out)"
-+  ];
- 
-   strictDeps = true;
- 
++  meta = with lib; {
++    description = "A CLI tool for IPC communications with DWL window manager";
++    longDescription = "This tool allows for scripting of window manager features in DWL, It relies on the IPC patch for DWL";
++    homepage = "https://codeberg.org/notchoc/dwlmsg";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ notchoc ];
++    platforms = platforms.all;
++  };
++
+ })

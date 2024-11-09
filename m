@@ -1,15 +1,27 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "definfo" <definfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lean4: 4.10.0 -> 4.13.0
-Date: Sat, 09 Nov 2024 11:15:52 +0000
-Message-ID: <351485.closed.1731150952@nixpkgs.nixlore.dev>
-In-Reply-To: <351485@nixpkgs.nixlore.dev>
-References: <351485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-ls: init at 0.4.0
+Date: Sat, 09 Nov 2024 15:00:32 +0000
+Message-ID: <351508.rc1835424987@nixpkgs.nixlore.dev>
+In-Reply-To: <351508.rc1835057592@nixpkgs.nixlore.dev>
+References: <351508@nixpkgs.nixlore.dev> <351508.rc1835057592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351485
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351508#discussion_r1835424987
+X-GitHub-Login: definfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ri/rime-ls/package.nix b/pkgs/by-name/ri/rime-ls/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  librime,
+> +  rime-data,
+> +  symlinkJoin,
+> +  rimeDataPkgs ? [ rime-data ],
+
+Ah, I forgot to remove this option, thanks for reminding me.

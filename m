@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcursor-pro: init at 2.0.2
-Date: Sat, 09 Nov 2024 18:04:14 +0000
-Message-ID: <335188.r2425528668@nixpkgs.nixlore.dev>
-In-Reply-To: <335188@nixpkgs.nixlore.dev>
-References: <335188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: nixos.org/manual/nix -> nix.dev/manual/nix
+Date: Sat, 09 Nov 2024 18:28:56 +0000
+Message-ID: <335486.c2466403317@nixpkgs.nixlore.dev>
+In-Reply-To: <335486@nixpkgs.nixlore.dev>
+References: <335486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#pullrequestreview-2425528668
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335486#issuecomment-2466403317
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closing, as I don't think this change is particularly necessary.

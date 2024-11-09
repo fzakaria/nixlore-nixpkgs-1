@@ -1,15 +1,20 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: fix cross-compilation linking error
-Date: Sat, 09 Nov 2024 05:52:05 +0000
-Message-ID: <354576.merged.1731131525@nixpkgs.nixlore.dev>
-In-Reply-To: <354576@nixpkgs.nixlore.dev>
-References: <354576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] libfprint-focaltech-2808-a658: init at 1.94.4
+Date: Sat, 09 Nov 2024 05:53:55 +0000
+Message-ID: <354688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354576
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354688
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62494509c9d31a2984c287afba5082c6bae7fcf7.
+Bot-based backport to `release-24.05`, triggered by a label in #354311.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354688
+base-commit: c6b93f023f2620dc624a2b4f0af40a9c79211226

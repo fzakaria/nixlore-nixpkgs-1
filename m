@@ -1,84 +1,109 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/34] python3Packages.django-charid-field: init at 0.4
-Date: Sat, 09 Nov 2024 20:02:13 +0000
-Message-ID: <354836.patch.a50f503b8014@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/34] python3Packages.django-pydantic-field: init at 0.3.10
+Date: Sat, 09 Nov 2024 20:02:14 +0000
+Message-ID: <354836.patch.0c92bf4d7b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/a50f503b8014eb0a6a3df395036ad67fdf6c356d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/0c92bf4d7b2b9b1db9c8198a838138ebe6c83750
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-charid-field/default.nix           | 45 +++++++++++++++++++
+ .../django-pydantic-field/default.nix         | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-charid-field/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-pydantic-field/default.nix
 
-diff --git a/pkgs/development/python-modules/django-charid-field/default.nix b/pkgs/development/python-modules/django-charid-field/default.nix
+diff --git a/pkgs/development/python-modules/django-pydantic-field/default.nix b/pkgs/development/python-modules/django-pydantic-field/default.nix
 new file mode 100644
-index 000000000000..b6fc0d7ad07a
+index 000000000000..a096b2806683
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-charid-field/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/django-pydantic-field/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
++  setuptools,
 +  django,
++  pydantic,
++  typing-extensions,
++  uritemplate,
++  inflection,
++  coreapi,
++  django-jsonform,
 +  pytestCheckHook,
 +  pytest-django,
++  dj-database-url,
++  djangorestframework,
++  pyyaml,
++  syrupy,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-charid-field";
-+  version = "0.4";
++  pname = "django-pydantic-field";
++  version = "0.3.10";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "yunojuno";
-+    repo = "django-charid-field";
++    owner = "surenkov";
++    repo = "django-pydantic-field";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-MiEUo12pIfV18F1K5mmYkw7EHn3+sWtzx5jtuQ0BzjY=";
++    hash = "sha256-ctG/cDTRGFGYyG1LJ+bOAcyzftrg40r+vCiRzCVeKD8=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
 +  dependencies = [
 +    django
++    pydantic
++    typing-extensions
 +  ];
++
++  optional-dependencies = {
++    openapi = [
++      uritemplate
++      inflection
++    ];
++    coreapi = [ coreapi ];
++    jsonform = [ django-jsonform ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-django
-+  ];
++    dj-database-url
++    djangorestframework
++    pyyaml
++    syrupy
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
 +
-+  pythonImportsCheck = [ "charidfield" ];
++  pythonImportsCheck = [ "django_pydantic_field" ];
 +
 +  meta = {
-+    changelog = "https://github.com/yunojuno/django-charid-field/blob/v${version}/CHANGELOG";
-+    description = "Provides a char-based, prefixable ID field for your Django models";
-+    homepage = "https://github.com/yunojuno/django-charid-field";
++    changelog = "https://github.com/surenkov/django-pydantic-field/releases/tag/v${version}";
++    description = "Add webhooks to django using signals";
++    homepage = "https://github.com/surenkov/django-pydantic-field";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c3202785e0f0..5ef534258f08 100644
+index 5ef534258f08..c1a3b7bf76d0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3417,6 +3417,8 @@ self: super: with self; {
+@@ -3591,6 +3591,8 @@ self: super: with self; {
  
-   django-celery-results = callPackage ../development/python-modules/django-celery-results { };
+   django-pwa = callPackage ../development/python-modules/django-pwa { };
  
-+  django-charid-field = callPackage ../development/python-modules/django-charid-field { };
++  django-pydantic-field = callPackage ../development/python-modules/django-pydantic-field { };
 +
-   django-choices-field = callPackage ../development/python-modules/django-choices-field { };
+   django-q2 = callPackage ../development/python-modules/django-q2 { };
  
-   django-ckeditor = callPackage ../development/python-modules/django-ckeditor { };
+   django-scheduler = callPackage ../development/python-modules/django-scheduler { };

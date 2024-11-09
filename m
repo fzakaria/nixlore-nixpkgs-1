@@ -1,91 +1,85 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/34] python3Packages.django-rich: init at 1.13.0
-Date: Sat, 09 Nov 2024 20:02:28 +0000
-Message-ID: <354836.patch.8dfad02fa7b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/34] python3Packages.ulid-py: init at 1.1.0
+Date: Sat, 09 Nov 2024 20:02:29 +0000
+Message-ID: <354836.patch.0478e4015834@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/8dfad02fa7b8a397994656491aaad3f35294f887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/0478e401583400cb9e962e56bfbfbc6dd9bf506b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-rich/default.nix    | 52 +++++++++++++++++++
+ .../python-modules/ulid-py/default.nix        | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-rich/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ulid-py/default.nix
 
-diff --git a/pkgs/development/python-modules/django-rich/default.nix b/pkgs/development/python-modules/django-rich/default.nix
+diff --git a/pkgs/development/python-modules/ulid-py/default.nix b/pkgs/development/python-modules/ulid-py/default.nix
 new file mode 100644
-index 000000000000..d52e629fa32d
+index 000000000000..fcda426a4198
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-rich/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/ulid-py/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  django,
-+  rich,
 +  pytestCheckHook,
-+  pytest-django,
++  pytest-cov-stub,
++  pytest-mock,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-rich";
-+  version = "1.13.0";
++  pname = "ulid-py";
++  version = "1.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "adamchainz";
-+    repo = "django-rich";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-2Pf40+SxjaG9h4clrscnGOmyXoJLJGWM02iw1SdaQpE=";
++    owner = "ahawker";
++    repo = "ulid";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-A+Pc1fkjez6FWqj5L84115GDkeDwGKQ9GbIB95MPSlY=";
 +  };
-+
-+  postPatch = ''
-+    # Disable coverage testing
-+    echo "" > tests/testapp/__init__.py
-+  '';
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    django
-+    rich
-+  ];
-+
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-django
++    pytest-cov-stub
++    pytest-mock
 +  ];
 +
-+  pythonImportsCheck = [ "django_rich" ];
++  disabledTestPaths = [
++    # We don't need to benchmark the library
++    "tests/benchmarks/test_creation.py"
++  ];
++
++  pythonImportsCheck = [ "ulid" ];
 +
 +  meta = {
-+    changelog = "https://github.com/adamchainz/django-rich/blob/${version}/CHANGELOG.rst";
-+    description = "Extensions for using Rich with Django";
-+    homepage = "https://github.com/adamchainz/django-rich";
-+    license = lib.licenses.mit;
++    description = "Universally Unique Lexicographically Sortable Identifier (ULID) in Python 3";
++    homepage = "https://github.com/ahawker/ulid";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 973ffd6e66f8..fcac85825370 100644
+index fcac85825370..f83ca1218f9b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3663,6 +3663,8 @@ self: super: with self; {
+@@ -17468,6 +17468,8 @@ self: super: with self; {
  
-   django-reversion = callPackage ../development/python-modules/django-reversion { };
+   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
  
-+  django-rich = callPackage ../development/python-modules/django-rich { };
++  ulid-py = callPackage ../development/python-modules/ulid-py { };
 +
-   djangosaml2 = callPackage ../development/python-modules/djangosaml2 { };
+   ulid-transform = callPackage ../development/python-modules/ulid-transform { };
  
-   django-sekizai = callPackage ../development/python-modules/django-sekizai { };
+   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };

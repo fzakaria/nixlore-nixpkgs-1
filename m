@@ -1,30 +1,29 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neoconf-nvim: add dependencies
-Date: Sat, 09 Nov 2024 09:37:17 +0000
-Message-ID: <354673.rc1835328241@nixpkgs.nixlore.dev>
-In-Reply-To: <354673.patch.c4f452f621f6@nixpkgs.nixlore.dev>
-References: <354673@nixpkgs.nixlore.dev> <354673.patch.c4f452f621f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.objprint: 0.2.3 -> 0.3.0
+Date: Sat, 09 Nov 2024 09:38:37 +0000
+Message-ID: <354693.c2466147468@nixpkgs.nixlore.dev>
+In-Reply-To: <354693@nixpkgs.nixlore.dev>
+References: <354693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354673#discussion_r1835328241
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354693#issuecomment-2466147468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1532,6 +1532,10 @@ in
->      dependencies = with self; [ ultisnips ];
->    };
->  
-> +  neoconf-nvim = super.neoconf-nvim.overrideAttrs {
-> +    dependencies = with self; [ nvim-lspconfig ];
+## `nixpkgs-review` result
 
-It's a good practice to also add a smoke test
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    dependencies = with self; [ nvim-lspconfig ];
+Command: `nixpkgs-review pr 354693`
 
-    doInstallCheck = true;
-    nvimRequireCheck = "neoconf";
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.objprint
+- python311Packages.objprint.dist
+- python312Packages.objprint
+- python312Packages.objprint.dist

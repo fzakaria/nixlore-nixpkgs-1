@@ -1,37 +1,35 @@
 From: "Person1873" <87143469+Person1873@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] Update README.md
-Date: Sat, 09 Nov 2024 07:44:09 +0000
-Message-ID: <354700.patch.50998dc7eb66@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] Update default.nix
+Date: Sat, 09 Nov 2024 07:44:10 +0000
+Message-ID: <354700.patch.dce27ba0f23b@nixpkgs.nixlore.dev>
 In-Reply-To: <354700@nixpkgs.nixlore.dev>
 References: <354700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354700/commits/50998dc7eb665a5c8c678d271bf5883f0cf1df61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354700/commits/dce27ba0f23b0e0cea1133bc058926caeab6275e
 X-GitHub-Login: Person1873
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Apply nixfmt
 ---
- pkgs/by-name/dw/dwlmsg/README.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/dw/dwlmsg/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/dw/dwlmsg/README.md b/pkgs/by-name/dw/dwlmsg/README.md
-index 876dece0d86c..ddd58f7f9690 100644
---- a/pkgs/by-name/dw/dwlmsg/README.md
-+++ b/pkgs/by-name/dw/dwlmsg/README.md
-@@ -2,7 +2,7 @@ This package depends on DWL being built with the IPC patch found at https://code
+diff --git a/pkgs/by-name/dw/dwlmsg/default.nix b/pkgs/by-name/dw/dwlmsg/default.nix
+index 65f66d2a79a2..1098e71d2bf5 100644
+--- a/pkgs/by-name/dw/dwlmsg/default.nix
++++ b/pkgs/by-name/dw/dwlmsg/default.nix
+@@ -2,7 +2,10 @@ let
  
- this requires the following to be included in your configuration.nix (or flake)
+   nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/tarball/nixos-24.05";
  
--....
-+```
- environment.systemPackages = with pkgs; [
-   (dwl.overrideAttrs (
-     attrs: {
-@@ -13,4 +13,4 @@ environment.systemPackages = with pkgs; [
-       ];
-       }))
-     ];
--....
-+```
+-  pkgs = import nixpkgs { config = {}; overlays = []; };
++  pkgs = import nixpkgs {
++    config = { };
++    overlays = [ ];
++  };
+ 
+ in
+ 

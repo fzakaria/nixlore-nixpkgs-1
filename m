@@ -1,15 +1,15 @@
-From: "Anifyuli" <Anifyuli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: icu4c
-Date: Sat, 09 Nov 2024 22:56:33 +0000
-Message-ID: <354871.c2466489935@nixpkgs.nixlore.dev>
-In-Reply-To: <354871@nixpkgs.nixlore.dev>
-References: <354871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymc: fix hash
+Date: Sat, 09 Nov 2024 22:58:36 +0000
+Message-ID: <354840.c2466490294@nixpkgs.nixlore.dev>
+In-Reply-To: <354840@nixpkgs.nixlore.dev>
+References: <354840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354871#issuecomment-2466489935
-X-GitHub-Login: Anifyuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354840#issuecomment-2466490294
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry @afh, I can't attach config.log because icu4c derivation is not found on my system, so my system failed to rebuild
+Thanks for handling this, and sorry for having it let through.

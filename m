@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
-Date: Sat, 09 Nov 2024 21:26:47 +0000
-Message-ID: <354836.rc1835529950@nixpkgs.nixlore.dev>
-In-Reply-To: <354836.patch.8dfad02fa7b8@nixpkgs.nixlore.dev>
-References: <354836@nixpkgs.nixlore.dev> <354836.patch.8dfad02fa7b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add kiara as maintainer
+Date: Sat, 09 Nov 2024 21:26:52 +0000
+Message-ID: <354769.c2466464733@nixpkgs.nixlore.dev>
+In-Reply-To: <354769@nixpkgs.nixlore.dev>
+References: <354769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835529950
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354769#issuecomment-2466464733
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-rich/default.nix b/pkgs/development/python-modules/django-rich/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-2Pf40+SxjaG9h4clrscnGOmyXoJLJGWM02iw1SdaQpE=";
-> +  };
-> +
-> +  postPatch = ''
-> +    # Disable coverage testing
-> +    echo "" > tests/testapp/__init__.py
-> +  '';
+> @r-vdp i was splitting this off as per https://github.com/NixOS/nixpkgs/pull/354765#pullrequestreview-2425465669
 
-Use pytest-cov-stub instead.
+Ah, I think they meant to split it into two commits in the same PR, not into two PRs.

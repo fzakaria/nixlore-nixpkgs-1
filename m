@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] postgresql: improve passthru.tests
-Date: Sat, 09 Nov 2024 17:25:08 +0000
-Message-ID: <352966.c2466305196@nixpkgs.nixlore.dev>
-In-Reply-To: <352966@nixpkgs.nixlore.dev>
-References: <352966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yopass-ng: init at 0.0.22
+Date: Sat, 09 Nov 2024 18:33:21 +0000
+Message-ID: <352574.c2466404582@nixpkgs.nixlore.dev>
+In-Reply-To: <352574@nixpkgs.nixlore.dev>
+References: <352574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352966#issuecomment-2466305196
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352574#issuecomment-2466404582
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm afraid we have another merge conflict 🙈
+Result of `nixpkgs-review pr 352574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Resolved!
+  1 package built:
+
+- yopass-ng

@@ -1,17 +1,27 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] php: 8.3.12 -> 8.3.13
-Date: Sat, 09 Nov 2024 14:07:37 +0000
-Message-ID: <354777.r2425379929@nixpkgs.nixlore.dev>
-In-Reply-To: <354777@nixpkgs.nixlore.dev>
-References: <354777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-randr: 1.0.0-alpha.2 -> 1.0.0-alpha.3
+Date: Sat, 09 Nov 2024 14:19:22 +0000
+Message-ID: <354776.c2466236406@nixpkgs.nixlore.dev>
+In-Reply-To: <354776@nixpkgs.nixlore.dev>
+References: <354776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354777#pullrequestreview-2425379929
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354776#issuecomment-2466236406
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354776`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cosmic-randr
+- cosmic-settings

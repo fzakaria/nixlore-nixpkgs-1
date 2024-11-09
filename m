@@ -1,59 +1,20 @@
-From: "Andre-Patrick Bubel" <code@apb.name>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prusa-slicer, super-slicer, mediathekview: remove Moredread as maintainer
-Date: Sat, 09 Nov 2024 15:20:41 +0000
-Message-ID: <354794.patch.b89f8a710d16@nixpkgs.nixlore.dev>
-In-Reply-To: <354794@nixpkgs.nixlore.dev>
-References: <354794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] thunderbird-128-unwrapped: 128.4.0esr -> 128.4.2esr
+Date: Sat, 09 Nov 2024 15:21:23 +0000
+Message-ID: <354795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354794/commits/b89f8a710d16c50e68ec697fd508b271c7809ccf
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354795
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/prusa-slicer/default.nix      | 2 +-
- pkgs/applications/misc/prusa-slicer/super-slicer.nix | 2 +-
- pkgs/by-name/me/mediathekview/package.nix            | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #354213.
 
-diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-index ecce3066ed5b..8d68045e94dd 100644
---- a/pkgs/applications/misc/prusa-slicer/default.nix
-+++ b/pkgs/applications/misc/prusa-slicer/default.nix
-@@ -208,7 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "G-code generator for 3D printer";
-     homepage = "https://github.com/prusa3d/PrusaSlicer";
-     license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ moredread tweber tmarkus ];
-+    maintainers = with maintainers; [ tweber tmarkus ];
-     platforms = platforms.unix;
-   } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
-     mainProgram = "PrusaSlicer";
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-index d790982b77ee..5e3bc69ebec7 100644
---- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-+++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-@@ -88,7 +88,7 @@ let
-       inherit description;
-       homepage = "https://github.com/supermerill/SuperSlicer";
-       license = licenses.agpl3Plus;
--      maintainers = with maintainers; [ cab404 moredread tmarkus ];
-+      maintainers = with maintainers; [ cab404 tmarkus ];
-       mainProgram = "superslicer";
-     };
- 
-diff --git a/pkgs/by-name/me/mediathekview/package.nix b/pkgs/by-name/me/mediathekview/package.nix
-index 454b02923ee5..d83cd57b3199 100644
---- a/pkgs/by-name/me/mediathekview/package.nix
-+++ b/pkgs/by-name/me/mediathekview/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.gpl3Plus;
-     mainProgram = "mediathek";
--    maintainers = with maintainers; [ moredread ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.all;
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354795
+base-commit: b90a43796a0e098f67d5f2abd19745e8e14af6e9

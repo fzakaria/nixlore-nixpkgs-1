@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antlr4_13: 4.13.0 -> 4.13.2
-Date: Sat, 09 Nov 2024 21:34:13 +0000
-Message-ID: <354371.r2425590975@nixpkgs.nixlore.dev>
-In-Reply-To: <354371@nixpkgs.nixlore.dev>
-References: <354371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] teamspeak3: modernise
+Date: Sat, 09 Nov 2024 21:34:55 +0000
+Message-ID: <354161.c2466466723@nixpkgs.nixlore.dev>
+In-Reply-To: <354161@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354371#pullrequestreview-2425590975
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#issuecomment-2466466723
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Well, the desktop item isn't there....
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I forgot you need to add a hook to do that.

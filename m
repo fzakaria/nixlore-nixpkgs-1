@@ -1,47 +1,64 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unrar: 7.0.9 -> 7.1.1
-Date: Sat, 09 Nov 2024 23:48:17 +0000
-Message-ID: <354876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unrar: 7.0.9 -> 7.1.1, refactor
+Date: Sat, 09 Nov 2024 23:48:18 +0000
+Message-ID: <354876.patch.f91f250870ed@nixpkgs.nixlore.dev>
+In-Reply-To: <354876@nixpkgs.nixlore.dev>
+References: <354876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354876/commits/f91f250870edc8dbc363879e441b181e3cf8a338
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.rarlab.com/rar_add.htm
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/unrar/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354876
-base-commit: ec1f3c7390dec2e0bcb052d9eae902426a5f6397
+diff --git a/pkgs/by-name/un/unrar/package.nix b/pkgs/by-name/un/unrar/package.nix
+index 6a71c63d9e2d..b5edc7eb2311 100644
+--- a/pkgs/by-name/un/unrar/package.nix
++++ b/pkgs/by-name/un/unrar/package.nix
+@@ -1,28 +1,32 @@
+-{ lib
+-, stdenv
+-, fetchzip
++{
++  lib,
++  stdenv,
++  fetchzip,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unrar";
+-  version = "7.0.9";
++  version = "7.1.1";
+ 
+   src = fetchzip {
+     url = "https://www.rarlab.com/rar/unrarsrc-${finalAttrs.version}.tar.gz";
+     stripRoot = false;
+-    hash = "sha256-lHh02uqHdX2Q9yyaGiHlkdBjlQE1tQyB44d39yDE4ls=";
++    hash = "sha256-dGF5xCZRHnaMVj/OGIIFbytN7Jnj39gq7ym6hq/EZsk=";
+   };
+ 
+   sourceRoot = finalAttrs.src.name;
+ 
+   postPatch = ''
+     substituteInPlace unrar/makefile \
+-      --replace "CXX=" "#CXX=" \
+-      --replace "STRIP=" "#STRIP=" \
+-      --replace "AR=" "#AR="
++      --replace-fail "CXX=" "#CXX=" \
++      --replace-fail "STRIP=" "#STRIP=" \
++      --replace-fail "AR=" "#AR="
+   '';
+ 
+-  outputs = [ "out" "dev" ];
++  outputs = [
++    "out"
++    "dev"
++  ];
+ 
+   # `make {unrar,lib}` call `make clean` implicitly
+   # separate build into different dirs to avoid deleting them

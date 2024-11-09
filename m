@@ -1,19 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-forecast: init at 0.1.0
-Date: Sat, 09 Nov 2024 09:30:34 +0000
-Message-ID: <354661.c2466144807@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 09:31:18 +0000
+Message-ID: <354661.c2466145223@nixpkgs.nixlore.dev>
 In-Reply-To: <354661@nixpkgs.nixlore.dev>
 References: <354661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354661#issuecomment-2466144807
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354661#issuecomment-2466145223
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 354661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- nix-forecast
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2090

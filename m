@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symcc: init at 1.0-unstable-2024-07-16
-Date: Sat, 09 Nov 2024 10:13:16 +0000
-Message-ID: <351654.r2425285238@nixpkgs.nixlore.dev>
-In-Reply-To: <351654@nixpkgs.nixlore.dev>
-References: <351654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] druid: 30.0.0 -> 31.0.0
+Date: Sat, 09 Nov 2024 14:05:17 +0000
+Message-ID: <351877.r2425371682@nixpkgs.nixlore.dev>
+In-Reply-To: <351877@nixpkgs.nixlore.dev>
+References: <351877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351654#pullrequestreview-2425285238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351877#pullrequestreview-2425371682
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

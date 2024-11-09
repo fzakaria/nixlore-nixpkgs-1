@@ -1,52 +1,20 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add `services.displayManager.sddm.themePackages`
-Date: Sat, 09 Nov 2024 19:54:59 +0000
-Message-ID: <354834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add kiara as maintainer
+Date: Sat, 09 Nov 2024 19:56:58 +0000
+Message-ID: <354769.c2466436764@nixpkgs.nixlore.dev>
+In-Reply-To: <354769@nixpkgs.nixlore.dev>
+References: <354769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354834
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354769#issuecomment-2466436764
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same way it used in plymouth 
-https://github.com/NixOS/nixpkgs/blob/50cff47c417ca9530671786e14038d39a9e08762/nixos/modules/system/boot/plymouth.nix#L75
+`ofborg-eval-lib-tests` fails:
 
-Before:
-
- ```nix
-{
-  services = {
-    displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-      theme = "sugar-dark";
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-    sddm-sugar-dark
-  ];
-}
 ```
-
-
-After:
- ```nix
-{
-  services = {
-    displayManager.sddm = {
-      enable = true;
-      wayland.enable = true;
-      theme = "sugar-dark";
-      themePackages = [ pkgs.sddm-sugar-dark ];
-    };
-  };
-}
+       error: The option `lib.maintainers.kiara.handle' does not exist. Definition values:
+       - In `/ofborg/checkout/1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-4/maintainers/maintainer-list.nix': "kiara"
 ```
-
-PS: probably worth changing it in many more places. How to add enhancement label?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354834

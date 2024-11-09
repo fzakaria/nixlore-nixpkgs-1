@@ -1,30 +1,58 @@
-From: "Ben-Miller0" <Ben-Miller0@users.noreply.github.com>
+From: "Ben-Miller0" <ben.miller@antimo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glfw3: added vulkan support
-Date: Sat, 09 Nov 2024 12:57:54 +0000
-Message-ID: <354761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glfw3: added vulkan support
+Date: Sat, 09 Nov 2024 12:57:55 +0000
+Message-ID: <354761.patch.bfd5f3d9ffca@nixpkgs.nixlore.dev>
+In-Reply-To: <354761@nixpkgs.nixlore.dev>
+References: <354761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354761/commits/bfd5f3d9ffca2e02738198e5c24bc49cf3e37c8f
 X-GitHub-Login: Ben-Miller0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gl/glfw3/package.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354761
-base-commit: 3b91a81423cd1bff1bb173d3d45718bd38177fea
+diff --git a/pkgs/by-name/gl/glfw3/package.nix b/pkgs/by-name/gl/glfw3/package.nix
+index ba77795b05c8..08a7aef50665 100644
+--- a/pkgs/by-name/gl/glfw3/package.nix
++++ b/pkgs/by-name/gl/glfw3/package.nix
+@@ -1,8 +1,23 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
+-, libGL, libXrandr, libXinerama, libXcursor, libX11, libXi, libXext
+-, darwin, fixDarwinDylibNames
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, pkg-config
++, libGL
++, vulkan-loader
++, libXrandr
++, libXinerama
++, libXcursor
++, libX11
++, libXi
++, libXext
++, darwin
++, fixDarwinDylibNames
+ , wayland
+-, wayland-scanner, wayland-protocols, libxkbcommon, libdecor
++, wayland-scanner
++, wayland-protocols
++, libxkbcommon
++, libdecor
+ , withMinecraftPatch ? false
+ }:
+ let
+@@ -51,6 +66,7 @@ stdenv.mkDerivation {
+   ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows) [
+     "-DCMAKE_C_FLAGS=-D_GLFW_GLX_LIBRARY='\"${lib.getLib libGL}/lib/libGL.so.1\"'"
+     "-DCMAKE_C_FLAGS=-D_GLFW_EGL_LIBRARY='\"${lib.getLib libGL}/lib/libEGL.so.1\"'"
++    "-DCMAKE_C_FLAGS=-D_GLFW_VULKAN_LIBRARY='\"${lib.getLib vulkan-loader}/lib/libvulkan.so.1\"'"
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

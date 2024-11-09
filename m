@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mmex_Version:_1.6.3_=E2=86=92_v1.8.0?=
-Date: Thu, 07 Nov 2024 09:05:25 +0000
-Message-ID: <346653.closed.1730970325@nixpkgs.nixlore.dev>
-In-Reply-To: <346653@nixpkgs.nixlore.dev>
-References: <346653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: work around https://github.com/FreeCAD/FreeCAD/issues/10514
+Date: Sat, 09 Nov 2024 10:16:45 +0000
+Message-ID: <346740.c2466160004@nixpkgs.nixlore.dev>
+In-Reply-To: <346740@nixpkgs.nixlore.dev>
+References: <346740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346653
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346740#issuecomment-2466160004
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+i'm still getting this on current `nixos-unstable` with `freecad-wayland` (on sway) which should include this workaround
+
+deftdawg's workaround mentioned [here](https://github.com/FreeCAD/FreeCAD/issues/10514#issuecomment-2439839079) (and launching FreeCAD from the same shell i did that in) indeed got rid of the spam and made FreeCAD usable

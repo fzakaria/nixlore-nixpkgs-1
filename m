@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gose: init at 0.8.0
-Date: Sat, 09 Nov 2024 20:50:07 +0000
-Message-ID: <354159.c2466455664@nixpkgs.nixlore.dev>
-In-Reply-To: <354159@nixpkgs.nixlore.dev>
-References: <354159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
+Date: Sat, 09 Nov 2024 20:50:20 +0000
+Message-ID: <354063.r2425582536@nixpkgs.nixlore.dev>
+In-Reply-To: <354063@nixpkgs.nixlore.dev>
+References: <354063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354159#issuecomment-2466455664
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#pullrequestreview-2425582536
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2105
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

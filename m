@@ -1,85 +1,91 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/34] python3Packages.ulid-py: init at 1.1.0
-Date: Sat, 09 Nov 2024 20:02:29 +0000
-Message-ID: <354836.patch.0478e4015834@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/34] python3Packages.typeid-python: init at 0.3.1
+Date: Sat, 09 Nov 2024 20:02:30 +0000
+Message-ID: <354836.patch.b48ae9285768@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/0478e401583400cb9e962e56bfbfbc6dd9bf506b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/b48ae92857683e67ba4f6aea8f46788ca176f87c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ulid-py/default.nix        | 46 +++++++++++++++++++
+ .../python-modules/typeid-python/default.nix  | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/ulid-py/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typeid-python/default.nix
 
-diff --git a/pkgs/development/python-modules/ulid-py/default.nix b/pkgs/development/python-modules/ulid-py/default.nix
+diff --git a/pkgs/development/python-modules/typeid-python/default.nix b/pkgs/development/python-modules/typeid-python/default.nix
 new file mode 100644
-index 000000000000..fcda426a4198
+index 000000000000..bd8b0d10770b
 --- /dev/null
-+++ b/pkgs/development/python-modules/ulid-py/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/typeid-python/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  poetry-core,
++  uuid6,
 +  pytestCheckHook,
-+  pytest-cov-stub,
-+  pytest-mock,
++  requests,
++  pyyaml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ulid-py";
-+  version = "1.1.0";
++  pname = "typeid-python";
++  version = "0.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ahawker";
-+    repo = "ulid";
++    owner = "akhundMurad";
++    repo = "typeid-python";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-A+Pc1fkjez6FWqj5L84115GDkeDwGKQ9GbIB95MPSlY=";
++    hash = "sha256-L1t2jcUWW/vCfSPHvxZgBBguNvrtWexCRAphoQBnAFM=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    poetry-core
++  ];
++
++  dependencies = [
++    uuid6
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-cov-stub
-+    pytest-mock
++    requests
++    pyyaml
 +  ];
 +
 +  disabledTestPaths = [
-+    # We don't need to benchmark the library
-+    "tests/benchmarks/test_creation.py"
++    # Requires network access
++    "tests/test_spec.py"
 +  ];
 +
-+  pythonImportsCheck = [ "ulid" ];
++  pythonImportsCheck = [ "typeid" ];
 +
 +  meta = {
-+    description = "Universally Unique Lexicographically Sortable Identifier (ULID) in Python 3";
-+    homepage = "https://github.com/ahawker/ulid";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/akhundMurad/typeid-python/releases/tag/v${version}";
++    description = "Type-safe, K-sortable, and globally unique identifiers inspired by Stripe IDs";
++    homepage = "https://github.com/akhundMurad/typeid-python";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fcac85825370..f83ca1218f9b 100644
+index f83ca1218f9b..6c73f5f5f2e4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17468,6 +17468,8 @@ self: super: with self; {
+@@ -16578,6 +16578,8 @@ self: super: with self; {
  
-   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
+   typeguard = callPackage ../development/python-modules/typeguard { };
  
-+  ulid-py = callPackage ../development/python-modules/ulid-py { };
++  typeid-python = callPackage ../development/python-modules/typeid-python { };
 +
-   ulid-transform = callPackage ../development/python-modules/ulid-transform { };
+   typepy = callPackage ../development/python-modules/typepy { };
  
-   ultraheat-api = callPackage ../development/python-modules/ultraheat-api { };
+   typer = callPackage ../development/python-modules/typer { };

@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mihomo-party: 1.4.5 -> 1.5.6
-Date: Sat, 09 Nov 2024 21:26:18 +0000
-Message-ID: <348111.closed.1731187578@nixpkgs.nixlore.dev>
-In-Reply-To: <348111@nixpkgs.nixlore.dev>
-References: <348111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: init at 1.8.1
+Date: Sat, 09 Nov 2024 21:58:22 +0000
+Message-ID: <348118.rc1835534473@nixpkgs.nixlore.dev>
+In-Reply-To: <348118.rc1835404141@nixpkgs.nixlore.dev>
+References: <348118@nixpkgs.nixlore.dev> <348118.rc1835404141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348111
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348118#discussion_r1835534473
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +    nodejs
+> +    npmHooks.npmConfigHook
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs =
+> +    [ openssl ]
+> +    ++ lib.optionals stdenv.isLinux [
+
+good catch! I copied this from the tauri example iirc so it should probably be updated

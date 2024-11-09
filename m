@@ -1,136 +1,141 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lib/types: Test attrsWith type merging
-Date: Sat, 09 Nov 2024 10:22:58 +0000
-Message-ID: <354738.patch.415d1932eae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lib/types: Add deprecation to attrsWith
+Date: Sat, 09 Nov 2024 10:22:59 +0000
+Message-ID: <354738.patch.45f0035a83ed@nixpkgs.nixlore.dev>
 In-Reply-To: <354738@nixpkgs.nixlore.dev>
 References: <354738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354738/commits/415d1932eae07d9a64e1e21199a2b9c904ce3d5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354738/commits/45f0035a83ed4016f5f4504b1810148143f980f3
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: @hsjobeki
+Co-Authored-By: @infinisil
 ---
- lib/tests/modules.sh                 |  6 ++--
- lib/tests/modules/lazy-attrsWith.nix | 46 ++++++++++++++++++----------
- lib/types.nix                        |  3 +-
- 3 files changed, 35 insertions(+), 20 deletions(-)
+ lib/modules.nix | 29 ++++++++++++++++++++++++++---
+ lib/types.nix   | 38 ++++++++++++++++++++++++--------------
+ 2 files changed, 50 insertions(+), 17 deletions(-)
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 2443c080180b..4c00ecaab605 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -386,6 +386,10 @@ checkConfigOutput '^true$' config.conditionalWorks ./declare-attrsOf.nix ./attrs
- checkConfigOutput '^false$' config.conditionalWorks ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
- checkConfigOutput '^"empty"$' config.value.foo ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
- 
-+# Check attrsWith type merging
-+checkConfigError 'The option `mergedLazyNonLazy'\'' in `.*'\'' is already declared in `.*'\''\.' options.mergedLazyNonLazy ./lazy-attrsWith.nix
-+checkConfigOutput '^11$' config.lazyResult ./lazy-attrsWith.nix
-+checkConfigError 'infinite recursion encountered' config.nonLazyResult ./lazy-attrsWith.nix
- 
- # Even with multiple assignments, a type error should be thrown if any of them aren't valid
- checkConfigError 'A definition for option .* is not of type .*' \
-@@ -575,8 +579,6 @@ checkConfigOutput '^38|27$' options.submoduleLine38.declarationPositions.1.line
- # nested options work
- checkConfigOutput '^34$' options.nested.nestedLine34.declarationPositions.0.line ./declaration-positions.nix
- 
--# AttrsWith tests
--checkConfigOutput '^11$' config.result ./lazy-attrsWith.nix
- 
- cat <<EOF
- ====== module tests ======
-diff --git a/lib/tests/modules/lazy-attrsWith.nix b/lib/tests/modules/lazy-attrsWith.nix
-index 0fdd5534dac6..bd214819c111 100644
---- a/lib/tests/modules/lazy-attrsWith.nix
-+++ b/lib/tests/modules/lazy-attrsWith.nix
-@@ -2,6 +2,21 @@
- { lib, ... }:
- let
-   inherit (lib) types mkOption;
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 855ffaf25ed8..2294585723ba 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -751,9 +751,32 @@ let
+           t' = opt.options.type;
+           mergedType = t.typeMerge t'.functor;
+           typesMergeable = mergedType != null;
+-          typeSet = if (bothHave "type") && typesMergeable
+-                       then { type = mergedType; }
+-                       else {};
 +
-+  lazyAttrsOf = mkOption {
-+    # Same as lazyAttrsOf
-+    type = types.attrsWith {
-+      lazy = true;
-+      elemType = types.int;
-+    };
-+  };
++          # TODO: Remove this when all downstream reliances of internals: 'functor.wrapped' are sufficiently migrated.
++          # A function that adds the deprecated wrapped message to a type.
++          addDeprecatedWrapped = t:
++            t // {
++              functor = t.functor // {
++                wrapped = t.functor.wrappedDeprecationMessage {
++                  inherit loc;
++                };
++              };
++            };
 +
-+  attrsOf = mkOption {
-+    # Same as lazyAttrsOf
-+    type = types.attrsWith {
-+      elemType = types.int;
-+    };
-+  };
- in
- {
-   imports = [
-@@ -9,26 +24,18 @@ in
-     (
-       { ... }:
-       {
--        options.mergedLazy = mkOption {
--          # Same as lazyAttrsOf
--          type = types.attrsWith {
--            lazy = true;
--            elemType = types.int;
--          };
--        };
-+        options.mergedLazyLazy = lazyAttrsOf;
-+        options.mergedLazyNonLazy = lazyAttrsOf;
-+        options.mergedNonLazyNonLazy = attrsOf;
-       }
-     )
-     # Module B
-     (
-       { ... }:
-       {
--        options.mergedLazy = lib.mkOption {
--          # Same as lazyAttrsOf
--          type = types.attrsWith {
--            lazy = true;
--            elemType = types.int;
--          };
--        };
-+        options.mergedLazyLazy = lazyAttrsOf;
-+        options.mergedLazyNonLazy = attrsOf;
-+        options.mergedNonLazyNonLazy = attrsOf;
-       }
-     )
-     # Result
-@@ -36,9 +43,14 @@ in
-       { config, ... }:
-       {
-         # Can only evaluate if lazy
--        config.mergedLazy.bar = config.mergedLazy.baz + 1;
--        config.mergedLazy.baz = 10;
--        options.result = mkOption { default = config.mergedLazy.bar; };
-+        config.mergedLazyLazy.bar = config.mergedLazyLazy.baz + 1;
-+        config.mergedLazyLazy.baz = 10;
-+        options.lazyResult = mkOption { default = config.mergedLazyLazy.bar; };
++          mergedType' =
++            if mergedType ? functor.wrappedDeprecationMessage then
++              addDeprecatedWrapped mergedType
++            else
++              mergedType;
 +
-+        # Can not only evaluate if not lazy
-+        config.mergedNonLazyNonLazy.bar = config.mergedNonLazyNonLazy.baz + 1;
-+        config.mergedNonLazyNonLazy.baz = 10;
-+        options.nonLazyResult = mkOption { default = config.mergedNonLazyNonLazy.bar; };
-       }
-     )
-   ];
++          typeSet =
++            if (bothHave "type") && typesMergeable then
++              { type = mergedType'; }
++            else if opt.options ? type && opt.options.type ? functor.wrappedDeprecationMessage then
++              { type = addDeprecatedWrapped opt.options.type; }
++            else
++              {};
++
+           bothHave = k: opt.options ? ${k} && res ? ${k};
+       in
+       if bothHave "default" ||
 diff --git a/lib/types.nix b/lib/types.nix
-index 3078cc4de609..a286f16227a0 100644
+index a286f16227a0..41c53ec89ba6 100644
 --- a/lib/types.nix
 +++ b/lib/types.nix
-@@ -630,7 +630,8 @@ rec {
+@@ -83,11 +83,15 @@ rec {
+   # Default type merging function
+   # takes two type functors and return the merged type
+   defaultTypeMerge = f: f':
+-    let mergedWrapped = f.wrapped.typeMerge f'.wrapped.functor;
+-        mergedPayload = f.binOp f.payload f'.payload;
++    let
++      mergedWrapped = f.wrapped.typeMerge f'.wrapped.functor;
++      mergedPayload = f.binOp f.payload f'.payload;
++
++      hasPayload = assert (f'.payload != null) == (f.payload != null); f.payload != null;
++      hasWrapped = assert (f'.wrapped != null) == (f.wrapped != null); f.wrapped != null;
+ 
+-        hasPayload = assert (f'.payload != null) == (f.payload != null); f.payload != null;
+-        hasWrapped = assert (f'.wrapped != null) == (f.wrapped != null); f.wrapped != null;
++      typeFromPayload = if mergedPayload == null then null else f.type mergedPayload;
++      typeFromWrapped = if mergedWrapped == null then null else f.type mergedWrapped;
+     in
+     # Abort early: cannot merge different types
+     if f.name != f'.name
+@@ -95,23 +99,23 @@ rec {
+     else
+ 
+     if hasPayload then
+-      if hasWrapped then
++      # Just return the payload if returning wrapped is deprecated
++      if f ? wrappedDeprecationMessage then
++        typeFromPayload
++      else if hasWrapped then
+         # Has both wrapped and payload
+         throw ''
+           Type ${f.name} defines both `functor.payload` and `functor.wrapped` at the same time, which is not supported.
+ 
+           Use either `functor.payload` or `functor.wrapped` but not both.
+ 
+-          If your code worked before remove `functor.payload` from the type definition.
++          If your code worked before remove either `functor.wrapped` or `functor.payload` from the type definition.
+         ''
+       else
+-        # Has payload
+-        if mergedPayload == null then null else f.type mergedPayload
++        typeFromPayload
+     else
+       if hasWrapped then
+-        # Has wrapped
+-        # TODO(@hsjobeki): This could also be a warning and removed in the future
+-        if mergedWrapped == null then null else f.type mergedWrapped
++        typeFromWrapped
+       else
+         f.type;
+ 
+@@ -592,7 +596,8 @@ rec {
+     lazyAttrsOf = elemType: attrsWith { inherit elemType; lazy = true; };
+ 
+     # base type for lazyAttrsOf and attrsOf
+-    attrsWith = {
++    attrsWith =
++    {
+       elemType,
+       lazy ? false,
+     }:
+@@ -630,8 +635,13 @@ rec {
        getSubModules = elemType.getSubModules;
        substSubModules = m: attrsWith { elemType = elemType.substSubModules m; inherit lazy; };
        functor = defaultFunctor "attrsWith" // {
--        wrapped = elemType;
-+        # TODO: This breaks stuff
-+        # wrapped = elemType;
+-        # TODO: This breaks stuff
+-        # wrapped = elemType;
++        wrappedDeprecationMessage = { loc }: lib.warn ''
++            Using 'functor.wrapped' on option types will be deprecated.
++
++            Use 'nestedTypes.elemType' instead.
++
++            option: '${showOption loc}'
++          '' elemType;
          payload = {
            # Important!: Add new function attributes here in case of future changes
            inherit elemType lazy;

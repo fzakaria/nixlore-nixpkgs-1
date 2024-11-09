@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 2.8 -> 2.10
-Date: Sat, 09 Nov 2024 20:09:52 +0000
-Message-ID: <348116.c2466440667@nixpkgs.nixlore.dev>
-In-Reply-To: <348116@nixpkgs.nixlore.dev>
-References: <348116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mihomo-party: 1.4.5 -> 1.5.6
+Date: Sat, 09 Nov 2024 21:26:18 +0000
+Message-ID: <348111.closed.1731187578@nixpkgs.nixlore.dev>
+In-Reply-To: <348111@nixpkgs.nixlore.dev>
+References: <348111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348116#issuecomment-2466440667
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348111
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict due to https://github.com/NixOS/nixpkgs/pull/354531.
+Closed without merging.

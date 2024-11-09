@@ -1,47 +1,100 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.keep: refactor
-Date: Sat, 09 Nov 2024 07:37:09 +0000
-Message-ID: <354697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.terminaltables3: init at 4.0.0-unstable-2024-07-21
+Date: Sat, 09 Nov 2024 07:37:10 +0000
+Message-ID: <354697.patch.ca49d19831ac@nixpkgs.nixlore.dev>
+In-Reply-To: <354697@nixpkgs.nixlore.dev>
+References: <354697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354697/commits/ca49d19831ac90a954b44d9c3450bab543e2ff43
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
+Generate simple tables in terminals from a nested list of strings
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/matthewdeanmartin/terminaltables3
 ---
+ .../terminaltables3/default.nix               | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/terminaltables3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354697
-base-commit: 14fd9c3c2608681a0913b686afede98ed759cbd6
+diff --git a/pkgs/development/python-modules/terminaltables3/default.nix b/pkgs/development/python-modules/terminaltables3/default.nix
+new file mode 100644
+index 000000000000..ea4351ea7007
+--- /dev/null
++++ b/pkgs/development/python-modules/terminaltables3/default.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildPythonPackage,
++  colorama,
++  colorclass,
++  fetchFromGitHub,
++  poetry-core,
++  pytest-cov-stub,
++  pytest-xdist,
++  pytestCheckHook,
++  pythonOlder,
++  termcolor,
++}:
++
++buildPythonPackage rec {
++  pname = "terminaltables3";
++  version = "4.0.0-unstable-2024-07-21";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "matthewdeanmartin";
++    repo = "terminaltables3";
++    #rev = "refs/tags/v${version}";
++    rev = "f1c465b36eb9b91a984d8864b21376e7c37075b8";
++    hash = "sha256-UcEovh1Eb4QNPwLGDjCphPlJSSkOdhCJ2fK3tuSWOTc=";
++  };
++
++  build-system = [ poetry-core ];
++
++  nativeCheckInputs = [
++    colorama
++    colorclass
++    pytest-cov-stub
++    pytest-xdist
++    pytestCheckHook
++    termcolor
++  ];
++
++  pythonImportsCheck = [ "terminaltables3" ];
++
++  disabledTests = [
++    # Tests are comparing CLI output
++    "test_color"
++    "test_colors"
++    "test_height"
++    "test_width"
++  ];
++
++  meta = {
++    description = "Generate simple tables in terminals from a nested list of strings";
++    homepage = "https://github.com/matthewdeanmartin/terminaltables3";
++    changelog = "https://github.com/matthewdeanmartin/terminaltables3/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 48a04dffe93b..5343c8c0fe05 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15660,6 +15660,8 @@ self: super: with self; {
+ 
+   terminaltables = callPackage ../development/python-modules/terminaltables { };
+ 
++  terminaltables3 = callPackage ../development/python-modules/terminaltables3 { };
++
+   terminaltexteffects = callPackage ../development/python-modules/terminaltexteffects { };
+ 
+   termplotlib = callPackage ../development/python-modules/termplotlib { };

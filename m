@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpm: fixup gpg path
-Date: Sat, 09 Nov 2024 06:48:48 +0000
-Message-ID: <354169.merged.1731134928@nixpkgs.nixlore.dev>
-In-Reply-To: <354169@nixpkgs.nixlore.dev>
-References: <354169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marktext: build from source
+Date: Sat, 09 Nov 2024 07:20:06 +0000
+Message-ID: <354253.c2466093817@nixpkgs.nixlore.dev>
+In-Reply-To: <354253@nixpkgs.nixlore.dev>
+References: <354253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354169
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354253#issuecomment-2466093817
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 83c049297a38c96b35465a2133f7884e972fa7c4.
+@linsui Done.

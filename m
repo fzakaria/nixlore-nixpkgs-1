@@ -1,96 +1,89 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/34] python3Packages.python-statemachine: init at 2.4.0
-Date: Sat, 09 Nov 2024 20:02:35 +0000
-Message-ID: <354836.patch.70e322a9b3d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/34] python3Packages.django-override-storage: init at 0.3.2
+Date: Sat, 09 Nov 2024 20:02:36 +0000
+Message-ID: <354836.patch.cd27bb86abb8@nixpkgs.nixlore.dev>
 In-Reply-To: <354836@nixpkgs.nixlore.dev>
 References: <354836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/70e322a9b3d1fffa638d2988b1ac94aaeeae2177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836/commits/cd27bb86abb82dc771da9ba8d15c73261607e083
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-statemachine/default.nix           | 57 +++++++++++++++++++
+ .../django-override-storage/default.nix       | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-statemachine/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-override-storage/default.nix
 
-diff --git a/pkgs/development/python-modules/python-statemachine/default.nix b/pkgs/development/python-modules/python-statemachine/default.nix
+diff --git a/pkgs/development/python-modules/django-override-storage/default.nix b/pkgs/development/python-modules/django-override-storage/default.nix
 new file mode 100644
-index 000000000000..0a195066aeff
+index 000000000000..ed7c95ccc14a
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-statemachine/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/django-override-storage/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  pydot,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+  pytest-sugar,
-+  pytest-mock,
-+  pytest-benchmark,
-+  pytest-asyncio,
++  setuptools,
 +  django,
++  pytestCheckHook,
 +  pytest-django,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-statemachine";
-+  version = "2.4.0";
++  pname = "django-override-storage";
++  version = "0.3.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "fgmacedo";
-+    repo = "python-statemachine";
++    owner = "danifus";
++    repo = "django-override-storage";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-ykC0jTPgCikHx+oKSqv+tKtlWZDQ1KBqf6G4qJelcQc=";
++    hash = "sha256-hc9Y6jj6AWTOY4R6KTLeWbl3o/lFgAZotzRUBrn6rv8=";
 +  };
 +
 +  build-system = [
-+    poetry-core
++    setuptools
 +  ];
 +
-+  optional-dependencies = {
-+    diagrams = [ pydot ];
-+  };
++  dependencies = [
++    django
++  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-cov-stub
-+    pytest-sugar
-+    pytest-mock
-+    pytest-benchmark
-+    pytest-asyncio
-+    django
 +    pytest-django
-+    pydot
 +  ];
 +
-+  pythonImportsCheck = [ "statemachine" ];
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE="tests.test_settings"
++  '';
++
++  pytestFlagsArray = [ "tests/test.py" ];
++
++  pythonImportsCheck = [ "override_storage" ];
 +
 +  meta = {
-+    description = "Python Finite State Machines made easy";
-+    homepage = "https://github.com/fgmacedo/python-statemachine";
++    description = "Django test helpers to manage file storage side effects";
++    homepage = "https://github.com/danifus/django-override-storage";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdaa49536d73..eb6bf7a1c479 100644
+index eb6bf7a1c479..eb6244c8b42e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13352,6 +13352,8 @@ self: super: with self; {
+@@ -3585,6 +3585,8 @@ self: super: with self; {
  
-   python-sql = callPackage ../development/python-modules/python-sql { };
+   django-otp-webauthn = callPackage ../development/python-modules/django-otp-webauthn { };
  
-+  python-statemachine = callPackage ../development/python-modules/python-statemachine { };
++  django-override-storage = callPackage ../development/python-modules/django-override-storage { };
 +
-   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
+   django-paintstore = callPackage ../development/python-modules/django-paintstore { };
  
-   python-technove = callPackage ../development/python-modules/python-technove { };
+   django-parler = callPackage ../development/python-modules/django-parler { };

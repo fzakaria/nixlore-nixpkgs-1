@@ -1,19 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsLLVM.gettext: fixup clang compilation
-Date: Sat, 09 Nov 2024 06:48:39 +0000
-Message-ID: <354682.c2466082477@nixpkgs.nixlore.dev>
-In-Reply-To: <354682@nixpkgs.nixlore.dev>
-References: <354682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpgme: 1.23.2 -> 1.24.0
+Date: Sat, 09 Nov 2024 06:49:33 +0000
+Message-ID: <354635.rc1835292762@nixpkgs.nixlore.dev>
+In-Reply-To: <354635.rc1835178205@nixpkgs.nixlore.dev>
+References: <354635@nixpkgs.nixlore.dev> <354635.rc1835178205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354682#issuecomment-2466082477
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354635#discussion_r1835292762
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, that could be.
-> 
-> In any case, that patch is required until 0.22.5, and we just merged 0.22.4.
+> diff --git a/pkgs/development/python-modules/gpgme/default.nix b/pkgs/development/python-modules/gpgme/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "gpg" ];
+> +
+> +  meta = {
+> +    description = "Python bindings to the GPGME API of the GnuPG cryptography library";
+> +    homepage = "https://dev.gnupg.org/source/gpgme/browse/master/lang/python/";
+> +    inherit (gpgme.meta) changelog license maintainers;
 
-ugh, I thought it was 0.22.5, my bad
+But removing `gpgme.meta //` yields the same `meta.position`.

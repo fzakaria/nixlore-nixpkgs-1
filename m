@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-kde: 0-unstable-2024-09-21 -> 0-unstable-2024-10-30
-Date: Sat, 09 Nov 2024 13:46:35 +0000
-Message-ID: <352723.merged.1731159995@nixpkgs.nixlore.dev>
-In-Reply-To: <352723@nixpkgs.nixlore.dev>
-References: <352723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.17.0 -> 0.17.3
+Date: Sat, 09 Nov 2024 14:25:20 +0000
+Message-ID: <352632.c2466238090@nixpkgs.nixlore.dev>
+In-Reply-To: <352632@nixpkgs.nixlore.dev>
+References: <352632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352723
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352632#issuecomment-2466238090
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2515edf5369edd7755562568a6053ecc789024f8.
+@CherryKitten Looks like `gotosocial` just got picked up, and migrated to the new pkgs/by-name standard: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/gotosocial/package.nix in this commit here: https://github.com/NixOS/nixpkgs/commit/571c71e6f73af34a229414f51585738894211408.
+
+Sorry for more hassle, but would you mind updating your PR to the new package location?

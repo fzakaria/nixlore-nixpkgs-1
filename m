@@ -1,29 +1,17 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llm-ollama: init at 0.8.1
-Date: Sat, 09 Nov 2024 14:55:20 +0000
-Message-ID: <344746.c2466247455@nixpkgs.nixlore.dev>
-In-Reply-To: <344746@nixpkgs.nixlore.dev>
-References: <344746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-restic-exporter: add option to specify repository as a file
+Date: Sat, 09 Nov 2024 16:38:09 +0000
+Message-ID: <344983.c2466278474@nixpkgs.nixlore.dev>
+In-Reply-To: <344983@nixpkgs.nixlore.dev>
+References: <344983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344746#issuecomment-2466247455
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344983#issuecomment-2466278474
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've upgraded the package to the latest version (0.7.0) and verified the new functionality is present:
-```
-[nix-shell:~/Code/Nix/nixpkgs]$ llm plugins
-[
-  {
-    "name": "llm-ollama",
-    "hooks": [
-      "register_commands",
-      "register_embedding_models",
-      "register_models"
-    ],
-    "version": "0.7.0"
-  }
-]
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2098

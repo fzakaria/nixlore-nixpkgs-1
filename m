@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.multiscale-spatial-image: 2.0.0 -> 2.0.1
-Date: Sat, 09 Nov 2024 09:05:53 +0000
-Message-ID: <354720.patch.e770aff17974@nixpkgs.nixlore.dev>
-In-Reply-To: <354720@nixpkgs.nixlore.dev>
-References: <354720@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Catnap
+Date: Sat, 09 Nov 2024 09:07:11 +0000
+Message-ID: <354603.c2466138452@nixpkgs.nixlore.dev>
+In-Reply-To: <354603@nixpkgs.nixlore.dev>
+References: <354603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354720/commits/e770aff17974a80cebae0ffc28671985b9b7d58d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354603#issuecomment-2466138452
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/multiscale-spatial-image/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) simply states:
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
 
-diff --git a/pkgs/development/python-modules/multiscale-spatial-image/default.nix b/pkgs/development/python-modules/multiscale-spatial-image/default.nix
-index 939e144c2c0e..fbd798d3f419 100644
---- a/pkgs/development/python-modules/multiscale-spatial-image/default.nix
-+++ b/pkgs/development/python-modules/multiscale-spatial-image/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "multiscale-spatial-image";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "spatial-image";
-     repo = "multiscale-spatial-image";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SNAbkFgShb1FSM4tXoyf2L27LmpWznMThgAVfJwI00A=";
-+    hash = "sha256-oxxPXzItM7uXtyLoLyUHVf4YOoAYvI40kU7lVgp4gAg=";
-   };
- 
-   build-system = [ hatchling ];
+Nothing specific about neofetch or anything like that — I mean, we already have fastfetch, pfetch, hyfetch, etc. and those are perfectly acceptable here. In my view it's simply a trade-off between how many packages we can maintain and how many people we can cater to — if it's so specialized that it could only be useful for less than a handful of people, AND it would incur a significant maintenance burden, then maybe we shouldn't have it here. Anything else is fine by me.

@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "stefanidzedev" <stefanidzedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc{10,11,12,13,14}: reorder .cfi_startproc with label
-Date: Sat, 09 Nov 2024 10:39:45 +0000
-Message-ID: <354734.c2466166710@nixpkgs.nixlore.dev>
-In-Reply-To: <354734@nixpkgs.nixlore.dev>
-References: <354734@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: purerref
+Date: Sat, 09 Nov 2024 10:43:19 +0000
+Message-ID: <354741.c2466167809@nixpkgs.nixlore.dev>
+In-Reply-To: <354741@nixpkgs.nixlore.dev>
+References: <354741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354734#issuecomment-2466166710
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354741#issuecomment-2466167809
+X-GitHub-Login: stefanidzedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebuilding gcc13 will return to `ready to review` once complete.
+Checked other issues, seems like a recurring problem, closing this because it's mostly a duplicate of #353581

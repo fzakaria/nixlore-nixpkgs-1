@@ -1,17 +1,23 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github: Use consistent (and correct) formatting across issue templates
-Date: Sat, 09 Nov 2024 23:27:40 +0000
-Message-ID: <354721.r2425604618@nixpkgs.nixlore.dev>
-In-Reply-To: <354721@nixpkgs.nixlore.dev>
-References: <354721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remarshal_0_17: init at 0.17.1; pkgs.formats.yaml_1_1: rename from pkgs.formats.yaml
+Date: Sat, 09 Nov 2024 23:30:35 +0000
+Message-ID: <354687.rc1835546845@nixpkgs.nixlore.dev>
+In-Reply-To: <354687.rc1835443630@nixpkgs.nixlore.dev>
+References: <354687@nixpkgs.nixlore.dev> <354687.rc1835443630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354721#pullrequestreview-2425604618
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354687#discussion_r1835546845
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -76,10 +76,11 @@ rec {
+>  
+>    };
+>  
+> -  yaml = {}: {
+> +  yaml = lib.warn "`pkgs.formats.yaml` is deprecated in favor of explicitly versioned YAML formatters instead. Use `pkgs.formats.yaml_1_1` for YAML 1.1." yaml_1_1;
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+sure. I agree

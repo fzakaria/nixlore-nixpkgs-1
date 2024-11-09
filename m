@@ -1,20 +1,29 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-flatland: 0-unstable-2024-04-13 -> 0.50.1-unstable-2026-03-01
-Date: Sat, 09 Nov 2024 20:50:17 +0000
-Message-ID: <354780.c2466455699@nixpkgs.nixlore.dev>
-In-Reply-To: <354780@nixpkgs.nixlore.dev>
-References: <354780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
+Date: Sat, 09 Nov 2024 20:50:46 +0000
+Message-ID: <354836.rc1835522388@nixpkgs.nixlore.dev>
+In-Reply-To: <354836.patch.2e2f1df613ae@nixpkgs.nixlore.dev>
+References: <354836@nixpkgs.nixlore.dev> <354836.patch.2e2f1df613ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354780#issuecomment-2466455699
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835522388
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Error: Messenger error: Receiver has been dropped
+> diff --git a/pkgs/development/python-modules/manage-django-project/default.nix b/pkgs/development/python-modules/manage-django-project/default.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +  typeguard,
+> +  pip,
+> +  pip-tools,
+> +  coverage,
+> +  tox,
+> +  darker,
+> +  flake8,
+> +  pkgs,
 
-Location:
-    src/main.rs:30:5
+```suggestion
+  pip-audit,
 ```

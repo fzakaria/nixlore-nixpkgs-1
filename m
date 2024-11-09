@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php: 8.4.0RC3 -> 8.4.0RC4, 8.3.12 -> 8.3.13
-Date: Sat, 09 Nov 2024 12:20:50 +0000
-Message-ID: <354562.merged.1731154850@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 12:21:39 +0000
+Message-ID: <354562.c2466194689@nixpkgs.nixlore.dev>
 In-Reply-To: <354562@nixpkgs.nixlore.dev>
 References: <354562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354562
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354562#issuecomment-2466194689
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff0df8fe7aee65add6c1019aad7cfb25a412a1a4.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-354562-to-release-24.05 origin/release-24.05
+cd .worktree/backport-354562-to-release-24.05
+git switch --create backport-354562-to-release-24.05
+git cherry-pick -x ff0df8fe7aee65add6c1019aad7cfb25a412a1a4
+```

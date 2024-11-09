@@ -1,25 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Sat, 09 Nov 2024 05:01:36 +0000
-Message-ID: <353513.rc1835277661@nixpkgs.nixlore.dev>
-In-Reply-To: <353513.rc1835076598@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev> <353513.rc1835076598@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_jackett_0.21.2831_=E2=86=92_0.22.879?=
+Date: Sat, 09 Nov 2024 06:55:42 +0000
+Message-ID: <353063.closed.1731135342@nixpkgs.nixlore.dev>
+In-Reply-To: <353063@nixpkgs.nixlore.dev>
+References: <353063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1835277661
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353063
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/README.md b/pkgs/tools/nix/nixos-render-docs/README.md
-> @@ -0,0 +1,82 @@
-> +# nixos-render-docs
-> +
-> +A [CommonMark](https://commonmark.org/) and [`man-pages`](https://www.man7.org/linux/man-pages/man7/man-pages.7.html) renderer for the NixOS and Nixpkgs manuals.
-> +
-> +## Summary
-> +
-> +NixOS Render Docs is a renderer originally made for documentation written in the [DocBook](https://docbook.org/whatis) format, which was then dropped in support for CommonMark, a flavour of markdown, following [this RFC](https://github.com/NixOS/rfcs/pull/72). This shift aligns the project with more accessible documentation formats and community standards (along with the recent shift to [Diátaxis](https://diataxis.fr/)), enabling easier contributions and enhancing readability for new users.
-
-But it _was_ lossy, as written in the RFC.
+Closed.

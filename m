@@ -1,15 +1,16 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 5.0.0 -> 5.0.1
-Date: Sat, 09 Nov 2024 18:46:36 +0000
-Message-ID: <354116.merged.1731177996@nixpkgs.nixlore.dev>
-In-Reply-To: <354116@nixpkgs.nixlore.dev>
-References: <354116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 1.119.1 -> 1.120.1
+Date: Sat, 09 Nov 2024 18:51:35 +0000
+Message-ID: <354083.c2466409519@nixpkgs.nixlore.dev>
+In-Reply-To: <354083@nixpkgs.nixlore.dev>
+References: <354083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354116
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354083#issuecomment-2466409519
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92c3f8cf92c0b513085d38156cde1cddbc31ce1a.
+I'll merge this today if nobody objects.
+I also want to make people aware of https://github.com/immich-app/immich/discussions/14002.

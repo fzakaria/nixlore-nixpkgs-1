@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maxbol" <maxbol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcov: 2.1 -> 2.2
-Date: Sat, 09 Nov 2024 15:05:57 +0000
-Message-ID: <354788.patch.6b2d35caf253@nixpkgs.nixlore.dev>
-In-Reply-To: <354788@nixpkgs.nixlore.dev>
-References: <354788@nixpkgs.nixlore.dev>
+Subject: Re: clangd can't find stdlib headers when run in darwin stdenv
+Date: Sat, 09 Nov 2024 15:06:58 +0000
+Message-ID: <354768.c2466251315@nixpkgs.nixlore.dev>
+In-Reply-To: <354768@nixpkgs.nixlore.dev>
+References: <354768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354788/commits/6b2d35caf253d99e0c16a8355dffe2033d99db1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354768#issuecomment-2466251315
+X-GitHub-Login: maxbol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lc/lcov/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yes, this works for me. I just simply didn't know I was supposed to do that, hehe. Huge thanks!
 
-diff --git a/pkgs/by-name/lc/lcov/package.nix b/pkgs/by-name/lc/lcov/package.nix
-index fcdd944a1ad9..62889fb5968e 100644
---- a/pkgs/by-name/lc/lcov/package.nix
-+++ b/pkgs/by-name/lc/lcov/package.nix
-@@ -21,13 +21,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "lcov";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchFromGitHub {
-     owner = "linux-test-project";
-     repo = "lcov";
-     rev = "v${version}";
--    hash = "sha256-QfA+mzLfpi2fuhcPvCKO7YnPef1GMhCbgBWdXFTXPzE=";
-+    hash = "sha256-cZdDlOf3IgPQrUNl+wu6Gwecaj+r2xu0eqmlz67TeAI=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Sidenote: At some point I want to create some kind of repository with a bunch of boilerplate devshells for different environments and programming languages. I think it's one of the things that is unneccessarily hard to google. All these little quirks and extras necessary to get pretty standard functionality in place when using nix as a dev environment can be infuriating.

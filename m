@@ -1,15 +1,18 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wings: format via nixfmt; bump to 2.3
-Date: Sat, 09 Nov 2024 13:32:43 +0000
-Message-ID: <354534.r2425320352@nixpkgs.nixlore.dev>
-In-Reply-To: <354534@nixpkgs.nixlore.dev>
-References: <354534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate packages to pkgs/by-name, take 1
+Date: Sat, 09 Nov 2024 14:04:23 +0000
+Message-ID: <354531.c2466230127@nixpkgs.nixlore.dev>
+In-Reply-To: <354531@nixpkgs.nixlore.dev>
+References: <354531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354534#pullrequestreview-2425320352
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354531#issuecomment-2466230127
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+```
+Before: 1233k pkgs/top-level/all-packages.nix
+After:   645k pkgs/top-level/all-packages.nix
+```

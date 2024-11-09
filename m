@@ -1,16 +1,15 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tree-sitter-nu grammar doesnt load in Neovim
-Date: Fri, 08 Nov 2024 09:09:56 +0000
-Message-ID: <331650.c2464190006@nixpkgs.nixlore.dev>
-In-Reply-To: <331650@nixpkgs.nixlore.dev>
-References: <331650@nixpkgs.nixlore.dev>
+Subject: Re: `clangd` from `clang-tools` produces different completions for different LLVM package sets
+Date: Sat, 09 Nov 2024 12:37:13 +0000
+Message-ID: <331923.c2466198851@nixpkgs.nixlore.dev>
+In-Reply-To: <331923@nixpkgs.nixlore.dev>
+References: <331923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331650#issuecomment-2464190006
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331923#issuecomment-2466198851
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nvim-treesitter/nvim-treesitter/commit/604aa5a7c8cf1fd0c4ad667a0cc7fb8aaf0be33e
-now nushell  has been merged into nvim-treesitter
+Would you mind checking with the https://github.com/NixOS/nixpkgs/pull/354755 fix?

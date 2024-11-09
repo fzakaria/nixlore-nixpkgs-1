@@ -1,27 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbdev: init at 2024-12-13
-Date: Sat, 09 Nov 2024 18:05:48 +0000
-Message-ID: <334750.rc1835481087@nixpkgs.nixlore.dev>
-In-Reply-To: <334750.rc1835480984@nixpkgs.nixlore.dev>
-References: <334750@nixpkgs.nixlore.dev> <334750.rc1835480984@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 18:05:52 +0000
+Message-ID: <334750.r2425528868@nixpkgs.nixlore.dev>
+In-Reply-To: <334750@nixpkgs.nixlore.dev>
+References: <334750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750#discussion_r1835481087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750#pullrequestreview-2425528868
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbdev/package.nix b/pkgs/by-name/db/dbdev/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  # Needed to get openssl-sys to use pkg-config.
-> +  env.OPENSSL_NO_VENDOR = 1;
-> +
-> +  buildInputs = [
-> +    openssl
-> +  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
-
-And I think you want to avoid the top-level darwin attribute
+Changes requested.

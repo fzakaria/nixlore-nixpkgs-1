@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceptre: move to by-name; add license field; cleanup; update to 0-unstable-2024-8-26
-Date: Sat, 09 Nov 2024 20:29:56 +0000
-Message-ID: <325113.c2466450786@nixpkgs.nixlore.dev>
-In-Reply-To: <325113@nixpkgs.nixlore.dev>
-References: <325113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Sat, 09 Nov 2024 20:33:03 +0000
+Message-ID: <325511.c2466451701@nixpkgs.nixlore.dev>
+In-Reply-To: <325511@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#issuecomment-2466450786
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#issuecomment-2466451701
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/ab9ad4e1-14b7-40e5-87f5-e1ab9a08f4e4)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2102

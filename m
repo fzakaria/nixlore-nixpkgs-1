@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbg: init at 0.6.0
-Date: Sat, 09 Nov 2024 18:44:43 +0000
-Message-ID: <352093.c2466407701@nixpkgs.nixlore.dev>
-In-Reply-To: <352093@nixpkgs.nixlore.dev>
-References: <352093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.librem-ec-acpi: init
+Date: Sat, 09 Nov 2024 18:55:44 +0000
+Message-ID: <352070.rc1835488048@nixpkgs.nixlore.dev>
+In-Reply-To: <352070.patch.7350882f54f3@nixpkgs.nixlore.dev>
+References: <352070@nixpkgs.nixlore.dev> <352070.patch.7350882f54f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352093#issuecomment-2466407701
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352070#discussion_r1835488048
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/purism/librem-ec-acpi/default.nix b/pkgs/os-specific/linux/purism/librem-ec-acpi/default.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2101
+Package needs to be referenced in `pkgs/top-level/linux-kernels.nix`.

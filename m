@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_17: fix build
-Date: Sat, 09 Nov 2024 13:09:03 +0000
-Message-ID: <354571.merged.1731157743@nixpkgs.nixlore.dev>
-In-Reply-To: <354571@nixpkgs.nixlore.dev>
-References: <354571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.11.1 -> 6.12.1
+Date: Sat, 09 Nov 2024 13:10:40 +0000
+Message-ID: <354655.c2466209425@nixpkgs.nixlore.dev>
+In-Reply-To: <354655@nixpkgs.nixlore.dev>
+References: <354655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354571
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354655#issuecomment-2466209425
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8091ea3f24bbdd90e0356e81b697575ea1047f0e.
+Tested everything seems to work and the version of JRE is within spec.
+
+@jpteb can you please test the New Project workflow? I can't test that because I get a blank screen for some reason. It seems to be an upstream bug. If it works for you, then I'm happy to approve.

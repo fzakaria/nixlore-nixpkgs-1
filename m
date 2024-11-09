@@ -1,15 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbao: init at 2.0.3
-Date: Sat, 09 Nov 2024 20:51:50 +0000
-Message-ID: <354366.c2466456061@nixpkgs.nixlore.dev>
-In-Reply-To: <354366@nixpkgs.nixlore.dev>
-References: <354366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] teamspeak3: modernise
+Date: Sat, 09 Nov 2024 20:55:23 +0000
+Message-ID: <354161.rc1835523113@nixpkgs.nixlore.dev>
+In-Reply-To: <354161.rc1835352444@nixpkgs.nixlore.dev>
+References: <354161@nixpkgs.nixlore.dev> <354161.rc1835352444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366#issuecomment-2466456061
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354161#discussion_r1835523113
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cipherboy Can I please get you to review this PR?
+> diff --git a/pkgs/by-name/te/teamspeak3/package.nix b/pkgs/by-name/te/teamspeak3/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +  # sure the dep is in nativeBuildInputs.
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +
+> +    # Run the installer script non-interactively
+> +    echo -e '\ny' | PAGER=cat sh -e $src
+> +
+> +    mv TeamSpeak3-Client-linux_${arch}/* .
+
+I can see where you're coming from but I think it's just a lot simpler to do it this way.

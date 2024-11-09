@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.5.57 -> 1.6.30
-Date: Sat, 09 Nov 2024 03:20:23 +0000
-Message-ID: <349683.c2466014739@nixpkgs.nixlore.dev>
-In-Reply-To: <349683@nixpkgs.nixlore.dev>
-References: <349683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_glab_1.40.0_=E2=86=92_1.48.0?=
+Date: Sat, 09 Nov 2024 04:16:41 +0000
+Message-ID: <349735.closed.1731125801@nixpkgs.nixlore.dev>
+In-Reply-To: <349735@nixpkgs.nixlore.dev>
+References: <349735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2466014739
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349735
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we try https://github.com/NixOS/nixpkgs/pull/354672 to fix it until this can be pushed back upstream? If there is more incompatibility noticed, I can fix this patch too.
+Closed.

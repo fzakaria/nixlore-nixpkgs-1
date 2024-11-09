@@ -1,37 +1,66 @@
-From: "happysalada" <raphael@megzari.com>
+From: "maxbol" <maxbol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix-gpt: 0.31 -> 0.34
-Date: Sat, 09 Nov 2024 13:25:14 +0000
-Message-ID: <354767.patch.8d9c4bfb9851@nixpkgs.nixlore.dev>
-In-Reply-To: <354767@nixpkgs.nixlore.dev>
-References: <354767@nixpkgs.nixlore.dev>
+Subject: clangd can't find stdlib headers when run in darwin stdenv
+Date: Sat, 09 Nov 2024 13:25:52 +0000
+Message-ID: <354768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354767/commits/8d9c4bfb9851f7c7b2159f1019fa12eaf9d6e6ca
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354768
+X-GitHub-Login: maxbol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/helix-gpt/pin.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Describe the bug
+When using the darwin stdenv, clangd does not seem to find headers to stdlib files. Using the /usr/bin/clangd that ships with xcode fixes the issue.
 
-diff --git a/pkgs/by-name/he/helix-gpt/pin.json b/pkgs/by-name/he/helix-gpt/pin.json
-index dd6dfb5d0a65..c9b18a14cee5 100644
---- a/pkgs/by-name/he/helix-gpt/pin.json
-+++ b/pkgs/by-name/he/helix-gpt/pin.json
-@@ -1,8 +1,8 @@
- {
--  "version": "0.31",
--  "srcHash": "sha256-wDVeX1tHw9pTxYLRkr8BJlF5XIee0/e0f5hzes4ui/o=",
--  "x86_64-linux": "sha256-h6wGkOfSbB8Rwm7eFvcowDdH1RdS6eFaxgf+SdYvYt8=",
--  "x86_64-darwin": "sha256-Sjt/JkyPRCzRpAqJOmBKCBAGWSeV7RYOOokCLYCqg+8=",
--  "aarch64-darwin": "sha256-Sjt/JkyPRCzRpAqJOmBKCBAGWSeV7RYOOokCLYCqg+8=",
--  "aarch64-linux": "sha256-h6wGkOfSbB8Rwm7eFvcowDdH1RdS6eFaxgf+SdYvYt8="
-+  "version": "0.34",
-+  "srcHash": "sha256-F2E+B4kKLpX4g/iCv0i71hSx4xdV6fdkwksslELdZUQ=",
-+  "x86_64-linux": "sha256-V/h1tAoKo4fLlR/QmzZb7LpeIab2lmE792rQpWDdMXw=",
-+  "x86_64-darwin": "sha256-Pd/nC15uYjwZPvrIfcQRljAuGQiIBDAKSShB1C+eevY=",
-+  "aarch64-darwin": "sha256-Pd/nC15uYjwZPvrIfcQRljAuGQiIBDAKSShB1C+eevY=",
-+  "aarch64-linux": "sha256-V/h1tAoKo4fLlR/QmzZb7LpeIab2lmE792rQpWDdMXw="
- }
+I would assume clangd should be able to find stdlib headers in the darwin stdenv. This seems to have been working prior to the big Apple SDK reimplementation in nixpkgs.
+
+Building with gcc/clang/llvm etc works as expected. But LSP seems confused.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+0. Be a Mac user.
+1. Clone repository https://github.com/maxbol/clangdarwin-minimal-reproduce
+2. Enter a dev shell with `nix develop`
+3. Run `clangd --check=./main.c`
+4. Notice complaint about missing `stdlib.h`
+5. Uncomment line in `flake.nix` that puts /usr/bin at the front of the path.
+6. Repeat step 3.
+7. Notice how everything works fine.
+
+### Expected behavior
+Clangd finds the stdlib headers in the darwin stdenv.
+
+### Screenshots
+With /nix/*/bin/clangd:
+https://github.com/user-attachments/assets/09028958-cd43-44a3-b9df-369dc821d556
+
+With /usr/bin/clangd:
+https://github.com/user-attachments/assets/f083b6fe-cbfc-46e2-a1e5-f0aaccefab77
+
+### Additional context
+Worked as "expected" (could well be because of impurities that I was unknowingly depending on) until updating my local nix-profile to lastest nixos-unstable.
+
+### Notify maintainers
+@reckenrode - sorry if this is not about you, had a little difficulty understanding who was the maintainer of the darwin stdenv.
+
+### Metadata
+
+❯ nix-info -m
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.20.3`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354768

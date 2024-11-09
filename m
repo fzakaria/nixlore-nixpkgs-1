@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.objprint: 0.2.3 -> 0.3.0
-Date: Sat, 09 Nov 2024 06:36:47 +0000
-Message-ID: <354693.patch.5abc7f27a20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.objprint: add changelog to meta
+Date: Sat, 09 Nov 2024 06:36:48 +0000
+Message-ID: <354693.patch.972dfa3efafc@nixpkgs.nixlore.dev>
 In-Reply-To: <354693@nixpkgs.nixlore.dev>
 References: <354693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354693/commits/5abc7f27a20ef7318f0a36d189c0bf78cad70020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354693/commits/972dfa3efafc9831292ebee158bd92aca79a00e2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/objprint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/objprint/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/objprint/default.nix b/pkgs/development/python-modules/objprint/default.nix
-index 23460fe5ffc9..a8e2bce97a53 100644
+index a8e2bce97a53..f7721b6afac8 100644
 --- a/pkgs/development/python-modules/objprint/default.nix
 +++ b/pkgs/development/python-modules/objprint/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "objprint";
--  version = "0.2.3";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gaogaotiantian";
-     repo = "objprint";
--    rev = version;
--    hash = "sha256-IGYjDdi3JzYk53ITVOhVnm9EDsa+4HXSVtVUE3wQWTo=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-+OS034bikrKy4F27b6ic97fHTW6rSMxQ0dx4caF6cUM=";
+@@ -18,21 +18,16 @@ buildPythonPackage rec {
+     hash = "sha256-+OS034bikrKy4F27b6ic97fHTW6rSMxQ0dx4caF6cUM=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  pythonImportsCheck = [
+-    "objprint"
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  pythonImportsCheck = [ "objprint" ];
+ 
+   meta = {
+     description = "Library that can print Python objects in human readable format";
+     homepage = "https://github.com/gaogaotiantian/objprint";
++    changelog = "https://github.com/gaogaotiantian/objprint/releases/tag/${version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ drupol ];
+   };

@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnat: 12.4.0 -> 13.3.0
-Date: Fri, 08 Nov 2024 22:51:09 +0000
-Message-ID: <352894.merged.1731106269@nixpkgs.nixlore.dev>
-In-Reply-To: <352894@nixpkgs.nixlore.dev>
-References: <352894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.jupysql: disable broken tests due to duckdb>=1.1.0
+Date: Sat, 09 Nov 2024 00:32:39 +0000
+Message-ID: <352864.merged.1731112359@nixpkgs.nixlore.dev>
+In-Reply-To: <352864@nixpkgs.nixlore.dev>
+References: <352864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352894
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352864
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c075c8fa5de1ebdcf1ebfb5eb1126ea61a6c2cb.
+Merged into master as 182fa20acfa985f2d8858b898d926950b756f4bd.

@@ -1,19 +1,25 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] localsend: 1.15.4-unstable-2024-10-26 -> 1.16.1
-Date: Sat, 09 Nov 2024 03:31:07 +0000
-Message-ID: <353481.r2425178533@nixpkgs.nixlore.dev>
-In-Reply-To: <353481@nixpkgs.nixlore.dev>
-References: <353481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Sat, 09 Nov 2024 05:01:36 +0000
+Message-ID: <353513.rc1835277661@nixpkgs.nixlore.dev>
+In-Reply-To: <353513.rc1835076598@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev> <353513.rc1835076598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353481#pullrequestreview-2425178533
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1835277661
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/README.md b/pkgs/tools/nix/nixos-render-docs/README.md
+> @@ -0,0 +1,82 @@
+> +# nixos-render-docs
+> +
+> +A [CommonMark](https://commonmark.org/) and [`man-pages`](https://www.man7.org/linux/man-pages/man7/man-pages.7.html) renderer for the NixOS and Nixpkgs manuals.
+> +
+> +## Summary
+> +
+> +NixOS Render Docs is a renderer originally made for documentation written in the [DocBook](https://docbook.org/whatis) format, which was then dropped in support for CommonMark, a flavour of markdown, following [this RFC](https://github.com/NixOS/rfcs/pull/72). This shift aligns the project with more accessible documentation formats and community standards (along with the recent shift to [Diátaxis](https://diataxis.fr/)), enabling easier contributions and enhancing readability for new users.
 
-Diff lgtm; app launches and seems to work correctly. I'm having issues with getting my devices to talk to one another on my university's WiFi though, so I can't test file transfers ATM.
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+But it _was_ lossy, as written in the RFC.

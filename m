@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.21.2831 -> 0.22.893
-Date: Sat, 09 Nov 2024 01:43:34 +0000
-Message-ID: <353606.c2465978735@nixpkgs.nixlore.dev>
-In-Reply-To: <353606@nixpkgs.nixlore.dev>
-References: <353606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libvirt: 10.5.0 -> 10.9.0
+Date: Sat, 09 Nov 2024 02:00:31 +0000
+Message-ID: <353684.c2465987298@nixpkgs.nixlore.dev>
+In-Reply-To: <353684@nixpkgs.nixlore.dev>
+References: <353684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353606#issuecomment-2465978735
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684#issuecomment-2465987298
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did the latest update you pushed not require a re-generation of the deps?
+Hmm I can verify the last test times out on x86 darwin. Should probably disable that test on x86 darwin if it's not indicative of a real issue..

@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpgme: 1.23.2 -> 1.24.0
-Date: Sat, 09 Nov 2024 16:07:26 +0000
-Message-ID: <354635.c2466269820@nixpkgs.nixlore.dev>
-In-Reply-To: <354635@nixpkgs.nixlore.dev>
-References: <354635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: hide more deprecated stuff if allowAliases is false
+Date: Sat, 09 Nov 2024 16:09:10 +0000
+Message-ID: <354709.rc1835442298@nixpkgs.nixlore.dev>
+In-Reply-To: <354709.rc1835357956@nixpkgs.nixlore.dev>
+References: <354709@nixpkgs.nixlore.dev> <354709.rc1835357956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354635#issuecomment-2466269820
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354709#discussion_r1835442298
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I understand the code correctly, that the python derivation depends on the binary library derivation and also executes the configure script in the sources again but does not build the binary library again?
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -236,5 +237,6 @@ in
+>    inherit normalizePlugins normalizedPluginsToVimPackage;
+>  
+>    inherit buildNeovimPlugin;
+> +} // lib.optionalAttrs config.allowAliases {
 
-Yes. The configure script at least sets the version, i.e. replaces `@version@`, while turning `setup.py.in` into `setup.py`. I could do that manually instead but I don't think there's a lot of harm in running the script.
+I wrote a nix script which generates a JSON file with metadata about packages. These were some of the trace warnings that I got while running it.
+
+https://gist.github.com/jopejoe1/6eba2d6f628e9897219ce64484434c14

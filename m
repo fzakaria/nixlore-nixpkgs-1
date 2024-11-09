@@ -1,17 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.7.5 -> 1.8.3
-Date: Sat, 09 Nov 2024 21:17:49 +0000
-Message-ID: <354830.c2466462644@nixpkgs.nixlore.dev>
-In-Reply-To: <354830@nixpkgs.nixlore.dev>
-References: <354830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
+Date: Sat, 09 Nov 2024 21:17:52 +0000
+Message-ID: <354836.rc1835528748@nixpkgs.nixlore.dev>
+In-Reply-To: <354836.rc1835522888@nixpkgs.nixlore.dev>
+References: <354836@nixpkgs.nixlore.dev> <354836.rc1835522888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354830#issuecomment-2466462644
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1835528748
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opengist
+> diff --git a/pkgs/by-name/ar/archivebox/package.nix b/pkgs/by-name/ar/archivebox/package.nix
+> @@ -1,104 +1,185 @@
+> [...]
+> -    w3lib
+> -    yt-dlp
+> +  dependencies =
+> +    with python.pkgs;
+> +    [
+> +      # Core Libraries
+> +      django
+> +      (django-ninja.overridePythonAttrs { doCheck = false; })
 
-EDIT: failed on aarch64-linux, x86_64-darwin
+The checks don't pass in the nix sandbox so I had to disable them, will make a comment about it.
+
+See, for instance, https://hydra.nixos.org/build/277999590

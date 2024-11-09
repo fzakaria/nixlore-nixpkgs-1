@@ -1,59 +1,94 @@
-From: "Kiara Grouwstra" <kiara.grouwstra@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chore: update references to `nix-review` to `nixpkgs-review`
-Date: Sat, 09 Nov 2024 11:38:15 +0000
-Message-ID: <354747.patch.767b9c38e68d@nixpkgs.nixlore.dev>
-In-Reply-To: <354747@nixpkgs.nixlore.dev>
-References: <354747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresqlPackages: fix some builds on darwin
+Date: Sat, 09 Nov 2024 11:38:44 +0000
+Message-ID: <354748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354747/commits/767b9c38e68d1aa08c7226a122a6e10cf3be16cf
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354748
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixpkgs-review/package.nix          | 2 +-
- pkgs/development/python-modules/aiofile/default.nix | 2 +-
- pkgs/tools/package-management/nix/README.md         | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+We currently have the following failures on https://zh.fail/failed/all.html for `postgresqlXPackages`:
+```
+nixpkgs.postgresql12JitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresql12JitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresql12Packages.system_stats.aarch64-darwin
+nixpkgs.postgresql12Packages.system_stats.x86_64-darwin
+nixpkgs.postgresql13JitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresql13JitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresql13Packages.system_stats.aarch64-darwin
+nixpkgs.postgresql13Packages.system_stats.x86_64-darwin
+nixpkgs.postgresql14JitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresql14JitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresql14Packages.system_stats.aarch64-darwin
+nixpkgs.postgresql14Packages.system_stats.x86_64-darwin
+nixpkgs.postgresql15JitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresql15JitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresql15Packages.system_stats.aarch64-darwin
+nixpkgs.postgresql15Packages.system_stats.x86_64-darwin
+nixpkgs.postgresql16JitPackages.pg_auto_failover.aarch64-darwin
+nixpkgs.postgresql16JitPackages.pg_auto_failover.x86_64-darwin
+nixpkgs.postgresql16JitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresql16JitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresql16Packages.pg_auto_failover.aarch64-darwin
+nixpkgs.postgresql16Packages.pg_auto_failover.x86_64-darwin
+nixpkgs.postgresql16Packages.system_stats.aarch64-darwin
+nixpkgs.postgresql16Packages.system_stats.x86_64-darwin
+nixpkgs.postgresql17JitPackages.pg_cron.x86_64-darwin
+nixpkgs.postgresql17JitPackages.pg_hll.x86_64-darwin
+nixpkgs.postgresql17JitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresql17JitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresql17Packages.pg_cron.x86_64-darwin
+nixpkgs.postgresql17Packages.pg_hll.x86_64-darwin
+nixpkgs.postgresql17Packages.system_stats.aarch64-darwin
+nixpkgs.postgresql17Packages.system_stats.x86_64-darwin
+nixpkgs.postgresqlJitPackages.pg_auto_failover.aarch64-darwin
+nixpkgs.postgresqlJitPackages.pg_auto_failover.x86_64-darwin
+nixpkgs.postgresqlJitPackages.system_stats.aarch64-darwin
+nixpkgs.postgresqlJitPackages.system_stats.x86_64-darwin
+nixpkgs.postgresqlPackages.pg_auto_failover.aarch64-darwin
+nixpkgs.postgresqlPackages.pg_auto_failover.x86_64-darwin
+nixpkgs.postgresqlPackages.system_stats.aarch64-darwin
+nixpkgs.postgresqlPackages.system_stats.x86_64-darwin
+```
+The `pg_auto_failover` failures should be fixed once #344039 [reaches master](https://nixpk.gs/pr-tracker.html?pr=344039).
 
-diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
-index a0036d6fa758..e7aebeff6093 100644
---- a/pkgs/by-name/ni/nixpkgs-review/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
-@@ -54,7 +54,7 @@ python3Packages.buildPythonApplication rec {
-     [
-       "--prefix PATH : ${lib.makeBinPath binPath}"
-       "--set-default NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
--      # we don't have any runtime deps but nix-review shells might inject unwanted dependencies
-+      # we don't have any runtime deps but nixpkgs-review shells might inject unwanted dependencies
-       "--unset PYTHONPATH"
-     ];
- 
-diff --git a/pkgs/development/python-modules/aiofile/default.nix b/pkgs/development/python-modules/aiofile/default.nix
-index 0ed8b3fa7a34..0f9b5966805e 100644
---- a/pkgs/development/python-modules/aiofile/default.nix
-+++ b/pkgs/development/python-modules/aiofile/default.nix
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "aiofile" ];
- 
-   disabledTests = [
--    # Tests (SystemError) fails randomly during nix-review
-+    # Tests (SystemError) fails randomly during nixpkgs-review
-     "test_async_open_fp"
-     "test_async_open_iter_chunked"
-     "test_async_open_iter_chunked"
-diff --git a/pkgs/tools/package-management/nix/README.md b/pkgs/tools/package-management/nix/README.md
-index 968eae026f1b..0b87fdf1088b 100644
---- a/pkgs/tools/package-management/nix/README.md
-+++ b/pkgs/tools/package-management/nix/README.md
-@@ -11,7 +11,7 @@ Alternatively, you can request access to the Nix community builder for all platf
- To build all dependent packages, use:
- 
- ```
--nix-review pr <your-pull-request>
-+nixpkgs-review pr <your-pull-request>
- ```
- 
- And to build all important NixOS tests, run:
+The remaining failures are fixed in this PR.
+
+ZHF: #352882
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354748
+base-commit: e79b71782a4c64e1d01d1befde483565a096f6e3

@@ -1,33 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] python312Packages.mypy-boto3-synthetics: 1.35.18 -> 1.35.56
+Subject: [PATCH 1/1] python312Packages.gehomesdk: 0.5.28 -> 0.5.29
 Date: Sat, 09 Nov 2024 09:02:59 +0000
-Message-ID: <354714.patch.25114110f49e@nixpkgs.nixlore.dev>
-In-Reply-To: <354714@nixpkgs.nixlore.dev>
-References: <354714@nixpkgs.nixlore.dev>
+Message-ID: <354716.patch.cb5a79de97b2@nixpkgs.nixlore.dev>
+In-Reply-To: <354716@nixpkgs.nixlore.dev>
+References: <354716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354714/commits/25114110f49e34810f68374202e5d96d0670e83b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354716/commits/cb5a79de97b2c66de45ec4d58a1630ea77310aad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/simbaja/gehome/blob/master/CHANGELOG.md
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index ff2e4407f86f..3dc5300f5537 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1346,8 +1346,8 @@ rec {
-       "sha256-72VjJGOWAphFUZfMxzSaYyycUtoL1St08G/SAEhDriQ=";
+diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
+index 84e5eea81583..a6aad3f63261 100644
+--- a/pkgs/development/python-modules/gehomesdk/default.nix
++++ b/pkgs/development/python-modules/gehomesdk/default.nix
+@@ -15,14 +15,14 @@
  
-   mypy-boto3-synthetics =
--    buildMypyBoto3Package "synthetics" "1.35.18"
--      "sha256-p/jKkj4a1vUkgfmUAkKY6nbDKKaBNAJeuFOea7Uvq7M=";
-+    buildMypyBoto3Package "synthetics" "1.35.56"
-+      "sha256-QRYicbaZ/2a7aXB42v9WrHR56O4A+4eEnoaoo7OMaGc=";
+ buildPythonPackage rec {
+   pname = "gehomesdk";
+-  version = "0.5.28";
++  version = "0.5.29";
+   pyproject = true;
  
-   mypy-boto3-textract =
-     buildMypyBoto3Package "textract" "1.35.0"
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-TAPuP0VFhKuWDzko/+Upq6GDGZJO9y6GuuV6GsSqi2I=";
++    hash = "sha256-sV5V+D0K02qmP9Z0WqYSvNsKTeXkdrY9CsRtvYq1JcE=";
+   };
+ 
+   build-system = [ setuptools ];

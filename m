@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dashy-ui: init at 3.1.1-unstable-2024-07-14
-Date: Sat, 09 Nov 2024 05:23:12 +0000
-Message-ID: <349149.r2425218832@nixpkgs.nixlore.dev>
-In-Reply-To: <349149@nixpkgs.nixlore.dev>
-References: <349149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql-shell: 8.4.1 -> 8.4.3, mysql-shell-innovation: 9.0.1 -> 9.1.0
+Date: Sat, 09 Nov 2024 12:39:18 +0000
+Message-ID: <349181.r2425305856@nixpkgs.nixlore.dev>
+In-Reply-To: <349181@nixpkgs.nixlore.dev>
+References: <349181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349149#pullrequestreview-2425218832
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349181#pullrequestreview-2425305856
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks pretty good overall. Just some description readability suggestion, take what you want there. Otherwise, recommend adding yourself as a maintainer for the module to also be made aware of changes there and to update the versioning to match our unstable format.
+Approved.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>

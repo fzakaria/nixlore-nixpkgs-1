@@ -1,19 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] termbg: init at 0.6.0
-Date: Sat, 09 Nov 2024 18:43:40 +0000
-Message-ID: <352093.c2466407440@nixpkgs.nixlore.dev>
+Date: Sat, 09 Nov 2024 18:44:43 +0000
+Message-ID: <352093.c2466407701@nixpkgs.nixlore.dev>
 In-Reply-To: <352093@nixpkgs.nixlore.dev>
 References: <352093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352093#issuecomment-2466407440
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352093#issuecomment-2466407701
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 352093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- termbg
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2101

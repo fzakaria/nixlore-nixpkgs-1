@@ -1,33 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] python312Packages.mypy-boto3-guardduty: 1.35.39 -> 1.35.55
+Subject: [PATCH 1/1] python312Packages.chromadb: 0.5.17 -> 0.5.18
 Date: Sat, 09 Nov 2024 09:02:52 +0000
-Message-ID: <354714.patch.f04bedb8b097@nixpkgs.nixlore.dev>
-In-Reply-To: <354714@nixpkgs.nixlore.dev>
-References: <354714@nixpkgs.nixlore.dev>
+Message-ID: <354715.patch.f396caa8d752@nixpkgs.nixlore.dev>
+In-Reply-To: <354715@nixpkgs.nixlore.dev>
+References: <354715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354714/commits/f04bedb8b097c25db8225999b2c22b26901953c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354715/commits/f396caa8d7525dc84bdcda0ff286d5692c4f02b7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/chroma-core/chroma/compare/refs/tags/0.5.17...0.5.18
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 86e607d01016..481285de5f62 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -594,8 +594,8 @@ rec {
-       "sha256-U0sYInE/1XsjwQCxmcYLVvmEQf4R6drtdSqTr0b+3OM=";
+Changelog: https://github.com/chroma-core/chroma/releases/tag/0.5.18
+---
+ pkgs/development/python-modules/chromadb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
+index 1be9ca150285..f562bbcaf709 100644
+--- a/pkgs/development/python-modules/chromadb/default.nix
++++ b/pkgs/development/python-modules/chromadb/default.nix
+@@ -52,7 +52,7 @@
  
-   mypy-boto3-guardduty =
--    buildMypyBoto3Package "guardduty" "1.35.39"
--      "sha256-6+k3i6IdCsHW8xTy/AG2JcfDqpGGj67JSihC6OPjXYE=";
-+    buildMypyBoto3Package "guardduty" "1.35.55"
-+      "sha256-4iTPGfSTkel+xJtH/7/oPxbtmuZJk6p9FrZR3rKMaLA=";
+ buildPythonPackage rec {
+   pname = "chromadb";
+-  version = "0.5.17";
++  version = "0.5.18";
+   pyproject = true;
  
-   mypy-boto3-health =
-     buildMypyBoto3Package "health" "1.35.0"
+   disabled = pythonOlder "3.9";
+@@ -61,13 +61,13 @@ buildPythonPackage rec {
+     owner = "chroma-core";
+     repo = "chroma";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ui4wUV9jIvgPtnY5L8mHg9k3l3ccL4u1rir426wwuMg=";
++    hash = "sha256-kJzBwUaA46HenwTn24AMy0xfgVmBtubJUujDS5/kYXs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-lF+TpoQF6vZoxjPX3CN6TnWiY72qoxrVu2hilWgNx2E=";
++    hash = "sha256-iW68C3Vp9C1gR7hF2x4VhBIKWX9wlnT8jPj+zMRUC7w=";
+   };
+ 
+   pythonRelaxDeps = [

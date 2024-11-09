@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "koiuo" <koiuo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xml2rfc: 3.23.2 -> 3.24.0
-Date: Sat, 09 Nov 2024 18:39:29 +0000
-Message-ID: <354827.patch.fe17e8dfaa6b@nixpkgs.nixlore.dev>
-In-Reply-To: <354827@nixpkgs.nixlore.dev>
-References: <354827@nixpkgs.nixlore.dev>
+Subject: `services.spotifyd.settings` generates invalid config
+Date: Sat, 09 Nov 2024 18:41:00 +0000
+Message-ID: <354828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354827/commits/fe17e8dfaa6b85dcd42b453c96e9309c8803ede3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354828
+X-GitHub-Login: koiuo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`services.spotifyd` has recently deprecated its untyped string `config` option, and instead introduced typed attrset `settings`.
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index 8f6dd390ad7a..1119a300b541 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "3.23.2";
-+  version = "3.24.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "ietf-tools";
-     repo = "xml2rfc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KL3kIntydUAOS7qGq6ZDrShEcyME1Qwf2VjM/9mw96Q=";
-+    hash = "sha256-cymClLsXPeuWsRMbFJHO55ASzEbau++XvYoBsquDv+Y=";
-   };
- 
-   postPatch = ''
+The generated TOML config, however,
+- is not valid (missing `[global]` section)
+- is not validated during the build time
+
+The fact exaggerates the issue, that `spotifyd` won't fail if the `[global]` section is missing. It will silently assume the config is empty.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable spotifyd service
+```
+    spotifyd = {
+      enable = true;
+      settings = {
+        device_name = "Spotify dongle";
+        device_type = "s_t_b"
+        use_mpris = false
+      };
+    };
+```
+2. observe config generated without the `[global]` section and Spotify ignoring specified options
+
+### Expected behavior
+1. The TOML should contain the `[global]` section
+2. The TOML should be validated by Nix
+
+
+### Notify maintainers
+
+@matt1432
+https://github.com/NixOS/nixpkgs/issues/344198
+
+### Metadata
+
+```
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.6.48, NixOS, 24.05 (Uakari), 24.05.20240830.6e99f2a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/1h99qq6970gkx3j0m9w4yrrl9y99y1nk-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354828

@@ -1,26 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composefs: 1.0.6 -> 1.0.7
-Date: Sun, 10 Nov 2024 14:35:30 +0000
-Message-ID: <352913.rc1835710873@nixpkgs.nixlore.dev>
-In-Reply-To: <352913.rc1826586367@nixpkgs.nixlore.dev>
-References: <352913@nixpkgs.nixlore.dev> <352913.rc1826586367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
+Date: Sun, 10 Nov 2024 14:46:06 +0000
+Message-ID: <352979.r2425778977@nixpkgs.nixlore.dev>
+In-Reply-To: <352979@nixpkgs.nixlore.dev>
+References: <352979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352913#discussion_r1835710873
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#pullrequestreview-2425778977
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
-> @@ -35,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
->    strictDeps = true;
->    outputs = [ "out" "lib" "dev" ];
->  
-> -  postPatch = lib.optionalString installExperimentalTools ''
-> +  postPatch =
-> +    ''
-> +      substituteInPlace libcomposefs/meson.build \
-> +        --replace-fail "both_libraries" "library"
+Approved.
 
-Will do
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

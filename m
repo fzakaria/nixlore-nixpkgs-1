@@ -1,17 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Nindouja" <Nindouja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-storage-azcopy: 10.26.0 -> 10.27.0
-Date: Sun, 10 Nov 2024 12:37:00 +0000
-Message-ID: <352775.r2425751149@nixpkgs.nixlore.dev>
-In-Reply-To: <352775@nixpkgs.nixlore.dev>
-References: <352775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
+Date: Sun, 10 Nov 2024 13:54:31 +0000
+Message-ID: <352979.c2466745725@nixpkgs.nixlore.dev>
+In-Reply-To: <352979@nixpkgs.nixlore.dev>
+References: <352979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352775#pullrequestreview-2425751149
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#issuecomment-2466745725
+X-GitHub-Login: Nindouja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Would be good to squash the commits. Please remove the merge commit and rebase instead
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Everything should be clean. I also added [one other plugin](https://plugins.jetbrains.com/plugin/6884-handlebars-mustache) in the process

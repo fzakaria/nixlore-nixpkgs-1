@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-flake8: 1.2.2 -> 1.3.0
-Date: Sun, 10 Nov 2024 22:23:00 +0000
-Message-ID: <354743.merged.1731277380@nixpkgs.nixlore.dev>
-In-Reply-To: <354743@nixpkgs.nixlore.dev>
-References: <354743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.frr: fix node.router.config warning
+Date: Sun, 10 Nov 2024 23:54:13 +0000
+Message-ID: <354710.merged.1731282853@nixpkgs.nixlore.dev>
+In-Reply-To: <354710@nixpkgs.nixlore.dev>
+References: <354710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354743
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354710
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96115f656695c4ddd52aabadd97a30da8c1e3c62.
+Merged into master as 99ad7da9e313b2fc734ffd720eac975302f92a18.

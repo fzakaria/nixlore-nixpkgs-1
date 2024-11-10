@@ -1,75 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Sun, 10 Nov 2024 21:41:08 +0000
-Message-ID: <355032.c2466938367@nixpkgs.nixlore.dev>
-In-Reply-To: <355032@nixpkgs.nixlore.dev>
-References: <355032@nixpkgs.nixlore.dev>
+Subject: Re: Android Studio with nixpkgs-provided SDK does not work
+Date: Sun, 10 Nov 2024 21:41:27 +0000
+Message-ID: <355045.c2466938460@nixpkgs.nixlore.dev>
+In-Reply-To: <355045@nixpkgs.nixlore.dev>
+References: <355045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#issuecomment-2466938367
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355045#issuecomment-2466938460
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you so much for the help, the ritual worked for me!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm not working on an Android Studio project (I'm using Expo), so I downloaded a sample project from https://github.com/android/storage-samples/tree/main/ActionOpenDocument and opened it on Android Studio just like in your video. 
 
-Command: `nixpkgs-review pr 355032`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+I clicked on `File` (top left hamburger icon) -> `Close Project` to go back to the main menu. Then, on the top right kebab menu I finally have access to the `Virtual Device Manager` and I can now set up a device for Expo to use!

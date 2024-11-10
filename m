@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.millheater: 0.11.8 -> 0.12.0
-Date: Sun, 10 Nov 2024 08:00:32 +0000
-Message-ID: <354797.c2466629925@nixpkgs.nixlore.dev>
-In-Reply-To: <354797@nixpkgs.nixlore.dev>
-References: <354797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Remove obsolete libXrandr inputs from programs using winit
+Date: Sun, 10 Nov 2024 08:00:55 +0000
+Message-ID: <354847.r2425674830@nixpkgs.nixlore.dev>
+In-Reply-To: <354847@nixpkgs.nixlore.dev>
+References: <354847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354797#issuecomment-2466629925
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354847#pullrequestreview-2425674830
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Confirm that coppwr works fine.
 
-Command: `nixpkgs-review pr 354797`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.mill
-- python311Packages.millheater
-- python311Packages.millheater.dist
-- python312Packages.millheater
-- python312Packages.millheater.dist
+Reviewed-by: RAVENz46 <RAVENz46@users.noreply.github.com>

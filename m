@@ -1,28 +1,94 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Sun, 10 Nov 2024 14:53:34 +0000
-Message-ID: <353513.rc1835714659@nixpkgs.nixlore.dev>
-In-Reply-To: <353513.patch.4285cd58c8d9@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev> <353513.patch.4285cd58c8d9@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 15:12:12 +0000
+Message-ID: <353513.c2466772107@nixpkgs.nixlore.dev>
+In-Reply-To: <353513@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1835714659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2466772107
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-> @@ -318,6 +321,7 @@ def _file_header(self, toc: TocEntry) -> str:
->                       for style in self._html_params.stylesheets)),
->              "".join((f'<script src="{html.escape(script, True)}" type="text/javascript"></script>'
->                       for script in self._html_params.scripts)),
-> +            f'<script type="text/javascript">{self._redirects.get_redirect_script(toc.target.path)}</script>',
+Some feedback and suggestions on the redirects.json.
 
-This embeds `2.3M` of redirect texts into the index.html. Potentially more in the future, when people start to extend the map file.
+Conceptually the format provides very good stability and extensibility of links. 
 
-Better:
+I am thinking about a compromise for both docs maintainers and ux for readers.
 
-`<script type="module" src="path/to/script.js"></script>` (generate a file, instead of inlining 2.3 MB, which is pretty bad for loading time)
+### Nixos manual: Options.html
 
-This allows the browser to load the script seperate from the content. Javascript-modules are supported across all major browser. This also gives us the possibility in the future to only load the file if we detect a user coming from an old anchor.
+- Options from the options.html (20k) produce 70k lines of redirects.json (~2.3MB). The options documentation is automatically generated. Content is absolutely identical with search.nixos.org/options. Therefore I dont see the benefit of making those references stable. How is the option documentation split into pages?
+Since all these references are subtle to break also with renaming / moving the options itself this would introduce a duplicate source of truth? Since all the options are automatically retrieved one person would have to manually edit this file on every commit when an option is renamed or added or removed?
+
+
+Questionable scenarios:
+> Imagine one removes the option `a.b`
+> Then he must manually remove `a.b` from redirects?
+> Or where does the link point now if the option was removed?
+
+> Imagine one renames the option `a.b` to `c`
+> Then he must manually write `a.b` -> `c` into redirects.json?
+
+> Imagine one introduces the option `xx.enable` (i.e. new service) 
+> must `xx.enable` be written into redirects.json manually or is there some script?
+
+The workflow with the options is not clear to me at all since we autogenerate all of the docs. It seems somewhat cumbersome to maintain a seperate redirects.json when we have `mkRemovedOptionModule` and `mkRenamedOptionModule` that solve this problem already.
+
+**Suggestion**:
+
+Exclude manual redirects to options.html and redirect options automatically with a schema rather than individually.
+We can change the schema later if is ever changes. Since all options are automatically documented their id should be the option name or path. Renaming is handled already at a lower level.
+
+### References tracking for the nixpkgs manual: 
+
+Maybe we can limit backwards compatibility by only providing stability down to h3 headings. (Chap, Section, sub-section, i.e. 3 levels)
+
+For example we declare this as stable and maintained.
+`index.html#module-system-lib-evalModules`
+
+But 
+`index.html#module-system-lib-evalModules-return-value-options`
+This is not stable and is cut-off / remapped to `index.html#module-system-lib-evalModules`
+ which is the closest maintained redirect. Once we split the pages the visitor would end up on the correct sub page. but needs to scroll down to the `return-value-options` manually.
+ 
+ Seems like a good compromise to me.
+ 
+ 
+Also these dont really make sense:
+  
+These ids are auto-generated and may intentionally change/break. They are not meant to be stable.
+
+ ```json
+   "auto-generated-7-1.1.1": [
+    "index.html#auto-generated-7-1.1.1"
+  ],
+ ```
+
+One should use the parent anchor as a stable URL. This is a downside of nrd, because all headings must have some id. They are not optional but should be.
+
+ ```
+ #function-library-lib.asserts.assertMsg
+ ```
+ 
+ **Suggestions**:
+ -  Define a cut-off point for backwards compatibilitty (i.e.  3 levels of details should be enough )
+ - Exclude `auto-generated` id's it is okay if they break because they have never been stable.
+ - Define a migration schema for ` #lib.asserts.assertMsg` since all of those are autogenerated from the source code.
+ 
+ ## Summary
+ 
+ Both manuals (nixos / nixpkgs) contain mixed sources unfortunately.
+ 
+ nixos manual contains:
+ - Handfull of handwritten things
+ -  20k options with stable paths. Renaming is done via the module system.
+ 
+ 
+ nixpkgs manual contains:
+ - Handfull of handwritten things
+ - 1k library functions with stable identifiers. Renaming is done via lib itself.
+ 
+We can derive redirects for lib functions and options instead of maintaining them by hand.

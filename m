@@ -1,23 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
-Date: Sun, 10 Nov 2024 16:27:18 +0000
-Message-ID: <355010.rc1835734160@nixpkgs.nixlore.dev>
-In-Reply-To: <355010.rc1835732240@nixpkgs.nixlore.dev>
-References: <355010@nixpkgs.nixlore.dev> <355010.rc1835732240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typos: add passthru.tests.version and updateScript
+Date: Sun, 10 Nov 2024 16:31:47 +0000
+Message-ID: <354982.r2425800996@nixpkgs.nixlore.dev>
+In-Reply-To: <354982@nixpkgs.nixlore.dev>
+References: <354982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1835734160
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354982#pullrequestreview-2425800996
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -60,6 +61,8 @@ let
->  
->    groupAccessAvailable = versionAtLeast postgresql.version "11.0";
->  
-> +  pluginNames = map (plugin: plugin.pname) cfg.plugins;
-> +  wantsPlugin = plugin: elem plugin plugin pluginNames;
+Approved.
 
-I think we'd need to expose the list of packages on `postgresqlWithPackages` first.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

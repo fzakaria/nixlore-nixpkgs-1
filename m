@@ -1,68 +1,50 @@
-From: "guttermonk" <guttermonk@users.noreply.github.com>
+From: "BlaiZephyr" <BlaiZephyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Opensnitch starts maximized in Hyprland
-Date: Sun, 10 Nov 2024 13:30:21 +0000
-Message-ID: <354990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddnet: 18.6 -> 18.7
+Date: Sun, 10 Nov 2024 13:31:48 +0000
+Message-ID: <354991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354990
-X-GitHub-Login: guttermonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354991
+X-GitHub-Login: BlaiZephyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opensnitch starts maximized in Hyprland on startup even with the `--background` flag set. My Hyprland config file has the following:
-```
-exec-once = [
-  "QT_STYLE_OVERRIDE=kvantum opensnitch-ui --background"
-];
-```
-If I kill opensnitch and reopen it in the CLI using the above command, it starts minimized (as expected) with the following output in terminal:
-```
-	 ~ OpenSnitch GUI - 1.6.5.1 ~
-	protobuf: 4.24.4 - grpc: 1.62.2
---------------------------------------------------
+https://ddnet.org/downloads/#18.7
+https://github.com/ddnet/ddnet/compare/18.6...18.7
 
-gRPC Max Message Length: 8MiB
-                  Bytes: 8388608
-is new file, or IN MEMORY, setting initial schema version
-setting schema version to: 3
-setting schema version to: 3
-Setting journal_mode:  OFF
-Setting DB memory optimizations
-schema version: 3
-db schema is up to date
-Loading translations: /nix/store/xbqhchpqcr7lvhc6z0a0jpfhzkshwq3d-opensnitch-ui-1.6.5.1/lib/python3.11/site-packages/opensnitch/utils/../i18n locale: en_US
-using IPASN DB: /nix/store/znpyq3gj64pn9hsjq57p2ksbm31cmypb-python3.11-pyasn-1.6.2/lib/python3.11/site-packages/pyasn/data/ipasn_20140513_v12.dat.gz
-Using server address: unix:///tmp/osui.sock auth type: simple
-```
+removed deprecated fetchpatch which was removed in #346915
 
-Other things I've tried - I tried adding `sleep 30;` before `QT_STYLE_OVERRIDE=kvantum opensnitch-ui --background` and then added the following to my hyprland config and tried rebooting again:
-```
-exec-once = [
-        "sudo systemctl enable --now opensnitch"
-        "sudo systemctl start opensnitch"
-];
-```
-Also tried changing that to `opensnitchd` as suggested in the [wiki](https://github.com/evilsocket/opensnitch/wiki/Installation).
+## Things done
 
-### Notify maintainers
-@onny @stuebinm 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.59, NixOS, 24.05 (Uakari), 24.05.20241107.83fb6c0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/l2v78vdd33hvyyy33w9zih2ss60k2yms-source`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/354990
+GitHub: https://github.com/NixOS/nixpkgs/pull/354991
+base-commit: aebe249544837ce42588aa4b2e7972222ba12e8f

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotlight-downloader: init at 1.5.0
-Date: Sun, 10 Nov 2024 09:10:02 +0000
-Message-ID: <351095.c2466650959@nixpkgs.nixlore.dev>
-In-Reply-To: <351095@nixpkgs.nixlore.dev>
-References: <351095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Package.{fabric,paramiko}: modernize and fix compilation
+Date: Sun, 10 Nov 2024 10:05:49 +0000
+Message-ID: <351372.c2466670226@nixpkgs.nixlore.dev>
+In-Reply-To: <351372@nixpkgs.nixlore.dev>
+References: <351372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351095#issuecomment-2466650959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351372#issuecomment-2466670226
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2109
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4819

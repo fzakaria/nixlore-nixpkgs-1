@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] invoiceplane: Build from source
-Date: Sun, 10 Nov 2024 12:57:11 +0000
-Message-ID: <353783.c2466725292@nixpkgs.nixlore.dev>
-In-Reply-To: <353783@nixpkgs.nixlore.dev>
-References: <353783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miriway: 24.09 -> 24.10.1
+Date: Sun, 10 Nov 2024 13:09:14 +0000
+Message-ID: <353939.c2466729608@nixpkgs.nixlore.dev>
+In-Reply-To: <353939@nixpkgs.nixlore.dev>
+References: <353939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353783#issuecomment-2466725292
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353939#issuecomment-2466729608
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s Just noticed that I had to add "grunt build" command (it doesn't get executed automatically as a post build script of package.json) and this requires to build the node-sass dependency. Please check if this approach is correct. It compiles the assets correctly now
+Good catch, I didn't notice that these new tools were added.
+
+Updated to https://github.com/Miriway/Miriway/releases/tag/v24.10.1, and fixed the shebangs of those tools.

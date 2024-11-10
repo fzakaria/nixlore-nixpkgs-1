@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cfn-nag: fix gemfile so that binaries are generated
-Date: Sun, 10 Nov 2024 16:52:56 +0000
-Message-ID: <353735.merged.1731257576@nixpkgs.nixlore.dev>
-In-Reply-To: <353735@nixpkgs.nixlore.dev>
-References: <353735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roboto-flex: init at 3.200
+Date: Sun, 10 Nov 2024 17:28:54 +0000
+Message-ID: <353851.c2466818096@nixpkgs.nixlore.dev>
+In-Reply-To: <353851@nixpkgs.nixlore.dev>
+References: <353851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353735
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353851#issuecomment-2466818096
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 799b1af3b445d3b0fd3d3ae417431cec1d73ee5b.
+That sounds good to me.

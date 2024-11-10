@@ -1,38 +1,39 @@
 From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] hyprlandPlugins/hyprland-plugins: 0.44.0 -> 0.45.0
-Date: Sun, 10 Nov 2024 18:50:09 +0000
-Message-ID: <355037.patch.7c6c04825999@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2024-10-10 -> 0-unstable-2024-11-10
+Date: Sun, 10 Nov 2024 18:50:10 +0000
+Message-ID: <355037.patch.7804dcce6c5b@nixpkgs.nixlore.dev>
 In-Reply-To: <355037@nixpkgs.nixlore.dev>
 References: <355037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355037/commits/7c6c04825999a72822697dc4de5313c8a730dd44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355037/commits/7804dcce6c5bcefd659101d5bc80d79feb722e41
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hyprwm/hyprland-plugins/hyprland-plugins.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-index 99ea4f860cfd..55d2be93403f 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-@@ -14,13 +14,13 @@ let
-             mkHyprlandPlugin,
-           }:
-           let
--            version = "0.44.0";
-+            version = "0.45.0";
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
+index d0770b439fc3..e21eb2560bc0 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-dynamic-cursors.nix
+@@ -8,13 +8,13 @@
  
-             hyprland-plugins-src = fetchFromGitHub {
-               owner = "hyprwm";
-               repo = "hyprland-plugins";
-               rev = "refs/tags/v${version}";
--              hash = "sha256-/SeOrMuPEOjngI+MBlzqxQ/sJxkJFIYoef+wJ/PmX2w=";
-+              hash = "sha256-hOljwsXpY4Y6guvcr51tWCnXo6c56yaBknnLXk1m3Vk=";
-             };
-           in
-           mkHyprlandPlugin hyprland {
+ mkHyprlandPlugin hyprland {
+   pluginName = "hypr-dynamic-cursors";
+-  version = "0-unstable-2024-10-10";
++  version = "0-unstable-2024-11-10";
+ 
+   src = fetchFromGitHub {
+     owner = "VirtCode";
+     repo = "hypr-dynamic-cursors";
+-    rev = "3ff4c2a053f7673b3b8cd45ada0886cbda13ebcc";
+-    hash = "sha256-XMR9wDNXmY3pPp3imT5vA4Gc6yC3R2Fatp4B53uLHzI=";
++    rev = "a3427f2a7f1dc70236dbaa870eadead03d9807a6";
++    hash = "sha256-7nznQzeq0rzvTos2axd4LvzLJ64n0erP3WxMIpCE5Ew=";
+   };
+ 
+   dontUseCmakeConfigure = true;

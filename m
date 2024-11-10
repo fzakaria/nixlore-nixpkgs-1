@@ -1,47 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adingbatponder" <adingbatponder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: 0.0.69 -> 0.0.70
-Date: Sun, 10 Nov 2024 17:01:40 +0000
-Message-ID: <354954.c2466809694@nixpkgs.nixlore.dev>
-In-Reply-To: <354954@nixpkgs.nixlore.dev>
-References: <354954@nixpkgs.nixlore.dev>
+Subject: Warning if packages --upgrade cannot happen for the current nixOS version / channel
+Date: Sun, 10 Nov 2024 17:03:50 +0000
+Message-ID: <355018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354954#issuecomment-2466809694
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355018
+X-GitHub-Login: adingbatponder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`sudo nixos-rebuild switch --upgrade`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+does not yield a message warning that no upgrade is necessarily made to all packages when it is run, when run at a time when is the case that the current OS version, e.g. 23.11, is past the end of support date and so no packages are upgraded any more in the store for that OS version. A useful message could say that some of the packages in the configuration.nix may require a nixOS upgrade first in order to be upgraded at all. A list of affected passages would be optimal.
 
-Command: `nixpkgs-review pr 354954`
+The issue is important because at boot the warning that the nixOS is out of date shoots past and is not legible (and nixOS is so stable that rebooting may not take place often ) and the consequences for the --upgrade flag are not clear to novices.
 
----
-### `x86_64-linux`
+![Screenshot_20241110-125151~2](https://github.com/user-attachments/assets/f30b3e57-bbc6-4389-8b83-d1e83fb572e0)
 
-  :white_check_mark: 1 package built:
 
-- pylyzer
+Thanks.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pylyzer
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pylyzer
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pylyzer
+GitHub: https://github.com/NixOS/nixpkgs/issues/355018

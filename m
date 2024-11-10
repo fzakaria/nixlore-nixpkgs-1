@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surreal-engine: init at 2024-11-08
-Date: Sun, 10 Nov 2024 12:38:39 +0000
-Message-ID: <337069.c2466719245@nixpkgs.nixlore.dev>
-In-Reply-To: <337069@nixpkgs.nixlore.dev>
-References: <337069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkNugetDeps: unescape url encoded paths
+Date: Sun, 10 Nov 2024 22:23:10 +0000
+Message-ID: <337096.c2466959983@nixpkgs.nixlore.dev>
+In-Reply-To: <337096@nixpkgs.nixlore.dev>
+References: <337096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337069#issuecomment-2466719245
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337096#issuecomment-2466959983
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Commit title should've been `surreal-engine: init at 0-unstable-2024-11-08`, I've just gone ahead & fixed this in the merge to avoid another back n forth)
+Just ran into this same issue packaging `qbittorrent-cli` which uses a URL-encoded download of the `System.ValueTuple` library. I worked around it for now by bumping the dotnet version manually like you did in https://github.com/NixOS/nixpkgs/pull/336611.

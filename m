@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Sun, 10 Nov 2024 21:14:41 +0000
-Message-ID: <355032.rc1835783853@nixpkgs.nixlore.dev>
-In-Reply-To: <355032.rc1835783438@nixpkgs.nixlore.dev>
-References: <355032@nixpkgs.nixlore.dev> <355032.rc1835783438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 10 Nov 2024 21:16:23 +0000
+Message-ID: <354936.c2466920920@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#discussion_r1835783853
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466920920
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-> @@ -28,20 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-> -    CoreFoundation
-> -    Foundation
-> -    ditto
-> +    # aligned_alloc
-> +    (darwinMinVersionHook "10.15").ditto
-
-Done !
+Another thing I've thought of doing would be to cut the jellyfin-ffmpeg variant down to exactly the flags here rather than also using everything that is enabled in headless. If this is enough for upstream, it should be enough for us too.

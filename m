@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "gcoremans" <gcoremans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
-Date: Sat, 09 Nov 2024 19:03:40 +0000
-Message-ID: <324183.c2466412886@nixpkgs.nixlore.dev>
-In-Reply-To: <324183@nixpkgs.nixlore.dev>
-References: <324183@nixpkgs.nixlore.dev>
+Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
+Date: Sun, 10 Nov 2024 02:07:31 +0000
+Message-ID: <324246.c2466548861@nixpkgs.nixlore.dev>
+In-Reply-To: <324246@nixpkgs.nixlore.dev>
+References: <324246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#issuecomment-2466412886
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2466548861
+X-GitHub-Login: gcoremans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing the program seems to make my terminal cursor pointer disappear (the blinking '|' line). I don't know if that's an upstream issue or not, just figured I'd drop that here as an fyi.
+Do yarnConfigHook and yarnBuildHook support yarn v2 and up lockfiles?

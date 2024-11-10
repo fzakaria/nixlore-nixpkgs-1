@@ -1,28 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.piqp: init at 0.4.2
-Date: Sat, 09 Nov 2024 19:23:52 +0000
-Message-ID: <333273.c2466418637@nixpkgs.nixlore.dev>
-In-Reply-To: <333273@nixpkgs.nixlore.dev>
-References: <333273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_surge-XT_1.3.2_=E2=86=92_1.3.3?=
+Date: Sun, 10 Nov 2024 02:58:51 +0000
+Message-ID: <333464.c2466560005@nixpkgs.nixlore.dev>
+In-Reply-To: <333464@nixpkgs.nixlore.dev>
+References: <333464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333273#issuecomment-2466418637
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333464#issuecomment-2466560005
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- cpu_features
-- cpu_features.dev
-- python311Packages.piqp
-- python311Packages.piqp.dist
-- python311Packages.qpsolvers
-- python311Packages.qpsolvers.dist
-- python312Packages.piqp
-- python312Packages.piqp.dist
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
+Done in #348526.

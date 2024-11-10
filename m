@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dashy-ui: init at 3.1.1-unstable-2024-07-14
-Date: Sun, 10 Nov 2024 15:35:31 +0000
-Message-ID: <349149.merged.1731252931@nixpkgs.nixlore.dev>
-In-Reply-To: <349149@nixpkgs.nixlore.dev>
-References: <349149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-tactical: init at unstable-2022-02-15
+Date: Sun, 10 Nov 2024 17:13:54 +0000
+Message-ID: <349179.r2425809911@nixpkgs.nixlore.dev>
+In-Reply-To: <349179@nixpkgs.nixlore.dev>
+References: <349179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349149
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349179#pullrequestreview-2425809911
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5f87e7240f5bf9feb7cdce49af2b1f9239c5fc5.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

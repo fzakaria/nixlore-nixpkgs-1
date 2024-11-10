@@ -1,64 +1,16 @@
-From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmapi: 0.25 -> 0.0.27.1 and switching to a maintained fork
-Date: Sun, 10 Nov 2024 23:04:31 +0000
-Message-ID: <355090.patch.96b68795f924@nixpkgs.nixlore.dev>
-In-Reply-To: <355090@nixpkgs.nixlore.dev>
-References: <355090@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: matugen
+Date: Sun, 10 Nov 2024 23:10:30 +0000
+Message-ID: <355078.c2466979779@nixpkgs.nixlore.dev>
+In-Reply-To: <355078@nixpkgs.nixlore.dev>
+References: <355078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355090/commits/96b68795f9242dab80664663d0e6aef90e137e26
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355078#issuecomment-2466979779
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current version is outdated and falls behind server API:
-```console
-$ rmapi
-ERROR: 2024/11/10 23:41:20 main.go:77: failed to build documents tree, last error: request failed with status 410
-```
-
-https://github.com/juruen/rmapi repo is archived
-https://github.com/ddvk/rmapi looks like a viable fork
-
-This fork and version bump is suggested in
-https://www.reddit.com/r/RemarkableTablet/comments/1flzmqq/rmapi_error/
-https://github.com/ddvk/rmapi/issues/5
----
- pkgs/by-name/rm/rmapi/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/rm/rmapi/package.nix b/pkgs/by-name/rm/rmapi/package.nix
-index c995fdcad389..a5632bad1180 100644
---- a/pkgs/by-name/rm/rmapi/package.nix
-+++ b/pkgs/by-name/rm/rmapi/package.nix
-@@ -2,23 +2,23 @@
- 
- buildGoModule rec {
-   pname = "rmapi";
--  version = "0.0.25";
-+  version = "0.0.27.1";
- 
-   src = fetchFromGitHub {
--    owner = "juruen";
-+    owner = "ddvk";
-     repo = "rmapi";
-     rev = "v${version}";
--    sha256 = "sha256-7pwCd9tey7w5B8UgsMLHegPqmmY1prLM+Sk9o42X9lY=";
-+    sha256 = "sha256-nwGTBCzA9+J3S3Gd3YgwCWAj/gMcoS19awluDZWZCbU=";
-   };
- 
--  vendorHash = "sha256-Id2RaiSxthyR6egDQz2zulbSZ4STRTaA3yQIr6Mx9kg=";
-+  vendorHash = "sha256-5m3/XFyBEWM8UB3WylkBj+QWI5XsnlVD4K3BhKVVCB4=";
- 
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "Go app that allows access to the ReMarkable Cloud API programmatically";
--    homepage = "https://github.com/juruen/rmapi";
--    changelog = "https://github.com/juruen/rmapi/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/ddvk/rmapi";
-+    changelog = "https://github.com/ddvk/rmapi/blob/v${version}/CHANGELOG.md";
-     license = licenses.agpl3Only;
-     maintainers = [ maintainers.nickhu ];
-     mainProgram = "rmapi";
+You're right, I'll fix it soon. Thanks
+https://github.com/user-attachments/assets/7b8d3764-ef14-417d-9194-1dc147b73e45

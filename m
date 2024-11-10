@@ -1,15 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "RamReso" <RamReso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ethercat: Kernel module, documentation, NixOS module and VM test
-Date: Thu, 07 Nov 2024 07:52:22 +0000
-Message-ID: <302959.c2461544494@nixpkgs.nixlore.dev>
-In-Reply-To: <302959@nixpkgs.nixlore.dev>
-References: <302959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: init at 1.0.0
+Date: Sun, 10 Nov 2024 12:28:03 +0000
+Message-ID: <302781.c2466715807@nixpkgs.nixlore.dev>
+In-Reply-To: <302781@nixpkgs.nixlore.dev>
+References: <302781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959#issuecomment-2461544494
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302781#issuecomment-2466715807
+X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Do you maybe have some bandwidth to revisit this PR? I have addressed all your comments.
+I'm also still interested. Is there a reason why this PR is not merged?

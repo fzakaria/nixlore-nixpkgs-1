@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 44.1 -> 45.0
-Date: Sun, 10 Nov 2024 18:53:35 +0000
-Message-ID: <354900.c2466845163@nixpkgs.nixlore.dev>
-In-Reply-To: <354900@nixpkgs.nixlore.dev>
-References: <354900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] hyprlandPlugins: update plugins
+Date: Sun, 10 Nov 2024 18:55:17 +0000
+Message-ID: <355037.c2466845655@nixpkgs.nixlore.dev>
+In-Reply-To: <355037@nixpkgs.nixlore.dev>
+References: <355037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354900#issuecomment-2466845163
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355037#issuecomment-2466845655
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Rebased on master after the merge.

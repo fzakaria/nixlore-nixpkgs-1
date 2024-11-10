@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ndcurves: init at 1.4.1
-Date: Sun, 10 Nov 2024 09:55:31 +0000
-Message-ID: <347703.c2466666846@nixpkgs.nixlore.dev>
-In-Reply-To: <347703@nixpkgs.nixlore.dev>
-References: <347703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nixpkgs documentation: reword info about version testers
+Date: Sun, 10 Nov 2024 10:56:01 +0000
+Message-ID: <348025.c2466686819@nixpkgs.nixlore.dev>
+In-Reply-To: <348025@nixpkgs.nixlore.dev>
+References: <348025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347703#issuecomment-2466666846
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348025#issuecomment-2466686819
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ndcurves
+Hm, could be something related to the custom extensions. I recommend bisecting by removing the footnote and table, and check if it goes away. Maybe it's the footnote in the table.

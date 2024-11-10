@@ -1,73 +1,47 @@
-From: "nyanmisaka" <nyanmisaka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
-Date: Sun, 10 Nov 2024 07:54:18 +0000
-Message-ID: <354936.c2466628369@nixpkgs.nixlore.dev>
-In-Reply-To: <354936@nixpkgs.nixlore.dev>
-References: <354936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python312Packages.bc-detect-secrets: 1.5.18 -> 1.5.19
+Date: Sun, 10 Nov 2024 07:57:26 +0000
+Message-ID: <354939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466628369
-X-GitHub-Login: nyanmisaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354939
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu The following are the minimum required options in our build script.
+Diff: https://github.com/bridgecrewio/detect-secrets/compare/refs/tags/1.5.18...1.5.19
 
-VPL (libvpl) is highly recommended instead of the legacy MediaSDK (libmfx). MediaSDK has lost maintenance from Intel and has known security risks. See also `[IMPORTANT] Discontinuation of Media SDK Project` in https://github.com/Intel-Media-SDK/MediaSDK
+## Things done
 
-```
-CONFIG := --prefix=${TARGET_DIR} \
-	--target-os=linux \
-	--extra-version=Jellyfin \
-	--disable-doc \
-	--disable-ffplay \
-	--disable-ptx-compression \
-	--disable-static \
-	--disable-libxcb \
-	--disable-sdl2 \
-	--disable-xlib \
-	--enable-lto \
-	--enable-gpl \
-	--enable-version3 \
-	--enable-shared \
-	--enable-gmp \
-	--enable-gnutls \
-	--enable-chromaprint \
-	--enable-opencl \
-	--enable-libdrm \
-	--enable-libxml2 \
-	--enable-libass \
-	--enable-libfreetype \
-	--enable-libfribidi \
-	--enable-libfontconfig \
-	--enable-libharfbuzz \
-	--enable-libbluray \
-	--enable-libmp3lame \
-	--enable-libopus \
-	--enable-libtheora \
-	--enable-libvorbis \
-	--enable-libopenmpt \
-	--enable-libdav1d \
-	--enable-libsvtav1 \
-	--enable-libwebp \
-	--enable-libvpx \
-	--enable-libx264 \
-	--enable-libx265 \
-	--enable-libzvbi \
-	--enable-libzimg \
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-CONFIG_x86 := --arch=amd64 \
-	--enable-libshaderc \
-	--enable-libplacebo \
-	--enable-vulkan \
-	--enable-vaapi \
-	--enable-amf \
-	--enable-libvpl \
-	--enable-ffnvcodec \
-	--enable-cuda \
-	--enable-cuda-llvm \
-	--enable-cuvid \
-	--enable-nvdec \
-	--enable-nvenc \
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354939
+base-commit: 9a237768c793ea8cc2474f04edf1e1f12b6fda29

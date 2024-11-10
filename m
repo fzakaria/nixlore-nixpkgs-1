@@ -1,19 +1,25 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Warning if packages --upgrade cannot happen for the current nixOS version / channel
-Date: Sun, 10 Nov 2024 21:13:45 +0000
-Message-ID: <355018.c2466920117@nixpkgs.nixlore.dev>
-In-Reply-To: <355018@nixpkgs.nixlore.dev>
-References: <355018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 10 Nov 2024 21:14:41 +0000
+Message-ID: <354936.c2466920426@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355018#issuecomment-2466920117
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466920426
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's nothing NixOS-specific that makes that warning, it's a feature of systemd. It just compares [`SUPPORT_END` from `/etc/os-release`](https://github.com/NixOS/nixpkgs/blob/205fd4226592cc83fd4c0885a3e4c9c400efabb5/nixos/modules/misc/version.nix#L30) with current date and shows that warning.
+> I'm going to test this on my instance of Jellyfin (w/ Intel iGPU).
 
-The current nixos-rebuild is already a mess and it's better to not make it worse. The [nixos-rebuild-ng](https://github.com/NixOS/nixpkgs/pull/354029) could probably add a similar logic.
+If you happen to have an iGPU generation that is supported in VPL only via MFX, please tell us whether this works so that we can make the regular ffmpeg use VPL instead of MFX too. (Ideally test it there too if you can.)
 
-Though if this feature implemented like that it could lead to a confusing situation, e.g. a system runs outdated release and user added a fresh channel but the `nixos-rebuild` would still spit out the warning.
+> Ideally, I'd like to upgrade to 24.11 for Jellyfin 10.10.0 first (since jellyfin-ffmpeg v7+ requires it)
+
+Sure.
+
+> but if we'd like to merge this soon, I can pull in Jellyfin from unstable.
+
+No rush, I'd actually prefer to merge this after branch-off as this could be breaking. You'd be able to test this with a cherry-pick to 24.11 though as we wouldn't have diverged very much yet soon after release.

@@ -1,15 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: enable Intel TDX guest support
-Date: Sun, 10 Nov 2024 19:35:33 +0000
-Message-ID: <344372.c2466864292@nixpkgs.nixlore.dev>
-In-Reply-To: <344372@nixpkgs.nixlore.dev>
-References: <344372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc/immich: init
+Date: Sun, 10 Nov 2024 21:28:02 +0000
+Message-ID: <344300.c2466933311@nixpkgs.nixlore.dev>
+In-Reply-To: <344300@nixpkgs.nixlore.dev>
+References: <344300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344372#issuecomment-2466864292
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#issuecomment-2466933311
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I rebased the patch on `master`.
+> I think we could also move this into the [NixOS wiki](https://wiki.nixos.org/wiki/Immich) alternatively and allow people to refine it there.
+
+I don't think that would be too bad of an idea. This is a pretty big section in the manual for something that's fairly specific

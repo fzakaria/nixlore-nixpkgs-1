@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2024.10.8 -> 2024.11.37
-Date: Sun, 10 Nov 2024 09:37:34 +0000
-Message-ID: <354312.c2466661254@nixpkgs.nixlore.dev>
-In-Reply-To: <354312@nixpkgs.nixlore.dev>
-References: <354312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
+Date: Sun, 10 Nov 2024 09:40:01 +0000
+Message-ID: <354332.c2466662008@nixpkgs.nixlore.dev>
+In-Reply-To: <354332@nixpkgs.nixlore.dev>
+References: <354332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354312#issuecomment-2466661254
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332#issuecomment-2466662008
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2109
+Now that both this PR and #354355 are working we have to pick one to go ahead — IMO working with .debs is more convenient than unpacking AppImages (and it also allows us to support Loongarch), and the overall deriv is much simpler this way

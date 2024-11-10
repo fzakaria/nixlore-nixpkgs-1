@@ -1,15 +1,20 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-escpr: 1.7.20 -> 1.8.5
-Date: Sat, 09 Nov 2024 06:19:04 +0000
-Message-ID: <326489.c2466073973@nixpkgs.nixlore.dev>
-In-Reply-To: <326489@nixpkgs.nixlore.dev>
-References: <326489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mmg: init at 5.7.3-unstable-2024-05-31; parmmg: init at 1.4.0-unstable-2024-04-22
+Date: Sun, 10 Nov 2024 09:21:43 +0000
+Message-ID: <326074.c2466655953@nixpkgs.nixlore.dev>
+In-Reply-To: <326074@nixpkgs.nixlore.dev>
+References: <326074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326489#issuecomment-2466073973
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326074#issuecomment-2466655953
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done @pbsds
+Result of `nixpkgs-review pr 326074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mmg
+- parmmg

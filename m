@@ -1,19 +1,20 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
-Date: Sun, 10 Nov 2024 04:15:41 +0000
-Message-ID: <324246.c2466577321@nixpkgs.nixlore.dev>
-In-Reply-To: <324246@nixpkgs.nixlore.dev>
-References: <324246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-qbittorrent-exporter: init
+Date: Sun, 10 Nov 2024 09:17:06 +0000
+Message-ID: <324360.c2466654540@nixpkgs.nixlore.dev>
+In-Reply-To: <324360@nixpkgs.nixlore.dev>
+References: <324360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2466577321
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324360#issuecomment-2466654540
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do yarnConfigHook and yarnBuildHook support yarn v2 and up lockfiles?
+Result of `nixpkgs-review pr 324360` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, they rely on the same `fetchYarnDeps` that was used by `mkYarnPackage`.
+  2 packages built:
 
-Here's an issue about that: https://github.com/NixOS/nixpkgs/issues/254369
+- prometheus-qbittorrent-exporter
+- prometheus-qbittorrent-exporter.dist

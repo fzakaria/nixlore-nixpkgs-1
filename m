@@ -1,43 +1,35 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.pyftgl: fix build on darwin
-Date: Sun, 10 Nov 2024 11:41:48 +0000
-Message-ID: <354973.patch.8618fe6f96b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pyftgl: fix source
+Date: Sun, 10 Nov 2024 11:41:49 +0000
+Message-ID: <354973.patch.beceecb51336@nixpkgs.nixlore.dev>
 In-Reply-To: <354973@nixpkgs.nixlore.dev>
 References: <354973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354973/commits/8618fe6f96b9daecc98e7d7978bda6feac067191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354973/commits/beceecb51336d5a52e71a744f9d5f24b63c8f3b8
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyftgl/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyftgl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyftgl/default.nix b/pkgs/development/python-modules/pyftgl/default.nix
-index 4dd6aa9b6dd6..0bd0cf6a88db 100644
+index 0bd0cf6a88db..76d0bc6804e5 100644
 --- a/pkgs/development/python-modules/pyftgl/default.nix
 +++ b/pkgs/development/python-modules/pyftgl/default.nix
-@@ -28,13 +28,13 @@ buildPythonPackage rec {
-     sha256 = "12zcjv4cwwjihiaf74kslrdmmk4bs47h7006gyqfwdfchfjdgg4r";
+@@ -23,9 +23,9 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "umlaeute";
+-    repo = "${pname}-${version}";
+-    rev = version;
+-    sha256 = "12zcjv4cwwjihiaf74kslrdmmk4bs47h7006gyqfwdfchfjdgg4r";
++    repo = "pyftgl";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-mbzXpIPMNe6wfwaAAw/Ri8xaW6Z6kuNUhFFyzsiW7Is=";
    };
  
--  postPatch = ''
--    sed -i "s,'boost_python','boost_python${pythonVersion}',g" setup.py
--  '';
--
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    NIX_CFLAGS_COMPILE = "-L${libGL}/Library/Frameworks/OpenGL.framework/Versions/Current/Libraries";
--  };
-+  postPatch =
-+    ''
-+      sed -i "s,'boost_python','boost_python${pythonVersion}',g" setup.py
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      export NIX_CFLAGS_COMPILE+=" -L$SDKROOT/System/Library/Frameworks/OpenGL.framework/Versions/Current/Libraries"
-+    '';
- 
-   buildInputs = [
-     boost
+   postPatch =

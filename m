@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
-Date: Sun, 10 Nov 2024 16:03:30 +0000
-Message-ID: <351790.c2466790051@nixpkgs.nixlore.dev>
-In-Reply-To: <351790@nixpkgs.nixlore.dev>
-References: <351790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
+Date: Sun, 10 Nov 2024 18:19:48 +0000
+Message-ID: <351933.c2466834697@nixpkgs.nixlore.dev>
+In-Reply-To: <351933@nixpkgs.nixlore.dev>
+References: <351933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#issuecomment-2466790051
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#issuecomment-2466834697
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is going to be a breaking change for some workflows, right? We’re meant to be in the feature freeze period, but I guess holding off until 25.05 might be too long to go without a TeX Live update?
+There are some merge conflicts 🙁

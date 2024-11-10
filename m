@@ -1,25 +1,29 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat: init at 4.0.0.30 (linux) / 4.0.0.5 (darwin)
-Date: Sun, 10 Nov 2024 11:46:15 +0000
-Message-ID: <354332.c2466702296@nixpkgs.nixlore.dev>
-In-Reply-To: <354332@nixpkgs.nixlore.dev>
-References: <354332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno-cli: init at 1.34.2
+Date: Sun, 10 Nov 2024 13:06:04 +0000
+Message-ID: <354111.rc1835691882@nixpkgs.nixlore.dev>
+In-Reply-To: <354111.patch.358c74b3328b@nixpkgs.nixlore.dev>
+References: <354111@nixpkgs.nixlore.dev> <354111.patch.358c74b3328b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354332#issuecomment-2466702296
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354111#discussion_r1835691882
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review somehow gets me:
+> diff --git a/pkgs/by-name/br/bruno-cli/package.nix b/pkgs/by-name/br/bruno-cli/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +    npm run sandbox:bundle-libraries --workspace=packages/bruno-js
+> +
+> +    runHook postBuild
+> +  '';
+> +
+> +  npmPackFlags = [ "--ignore-scripts" ];
+> +
+> +  preFixup = ''
 
+```suggestion
+  postInstall = ''
 ```
-          109|   installPhase =
-             |   ^
-          110|     ''
-
-       error: cannot coerce a list to a string
-```
-
-.. seemingly over the concatenation stuff going on there

@@ -1,36 +1,132 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gdal: disable flaky tests; fix darwin
-Date: Sun, 10 Nov 2024 08:55:00 +0000
-Message-ID: <354783.rc1835626460@nixpkgs.nixlore.dev>
-In-Reply-To: <354783.patch.a413763d8856@nixpkgs.nixlore.dev>
-References: <354783@nixpkgs.nixlore.dev> <354783.patch.a413763d8856@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ibus:_1.5.30_=E2=86=92_1.5.31?=
+Date: Sun, 10 Nov 2024 08:55:03 +0000
+Message-ID: <354803.c2466646144@nixpkgs.nixlore.dev>
+In-Reply-To: <354803@nixpkgs.nixlore.dev>
+References: <354803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354783#discussion_r1835626460
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354803#issuecomment-2466646144
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -252,37 +264,36 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      # ZIP does not support timestamps before 1980
-> +      "test_sentinel2_zipped"
-> +      # tries to call unwrapped executable
-> +      "test_SetPROJAuxDbPaths"
-> +      # failing for unknown reason
-> +      # https://github.com/OSGeo/gdal/pull/10806#issuecomment-2362054085
-> +      "test_ogr_gmlas_billion_laugh"
-> +    ]
+## `nixpkgs-review` result
 
-This would be an opportunity to disable a few flaky tests that were collected in https://github.com/NixOS/nixpkgs/pull/327323.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-      # Flaky on hydra, collected in https://github.com/NixOS/nixpkgs/pull/327323.
-      "test_ogr_gmlas_huge_processing_time"
-      "test_ogr_gpkg_background_rtree_build"
-      "test_vsiaz_fake_write"
-      "test_vsioss_6"
-    ]
-```
+Command: `nixpkgs-review pr 354803`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- ibus-engines.openbangla-keyboard
+
+  :x: 1 package failed to build:
+
+- ibus-engines.cangjie
+
+  :white_check_mark: 99 packages built:
+
+- adapta-gtk-theme
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- emacsPackages.ac-mozc
+- emacsPackages.mozc
+- emacsPackages.mozc-cand-posframe
+- emacsPackages.mozc-im
+- emacsPackages.mozc-popup
+- emacsPackages.mozc-temp
+- enlightenment.econnman
+- enlightenment.ecrire
+- enlightenment.efl
+- enlightenment.enlightenment
+- enlightenment.ephoto
+- enlightenment.evisum
+- enlightenment.rage
+- enlightenment.terminology
+- fcitx5-mozc
+- fcitx5-mozc-ut
+- gnome-browser-connector
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-flashback
+- gnome-panel-with-modules
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- ibus
+- ibus-engines.anthy
+- ibus-engines.hangul
+- ibus-engines.kkc
+- ibus-engines.libpinyin
+- ibus-engines.libthai
+- ibus-engines.m17n
+- mozc (ibus-engines.mozc)
+- mozc-ut (ibus-engines.mozc-ut)
+- ibus-engines.pinyin
+- ibus-engines.rime
+- ibus-engines.table
+- ibus-engines.table-chinese
+- ibus-engines.table-others
+- ibus-engines.typing-booster
+- ibus-engines.typing-booster-unwrapped
+- ibus-engines.uniemoji
+- ibus-with-plugins
+- ibus.dev
+- ibus.installedTests
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- latte-dock
+- libsForQt5.kdeplasma-addons (plasma5Packages.kdeplasma-addons)
+- libsForQt5.plasma-desktop (plasma5Packages.plasma-desktop)
+- matrix-gtk-theme
+- mlterm
+- mlterm-wayland
+- mojave-gtk-theme
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- plasma-panel-colorizer
+- polychromatic
+- python311Packages.pythonefl
+- python311Packages.pythonefl.dist
+- python312Packages.pythonefl
+- python312Packages.pythonefl.dist
+- snippetexpander
+- snippetexpandergui
+- snippetexpanderx
+- snippetpixie
+- tokyonight-gtk-theme
+- vimix-gtk-themes

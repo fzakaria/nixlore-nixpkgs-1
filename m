@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
-Date: Sun, 10 Nov 2024 19:34:36 +0000
-Message-ID: <351790.c2466863991@nixpkgs.nixlore.dev>
-In-Reply-To: <351790@nixpkgs.nixlore.dev>
-References: <351790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README: add guidelines for committers
+Date: Sun, 10 Nov 2024 21:04:49 +0000
+Message-ID: <351744.merged.1731272689@nixpkgs.nixlore.dev>
+In-Reply-To: <351744@nixpkgs.nixlore.dev>
+References: <351744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#issuecomment-2466863991
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351744
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is going to be a breaking change for some workflows, right? We’re meant to be in the feature freeze period, but I guess holding off until 25.05 might be too long to go without a TeX Live update?
-
-There is not supposed to be a breaking change. However, this is meant to be merged after 25.05 branch-off.
+Merged into master as ab58dcfaf4c5ed5f8a35600a60ec9a54a0c499c6.

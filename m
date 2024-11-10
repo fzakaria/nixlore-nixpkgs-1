@@ -1,29 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.aiogram:_3.13.1_=E2=86=92_3.1?= =?utf-8?q?4.0?=
-Date: Sun, 10 Nov 2024 04:33:09 +0000
-Message-ID: <354881.c2466580931@nixpkgs.nixlore.dev>
-In-Reply-To: <354881@nixpkgs.nixlore.dev>
-References: <354881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsimd: reduce precision to fix asin test
+Date: Sun, 10 Nov 2024 04:33:31 +0000
+Message-ID: <354908.r2425629035@nixpkgs.nixlore.dev>
+In-Reply-To: <354908@nixpkgs.nixlore.dev>
+References: <354908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354881#issuecomment-2466580931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354908#pullrequestreview-2425629035
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+SGTM. Float equality comparison is evil anyway.
 
-Command: `nixpkgs-review pr 354881`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.aiogram
-- python311Packages.aiogram.dist
-- python312Packages.aiogram
-- python312Packages.aiogram.dist
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

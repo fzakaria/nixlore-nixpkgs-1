@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfie: init at 4.2
-Date: Sun, 10 Nov 2024 10:07:26 +0000
-Message-ID: <321007.c2466670794@nixpkgs.nixlore.dev>
-In-Reply-To: <321007@nixpkgs.nixlore.dev>
-References: <321007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/scrutiny: use genJqSecretsReplacementSnippet
+Date: Sun, 10 Nov 2024 16:40:27 +0000
+Message-ID: <320672.c2466802483@nixpkgs.nixlore.dev>
+In-Reply-To: <320672@nixpkgs.nixlore.dev>
+References: <320672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321007#issuecomment-2466670794
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320672#issuecomment-2466802483
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4819
+@ofborg test scrutiny

@@ -1,24 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "thtrf" <thtrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.debugpy: 1.8.7 -> 1.8.8
-Date: Sun, 10 Nov 2024 14:56:57 +0000
-Message-ID: <354925.c2466766858@nixpkgs.nixlore.dev>
-In-Reply-To: <354925@nixpkgs.nixlore.dev>
-References: <354925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intentrace: init at 0.2.4
+Date: Sun, 10 Nov 2024 14:58:22 +0000
+Message-ID: <354843.c2466767328@nixpkgs.nixlore.dev>
+In-Reply-To: <354843@nixpkgs.nixlore.dev>
+References: <354843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354925#issuecomment-2466766858
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354843#issuecomment-2466767328
+X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 354925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- home-assistant-component-tests.debugpy
-- python311Packages.debugpy
-- python311Packages.debugpy.dist
-- python312Packages.debugpy
-- python312Packages.debugpy.dist
-- vscode-extensions.ms-python.python
+Please squash and create a separate commit for the entry in the maintainer list. More info: [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)

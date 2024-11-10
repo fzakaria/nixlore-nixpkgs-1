@@ -1,23 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.7.5 -> 1.8.3
-Date: Sun, 10 Nov 2024 12:12:00 +0000
-Message-ID: <354830.c2466710646@nixpkgs.nixlore.dev>
-In-Reply-To: <354830@nixpkgs.nixlore.dev>
-References: <354830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel-agent: init at 0.7.4; beszel: 0.6.2 -> 0.7.4
+Date: Sun, 10 Nov 2024 12:14:38 +0000
+Message-ID: <354978.c2466711499@nixpkgs.nixlore.dev>
+In-Reply-To: <354978@nixpkgs.nixlore.dev>
+References: <354978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354830#issuecomment-2466710646
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354978#issuecomment-2466711499
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will work on adding
-- [x] an update script
-  - nix-prefetch fails with goModules
-  - nix-update gives wrong hash with goModules
-  - build failure and get hash approach
+You don't fit CONTRIBUTION.md. Please do following things then I will review it:
 
-- Will open a new pr for these
-  - a nixos module
-  - a nixos test
+1. format with nixfmt
+2. remove with lib
+3. split maintaiers commit into another committer

@@ -1,94 +1,34 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] jellyfin-ffmpeg: use regular ffmpeg
-Date: Sun, 10 Nov 2024 07:27:54 +0000
-Message-ID: <354936.patch.236cafcd816e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ffmpeg: enable pixelutils when building avutil by default
+Date: Sun, 10 Nov 2024 07:27:55 +0000
+Message-ID: <354936.patch.69579a3097b6@nixpkgs.nixlore.dev>
 In-Reply-To: <354936@nixpkgs.nixlore.dev>
 References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936/commits/236cafcd816e1e4de95cca6c6ce2af55a02b7c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936/commits/69579a3097b6259639eec5ce181c328e8c8c55b2
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/271863
-
-jellyfin-ffmpeg is a rebuild anyways, so we can simply cherry-pick the features
-that we actually need rather than smashing ffmpeg-full into it.
-
-These should be all the "special" features jellyfin expects of it.
-
-nvcodec and amf support are already enabled by default in regular ffmpeg.
+Closes https://github.com/NixOS/nixpkgs/issues/355077
 ---
- pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 46 ++++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index 16cd0663345d..a92af1e6e11d 100644
---- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-+++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -1,4 +1,4 @@
--{ ffmpeg_7-full
-+{ ffmpeg_7-headless
- , fetchFromGitHub
- , fetchpatch
- , lib
-@@ -8,7 +8,7 @@ let
-   version = "7.0.2-5";
- in
- 
--(ffmpeg_7-full.override {
-+(ffmpeg_7-headless.override {
-   inherit version; # Important! This sets the ABI.
-   source = fetchFromGitHub {
-     owner = "jellyfin";
-@@ -16,6 +16,48 @@ in
-     rev = "v${version}";
-     hash = "sha256-cqyXQNx65eLEumOoSCucNpAqShMhiPqzsKc/GjKKQOA=";
-   };
-+
-+  # https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466628369
-+  # https://github.com/jellyfin/jellyfin-ffmpeg/blob/jellyfin/debian/rules
-+  # --enable-gmp # not supported by our ffmpeg drv
-+  withGnutls = true;
-+  withChromaprint = true;
-+  withOpencl = true;
-+  withDrm = true;
-+  withXml2 = true;
-+  withAss = true;
-+  withFreetype = true;
-+  withFribidi = true;
-+  withFontconfig = true;
-+  withHarfbuzz = true;
-+  withBluray = true;
-+  withMp3lame = true;
-+  withOpus = true;
-+  withTheora = true;
-+  withVorbis = true;
-+  withOpenmpt = true;
-+  withDav1d = true;
-+  withSvtav1 = true;
-+  withWebp = true;
-+  withVpx = true;
-+  withX264 = true;
-+  withX265 = true;
-+  withZvbi = true;
-+  withZimg = true;
-+
-+  withShaderc = true;
-+  withPlacebo = true;
-+  withVulkan = true;
-+  withVaapi = true;
-+  withAmf = true;
-+  withVpl = true;
-+  withMfx = false;
-+  withNvcodec = true;
-+  withCuda = true;
-+  withCudaLLVM = true;
-+  withCuvid = true;
-+  withNvdec = true;
-+  withNvenc = true;
- }).overrideAttrs (old: {
-   pname = "jellyfin-ffmpeg";
- 
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 313a1066e4f3..cad3ec56b671 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -166,7 +166,9 @@
+ , withSafeBitstreamReader ? withHeadlessDeps # Buffer boundary checking in bitreaders
+ , withMultithread ? true # Multithreading via pthreads/win32 threads
+ , withNetwork ? withHeadlessDeps # Network support
+-, withPixelutils ? withHeadlessDeps # Pixel utils in libavutil
++  # Currently breaks tests if disabled while libavutil is enabled
++  # https://github.com/NixOS/nixpkgs/issues/355077
++, withPixelutils ? buildAvutil # Pixel utils in libavutil
+ , withStatic ? stdenv.hostPlatform.isStatic
+ , withShared ? !stdenv.hostPlatform.isStatic
+ , withPic ? true

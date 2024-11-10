@@ -1,58 +1,47 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-onboarding: 8.0.1 -> 8.0.2
-Date: Sun, 10 Nov 2024 02:32:59 +0000
-Message-ID: <354896.patch.f91d2228a0b7@nixpkgs.nixlore.dev>
-In-Reply-To: <354896@nixpkgs.nixlore.dev>
-References: <354896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin.file_cmds: add libmd for install
+Date: Sun, 10 Nov 2024 02:41:39 +0000
+Message-ID: <354897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354896/commits/f91d2228a0b74376f5c86547570792325c9b025d
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354897
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/onboarding/compare/8.0.1...8.0.2
----
- .../desktop/elementary-onboarding/default.nix      | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+clang-19 defines `TARGET_OS_OSX` which results in the install build require various digests. Using libmd fixes the build.
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-index de8c8eb3c5e8..7c410237e1da 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , meson
- , ninja
-@@ -20,24 +19,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-onboarding";
--  version = "8.0.1";
-+  version = "8.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "onboarding";
-     rev = version;
--    sha256 = "sha256-p9N8Pblt15+BHcvlLjdPRyquM8w7ipieTcmUHpcMd6k=";
-+    sha256 = "sha256-tLqLGkcryXGe1wsupgwtnNtFj5aXXUPrwkpxUQmyJFM=";
-   };
- 
--  patches = [
--    # WelcomeView: Fix missing handler when a row activated
--    # https://github.com/elementary/onboarding/pull/243
--    (fetchpatch {
--      url = "https://github.com/elementary/onboarding/commit/391fab7867885578015abbebbe678e8d4f0f331d.patch";
--      hash = "sha256-NnnvPQV2GBe8A6TiW5lq3J8hb4ruCSmri5UZ2W0fBIA=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     meson
-     ninja
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354897
+base-commit: 5af8a328ff0a1b14089ef00df6b7a29f4d13095d

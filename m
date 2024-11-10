@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use pbkdf2 in luksFormat example in manual
-Date: Fri, 08 Nov 2024 13:28:28 +0000
-Message-ID: <324753.r2423813803@nixpkgs.nixlore.dev>
-In-Reply-To: <324753@nixpkgs.nixlore.dev>
-References: <324753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr4_13: 4.13.0 -> 4.13.1
+Date: Sun, 10 Nov 2024 03:42:03 +0000
+Message-ID: <324794.c2466569112@nixpkgs.nixlore.dev>
+In-Reply-To: <324794@nixpkgs.nixlore.dev>
+References: <324794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324753#pullrequestreview-2423813803
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324794#issuecomment-2466569112
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems reasonable to warn users about this.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Obsolete by https://github.com/NixOS/nixpkgs/pull/354371

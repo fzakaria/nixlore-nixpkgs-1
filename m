@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlboiler: 4.16.2 -> 4.17.0
-Date: Sun, 10 Nov 2024 16:39:38 +0000
-Message-ID: <355014.patch.9ef61e41e1ea@nixpkgs.nixlore.dev>
-In-Reply-To: <355014@nixpkgs.nixlore.dev>
-References: <355014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: 1.9.0 -> 1.9.1
+Date: Sun, 10 Nov 2024 16:46:00 +0000
+Message-ID: <355013.c2466804104@nixpkgs.nixlore.dev>
+In-Reply-To: <355013@nixpkgs.nixlore.dev>
+References: <355013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355014/commits/9ef61e41e1ea776b3267bcd52e7cf65e1ffeb6c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355013#issuecomment-2466804104
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlboiler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sqlboiler/package.nix b/pkgs/by-name/sq/sqlboiler/package.nix
-index 75342c9c863b..ef4df4ec2660 100644
---- a/pkgs/by-name/sq/sqlboiler/package.nix
-+++ b/pkgs/by-name/sq/sqlboiler/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "sqlboiler";
--  version = "4.16.2";
-+  version = "4.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "volatiletech";
-     repo = "sqlboiler";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-akfXYFgBbG/GCatoT820w4adXWqfG9wvHuChaqkewXs=";
-+    hash = "sha256-6qTbF/b6QkxkutoP80owfxjp7Y1WpbZsF6w1XSRHo3Q=";
-   };
- 
--  vendorHash = "sha256-BTrQPWThfJ7gWXi/Y1l/s2BmkW5lVYS/PP0WRwntQxA=";
-+  vendorHash = "sha256-ZGGoTWSbGtsmrEQcZI40z6QF6qh4t3LN17Sox4KHQMA=";
- 
-   tags = [
-     "mysql"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355013`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nbqa
+- nbqa.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nbqa
+- nbqa.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- nbqa
+- nbqa.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- nbqa
+- nbqa.dist

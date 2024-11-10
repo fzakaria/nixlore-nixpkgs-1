@@ -1,73 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xtrans: 1.5.1 -> 1.5.2
-Date: Sun, 10 Nov 2024 08:14:34 +0000
-Message-ID: <354941.patch.db847bf5ace4@nixpkgs.nixlore.dev>
-In-Reply-To: <354941@nixpkgs.nixlore.dev>
-References: <354941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vkquake: 1.31.2 -> 1.31.3
+Date: Sun, 10 Nov 2024 08:15:50 +0000
+Message-ID: <354942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354941/commits/db847bf5ace41d6932b1dbeb38bc9551bc7610c0
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354942
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg-announce/2024-November/003554.html
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/overrides.nix | 9 ---------
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 3 files changed, 4 insertions(+), 13 deletions(-)
+https://github.com/Novum/vkQuake/releases/tag/1.31.3
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index e31e1fc75b22..c5f39ccf3b28 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -4378,11 +4378,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xtrans = callPackage ({ stdenv, pkg-config, fetchurl, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "xtrans";
--    version = "1.5.1";
-+    version = "1.5.2";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/lib/xtrans-1.5.1.tar.xz";
--      sha256 = "0glr2vlhs56ij3px5829d00mv0ajnrf7ilminjai951wijyhza6y";
-+      url = "mirror://xorg/individual/lib/xtrans-1.5.2.tar.xz";
-+      sha256 = "0v7qvys42md6nvm16xynhb3b8zz534fc60wg0hfi7ab48zivyp2w";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index fcc9937b63b8..52535aef1f98 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1124,15 +1124,6 @@ self: super:
-   xsetroot = addMainProgram super.xsetroot { };
-   xsm = addMainProgram super.xsm { };
-   xstdcmap = addMainProgram super.xstdcmap { };
--  xtrans = super.xtrans.overrideAttrs (attrs: {
--    patches = [
--      # https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/merge_requests/22
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/commit/ae99ac32f61e0db92a45179579030a23fe1b5770.patch";
--        hash = "sha256-QnTTcZPd9QaHS5up4Ne7iuNL/OBu+DnzXprovWnW4cw=";
--      })
--    ];
--  });
-   xwd = addMainProgram super.xwd { };
-   xwininfo = addMainProgram super.xwininfo { };
-   xwud = addMainProgram super.xwud { };
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 9577547033b7..387304442a30 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -208,7 +208,7 @@ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
- mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
- mirror://xorg/individual/lib/libXxf86vm-1.1.5.tar.xz
- mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
--mirror://xorg/individual/lib/xtrans-1.5.1.tar.xz
-+mirror://xorg/individual/lib/xtrans-1.5.2.tar.xz
- mirror://xorg/individual/proto/xcb-proto-1.17.0.tar.xz
- mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz
- mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354942
+base-commit: d3cba66b117da6cecb13929115890260a80298d8

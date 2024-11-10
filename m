@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hgouni" <hgouni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codd: init at 0.1.6
-Date: Sun, 10 Nov 2024 15:14:36 +0000
-Message-ID: <338660.rc1835719279@nixpkgs.nixlore.dev>
-In-Reply-To: <338660.rc1835710344@nixpkgs.nixlore.dev>
-References: <338660@nixpkgs.nixlore.dev> <338660.rc1835710344@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Lem Editor
+Date: Sun, 10 Nov 2024 19:27:06 +0000
+Message-ID: <338935.c2466855642@nixpkgs.nixlore.dev>
+In-Reply-To: <338935@nixpkgs.nixlore.dev>
+References: <338935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660#discussion_r1835719279
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338935#issuecomment-2466855642
+X-GitHub-Login: hgouni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codd/generated.nix b/pkgs/by-name/co/codd/generated.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    resourcet
-> +    streaming
-> +    text
-> +    time
-> +    typed-process
-> +    unliftio
-> +  ];
-> +
+There's now a [nix flake](https://github.com/lem-project/lem/blob/main/flake.nix) in the repository! You should be able to do `nix run github:lem-project/lem` to fire it up.
 
-It only matters if you set strictDeps = true. I'm currently trying `strictDepsByDefault = true`, which has already found a lot of issues like this.
+edit: Though there's a build issue at the moment...

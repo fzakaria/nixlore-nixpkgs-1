@@ -1,56 +1,22 @@
-From: "wxt" <3264117476@qq.com>
+From: "nyanmisaka" <nyanmisaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pflask: pin to python311
-Date: Sun, 10 Nov 2024 08:30:22 +0000
-Message-ID: <354944.patch.797b0cd53a05@nixpkgs.nixlore.dev>
-In-Reply-To: <354944@nixpkgs.nixlore.dev>
-References: <354944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 10 Nov 2024 08:32:22 +0000
+Message-ID: <354936.c2466640062@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354944/commits/797b0cd53a05561bb3a401524bff9e4e13fefef7
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466640062
+X-GitHub-Login: nyanmisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pf/pflask/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+> @nyanmisaka thanks a bunch! I will add the ones not already in our headless ffmpeg to the jellyfin variant.
+> 
+> I'm a bit confused by `chromaprint`, `libxml`, `libzvbi` and `libshaderc`, what are those used for?
 
-diff --git a/pkgs/by-name/pf/pflask/package.nix b/pkgs/by-name/pf/pflask/package.nix
-index 1596498cd9ac..f823d49201f8 100644
---- a/pkgs/by-name/pf/pflask/package.nix
-+++ b/pkgs/by-name/pf/pflask/package.nix
-@@ -5,9 +5,10 @@
-   fetchpatch,
-   python3,
-   wafHook,
-+  waf,
- }:
- 
--stdenv.mkDerivation ({
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pflask";
-   version = "unstable-2018-01-23";
- 
-@@ -28,9 +29,20 @@ stdenv.mkDerivation ({
-     })
-   ];
- 
-+  waf-version = "2.0.27";
-+
-   nativeBuildInputs = [
-     python3
--    wafHook
-+    (wafHook.override {
-+      waf = waf.overrideAttrs (old: {
-+        version = finalAttrs.waf-version;
-+        src = fetchFromGitHub {
-+          inherit (old.src) owner repo;
-+          rev = "waf-${finalAttrs.waf-version}";
-+          hash = "sha256-GeEoD5CHubwR4ndGk7J7czEf0hWtPQr88TqJDPqeK0s=";
-+        };
-+      });
-+    })
-   ];
- 
-   postInstall = ''
+`chromaprint`: [intro-skipper](https://github.com/intro-skipper/intro-skipper) plugin, detect and label video intros and outros based on audio
+`libxml`: a basic support library to parse XML format text, such as Dash demuxer/muxer needs it
+`libzvbi`: a VBI decoding library which can be used to decode DVB teletext pages and teletext subtitles.
+`libshaderc`: required by `libplacebo` and ffmpeg to compile Vulkan GLSL shaders. Its alternative is `--enable-libglslang`.

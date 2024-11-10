@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: fix defaultText rendering
-Date: Sun, 10 Nov 2024 22:42:19 +0000
-Message-ID: <352479.merged.1731278539@nixpkgs.nixlore.dev>
-In-Reply-To: <352479@nixpkgs.nixlore.dev>
-References: <352479@nixpkgs.nixlore.dev>
+Subject: Re: lightworks-2023.2: `version `OPENSSL_3.3.0' not found`
+Date: Sun, 10 Nov 2024 23:38:41 +0000
+Message-ID: <352255.c2466989132@nixpkgs.nixlore.dev>
+In-Reply-To: <352255@nixpkgs.nixlore.dev>
+References: <352255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352255#issuecomment-2466989132
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c164faef4d4cae56f88a5259d2a7365b06302d8.
+@anthr76 Just an FYI, if you need this in the short term, I flakified this: https://github.com/Tombert/lightworks-flake
+
+It's running 2025.1, but it is trivial to change the versions if necessary. Just `nix run` it

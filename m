@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-ocl: init at 0.2.0
-Date: Sun, 10 Nov 2024 19:12:08 +0000
-Message-ID: <349547.r2425829545@nixpkgs.nixlore.dev>
-In-Reply-To: <349547@nixpkgs.nixlore.dev>
-References: <349547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] splice.nix: make `pkgs` `splicedPackages`
+Date: Sun, 10 Nov 2024 21:54:01 +0000
+Message-ID: <349316.c2466950138@nixpkgs.nixlore.dev>
+In-Reply-To: <349316@nixpkgs.nixlore.dev>
+References: <349316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349547#pullrequestreview-2425829545
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349316#issuecomment-2466950138
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+https://discourse.nixos.org/t/is-it-possible-for-us-to-remove-builtins-functionargs/51960/6

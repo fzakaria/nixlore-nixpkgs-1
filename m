@@ -1,29 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
-Date: Tue, 05 Nov 2024 11:26:42 +0000
-Message-ID: <317026.rc1829189392@nixpkgs.nixlore.dev>
-In-Reply-To: <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
-References: <317026@nixpkgs.nixlore.dev> <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shoreline: init at 0-unstable-2021-08-21
+Date: Sun, 10 Nov 2024 09:13:44 +0000
+Message-ID: <316938.c2466652188@nixpkgs.nixlore.dev>
+In-Reply-To: <316938@nixpkgs.nixlore.dev>
+References: <316938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1829189392
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316938#issuecomment-2466652188
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/install-grub-ng/src/config.rs b/pkgs/by-name/in/install-grub-ng/src/config.rs
-> @@ -0,0 +1,292 @@
-> [...]
-> +		      check_tag_name(node, "int", |node| {
-> +		      	value(node)?.parse::<$ty>().map_err(|e| eyre!("Invalid int: {e}"))
-> +		      })
-> +      	}
-> +      }
-> +    )*
-> +  }
-> +}
+Result of `nixpkgs-review pr 316938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Mixed tabs/spaces
+  1 package built:
 
-Could you run rustfmt over all your changes?
+- shoreline

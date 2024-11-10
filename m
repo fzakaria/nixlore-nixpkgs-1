@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
-Date: Sun, 10 Nov 2024 09:38:04 +0000
-Message-ID: <354408.r2425704008@nixpkgs.nixlore.dev>
-In-Reply-To: <354408@nixpkgs.nixlore.dev>
-References: <354408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Libreoffice updates
+Date: Sun, 10 Nov 2024 10:11:16 +0000
+Message-ID: <354456.merged.1731233476@nixpkgs.nixlore.dev>
+In-Reply-To: <354456@nixpkgs.nixlore.dev>
+References: <354456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408#pullrequestreview-2425704008
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354456
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as b306e97ffe307c3bb34e1f9ccd61ad70ddce8991.

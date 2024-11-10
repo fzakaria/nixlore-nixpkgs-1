@@ -1,50 +1,75 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
-Date: Sun, 10 Nov 2024 18:40:31 +0000
-Message-ID: <354969.c2466841169@nixpkgs.nixlore.dev>
-In-Reply-To: <354969@nixpkgs.nixlore.dev>
-References: <354969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
+Date: Sun, 10 Nov 2024 18:40:53 +0000
+Message-ID: <355032.c2466841255@nixpkgs.nixlore.dev>
+In-Reply-To: <355032@nixpkgs.nixlore.dev>
+References: <355032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2466841169
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#issuecomment-2466841255
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Ollama 0.3.12, the following command
+## `nixpkgs-review` result
 
-```sh
-ollama run llama3.2-vision
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-produced
-
-```txt
-pulling manifest
-Error: pull model manifest: 412:
-
-The model you are attempting to pull requires a newer version of Ollama.
-
-Please download the latest version at:
-
-https://ollama.com/download
-```
-
-With this PR, it just works ! =)
+Command: `nixpkgs-review pr 355032`
 
 ---
+### `x86_64-linux`
 
-~~The AMD GPU seems to have low usage when generating stuff, i suspect it is not used and only CPU is used~~
+  :white_check_mark: 8 packages built:
 
-Even when i rollback, i have the same behavior, i suspect that my GPU is not used also with previous version
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua
 
 ---
+### `aarch64-linux`
 
-I tried by setting `services.ollama.package`
+  :white_check_mark: 8 packages built:
 
-https://gitlab.com/pinage404/dotfiles/-/commit/7b8160bf9a136766dd5727ec164c978fa50b5cec
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua
 
-And by using an overlay to replace `ollama` and `ollama-rocm` packages
+---
+### `x86_64-darwin`
 
-https://gitlab.com/pinage404/dotfiles/-/commit/01ed3c22649530e2a8db46053cb9747781eb485a
+  :x: 8 packages failed to build:
+
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua

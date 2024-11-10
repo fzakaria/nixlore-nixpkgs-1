@@ -1,45 +1,60 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goldwarden: 0.3.4 -> 0.3.6
-Date: Sun, 10 Nov 2024 14:40:13 +0000
-Message-ID: <355002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goldwarden: 0.3.4 -> 0.3.6
+Date: Sun, 10 Nov 2024 14:40:14 +0000
+Message-ID: <355002.patch.45dd125022f0@nixpkgs.nixlore.dev>
+In-Reply-To: <355002@nixpkgs.nixlore.dev>
+References: <355002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355002/commits/45dd125022f0b3a93cb429c5156b94a6ceef83d6
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/goldwarden/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355002
-base-commit: 9a333460f50cefc641b78fc279ce1de533450000
+diff --git a/pkgs/by-name/go/goldwarden/package.nix b/pkgs/by-name/go/goldwarden/package.nix
+index ed7176025f66..f4769f3dd308 100644
+--- a/pkgs/by-name/go/goldwarden/package.nix
++++ b/pkgs/by-name/go/goldwarden/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule rec {
+   pname = "goldwarden";
+-  version = "0.3.4";
++  version = "0.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "quexten";
+     repo = "goldwarden";
+     rev = "v${version}";
+-    hash = "sha256-LAnhCQmyubWeZtTVaW8IoNmfipvMIlAnY4pKwrURPDs=";
++    hash = "sha256-wAQFx0DKLLKztETAz1eM+eBFiAkSCgd8qqRtLV1Kz9g=";
+   };
+ 
+   postPatch = ''
+@@ -38,7 +38,7 @@ buildGoModule rec {
+       --replace-fail "@PATH@" "$out/bin/goldwarden"
+   '';
+ 
+-  vendorHash = "sha256-rMs7FP515aClzt9sjgIQHiYo5SYa2tDHrVRhtT+I8aM=";
++  vendorHash = "sha256-zWACjW/WZC0ZLmRV1VwcRROG218PCZ6aCPOreCG/5sE=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+@@ -69,10 +69,10 @@ buildGoModule rec {
+     mkdir -p $out/share/goldwarden
+     cp -r gui/* $out/share/goldwarden/
+     ln -s $out/share/goldwarden/goldwarden_ui_main.py $out/bin/goldwarden-gui
+-    rm $out/share/goldwarden/{com.quexten.Goldwarden.desktop,com.quexten.Goldwarden.metainfo.xml,goldwarden.svg,python3-requirements.json,requirements.txt}
++    rm $out/share/goldwarden/{com.quexten.Goldwarden.desktop,com.quexten.Goldwarden.metainfo.xml,com.quexten.Goldwarden.svg,python3-requirements.json,requirements.txt}
+ 
+     install -D gui/com.quexten.Goldwarden.desktop -t $out/share/applications
+-    install -D gui/goldwarden.svg -t $out/share/icons/hicolor/scalable/apps
++    install -D gui/com.quexten.Goldwarden.svg -t $out/share/icons/hicolor/scalable/apps
+     install -Dm644 gui/com.quexten.Goldwarden.metainfo.xml -t $out/share/metainfo
+     install -Dm644 cli/resources/com.quexten.goldwarden.policy -t $out/share/polkit-1/actions
+ 

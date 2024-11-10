@@ -1,27 +1,19 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domino-chain: init at 1.1
-Date: Thu, 07 Nov 2024 22:16:03 +0000
-Message-ID: <315862.rc1833442151@nixpkgs.nixlore.dev>
-In-Reply-To: <315862.rc1822353316@nixpkgs.nixlore.dev>
-References: <315862@nixpkgs.nixlore.dev> <315862.rc1822353316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-crosshair: init at 0.1.0-unstable-2024-05-09
+Date: Sun, 10 Nov 2024 09:15:37 +0000
+Message-ID: <315950.c2466653894@nixpkgs.nixlore.dev>
+In-Reply-To: <315950@nixpkgs.nixlore.dev>
+References: <315950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315862#discussion_r1833442151
-X-GitHub-Login: flandweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315950#issuecomment-2466653894
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/domino-chain/package.nix b/pkgs/by-name/do/domino-chain/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Rearrange dominoes on different platforms to start a chain reaction. https://domino-chain.gitlab.io";
-> +    homepage = "https://domino-chain.gitlab.io/";
-> +    license = licenses.gpl3Plus;
-> +    maintainers = with maintainers; [ fgaz ];
-> +    mainProgram = "domino-chain";
+Result of `nixpkgs-review pr 315950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wasn't aware of that, thanks!
+  1 package built:
+
+- wl-crosshair

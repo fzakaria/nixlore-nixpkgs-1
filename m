@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mygene: init at 3.2.2
-Date: Sun, 10 Nov 2024 19:52:19 +0000
-Message-ID: <347629.c2466875756@nixpkgs.nixlore.dev>
-In-Reply-To: <347629@nixpkgs.nixlore.dev>
-References: <347629@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hypridle: hypridle incorrectly starts on other DEs as it is wantedBy `graphical-session.target`
+Date: Sun, 10 Nov 2024 22:14:23 +0000
+Message-ID: <347651.c2466956973@nixpkgs.nixlore.dev>
+In-Reply-To: <347651@nixpkgs.nixlore.dev>
+References: <347651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347629#issuecomment-2466875756
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347651#issuecomment-2466956973
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> `wayland-wm-env@.service` was made to find and launch any compositor by name or ID provided in the specifier.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4823
+Sorry, I don't follow. Could you elaborate?
+
+(I meant `wayland-wm-env@Hyprland.service` btw, I know how the systemd templating works.)

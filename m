@@ -1,38 +1,30 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.dependent-sum-template: remove jailbreak on 9.8
-Date: Sun, 10 Nov 2024 19:41:31 +0000
-Message-ID: <355052.patch.5ab3591ad01f@nixpkgs.nixlore.dev>
-In-Reply-To: <355052@nixpkgs.nixlore.dev>
-References: <355052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
+Date: Sun, 10 Nov 2024 19:41:45 +0000
+Message-ID: <354955.rc1835767771@nixpkgs.nixlore.dev>
+In-Reply-To: <354955.patch.4841b84ef369@nixpkgs.nixlore.dev>
+References: <354955@nixpkgs.nixlore.dev> <354955.patch.4841b84ef369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355052/commits/5ab3591ad01f034048f5a43f8d611f7a0876bddf
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#discussion_r1835767771
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
+> @@ -5,53 +5,62 @@
+> [...]
+> +  username = "dooit-org";
+> +  repo = "dooit";
+> +  ver = "v3.0.2";
+>  in
+>  python3.pkgs.buildPythonApplication rec {
+> -  pname = "dooit";
+> -  version = "2.2.0";
+> +  pname = repo;
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index be4107c2cbdd..4f989f761859 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -62,6 +62,7 @@ self: super: {
-   # https://github.com/haskell/aeson/commit/1a666febd0775d8e88d315ece1b97cd20602fb5f
-   aeson = doJailbreak (doDistribute self.aeson_2_2_3_0);
-   attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_2_0;
-+  dependent-sum-template = self.dependent-sum-template_0_2_0_1; # template-haskell < 2.22
-   xmonad = doDistribute self.xmonad_0_18_0;
-   apply-refact = self.apply-refact_0_14_0_0;
-   ormolu = self.ormolu_0_7_4_0;
-@@ -94,7 +95,6 @@ self: super: {
-   #
-   blaze-svg = doJailbreak super.blaze-svg; # base <4.19
-   commutative-semigroups = doJailbreak super.commutative-semigroups; # base < 4.19
--  dependent-sum-template = doJailbreak super.dependent-sum-template_0_2_0_1; # template-haskell < 2.21
-   diagrams-lib = doJailbreak super.diagrams-lib; # base <4.19, text <2.1
-   diagrams-postscript = doJailbreak super.diagrams-postscript;  # base <4.19, bytestring <0.12
-   diagrams-svg = doJailbreak super.diagrams-svg;  # base <4.19, text <2.1
+```suggestion
+  pname = "dooit";
+```
+https://github.com/nix-community/nixpkgs-lint/issues/21

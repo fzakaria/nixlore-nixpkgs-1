@@ -1,22 +1,21 @@
-From: "xyven1" <xyven1@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spotify-player: 0.20.0 -> 0.20.1
-Date: Sun, 10 Nov 2024 21:35:53 +0000
-Message-ID: <354593.r2425857076@nixpkgs.nixlore.dev>
-In-Reply-To: <354593@nixpkgs.nixlore.dev>
-References: <354593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] palemoon-bin: 33.4.0.1 -> 33.4.1
+Date: Sun, 10 Nov 2024 21:35:57 +0000
+Message-ID: <354583.c2466936888@nixpkgs.nixlore.dev>
+In-Reply-To: <354583@nixpkgs.nixlore.dev>
+References: <354583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354593#pullrequestreview-2425857076
-X-GitHub-Login: xyven1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354583#issuecomment-2466936888
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Built both variants via
 
-Tested with:
-`nix run github:NixOS/nixpkgs/refs/pull/354593/merge#spotify-player`
+```sh
+nix-build --no-out-link -E 'with import ./nixpkgs {}; { gtk3 = palemoon-bin; gtk2 = palemoon-bin.override { withGTK3 = false; }; }'
+```
 
-LGTM, but I am not an expert on the passthru script side of things.
-
-Reviewed-by: xyven1 <xyven1@users.noreply.github.com>
+within the review env, and tested that both launch.

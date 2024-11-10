@@ -1,47 +1,74 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.us: switch to pyproject
-Date: Sun, 10 Nov 2024 09:14:39 +0000
-Message-ID: <354950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.us: switch to pyproject
+Date: Sun, 10 Nov 2024 09:14:40 +0000
+Message-ID: <354950.patch.ef21cc74e2f1@nixpkgs.nixlore.dev>
+In-Reply-To: <354950@nixpkgs.nixlore.dev>
+References: <354950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354950/commits/ef21cc74e2f16da0cf71a496b6b5f5a889729bc1
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/us/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354950
-base-commit: 925510d32cab478dc4823d2944705f11c19a325b
+diff --git a/pkgs/development/python-modules/us/default.nix b/pkgs/development/python-modules/us/default.nix
+index d6d2b53731c7..b80106ab493c 100644
+--- a/pkgs/development/python-modules/us/default.nix
++++ b/pkgs/development/python-modules/us/default.nix
+@@ -6,12 +6,15 @@
+   pytestCheckHook,
+   pythonOlder,
+   pytz,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "us";
+   version = "3.2.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  build-system = [ setuptools ];
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -20,13 +23,9 @@ buildPythonPackage rec {
+     hash = "sha256-yyI+hTk9zFFx6tDdISutxH+WZ7I3AP6j5+pfMQ1UUzg=";
+   };
+ 
+-  postPatch = ''
+-    # Upstream spins jellyfish
+-    substituteInPlace setup.py \
+-      --replace "jellyfish==" "jellyfish>="
+-  '';
+-
+-  propagatedBuildInputs = [ jellyfish ];
++  propagatedBuildInputs = [
++    jellyfish
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -35,7 +34,7 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "us" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Package for easily working with US and state metadata";
+     mainProgram = "states";
+     longDescription = ''
+@@ -45,7 +44,7 @@ buildPythonPackage rec {
+       census, congressional districts, counties, and census tracts.
+     '';
+     homepage = "https://github.com/unitedstates/python-us/";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+ }

@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata-with-cmd: 1.7.0-prerelease-1 -> 1.7.0
-Date: Sun, 10 Nov 2024 02:55:41 +0000
-Message-ID: <351675.c2466559439@nixpkgs.nixlore.dev>
-In-Reply-To: <351675@nixpkgs.nixlore.dev>
-References: <351675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.kalshi-python: init at 2.0.0
+Date: Sun, 10 Nov 2024 04:32:34 +0000
+Message-ID: <352048.c2466580818@nixpkgs.nixlore.dev>
+In-Reply-To: <352048@nixpkgs.nixlore.dev>
+References: <352048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351675#issuecomment-2466559439
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352048#issuecomment-2466580818
+X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you think it's a good idea to have a `rl-2505.section.md` before branch-off?
-
-No, it should be after branch off when we set up the branches for 25.05.
+@natsukium any advice on how to proceed here?

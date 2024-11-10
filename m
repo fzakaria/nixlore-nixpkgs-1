@@ -1,26 +1,29 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptyxis: 47.2 -> 47.4
-Date: Sun, 10 Nov 2024 23:38:49 +0000
-Message-ID: <354902.c2466989173@nixpkgs.nixlore.dev>
-In-Reply-To: <354902@nixpkgs.nixlore.dev>
-References: <354902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
+Date: Sun, 10 Nov 2024 23:47:09 +0000
+Message-ID: <354955.rc1835817373@nixpkgs.nixlore.dev>
+In-Reply-To: <354955.patch.4841b84ef369@nixpkgs.nixlore.dev>
+References: <354955@nixpkgs.nixlore.dev> <354955.patch.4841b84ef369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354902#issuecomment-2466989173
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#discussion_r1835817373
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
+> @@ -5,53 +5,54 @@
+> [...]
+> -  ];
+> +  propagatedBuildInputs =
+> +    with python3.pkgs;
+> +    [
+> +      pyperclip
+> +      textual
+> +      pyyaml
+> +      dateutil
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354902`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ptyxis
+```suggestion
+      python-dateutil
+```

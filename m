@@ -1,33 +1,41 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "meirisoda" <meirisoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.uring: disable tests
-Date: Sun, 10 Nov 2024 21:13:33 +0000
-Message-ID: <355069.patch.22dac0dc3d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <355069@nixpkgs.nixlore.dev>
-References: <355069@nixpkgs.nixlore.dev>
+Subject: Build failure: kime
+Date: Sun, 10 Nov 2024 21:17:59 +0000
+Message-ID: <355070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355069/commits/22dac0dc3d6a0bb8553f7369c5e57f589ec17056
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355070
+X-GitHub-Login: meirisoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uring/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/ocaml-modules/uring/default.nix b/pkgs/development/ocaml-modules/uring/default.nix
-index c78e794b8034..46867bf954d9 100644
---- a/pkgs/development/ocaml-modules/uring/default.nix
-+++ b/pkgs/development/ocaml-modules/uring/default.nix
-@@ -37,7 +37,9 @@ buildDunePackage rec {
-     mdx.bin
-   ];
- 
--  doCheck = true;
-+  # Tests use io_uring, which is blocked by Lix's sandbox because it's
-+  # opaque to seccomp.
-+  doCheck = false;
- 
-   dontStrip = true;
- 
+Steps to reproduce the behavior:
+1. build *kime* on unstable
+
+### Build log
+
+```
+note: /nix/store/pbixrqd120nnw8a0ygfpm3mnwlr1mbj7-binutils-2.43.1/bin/ld: cannot find -lkime_engine: No such file or directory
+       >           collect2: error: ld returned 1 exit status
+       >           
+       >
+       > error: could not compile `kime-xim` (bin "kime-xim") due to 1 previous error
+       > error: linking with `/nix/store/hgw57m0jh2w10jsv8x86ng267pm5sla8-gcc-wrapper-13.3.0/bin/cc` failed: exit status: 1
+```
+
+
+### Notify maintainers
+@Riey 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355070

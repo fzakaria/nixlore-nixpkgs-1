@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "kwaa" <kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] d2: 0.6.7 -> 0.6.8
-Date: Sun, 10 Nov 2024 04:36:18 +0000
-Message-ID: <354459.merged.1731213378@nixpkgs.nixlore.dev>
-In-Reply-To: <354459@nixpkgs.nixlore.dev>
-References: <354459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
+Date: Sun, 10 Nov 2024 04:42:56 +0000
+Message-ID: <354408.c2466582797@nixpkgs.nixlore.dev>
+In-Reply-To: <354408@nixpkgs.nixlore.dev>
+References: <354408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354459
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408#issuecomment-2466582797
+X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3765ba040290699f7e706bc4a36003462596387.
+@SuperSandro2000 Can you re-review it? thx

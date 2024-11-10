@@ -1,29 +1,26 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "fpf3" <fpf3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
-Date: Sun, 03 Nov 2024 10:47:27 +0000
-Message-ID: <299346.rc1826952987@nixpkgs.nixlore.dev>
-In-Reply-To: <299346.rc1798939703@nixpkgs.nixlore.dev>
-References: <299346@nixpkgs.nixlore.dev> <299346.rc1798939703@nixpkgs.nixlore.dev>
+Subject: Re: Battery drains quickly in s2idle sleep mode
+Date: Sun, 10 Nov 2024 20:42:58 +0000
+Message-ID: <299464.c2466910733@nixpkgs.nixlore.dev>
+In-Reply-To: <299464@nixpkgs.nixlore.dev>
+References: <299464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299346#discussion_r1826952987
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299464#issuecomment-2466910733
+X-GitHub-Login: fpf3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cruft/default.nix b/pkgs/development/python-modules/cruft/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  gitpython,
-> +  lib,
-> +  poetry-core,
-> +  pytestCheckHook,
-> +  pytest_7,
-> +  typer,
-> +}:
-> +buildPythonPackage rec {
+I added the same kernel params line, and it didn't seem to have the desired effect.
 
-I would say it is more of an application than library, so moved it to `pkgs/by-name`
+It *does* print `PM: suspend entry (deep)`, but...
 
-Also, did everything you proposed in review, thanks!
+```
+[  125.752104] PM: suspend entry (deep)
+[  125.752108] PM: suspend exit
+[  125.752127] PM: suspend entry (s2idle)
+[  131.601924] PM: suspend exit
+```
+
+So, it enters deep sleep, then immediately exits? Were you seeing this behavior as well @tobiasBora ?

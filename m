@@ -1,13 +1,13 @@
-From: "mzabani" <mzabani@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codd: init at 0.1.6
-Date: Sun, 10 Nov 2024 15:12:41 +0000
-Message-ID: <338660.rc1835718981@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 15:14:36 +0000
+Message-ID: <338660.rc1835719279@nixpkgs.nixlore.dev>
 In-Reply-To: <338660.rc1835710344@nixpkgs.nixlore.dev>
 References: <338660@nixpkgs.nixlore.dev> <338660.rc1835710344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660#discussion_r1835718981
-X-GitHub-Login: mzabani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338660#discussion_r1835719279
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-Thanks! I'm curious what this changes, as it seemed tests would run even if I didn't declare hspec-discover as a dependency.
+It only matters if you set strictDeps = true. I'm currently trying `strictDepsByDefault = true`, which has already found a lot of issues like this.

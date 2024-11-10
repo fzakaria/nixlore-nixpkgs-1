@@ -1,47 +1,108 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nbqa: 1.9.0 -> 1.9.1
-Date: Sun, 10 Nov 2024 16:38:35 +0000
-Message-ID: <355013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nbqa: 1.9.0 -> 1.9.1
+Date: Sun, 10 Nov 2024 16:38:36 +0000
+Message-ID: <355013.patch.7bb56ad6acf9@nixpkgs.nixlore.dev>
+In-Reply-To: <355013@nixpkgs.nixlore.dev>
+References: <355013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355013/commits/7bb56ad6acf9b590ff3f58c697ef3d287b91cc0c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/nbQA-dev/nbQA/compare/refs/tags/1.9.0...1.9.1
 
 Changelog: https://nbqa.readthedocs.io/en/latest/history.html
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nb/nbqa/package.nix | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355013
-base-commit: d056782c98a1fe1210392c6946dfc8ea067916b3
+diff --git a/pkgs/by-name/nb/nbqa/package.nix b/pkgs/by-name/nb/nbqa/package.nix
+index 07fdcdde271a..e171b4b57556 100644
+--- a/pkgs/by-name/nb/nbqa/package.nix
++++ b/pkgs/by-name/nb/nbqa/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+ 
+   # optional-dependencies
+@@ -8,27 +8,29 @@
+ 
+   # tests
+   versionCheckHook,
++
++  nix-update-script,
+ }:
+ 
+ let
+-  nbqa = python3.pkgs.buildPythonApplication rec {
++  nbqa = python3Packages.buildPythonApplication rec {
+     pname = "nbqa";
+-    version = "1.9.0";
++    version = "1.9.1";
+     pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "nbQA-dev";
+       repo = "nbQA";
+       rev = "refs/tags/${version}";
+-      hash = "sha256-9s+q2unh+jezU0Er7ZH0tvgntmPFts9OmsgAMeQXRrY=";
++      hash = "sha256-qVNJ8f8vUlTCi5DbvG70orcSnulH60UcI5iABtXYUog=";
+     };
+ 
+-    build-system = with python3.pkgs; [
++    build-system = with python3Packages; [
+       setuptools
+     ];
+ 
+     optional-dependencies.toolchain =
+-      (with python3.pkgs; [
++      (with python3Packages; [
+         black
+         blacken-docs
+         flake8
+@@ -42,7 +44,7 @@ let
+         ruff
+       ];
+ 
+-    dependencies = with python3.pkgs; [
++    dependencies = with python3Packages; [
+       autopep8
+       ipython
+       tokenize-rt
+@@ -60,7 +62,7 @@ let
+     '';
+ 
+     nativeCheckInputs =
+-      (with python3.pkgs; [
++      (with python3Packages; [
+         autoflake
+         distutils
+         mdformat
+@@ -71,6 +73,7 @@ let
+       ])
+       ++ lib.flatten (lib.attrValues optional-dependencies)
+       ++ [ versionCheckHook ];
++    versionCheckProgramArg = [ "--version" ];
+ 
+     disabledTests = [
+       # Test data not found
+@@ -98,10 +101,12 @@ let
+         nbqa.overridePythonAttrs (
+           { dependencies, ... }:
+           {
+-            dependencies = dependencies ++ selector python3.pkgs;
++            dependencies = dependencies ++ selector python3Packages;
+             doCheck = false;
+           }
+         );
++
++      updateScript = nix-update-script { };
+     };
+ 
+     meta = {

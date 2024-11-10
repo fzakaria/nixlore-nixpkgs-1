@@ -1,47 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hickory-dns
-Date: Sun, 10 Nov 2024 09:47:57 +0000
-Message-ID: <354953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-zhwiki: init at 20240909
+Date: Sun, 10 Nov 2024 09:49:14 +0000
+Message-ID: <354931.rc1835642756@nixpkgs.nixlore.dev>
+In-Reply-To: <354931.patch.fd214590b6ac@nixpkgs.nixlore.dev>
+References: <354931@nixpkgs.nixlore.dev> <354931.patch.fd214590b6ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354953
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354931#discussion_r1835642756
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-thread 'main' panicked at util/src/bin/dns.rs:286:5:
-dns-over-rustls feature is required during compilation
-note: run with RUST_BACKTRACE=1 environment variable to display a backtrace
-```
-[Readme about DoH](https://github.com/hickory-dns/hickory-dns?tab=readme-ov-file#dns-over-tls-and-dns-over-https)
+> diff --git a/pkgs/by-name/ri/rime-zhwiki/package.nix b/pkgs/by-name/ri/rime-zhwiki/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  stdenvNoCC,
+> +  lib,
+> +}:
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "rime-zhwiki";
+> +  version = "20240426";
+> +  src = fetchurl {
+> +    url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/0.2.4/zhwiki-20240426.dict.yaml";
 
-### Steps To Reproduce
-`dns --nameserver 1.1.1.1:853 --protocol tls --tls-dns-name cloudflare-dns.com query google.com A`
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@colinsane
-
-### Metadata
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/354953
+Newer versions are available.  This does not block the merge of this PR.

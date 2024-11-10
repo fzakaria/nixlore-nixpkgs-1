@@ -1,15 +1,19 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drm_info: 2.3.0 -> 2.7.0
-Date: Sun, 10 Nov 2024 03:53:31 +0000
-Message-ID: <346436.c2466571485@nixpkgs.nixlore.dev>
-In-Reply-To: <346436@nixpkgs.nixlore.dev>
-References: <346436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.38.3 -> 2.38.7
+Date: Sun, 10 Nov 2024 07:53:36 +0000
+Message-ID: <346360.r2425673095@nixpkgs.nixlore.dev>
+In-Reply-To: <346360@nixpkgs.nixlore.dev>
+References: <346360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346436#issuecomment-2466571485
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346360#pullrequestreview-2425673095
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/344022
+Approved.
+
+Confirm that it works with spicetify-nix
+
+Reviewed-by: honnip <honnip@users.noreply.github.com>

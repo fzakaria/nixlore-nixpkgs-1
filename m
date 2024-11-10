@@ -1,40 +1,52 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "km-clay" <km-clay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komikku: 1.60.0 -> 1.62.0
-Date: Sun, 10 Nov 2024 16:57:25 +0000
-Message-ID: <355017.patch.f1d541615000@nixpkgs.nixlore.dev>
-In-Reply-To: <355017@nixpkgs.nixlore.dev>
-References: <355017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyfetch: init at 0.2
+Date: Sun, 10 Nov 2024 16:58:02 +0000
+Message-ID: <354927.rc1835739776@nixpkgs.nixlore.dev>
+In-Reply-To: <354927.rc1835730899@nixpkgs.nixlore.dev>
+References: <354927@nixpkgs.nixlore.dev> <354927.rc1835730899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355017/commits/f1d5416150001f19dbbaaeca7b4abb1199dcd9db
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354927#discussion_r1835739776
+X-GitHub-Login: km-clay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komikku/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ti/tinyfetch/package.nix b/pkgs/by-name/ti/tinyfetch/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "abrik1";
+> +    repo = "tinyfetch";
+> +    rev = "c23c22d8af6cf60f15e18c9859623e2faff03dbc";
+> +    hash = "sha256-nuC7Xtfg7rf6/IDhUKT2JZD9V0Hl/welNAFDJYJKwmA=";
+> +  };
+> +
+> +  buildPhase = ''
 
-diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
-index 084ea2f2e7e4..68b349c3888e 100644
---- a/pkgs/by-name/ko/komikku/package.nix
-+++ b/pkgs/by-name/ko/komikku/package.nix
-@@ -23,7 +23,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.60.0";
-+  version = "1.62.0";
- 
-   format = "other";
- 
-@@ -32,7 +32,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     rev = "v${version}";
--    hash = "sha256-USm/Fo1whu9KItfiwwmfVlDXri0xqhmEyMcryyP9F30=";
-+    hash = "sha256-lU+AyslvuWr0BmhLvfqenOiWpBeC7q3Gtvek/q3o0ok=";
-   };
- 
-   nativeBuildInputs = [
+Wasn't able to get it to build with `sourceRoot = "${src.name}/src";`, was throwing this:
+```
+       error: undefined variable 'src'
+       at /home/pagedmov/Nix/nixpkgs/pkgs/by-name/ti/tinyfetch/package.nix:18:19:
+           17|
+           18|   sourceRoot = "${src.name}/src";
+             |                   ^
+           19|
+```
+
+It builds fine like this, however:
+```
+  buildPhase = ''
+    runHook preBuild
+    $CC src/tinyfetch.c -o tinyfetch
+    runHook postBuild
+  '';
+
+  installPhase = ''
+    runHook preInstall
+    install -Dm755 tinyfetch -t $out/bin
+    runHook postInstall
+  '';
+```
+
+I also changed the revision to use the 0.2 tag rather than the most recent commit.

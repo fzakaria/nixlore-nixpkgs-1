@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc{10,11,12,13,14}: reorder .cfi_startproc with label
-Date: Sun, 10 Nov 2024 14:03:40 +0000
-Message-ID: <354734.merged.1731247420@nixpkgs.nixlore.dev>
-In-Reply-To: <354734@nixpkgs.nixlore.dev>
-References: <354734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waylock: 1.2.1 -> 1.3.0
+Date: Sun, 10 Nov 2024 15:16:45 +0000
+Message-ID: <354685.merged.1731251805@nixpkgs.nixlore.dev>
+In-Reply-To: <354685@nixpkgs.nixlore.dev>
+References: <354685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354734
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354685
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into llvm-19 as 49837b103053240447937662127f78b12167be00.
+Merged into master as f4a76ebd1330033c76821a8ba445504681e4cfd9.

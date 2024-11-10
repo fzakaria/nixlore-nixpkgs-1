@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: set up sandboxing
-Date: Sun, 10 Nov 2024 15:04:37 +0000
-Message-ID: <344925.rc1835717409@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 15:37:30 +0000
+Message-ID: <344925.rc1835724159@nixpkgs.nixlore.dev>
 In-Reply-To: <344925.rc1835714902@nixpkgs.nixlore.dev>
 References: <344925@nixpkgs.nixlore.dev> <344925.rc1835714902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1835717409
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344925#discussion_r1835724159
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            SystemCallArchitectures = "native";
 > +            SystemCallFilter = [
 
-> then we could just bisect through the list of changes?
-
-I guess I would've just turned off more and more flags until it works. But yeah.
-
-@jtojnar never used this extension, but any chance you can share a reproducer?
+Even just calling `ALTER EXTENSION plv8 UPDATE;` was enough to trigger the crash for me. Maybe the example select from https://plv8.github.io/ would work too. Not sure if I will be able to create a test today, maybe sometime during the week.

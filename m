@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "johanneskastl" <johanneskastl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: enable OpenCL by default
-Date: Sun, 10 Nov 2024 07:45:35 +0000
-Message-ID: <354937.r2425670860@nixpkgs.nixlore.dev>
-In-Reply-To: <354937@nixpkgs.nixlore.dev>
-References: <354937@nixpkgs.nixlore.dev>
+Subject: Package request: IMAPdedup
+Date: Sun, 10 Nov 2024 07:53:54 +0000
+Message-ID: <354938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354937#pullrequestreview-2425670860
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354938
+X-GitHub-Login: johanneskastl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+IMAP message de-duplicator
+
+Python package, source available on Github, package also available on [PyPI](https://pypi.org/project/imapdedup/)
+
+**Metadata**
+
+* homepage URL: https://github.com/quentinsf/IMAPdedup
+* source URL: https://github.com/quentinsf/IMAPdedup
+* license: GPL-2.0 license
+* platforms: everywhere Python runs...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/354938

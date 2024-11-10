@@ -1,15 +1,17 @@
-From: "JoeyEamigh" <JoeyEamigh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage2: ensure / is owned by root
-Date: Sat, 09 Nov 2024 23:03:15 +0000
-Message-ID: <320643.c2466491282@nixpkgs.nixlore.dev>
-In-Reply-To: <320643@nixpkgs.nixlore.dev>
-References: <320643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfie: init at 4.2
+Date: Sun, 10 Nov 2024 10:07:26 +0000
+Message-ID: <321007.c2466670794@nixpkgs.nixlore.dev>
+In-Reply-To: <321007@nixpkgs.nixlore.dev>
+References: <321007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320643#issuecomment-2466491282
-X-GitHub-Login: JoeyEamigh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321007#issuecomment-2466670794
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it's helpful, I am also seeing this happen when using [`nixos/lib/make-btrfs-fs.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/lib/make-btrfs-fs.nix) then flashing the image to a partition. It also appears to make `/nix` and `/bin` owned by `1000:100`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4819

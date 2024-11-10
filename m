@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clanlib: 4.1.0 -> 4.2.0; methane: 2.0.1 -> 2.1.0
-Date: Sun, 10 Nov 2024 09:33:06 +0000
-Message-ID: <354481.c2466659532@nixpkgs.nixlore.dev>
-In-Reply-To: <354481@nixpkgs.nixlore.dev>
-References: <354481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
+Date: Sun, 10 Nov 2024 09:38:04 +0000
+Message-ID: <354408.r2425704008@nixpkgs.nixlore.dev>
+In-Reply-To: <354408@nixpkgs.nixlore.dev>
+References: <354408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481#issuecomment-2466659532
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408#pullrequestreview-2425704008
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build clanlib methane
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

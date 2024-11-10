@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
-Date: Sun, 10 Nov 2024 10:05:51 +0000
-Message-ID: <351933.c2466670240@nixpkgs.nixlore.dev>
-In-Reply-To: <351933@nixpkgs.nixlore.dev>
-References: <351933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: 2023-final -> 2024.20241027
+Date: Sun, 10 Nov 2024 10:32:34 +0000
+Message-ID: <351790.rc1835651626@nixpkgs.nixlore.dev>
+In-Reply-To: <351790.rc1835433118@nixpkgs.nixlore.dev>
+References: <351790@nixpkgs.nixlore.dev> <351790.rc1835433118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#issuecomment-2466670240
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351790#discussion_r1835651626
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4819
+Right, done: #354963

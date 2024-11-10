@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlohmann_json: patch tests to compile on clang-19
-Date: Sun, 10 Nov 2024 10:28:24 +0000
-Message-ID: <354913.r2425714475@nixpkgs.nixlore.dev>
-In-Reply-To: <354913@nixpkgs.nixlore.dev>
-References: <354913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos-lsp: 0.1.27 -> 0.1.30
+Date: Sun, 10 Nov 2024 10:29:11 +0000
+Message-ID: <354872.merged.1731234551@nixpkgs.nixlore.dev>
+In-Reply-To: <354872@nixpkgs.nixlore.dev>
+References: <354872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354913#pullrequestreview-2425714475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354872
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 1531e7712628b0b655aa585ae878c7e7de83e3e1.

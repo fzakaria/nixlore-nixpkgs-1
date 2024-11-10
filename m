@@ -1,23 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] composefs: 1.0.6 -> 1.0.7
-Date: Sun, 10 Nov 2024 14:29:27 +0000
-Message-ID: <352913.rc1835709733@nixpkgs.nixlore.dev>
-In-Reply-To: <352913.rc1835705032@nixpkgs.nixlore.dev>
-References: <352913@nixpkgs.nixlore.dev> <352913.rc1835705032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] postgresql: improve passthru.tests
+Date: Sun, 10 Nov 2024 14:33:51 +0000
+Message-ID: <352966.r2425776338@nixpkgs.nixlore.dev>
+In-Reply-To: <352966@nixpkgs.nixlore.dev>
+References: <352966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352913#discussion_r1835709733
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352966#pullrequestreview-2425776338
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
-> @@ -74,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
->      description = "File system for mounting container images";
->      homepage = "https://github.com/containers/composefs";
->      changelog = "https://github.com/containers/composefs/releases/tag/v${finalAttrs.version}";
-> -    license = with lib.licenses; [ gpl3Plus lgpl21Plus ];
-> +    license = with lib.licenses; [ gpl2Only asl20 ];
+Approved.
 
-ok. it's not simple :)
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: guix service fails using immutable etc
-Date: Thu, 07 Nov 2024 20:04:00 +0000
-Message-ID: <308040.closed.1731009840@nixpkgs.nixlore.dev>
-In-Reply-To: <308040@nixpkgs.nixlore.dev>
-References: <308040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.6a -> 1.0.7a
+Date: Sun, 10 Nov 2024 03:51:53 +0000
+Message-ID: <307984.c2466571228@nixpkgs.nixlore.dev>
+In-Reply-To: <307984@nixpkgs.nixlore.dev>
+References: <307984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308040
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307984#issuecomment-2466571228
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Obsolete by https://github.com/NixOS/nixpkgs/pull/350053?

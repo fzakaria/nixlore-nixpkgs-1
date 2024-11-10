@@ -1,25 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Sun, 10 Nov 2024 21:16:50 +0000
-Message-ID: <355032.c2466921073@nixpkgs.nixlore.dev>
-In-Reply-To: <355032@nixpkgs.nixlore.dev>
-References: <355032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-18 -> GE-Proton9-20
+Date: Sun, 10 Nov 2024 21:18:06 +0000
+Message-ID: <354849.r2425854226@nixpkgs.nixlore.dev>
+In-Reply-To: <354849@nixpkgs.nixlore.dev>
+References: <354849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#issuecomment-2466921073
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354849#pullrequestreview-2425854226
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Add these to the darwin patch
-> 
-> ```shell
->       substituteInPlace compile/ninja/macos.ninja \
->         --replace-fail "ditto" "rsync -a"
-> 
->       substituteInPlace scripts/writer.lua \
->         --replace-fail "ditto" "rsync -a"
-> ```
+Approved.
 
-This part is what will fix the ditto error
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

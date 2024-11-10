@@ -1,47 +1,62 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.file_cmds: add libmd for install
-Date: Sun, 10 Nov 2024 02:41:39 +0000
-Message-ID: <354897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.file_cmds: add libmd for install
+Date: Sun, 10 Nov 2024 02:41:40 +0000
+Message-ID: <354897.patch.c2a753e19837@nixpkgs.nixlore.dev>
+In-Reply-To: <354897@nixpkgs.nixlore.dev>
+References: <354897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354897/commits/c2a753e198376b8058628e26ec00ff2dd099bf78
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clang-19 defines `TARGET_OS_OSX` which results in the install build require various digests. Using libmd fixes the build.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+clang-19 defines `TARGET_OS_OSX` which results in the install build
+require various digests. Using libmd fixes the build.
 ---
+ .../darwin/apple-source-releases/file_cmds/meson.build.in      | 3 ++-
+ .../darwin/apple-source-releases/file_cmds/package.nix         | 2 ++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354897
-base-commit: 5af8a328ff0a1b14089ef00df6b7a29f4d13095d
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in
+index 7fc7ed7d901f..638742f978c2 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in
++++ b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/meson.build.in
+@@ -15,6 +15,7 @@ core_foundation = dependency('appleframeworks', modules : 'CoreFoundation')
+ 
+ bzip2 = dependency('bzip2')
+ xz = dependency('liblzma')
++libmd = dependency('libmd')
+ libxo = dependency('libxo')
+ zlib = dependency('zlib')
+ 
+@@ -173,7 +174,7 @@ install_symlink(
+ 
+ executable(
+     'install-bin', # Meson reserves the name “install”, so use a different name and rename in install phase.
+-    dependencies : [ copyfile ],
++    dependencies : [ copyfile, libmd ],
+     install : true,
+     sources: [
+         'install/xinstall.c',
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix
+index 93b578b1c008..584d2a312a60 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/package.nix
+@@ -4,6 +4,7 @@
+   bzip2,
+   copyfile,
+   less,
++  libmd,
+   libutil,
+   libxo,
+   mkAppleDerivation,
+@@ -104,6 +105,7 @@ mkAppleDerivation {
+   buildInputs = [
+     bzip2
+     copyfile
++    libmd
+     libutil
+     libxo
+     removefile

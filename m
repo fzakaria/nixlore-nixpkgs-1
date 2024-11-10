@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-tactical: init at unstable-2022-02-15
-Date: Sun, 10 Nov 2024 17:13:54 +0000
-Message-ID: <349179.r2425809911@nixpkgs.nixlore.dev>
-In-Reply-To: <349179@nixpkgs.nixlore.dev>
-References: <349179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoenv: init at 0-unstable-2024-10-16
+Date: Sun, 10 Nov 2024 22:41:22 +0000
+Message-ID: <349058.r2425877019@nixpkgs.nixlore.dev>
+In-Reply-To: <349058@nixpkgs.nixlore.dev>
+References: <349058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349179#pullrequestreview-2425809911
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349058#pullrequestreview-2425877019
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Reviewed-by: husjon <husjon@users.noreply.github.com>

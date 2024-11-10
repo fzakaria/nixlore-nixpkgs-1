@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lprobe: 0.1.3 -> 0.1.4
-Date: Sun, 10 Nov 2024 15:34:44 +0000
-Message-ID: <355003.c2466779859@nixpkgs.nixlore.dev>
-In-Reply-To: <355003@nixpkgs.nixlore.dev>
-References: <355003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
+Date: Sun, 10 Nov 2024 15:36:30 +0000
+Message-ID: <354955.c2466780523@nixpkgs.nixlore.dev>
+In-Reply-To: <354955@nixpkgs.nixlore.dev>
+References: <354955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355003#issuecomment-2466779859
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#issuecomment-2466780523
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+Looks like formatting got broken

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sieve: init at 0.6.1-unstable-2025-01-06
-Date: Sat, 09 Nov 2024 17:31:00 +0000
-Message-ID: <331070.c2466306788@nixpkgs.nixlore.dev>
-In-Reply-To: <331070@nixpkgs.nixlore.dev>
-References: <331070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Sun, 10 Nov 2024 05:02:16 +0000
+Message-ID: <331491.c2466588053@nixpkgs.nixlore.dev>
+In-Reply-To: <331491@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331070#issuecomment-2466306788
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2466588053
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2099
+Duplicate of https://github.com/NixOS/nixpkgs/pull/315483?

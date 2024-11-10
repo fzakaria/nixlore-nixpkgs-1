@@ -1,27 +1,17 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinyfetch: init at 0.2
-Date: Sun, 10 Nov 2024 09:05:09 +0000
-Message-ID: <354927.rc1835628261@nixpkgs.nixlore.dev>
-In-Reply-To: <354927.patch.cbab3526ee38@nixpkgs.nixlore.dev>
-References: <354927@nixpkgs.nixlore.dev> <354927.patch.cbab3526ee38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 10 Nov 2024 09:07:11 +0000
+Message-ID: <354936.c2466650052@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354927#discussion_r1835628261
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466650052
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinyfetch/package.nix b/pkgs/by-name/ti/tinyfetch/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ gcc ];
-> +
-> +  buildPhase = ''
-> +    cd $src/src
-> +    mkdir -p $out/bin
-> +    gcc tinyfetch.c -o $out/bin/tinyfetch
+I have now explicitly enabled all the features @nyanmisaka listed, even if they're already enabled in our regular ffmpeg.
 
-Won't that build without any optimization (which generates awful code)? Shouldn't you add `-O2` here?
+Is there an authoritative source for these flags that is version controlled somewhere so that we can track additions?

@@ -1,28 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Sun, 10 Nov 2024 20:31:20 +0000
-Message-ID: <355032.rc1835775999@nixpkgs.nixlore.dev>
-In-Reply-To: <355032.patch.da2a5d47fd00@nixpkgs.nixlore.dev>
-References: <355032@nixpkgs.nixlore.dev> <355032.patch.da2a5d47fd00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.lwgeom: fixed build on darwin
+Date: Sun, 10 Nov 2024 20:31:35 +0000
+Message-ID: <354979.c2466907538@nixpkgs.nixlore.dev>
+In-Reply-To: <354979@nixpkgs.nixlore.dev>
+References: <354979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#discussion_r1835775999
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354979#issuecomment-2466907538
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-> @@ -4,9 +4,8 @@
->    fetchFromGitHub,
->    ninja,
->    makeWrapper,
-> -  CoreFoundation,
-> -  Foundation,
-> -  ditto,
-> +  darwin,
-
-```suggestion
-  apple-sdk_11,
-  (darwinMinVersionHook "10.15")
-```
+@ofborg build rPackages.lwgeom

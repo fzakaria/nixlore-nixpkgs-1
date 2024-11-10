@@ -1,17 +1,17 @@
-From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoria: unpin from gcc-9
-Date: Sun, 10 Nov 2024 10:39:27 +0000
-Message-ID: <351467.r2425716373@nixpkgs.nixlore.dev>
-In-Reply-To: <351467@nixpkgs.nixlore.dev>
-References: <351467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvise: use current llvm-18, not pinned llvm-14
+Date: Sun, 10 Nov 2024 11:51:00 +0000
+Message-ID: <351224.r2425741125@nixpkgs.nixlore.dev>
+In-Reply-To: <351224@nixpkgs.nixlore.dev>
+References: <351224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467#pullrequestreview-2425716373
-X-GitHub-Login: kenranunderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351224#pullrequestreview-2425741125
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kenranunderscore <kenranunderscore@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

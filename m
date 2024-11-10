@@ -1,31 +1,17 @@
-From: "Honnip" <me@honnip.page>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: remove white background from icons
-Date: Sun, 10 Nov 2024 08:46:07 +0000
-Message-ID: <354945.patch.01ddc69668f5@nixpkgs.nixlore.dev>
-In-Reply-To: <354945@nixpkgs.nixlore.dev>
-References: <354945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 10 Nov 2024 08:47:34 +0000
+Message-ID: <354936.c2466644171@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354945/commits/01ddc69668f55020a52a0b4c4aa4708ad399b5aa
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466644171
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obsidian/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm currently looking into which of these we can enable in regular ffmpeg without too much of an increase in closure size. But some of the things are surprisingly heavy such as `openmpt` which adds ~60MiB.
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index 03413d8eb5d6..aebb166a4689 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -61,7 +61,7 @@ let
-         -t $out/share/applications/
-       for size in 16 24 32 48 64 128 256 512; do
-         mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
--        magick ${icon} -background none -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
-+        magick -background none ${icon} -resize "$size"x"$size" $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
-       done
-       runHook postInstall
-     '';
+I'll definitely enable all of these for jellyfin-ffmpeg.

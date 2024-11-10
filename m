@@ -1,29 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
-Date: Sun, 10 Nov 2024 22:15:24 +0000
-Message-ID: <354955.rc1835795725@nixpkgs.nixlore.dev>
-In-Reply-To: <354955.patch.4841b84ef369@nixpkgs.nixlore.dev>
-References: <354955@nixpkgs.nixlore.dev> <354955.patch.4841b84ef369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlivePackages.xetex: force XeTeX to use fontconfig on Darwin
+Date: Sun, 10 Nov 2024 22:17:11 +0000
+Message-ID: <354963.c2466957897@nixpkgs.nixlore.dev>
+In-Reply-To: <354963@nixpkgs.nixlore.dev>
+References: <354963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#discussion_r1835795725
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354963#issuecomment-2466957897
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
-> @@ -5,53 +5,62 @@
-> [...]
-> +  username = "dooit-org";
-> +  repo = "dooit";
-> +  ver = "3.0.2";
->  in
->  python3.pkgs.buildPythonApplication rec {
->    pname = "dooit";
-> -  version = "2.2.0";
-> +  version = ver;
+> Seems acceptable as a workaround, though I wonder if there’s a macOS‐native way we could point it at the fonts instead?
 
-```suggestion
-  version = "3.0.2";
-```
+Probably, there isn't one. We might have better chance convincing xetex project to support doing double lookups.

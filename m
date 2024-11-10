@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerlab: 0.58.0 -> 0.59.0
-Date: Sun, 10 Nov 2024 14:01:36 +0000
-Message-ID: <353113.merged.1731247296@nixpkgs.nixlore.dev>
-In-Reply-To: <353113@nixpkgs.nixlore.dev>
-References: <353113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-rpi, raspberrypifw: 6.6.31-stable_20240529 -> 6.6.51-stable_20241008
+Date: Sun, 10 Nov 2024 14:18:12 +0000
+Message-ID: <353509.c2466754212@nixpkgs.nixlore.dev>
+In-Reply-To: <353509@nixpkgs.nixlore.dev>
+References: <353509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353113
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353509#issuecomment-2466754212
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43544b40573535a86651253a2a4a6edaa8ad1e26.
+Does anyone else want to have a look at this? If there are no objections I will merge this soon

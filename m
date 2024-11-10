@@ -1,15 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocsigen-toolkit: 3.3.4 -> 4.1.0
-Date: Sun, 10 Nov 2024 10:22:26 +0000
-Message-ID: <348379.c2466675491@nixpkgs.nixlore.dev>
-In-Reply-To: <348379@nixpkgs.nixlore.dev>
-References: <348379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scarab: Apply scaling factor in Wayland
+Date: Sun, 10 Nov 2024 20:41:31 +0000
+Message-ID: <348427.r2425846767@nixpkgs.nixlore.dev>
+In-Reply-To: <348427@nixpkgs.nixlore.dev>
+References: <348427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348379#issuecomment-2466675491
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348427#pullrequestreview-2425846767
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 348379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

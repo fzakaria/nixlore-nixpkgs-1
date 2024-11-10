@@ -1,17 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roboto-flex: init at 3.200
-Date: Sun, 10 Nov 2024 12:29:51 +0000
-Message-ID: <353851.c2466716348@nixpkgs.nixlore.dev>
-In-Reply-To: <353851@nixpkgs.nixlore.dev>
-References: <353851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fusion: init at 0.8.9
+Date: Sun, 10 Nov 2024 12:40:00 +0000
+Message-ID: <353616.c2466719669@nixpkgs.nixlore.dev>
+In-Reply-To: <353616@nixpkgs.nixlore.dev>
+References: <353616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353851#issuecomment-2466716348
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353616#issuecomment-2466719669
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As there are other packages in nixpkgs that uses `roboto`, and the font family name has changed from `Roboto` to `Roboto Flex`, maybe it is better to not remove the `roboto` package for now, and just add `roboto-flex`.
+## `nixpkgs-review` result
 
-Then let the maintainers of the packages depending on `roboto` to find out how to migrate their packages to `roboto-flex`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353616`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- fusion

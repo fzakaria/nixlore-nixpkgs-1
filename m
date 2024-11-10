@@ -1,49 +1,81 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxqt: refactor to work with x11 and wayland sessions
-Date: Sun, 10 Nov 2024 00:16:17 +0000
-Message-ID: <354883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lxqt: refactor to take wayland into account
+Date: Sun, 10 Nov 2024 00:16:18 +0000
+Message-ID: <354883.patch.cd7b08e2a3fb@nixpkgs.nixlore.dev>
+In-Reply-To: <354883@nixpkgs.nixlore.dev>
+References: <354883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354883/commits/cd7b08e2a3fba10ef2c9f89c9a248502d167d6f3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes in LXQt to run on x11 or wayland.
-
-Since version [2.1.0](https://lxqt-project.org/release/2024/11/05/release-lxqt-2-1-0/) LXQt has [experimental support for wayland sessions](https://github.com/lxqt/lxqt/wiki/ConfigWaylandSettings).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/lxqt/default.nix | 27 ++++++++-------------------
+ 1 file changed, 8 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354883
-base-commit: 6ac4d1c86da00efe59d62c5db4ede99c74f13a3c
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index dc280a51d4c6..ac2e5b677ab6 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -94,11 +94,10 @@ let
+ 
+       preRequisitePackages = [
+         kdePackages.kwindowsystem # provides some QT plugins needed by lxqt-panel
+-        kdePackages.libkscreen # provides plugins for screen management software
+-        pkgs.libfm
+-        pkgs.libfm-extra
+-        pkgs.menu-cache
+-        pkgs.openbox # default window manager
++        ###!kdePackages.libkscreen # provides plugins for screen management software
++        pkgs.libfm # has bin/libfm-pref-apps and bin/lxshortcut
++        ###!pkgs.libfm-extra # has only include and lib
++        pkgs.menu-cache # has libexec/menu-cache
+         kdePackages.qtsvg # provides QT plugins for svg icons
+       ];
+ 
+@@ -115,7 +114,7 @@ let
+         lxqt-about
+         lxqt-admin
+         lxqt-config
+-        lxqt-globalkeys
++        lxqt-globalkeys # x11 only
+         lxqt-menu-data
+         lxqt-notificationd
+         lxqt-openssh-askpass
+@@ -125,7 +124,7 @@ let
+         lxqt-session
+         lxqt-sudo
+         lxqt-themes
+-        lxqt-wayland-session
++        lxqt-wayland-session # wayland only
+         pavucontrol-qt
+ 
+         ### CORE 2
+@@ -136,22 +135,12 @@ let
+ 
+       optionalPackages = [
+         ### LXQt project
+-        qterminal
+-        obconf-qt
+         lximage-qt
+         lxqt-archiver
+-
+-        ### QtDesktop project
+         qps
+-        screengrab
+-
+-        ### Default icon theme
+-        kdePackages.breeze-icons
+-
+-        ### Screen saver
+-        pkgs.xscreensaver
++        qterminal
++        screengrab # x11 only
+       ];
+-
+     };
+ in
+ makeScope kdePackages.newScope packages

@@ -1,33 +1,40 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ffmpeg-headless: enable xml2
-Date: Sun, 10 Nov 2024 09:34:11 +0000
-Message-ID: <354952.patch.610b0fd19959@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] ffmpeg-headless: enable openmpt
+Date: Sun, 10 Nov 2024 09:34:12 +0000
+Message-ID: <354952.patch.2fa42d7b13c4@nixpkgs.nixlore.dev>
 In-Reply-To: <354952@nixpkgs.nixlore.dev>
 References: <354952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354952/commits/610b0fd1995945d6309feb36ee40912403766887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354952/commits/2fa42d7b13c4b9c39aa19a5680b1ca81faed99a2
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/nix/store/4gmnzizak5ca1skhf9r9m2m0jcbik8ap-ffmpeg-headless-7.1-bin	 236116824
 /nix/store/nqardac1g5h774bprz145fsl4qm2p92l-ffmpeg-headless-7.1-bin	 236173272
+/nix/store/a9a7n7w0dhcjay5vi41xy685m6md1hkw-ffmpeg-headless-7.1-bin	 294694384
+
+This may look like quite an increase but if you combine it with a noteworthy package such as pipewire, the increase is only ~5MiB:
+
+/nix/store/cs43xb7x8bqy0igaip0vrsgjij5aafc9-foo	 657507664
+/nix/store/xcgc1k9mn8f9fqns9832dnnlhnxm6dka-foo	 661376384
+
+With actual closures, I believe this would be even less.
 ---
  pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index a967da3db459..da9689cdeb29 100644
+index da9689cdeb29..855b3a5fe1f7 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -140,7 +140,7 @@
- , withXevd ? withFullDeps && lib.versionAtLeast version "7.1" && !xevd.meta.broken # MPEG-5 EVC decoding
- , withXeve ? withFullDeps && lib.versionAtLeast version "7.1" && !xeve.meta.broken # MPEG-5 EVC encoding
- , withXlib ? withFullDeps # Xlib support
--, withXml2 ? withFullDeps # libxml2 support, for IMF and DASH demuxers
-+, withXml2 ? withHeadlessDeps # libxml2 support, for IMF and DASH demuxers
- , withXvid ? withHeadlessDeps && withGPL # Xvid encoder, native encoder exists
- , withZimg ? withHeadlessDeps
- , withZlib ? withHeadlessDeps
+@@ -93,7 +93,7 @@
+ , withOpengl ? withFullDeps && !stdenv.hostPlatform.isDarwin # OpenGL rendering
+ , withOpenh264 ? withFullDeps # H.264/AVC encoder
+ , withOpenjpeg ? withHeadlessDeps # JPEG 2000 de/encoder
+-, withOpenmpt ? withFullDeps # Tracked music files decoder
++, withOpenmpt ? withHeadlessDeps # Tracked music files decoder
+ , withOpus ? withHeadlessDeps # Opus de/encoder
+ , withPlacebo ? withFullDeps && !stdenv.hostPlatform.isDarwin # libplacebo video processing library
+ , withPulse ? withSmallDeps && stdenv.hostPlatform.isLinux # Pulseaudio input support

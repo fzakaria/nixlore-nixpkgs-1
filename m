@@ -1,23 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
-Date: Sat, 09 Nov 2024 15:40:41 +0000
-Message-ID: <344216.c2466261708@nixpkgs.nixlore.dev>
-In-Reply-To: <344216@nixpkgs.nixlore.dev>
-References: <344216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc13: apply default errors from gcc14
+Date: Sun, 10 Nov 2024 04:48:36 +0000
+Message-ID: <344239.c2466583921@nixpkgs.nixlore.dev>
+In-Reply-To: <344239@nixpkgs.nixlore.dev>
+References: <344239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2466261708
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344239#issuecomment-2466583921
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @infinisil I just found why omitting `functor.wrapped` breaks the manual:
- 
-  https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/mail/public-inbox.nix#L10
-  
-  Seems like this line was added in https://github.com/NixOS/nixpkgs/pull/104457
-  And unfortunately depends on the internal structure of the attrsOf type. 
-  
-  I made this PR to fix the problem:
-  https://github.com/NixOS/nixpkgs/pull/354800
+I’m ready to merge this when you are.

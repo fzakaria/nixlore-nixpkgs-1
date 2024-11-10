@@ -1,47 +1,20 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] neovide: unbreak on x86_64-darwin by using 11.3 SDK
-Date: Sun, 10 Nov 2024 04:24:07 +0000
-Message-ID: <354914.patch.4e6fffab8090@nixpkgs.nixlore.dev>
-In-Reply-To: <354914@nixpkgs.nixlore.dev>
-References: <354914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-11-08
+Date: Sun, 10 Nov 2024 04:24:52 +0000
+Message-ID: <354915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354914/commits/4e6fffab80904902cb57928228738c5e96a2e215
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354915
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neovide/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #354617.
 
-diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
-index 15c1d4ca7dbe..d23f77669caa 100644
---- a/pkgs/by-name/ne/neovide/package.nix
-+++ b/pkgs/by-name/ne/neovide/package.nix
-@@ -12,6 +12,7 @@
- , pkg-config
- , python3
- , removeReferencesTo
-+, apple-sdk_11
- , cctools
- , SDL2
- , fontconfig
-@@ -74,7 +75,7 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
-     SDL2
-     fontconfig
-     rustPlatform.bindgenHook
--  ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
- 
-   postFixup = let
-     libPath = lib.makeLibraryPath ([
-@@ -116,6 +117,6 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
-     changelog = "https://github.com/neovide/neovide/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ ck3d ];
--    platforms = platforms.linux ++ [ "aarch64-darwin" ];
-+    platforms = platforms.unix;
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/354915
+base-commit: 0b88841b5eb61720be435a9e40f69bd853fa232c

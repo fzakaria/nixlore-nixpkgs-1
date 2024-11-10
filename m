@@ -1,15 +1,31 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubelogin-oidc: 1.30.1 -> 1.31.0
-Date: Sun, 10 Nov 2024 02:37:05 +0000
-Message-ID: <353577.merged.1731206225@nixpkgs.nixlore.dev>
-In-Reply-To: <353577@nixpkgs.nixlore.dev>
-References: <353577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] testkube: init at 2.1.56
+Date: Sun, 10 Nov 2024 02:38:03 +0000
+Message-ID: <353751.rc1835564192@nixpkgs.nixlore.dev>
+In-Reply-To: <353751.patch.feb8a2753c1f@nixpkgs.nixlore.dev>
+References: <353751@nixpkgs.nixlore.dev> <353751.patch.feb8a2753c1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353577
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353751#discussion_r1835564192
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8df19efae58d8ee8ac6908f9f9d91ce5c948e026.
+> diff --git a/pkgs/by-name/te/testkube/package.nix b/pkgs/by-name/te/testkube/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ldflags = [
+> +    "-X main.version=${version}"
+> +    "-X main.builtBy=nixpkgs"
+> +    "-X main.commit=v${version}"
+> +    "-X main.date=1970-01-01-00:00:01"
+> +  ];
+> +
+> +  doCheck = false;
+
+elaborate why you disabled the test in comment, for example (just imaginary)
+
+```suggestion
+  doCheck = false; # Require binding to kubernets service port
+```

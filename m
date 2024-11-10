@@ -1,15 +1,26 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghstack: init at 0.9.3
-Date: Sun, 10 Nov 2024 05:13:27 +0000
-Message-ID: <341572.c2466590361@nixpkgs.nixlore.dev>
-In-Reply-To: <341572@nixpkgs.nixlore.dev>
-References: <341572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pcsc-safenet: 10.8.28 -> 10.8.1050
+Date: Sun, 10 Nov 2024 13:16:24 +0000
+Message-ID: <341808.c2466732322@nixpkgs.nixlore.dev>
+In-Reply-To: <341808@nixpkgs.nixlore.dev>
+References: <341808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341572#issuecomment-2466590361
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341808#issuecomment-2466732322
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsolete by https://github.com/NixOS/nixpkgs/pull/354100
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 341808`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pcsc-safenet

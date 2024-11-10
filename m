@@ -1,32 +1,23 @@
-From: "yadokani389" <155296849+yadokani389@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/li/libskk/package.nix
-Date: Sun, 10 Nov 2024 15:25:11 +0000
-Message-ID: <355005.patch.383cc6d6234f@nixpkgs.nixlore.dev>
-In-Reply-To: <355005@nixpkgs.nixlore.dev>
-References: <355005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages: don't depend on setup hooks' bash eval (part with fewer rebuilds)
+Date: Sun, 10 Nov 2024 15:27:06 +0000
+Message-ID: <354811.c2466777135@nixpkgs.nixlore.dev>
+In-Reply-To: <354811@nixpkgs.nixlore.dev>
+References: <354811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355005/commits/383cc6d6234f7bd451cf95104155f6bfae9282e6
-X-GitHub-Login: yadokani389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354811#issuecomment-2466777135
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- pkgs/by-name/li/libskk/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hm, can't reproduce it on aarch64-darwin, x86_64-darwin or x86_64-linux. `pkgsCross.aarch64-multiplatform.conan` builds for me - no surprise, because the tests are not run, I think. Don't have a aarch64-linux box available.
 
-diff --git a/pkgs/by-name/li/libskk/package.nix b/pkgs/by-name/li/libskk/package.nix
-index c6b806faaede..219a71447e08 100644
---- a/pkgs/by-name/li/libskk/package.nix
-+++ b/pkgs/by-name/li/libskk/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     # https://github.com/ueno/libskk/pull/90
-     (fetchpatch {
-       url = "https://github.com/ueno/libskk/commit/2382ebedc8dca88e745d223ad7badb8b73bbb0de.diff";
--      sha256 = "sha256-e1bKVteNjqmr40XI82Qar63LXPWYIfnUVlo5zQSkPNw=";
-+      hash = "sha256-e1bKVteNjqmr40XI82Qar63LXPWYIfnUVlo5zQSkPNw=";
-     })
-   ];
- 
+> `github:NixOS/nixpkgs#legacyPackages.aarch64-linux.conan` already builds on `master`, and the build seems to be inside the binary cache. It is a new failure.
+
+Could you try to rebuild this with `--check`? Just to confirm that the test is not flaky somehow.
+
+Alternatively, could you try to apply *just* the change to conan's file on master - to make sure we're looking at the right change here and it's not a different change in another file that causes this?
+
+If the removal of `-n` really causes that... that would be odd.

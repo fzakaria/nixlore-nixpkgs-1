@@ -1,17 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
-Date: Sun, 10 Nov 2024 08:22:33 +0000
-Message-ID: <354936.c2466637197@nixpkgs.nixlore.dev>
-In-Reply-To: <354936@nixpkgs.nixlore.dev>
-References: <354936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-moegirl: init at 20250609
+Date: Sun, 10 Nov 2024 08:22:39 +0000
+Message-ID: <354930.rc1835620116@nixpkgs.nixlore.dev>
+In-Reply-To: <354930.patch.371aac4241b7@nixpkgs.nixlore.dev>
+References: <354930@nixpkgs.nixlore.dev> <354930.patch.371aac4241b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466637197
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354930#discussion_r1835620116
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanmisaka thanks a bunch! I will add the ones not already in our headless ffmpeg to the jellyfin variant.
+> diff --git a/pkgs/by-name/ri/rime-moegirl/package.nix b/pkgs/by-name/ri/rime-moegirl/package.nix
+> @@ -0,0 +1,30 @@
+> +{
+> +  fetchurl,
+> +  stdenvNoCC,
+> +  lib,
+> +}:
+> +stdenvNoCC.mkDerivation rec {
 
-I'm a bit confused by `chromaprint`, `libxml`, `libzvbi` and `libshaderc`, what are those used for?
+```suggestion
+stdenvNoCC.mkDerivation {
+```

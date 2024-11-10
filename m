@@ -1,63 +1,51 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] doc/javascript: document yarn-berry for fetchYarnDeps
-Date: Sun, 10 Nov 2024 19:53:16 +0000
-Message-ID: <355053.patch.bad8ab6fffd0@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/acme: fix account creation service ordering
+Date: Sun, 10 Nov 2024 19:53:32 +0000
+Message-ID: <355054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053/commits/bad8ab6fffd0b7e519f23dbb04b9200b337602f0
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355054
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- doc/languages-frameworks/javascript.section.md | 18 ++++++++++++++++++
- doc/redirects.json                             |  3 +++
- 2 files changed, 21 insertions(+)
+If the chosen leader was an HTTP service, then the web server would be both before and after the server.
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 9acfd4181108..57eac2583d28 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -594,6 +594,24 @@ To install the package `yarnInstallHook` uses both `npm` and `yarn` to cleanup p
- 
- - `yarnKeepDevDeps`: Disables the removal of devDependencies from `node_modules` before installation.
- 
-+#### Use with `yarn-berry` and newer lockfiles {#javascript-yarnberry}
-+
-+The above works well with `yarn` version 1. However, `yarn-berry` introduced a new version of lockfiles, which will not work with classic `yarn`. To still be able to use `fetchYarnDeps` with `yarn-berry`, you will need to specify the `yarnVersion` like so:
-+
-+```nix
-+yarnOfflineCache = fetchYarnDeps {
-+  yarnLock = finalAttrs.src + "/yarn.lock";
-+  yarnVersion = 3;
-+  hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
-+};
-+```
-+
-+`yarnVersion = 3` is for `yarn-berry_3` lockfiles and `yarnVersion = 4` will use `yarn-berry_4` to generate `node_modules`.
-+
-+The hook to be used with `yarn-berry` is called `yarnBerry3ConfigHook` for version 3 lockfiles and `yarnBerry4ConfigHook` for version 4 lockfiles.
-+
-+There is currently neither a `yarnBuildHook` nor a `yarnInstallHook` for `yarn-berry`, so you will need to implement the buildPhase and/or installPhase yourself. You cannot mix a `yarn-berry` cache with the v1 `yarnBuildHook` or `yarnInstallHook`, since the version of `yarn` as well as the lockfiles differ.
-+
- ### yarn2nix {#javascript-yarn2nix}
- 
- WARNING: The `yarn2nix` functions have been deprecated in favor of the new `yarnConfigHook`, `yarnBuildHook` and `yarnInstallHook`. Documentation for them still appears here for the sake of the packages that still use them. See also a tracking issue [#324246](https://github.com/NixOS/nixpkgs/issues/324246).
-diff --git a/doc/redirects.json b/doc/redirects.json
-index c43fcc152c13..e7b7820533bd 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -3034,6 +3034,9 @@
-   "javascript-yarninstallhook": [
-     "index.html#javascript-yarninstallhook"
-   ],
-+  "javascript-yarnberry": [
-+    "index.html#javascript-yarnberry"
-+  ],
-   "javascript-yarn2nix": [
-     "index.html#javascript-yarn2nix"
-   ],
+See https://github.com/NixOS/nixpkgs/pull/336412#issuecomment-2466378692
+
+Opening a PR as is based on @m1cr0man's [comment](https://github.com/NixOS/nixpkgs/commit/2f52ab637ca79d562075af2cc0f9729df40696d5#commitcomment-148921112).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355054
+base-commit: ae725bafb39b7e96c39e9769f32600d0081e1361

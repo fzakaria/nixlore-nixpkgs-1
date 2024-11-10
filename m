@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simple-scan: FileChooser dialog causes crash when saving
-Date: Tue, 05 Nov 2024 23:00:37 +0000
-Message-ID: <271991.closed.1730847637@nixpkgs.nixlore.dev>
-In-Reply-To: <271991@nixpkgs.nixlore.dev>
-References: <271991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleek: init at 2.0.2
+Date: Sun, 10 Nov 2024 04:52:56 +0000
+Message-ID: <271676.c2466584886@nixpkgs.nixlore.dev>
+In-Reply-To: <271676@nixpkgs.nixlore.dev>
+References: <271676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271991
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271676#issuecomment-2466584886
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Obsolete by https://github.com/NixOS/nixpkgs/pull/347525

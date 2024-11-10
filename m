@@ -1,27 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
-Date: Fri, 08 Nov 2024 02:58:03 +0000
-Message-ID: <272838.rc1833634256@nixpkgs.nixlore.dev>
-In-Reply-To: <272838.rc1832628249@nixpkgs.nixlore.dev>
-References: <272838@nixpkgs.nixlore.dev> <272838.rc1832628249@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 19:53:38 +0000
+Message-ID: <272838.c2466876162@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#discussion_r1833634256
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-2466876162
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -64,14 +75,15 @@
-> [...]
->    # that in nix as well. It would make some things easier and less confusing, but
->    # it would also make the default tensorflow package unfree. See
->    # https://groups.google.com/a/tensorflow.org/forum/#!topic/developers/iRCt5m4qUz0
->    config,
->    cudaSupport ? config.cudaSupport,
->    cudaPackages,
-> -  cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities,
-> +  cudaCapabilities ? lib.optionals (config.cudaSupport) cudaPackages.cudaFlags.cudaCapabilities,
+> aarch64-linux hash
+> 
+> ```
+> $ nix-build --system aarch64-linux -A python312Packages.tensorflowWithCuda
+> ...
+> error: hash mismatch in fixed-output derivation '/nix/store/dkh4r650lvmkwgc1vgbnn61gdwpiif0k-tensorflow-gpu-2.14.0-deps.tar.gz.drv':
+>                 specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+>                    got:    sha256-9Al7JH93Q7D0xN5sjtk5VvZH+ge13nnMJOC8Py5f96g=
+> ```
 
-also curious why this change is necessary
+Thanks, added.

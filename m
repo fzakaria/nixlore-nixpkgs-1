@@ -1,27 +1,16 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alcom: init at 1.8.1
-Date: Sun, 10 Nov 2024 14:14:51 +0000
-Message-ID: <348118.rc1835705878@nixpkgs.nixlore.dev>
-In-Reply-To: <348118.rc1835705297@nixpkgs.nixlore.dev>
-References: <348118@nixpkgs.nixlore.dev> <348118.rc1835705297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.pkgs.home-assistant-chip-*: build from source
+Date: Sun, 10 Nov 2024 19:39:26 +0000
+Message-ID: <348149.c2466865684@nixpkgs.nixlore.dev>
+In-Reply-To: <348149@nixpkgs.nixlore.dev>
+References: <348149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348118#discussion_r1835705878
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348149#issuecomment-2466865684
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "Experimental GUI application to manage VRChat Unity Projects";
-> +    homepage = "https://github.com/vrc-get/vrc-get";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ Scrumplex ];
-> +    # aarch64-linux: Error failed to build app: Target aarch64-unknown-linux-gnu does not exist. Please run `rustup target list` to see the available targets.
-
-I did. I am not quite sure why this error pops up.
+build dependency extractor extractor exposed a minor eval failure:
+- https://github.com/NixOS/nixpkgs/pull/355051

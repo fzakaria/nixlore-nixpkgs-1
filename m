@@ -1,59 +1,34 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant-custom-components.amshan: init at 2024.12.0
-Date: Sun, 10 Nov 2024 20:03:50 +0000
-Message-ID: <355055.patch.f194e743c271@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/home-assistant: allow amshan to access serial ports
+Date: Sun, 10 Nov 2024 20:03:51 +0000
+Message-ID: <355055.patch.bbcb27714f08@nixpkgs.nixlore.dev>
 In-Reply-To: <355055@nixpkgs.nixlore.dev>
 References: <355055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355055/commits/f194e743c271619fa2149b8999f7ad71175756d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355055/commits/bbcb27714f0871129156aae99dd427da97604b30
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Separate it from the first part of the list, because that part is
+updated mechanically.
 ---
- .../custom-components/amshan/package.nix      | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/amshan/package.nix
+ nixos/modules/services/home-automation/home-assistant.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/amshan/package.nix b/pkgs/servers/home-assistant/custom-components/amshan/package.nix
-new file mode 100644
-index 000000000000..60e55f3edad7
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/amshan/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildHomeAssistantComponent,
-+  amshan,
-+}:
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index 2e91ee55f95e..338c61f89677 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -708,6 +708,9 @@ in {
+           "zha"
+           "zwave"
+           "zwave_js"
 +
-+buildHomeAssistantComponent rec {
-+  owner = "toreamun";
-+  domain = "amshan";
-+  version = "2024.12.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "toreamun";
-+    repo = "amshan-homeassistant";
-+    tag = version;
-+    hash = "sha256-L7TGdUjDvIRP9dHIkng9GYwilmRzhGbUK6ivx8PVtQ4=";
-+  };
-+
-+  dependencies = [
-+    amshan
-+  ];
-+
-+  meta = {
-+    description = "Home Assistant integration for electricity meters (AMS/HAN/P1)";
-+    longDescription = ''
-+      The integration supports both streaming (serial port / TCP/IP) and MQTT
-+      (Tibber Pulse, energyintelligence.se etc.).
-+    '';
-+    homepage = "https://github.com/toreamun/amshan-homeassistant";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bjornfor ];
-+  };
-+}
++          # Custom components, maintained manually.
++          "amshan"
+         ];
+       in {
+         ExecStart = escapeSystemdExecArgs ([

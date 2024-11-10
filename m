@@ -1,33 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.stravalib:_2.0_=E2=86=92_2.1?=
-Date: Sun, 10 Nov 2024 12:16:51 +0000
-Message-ID: <354851.c2466712264@nixpkgs.nixlore.dev>
-In-Reply-To: <354851@nixpkgs.nixlore.dev>
-References: <354851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyfetch: init at 0.2
+Date: Sun, 10 Nov 2024 12:18:09 +0000
+Message-ID: <354927.rc1835678462@nixpkgs.nixlore.dev>
+In-Reply-To: <354927.rc1835628261@nixpkgs.nixlore.dev>
+References: <354927@nixpkgs.nixlore.dev> <354927.rc1835628261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354851#issuecomment-2466712264
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354927#discussion_r1835678462
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ti/tinyfetch/package.nix b/pkgs/by-name/ti/tinyfetch/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ gcc ];
+> +
+> +  buildPhase = ''
+> +    cd $src/src
+> +    mkdir -p $out/bin
+> +    gcc tinyfetch.c -o $out/bin/tinyfetch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354851`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.stravalib
-- python311Packages.stravalib.dist
-- python311Packages.stravaweblib
-- python311Packages.stravaweblib.dist
-- python312Packages.stravalib
-- python312Packages.stravalib.dist
-- python312Packages.stravaweblib
-- python312Packages.stravaweblib.dist
+If upstream considers it as ideal (https://github.com/abrik1/tinyfetch/blob/main/Makefile#L4) I don't think we have to do more about it.

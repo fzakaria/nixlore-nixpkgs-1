@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.soco: 0.30.5 -> 0.30.6
-Date: Sun, 10 Nov 2024 10:38:22 +0000
-Message-ID: <354943.c2466680666@nixpkgs.nixlore.dev>
-In-Reply-To: <354943@nixpkgs.nixlore.dev>
-References: <354943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mapproxy:_3.0.1_=E2=86=92_3.1.0?=
+Date: Sun, 10 Nov 2024 10:39:14 +0000
+Message-ID: <354957.c2466680909@nixpkgs.nixlore.dev>
+In-Reply-To: <354957@nixpkgs.nixlore.dev>
+References: <354957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354943#issuecomment-2466680666
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354957#issuecomment-2466680909
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 354943`
+Command: `nixpkgs-review pr 354957`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 21 packages built:
+  :white_check_mark: 2 packages built:
 
-- beets
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- beets.dist
-- beets.doc
-- beets.man
-- home-assistant-component-tests.sonos
-- python311Packages.soco
-- python311Packages.soco.dist
-- python312Packages.soco
-- python312Packages.soco.dist
-- quodlibet-full
-- quodlibet-full.dist
-- quodlibet-full.doc
-- quodlibet-xine-full
-- quodlibet-xine-full.dist
-- quodlibet-xine-full.doc
-- soco-cli
-- soco-cli.dist
+- mapproxy
+- mapproxy.dist

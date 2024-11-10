@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prs: 0.5.1 -> 0.5.2
-Date: Sun, 10 Nov 2024 03:40:27 +0000
-Message-ID: <354905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prs: 0.5.1 -> 0.5.2
+Date: Sun, 10 Nov 2024 03:40:28 +0000
+Message-ID: <354905.patch.58f36628e906@nixpkgs.nixlore.dev>
+In-Reply-To: <354905@nixpkgs.nixlore.dev>
+References: <354905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354905/commits/58f36628e906020dadd40f81d9c6ed44d15f1f9f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,93 @@ Content-Transfer-Encoding: 8bit
 Diff: https://gitlab.com/timvisee/prs/-/compare/refs/tags/v0.5.1...v0.5.2
 
 Changelog: https://gitlab.com/timvisee/prs/-/blob/v0.5.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/prs/package.nix | 53 ++++++++++++++++-----------------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354905
-base-commit: 85c8b5ba7879bdc06516c0437b527c5aaef6686d
+diff --git a/pkgs/by-name/pr/prs/package.nix b/pkgs/by-name/pr/prs/package.nix
+index 02f6d0725f90..38924b4faf58 100644
+--- a/pkgs/by-name/pr/prs/package.nix
++++ b/pkgs/by-name/pr/prs/package.nix
+@@ -1,48 +1,45 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitLab
+-, installShellFiles
+-, pkg-config
+-, python3
+-, dbus
+-, glib
+-, gpgme
+-, gtk3
+-, libxcb
+-, libxkbcommon
+-, stdenv
++{
++  lib,
++  rustPlatform,
++  fetchFromGitLab,
++  installShellFiles,
++  pkg-config,
++  python3,
++  glib,
++  gpgme,
++  gtk3,
++  stdenv,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "prs";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitLab {
+     owner = "timvisee";
+     repo = "prs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-MvQ0B35NF/AuGHBMa201FkFlU/UX0WXMcBRxTJwpUFw=";
++    hash = "sha256-W5wNmZWjSsM6Xe50fCpa/aGsJ8PDyh2INs1Oj86et04=";
+   };
+ 
+-  cargoHash = "sha256-YDcAjBIdUboOKvGSnGW6b1JVbhQaB3ccXcSmK78M7DI=";
++  cargoHash = "sha256-T57RqIzurpYLHyeFhvqxmC+DoB6zUf+iTu1YkMmwtp8=";
+ 
+-  postPatch = ''
+-    # The GPGME backend is recommended
+-    for f in "gtk3/Cargo.toml" "cli/Cargo.toml"; do
+-      substituteInPlace "$f" --replace \
+-        'default = ["backend-gnupg-bin"' 'default = ["backend-gpgme"'
+-    done
+-  '';
++  nativeBuildInputs = [
++    gpgme
++    installShellFiles
++    pkg-config
++    python3
++  ];
+ 
+-  nativeBuildInputs = [ gpgme installShellFiles pkg-config python3 ];
++  cargoBuildFlags = [
++    "--no-default-features"
++    "--features=alias,backend-gpgme,clipboard,notify,select-fzf-bin,select-skim-bin,tomb,totp"
++  ];
+ 
+   buildInputs = [
+-    dbus
+     glib
+     gpgme
+     gtk3
+-    libxcb
+-    libxkbcommon
+   ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -57,7 +54,7 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://gitlab.com/timvisee/prs/-/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [
+       lgpl3Only # lib
+-      gpl3Only  # everything else
++      gpl3Only # everything else
+     ];
+     maintainers = with maintainers; [ dotlambda ];
+     mainProgram = "prs";

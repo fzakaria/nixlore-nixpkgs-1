@@ -1,40 +1,31 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_python312Packages.aiogram:_3.13.1_=E2=86=92_3.14.0?=
-Date: Sun, 10 Nov 2024 00:07:13 +0000
-Message-ID: <354881.patch.06486aa31e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.aiogram: update disabled
+Date: Sun, 10 Nov 2024 00:07:14 +0000
+Message-ID: <354881.patch.ab244d13144a@nixpkgs.nixlore.dev>
 In-Reply-To: <354881@nixpkgs.nixlore.dev>
 References: <354881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354881/commits/06486aa31e8cf1145756a79b347909811333cbab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354881/commits/ab244d13144a43dad7bbe4d7128acb6cdfb12830
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiogram/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiogram/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/aiogram/default.nix b/pkgs/development/python-modules/aiogram/default.nix
-index 9c0021c0a723..0e565d02a072 100644
+index 0e565d02a072..afd1bcd6258f 100644
 --- a/pkgs/development/python-modules/aiogram/default.nix
 +++ b/pkgs/development/python-modules/aiogram/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiogram";
--  version = "3.13.1";
-+  version = "3.14.0";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+   version = "3.14.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "aiogram";
-     repo = "aiogram";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uTFh1ncIPF9SmAEVGeBnXEKrYzgifZan1sxk5UiG92U=";
-+    hash = "sha256-SEq88e5MLNqssJhxPPwI2ZdpNdTCBomNpI0xmbmz3Pw=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
-   build-system = [ hatchling ];
+   src = fetchFromGitHub {
+     owner = "aiogram";

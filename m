@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prusa-slicer,_super-slicer,_mediathekview:_remo?= =?utf-8?q?ve_Moredread_as_mainta=E2=80=A6?=
-Date: Sun, 10 Nov 2024 02:51:43 +0000
-Message-ID: <354794.merged.1731207103@nixpkgs.nixlore.dev>
-In-Reply-To: <354794@nixpkgs.nixlore.dev>
-References: <354794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.file_cmds: add libmd for install
+Date: Sun, 10 Nov 2024 02:57:11 +0000
+Message-ID: <354897.r2425621258@nixpkgs.nixlore.dev>
+In-Reply-To: <354897@nixpkgs.nixlore.dev>
+References: <354897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354794
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354897#pullrequestreview-2425621258
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72a790c6fc770792c61b81ab39f672aabbf7b09d.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,25 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
 Date: Sun, 10 Nov 2024 21:14:41 +0000
-Message-ID: <354936.c2466920426@nixpkgs.nixlore.dev>
-In-Reply-To: <354936@nixpkgs.nixlore.dev>
-References: <354936@nixpkgs.nixlore.dev>
+Message-ID: <355032.rc1835783853@nixpkgs.nixlore.dev>
+In-Reply-To: <355032.rc1835783438@nixpkgs.nixlore.dev>
+References: <355032@nixpkgs.nixlore.dev> <355032.rc1835783438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466920426
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#discussion_r1835783853
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm going to test this on my instance of Jellyfin (w/ Intel iGPU).
+> diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
+> @@ -28,20 +27,21 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> -    CoreFoundation
+> -    Foundation
+> -    ditto
+> +    # aligned_alloc
+> +    (darwinMinVersionHook "10.15").ditto
 
-If you happen to have an iGPU generation that is supported in VPL only via MFX, please tell us whether this works so that we can make the regular ffmpeg use VPL instead of MFX too. (Ideally test it there too if you can.)
-
-> Ideally, I'd like to upgrade to 24.11 for Jellyfin 10.10.0 first (since jellyfin-ffmpeg v7+ requires it)
-
-Sure.
-
-> but if we'd like to merge this soon, I can pull in Jellyfin from unstable.
-
-No rush, I'd actually prefer to merge this after branch-off as this could be breaking. You'd be able to test this with a cherry-pick to 24.11 though as we wouldn't have diverged very much yet soon after release.
+Done !

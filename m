@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gaphor: 2.8.2 -> 2.26.0
-Date: Fri, 08 Nov 2024 12:16:24 +0000
-Message-ID: <335627.merged.1731068184@nixpkgs.nixlore.dev>
-In-Reply-To: <335627@nixpkgs.nixlore.dev>
-References: <335627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.esbenp.prettier-vscode: 10.4.0 -> 11.0.0
+Date: Sun, 10 Nov 2024 11:17:28 +0000
+Message-ID: <335742.merged.1731237448@nixpkgs.nixlore.dev>
+In-Reply-To: <335742@nixpkgs.nixlore.dev>
+References: <335742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335627
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335742
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f457890b7e8e55de0c1a3ead0e773d81c12e2a5.
+Merged into master as 6cd1dd3dc5e6ba008a5b560aa2dd4c5a8ce25a3f.

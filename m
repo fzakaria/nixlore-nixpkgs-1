@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regbot: 0.7.1 -> 0.7.2
 Date: Sun, 10 Nov 2024 01:10:45 +0000
-Message-ID: <354390.c2466533423@nixpkgs.nixlore.dev>
+Message-ID: <354390.closed.1731201045@nixpkgs.nixlore.dev>
 In-Reply-To: <354390@nixpkgs.nixlore.dev>
 References: <354390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354390#issuecomment-2466533423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354390
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #354380.
+Closed without merging.

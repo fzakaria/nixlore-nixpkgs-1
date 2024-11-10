@@ -1,27 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cbmp: init at 1.1.1
-Date: Sun, 10 Nov 2024 20:14:58 +0000
-Message-ID: <329351.rc1835773407@nixpkgs.nixlore.dev>
-In-Reply-To: <329351.patch.acfeff6d5439@nixpkgs.nixlore.dev>
-References: <329351@nixpkgs.nixlore.dev> <329351.patch.acfeff6d5439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross-seed: init at 6.8.4
+Date: Sun, 10 Nov 2024 20:28:14 +0000
+Message-ID: <329243.rc1835775580@nixpkgs.nixlore.dev>
+In-Reply-To: <329243.patch.299747728093@nixpkgs.nixlore.dev>
+References: <329243@nixpkgs.nixlore.dev> <329243.patch.299747728093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329351#discussion_r1835773407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329243#discussion_r1835775580
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cb/cbmp/package.nix b/pkgs/by-name/cb/cbmp/package.nix
-> @@ -0,0 +1,41 @@
-> +{
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +  lib,
-> +}:
+> diff --git a/pkgs/by-name/cr/cross-seed/package.nix b/pkgs/by-name/cr/cross-seed/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-2q3Q5QFpZP4yyX5+LlVOQXwbKdli4i/Lf+cITOZQkmE=";
+> +  };
 > +
-> +buildNpmPackage rec {
+> +  npmDepsHash = "sha256-xu3V8csBO39ZYEQ/YibrUHryPuHtVxyXR5AEAVGphGo=";
+> +
+> +  meta = {
+> +    description = "Fully-automatic cross-seeding with Torznab";
 
-Can you try using `yarn{Config,Build}Hook` instead of buildNpmPackage?
-
-#324246
+```suggestion
+    description = "Fully-automatic torrent cross-seeding with Torznab";
+```
+Just to give a little more context. LGTM otherwise

@@ -1,31 +1,33 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] equicord: 1.10.4 -> 1.10.6
-Date: Sun, 10 Nov 2024 23:46:18 +0000
-Message-ID: <355096.patch.2798495032fc@nixpkgs.nixlore.dev>
-In-Reply-To: <355096@nixpkgs.nixlore.dev>
-References: <355096@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_proton-pass_1.23.1_=E2=86=92_1.24.1?=
+Date: Sun, 10 Nov 2024 23:46:57 +0000
+Message-ID: <355097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355096/commits/2798495032fc43b8cca832e93795772645ba6e91
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355097
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eq/equicord/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Package name: Proton-Pass
+- Latest released version: 1.24.1
 
-diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
-index 1e1772934fb0..7e5d7c1d5f4c 100644
---- a/pkgs/by-name/eq/equicord/package.nix
-+++ b/pkgs/by-name/eq/equicord/package.nix
-@@ -9,7 +9,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "equicord";
--  version = "1.10.4"; # from package.json
-+  version = "1.10.6"; # from package.json
- 
-   src = fetchFromGitHub {
-     owner = "Equicord";
+- Current version on the unstable channel: 1.23.1
+- Current version on the stable/release channel: N/A
+
+- [ x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@daniel-fahey
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+A new version became available at the same time, I am not able to sign in to the previous version.
+
+I made a report @ https://github.com/NixOS/nixpkgs/issues/355095
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355097

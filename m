@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] postgresql: improve passthru.tests
-Date: Sun, 10 Nov 2024 14:34:04 +0000
-Message-ID: <352966.merged.1731249244@nixpkgs.nixlore.dev>
-In-Reply-To: <352966@nixpkgs.nixlore.dev>
-References: <352966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] composefs: 1.0.6 -> 1.0.7
+Date: Sun, 10 Nov 2024 14:35:30 +0000
+Message-ID: <352913.rc1835710873@nixpkgs.nixlore.dev>
+In-Reply-To: <352913.rc1826586367@nixpkgs.nixlore.dev>
+References: <352913@nixpkgs.nixlore.dev> <352913.rc1826586367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352966
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352913#discussion_r1835710873
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a333460f50cefc641b78fc279ce1de533450000.
+> diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
+> @@ -35,7 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
+>    strictDeps = true;
+>    outputs = [ "out" "lib" "dev" ];
+>  
+> -  postPatch = lib.optionalString installExperimentalTools ''
+> +  postPatch =
+> +    ''
+> +      substituteInPlace libcomposefs/meson.build \
+> +        --replace-fail "both_libraries" "library"
+
+Will do

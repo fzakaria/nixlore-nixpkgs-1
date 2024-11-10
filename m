@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: netifaces2
-Date: Sun, 10 Nov 2024 10:28:20 +0000
-Message-ID: <353740.closed.1731234500@nixpkgs.nixlore.dev>
-In-Reply-To: <353740@nixpkgs.nixlore.dev>
-References: <353740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.3
+Date: Sun, 10 Nov 2024 10:32:34 +0000
+Message-ID: <353829.c2466678845@nixpkgs.nixlore.dev>
+In-Reply-To: <353829@nixpkgs.nixlore.dev>
+References: <353829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353740
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353829#issuecomment-2466678845
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think libXrandr can probably be removed with this update, just like in #354847.

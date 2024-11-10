@@ -1,27 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umoria: unpin from gcc-9
-Date: Sun, 10 Nov 2024 07:49:59 +0000
-Message-ID: <351467.rc1835613484@nixpkgs.nixlore.dev>
-In-Reply-To: <351467.rc1835599591@nixpkgs.nixlore.dev>
-References: <351467@nixpkgs.nixlore.dev> <351467.rc1835599591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotlight-downloader: init at 1.5.0
+Date: Sun, 10 Nov 2024 09:08:52 +0000
+Message-ID: <351095.c2466650605@nixpkgs.nixlore.dev>
+In-Reply-To: <351095@nixpkgs.nixlore.dev>
+References: <351095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467#discussion_r1835613484
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351095#issuecomment-2466650605
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/um/umoria/package.nix b/pkgs/by-name/um/umoria/package.nix
-> @@ -21,6 +22,38 @@ gcc9Stdenv.mkDerivation rec {
-> [...]
-> +      name = "clang-crash.patch";
-> +      url = "https://github.com/dungeons-of-moria/umoria/commit/d073e8f867c49bb04a02c1995dd3efb0c5cc07e7.patch";
-> +      hash = "sha256-4uwO8fe4M5jt0IM0z6MjO8UaEezweMA5L+pusel4VUU=";
-> +    })
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Do not apply blanter -Werror as it tends to fail on fresher
+Result of `nixpkgs-review pr 351095` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, good catch! Fixed to `blanket`.
+  1 package built:
+
+- spotlight-downloader

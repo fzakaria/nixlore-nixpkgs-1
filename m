@@ -1,47 +1,27 @@
-From: "Duncan Dean" <git@dunxen.dev>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lianad: 6.0 -> 8.0
-Date: Sun, 10 Nov 2024 17:43:41 +0000
-Message-ID: <355024.patch.d78c170e46e7@nixpkgs.nixlore.dev>
-In-Reply-To: <355024@nixpkgs.nixlore.dev>
-References: <355024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gdal: disable flaky tests; fix darwin
+Date: Sun, 10 Nov 2024 17:45:55 +0000
+Message-ID: <354783.rc1835748647@nixpkgs.nixlore.dev>
+In-Reply-To: <354783.rc1835626460@nixpkgs.nixlore.dev>
+References: <354783@nixpkgs.nixlore.dev> <354783.rc1835626460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355024/commits/d78c170e46e73f7efb4c24530351fd5b4c5c34f2
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354783#discussion_r1835748647
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-  https://github.com/wizardsardine/liana/releases/tag/v7.0
-  https://github.com/wizardsardine/liana/releases/tag/v8.0
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -252,37 +264,36 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      # ZIP does not support timestamps before 1980
+> +      "test_sentinel2_zipped"
+> +      # tries to call unwrapped executable
+> +      "test_SetPROJAuxDbPaths"
+> +      # failing for unknown reason
+> +      # https://github.com/OSGeo/gdal/pull/10806#issuecomment-2362054085
+> +      "test_ogr_gmlas_billion_laugh"
+> +    ]
 
-Changes: wizardsardine/liana@v6.0...v8.0
----
- pkgs/by-name/li/lianad/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-index 094044274699..af1d38924ffd 100644
---- a/pkgs/by-name/li/lianad/package.nix
-+++ b/pkgs/by-name/li/lianad/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lianad";
--  version = "6.0"; # keep in sync with liana
-+  version = "8.0"; # keep in sync with liana
- 
-   src = fetchFromGitHub {
-     owner = "wizardsardine";
-     repo = "liana";
-     rev = "v${version}";
--    hash = "sha256-LLDgo4GoRTVYt72IT0II7O5wiMDrvJhe0f2yjzxQgsE=";
-+    hash = "sha256-2aIaRZNIRgFdA+NVnzOkEE3kYA15CoNBrsNGBhIz0nU=";
-   };
- 
--  cargoHash = "sha256-a4hLtDXnEeTa0e1LcMkEPKEqGBp5bzWseq5Pe5ZYF1M=";
-+  cargoHash = "sha256-/EkDAZPNka+vRWsAo4i/65lufUu8N/m8cfBsOInjaxQ=";
- 
-   buildInputs = [ udev ];
- 
+Probably a good idea, but we should check if our list contains anything that is not marked as flaky upstream. We could also ask if they'd consider disabling these tests by default instead.

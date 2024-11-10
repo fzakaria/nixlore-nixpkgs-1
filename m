@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piano-rs: init at 0.2.0
-Date: Sun, 10 Nov 2024 21:34:42 +0000
-Message-ID: <336405.merged.1731274482@nixpkgs.nixlore.dev>
-In-Reply-To: <336405@nixpkgs.nixlore.dev>
-References: <336405@nixpkgs.nixlore.dev>
+Subject: Re: Invidious fails to load
+Date: Sun, 10 Nov 2024 22:34:29 +0000
+Message-ID: <336358.c2466964981@nixpkgs.nixlore.dev>
+In-Reply-To: <336358@nixpkgs.nixlore.dev>
+References: <336358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336405
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336358#issuecomment-2466964981
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1593115346ba043ff621ee5e88e95c083d9023b8.
+> A release has been cut: https://github.com/iv-org/invidious/releases/tag/v2.20241110.0
+
+I started https://github.com/NixOS/nixpkgs/pull/355086.

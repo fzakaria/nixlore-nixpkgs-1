@@ -1,21 +1,29 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] palemoon-bin: 33.4.0.1 -> 33.4.1
-Date: Sun, 10 Nov 2024 21:35:57 +0000
-Message-ID: <354583.c2466936888@nixpkgs.nixlore.dev>
-In-Reply-To: <354583@nixpkgs.nixlore.dev>
-References: <354583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-flake8: 1.2.2 -> 1.3.0
+Date: Sun, 10 Nov 2024 22:22:24 +0000
+Message-ID: <354743.c2466959735@nixpkgs.nixlore.dev>
+In-Reply-To: <354743@nixpkgs.nixlore.dev>
+References: <354743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354583#issuecomment-2466936888
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354743#issuecomment-2466959735
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built both variants via
+## `nixpkgs-review` result
 
-```sh
-nix-build --no-out-link -E 'with import ./nixpkgs {}; { gtk3 = palemoon-bin; gtk2 = palemoon-bin.override { withGTK3 = false; }; }'
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-within the review env, and tested that both launch.
+Command: `nixpkgs-review pr 354743`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pytest-flake8
+- python311Packages.pytest-flake8.dist
+- python312Packages.pytest-flake8
+- python312Packages.pytest-flake8.dist

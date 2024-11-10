@@ -1,95 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 44.1 -> 45.0
-Date: Sun, 10 Nov 2024 16:36:36 +0000
-Message-ID: <354900.c2466801236@nixpkgs.nixlore.dev>
-In-Reply-To: <354900@nixpkgs.nixlore.dev>
-References: <354900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
+Date: Sun, 10 Nov 2024 16:37:57 +0000
+Message-ID: <355010.rc1835736047@nixpkgs.nixlore.dev>
+In-Reply-To: <355010.rc1835732240@nixpkgs.nixlore.dev>
+References: <355010@nixpkgs.nixlore.dev> <355010.rc1835732240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354900#issuecomment-2466801236
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1835736047
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -60,6 +61,8 @@ let
+>  
+>    groupAccessAvailable = versionAtLeast postgresql.version "11.0";
+>  
+> +  pluginNames = map (plugin: plugin.pname) cfg.plugins;
+> +  wantsPlugin = plugin: elem plugin plugin pluginNames;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354900`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-
-  :x: 12 packages failed to build:
-
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-
-  :white_check_mark: 13 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.hyprfocus
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-
-  :x: 12 packages failed to build:
-
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-
-  :white_check_mark: 13 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.hyprfocus
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
+Yeah, I pushed something half-done, sorry.

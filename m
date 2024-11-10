@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Sun, 10 Nov 2024 18:18:02 +0000
-Message-ID: <355032.c2466834167@nixpkgs.nixlore.dev>
-In-Reply-To: <355032@nixpkgs.nixlore.dev>
-References: <355032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: 0.0.69 -> 0.0.70
+Date: Sun, 10 Nov 2024 18:18:11 +0000
+Message-ID: <354954.r2425821594@nixpkgs.nixlore.dev>
+In-Reply-To: <354954@nixpkgs.nixlore.dev>
+References: <354954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#issuecomment-2466834167
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354954#pullrequestreview-2425821594
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build lua-language-server
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

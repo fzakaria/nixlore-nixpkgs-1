@@ -1,24 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.dependent-sum-template: build with ghc 9.10
-Date: Sun, 10 Nov 2024 21:26:35 +0000
-Message-ID: <355052.rc1835785644@nixpkgs.nixlore.dev>
-In-Reply-To: <355052.patch.0295dd76598e@nixpkgs.nixlore.dev>
-References: <355052@nixpkgs.nixlore.dev> <355052.patch.0295dd76598e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirikali: 1.6.0 -> 1.7.0
+Date: Sun, 10 Nov 2024 21:28:59 +0000
+Message-ID: <354951.c2466934553@nixpkgs.nixlore.dev>
+In-Reply-To: <354951@nixpkgs.nixlore.dev>
+References: <354951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355052#discussion_r1835785644
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354951#issuecomment-2466934553
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-> @@ -103,6 +103,7 @@ self: super: {
->    base64 = doJailbreak super.base64; # base <4.20
->    commutative-semigroups = doJailbreak super.commutative-semigroups; # base <4.20
->    dejafu = doJailbreak super.dejafu; # containers <0.7
-> +  dependent-sum-template = doJailbreak super.dependent-sum-template_0_2_0_1; # template-haskell < 2.22
-
-```suggestion
-  dependent-sum-template = doJailbreak self.dependent-sum-template_0_2_0_1; # template-haskell < 2.22
-```
+unfortunately these are not only warnings  
+it doesn't launch because of this  
+  
+I've tested it in a vm with nixos-unstable and it launches  
+but the `Create Volume` button doesn't seem to work anymore

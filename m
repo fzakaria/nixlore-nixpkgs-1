@@ -1,25 +1,17 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "mlncn" <mlncn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] niri: 0.1.9 -> 0.1.10
-Date: Sun, 10 Nov 2024 20:11:41 +0000
-Message-ID: <355047.c2466895462@nixpkgs.nixlore.dev>
-In-Reply-To: <355047@nixpkgs.nixlore.dev>
-References: <355047@nixpkgs.nixlore.dev>
+Subject: Re: KDENetwork-Filesharing does not work as expected, share tab added but never loads
+Date: Sun, 10 Nov 2024 20:12:31 +0000
+Message-ID: <355008.c2466897292@nixpkgs.nixlore.dev>
+In-Reply-To: <355008@nixpkgs.nixlore.dev>
+References: <355008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355047#issuecomment-2466895462
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355008#issuecomment-2466897292
+X-GitHub-Login: mlncn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YaLTeR requested we add a hotfix patch when packaging:
+You fixed this bug faster than the files i wanted to share this way transferred to a thumb drive (my fallback approach)!
 
-> @sodiboo: do you mind adding that hotfix commit patch on top of nixos stable update
-
-(via Matrix; stable referring to "stable niri" and not a nixos release channel)
-
-then linked this commit:
-
-https://github.com/YaLTeR/niri/commit/1951d2a9f262196a706f2645efb18dac3c4d6839
-
-see https://github.com/sodiboo/niri-flake/commit/28e1701eda8eac4aa0da250cb50dfd1017235795
+Is there any practical way for me to use/test the pull request directly from my system?  Found [Add instructions for reviewer in PR template by tobiasBora · Pull Request #242733 · NixOS/nixpkgs](https://github.com/NixOS/nixpkgs/pull/242733), but i don't think it offers (proposed) guidance relevant to trying in in-use systems?

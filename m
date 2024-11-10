@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-11-08
-Date: Sun, 10 Nov 2024 21:06:28 +0000
-Message-ID: <354915.merged.1731272788@nixpkgs.nixlore.dev>
-In-Reply-To: <354915@nixpkgs.nixlore.dev>
-References: <354915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3Packages.home-assistant-chip-clusters: fix the eval
+Date: Sun, 10 Nov 2024 21:07:40 +0000
+Message-ID: <355051.merged.1731272860@nixpkgs.nixlore.dev>
+In-Reply-To: <355051@nixpkgs.nixlore.dev>
+References: <355051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354915
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355051
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 634700d1c8e9edfb0da4dd8192f8aee490069e26.
+Merged into master as 71734a22978f744e554df1b64bd896f5986c7e57.

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "yswtrue" <yswtrue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18}.compiler-rt: fix build with clang 18
-Date: Fri, 08 Nov 2024 19:37:31 +0000
-Message-ID: <309405.closed.1731094651@nixpkgs.nixlore.dev>
-In-Reply-To: <309405@nixpkgs.nixlore.dev>
-References: <309405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/alist: init module
+Date: Sun, 10 Nov 2024 18:50:54 +0000
+Message-ID: <309156.c2466844327@nixpkgs.nixlore.dev>
+In-Reply-To: <309156@nixpkgs.nixlore.dev>
+References: <309156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309405
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309156#issuecomment-2466844327
+X-GitHub-Login: yswtrue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+waiting for merged

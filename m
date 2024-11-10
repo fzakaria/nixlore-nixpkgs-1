@@ -1,30 +1,34 @@
-From: "wxt" <3264117476@qq.com>
+From: "nyanmisaka" <nyanmisaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.us: add bot-wxt1221 as maintainers
-Date: Sun, 10 Nov 2024 09:14:41 +0000
-Message-ID: <354950.patch.e065e550b153@nixpkgs.nixlore.dev>
-In-Reply-To: <354950@nixpkgs.nixlore.dev>
-References: <354950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 10 Nov 2024 09:16:56 +0000
+Message-ID: <354936.rc1835634852@nixpkgs.nixlore.dev>
+In-Reply-To: <354936.patch.9759ab342835@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev> <354936.patch.9759ab342835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354950/commits/e065e550b153d8b50b72d78c54e33f1bac93be41
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#discussion_r1835634852
+X-GitHub-Login: nyanmisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/us/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+> @@ -8,14 +8,55 @@ let
+> [...]
+> +  withPlacebo = true;
+> +  withVulkan = true;
+> +  withVaapi = true;
+> +  withAmf = true;
+> +  withVpl = true;
+> +  withMfx = false;
+> +  withNvcodec = true;
+> +  # --enable-cuda = true; # unfree
 
-diff --git a/pkgs/development/python-modules/us/default.nix b/pkgs/development/python-modules/us/default.nix
-index b80106ab493c..aca1f00c6898 100644
---- a/pkgs/development/python-modules/us/default.nix
-+++ b/pkgs/development/python-modules/us/default.nix
-@@ -45,6 +45,6 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://github.com/unitedstates/python-us/";
-     license = lib.licenses.bsd3;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-   };
- }
+```
+// non-free, provided by the closed source NVCC compiler from Cuda SDK
+--enable-cuda-nvcc       enable Nvidia CUDA compiler [no]
+
+// free, provided by Clang/LLVM compiler
+--disable-cuda-llvm      disable CUDA compilation using clang [autodetect]
+```
+https://github.com/FFmpeg/FFmpeg/blob/7f51cf75c6efb6a358b4cdb683cfbd8370d56a8f/configure#L344-L345

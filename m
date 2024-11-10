@@ -1,33 +1,39 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.0.6
-Date: Sun, 10 Nov 2024 20:44:17 +0000
-Message-ID: <355062.patch.0539faa5397c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] cargo-tauri: add `passthru.updateScript`
+Date: Sun, 10 Nov 2024 20:44:18 +0000
+Message-ID: <355062.patch.b13b5d4ef9f6@nixpkgs.nixlore.dev>
 In-Reply-To: <355062@nixpkgs.nixlore.dev>
 References: <355062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355062/commits/0539faa5397c26b93829ab66191e37bb1c565569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355062/commits/b13b5d4ef9f6fd6606d1c3a15bb91ad43e0d3f05
 X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.0.6
-Diff: https://github.com/tauri-apps/tauri/compare/2b61447dfc167ec11724f99671bf9e2de0bf6768...tauri-v2.0.6
 ---
- pkgs/by-name/ca/cargo-tauri/Cargo.lock        | 11371 ++++++++++++++++
- pkgs/by-name/ca/cargo-tauri/package.nix       |    41 +-
- pkgs/by-name/ca/cargo-tauri/test-app.nix      |    61 +-
- .../ca/cargo-tauri/update-time-crate.patch    |  1378 --
- 4 files changed, 11427 insertions(+), 1424 deletions(-)
- create mode 100644 pkgs/by-name/ca/cargo-tauri/Cargo.lock
- delete mode 100644 pkgs/by-name/ca/cargo-tauri/update-time-crate.patch
+ pkgs/by-name/ca/cargo-tauri/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-[nixlore: this patch is 320389 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ca/cargo-tauri/Cargo.lock b/pkgs/by-name/ca/cargo-tauri/Cargo.lock
 diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-diff --git a/pkgs/by-name/ca/cargo-tauri/update-time-crate.patch b/pkgs/by-name/ca/cargo-tauri/update-time-crate.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0539faa5397c26b93829ab66191e37bb1c565569.patch
+index 7b7b6eea50d4..9bf04585eac3 100644
+--- a/pkgs/by-name/ca/cargo-tauri/package.nix
++++ b/pkgs/by-name/ca/cargo-tauri/package.nix
+@@ -5,6 +5,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   gtk4,
++  nix-update-script,
+   openssl,
+   pkg-config,
+   webkitgtk_4_1,
+@@ -47,6 +48,8 @@ rustPlatform.buildRustPackage rec {
+     tests = {
+       setupHooks = callPackage ./test-app.nix { };
+     };
++
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {

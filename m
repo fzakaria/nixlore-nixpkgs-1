@@ -1,15 +1,27 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hullcaster: init at 0.1.2
-Date: Sun, 10 Nov 2024 00:54:29 +0000
-Message-ID: <354765.c2466529712@nixpkgs.nixlore.dev>
-In-Reply-To: <354765@nixpkgs.nixlore.dev>
-References: <354765@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 01:00:28 +0000
+Message-ID: <354765.rc1835555928@nixpkgs.nixlore.dev>
+In-Reply-To: <354765.rc1835555294@nixpkgs.nixlore.dev>
+References: <354765@nixpkgs.nixlore.dev> <354765.rc1835555294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354765#issuecomment-2466529712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354765#discussion_r1835555928
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the piecewise review, I should've caught this the first time.
+> diff --git a/pkgs/by-name/hu/hullcaster/package.nix b/pkgs/by-name/hu/hullcaster/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "hullcaster";
+> +  version = "v0.1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gilcu3";
+> +    repo = pname;
+
+https://github.com/NixOS/nixpkgs/issues/277994

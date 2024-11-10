@@ -1,34 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/home-assistant: allow amshan to access serial ports
-Date: Sun, 10 Nov 2024 20:03:51 +0000
-Message-ID: <355055.patch.bbcb27714f08@nixpkgs.nixlore.dev>
-In-Reply-To: <355055@nixpkgs.nixlore.dev>
-References: <355055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 18.6 -> 18.7
+Date: Sun, 10 Nov 2024 20:05:58 +0000
+Message-ID: <354991.c2466891692@nixpkgs.nixlore.dev>
+In-Reply-To: <354991@nixpkgs.nixlore.dev>
+References: <354991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355055/commits/bbcb27714f0871129156aae99dd427da97604b30
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354991#issuecomment-2466891692
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Separate it from the first part of the list, because that part is
-updated mechanically.
----
- nixos/modules/services/home-automation/home-assistant.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 2e91ee55f95e..338c61f89677 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -708,6 +708,9 @@ in {
-           "zha"
-           "zwave"
-           "zwave_js"
-+
-+          # Custom components, maintained manually.
-+          "amshan"
-         ];
-       in {
-         ExecStart = escapeSystemdExecArgs ([
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354991`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ddnet
+- ddnet-server

@@ -1,45 +1,47 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lassulus" <git@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-command-time: 2018-04-30 -> 2020-11-15
-Date: Sun, 10 Nov 2024 20:52:41 +0000
-Message-ID: <355065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-command-time: 2018-04-30 -> 2020-11-15
+Date: Sun, 10 Nov 2024 20:52:42 +0000
+Message-ID: <355065.patch.5281d7e6fd5e@nixpkgs.nixlore.dev>
+In-Reply-To: <355065@nixpkgs.nixlore.dev>
+References: <355065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355065/commits/5281d7e6fd5ee3229a0aa1bb75785fbfa11c372c
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zs/zsh-command-time/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355065
-base-commit: 1593115346ba043ff621ee5e88e95c083d9023b8
+diff --git a/pkgs/by-name/zs/zsh-command-time/package.nix b/pkgs/by-name/zs/zsh-command-time/package.nix
+index c10b67c2b3de..cfdb48104a5b 100644
+--- a/pkgs/by-name/zs/zsh-command-time/package.nix
++++ b/pkgs/by-name/zs/zsh-command-time/package.nix
+@@ -9,14 +9,14 @@
+ #   '';
+ 
+ stdenv.mkDerivation {
+-  version = "2018-04-30";
++  version = "2020-11-15";
+   pname = "zsh-command-time";
+ 
+   src = fetchFromGitHub {
+     owner = "popstas";
+     repo = "zsh-command-time";
+-    rev = "afb4a4c9ae7ce64ca9d4f334a79a25e46daad0aa";
+-    sha256 = "1bvyjgz6bhgg1nwr56r50p6fblgah6yiql55pgm5abnn2h876fjq";
++    rev = "803d26eef526bff1494d1a584e46a6e08d25d918";
++    hash = "sha256-ndHVFcz+XmUW0zwFq7pBXygdRKyPLjDZNmTelhd5bv8=";
+   };
+ 
+   strictDeps = true;
+@@ -31,5 +31,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/popstas/zsh-command-time";
+     license = licenses.mit;
+     platforms = platforms.unix;
++    maintainers = with maintainers; [ lassulus ];
+   };
+ }

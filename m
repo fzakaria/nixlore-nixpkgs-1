@@ -1,29 +1,27 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.PollywogGames.pico8-ls: init at 0.5.5
-Date: Sun, 10 Nov 2024 12:00:38 +0000
-Message-ID: <350911.rc1835675357@nixpkgs.nixlore.dev>
-In-Reply-To: <350911.patch.3ebb8fda0975@nixpkgs.nixlore.dev>
-References: <350911@nixpkgs.nixlore.dev> <350911.patch.3ebb8fda0975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: add environmentFile option
+Date: Sun, 10 Nov 2024 15:22:55 +0000
+Message-ID: <350944.rc1835720770@nixpkgs.nixlore.dev>
+In-Reply-To: <350944.rc1821561354@nixpkgs.nixlore.dev>
+References: <350944@nixpkgs.nixlore.dev> <350944.rc1821561354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350911#discussion_r1835675357
-X-GitHub-Login: thtrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350944#discussion_r1835720770
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -3888,6 +3888,23 @@ let
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -228,6 +234,27 @@ in
 > [...]
-> +          version = "0.5.5";
-> +          hash = "sha256-MTIBCZcqJ+Dq1ECTkj24QIrg4MqT/xWcyYkp6vJRlnM=";
-> +        };
-> +        meta = {
-> +          changelog = "https://marketplace.visualstudio.com/items/PollywogGames.pico8-ls/changelog";
-> +          description = "VSCode extension for full language support for the PICO-8 dialect of Lua";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=PollywogGames.pico8-ls";
-> +          homepage = "https://github.com/japhib/pico8-ls#readme";
+> +      type = types.nullOr (
+> +        types.str
+> +        // {
+> +          # We don't want users to be able to pass a path literal here but
+> +          # it should look like a path.
+> +          check = it: lib.isString it && lib.types.path.check it;
+> +        }
+> +      );
 
-```suggestion
-          homepage = "https://github.com/japhib/pico8-ls";
-```
+I just changed this to `types.path`, I don't think the validation was actually accomplishing what it was supposed to anyways. (I copied it from `services/web-apps/immich.nix`)

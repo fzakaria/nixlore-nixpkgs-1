@@ -1,24 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: don't depend on setup hooks' bash eval
-Date: Sun, 10 Nov 2024 10:01:14 +0000
-Message-ID: <352976.rc1835645449@nixpkgs.nixlore.dev>
-In-Reply-To: <352976.rc1835640563@nixpkgs.nixlore.dev>
-References: <352976@nixpkgs.nixlore.dev> <352976.rc1835640563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evremap: init at 0-unstable-2024-06-17, nixos/evremap: init module
+Date: Sun, 10 Nov 2024 10:05:53 +0000
+Message-ID: <352720.c2466670268@nixpkgs.nixlore.dev>
+In-Reply-To: <352720@nixpkgs.nixlore.dev>
+References: <352720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976#discussion_r1835645449
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352720#issuecomment-2466670268
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-> @@ -58,7 +58,8 @@ buildPythonPackage rec {
->    ];
->  
->    # https://github.com/NixOS/nixpkgs/issues/255262
-> -  pytestFlagsArray = [ "$out/${python.sitePackages}/numcodecs" ];
-> +  preCheck = "pushd $out";
-> +  postCheck = "popd";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I suggested the `pushd; popd` approach to avoid potential surprises when executing subsequent phases.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4819

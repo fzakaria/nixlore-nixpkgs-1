@@ -1,75 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Sun, 10 Nov 2024 18:40:53 +0000
-Message-ID: <355032.c2466841255@nixpkgs.nixlore.dev>
-In-Reply-To: <355032@nixpkgs.nixlore.dev>
-References: <355032@nixpkgs.nixlore.dev>
+Subject: Package request: fde-tools
+Date: Sun, 10 Nov 2024 18:49:13 +0000
+Message-ID: <355036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#issuecomment-2466841255
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355036
+X-GitHub-Login: Sk7Str1p3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Project description**
+powerful toolkit for FDE settings
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Metadata**
 
-Command: `nixpkgs-review pr 355032`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+* homepage URL: https://github.com/openSUSE/fde-tools
+* source URL: https://github.com/openSUSE/fde-tools
+* license: gpl2+ (?)
+* platforms: linux
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :x: 8 packages failed to build:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+GitHub: https://github.com/NixOS/nixpkgs/issues/355036

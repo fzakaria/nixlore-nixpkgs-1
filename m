@@ -1,17 +1,33 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.4.3 -> 0.4.4
-Date: Sun, 10 Nov 2024 19:00:09 +0000
-Message-ID: <355030.r2425827750@nixpkgs.nixlore.dev>
-In-Reply-To: <355030@nixpkgs.nixlore.dev>
-References: <355030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netsurf.browser: fix darwin builds
+Date: Sun, 10 Nov 2024 19:02:14 +0000
+Message-ID: <355038.c2466847856@nixpkgs.nixlore.dev>
+In-Reply-To: <355038@nixpkgs.nixlore.dev>
+References: <355038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355030#pullrequestreview-2425827750
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355038#issuecomment-2466847856
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355038`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- netsurf.browser
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- netsurf.browser

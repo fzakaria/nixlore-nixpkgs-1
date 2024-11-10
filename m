@@ -1,17 +1,19 @@
-From: "km-clay" <km-clay@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `tinyfetch`
-Date: Sun, 10 Nov 2024 06:30:41 +0000
-Message-ID: <354873.c2466608188@nixpkgs.nixlore.dev>
-In-Reply-To: <354873@nixpkgs.nixlore.dev>
-References: <354873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 10.0.1 -> 10.1.0
+Date: Sun, 10 Nov 2024 06:31:35 +0000
+Message-ID: <354806.r2425658053@nixpkgs.nixlore.dev>
+In-Reply-To: <354806@nixpkgs.nixlore.dev>
+References: <354806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354873#issuecomment-2466608188
-X-GitHub-Login: km-clay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354806#pullrequestreview-2425658053
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a PR at  [#354927](https://github.com/NixOS/nixpkgs/pull/354927)
+Approved.
 
-While that's being merged, [here](https://gist.github.com/pagedMov/2b4c95ec0c505936d31c97243b756020) is the derivation I wrote for it.
+Built on `aarch64-darwin`. Thanks! This should probably be backported to 24.11, I guess?
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

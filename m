@@ -1,17 +1,18 @@
-From: "Nindouja" <Nindouja@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: add several plugins
-Date: Sun, 10 Nov 2024 13:54:31 +0000
-Message-ID: <352979.c2466745725@nixpkgs.nixlore.dev>
-In-Reply-To: <352979@nixpkgs.nixlore.dev>
-References: <352979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sgx-psw+aesmd: 2.24 -> 2.25
+Date: Sun, 10 Nov 2024 14:00:54 +0000
+Message-ID: <353041.c2466747978@nixpkgs.nixlore.dev>
+In-Reply-To: <353041@nixpkgs.nixlore.dev>
+References: <353041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352979#issuecomment-2466745725
-X-GitHub-Login: Nindouja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353041#issuecomment-2466747978
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be good to squash the commits. Please remove the merge commit and rebase instead
+changelog says:
+> Note that PCCS is not available from this release. Please follow DCAP installation guide to use PCCSAdminTool to retrieve the attestation collaterals or use old version PCCS.
 
-Everything should be clean. I also added [one other plugin](https://plugins.jetbrains.com/plugin/6884-handlebars-mustache) in the process
+which sounds like a breaking change. I guess this has to wait for branch-off.

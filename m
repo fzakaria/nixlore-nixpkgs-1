@@ -1,47 +1,49 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] dprint: format with nixfmt-rfc-style
-Date: Sun, 10 Nov 2024 12:05:36 +0000
-Message-ID: <354977.patch.e4e84b2b36b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] dprint: add passthru.tests.version
+Date: Sun, 10 Nov 2024 12:05:37 +0000
+Message-ID: <354977.patch.d76335d63430@nixpkgs.nixlore.dev>
 In-Reply-To: <354977@nixpkgs.nixlore.dev>
 References: <354977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354977/commits/e4e84b2b36b33b185b4693161200add7e4b9c483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354977/commits/d76335d6343069e3455beb747055ac392c5bca0f
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dprint/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/development/tools/dprint/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/tools/dprint/default.nix b/pkgs/development/tools/dprint/default.nix
-index d6b1266ab393..f57edba6aa79 100644
+index f57edba6aa79..6e66d51dbe79 100644
 --- a/pkgs/development/tools/dprint/default.nix
 +++ b/pkgs/development/tools/dprint/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchCrate, rustPlatform, CoreFoundation, Security }:
-+{
-+  lib,
-+  stdenv,
-+  fetchCrate,
-+  rustPlatform,
-+  CoreFoundation,
-+  Security,
-+}:
+@@ -5,6 +5,8 @@
+   rustPlatform,
+   CoreFoundation,
+   Security,
++  testers,
++  dprint,
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "dprint";
-@@ -11,7 +18,10 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-86ecnwDDVvgXgBBodP2rSZOn+R52Jap8RCKILttGOn8=";
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreFoundation Security ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    CoreFoundation
-+    Security
-+  ];
- 
-   # Tests fail because they expect a test WASM plugin. Tests already run for
+@@ -27,6 +29,17 @@ rustPlatform.buildRustPackage rec {
    # every commit upstream on GitHub Actions
+   doCheck = false;
+ 
++  passthru = {
++    tests.version = testers.testVersion {
++      inherit version;
++
++      package = dprint;
++      command = ''
++        DPRINT_CACHE_DIR="$(mktemp --directory)" dprint --version
++      '';
++    };
++  };
++
+   meta = with lib; {
+     description = "Code formatting platform written in Rust";
+     longDescription = ''

@@ -1,89 +1,147 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] quicktile: init at 0.4.0
-Date: Sun, 10 Nov 2024 21:35:32 +0000
-Message-ID: <355076.patch.63c9f31c7e9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/quicktile: init module
+Date: Sun, 10 Nov 2024 21:35:33 +0000
+Message-ID: <355076.patch.19f12ed1938c@nixpkgs.nixlore.dev>
 In-Reply-To: <355076@nixpkgs.nixlore.dev>
 References: <355076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355076/commits/63c9f31c7e9cd7d9a91b5835fccc02869e35004a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355076/commits/19f12ed1938c04db6d363ca7ee9ecb0986cb645b
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/quicktile/package.nix | 64 +++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/qu/quicktile/package.nix
+ .../manual/release-notes/rl-2411.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/x11/quicktile.nix      | 95 +++++++++++++++++++
+ 3 files changed, 98 insertions(+)
+ create mode 100644 nixos/modules/services/x11/quicktile.nix
 
-diff --git a/pkgs/by-name/qu/quicktile/package.nix b/pkgs/by-name/qu/quicktile/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 335618dbc48d..f6d855c9160c 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -131,6 +131,8 @@
+ 
+ - [zeronsd](https://github.com/zerotier/zeronsd), a DNS server for ZeroTier users. Available with [services.zeronsd.servedNetworks](#opt-services.zeronsd.servedNetworks).
+ 
++- [QuickTile](https://ssokolow.com/quicktile), a keyboard-driven window tiling add-on for your existing X11 window manager. Available with [services.quicktile](#opt-services.quicktile.enable).
++
+ - [Collabora Online](https://www.collaboraonline.com/), a collaborative online office suite based on LibreOffice technology. Available as [services.collabora-online](options.html#opt-services.collabora-online.enable).
+ 
+ - [wg-access-server](https://github.com/freifunkMUC/wg-access-server/), an all-in-one WireGuard VPN solution with a WebUI for connecting devices. Available as [services.wg-access-server](#opt-services.wg-access-server.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0537dbf3ad1c..c768ed7f5f65 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1577,6 +1577,7 @@
+   ./services/x11/hardware/wacom.nix
+   ./services/x11/imwheel.nix
+   ./services/x11/picom.nix
++  ./services/x11/quicktile.nix
+   ./services/x11/redshift.nix
+   ./services/x11/touchegg.nix
+   ./services/x11/unclutter-xfixes.nix
+diff --git a/nixos/modules/services/x11/quicktile.nix b/nixos/modules/services/x11/quicktile.nix
 new file mode 100644
-index 000000000000..0b458ef1ce9d
+index 000000000000..be507e0b4e69
 --- /dev/null
-+++ b/pkgs/by-name/qu/quicktile/package.nix
-@@ -0,0 +1,64 @@
++++ b/nixos/modules/services/x11/quicktile.nix
+@@ -0,0 +1,95 @@
 +{
++  config,
 +  lib,
-+  python3,
-+  fetchFromGitHub,
-+  wrapGAppsHook3,
-+  gobject-introspection,
-+  libwnck,
-+  gtk3,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
 +let
-+  version = "0.4.0";
++  cfg = config.services.quicktile;
++  format = pkgs.formats.ini { };
++  configFile = format.generate "quicktile.cfg" cfg.settings;
 +in
-+python3.pkgs.buildPythonApplication {
-+  pname = "quicktile";
-+  inherit version;
-+  pyproject = true;
++{
++  options.services.quicktile = {
++    enable = lib.mkEnableOption "QuickTile, a keyboard-driven window tiling add-on for your existing X11 window manager";
 +
-+  src = fetchFromGitHub {
-+    owner = "ssokolow";
-+    repo = "quicktile";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-YDTIjjRpMopVnI7CvtfvMPzdCPRfDEn/zS18niWe58g=";
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = format.type;
++      };
++      default = { };
++      example = {
++        general.ModMask = "<Super><Alt>";
++        keys.KP_0 = "maximize";
++      };
++      description = ''
++        Settings for QuickTile that should be written to {file}`$XDG_CONFIG_HOME/quicktile.cfg`.
++
++        Recognized keys and their values can be found at <https://ssokolow.com/quicktile/config.html>.
++      '';
++    };
 +  };
 +
-+  build-system = with python3.pkgs; [ setuptools ];
++  config = lib.mkIf cfg.enable {
++    environment.systemPackage = [ pkgs.quicktile ];
 +
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    gobject-introspection
-+  ];
++    systemd.user.services.quicktile = {
++      description = "QuickTile - window tiling add-on for X11 window managers";
++      after = [ "graphical-session-pre.target" ];
++      wantedBy = [ "graphical-session.target" ];
++      partOf = [ "graphical-session.target" ];
 +
-+  buildInputs = [
-+    libwnck
-+    gtk3
-+  ];
++      preStart = ''
++        install -Dm644 ${configFile} ''${XDG_CONFIG_HOME:-$HOME/.config}/quicktile.cfg
++      '';
 +
-+  dependencies = with python3.pkgs; [
-+    pygobject3
-+    xlib
-+    dbus-python
-+  ];
++      script = ''
++        ${lib.getExe pkgs.quicktile} --daemonize &
++      '';
 +
-+  pythonImportsCheck = [ "quicktile" ];
++      restartTriggers = [ configFile ];
 +
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+    distutils
-+  ];
++      serviceConfig = {
++        Type = "forking";
++        Restart = "on-failure";
 +
-+  passthru.updateScript = nix-update-script { };
++        # Hardening
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        ProtectHostname = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectHome = false;
++        ProtectSystem = "full"; # strict will block Xlib
++        ProcSubset = "pid";
 +
-+  meta = {
-+    description = "Keyboard-driven Window Tiling for your existing X11 window manager";
-+    homepage = "https://ssokolow.com/quicktile/";
-+    changelog = "https://github.com/ssokolow/quicktile/blob/v${version}/ChangeLog";
-+    license = with lib.licenses; [ gpl2Plus ];
-+    # Darwin support is not officially supported so use at your own risk
-+    # https://ssokolow.com/quicktile/faq.html#does-quicktile-run-on-macos
-+    platforms = with lib.platforms; linux ++ darwin;
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    mainProgram = "quicktile";
++        PrivateTmp = true;
++        PrivateNetwork = true;
++        PrivateUsers = true;
++        PrivateDevices = true;
++
++        RestrictRealtime = true;
++        RestrictNamespaces = true;
++        RestrictAddressFamilies = [ "AF_UNIX" ];
++        RestrictSUIDSGID = true;
++
++        MemoryDenyWriteExecute = true;
++        LockPersonality = true;
++        IPAddressDeny = "any";
++        KeyringMode = "private";
++        NoNewPrivileges = true;
++        AmbientCapabilities = "";
++        CapabilityBoundingSet = "";
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@resources"
++          "~@privileged"
++        ];
++        UMask = "0077";
++      };
++    };
 +  };
 +}

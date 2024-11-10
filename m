@@ -1,15 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: 3.6 -> 4.0
-Date: Sun, 10 Nov 2024 00:40:31 +0000
-Message-ID: <349251.closed.1731199231@nixpkgs.nixlore.dev>
-In-Reply-To: <349251@nixpkgs.nixlore.dev>
-References: <349251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.morecantile: 5.4.2 -> 6.0.0
+Date: Sun, 10 Nov 2024 14:06:37 +0000
+Message-ID: <349069.c2466750232@nixpkgs.nixlore.dev>
+In-Reply-To: <349069@nixpkgs.nixlore.dev>
+References: <349069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349251
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349069#issuecomment-2466750232
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349069`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.morecantile
+- python311Packages.morecantile.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python312Packages.morecantile
+- python312Packages.morecantile.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist

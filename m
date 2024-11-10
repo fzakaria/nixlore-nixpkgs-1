@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfn-electron: init at 2.1.2
-Date: Sat, 09 Nov 2024 23:57:18 +0000
-Message-ID: <353887.c2466514635@nixpkgs.nixlore.dev>
-In-Reply-To: <353887@nixpkgs.nixlore.dev>
-References: <353887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyndnsc: 0.6.1 -> 0.6.1-unstable
+Date: Sun, 10 Nov 2024 00:49:31 +0000
+Message-ID: <353722.rc1835555004@nixpkgs.nixlore.dev>
+In-Reply-To: <353722@nixpkgs.nixlore.dev>
+References: <353722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353887#issuecomment-2466514635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353722#discussion_r1835555004
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/dyndns/dyndnsc/default.nix b/pkgs/applications/networking/dyndns/dyndnsc/default.nix
+> @@ -1,62 +1,50 @@
+> [...]
+> -  fetchPypi,
+> +  fetchFromGitHub,
+>  }:
+>  
+>  python3Packages.buildPythonApplication rec {
+>    pname = "dyndnsc";
+> -  version = "0.6.1";
+> +  version = "develop-2024-11-04";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2109
+```suggestion
+  version = "0.6.1-unstable-2024-11-04";
+```
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning

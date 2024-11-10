@@ -1,17 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] open{jdk{8,11,17,21,23},jfx{17,21,23}}: deduplicate
-Date: Sun, 10 Nov 2024 04:03:46 +0000
-Message-ID: <350736.c2466574465@nixpkgs.nixlore.dev>
-In-Reply-To: <350736@nixpkgs.nixlore.dev>
-References: <350736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.PollywogGames.pico8-ls: init at 0.5.5
+Date: Sun, 10 Nov 2024 11:44:03 +0000
+Message-ID: <350911.c2466701476@nixpkgs.nixlore.dev>
+In-Reply-To: <350911@nixpkgs.nixlore.dev>
+References: <350911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350736#issuecomment-2466574465
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350911#issuecomment-2466701476
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I’d like to get our OpenJDK and OpenJFX packages building on Darwin so that we can use a source‐built JDK on all platforms and probably drop Zulu as redundant.
+Hi !
 
-I already did the update in https://github.com/NixOS/nixpkgs/pull/351025, which might be it. It’s possible there’s something else going on too, though, since r-ryantm can be a bit finnicky. If we don’t get the next batch of updates automatically I’ll look into it.
+Thanks for your contribution, welcome to the Nix community!
+
+I think this PR should contain 2 commits, one for adding you as maintainer, one for the extension.
+
+Ping me when it's done and I'll review/merge.

@@ -1,27 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nzportable: init at 2.0.0-indev+20241012190425
-Date: Sat, 09 Nov 2024 08:44:27 +0000
-Message-ID: <312424.rc1835318674@nixpkgs.nixlore.dev>
-In-Reply-To: <312424.rc1835228995@nixpkgs.nixlore.dev>
-References: <312424@nixpkgs.nixlore.dev> <312424.rc1835228995@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 10:05:54 +0000
+Message-ID: <312424.c2466670288@nixpkgs.nixlore.dev>
+In-Reply-To: <312424@nixpkgs.nixlore.dev>
+References: <312424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312424#discussion_r1835318674
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312424#issuecomment-2466670288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nz/nzportable/fteqw.nix b/pkgs/by-name/nz/nzportable/fteqw.nix
-> @@ -0,0 +1,176 @@
-> [...]
-> +  libopus,
-> +  dbus,
-> +  fontconfig,
-> +  SDL2,
-> +  bullet,
-> +  openexr,
-> +  sqlite,
-> +  addOpenGLRunpath,
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-🤦🏼‍♀️ I keep forgetting that it's called something else now, maybe we should add an eval warning whenever someone uses it
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4819

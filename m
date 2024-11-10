@@ -1,27 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starc: init at 0.7.5
-Date: Sun, 10 Nov 2024 10:40:38 +0000
-Message-ID: <354961.rc1835653415@nixpkgs.nixlore.dev>
-In-Reply-To: <354961@nixpkgs.nixlore.dev>
-References: <354961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlivePackages.xetex: force XeTeX to use fontconfig on Darwin
+Date: Sun, 10 Nov 2024 10:49:12 +0000
+Message-ID: <354963.c2466683689@nixpkgs.nixlore.dev>
+In-Reply-To: <354963@nixpkgs.nixlore.dev>
+References: <354963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354961#discussion_r1835653415
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354963#issuecomment-2466683689
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/story-architect/package.nix b/pkgs/by-name/st/story-architect/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +      starc-unwrapped = appimageTools.wrapType2 { inherit (finalAttrs) pname version src; };
-> +    in
-> +    ''
-> +      runHook preInstall
-> +
-> +      # Fixup desktop item icons
-> +      install -D ${appimageContents}/starc.desktop -t $out/share/applications/
-> +      sed -i -e 's:Icon=starc:Icon=dev.storyapps.starc:' \
-
-Could `substituteInPlace` be used here instead of `sed`?
+Seems acceptable as a workaround, though I wonder if there’s a macOS‐native way we could point it at the fonts instead?

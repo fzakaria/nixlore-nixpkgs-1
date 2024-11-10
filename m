@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
-Date: Sun, 10 Nov 2024 20:11:52 +0000
-Message-ID: <352277.c2466895884@nixpkgs.nixlore.dev>
-In-Reply-To: <352277@nixpkgs.nixlore.dev>
-References: <352277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meilisearch: 1.10.3 -> 1.11.1
+Date: Sun, 10 Nov 2024 22:17:50 +0000
+Message-ID: <352416.c2466958133@nixpkgs.nixlore.dev>
+In-Reply-To: <352416@nixpkgs.nixlore.dev>
+References: <352416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#issuecomment-2466895884
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352416#issuecomment-2466958133
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I agree with @PerchunPak. Of course `neovimRequireCheck` is not perfect, but isn't it better than nothing ?
+> not sure why nixpkgs-review doesn't see the package to be rebuilt here for me
+
+That was my bad... I forgot to include the updated `Cargo.lock`. It should be okay now.

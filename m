@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDENetwork-Filesharing does not work as expected, share tab added but never loads
-Date: Sun, 10 Nov 2024 15:58:27 +0000
-Message-ID: <355008.c2466788273@nixpkgs.nixlore.dev>
-In-Reply-To: <355008@nixpkgs.nixlore.dev>
-References: <355008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Remove obsolete libXrandr inputs from programs using winit
+Date: Sun, 10 Nov 2024 16:04:13 +0000
+Message-ID: <354847.r2425794899@nixpkgs.nixlore.dev>
+In-Reply-To: <354847@nixpkgs.nixlore.dev>
+References: <354847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355008#issuecomment-2466788273
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354847#pullrequestreview-2425794899
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos-hardware profiles should not be relevant here. I'm guessing you just need to enable Samba, and I'm guessing we should do that by default.
+Approved.
+
+LGTM. Ruffle after this patch works for me under XWayland.
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

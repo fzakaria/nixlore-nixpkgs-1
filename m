@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flclash: 0.8.66 -> 0.8.68
+Subject: Re: [PATCH 0/1] linux-wallpaperengine: 0-unstable-2024-10-13 -> 0-unstable-2024-11-8
 Date: Sun, 10 Nov 2024 17:20:14 +0000
-Message-ID: <354587.c2466815481@nixpkgs.nixlore.dev>
-In-Reply-To: <354587@nixpkgs.nixlore.dev>
-References: <354587@nixpkgs.nixlore.dev>
+Message-ID: <354639.c2466815486@nixpkgs.nixlore.dev>
+In-Reply-To: <354639@nixpkgs.nixlore.dev>
+References: <354639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354587#issuecomment-2466815481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354639#issuecomment-2466815486
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

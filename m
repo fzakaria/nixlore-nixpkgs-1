@@ -1,27 +1,85 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
-Date: Sun, 10 Nov 2024 02:52:19 +0000
-Message-ID: <353724.rc1835565638@nixpkgs.nixlore.dev>
-In-Reply-To: <353724.rc1835513393@nixpkgs.nixlore.dev>
-References: <353724@nixpkgs.nixlore.dev> <353724.rc1835513393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libvirt: 10.5.0 -> 10.9.0
+Date: Sun, 10 Nov 2024 03:38:54 +0000
+Message-ID: <353684.c2466568335@nixpkgs.nixlore.dev>
+In-Reply-To: <353684@nixpkgs.nixlore.dev>
+References: <353684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#discussion_r1835565638
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353684#issuecomment-2466568335
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  pname = "apidog";
-> +  version = "2.6.28";
-> +  name = "${pname}-${version}";
-> +
-> +  # First fetch the zip file
-> +  zipFile = fetchzip {
-> +    url = "https://file-assets.apidog.com/download/Apidog-linux-latest.zip";
-> +    sha256 = "sha256-8Lhyt3GkwBKBpdyd1phqDRPVsBZUwUNVpzG8UlaevwI=";
+## `nixpkgs-review` result
 
-Looks like they are constantly updating the hash even though the package is the same. From what I've seen, they don't offer fixed versions for the zip files.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353684`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perl540Packages.SysVirt
+- perl540Packages.SysVirt.devdoc
+
+  :white_check_mark: 20 packages built:
+
+- appvm
+- fdroidserver
+- fdroidserver.dist
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- mgmt
+- ocamlPackages.ocaml_libvirt
+- python311Packages.libvirt
+- python311Packages.libvirt.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_4.ruby-libvirt
+- virt-manager
+- virt-manager.dist
+- virt-viewer
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- perl540Packages.SysVirt
+- perl540Packages.SysVirt.devdoc
+
+  :white_check_mark: 20 packages built:
+
+- appvm
+- fdroidserver
+- fdroidserver.dist
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- mgmt
+- ocamlPackages.ocaml_libvirt
+- python311Packages.libvirt
+- python311Packages.libvirt.dist
+- python312Packages.libvirt
+- python312Packages.libvirt.dist
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_1.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_4.ruby-libvirt
+- virt-manager
+- virt-manager.dist
+- virt-viewer

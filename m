@@ -1,27 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mapproxy:_3.0.1_=E2=86=92_3.1.0?=
-Date: Sun, 10 Nov 2024 10:39:34 +0000
-Message-ID: <354957.c2466680997@nixpkgs.nixlore.dev>
-In-Reply-To: <354957@nixpkgs.nixlore.dev>
-References: <354957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starc: init at 0.7.5
+Date: Sun, 10 Nov 2024 10:40:06 +0000
+Message-ID: <354961.r2425716482@nixpkgs.nixlore.dev>
+In-Reply-To: <354961@nixpkgs.nixlore.dev>
+References: <354961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354957#issuecomment-2466680997
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354961#pullrequestreview-2425716482
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 354957`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mapproxy
-- mapproxy.dist
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

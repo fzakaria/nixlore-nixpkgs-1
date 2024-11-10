@@ -1,23 +1,53 @@
-From: "michelealbrigo" <michelealbrigo@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_unifi_8.5.6_=E2=86=92_8.6.9?=
-Date: Sun, 10 Nov 2024 19:22:54 +0000
-Message-ID: <355028.c2466854408@nixpkgs.nixlore.dev>
-In-Reply-To: <355028@nixpkgs.nixlore.dev>
-References: <355028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uhdm, surelog 1.83 -> 1.84-unstable-2024-11-09
+Date: Sun, 10 Nov 2024 19:23:02 +0000
+Message-ID: <355048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355028#issuecomment-2466854408
-X-GitHub-Login: michelealbrigo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355048
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hydra does not build and cache mongodb from source due to its license. There is a binary available from upstream though, you can try this in your config (I haven't tested unifi with it):
-> 
-> `services.unifi.mongodbPackage = pkgs.mongodb-ce;`
+Update both, UHDM and Surelog (that are somewhat version-locked) to 1.84 and their respective latest unstable upstream git hashes.
 
-Thank you, mongodb-ce solves the "build" part of the problem. The version seems to be correct (mongodb 7.x in both cases), but Unifi does not work because its mongodb instance didn't start, it just kept coredumping. I've tried both by just stating that Unifi's mongodb package is mongodb-ce (as you said) and enabling the mongodb service with mongodb-ce as package, same result.
+Two separate commits for UHDM and Surelog.
 
-In case anybody hits this same problem, it was due to a cpu flag configuration issue (I'm working on a QEMU vm), and I found the solution here: https://stackoverflow.com/questions/75472647/mongodb-service-startup-problem-on-ubuntu-22-04-coredump (setting cpu to "host").
+Replaces #332963 #354369
 
-Now it's working, I'll wait for your PR to merge and build to migrate my setup. Thank you!
+Also, adding myself as maintainer as discussed in https://github.com/NixOS/nixpkgs/pull/311846#issuecomment-2119457410
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355048
+base-commit: 8aed22ecd71e5b67e5299efae8b9dc580dec711c

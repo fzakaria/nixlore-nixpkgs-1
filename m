@@ -1,47 +1,86 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ad: init at 0.1.3
-Date: Sun, 10 Nov 2024 15:27:55 +0000
-Message-ID: <355006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ad: init at 0.1.3
+Date: Sun, 10 Nov 2024 15:27:56 +0000
+Message-ID: <355006.patch.6a695ba78641@nixpkgs.nixlore.dev>
+In-Reply-To: <355006@nixpkgs.nixlore.dev>
+References: <355006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355006/commits/6a695ba7864143c4cf79e0980bd445d760728a3e
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/ad/package.nix | 61 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/ad/ad/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355006
-base-commit: 608a4a6e70426ea21661d72315b463bb67fe4496
+diff --git a/pkgs/by-name/ad/ad/package.nix b/pkgs/by-name/ad/ad/package.nix
+new file mode 100644
+index 000000000000..2fdf571d1d11
+--- /dev/null
++++ b/pkgs/by-name/ad/ad/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "ad";
++  version = "0.1.3";
++
++  src = fetchFromGitHub {
++    owner = "sminez";
++    repo = "ad";
++    rev = "refs/tags/${version}";
++    hash = "sha256-l1SyrJW3lZIvoFZG57Bj134sUcoq60xfeXjzVaZPfzs=";
++  };
++
++  cargoHash = "sha256-wpR9wZA5SGyLI1ScfZwSENuUMI/iX3YS0P/o9drIwoo=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  checkFlags = [
++    # both assume `/usr/bin/sh` exists
++    "--skip=buffer::tests::try_expand_known_works::file_that_exists_abs_path"
++    "--skip=buffer::tests::try_expand_known_works::file_that_exists_abs_path_with_addr"
++  ];
++
++  postInstall = ''
++    installManPage doc/man/ad.1
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++
++  meta = {
++    description = "Adaptable text editor";
++    longDescription = ''
++      ad (pronounced A.D.) is an attempt at combining a modal
++      editing interface of likes of vi and kakoune with the
++      approach to extensibility of Plan9's Acme. Inside
++      of ad text is something you can execute as well as edit.
++
++      It is primarily intended as playground for experimenting
++      with implementing various text editor features and
++      currently is not at all optimised or feature complete
++      enough for use as your main text editor.
++    '';
++    homepage = "https://github.com/sminez/ad";
++    license = lib.licenses.mit;
++    mainProgram = "ad";
++    maintainers = with lib.maintainers; [ aleksana ];
++    # rely on unix domain socket
++    # https://github.com/sminez/ad/issues/28
++    platforms = lib.platforms.unix;
++  };
++}

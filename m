@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.aiogram:_3.13.1_=E2=86=92_3.1?= =?utf-8?q?4.0?=
-Date: Sun, 10 Nov 2024 13:20:09 +0000
-Message-ID: <354881.merged.1731244809@nixpkgs.nixlore.dev>
-In-Reply-To: <354881@nixpkgs.nixlore.dev>
-References: <354881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel-agent: init at 0.7.4; beszel: 0.6.2 -> 0.7.4
+Date: Sun, 10 Nov 2024 13:20:11 +0000
+Message-ID: <354978.rc1835694585@nixpkgs.nixlore.dev>
+In-Reply-To: <354978.rc1835680613@nixpkgs.nixlore.dev>
+References: <354978@nixpkgs.nixlore.dev> <354978.rc1835680613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354881
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354978#discussion_r1835694585
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b76729d134159fc95aa0552a2220463afa3039e.
+> diff --git a/pkgs/by-name/be/beszel-agent/package.nix b/pkgs/by-name/be/beszel-agent/package.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
+> +
+
+ok

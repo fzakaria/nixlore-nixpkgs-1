@@ -1,16 +1,27 @@
-From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] umoria: unpin from gcc-9
-Date: Sun, 10 Nov 2024 06:42:06 +0000
-Message-ID: <351467.c2466610785@nixpkgs.nixlore.dev>
-In-Reply-To: <351467@nixpkgs.nixlore.dev>
-References: <351467@nixpkgs.nixlore.dev>
+Date: Sun, 10 Nov 2024 07:49:59 +0000
+Message-ID: <351467.rc1835613484@nixpkgs.nixlore.dev>
+In-Reply-To: <351467.rc1835599591@nixpkgs.nixlore.dev>
+References: <351467@nixpkgs.nixlore.dev> <351467.rc1835599591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467#issuecomment-2466610785
-X-GitHub-Login: kenranunderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351467#discussion_r1835613484
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've checked it out and shortly tried it with my old save game, so I can confirm that it works :+1:
-As for the details, I'm not familiar enough with the matter, but not being restricted to `gcc` 9 seems nice.
+> diff --git a/pkgs/by-name/um/umoria/package.nix b/pkgs/by-name/um/umoria/package.nix
+> @@ -21,6 +22,38 @@ gcc9Stdenv.mkDerivation rec {
+> [...]
+> +      name = "clang-crash.patch";
+> +      url = "https://github.com/dungeons-of-moria/umoria/commit/d073e8f867c49bb04a02c1995dd3efb0c5cc07e7.patch";
+> +      hash = "sha256-4uwO8fe4M5jt0IM0z6MjO8UaEezweMA5L+pusel4VUU=";
+> +    })
+> +  ];
+> +
+> +  postPatch = ''
+> +    # Do not apply blanter -Werror as it tends to fail on fresher
+
+Yeah, good catch! Fixed to `blanket`.

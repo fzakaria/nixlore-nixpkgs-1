@@ -1,27 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
-Date: Sat, 09 Nov 2024 23:30:35 +0000
-Message-ID: <337212.rc1835546846@nixpkgs.nixlore.dev>
-In-Reply-To: <337212.rc1835545869@nixpkgs.nixlore.dev>
-References: <337212@nixpkgs.nixlore.dev> <337212.rc1835545869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surreal-engine: init at 2024-11-08
+Date: Sun, 10 Nov 2024 02:53:08 +0000
+Message-ID: <337069.r2425620934@nixpkgs.nixlore.dev>
+In-Reply-To: <337069@nixpkgs.nixlore.dev>
+References: <337069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1835546846
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337069#pullrequestreview-2425620934
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix b/pkgs/by-name/am/amazon-cloudwatch-agent/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      inherit (nixosTests) amazon-cloudwatch-agent;
-> +    };
-> +
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "CloudWatch Agent enables you to collect and export host-level metrics and logs on instances running Linux or Windows server.";
+Approved.
 
-Fixed.
+Reviewed-by: Tombert <Tombert@users.noreply.github.com>

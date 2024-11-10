@@ -1,16 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-headless: enable OpenCL by default
-Date: Sun, 10 Nov 2024 07:42:54 +0000
-Message-ID: <354937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-headless: enable OpenCL by default
+Date: Sun, 10 Nov 2024 07:42:55 +0000
+Message-ID: <354937.patch.83f53ccde714@nixpkgs.nixlore.dev>
+In-Reply-To: <354937@nixpkgs.nixlore.dev>
+References: <354937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354937/commits/83f53ccde714f5b28b745fb8aaf090084cf1164e
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently this is commonly used for hardware-accelerated tone-mapping and it doesn't cost us much to enable.
+Apparently this is commonly used for hardware-accelerated tone-mapping and it
+doesn't cost us much to enable.
 
 Closure size diff:
 
@@ -18,37 +21,20 @@ Closure size diff:
 /nix/store/6gk6cll5y1g50m6z4dd384a4q5r59fgn-ffmpeg-headless-7.1-bin	 233817848
 
 About 800K is next to nothing.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/354937
-base-commit: 83eb371603a69639a3e588466a246d00795559c9
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index eab578cf931f..abf52b5c761e 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -87,7 +87,7 @@
+ , withNvdec ? withHeadlessDeps && withNvcodec
+ , withNvenc ? withHeadlessDeps && withNvcodec
+ , withOpenal ? withFullDeps # OpenAL 1.1 capture support
+-, withOpencl ? withFullDeps
++, withOpencl ? withHeadlessDeps
+ , withOpencoreAmrnb ? withFullDeps && withVersion3 # AMR-NB de/encoder
+ , withOpencoreAmrwb ? withFullDeps && withVersion3 # AMR-WB decoder
+ , withOpengl ? withFullDeps && !stdenv.hostPlatform.isDarwin # OpenGL rendering

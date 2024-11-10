@@ -1,48 +1,70 @@
-From: "guiguid" <guiguid@users.noreply.github.com>
+From: "Guillaume DELVIT" <guiguidgithub@dgir.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlpage 0.29.0 -> 0.30.1
-Date: Sun, 10 Nov 2024 21:35:29 +0000
-Message-ID: <355075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite 0.29.0 -> 0.30.1
+Date: Sun, 10 Nov 2024 21:35:30 +0000
+Message-ID: <355075.patch.41b86d5d1a25@nixpkgs.nixlore.dev>
+In-Reply-To: <355075@nixpkgs.nixlore.dev>
+References: <355075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355075/commits/41b86d5d1a25bece2cb0ce813dd32abd9e9d6c1c
 X-GitHub-Login: guiguid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update SQLPage to [0.30.1 release](https://github.com/lovasoa/SQLpage/releases)
-with tabler/icons-sprite@3.21.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x]  Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/sqlpage/package.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355075
-base-commit: 1593115346ba043ff621ee5e88e95c083d9023b8
+diff --git a/pkgs/by-name/sq/sqlpage/package.nix b/pkgs/by-name/sq/sqlpage/package.nix
+index 148cc8d944a8..6dde56b916fc 100644
+--- a/pkgs/by-name/sq/sqlpage/package.nix
++++ b/pkgs/by-name/sq/sqlpage/package.nix
+@@ -30,8 +30,8 @@ let
+     hash = "sha256-sYy7qNJW7RTuaNA0jq6Yrtfs57ypYrItZ3f8T7kqfPM=";
+   };
+   tablerIcons = fetchurl {
+-    url = "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.10.0/dist/tabler-sprite.svg";
+-    hash = "sha256-lEUAtxI+NffqLDllirLgcCRjEgbeCaz9Gkn3Tu9e9F4=";
++    url = "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.21.0/dist/tabler-sprite.svg";
++    hash = "sha256-TUlx6LLnZ7sDN7Xzt+/zAuxLYgUkQSqRgdQm8H4cohY=";
+   };
+   tomselect = fetchurl {
+     url = "https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.popular.min.js";
+@@ -41,13 +41,13 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlpage";
+-  version = "0.29.0";
++  version = "0.30.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lovasoa";
+     repo = "SQLpage";
+     rev = "v${version}";
+-    hash = "sha256-wI+nXrjX98vqyCE6Ofa5KxKUvpLfHqd7KFCsILuOnGk=";
++    hash = "sha256-D9+HTRxs+vT+ThkijUsVnNXaw6jU+tUzIx+MxIIiFdA=";
+   };
+ 
+   postPatch = ''
+@@ -63,18 +63,15 @@ rustPlatform.buildRustPackage rec {
+     substituteInPlace sqlpage/sqlpage.js \
+       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js */' \
+       "$(cat ${tablerJs})"
+-    substituteInPlace sqlpage/sqlpage.js \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/list.js-fixed@2.3.4/dist/list.min.js */' \
+-      "$(cat ${listJsFixed})"
+     substituteInPlace sqlpage/tabler-icons.svg \
+-      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.10.0/dist/tabler-sprite.svg */' \
++      --replace-fail '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.21.0/dist/tabler-sprite.svg */' \
+       "$(cat ${tablerIcons})"
+     substituteInPlace sqlpage/tomselect.js \
+       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.popular.min.js */' \
+       "$(cat ${tomselect})"
+   '';
+ 
+-  cargoHash = "sha256-/B8tayEbyOsc0/po1YQKtp694X12B3I50OU4cMwJo8Q=";
++  cargoHash = "sha256-w1Vekeia7pqZqPk+YsPfX4cqzfveEcDo3eFNL4DSsLA=";
+ 
+   nativeBuildInputs = [
+     pkg-config

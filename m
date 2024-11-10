@@ -1,47 +1,47 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pflask: nixfmt
-Date: Sun, 10 Nov 2024 08:30:20 +0000
-Message-ID: <354944.patch.f92bb6938fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pflask: add bot-wxt1221 as maintainers
+Date: Sun, 10 Nov 2024 08:30:21 +0000
+Message-ID: <354944.patch.bfa332cb9fc1@nixpkgs.nixlore.dev>
 In-Reply-To: <354944@nixpkgs.nixlore.dev>
 References: <354944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354944/commits/f92bb6938fc791d16c5d68a0a86aaf4e0c2ba768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354944/commits/bfa332cb9fc1e7ff45608ef1cdf94f5e20ac9d28
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pf/pflask/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/pf/pflask/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pf/pflask/package.nix b/pkgs/by-name/pf/pflask/package.nix
-index 53ed1e5a342c..3ca204b709c8 100644
+index 3ca204b709c8..1596498cd9ac 100644
 --- a/pkgs/by-name/pf/pflask/package.nix
 +++ b/pkgs/by-name/pf/pflask/package.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, python3, wafHook }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  python3,
-+  wafHook,
-+}:
+@@ -7,13 +7,13 @@
+   wafHook,
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation ({
    pname = "pflask";
-@@ -21,7 +28,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
+   version = "unstable-2018-01-23";
  
--  nativeBuildInputs = [ python3 wafHook ];
-+  nativeBuildInputs = [
-+    python3
-+    wafHook
-+  ];
- 
-   postInstall = ''
-     mkdir -p $out/bin
+   src = fetchFromGitHub {
+     owner = "ghedo";
+-    repo = pname;
++    repo = "pflask";
+     rev = "9ac31ffe2ed29453218aac89ae992abbd6e7cc69";
+     hash = "sha256-bAKPUj/EipZ98kHbZiFZZI3hLVMoQpCrYKMmznpSDhg=";
+   };
+@@ -44,6 +44,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://ghedo.github.io/pflask/";
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.linux;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
+   };
+-}
++})

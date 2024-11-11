@@ -1,58 +1,56 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] edgedb: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:12:49 +0000
-Message-ID: <355156.patch.b7cdb23daea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/27] eludris: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:12:50 +0000
+Message-ID: <355156.patch.7d98bd5b523e@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/b7cdb23daea13ef1dcad59f7889827b639fde126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/7d98bd5b523e59bffc5029d6c1f6bbb7a9e612dc
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/edgedb/default.nix | 6 ------
- pkgs/top-level/all-packages.nix          | 4 +---
- 2 files changed, 1 insertion(+), 9 deletions(-)
+ pkgs/tools/misc/eludris/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix     | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/edgedb/default.nix b/pkgs/tools/networking/edgedb/default.nix
-index 08a129090b28..7355cd8332e1 100644
---- a/pkgs/tools/networking/edgedb/default.nix
-+++ b/pkgs/tools/networking/edgedb/default.nix
-@@ -8,9 +8,6 @@
-   pkg-config,
-   curl,
-   openssl,
--  Security,
--  CoreServices,
--  libiconv,
-   xz,
-   substituteAll,
-   # for passthru.tests:
-@@ -55,9 +52,6 @@ rustPlatform.buildRustPackage rec {
-       openssl
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      CoreServices
--      Security
--      libiconv
-       xz
-     ];
+diff --git a/pkgs/tools/misc/eludris/default.nix b/pkgs/tools/misc/eludris/default.nix
+index 756324c1a8b2..a2dfd52d18cf 100644
+--- a/pkgs/tools/misc/eludris/default.nix
++++ b/pkgs/tools/misc/eludris/default.nix
+@@ -3,8 +3,6 @@
+ , rustPlatform
+ , openssl
+ , pkg-config
+-, stdenv
+-, Security
+ }:
  
+ rustPlatform.buildRustPackage rec {
+@@ -22,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoBuildFlags = [ "-p eludris" ];
+   cargoTestFlags = [ "-p eludris" ];
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++  buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];
+ 
+   meta = with lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5becf8ec1282..a4c3c7db22a5 100644
+index a4c3c7db22a5..aa2cd1b06a55 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -337,9 +337,7 @@ with pkgs;
-     catch2 = catch2_3;
-   };
+@@ -339,9 +339,7 @@ with pkgs;
  
--  edgedb = callPackage ../tools/networking/edgedb {
--    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
+   edgedb = callPackage ../tools/networking/edgedb { };
+ 
+-  eludris = callPackage ../tools/misc/eludris {
+-    inherit (darwin.apple_sdk.frameworks) Security;
 -  };
-+  edgedb = callPackage ../tools/networking/edgedb { };
++  eludris = callPackage ../tools/misc/eludris { };
  
-   eludris = callPackage ../tools/misc/eludris {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   enochecker-test = with python3Packages; callPackage ../development/tools/enochecker-test { };
+ 

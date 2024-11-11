@@ -1,16 +1,29 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cisco Packet Tracer 8 install broken
-Date: Sat, 09 Nov 2024 14:53:11 +0000
-Message-ID: <291445.c2466246804@nixpkgs.nixlore.dev>
-In-Reply-To: <291445@nixpkgs.nixlore.dev>
-References: <291445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lastversion, python3Packages.lastversion: init at 3.5.0
+Date: Mon, 11 Nov 2024 11:57:20 +0000
+Message-ID: <291176.rc1836560365@nixpkgs.nixlore.dev>
+In-Reply-To: <291176.patch.a457d05aaa87@nixpkgs.nixlore.dev>
+References: <291176@nixpkgs.nixlore.dev> <291176.patch.a457d05aaa87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291445#issuecomment-2466246804
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291176#discussion_r1836560365
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cooparo 
-I had a similar issue.  Finally realized the file wasn't named exactly as it is in the output.  Make sure the file name is exact before adding it to nix store.  I had an underscore in the wrong place, took me an hour to realize.
+> diff --git a/pkgs/development/python-modules/lastversion/default.nix b/pkgs/development/python-modules/lastversion/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "dvershinin";
+> +    repo = "lastversion";
+> +    rev = "v${version}";
+> +    hash = "sha256-SeDLpMP8cF6CC3qJ6V8dLErl6ihpnl4lHeBkp7jtQgI=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+
+```suggestion
+  build-system = [
+```

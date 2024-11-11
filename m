@@ -1,25 +1,15 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scmutils: init at 20230902
-Date: Mon, 11 Nov 2024 06:36:04 +0000
-Message-ID: <340184.rc1836024157@nixpkgs.nixlore.dev>
-In-Reply-To: <340184.rc1835762560@nixpkgs.nixlore.dev>
-References: <340184@nixpkgs.nixlore.dev> <340184.rc1835762560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: init at 2.2.1
+Date: Mon, 11 Nov 2024 13:12:38 +0000
+Message-ID: <340257.c2468149388@nixpkgs.nixlore.dev>
+In-Reply-To: <340257@nixpkgs.nixlore.dev>
+References: <340257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340184#discussion_r1836024157
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340257#issuecomment-2468149388
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scmutils/package.nix b/pkgs/by-name/sc/scmutils/package.nix
-> @@ -0,0 +1,68 @@
-> +{
-> +  stdenv,
-> +  fetchurl,
-> +  lib,
-> +  mitschemeX11,
-> +}:
-> +stdenv.mkDerivation rec {
-
-OK. I'll push an updated commit.
+Resolved

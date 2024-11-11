@@ -1,29 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockstream-electrs: init at 0.4.1-unstable-2024-11-25
-Date: Sun, 10 Nov 2024 09:29:09 +0000
-Message-ID: <318195.rc1835637993@nixpkgs.nixlore.dev>
-In-Reply-To: <318195.patch.5ae74b88829e@nixpkgs.nixlore.dev>
-References: <318195@nixpkgs.nixlore.dev> <318195.patch.5ae74b88829e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nlpo3: init at 1.3.0
+Date: Mon, 11 Nov 2024 16:53:14 +0000
+Message-ID: <318279.rc1836960465@nixpkgs.nixlore.dev>
+In-Reply-To: <318279.patch.7a26f140f9ec@nixpkgs.nixlore.dev>
+References: <318279@nixpkgs.nixlore.dev> <318279.patch.7a26f140f9ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318195#discussion_r1835637993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318279#discussion_r1836960465
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blockstream-electrs/package.nix b/pkgs/by-name/bl/blockstream-electrs/package.nix
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/development/python-modules/nlpo3/default.nix b/pkgs/development/python-modules/nlpo3/default.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +  # Make sure the final binary actually runs
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    $out/bin/electrs --version
-> +  '';
 > +
-> +  meta = {
-> +    description = "An efficient re-implementation of Electrum Server in Rust";
+> +  nativeBuildInputs = [
+> +    rustPlatform.cargoSetupHook
+> +    rustc
+> +    cargo
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
 
 ```suggestion
-    description = "Efficient re-implementation of Electrum server in Rust";
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 ```

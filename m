@@ -1,19 +1,25 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages: don't depend on setup hooks' bash eval (part with fewer rebuilds)
-Date: Mon, 11 Nov 2024 07:22:26 +0000
-Message-ID: <354811.c2467412460@nixpkgs.nixlore.dev>
-In-Reply-To: <354811@nixpkgs.nixlore.dev>
-References: <354811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.drms: fix build
+Date: Mon, 11 Nov 2024 07:25:58 +0000
+Message-ID: <354984.rc1836064327@nixpkgs.nixlore.dev>
+In-Reply-To: <354984.patch.bde4a877452c@nixpkgs.nixlore.dev>
+References: <354984@nixpkgs.nixlore.dev> <354984.patch.bde4a877452c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354811#issuecomment-2467412460
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354984#discussion_r1836064327
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I set `settings reuse-build-failures --set false` on nixbuild.net to rebuild it, but the same test failed again.
-> 
-> That was on `master`? Or is master consistently building even when **not** taking it from the cache?
+> diff --git a/pkgs/development/python-modules/drms/default.nix b/pkgs/development/python-modules/drms/default.nix
+> @@ -44,16 +44,19 @@ buildPythonPackage rec {
+>      pytest-doctestplus
+>    ];
+>  
+> -  disabledTests = [ "test_query_hexadecimal_strings" ];
+> +  disabledTests = [
+> +    "test_query_hexadecimal_strings"
 
-The failure happens when building `github:wolfgangwalther/nixpkgs/no-python-eval-master#legacyPackages.aarch64-linux.conan`.
+Why did you disable this test? It has passed on hydra.
+https://hydra.nixos.org/build/275370481/nixlog/1

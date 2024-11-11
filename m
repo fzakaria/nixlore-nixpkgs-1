@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] allmark: fix build
-Date: Mon, 11 Nov 2024 10:52:58 +0000
-Message-ID: <352579.rc1836477767@nixpkgs.nixlore.dev>
-In-Reply-To: <352579.patch.b97216bee63b@nixpkgs.nixlore.dev>
-References: <352579@nixpkgs.nixlore.dev> <352579.patch.b97216bee63b@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 11:14:32 +0000
+Message-ID: <352579.rc1836509205@nixpkgs.nixlore.dev>
+In-Reply-To: <352579.rc1836477767@nixpkgs.nixlore.dev>
+References: <352579@nixpkgs.nixlore.dev> <352579.rc1836477767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#discussion_r1836477767
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#discussion_r1836509205
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # add go module
 > +    (fetchpatch {
 
-Should vendor them here, see https://github.com/NixOS/nixpkgs/tree/master/pkgs#patches
+@Aleksanaa What do you mean? Add pr's url to here?

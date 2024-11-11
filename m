@@ -1,21 +1,19 @@
-From: "zi3m5f" <zi3m5f@users.noreply.github.com>
+From: "bastimeyer" <bastimeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.bids-validator: fix build
-Date: Mon, 11 Nov 2024 15:27:03 +0000
-Message-ID: <353943.c2468440974@nixpkgs.nixlore.dev>
-In-Reply-To: <353943@nixpkgs.nixlore.dev>
-References: <353943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 6.11.0 -> 7.0.0
+Date: Mon, 11 Nov 2024 15:55:01 +0000
+Message-ID: <354037.r2427636377@nixpkgs.nixlore.dev>
+In-Reply-To: <354037@nixpkgs.nixlore.dev>
+References: <354037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943#issuecomment-2468440974
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354037#pullrequestreview-2427636377
+X-GitHub-Login: bastimeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failure of `heudiconv` seems to be caused by `datalad`:
-```
-┃ │  ├─ ⚠ python3.12-datalad-1.1.3 failed with exit code 1 after ⏱ 12m20s in pytestCheckPhase
-┃ ├─ ⏸ python3.12-heudiconv-1.2.0
-```
+This requires a rebase, as files have been moved and reorganized. Otherwise, this looks fine, as there aren't any changes in the 7.0.0 release which packagers need to worry about, so it's merely a simple version bump and checksum update.
 
-I fixed `datalad` in #355222 (disabled a test).
+Referring to the docs in the changelog metadata is a good change.
+
+Thanks.

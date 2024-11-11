@@ -1,21 +1,18 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] polyglot: init at version 3.5.1
-Date: Mon, 11 Nov 2024 11:45:01 +0000
-Message-ID: <316541.r2427077792@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 20:33:11 +0000
+Message-ID: <316541.c2468975841@nixpkgs.nixlore.dev>
 In-Reply-To: <316541@nixpkgs.nixlore.dev>
 References: <316541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316541#pullrequestreview-2427077792
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316541#issuecomment-2468975841
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> There is an error on startup
+> [...]
 
-There is an error on startup
-```
-java.lang.UnsatisfiedLinkError: /home/user/.openjfx/cache/14/libprism_es2.so: libGL.so.1: cannot open shared object file: No such file or directory
-```
-But it seems to not affect the program much.
+Yeah I've been trying to figure it out since I packaged it. I just learned about the lib.makeLibraryPath function and all that, so I actually was able to fix it by explicitly adding it to the LD_LIBRARY_PATH.

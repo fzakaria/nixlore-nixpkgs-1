@@ -1,45 +1,73 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mlxtend: 0.23.1 -> 0.23.2
-Date: Mon, 11 Nov 2024 23:46:24 +0000
-Message-ID: <355306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mlxtend: 0.23.1 -> 0.23.2
+Date: Mon, 11 Nov 2024 23:46:25 +0000
+Message-ID: <355306.patch.2c60aa206cec@nixpkgs.nixlore.dev>
+In-Reply-To: <355306@nixpkgs.nixlore.dev>
+References: <355306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355306/commits/2c60aa206cec9e67ab4c9f2e1aed3386dbd8b0f7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mlxtend/default.nix        | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355306
-base-commit: f281060cd4780d81be250434844680f33809a933
+diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
+index 85c5c05f4eae..de19fc2bd64d 100644
+--- a/pkgs/development/python-modules/mlxtend/default.nix
++++ b/pkgs/development/python-modules/mlxtend/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mlxtend";
+-  version = "0.23.1";
++  version = "0.23.2";
+   pyproject = true;
+ 
+   disabled = isPy27;
+@@ -24,12 +24,12 @@ buildPythonPackage rec {
+     owner = "rasbt";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FlP6UqX/Ejk9c3Enm0EJ0xqy7iOhDlFqjWWxd4VIczQ=";
++    hash = "sha256-zkHc7jARGQf2YzQb1d2u/wKgqAAXk+WdNnu0cKvIAvQ=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     scipy
+     numpy
+     scikit-learn
+@@ -43,17 +43,17 @@ buildPythonPackage rec {
+   pytestFlagsArray = [ "-sv" ];
+ 
+   disabledTestPaths = [
+-    # image tests download files over the network
+-    "mlxtend/image"
++    "mlxtend/evaluate/f_test.py" # need clean
++    "mlxtend/evaluate/tests/test_feature_importance.py" # urlopen error
++    "mlxtend/evaluate/tests/test_bias_variance_decomp.py" # keras.api._v2
++    "mlxtend/evaluate/tests/test_bootstrap_point632.py" # keras.api._v2
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library of Python tools and extensions for data science";
+     homepage = "https://github.com/rasbt/mlxtend";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ evax ];
+-    platforms = platforms.unix;
+-    # incompatible with nixpkgs scikit-learn version
+-    broken = true;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ evax ];
++    platforms = lib.platforms.unix;
+   };
+ }

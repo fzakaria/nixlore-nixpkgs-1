@@ -1,15 +1,18 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zammad: 6.3.1 -> 6.4.0
-Date: Mon, 11 Nov 2024 17:04:11 +0000
-Message-ID: <355199.c2468648708@nixpkgs.nixlore.dev>
-In-Reply-To: <355199@nixpkgs.nixlore.dev>
-References: <355199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update email for drawbu
+Date: Mon, 11 Nov 2024 17:09:12 +0000
+Message-ID: <355236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355199#issuecomment-2468648708
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355236
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above-mentioned issues are addressed in #277456.
+Just checked contributors.nix, and I made a typo in my email for my information.
+Sorry about that... :(
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355236
+base-commit: 7fb7b900cd637fc6976a50c2b6fc6fbfebafc00a

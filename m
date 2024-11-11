@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rksm" <rksm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: do not limit credentials functionality to DNS/S3 config
-Date: Sun, 10 Nov 2024 22:43:53 +0000
-Message-ID: <348344.merged.1731278633@nixpkgs.nixlore.dev>
-In-Reply-To: <348344@nixpkgs.nixlore.dev>
-References: <348344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-graph: init at 0.7.0, add maintainer rksm
+Date: Mon, 11 Nov 2024 01:43:17 +0000
+Message-ID: <348297.c2467071168@nixpkgs.nixlore.dev>
+In-Reply-To: <348297@nixpkgs.nixlore.dev>
+References: <348297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348344
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348297#issuecomment-2467071168
+X-GitHub-Login: rksm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 871087c18d344abaa569e7d1b7c1af576aab877f.
+Any chance this can be merged? Happy to add/maintain other packages but my maintainer entry depends on this PR.

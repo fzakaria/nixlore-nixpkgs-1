@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mutmut: 2.2.0 -> 3.2.0
-Date: Mon, 11 Nov 2024 00:47:35 +0000
-Message-ID: <350120.rc1835837240@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 00:52:49 +0000
+Message-ID: <350120.rc1835838753@nixpkgs.nixlore.dev>
 In-Reply-To: <350120.rc1835830316@nixpkgs.nixlore.dev>
 References: <350120@nixpkgs.nixlore.dev> <350120.rc1835830316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350120#discussion_r1835837240
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350120#discussion_r1835838753
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,23 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > -  passthru.tests.version = testers.testVersion { package = self; };
 
-Mutmut doesn't support `--version`:
-
-```
-building '/nix/store/q3rx8k67qq0vdb71f75dxyxwai24rl99-mutmut-3.2.0-test-version.drv'...
-mutmut --version returned a non-zero exit code.
-Usage: mutmut [OPTIONS] COMMAND [ARGS]...
-Try 'mutmut --help' for help.
-
-Error: No such option: --version
-error: builder for '/nix/store/q3rx8k67qq0vdb71f75dxyxwai24rl99-mutmut-3.2.0-test-version.drv' failed with exit code 1;
-       last 5 log lines:
-       > mutmut --version returned a non-zero exit code.
-       > Usage: mutmut [OPTIONS] COMMAND [ARGS]...
-       > Try 'mutmut --help' for help.
-       >
-       > Error: No such option: --version
-       For full logs, run 'nix log /nix/store/q3rx8k67qq0vdb71f75dxyxwai24rl99-mutmut-3.2.0-test-version.drv'.
-```
-
-Or did I misunderstand?
+Oh okay, I thought you removed it only because you don't do the self definition anymore

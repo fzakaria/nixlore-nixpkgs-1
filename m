@@ -1,19 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [24.05] python312Packages.celery: disable flaky test
-Date: Mon, 11 Nov 2024 01:42:16 +0000
-Message-ID: <354728.c2467070361@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 01:44:54 +0000
+Message-ID: <354728.c2467072478@nixpkgs.nixlore.dev>
 In-Reply-To: <354728@nixpkgs.nixlore.dev>
 References: <354728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354728#issuecomment-2467070361
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354728#issuecomment-2467072478
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is not the broken test though.
+That's exactly the failure we're seeing on stable though:
 ```
+=================================== FAILURES ===================================
 _____________________ UtilsTest.test_parse_email_addresses _____________________
 
 self = <tests.test_utils.UtilsTest testMethod=test_parse_email_addresses>
@@ -33,5 +34,4 @@ E
 E       - ()
 E       + (EmailAddress(name='Оле', email='name@company.ru'),
 E       +  EmailAddress(name='\'"z, z"\'', email='ya@ya.ru'))
-
-tests/test_utils.py:110: AssertionError
+```

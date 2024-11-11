@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] poptracker: 0.29.0 -> 0.30.1
-Date: Mon, 11 Nov 2024 15:35:04 +0000
-Message-ID: <355224.patch.68ba25d1bc0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] ddns-go: 6.8.0 -> 6.8.1
+Date: Mon, 11 Nov 2024 15:35:05 +0000
+Message-ID: <355224.patch.30e99bbff762@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/68ba25d1bc0c77b1c662a690ef758cead457c088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/30e99bbff762b62b3e97564a4781a0f731db157c
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/poptracker/package.nix | 4 ++--
+ pkgs/by-name/dd/ddns-go/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-index b0b6f93f9d5e..f29f75853f93 100644
---- a/pkgs/by-name/po/poptracker/package.nix
-+++ b/pkgs/by-name/po/poptracker/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/dd/ddns-go/package.nix b/pkgs/by-name/dd/ddns-go/package.nix
+index 37b971c477de..ed322327016a 100644
+--- a/pkgs/by-name/dd/ddns-go/package.nix
++++ b/pkgs/by-name/dd/ddns-go/package.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poptracker";
--  version = "0.29.0";
-+  version = "0.30.1";
+ buildGoModule rec {
+   pname = "ddns-go";
+-  version = "6.8.0";
++  version = "6.8.1";
  
    src = fetchFromGitHub {
-     owner = "black-sliver";
-     repo = "PopTracker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rkEaq8YLt0NhspXVgEqZ/9FF7GDlTU5fKgWGXeA6UX4=";
-+    hash = "sha256-U1C0vwHcUfjBPGLcmmWFqaKmIMPlV/FumIbFJ6JDBFc=";
-     fetchSubmodules = true;
+     owner = "jeessy2";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-zVNlsFPSLI8mXBUOo8z7nM4nShNd0ZwG5lZL2VyeGi8=";
++    hash = "sha256-a8torNtFdBq19a4eb0uMgivtF7FUF1DX6g8kyCc4Gxg=";
    };
  
+   vendorHash = "sha256-D66uremGVcTcyBlCA9vrQM5zGPFR96FqVak6tATEdI0=";

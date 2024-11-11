@@ -1,15 +1,27 @@
-From: "youwen5" <youwen5@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Mon, 11 Nov 2024 02:15:09 +0000
-Message-ID: <347222.c2467099488@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmars: init at 0.9.4
+Date: Mon, 11 Nov 2024 02:53:47 +0000
+Message-ID: <347177.rc1835896705@nixpkgs.nixlore.dev>
+In-Reply-To: <347177.rc1835693259@nixpkgs.nixlore.dev>
+References: <347177@nixpkgs.nixlore.dev> <347177.rc1835693259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2467099488
-X-GitHub-Login: youwen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347177#discussion_r1835896705
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewpi Please pull (and squash) <https://github.com/matthewpi/nixpkgs/pull/1> to add aarch64 support and bump the version to 1.0.1-a.19
+> diff --git a/pkgs/by-name/pm/pmars/package.nix b/pkgs/by-name/pm/pmars/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  stdenv,
+> +  lib,
+> +  fetchzip,
+> +  installShellFiles,
+> +  libX11,
+> +  ncurses,
+> +  pkg-config,
+> +  graphxMode ? "${if stdenv.hostPlatform.isLinux then "XWIN" else "CURSES"}GRAPHX",
+
+Yes

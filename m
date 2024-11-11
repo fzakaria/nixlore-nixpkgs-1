@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.05] nvidia-container-toolkit: only mount existing paths in the host
-Date: Mon, 11 Nov 2024 16:54:42 +0000
-Message-ID: <337685.r2427767379@nixpkgs.nixlore.dev>
-In-Reply-To: <337685@nixpkgs.nixlore.dev>
-References: <337685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.audiofs: init at 0.3
+Date: Mon, 11 Nov 2024 21:53:05 +0000
+Message-ID: <337568.closed.1731361985@nixpkgs.nixlore.dev>
+In-Reply-To: <337568@nixpkgs.nixlore.dev>
+References: <337568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337685#pullrequestreview-2427767379
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337568
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] ofborg passes
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed without merging.

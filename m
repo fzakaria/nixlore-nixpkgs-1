@@ -1,13 +1,13 @@
-From: "felixdorn" <felixdorn@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] package-version-server: init at 0.0.7
-Date: Mon, 11 Nov 2024 17:12:23 +0000
-Message-ID: <353527.rc1836980615@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 17:16:07 +0000
+Message-ID: <353527.rc1836984340@nixpkgs.nixlore.dev>
 In-Reply-To: <353527.rc1836495069@nixpkgs.nixlore.dev>
 References: <353527@nixpkgs.nixlore.dev> <353527.rc1836495069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353527#discussion_r1836980615
-X-GitHub-Login: felixdorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353527#discussion_r1836984340
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    description = "A language server that handles hover information in package.json files";
 
-Yeah, I've read the guidelines.  I'll make the change, since it's enforced, apparently.
-
-Do you have a post or something that explains the reasoning behind this? This is a very weird convention, and I don't think it's a good one.
+There was some discussion in #317959

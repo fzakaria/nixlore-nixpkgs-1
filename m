@@ -1,31 +1,27 @@
-From: "shivaraj-bh" <me@shivaraj-bh.in>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyhanko: Unmark broken on darwin
-Date: Mon, 11 Nov 2024 10:45:47 +0000
-Message-ID: <355177.patch.c9a2725a061e@nixpkgs.nixlore.dev>
-In-Reply-To: <355177@nixpkgs.nixlore.dev>
-References: <355177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-stage-1: Do not run code from stage 2 until it's actually time to switch-root.
+Date: Mon, 11 Nov 2024 10:50:42 +0000
+Message-ID: <355166.rc1836468762@nixpkgs.nixlore.dev>
+In-Reply-To: <355166.rc1836381389@nixpkgs.nixlore.dev>
+References: <355166@nixpkgs.nixlore.dev> <355166.rc1836381389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355177/commits/c9a2725a061e0ac7e9c1756d93d9c4aa8343e05f
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355166#discussion_r1836468762
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhanko/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/pkgs/by-name/ch/chroot-realpath/package.nix b/pkgs/by-name/ch/chroot-realpath/package.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +let
+> +  cargo = builtins.fromTOML (builtins.readFile ./Cargo.toml);
+> +in
+> +rustPlatform.buildRustPackage {
+> +  pname = cargo.package.name;
+> +  version = cargo.package.version;
+> +
+> +  src = ./.;
 
-diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
-index cf46658aec26..30b7533e7de4 100644
---- a/pkgs/development/python-modules/pyhanko/default.nix
-+++ b/pkgs/development/python-modules/pyhanko/default.nix
-@@ -128,8 +128,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/MatthiasValvekens/pyHanko/blob/v${version}/docs/changelog.rst";
-     license = lib.licenses.mit;
-     maintainers = [ ];
--    # Most tests fail with:
--    # OSError: One or more parameters passed to a function were not valid.
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+This is why I wanted to use filesets but we're not allowed :( I'll move things to `src`

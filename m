@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zap-chip: split GUI off into zap-chip-gui
-Date: Mon, 11 Nov 2024 14:35:46 +0000
-Message-ID: <354249.c2468327078@nixpkgs.nixlore.dev>
-In-Reply-To: <354249@nixpkgs.nixlore.dev>
-References: <354249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.libffi: init at 35
+Date: Mon, 11 Nov 2024 14:43:29 +0000
+Message-ID: <354108.merged.1731336209@nixpkgs.nixlore.dev>
+In-Reply-To: <354108@nixpkgs.nixlore.dev>
+References: <354108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354249#issuecomment-2468327078
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354108
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. I don't have anything to test with other than building python312Packages.home-assistant-chip-wheels.
+Merged into master as 84c3711f65f9ec517706d6154430fa246cf99f85.

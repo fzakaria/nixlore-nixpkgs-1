@@ -1,53 +1,41 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "Walter McKelvie" <walt@mckelvie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "systemd: 256.6 -> 256.7"
-Date: Mon, 11 Nov 2024 21:29:59 +0000
-Message-ID: <355284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "systemd: 256.6 -> 256.7"
+Date: Mon, 11 Nov 2024 21:30:00 +0000
+Message-ID: <355284.patch.43988b1f62b9@nixpkgs.nixlore.dev>
+In-Reply-To: <355284@nixpkgs.nixlore.dev>
+References: <355284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355284/commits/43988b1f62b927134e33246a20f6edcba4f1d4ff
 X-GitHub-Login: waltmck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reverts commit 66f78a930360b52e5d3ac6db9112eea3fcfbbc32.
-
-systemd 256.7 [introduces a breaking change](https://github.com/systemd/systemd/issues/35026) to `systemd-boot` causing the system to fail to boot on some architectures (including generation rollback) and necessitating manual recovery. From the discussion, it looks like there are some pretty serious fundamentally mistaken assumptions in their code which may take some time to rectify. In order to avoid bricking our users by default, we should revert to the last working version until this issue is worked out upstream.
-
-Pinging maintainers:
-@flokli
-@kloenk
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355284
-base-commit: b7256c37d632db25692d874276088f0d610c1bff
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 691dd4f815ba..0f3ed0d9ec58 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -185,7 +185,7 @@ assert withBootloader -> withEfi;
+ let
+   wantCurl = withRemote || withImportd;
+   wantGcrypt = withResolved || withImportd;
+-  version = "256.7";
++  version = "256.6";
+ 
+   # Use the command below to update `releaseTimestamp` on every (major) version
+   # change. More details in the commentary at mesonFlags.
+@@ -203,7 +203,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "systemd";
+     repo = "systemd";
+     rev = "v${version}";
+-    hash = "sha256-x214fOhEWLoiexRrN4lGx4Pqx2+jYN94w9GzntVRcZ4=";
++    hash = "sha256-HQ8kO7Y23RZJnT9XaiclVSSNRW/ApA0D5QbMHQkN5FM=";
+   };
+ 
+   # On major changes, or when otherwise required, you *must* :

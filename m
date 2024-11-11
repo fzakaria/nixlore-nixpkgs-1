@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] completely: 0.5.2 -> 0.6.3, move to by-name
-Date: Mon, 11 Nov 2024 05:31:31 +0000
-Message-ID: <354974.merged.1731303091@nixpkgs.nixlore.dev>
-In-Reply-To: <354974@nixpkgs.nixlore.dev>
-References: <354974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.soco: 0.30.5 -> 0.30.6
+Date: Mon, 11 Nov 2024 06:01:57 +0000
+Message-ID: <354943.merged.1731304917@nixpkgs.nixlore.dev>
+In-Reply-To: <354943@nixpkgs.nixlore.dev>
+References: <354943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354974
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354943
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12569c191eb1c4e444324940f49450a3c8cff2ec.
+Merged into master as 9e48e1749f0a299b2797412cf4e95f4d1f522384.

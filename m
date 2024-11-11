@@ -1,38 +1,51 @@
-From: "Alexei" <alexei_sylver1@mail.ru>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update yandex-browser/package.nix
-Date: Mon, 11 Nov 2024 13:00:44 +0000
-Message-ID: <355201.patch.62e58f5c996a@nixpkgs.nixlore.dev>
-In-Reply-To: <355201@nixpkgs.nixlore.dev>
-References: <355201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.b2sdk: 2.5.1 -> 2.6.0; backblaze-b2: 4.0.1 -> 4.2.0
+Date: Mon, 11 Nov 2024 13:01:44 +0000
+Message-ID: <355202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355201/commits/62e58f5c996a44fd6a2d32ed92d0269390cb2dc0
-X-GitHub-Login: AlexeiKharchev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355202
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix hash path yandex-browser-stable_24.7.1.1120-1_amd64.deb
-nix hash path yandex-browser-beta_24.10.2.722-1_amd64.deb
-nix hash path yandex-browser-corporate_24.7.6.1016-1_amd64.deb
----
- pkgs/by-name/ya/yandex-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Backblaze/b2-sdk-python/compare/refs/tags/v2.5.1...v2.6.0
+Changelog: https://github.com/Backblaze/b2-sdk-python/blob/v2.6.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ya/yandex-browser/package.nix b/pkgs/by-name/ya/yandex-browser/package.nix
-index 69815d9b16e7..b786e33b1d83 100644
---- a/pkgs/by-name/ya/yandex-browser/package.nix
-+++ b/pkgs/by-name/ya/yandex-browser/package.nix
-@@ -60,9 +60,9 @@ let
-   }.${edition};
- 
-   hash = {
--    corporate = "";
--    beta = "";
--    stable = "";
-+    corporate = "sha256-hHVNpKgMlwXzsZkmC5We6KVtmNuZSsElxbkm6ls7AUw=";
-+    beta = "sha256-djwWH2uWXXjHpCvzDWDbtNH3rRHPU84UeEqYYYMpT9s=";
-+    stable = "sha256-uBLwsTx6uqzyB8WHl59R85/EylaXedbwQHmiL6x2kZ8=";
-   }.${edition};
- 
-   app = {
+Diff: https://github.com/Backblaze/B2_Command_Line_Tool/compare/refs/tags/v4.0.1...v4.2.0
+Changelog: https://github.com/Backblaze/B2_Command_Line_Tool/blob/v4.2.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355202
+base-commit: 9bb6359165831b6dd1418d70356fb7c1b9c020c2

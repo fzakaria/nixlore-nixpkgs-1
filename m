@@ -1,53 +1,111 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] lomiri.*: OTA-6
-Date: Mon, 11 Nov 2024 22:19:32 +0000
-Message-ID: <355289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] lomiri.history-service: 0.5 -> 0.6
+Date: Mon, 11 Nov 2024 22:19:33 +0000
+Message-ID: <355289.patch.48b99d0225bf@nixpkgs.nixlore.dev>
+In-Reply-To: <355289@nixpkgs.nixlore.dev>
+References: <355289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355289/commits/48b99d0225bfaa968234b65b96058acdfed1a966
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ubports.com/en/blog/ubports-news-1/post/ubuntu-touch-ota-6-focal-release-3942
-
-- https://gitlab.com/ubports/development/core/lomiri-history-service/-/blob/0.6/ChangeLog
-- https://gitlab.com/ubports/development/core/suru-icon-theme/-/blob/2024.10.13/ChangeLog
-- https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/blob/v4.1.0/ChangeLog
-
-Closes #356832
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/history-service/default.nix      | 37 ++-----------------
+ .../services/telephony-service/default.nix    |  7 ++++
+ 2 files changed, 10 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355289
-base-commit: 500090d6a9a4589fc0f516e7f57ebdbbbf5fcb9f
+diff --git a/pkgs/desktops/lomiri/services/history-service/default.nix b/pkgs/desktops/lomiri/services/history-service/default.nix
+index 8e386ac5c1a2..0fbd53550ba7 100644
+--- a/pkgs/desktops/lomiri/services/history-service/default.nix
++++ b/pkgs/desktops/lomiri/services/history-service/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
+-, fetchpatch
+ , gitUpdater
+ , testers
+ , cmake
+@@ -29,13 +28,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "history-service";
+-  version = "0.5";
++  version = "0.6";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/history-service";
+     rev = finalAttrs.version;
+-    hash = "sha256-m/ytJoHxW0q1vlVKK6Z9ovHzjoiS1AodCSGHTeKygfQ=";
++    hash = "sha256-pcTYuumywTarW+ZciwwvmmBQQH6aq4+FdVjV62VzSZU=";
+   };
+ 
+   outputs = [
+@@ -43,36 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
+-  patches = [
+-    # Drop deprecated qt5_use_modules usage
+-    # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/36 merged & in release
+-    (fetchpatch {
+-      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/b36ab377aca93555b29d1471d6eaa706b5c843ca.patch";
+-      hash = "sha256-mOpXqqd4JI7lHtcWDm9LGCrtB8ERge04jMpHIagDM2k=";
+-    })
+-
+-    # Add more / correct existing GNUInstallDirs usage
+-    # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/37 merged & in release
+-    (fetchpatch {
+-      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/bb4dbdd16e80dcd286d8edfb86b08f0b61bc7fec.patch";
+-      hash = "sha256-C/XaygI663yaU06klQD9g0NnbqYxHSmzdbrRxcfiJkk=";
+-    })
+-
+-    # Correct version information
+-    # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/38 merged & in release
+-    (fetchpatch {
+-      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/98458126f9f494b124134fb35c198af0545f6a98.patch";
+-      hash = "sha256-4EfLsaueKTCovl8EilN30cmfNfg19wvyCsbKqOrXtuw=";
+-    })
+-
+-    # Make tests optional
+-    # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/39 merged & in release
+-    (fetchpatch {
+-      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/cb5c80cffc35611657244e15a7eb10edcd598ccd.patch";
+-      hash = "sha256-MFHGu4OMScdThq9htUgFMpezP7Ym6YTIZUHWol20wqw=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Upstream's way of generating their schema doesn't work for us, don't quite understand why.
+     # (gdb) bt
+@@ -193,7 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = teams.lomiri.members;
+     platforms = platforms.linux;
+     pkgConfigModules = [
+-      "history-service"
++      "lomiri-history-service"
+     ];
+   };
+ })
+diff --git a/pkgs/desktops/lomiri/services/telephony-service/default.nix b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+index 0735f56ce794..fc8e29dbfc8b 100644
+--- a/pkgs/desktops/lomiri/services/telephony-service/default.nix
++++ b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+@@ -66,6 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitlab.com/ubports/development/core/lomiri-telephony-service/-/commit/18e0ba8e025b097eef1217d97d98ef4a4940fe84.patch";
+       hash = "sha256-vOIy+B/OQeccsVn4pXsnr8LYyEapqbebW1I6dBg5u2c=";
+     })
++
++    # Remove when version > 0.5.3
++    (fetchpatch {
++      name = "0003-lomiri-telephony-service-Handle-renamed-history-service.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-telephony-service/-/commit/3a387670ed13041db069068292b1f41229e79583.patch";
++      hash = "sha256-b7gxzr6Mmtogclq3hR7a/zl+816H2wmJqv3oHjUJggw=";
++    })
+   ];
+ 
+   postPatch =

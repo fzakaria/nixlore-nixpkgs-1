@@ -1,358 +1,41 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gdal: disable flaky tests; fix darwin
-Date: Mon, 11 Nov 2024 20:00:32 +0000
-Message-ID: <354783.c2468929918@nixpkgs.nixlore.dev>
-In-Reply-To: <354783@nixpkgs.nixlore.dev>
-References: <354783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
+Date: Mon, 11 Nov 2024 20:28:21 +0000
+Message-ID: <355010.rc1837157820@nixpkgs.nixlore.dev>
+In-Reply-To: <355010.rc1836055296@nixpkgs.nixlore.dev>
+References: <355010@nixpkgs.nixlore.dev> <355010.rc1836055296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354783#issuecomment-2468929918
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1837157820
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -344,25 +344,33 @@ let
+> [...]
+> -      postgresql = postgresql.withJIT;
+> -    } f;
+> -    passthru.withoutJIT = postgresqlWithPackages {
+> -      inherit buildEnv;
+> -      postgresql = postgresql.withoutJIT;
+> -    } f;
+> +    passthru = {
+> +      inherit extraPackages;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looking at this snippet...
+```nix
+  postgresql = if cfg.extraPlugins == []
+    then basePackage
+    else basePackage.withPackages cfg.extraPlugins;
+```
+I think we can't use the same term. `postgresql.pkgs` is the full package set - and if we only pass `postgresql` as the package without any `extraPlugins`, we sure don't want to evaluate the hardening based on `postgresql.pkgs` - which includes **all** extensions, none of which are active.
 
-Command: `nixpkgs-review pr 354783`
+So the name we set as passthru in `withPackages` **must** differ from the name used as passthru directly on the derivation.
 
----
-### `x86_64-darwin`
+> I don't believe pkgs is very descriptive at all. How about we normalize the module and the passthru attribute to extensions?
 
-  :fast_forward: 11 packages marked as broken and skipped:
+So, if we keep the package set of all theoretically available extensions at `<derivation>.pkgs`, then we could introduce the passthru on `withPackages` as `extensions`, agreed.
 
-- gplates
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
-- sumo
-- vpv
-
-  :x: 16 packages failed to build:
-
-- octavePackages.mapping
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.momepy
-- python311Packages.momepy.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- saga
-- t-rex
-- therion
-
-  :white_check_mark: 131 packages built:
-
-- gdal (python312Packages.gdal)
-- gdalMinimal
-- gmt
-- grass
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- openorienteering-mapper
-- pdal
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15JitPackages.postgis
-- postgresql15JitPackages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16JitPackages.postgis
-- postgresql16JitPackages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- postgresql17JitPackages.postgis
-- postgresql17JitPackages.postgis.doc
-- postgresql17Packages.postgis
-- postgresql17Packages.postgis.doc
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.drf-extra-fields
-- python311Packages.drf-extra-fields.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.gdal
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.geoparquet
-- python311Packages.geoparquet.dist
-- python311Packages.inequality
-- python311Packages.inequality.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.netbox-documents
-- python311Packages.netbox-documents.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.drf-extra-fields
-- python312Packages.drf-extra-fields.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.geoparquet
-- python312Packages.geoparquet.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- survex
-- udig
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 11 packages marked as broken and skipped:
-
-- gplates
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
-- sumo
-- vpv
-
-  :x: 22 packages failed to build:
-
-- mapcache
-- mapnik
-- octavePackages.mapping
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.momepy
-- python311Packages.momepy.dist
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- saga
-- t-rex
-- therion
-
-  :white_check_mark: 124 packages built:
-
-- gdal (python312Packages.gdal)
-- gdalMinimal
-- gmt
-- grass
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- openorienteering-mapper
-- pdal
-- postgresql12JitPackages.postgis
-- postgresql12JitPackages.postgis.doc
-- postgresql12Packages.postgis
-- postgresql12Packages.postgis.doc
-- postgresql13JitPackages.postgis
-- postgresql13JitPackages.postgis.doc
-- postgresql13Packages.postgis
-- postgresql13Packages.postgis.doc
-- postgresql14JitPackages.postgis
-- postgresql14JitPackages.postgis.doc
-- postgresql14Packages.postgis
-- postgresql14Packages.postgis.doc
-- postgresql15JitPackages.postgis
-- postgresql15JitPackages.postgis.doc
-- postgresql15Packages.postgis
-- postgresql15Packages.postgis.doc
-- postgresql16JitPackages.postgis
-- postgresql16JitPackages.postgis.doc
-- postgresql16Packages.postgis
-- postgresql16Packages.postgis.doc
-- postgresql17JitPackages.postgis
-- postgresql17JitPackages.postgis.doc
-- postgresql17Packages.postgis
-- postgresql17Packages.postgis.doc
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.drf-extra-fields
-- python311Packages.drf-extra-fields.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.gdal
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.geoparquet
-- python311Packages.geoparquet.dist
-- python311Packages.inequality
-- python311Packages.inequality.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.netbox-documents
-- python311Packages.netbox-documents.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.drf-extra-fields
-- python312Packages.drf-extra-fields.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.geoparquet
-- python312Packages.geoparquet.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- survex
+You are suggesting to change `extraPlugins` to `extensions`, correct? This would be a breaking change, but as long as we keep compat for now, I agree that `extensions` is much better than `extraPlugins`.

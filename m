@@ -1,54 +1,37 @@
 From: "Duncan Steele" <steeleduncan@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] objfw: fetch source from the original fossil instance
-Date: Mon, 11 Nov 2024 21:11:50 +0000
-Message-ID: <355278.patch.ecfcfe0a0edc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] objfw: 1.2 -> 1.2.1
+Date: Mon, 11 Nov 2024 21:11:51 +0000
+Message-ID: <355278.patch.d8061ae7a3ad@nixpkgs.nixlore.dev>
 In-Reply-To: <355278@nixpkgs.nixlore.dev>
 References: <355278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355278/commits/ecfcfe0a0edcbeff2de7ed71e4af58e7dd402990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355278/commits/d8061ae7a3ad4895935699886163a006e7a00078
 X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ob/objfw/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/ob/objfw/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ob/objfw/package.nix b/pkgs/by-name/ob/objfw/package.nix
-index 6b0efddb1741..f6a5eec0b505 100644
+index f6a5eec0b505..75be577c310a 100644
 --- a/pkgs/by-name/ob/objfw/package.nix
 +++ b/pkgs/by-name/ob/objfw/package.nix
-@@ -3,7 +3,7 @@
-   autogen,
-   automake,
-   clangStdenv,
--  fetchFromGitHub,
-+  fetchfossil,
-   lib,
- }:
+@@ -9,12 +9,12 @@
  
-@@ -11,10 +11,9 @@ clangStdenv.mkDerivation (finalAttrs: {
+ clangStdenv.mkDerivation (finalAttrs: {
    pname = "objfw";
-   version = "1.2";
+-  version = "1.2";
++  version = "1.2.1";
  
--  src = fetchFromGitHub {
--    owner = "ObjFW";
--    repo = "ObjFW";
--    rev = "refs/tags/1.2-release";
-+  src = fetchfossil {
-+    url = "https://objfw.nil.im/home";
-+    rev = "${finalAttrs.version}-release";
-     hash = "sha256-nGajiLYwkIDyJujN2zWULkQXKV2A2wzjYl9IoZBU/N4=";
+   src = fetchfossil {
+     url = "https://objfw.nil.im/home";
+     rev = "${finalAttrs.version}-release";
+-    hash = "sha256-nGajiLYwkIDyJujN2zWULkQXKV2A2wzjYl9IoZBU/N4=";
++    hash = "sha256-l21ZIuhCAm3zGVEOT34rNyBMdKDoA7Oii5IXer/CbUw=";
    };
  
-@@ -33,7 +32,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "A portable framework for the Objective-C language";
--    homepage = "https://github.com/ObjFW/ObjFW";
-+    homepage = "https://objfw.nil.im";
-     license = lib.licenses.lgpl3;
-     maintainers = [ lib.maintainers.steeleduncan ];
-     platforms = lib.platforms.linux;
+   nativeBuildInputs = [

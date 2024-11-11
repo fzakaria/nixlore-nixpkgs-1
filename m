@@ -1,19 +1,58 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-isns: 0.102 -> 0.103
-Date: Mon, 11 Nov 2024 10:21:46 +0000
-Message-ID: <354804.r2426760923@nixpkgs.nixlore.dev>
-In-Reply-To: <354804@nixpkgs.nixlore.dev>
-References: <354804@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fde-tools
+Date: Mon, 11 Nov 2024 10:25:52 +0000
+Message-ID: <355036.c2467796327@nixpkgs.nixlore.dev>
+In-Reply-To: <355036@nixpkgs.nixlore.dev>
+References: <355036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354804#pullrequestreview-2426760923
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355036#issuecomment-2467796327
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here is a start that build, noit sure what to do with it tho
+```nix
+{
+  stdenv,
+  fetchFromGitHub,
+  libfido2,
+  json_c,
+  cryptsetup,
+  gitMinimal
+}:
 
-I'd squash the commits, but otherwise LGTM. Thanks!
+stdenv.mkDerivation (finalAttrs: {
+  name = "fde-tools";
+  version = "0.7.2";
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+  src = fetchFromGitHub {
+    owner = "openSUSE";
+    repo = "fde-tools";
+    rev = "refs/tags/${finalAttrs.version}";
+    hash = "sha256-WPstx6f9fzBJIBg8CIpP3zl9tzCJ564A82PsPlUtdv8=";
+  };
+
+  postPatch = ''
+    # man page generator dont work at all 
+    substituteInPlace Makefile \
+      --replace-fail "SUBDIRS := man bash-completion" "SUBDIRS := bash-completion"
+  '';
+
+  makeFlags = [
+    "DESTDIR=${placeholder "out"}"
+  ];
+
+  nativeBuildInputs = [
+    libfido2
+    json_c
+    cryptsetup
+    gitMinimal
+  ];
+
+  meta = {
+    description = "Tools for controlling full disk encryption";
+  };
+})
+```

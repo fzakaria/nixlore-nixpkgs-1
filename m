@@ -1,25 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "mastoca" <mastoca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 11 Nov 2024 18:12:11 +0000
-Message-ID: <355053.rc1837039070@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1836951039@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1836951039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Mon, 11 Nov 2024 18:12:35 +0000
+Message-ID: <354969.c2468767195@nixpkgs.nixlore.dev>
+In-Reply-To: <354969@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1837039070
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2468767195
+X-GitHub-Login: mastoca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
-> @@ -18,13 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = if berryVersion == 4 then hash_4 else hash_3;
->    };
->  
-> -  buildInputs = [
-> -    nodejs
-> -  ];
-> +  buildInputs = [ nodejs ];
+> @pinage404 as I don't have a AMD card. are you able to test it on your AMD GPU?
+> 
+> @mastoca the CUDA should work now ( 12 only)
 
-see https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1837038425
+I can confirm cuda 12 works for me with these changes.

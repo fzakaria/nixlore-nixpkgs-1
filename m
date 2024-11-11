@@ -1,48 +1,58 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chiptrack: 0.3.1 -> 0.5
-Date: Mon, 11 Nov 2024 13:20:57 +0000
-Message-ID: <355208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chiptrack: 0.3.1 -> 0.5
+Date: Mon, 11 Nov 2024 13:20:58 +0000
+Message-ID: <355208.patch.090642487838@nixpkgs.nixlore.dev>
+In-Reply-To: <355208@nixpkgs.nixlore.dev>
+References: <355208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355208/commits/090642487838f62463577f64dbdc6304bccaa2e1
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jturcotte/chiptrack/releases/tag/v0.4
-https://github.com/jturcotte/chiptrack/releases/tag/v0.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chiptrack/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355208
-base-commit: f959feb88a61d5988053fdb04502da5f924155fd
+diff --git a/pkgs/by-name/ch/chiptrack/package.nix b/pkgs/by-name/ch/chiptrack/package.nix
+index 8679d58b410c..44491818e6b6 100644
+--- a/pkgs/by-name/ch/chiptrack/package.nix
++++ b/pkgs/by-name/ch/chiptrack/package.nix
+@@ -34,13 +34,13 @@
+ 
+ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+   pname = "chiptrack";
+-  version = "0.3.1";
++  version = "0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "jturcotte";
+     repo = "chiptrack";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Iehe4dD7nWoBB6RaYLvPvV6bBKEc3Kdkwrhb8Ry+s9s=";
++    hash = "sha256-yQP5hFM5qBWdaF192PBvM4il6qpmlgUCeuwDCiw/LaQ=";
+   };
+ 
+   strictDeps = true;
+@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+ 
+   # Has git dependencies
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-K1Fio9xu0fxVYZZmZ4IpI5n5gBCogwTEWwUaJPBi35Y=";
++  cargoHash = "sha256-3LRyAY5NmXiJRrN+jwaUX65ArBCl8BiFoaWU2fVRMA8=";
+ 
+   env = {
+     SKIA_SOURCE_DIR =
+@@ -74,8 +74,8 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+           owner = "rust-skia";
+           repo = "skia";
+           # see rust-skia:skia-bindings/Cargo.toml#package.metadata skia
+-          rev = "refs/tags/m121-0.69.1";
+-          hash = "sha256-OviOIiw3RvQx1dvtQ9kWIc/mGVPOOsLVCIRoBJrC72M=";
++          rev = "refs/tags/m129-0.77.1";
++          hash = "sha256-WRVuQpfRnYrE7KGFRFx66fXtMFmtJbC3xUcRPK1JoOM=";
+         };
+         # The externals for skia are taken from skia/DEPS
+         # Reduced to only what's necessary

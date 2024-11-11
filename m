@@ -1,47 +1,49 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkvtoolnix: migrate to new apple-sdk pattern
-Date: Mon, 11 Nov 2024 06:10:17 +0000
-Message-ID: <355135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkvtoolnix: migrate to new apple-sdk pattern
+Date: Mon, 11 Nov 2024 06:10:18 +0000
+Message-ID: <355135.patch.18f9b02f6d8d@nixpkgs.nixlore.dev>
+In-Reply-To: <355135@nixpkgs.nixlore.dev>
+References: <355135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355135/commits/18f9b02f6d8d204f120c0f38063e2bba1629f0e7
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tracked by #354146.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mkvtoolnix/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix                | 4 +---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355135
-base-commit: 7514add1990fd014c89be7f15c1a7fa26865c38b
+diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+index 54fa98268a6f..a180694e98db 100644
+--- a/pkgs/applications/video/mkvtoolnix/default.nix
++++ b/pkgs/applications/video/mkvtoolnix/default.nix
+@@ -99,8 +99,7 @@ stdenv.mkDerivation rec {
+     zlib
+   ]
+   ++ optionals withGUI [ cmark ]
+-  ++ optionals stdenv.hostPlatform.isLinux [ qtwayland ]
+-  ++ optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++  ++ optionals stdenv.hostPlatform.isLinux [ qtwayland ];
+ 
+   # autoupdate is not needed but it silences a ton of pointless warnings
+   postPatch = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 50d342fe4ecd..d38bda47def5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10507,9 +10507,7 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit Cocoa Carbon CoreAudio CoreMIDI CoreServices Kernel;
+   };
+ 
+-  mkvtoolnix = qt6Packages.callPackage ../applications/video/mkvtoolnix {
+-    stdenv = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+-  };
++  mkvtoolnix = qt6Packages.callPackage ../applications/video/mkvtoolnix { };
+ 
+   mkvtoolnix-cli = mkvtoolnix.override {
+     withGUI = false;

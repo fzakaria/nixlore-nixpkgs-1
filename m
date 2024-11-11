@@ -1,54 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] nixt: 2.5.1 -> 2.6.0
-Date: Mon, 11 Nov 2024 15:34:18 +0000
-Message-ID: <355224.patch.8ca6fefe3b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] nextcloud-notify_push: useFetchCargoVendor
+Date: Mon, 11 Nov 2024 15:34:19 +0000
+Message-ID: <355224.patch.2752c62485ff@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/8ca6fefe3b349ce8e52b761846c7af5c68f16987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/2752c62485ff33d6c3ddd759e80adc1f457133af
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Cargo 1.84.0 seems to have changed the output format of cargo vendor
+again, once again invalidating fetchCargoTarball FOD hashes.  It's
+time to fix this once and for all, switching across the board to
+fetchCargoVendor, which is not dependent on cargo vendor's output
+format.
 ---
- pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                          | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/servers/nextcloud/notify_push.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index 59ff96a3f42f..ab873f618f22 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+index b4996cfb7fde..98a99b69f7eb 100644
+--- a/pkgs/servers/nextcloud/notify_push.nix
++++ b/pkgs/servers/nextcloud/notify_push.nix
+@@ -16,7 +16,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-Y71o+ARi/YB2BRDfEyORbrA9HPvsUlWdh5UjM8hzmcA=";
+   };
  
- let
-   common = rec {
--    version = "2.5.1";
-+    version = "2.6.0";
+-  cargoHash = "sha256-Mk+0LKP55Um5YiCx2O49rUZPwaXtKFnWtRC+WPGBadE=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-bO3KN+ynxNdbnFv1ZHJSSPWd4SxWQGIis3O3Gfba8jw=";
  
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
-       rev = version;
--      hash = "sha256-5+ul4PxMgPkmGLB8CYpJcIcRDY/pJgByvjIHDA1Gs5A=";
-+      hash = "sha256-gYC7nbZsTDOA1cJIw9JRjwjgkvSzrlQonGTT21EZeWM=";
-     };
- 
-     nativeBuildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4c00c5bcb56..2d1d1afb4d81 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7511,9 +7511,7 @@ with pkgs;
- 
-   fortran-language-server = python3.pkgs.callPackage ../development/tools/language-servers/fortran-language-server { };
- 
--  inherit (callPackages ../development/tools/language-servers/nixd {
--    llvmPackages = llvmPackages_16;
--  }) nixf nixt nixd;
-+  inherit (callPackages ../development/tools/language-servers/nixd { }) nixf nixt nixd;
- 
-   ansible-later = callPackage ../tools/admin/ansible/later.nix { };
- 
+   passthru = rec {
+     test_client = rustPlatform.buildRustPackage {

@@ -1,47 +1,59 @@
-From: "eigengrau" <eigengrau@users.noreply.github.com>
+From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-grpc-java: init at 1.68.1
-Date: Mon, 11 Nov 2024 13:56:43 +0000
-Message-ID: <355212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-grpc-java: init at 1.68.1
+Date: Mon, 11 Nov 2024 13:56:44 +0000
+Message-ID: <355212.patch.046a0f2222c6@nixpkgs.nixlore.dev>
+In-Reply-To: <355212@nixpkgs.nixlore.dev>
+References: <355212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355212/commits/046a0f2222c6718786d61e45582b104ff0fcbb51
 X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/grpc/grpc-java/releases/tag/v1.68.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pr/protoc-gen-grpc-java/package.nix       | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355212
-base-commit: ba2f9f2fff7e25bdae408eb2f7fc695e9eb53c2f
+diff --git a/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
+new file mode 100644
+index 000000000000..0f6035d78909
+--- /dev/null
++++ b/pkgs/by-name/pr/protoc-gen-grpc-java/package.nix
+@@ -0,0 +1,33 @@
++{
++  bazel,
++  buildBazelPackage,
++  fetchFromGitHub,
++  lib,
++}:
++
++buildBazelPackage rec {
++  pname = "protoc-gen-grpc-java";
++  version = "1.68.1";
++
++  src = fetchFromGitHub {
++    owner = "grpc";
++    repo = "grpc-java";
++    rev = "v${version}";
++    hash = "sha256-bkUG33d3cRsyMlFaoKrY1zlmKDGIwBVj4f4DPzdPwh4=";
++  };
++
++  inherit bazel;
++  bazelTargets = [ "compiler:grpc_java_plugin" ];
++  fetchAttrs.sha256 = "sha256-tpvtEInRVG5bgrImtLgZxl8VF442i8sB1GxxOdWxGXg=";
++  buildAttrs.installPhase = "install -D --strip bazel-bin/compiler/grpc_java_plugin $out/bin/protoc-gen-grpc-java";
++  removeRulesCC = false;
++
++  meta = with lib; {
++    description = "gRPC Java Codegen Plugin for Protobuf Compiler";
++    mainProgram = "protoc-gen-grpc-java";
++    homepage = "https://github.com/grpc/grpc-java/blob/master/compiler/README.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ eigengrau ];
++    platforms = platforms.linux;
++  };
++}

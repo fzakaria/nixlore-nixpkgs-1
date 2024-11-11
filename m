@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] invoiceplane: Build from source
-Date: Mon, 11 Nov 2024 09:33:07 +0000
-Message-ID: <353783.r2426527170@nixpkgs.nixlore.dev>
-In-Reply-To: <353783@nixpkgs.nixlore.dev>
-References: <353783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartcat: 1.7.1 -> 2.1.0
+Date: Mon, 11 Nov 2024 09:52:19 +0000
+Message-ID: <354016.merged.1731318739@nixpkgs.nixlore.dev>
+In-Reply-To: <354016@nixpkgs.nixlore.dev>
+References: <354016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353783#pullrequestreview-2426527170
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354016
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into master as a4761c00db07b3165188e2e57ec3470fb7858925.

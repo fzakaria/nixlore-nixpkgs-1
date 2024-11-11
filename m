@@ -1,17 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages: don't depend on setup hooks' bash eval (part with fewer rebuilds)
-Date: Mon, 11 Nov 2024 07:18:20 +0000
-Message-ID: <354811.c2467406495@nixpkgs.nixlore.dev>
-In-Reply-To: <354811@nixpkgs.nixlore.dev>
-References: <354811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Mon, 11 Nov 2024 07:19:25 +0000
+Message-ID: <354969.rc1836058765@nixpkgs.nixlore.dev>
+In-Reply-To: <354969.patch.3f631d658b12@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev> <354969.patch.3f631d658b12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354811#issuecomment-2467406495
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#discussion_r1836058765
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I set `settings reuse-build-failures --set false` on nixbuild.net to rebuild it, but the same test failed again.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -12,6 +12,7 @@
+>  
+>    cmake,
+>    gcc12,
+> +  git,
 
-That was on `master`? Or is master consistently building even when **not** taking it from the cache?
+Use gitMinimal.

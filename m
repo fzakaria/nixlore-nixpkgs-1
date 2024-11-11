@@ -1,15 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quarto: 1.6.30 -> 1.6.33 and apply patch
-Date: Mon, 11 Nov 2024 19:47:36 +0000
-Message-ID: <354672.c2468911188@nixpkgs.nixlore.dev>
-In-Reply-To: <354672@nixpkgs.nixlore.dev>
-References: <354672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-sequoia: init at 1.7.0
+Date: Mon, 11 Nov 2024 19:53:29 +0000
+Message-ID: <354645.merged.1731354809@nixpkgs.nixlore.dev>
+In-Reply-To: <354645@nixpkgs.nixlore.dev>
+References: <354645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354672#issuecomment-2468911188
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354645
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, late to the party, but this works really well, just tried to build a quarto website with it, and it runs! hopefully this can make it into upstream
+Merged into master as 7353dfc54502f0743188cf635c378a08607b5be0.

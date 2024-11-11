@@ -1,55 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librist: fix build for musl
-Date: Mon, 11 Nov 2024 17:00:54 +0000
-Message-ID: <355235.patch.01fe6fb38d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <355235@nixpkgs.nixlore.dev>
-References: <355235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.3.1 -> 6.4.0
+Date: Mon, 11 Nov 2024 17:02:01 +0000
+Message-ID: <355199.c2468644533@nixpkgs.nixlore.dev>
+In-Reply-To: <355199@nixpkgs.nixlore.dev>
+References: <355199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355235/commits/01fe6fb38d5d50180e322fab5d7bab6f4e764c1e
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355199#issuecomment-2468644533
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librist/musl.patch  | 16 ++++++++++++++++
- pkgs/by-name/li/librist/package.nix |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/by-name/li/librist/musl.patch
-
-diff --git a/pkgs/by-name/li/librist/musl.patch b/pkgs/by-name/li/librist/musl.patch
-new file mode 100644
-index 000000000000..95f432549777
---- /dev/null
-+++ b/pkgs/by-name/li/librist/musl.patch
-@@ -0,0 +1,16 @@
-+diff --git a/test/rist/unit/srp_examples.c b/test/rist/unit/srp_examples.c
-+index 1c5193d..6f835b5 100644
-+--- a/test/rist/unit/srp_examples.c
-++++ b/test/rist/unit/srp_examples.c
-+@@ -16,6 +16,11 @@
-+ #define DEBUG_USE_EXAMPLE_CONSTANTS 1
-+ 
-+ #if HAVE_MBEDTLS
-++// musl's sched.h includes a prototype for calloc, so we need to make
-++// sure it's already been included before we redefine it to something
-++// that won't expand to a valid prototype.
-++#include <sched.h>
-++
-+ #define malloc(size) _test_malloc(size, __FILE__, __LINE__)
-+ #define calloc(num, size) _test_calloc(num, size, __FILE__, __LINE__)
-+ #define free(obj) _test_free(obj, __FILE__, __LINE__)
-diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
-index 788e75eafdda..97fbece7aa27 100644
---- a/pkgs/by-name/li/librist/package.nix
-+++ b/pkgs/by-name/li/librist/package.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
-   patches = [
-     # https://github.com/NixOS/nixpkgs/pull/257020
-     ./darwin.patch
-+    # https://code.videolan.org/rist/librist/-/merge_requests/257
-+    ./musl.patch
-   ];
- 
-   nativeBuildInputs = [
+We can't merge this yet, the nixos module is broken in regard to version updates. Currently, we just copy the new version on top of the old version and pray that everything still works. This doesn't handle files that where removed in a newer version, in the update from 6.2.0 to 6.3.1 the `lib/monitoring_helper/health_checker/unprocessable_mail.rb` was removed. As we only add files and never remove them this cause the application to still load this check and fail with an error message when trying to open this Monitoring section of the admin interface.

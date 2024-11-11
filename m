@@ -1,94 +1,56 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] adlplug: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:12:58 +0000
-Message-ID: <355156.patch.878830c537bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] awsbck: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:12:59 +0000
+Message-ID: <355156.patch.5e3f42b6934e@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/878830c537bfd429361fe8042f046b9fdaba4b28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/5e3f42b6934e1670fc80250322d597f33742f5f7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/adlplug/default.nix | 38 ---------------------
- pkgs/top-level/all-packages.nix             |  1 -
- 2 files changed, 39 deletions(-)
+ pkgs/tools/backup/awsbck/default.nix | 4 ----
+ pkgs/top-level/all-packages.nix      | 4 +---
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
-index 7cdbaa3b8722..fe83e71a598f 100644
---- a/pkgs/applications/audio/adlplug/default.nix
-+++ b/pkgs/applications/audio/adlplug/default.nix
-@@ -12,22 +12,6 @@
- , libXinerama
- , libXext
- , libXcursor
--, Foundation
--, Cocoa
--, Carbon
--, CoreServices
--, ApplicationServices
--, CoreAudio
--, CoreMIDI
--, AudioToolbox
--, Accelerate
--, CoreImage
--, IOKit
--, AudioUnit
--, QuartzCore
--, WebKit
--, DiscRecording
--, CoreAudioKit
+diff --git a/pkgs/tools/backup/awsbck/default.nix b/pkgs/tools/backup/awsbck/default.nix
+index 756d7aa1261f..a853a704b9d3 100644
+--- a/pkgs/tools/backup/awsbck/default.nix
++++ b/pkgs/tools/backup/awsbck/default.nix
+@@ -1,8 +1,6 @@
+ { lib
+-, stdenv
+ , fetchFromGitHub
+ , rustPlatform
+-, Security
+ }:
  
-   # Enabling JACK requires a JACK server at runtime, no fallback mechanism
- , withJack ? false, jack
-@@ -61,11 +45,6 @@ stdenv.mkDerivation rec {
-     "-DADLplug_Jack=${if withJack then "ON" else "OFF"}"
-   ];
+ rustPlatform.buildRustPackage rec {
+@@ -18,8 +16,6 @@ rustPlatform.buildRustPackage rec {
  
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin (toString [
--    # "fp.h" file not found
--    "-isystem ${CoreServices}/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/Headers"
--  ]);
+   cargoHash = "sha256-dMXaIFc0e6PMYiQrokQoUc1xAVCccE92WzM2fl7tOBQ=";
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
 -
-   NIX_LDFLAGS = toString (lib.optionals stdenv.hostPlatform.isDarwin [
-     # Framework that JUCE needs which don't get linked properly
-     "-framework CoreAudioKit"
-@@ -96,23 +75,6 @@ stdenv.mkDerivation rec {
-     libXinerama
-     libXext
-     libXcursor
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    Foundation
--    Cocoa
--    Carbon
--    CoreServices
--    ApplicationServices
--    CoreAudio
--    CoreMIDI
--    AudioToolbox
--    Accelerate
--    CoreImage
--    IOKit
--    AudioUnit
--    QuartzCore
--    WebKit
--    DiscRecording
--    CoreAudioKit
-   ] ++ lib.optional withJack jack;
+   # tests run in CI on the source repo
+   doCheck = false;
  
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2002b1b64ae1..d9f0ffe6a499 100644
+index d9f0ffe6a499..c8a176ca5350 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -900,7 +900,6 @@ with pkgs;
-   actdiag = with python3.pkgs; toPythonApplication actdiag;
+@@ -969,9 +969,7 @@ with pkgs;
  
-   adlplug = callPackage ../applications/audio/adlplug {
--    inherit (darwin.apple_sdk.frameworks) Foundation Cocoa Carbon CoreServices ApplicationServices CoreAudio CoreMIDI AudioToolbox Accelerate CoreImage IOKit AudioUnit QuartzCore WebKit DiscRecording CoreAudioKit;
-     jack = libjack2;
-   };
-   opnplug = adlplug.override {
+   auditwheel = with python3Packages; toPythonApplication auditwheel;
+ 
+-  awsbck = callPackage ../tools/backup/awsbck {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  awsbck = callPackage ../tools/backup/awsbck { };
+ 
+   bikeshed = python3Packages.callPackage ../applications/misc/bikeshed { };
+ 

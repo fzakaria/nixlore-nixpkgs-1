@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.{localstack-ext,localstack}: fix build and refactor
-Date: Mon, 11 Nov 2024 07:43:49 +0000
-Message-ID: <354962.merged.1731311029@nixpkgs.nixlore.dev>
-In-Reply-To: <354962@nixpkgs.nixlore.dev>
-References: <354962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages: don't depend on setup hooks' bash eval (part with fewer rebuilds)
+Date: Mon, 11 Nov 2024 07:46:05 +0000
+Message-ID: <354811.c2467446940@nixpkgs.nixlore.dev>
+In-Reply-To: <354811@nixpkgs.nixlore.dev>
+References: <354811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354962
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354811#issuecomment-2467446940
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76e387b0303954ecd46a42089b78f58becddf918.
+Oh! Now I get what you mean. I'll build it on `master` with the `--rebuid` flag.

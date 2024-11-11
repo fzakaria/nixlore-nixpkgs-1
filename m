@@ -1,23 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: allow origin url ending without slash
-Date: Mon, 11 Nov 2024 17:32:53 +0000
-Message-ID: <355216.rc1837001628@nixpkgs.nixlore.dev>
-In-Reply-To: <355216.patch.6728211ec862@nixpkgs.nixlore.dev>
-References: <355216@nixpkgs.nixlore.dev> <355216.patch.6728211ec862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Mon, 11 Nov 2024 17:39:59 +0000
+Message-ID: <355231.rc1837008859@nixpkgs.nixlore.dev>
+In-Reply-To: <355231.patch.3e67eb789b7a@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev> <355231.patch.3e67eb789b7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355216#discussion_r1837001628
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#discussion_r1837008859
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -502,13 +502,13 @@ in
->                };
->  
->                originUrl = mkOption {
-> -                description = "The origin URL of the service. OAuth2 redirects will only be allowed to sites under this origin. Must end with a slash.";
-> +                description = "The redirect URL of the service. By default this needs to exactly match the OAuth2 redirect target. When disabling strict-redirect-uri kanidm will only match by origin.";
+> diff --git a/pkgs/by-name/lu/luanti/package.nix b/pkgs/by-name/lu/luanti/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +
+> +  passthru.updateScript = gitUpdater {
+> +    allowedVersions = "\\.";
+> +    ignoredVersions = "-android$";
+> +  };
+> +
+> +  meta = with lib; {
+> +    homepage = "https://minetest.net/";
 
-1.4 requires strict redirect URIs, so this comment confuses me. kanidm won't even start if one or more clients are not enabled for strict.
+https://www.luanti.org/ (and https://www.luanti.net/) are in-progress so leave minetest.net for now

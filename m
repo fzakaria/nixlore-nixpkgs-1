@@ -1,38 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pymee: fix build by using re
-Date: Mon, 11 Nov 2024 03:13:46 +0000
-Message-ID: <355117.patch.735045345824@nixpkgs.nixlore.dev>
-In-Reply-To: <355117@nixpkgs.nixlore.dev>
-References: <355117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-unit: 2.24.0 -> 2.24.1
+Date: Mon, 11 Nov 2024 03:19:45 +0000
+Message-ID: <355104.merged.1731295185@nixpkgs.nixlore.dev>
+In-Reply-To: <355104@nixpkgs.nixlore.dev>
+References: <355104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355117/commits/735045345824a4111c116a481ff2b9148eff3a38
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355104
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymee/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pymee/default.nix b/pkgs/development/python-modules/pymee/default.nix
-index 18be89f33a66..4c77f1e14221 100644
---- a/pkgs/development/python-modules/pymee/default.nix
-+++ b/pkgs/development/python-modules/pymee/default.nix
-@@ -5,6 +5,7 @@
-   setuptools,
-   aiohttp,
-   websockets,
-+  regex,
- }:
- 
- buildPythonPackage rec {
-@@ -23,6 +24,7 @@ buildPythonPackage rec {
-   dependencies = [
-     aiohttp
-     websockets
-+    regex
-   ];
- 
-   pythonImportsCheck = [ "pymee" ];
+Merged into master as 87e3803821210c537acfce075adf5cd030e963b3.

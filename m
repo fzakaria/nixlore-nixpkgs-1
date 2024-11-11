@@ -1,35 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtbase: patch out fp.h for math.h
-Date: Mon, 11 Nov 2024 07:36:20 +0000
-Message-ID: <355140.c2467432517@nixpkgs.nixlore.dev>
-In-Reply-To: <355140@nixpkgs.nixlore.dev>
-References: <355140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Adding maintainer for lean4
+Date: Mon, 11 Nov 2024 07:38:03 +0000
+Message-ID: <355144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355140#issuecomment-2467432517
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355144
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried this:
+Adding myself as a maintainer for the lean4. This also includes adding myself in the maintainer list, as I was not previously a maintainer.
 
-```patch
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 0dadaeeaf916..9f636dcc9718 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -322,10 +322,6 @@ stdenv.mkDerivation (finalAttrs: ({
-   ]
-     ++ (
-       if stdenv.hostPlatform.isDarwin then [
--      "-no-fontconfig"
--      "-qt-freetype"
--      "-qt-libpng"
--      "-no-framework"
-     ] else [
-       "-rpath"
-     ] ++ [
-```
+## Things done
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-And it seems to build just fine.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355144
+base-commit: d056782c98a1fe1210392c6946dfc8ea067916b3

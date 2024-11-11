@@ -1,24 +1,25 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pdal:_2.8.0_=E2=86=92_2.8.1?=
-Date: Mon, 11 Nov 2024 12:54:18 +0000
-Message-ID: <354986.c2468113384@nixpkgs.nixlore.dev>
-In-Reply-To: <354986@nixpkgs.nixlore.dev>
-References: <354986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
+Date: Mon, 11 Nov 2024 13:01:03 +0000
+Message-ID: <355032.rc1836638030@nixpkgs.nixlore.dev>
+In-Reply-To: <355032.patch.da2a5d47fd00@nixpkgs.nixlore.dev>
+References: <355032@nixpkgs.nixlore.dev> <355032.patch.da2a5d47fd00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354986#issuecomment-2468113384
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#discussion_r1836638030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 354986` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
+> @@ -28,36 +34,49 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> -    CoreFoundation
+> -    Foundation
+> -    ditto
+> +    # aligned_alloc
 
-  6 packages built:
-
-- entwine
-- grass
-- pdal
-- qgis
-- qgis-ltr
-- saga
+What's up with alligned_alloc?

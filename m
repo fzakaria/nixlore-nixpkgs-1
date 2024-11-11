@@ -1,30 +1,47 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebview: build fix for tests
-Date: Mon, 11 Nov 2024 06:22:48 +0000
-Message-ID: <353833.rc1836014143@nixpkgs.nixlore.dev>
-In-Reply-To: <353833.rc1835835370@nixpkgs.nixlore.dev>
-References: <353833@nixpkgs.nixlore.dev> <353833.rc1835835370@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zig
+Date: Mon, 11 Nov 2024 08:33:09 +0000
+Message-ID: <353702.c2467532074@nixpkgs.nixlore.dev>
+In-Reply-To: <353702@nixpkgs.nixlore.dev>
+References: <353702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353833#discussion_r1836014143
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353702#issuecomment-2467532074
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
-> @@ -50,21 +50,17 @@ buildPythonPackage rec {
-> [...]
->  
->    checkPhase = ''
-> -    # Cannot create directory /homeless-shelter/.... Error: FILE_ERROR_ACCESS_DENIED
-> -    export HOME=$TMPDIR
-> -    # QStandardPaths: XDG_RUNTIME_DIR not set
-> -    export XDG_RUNTIME_DIR=$HOME/xdg-runtime-dir
-> +    # a Qt wrapper is required to run the Qt backend
-> +    # since the upstream script does not have a way to disable tests individually pytest is used directly instead
+Hey, I am encountered an error with `zig_0_13`. I note the steps to reproduce.
 
-I already had [the upstream issue](https://github.com/r0x0r/pywebview/issues/1525) opened to figure out why the *run.sh* is structured the way it is, and I only just got a response that I'll have to ponder for a bit.
-Considering that the tests most likely do actual graphical things (otherwise the *xvfb-run* wouldn't be needed) I wouldn't get my hopes up about parallel execution.
+---
 
-It is on my todo list.
+### Steps to reproduce
+
+1. Build below nix expression:
+```nix
+# FileName: default.nix
+{
+  pkgs ? import (builtins.fetchTarball "https://github.com/NixOS/nixpkgs/archive/3d7216f0da3265e6fc25eb78745111632df5e906.tar.gz") { },
+}:
+
+pkgs.zig_0_13
+```
+
+### `nix-shell -p nix-info --run "nix-info -m"`
+
+```txt
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/63lvc59rjz075kb1f11xww2x2xqpw1pn-source`
+```
+
+---
+
+### Error log
+
+https://gist.github.com/haruki7049/c36b10b7d94b49bb1e7012e4a2cae36b

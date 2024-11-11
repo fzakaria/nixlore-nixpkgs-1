@@ -1,56 +1,67 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] coldsnap: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:12:47 +0000
-Message-ID: <355156.patch.0fd590bab878@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] dynein: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:12:48 +0000
+Message-ID: <355156.patch.56aa8ecf5d8c@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/0fd590bab8786d08bfaf56e6554fc95e8a5836b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/56aa8ecf5d8c16e3101acfedbf12b85e75d61c5d
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/coldsnap/default.nix | 4 +---
- pkgs/top-level/all-packages.nix       | 4 +---
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/tools/database/dynein/default.nix | 6 ++----
+ pkgs/top-level/all-packages.nix                    | 4 +---
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/admin/coldsnap/default.nix b/pkgs/tools/admin/coldsnap/default.nix
-index 23360dc7f726..cebf69b70a6a 100644
---- a/pkgs/tools/admin/coldsnap/default.nix
-+++ b/pkgs/tools/admin/coldsnap/default.nix
-@@ -2,8 +2,6 @@
- , rustPlatform
- , fetchFromGitHub
- , openssl
--, stdenv
+diff --git a/pkgs/development/tools/database/dynein/default.nix b/pkgs/development/tools/database/dynein/default.nix
+index 167374348459..d1a31880e54f 100644
+--- a/pkgs/development/tools/database/dynein/default.nix
++++ b/pkgs/development/tools/database/dynein/default.nix
+@@ -1,10 +1,8 @@
+ { fetchFromGitHub
+ , lib
 -, Security
+ , openssl
  , pkg-config
+ , rustPlatform
+-, stdenv
  }:
  
-@@ -19,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+ rustPlatform.buildRustPackage rec {
+@@ -15,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+     owner = "awslabs";
+     repo = "dynein";
+     rev = "v${version}";
+-    sha256 = "sha256-QhasTFGOFOjzNKdQtA+eBhKy51O4dFt6vpeIAIOM2rQ=";
++    hash = "sha256-QhasTFGOFOjzNKdQtA+eBhKy51O4dFt6vpeIAIOM2rQ=";
    };
-   cargoHash = "sha256-ngkoxybl52zTH4wo+sIUtU8vtzOAp+jU1RyTO2KbCgU=";
  
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
-+  buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
+   # Use system openssl.
+@@ -27,7 +25,7 @@ rustPlatform.buildRustPackage rec {
  
-   meta = with lib; {
+   buildInputs = [
+     openssl
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++  ];
+ 
+   preBuild = ''
+     export OPENSSL_DIR=${lib.getDev openssl}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b3898abc936..21342bd6eb38 100644
+index 21342bd6eb38..5becf8ec1282 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -301,9 +301,7 @@ with pkgs;
+@@ -331,9 +331,7 @@ with pkgs;
  
-   cocogitto = callPackage ../development/tools/cocogitto { };
+   dnf4 = python3Packages.callPackage ../development/python-modules/dnf4/wrapper.nix { };
  
--  coldsnap = callPackage ../tools/admin/coldsnap {
+-  dynein = callPackage ../development/tools/database/dynein {
 -    inherit (darwin.apple_sdk.frameworks) Security;
 -  };
-+  coldsnap = callPackage ../tools/admin/coldsnap { };
++  dynein = callPackage ../development/tools/database/dynein { };
  
-   collision = callPackage ../applications/misc/collision { };
- 
+   ebpf-verifier = callPackage ../tools/networking/ebpf-verifier {
+     catch2 = catch2_3;

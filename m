@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] {ungoogled-,}chromium,chromedriver: 130.0.6723.91 -> 130.0.6723.116
-Date: Mon, 11 Nov 2024 22:04:11 +0000
-Message-ID: <355187.merged.1731362651@nixpkgs.nixlore.dev>
-In-Reply-To: <355187@nixpkgs.nixlore.dev>
-References: <355187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airdrop-cli: init at 0-unstable-2024-04-13
+Date: Mon, 11 Nov 2024 22:05:49 +0000
+Message-ID: <355209.rc1837255842@nixpkgs.nixlore.dev>
+In-Reply-To: <355209.rc1836694549@nixpkgs.nixlore.dev>
+References: <355209@nixpkgs.nixlore.dev> <355209.rc1836694549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355187
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355209#discussion_r1837255842
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e39f5c80e49a2abbf2b5631890476591072623fd.
+> diff --git a/pkgs/by-name/ai/airdrop-cli/package.nix b/pkgs/by-name/ai/airdrop-cli/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  fetchFromGitHub,
+> +  swift,
+> +  swiftpm,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "airdrop-cli";
+> +  version = "unstable-2024-04-13";
+
+Fixed 👍

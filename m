@@ -1,17 +1,15 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: cannot set `hvac_mode` to get the value `"off"` in the configuration
-Date: Mon, 11 Nov 2024 22:48:03 +0000
-Message-ID: <354839.c2469230357@nixpkgs.nixlore.dev>
-In-Reply-To: <354839@nixpkgs.nixlore.dev>
-References: <354839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-isns: 0.102 -> 0.103
+Date: Mon, 11 Nov 2024 22:57:35 +0000
+Message-ID: <354804.merged.1731365855@nixpkgs.nixlore.dev>
+In-Reply-To: <354804@nixpkgs.nixlore.dev>
+References: <354804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354839#issuecomment-2469230357
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354804
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on the master branch, commit fcfcc8e
-
-So I should be using the newer version of remarshal already
+Merged into master as f94eeaaed4a35f79cbe9c406932c49c631f5b4ca.

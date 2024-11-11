@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-graphite-exporter: 0.15.2 -> 0.16.0
-Date: Mon, 11 Nov 2024 13:27:11 +0000
-Message-ID: <352169.merged.1731331631@nixpkgs.nixlore.dev>
-In-Reply-To: <352169@nixpkgs.nixlore.dev>
-References: <352169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/lomiri: Better support stand-alone greeter usage
+Date: Mon, 11 Nov 2024 19:00:29 +0000
+Message-ID: <352425.merged.1731351629@nixpkgs.nixlore.dev>
+In-Reply-To: <352425@nixpkgs.nixlore.dev>
+References: <352425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352169
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352425
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02f8229c9c69a12461f6344d83288f26138f3ad6.
+Merged into master as e1b70fb06158edd5dde073031fb367b6e709cf3f.

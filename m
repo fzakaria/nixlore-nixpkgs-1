@@ -1,58 +1,53 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] stargazer: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:13:01 +0000
-Message-ID: <355156.patch.d9cb907af48e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] vrc-get: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:13:02 +0000
+Message-ID: <355156.patch.224daf06cacf@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/d9cb907af48e27fb7a79567ae3d811840106053a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/224daf06cacf2bb6997bb9c1126fc84a2b5c372a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/gemini/stargazer/default.nix | 4 ----
- pkgs/top-level/all-packages.nix           | 4 +---
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ pkgs/tools/misc/vrc-get/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix     | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/gemini/stargazer/default.nix b/pkgs/servers/gemini/stargazer/default.nix
-index 4c6b178ae37b..3bc5bc00632c 100644
---- a/pkgs/servers/gemini/stargazer/default.nix
-+++ b/pkgs/servers/gemini/stargazer/default.nix
-@@ -1,10 +1,8 @@
- { lib
--, stdenv
- , fetchFromSourcehut
- , rustPlatform
- , installShellFiles
- , scdoc
--, Security
- , nixosTests
- , nix-update-script
- }:
-@@ -29,8 +27,6 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/tools/misc/vrc-get/default.nix b/pkgs/tools/misc/vrc-get/default.nix
+index f0d72de83d04..e622d4534adb 100644
+--- a/pkgs/tools/misc/vrc-get/default.nix
++++ b/pkgs/tools/misc/vrc-get/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchCrate, installShellFiles, lib, rustPlatform, pkg-config, stdenv, Security, SystemConfiguration, buildPackages }:
++{ fetchCrate, installShellFiles, lib, rustPlatform, pkg-config, stdenv, buildPackages }:
  
-   nativeBuildInputs = [ installShellFiles scdoc ];
+ rustPlatform.buildRustPackage rec {
+   pname = "vrc-get";
+@@ -11,8 +11,6 @@ rustPlatform.buildRustPackage rec {
  
--  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
+   nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security SystemConfiguration ];
 -
-   postInstall = ''
-     scdoc < doc/stargazer.scd  > stargazer.1
-     scdoc < doc/stargazer-ini.scd  > stargazer.ini.5
+   cargoHash = "sha256-uPx9sujuvBp6wJzzqVlS8Rq1S9Cb2su9/gp4pnNJ9zQ=";
+ 
+   # Execute the resulting binary to generate shell completions, using emulation if necessary when cross-compiling.
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4eccb58633ab..8cebad838ef1 100644
+index 8cebad838ef1..b570aaeabf9a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1088,9 +1088,7 @@ with pkgs;
-     jdk = jdk8;
-   };
+@@ -1117,9 +1117,7 @@ with pkgs;
  
--  stargazer = callPackage ../servers/gemini/stargazer {
--    inherit (darwin.apple_sdk.frameworks) Security;
+   vprof = with python3Packages; toPythonApplication vprof;
+ 
+-  vrc-get = callPackage ../tools/misc/vrc-get {
+-    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
 -  };
-+  stargazer = callPackage ../servers/gemini/stargazer { };
++  vrc-get = callPackage ../tools/misc/vrc-get { };
  
-   supermin = callPackage ../tools/virtualization/supermin {
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+   winbox = winbox3;
+   winbox3 = callPackage ../tools/admin/winbox {

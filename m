@@ -1,29 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.34 -> 6.4.35
-Date: Mon, 11 Nov 2024 08:21:54 +0000
-Message-ID: <355149.c2467510940@nixpkgs.nixlore.dev>
-In-Reply-To: <355149@nixpkgs.nixlore.dev>
-References: <355149@nixpkgs.nixlore.dev>
+Subject: Build failure: gitbutler
+Date: Mon, 11 Nov 2024 08:22:00 +0000
+Message-ID: <355157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355149#issuecomment-2467510940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355157
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Steps To Reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Steps to reproduce the behavior:
+1. nix build --impure nixpkgs#gitbutler
 
-Command: `nixpkgs-review pr 355149`
+### Build log
+
+[Gist](https://gist.github.com/matyas-cimbulka/5ad393b33872801d71da31df0808ed79)
+
+### Notify maintainers
+@getchoo
+@techknowlogick
+
+### Metadata
 
 ---
-### `x86_64-linux`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.58, NixOS, 24.11 (Vicuna), 24.11.20241109.76612b1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/wb6agba4kfsxpbnb5hzlq58vkjzvbsk6-source`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355157

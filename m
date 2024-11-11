@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
-Date: Mon, 11 Nov 2024 01:03:22 +0000
-Message-ID: <354396.rc1835841936@nixpkgs.nixlore.dev>
-In-Reply-To: <354396.rc1835840263@nixpkgs.nixlore.dev>
-References: <354396@nixpkgs.nixlore.dev> <354396.rc1835840263@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 01:08:54 +0000
+Message-ID: <354396.c2467044164@nixpkgs.nixlore.dev>
+In-Reply-To: <354396@nixpkgs.nixlore.dev>
+References: <354396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#discussion_r1835841936
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#issuecomment-2467044164
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ff/ffmpeg-livepeer/package.nix b/pkgs/by-name/ff/ffmpeg-livepeer/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  apple-sdk_11,
-> +}:
-> +
-> +let
-> +  version = "7.0.1";
-> +in
-> +
-> +(ffmpeg_7-full.override {
-
-Oh, and also tell us about such flags so we can look to enable them in regular ffmpeg.
+I'm currently testing if headless ffmpeg is OK.

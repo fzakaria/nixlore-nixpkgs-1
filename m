@@ -1,41 +1,28 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
-Date: Mon, 11 Nov 2024 20:28:21 +0000
-Message-ID: <355010.rc1837157820@nixpkgs.nixlore.dev>
-In-Reply-To: <355010.rc1836055296@nixpkgs.nixlore.dev>
-References: <355010@nixpkgs.nixlore.dev> <355010.rc1836055296@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 20:33:07 +0000
+Message-ID: <355010.rc1837161691@nixpkgs.nixlore.dev>
+In-Reply-To: <355010.rc1836054386@nixpkgs.nixlore.dev>
+References: <355010@nixpkgs.nixlore.dev> <355010.rc1836054386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1837157820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1837161691
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -344,25 +344,33 @@ let
-> [...]
-> -      postgresql = postgresql.withJIT;
-> -    } f;
-> -    passthru.withoutJIT = postgresqlWithPackages {
-> -      inherit buildEnv;
-> -      postgresql = postgresql.withoutJIT;
-> -    } f;
-> +    passthru = {
-> +      inherit extraPackages;
+> diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+> @@ -42,6 +51,7 @@ let
+>            services.postgresql = {
+>              inherit (package) ;
+>              enable = true;
+> +            extraPlugins = ps: with ps; [ plv8 ];
 
-Looking at this snippet...
-```nix
-  postgresql = if cfg.extraPlugins == []
-    then basePackage
-    else basePackage.withPackages cfg.extraPlugins;
-```
-I think we can't use the same term. `postgresql.pkgs` is the full package set - and if we only pass `postgresql` as the package without any `extraPlugins`, we sure don't want to evaluate the hardening based on `postgresql.pkgs` - which includes **all** extensions, none of which are active.
+So since `plv8` seems to be broken with `jitSupport` that means that the default `postgresql` test, which you changed here, would fail for half the pg versions it tests against - all the jit variants, right?
 
-So the name we set as passthru in `withPackages` **must** differ from the name used as passthru directly on the derivation.
+I don't think adding the extension in here will fly.
 
-> I don't believe pkgs is very descriptive at all. How about we normalize the module and the passthru attribute to extensions?
+I fully agree with your reluctance to add more VM tests.. but I don't see an alternative here.
 
-So, if we keep the package set of all theoretically available extensions at `<derivation>.pkgs`, then we could introduce the passthru on `withPackages` as `extensions`, agreed.
-
-You are suggesting to change `extraPlugins` to `extensions`, correct? This would be a breaking change, but as long as we keep compat for now, I agree that `extensions` is much better than `extraPlugins`.
+Hopefully we can move some of the VM tests for the other extensions to non-VM tests directly on the derivation. I already did that for two tests in #352966. But we sure need to get the number of VM tests down.

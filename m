@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "vandrw" <vandrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thin-provisioning-tools: 1.0.12 -> 1.1.0
-Date: Sun, 10 Nov 2024 19:49:09 +0000
-Message-ID: <345986.merged.1731268149@nixpkgs.nixlore.dev>
-In-Reply-To: <345986@nixpkgs.nixlore.dev>
-References: <345986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] hexpatch: init at 1.9.3
+Date: Mon, 11 Nov 2024 01:43:30 +0000
+Message-ID: <346040.closed.1731289410@nixpkgs.nixlore.dev>
+In-Reply-To: <346040@nixpkgs.nixlore.dev>
+References: <346040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345986
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346040
+X-GitHub-Login: vandrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a8d19205cd88a8cb8423cbbeb053212bcabe2e77.
+Closed without merging.

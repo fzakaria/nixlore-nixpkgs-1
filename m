@@ -1,46 +1,26 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nginx module `nginx-otel`
-Date: Mon, 11 Nov 2024 03:27:16 +0000
-Message-ID: <355118@nixpkgs.nixlore.dev>
+Subject: Package request: gollama
+Date: Mon, 11 Nov 2024 03:32:52 +0000
+Message-ID: <355119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355118
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355119
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Project description**
-Adds opentelemetry capabilities to nginx. I have tried packaging it myself, but I can't figure out how to get it to use the nginx sources.
 
-```nix
-  otel = {
-    name = "otel";
-    inputs = with pkgs; [cmake];
-    src = pkgs.fetchFromGitHub {
-      name = "otel";
-      owner = "nginxinc";
-      repo = "nginx-otel";
-
-      #2024-11-11
-      rev = "1074d02758156a8c2e5a9e32f16293353226e830";
-      hash = "sha256-HZc+nizyHFFal7WM3DKdCJ/HD/inh22/WPEHro/vzcI=";
-    };
-    meta = with lib; {
-      description = "NGINX OpenTelemetry instrumentation module";
-      homepage = "https://github.com/nginxinc/nginx-otel";
-      license = with licenses; [asl20];
-      maintainers = [];
-    };
-  };
-```
+Gollama is a macOS / Linux tool for managing Ollama models.
+![image](https://github.com/user-attachments/assets/50c4c944-d832-4b35-aeeb-87e5dc991b9c)
 
 **Metadata**
 
-* homepage URL: https://github.com/nginxinc/nginx-otel
-* source URL: https://github.com/nginxinc/nginx-otel
-* license: asl20
-* platforms: linux
+* homepage URL: https://github.com/sammcj/gollama?tab=readme-ov-file#installation
+* source URL: https://github.com/sammcj/gollama?tab=readme-ov-file#installation
+* license: MIT
+* platforms: linux, darwin
 
 ---
 
@@ -50,4 +30,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355118
+GitHub: https://github.com/NixOS/nixpkgs/issues/355119

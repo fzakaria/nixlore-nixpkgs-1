@@ -1,19 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jupyter notebook package is broken and service does not work
-Date: Mon, 11 Nov 2024 01:03:47 +0000
-Message-ID: <355046.c2467040440@nixpkgs.nixlore.dev>
-In-Reply-To: <355046@nixpkgs.nixlore.dev>
-References: <355046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.60.0 -> 1.62.0
+Date: Mon, 11 Nov 2024 01:33:26 +0000
+Message-ID: <355017.c2467063599@nixpkgs.nixlore.dev>
+In-Reply-To: <355017@nixpkgs.nixlore.dev>
+References: <355017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355046#issuecomment-2467040440
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355017#issuecomment-2467063599
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the case when enabled via nixos modules?
-It works fine with `nix-shell` on master branch in my environment, but do you get the same error?
-```
-nix-shell -p 'python3.withPackages (ps: with ps; [jupyter])' --run 'jupyter notebook'
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355017`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- komikku

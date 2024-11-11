@@ -1,15 +1,15 @@
-From: "sivizius" <sivizius@users.noreply.github.com>
+From: "medv" <medv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-engineio: 4.9.1 -> 4.10.0
-Date: Sun, 10 Nov 2024 04:23:46 +0000
-Message-ID: <348594.c2466578987@nixpkgs.nixlore.dev>
-In-Reply-To: <348594@nixpkgs.nixlore.dev>
-References: <348594@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bun_1.1.8_=E2=86=92_1.1.33?=
+Date: Mon, 11 Nov 2024 03:20:05 +0000
+Message-ID: <348600.c2467153410@nixpkgs.nixlore.dev>
+In-Reply-To: <348600@nixpkgs.nixlore.dev>
+References: <348600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348594#issuecomment-2466578987
-X-GitHub-Login: sivizius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348600#issuecomment-2467153410
+X-GitHub-Login: medv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsolete by https://github.com/NixOS/nixpkgs/pull/349064
+https://github.com/NixOS/nixpkgs/pull/355309

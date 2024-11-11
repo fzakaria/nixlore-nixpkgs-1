@@ -1,139 +1,46 @@
 From: "Davis Schirmer" <git@djds.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] unifi: Move package to pkgs/by-name/un/unifi
-Date: Mon, 11 Nov 2024 01:39:56 +0000
-Message-ID: <355103.patch.0fcf5c1a61eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] unifi: Update aliases
+Date: Mon, 11 Nov 2024 01:39:57 +0000
+Message-ID: <355103.patch.e4f146380386@nixpkgs.nixlore.dev>
 In-Reply-To: <355103@nixpkgs.nixlore.dev>
 References: <355103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355103/commits/0fcf5c1a61eb483502e55bbd83a1c428f43a6832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355103/commits/e4f146380386deb42eaac733ff1a83aa1e83ed40
 X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unifi/package.nix | 53 +++++++++++++++++++++++++++++++
- pkgs/servers/unifi/default.nix    | 53 -------------------------------
- 2 files changed, 53 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/un/unifi/package.nix
- delete mode 100644 pkgs/servers/unifi/default.nix
+ pkgs/top-level/aliases.nix      | 1 +
+ pkgs/top-level/all-packages.nix | 4 ----
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-new file mode 100644
-index 000000000000..14ff55384314
---- /dev/null
-+++ b/pkgs/by-name/un/unifi/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  dpkg,
-+  fetchurl,
-+  nixosTests,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "unifi-controller";
-+  version = "8.6.9";
-+
-+  # see https://community.ui.com/releases / https://www.ui.com/download/unifi
-+  src = fetchurl {
-+    url = "https://dl.ui.com/unifi/${version}/unifi_sysvinit_all.deb";
-+    sha256 = "sha256-004ZJEoj23FyFEBznqrpPzQ9E6DYpD7gBxa3ewSunIo=";
-+  };
-+
-+  nativeBuildInputs = [ dpkg ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+    dpkg-deb -x $src ./
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cd ./usr/lib/unifi
-+    cp -ar dl lib webapps $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = {
-+    unifi = nixosTests.unifi;
-+  };
-+
-+  meta = with lib; {
-+    homepage = "http://www.ubnt.com/";
-+    description = "Controller for Ubiquiti UniFi access points";
-+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-+    license = licenses.unfree;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [
-+      globin
-+      patryk27
-+    ];
-+    knownVulnerabilities = [ ];
-+  };
-+}
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-deleted file mode 100644
-index 14ff55384314..000000000000
---- a/pkgs/servers/unifi/default.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{
--  lib,
--  stdenv,
--  dpkg,
--  fetchurl,
--  nixosTests,
--}:
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index bd21afa0c2d0..d84b67f44d01 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1250,6 +1250,7 @@ mapAliases {
+   unifi5 = throw "'unifi5' has been removed since its required MongoDB version is EOL."; # Added 2024-04-11
+   unifi6 = throw "'unifi6' has been removed since its required MongoDB version is EOL."; # Added 2024-04-11
+   unifi7 = throw "'unifi7' has been removed since it is vulnerable to CVE-2024-42025 and its required MongoDB version is EOL."; # Added 2024-10-01
++  unifi8 = unifi; # Added 2024-11-15
+   unifiLTS = throw "'unifiLTS' has been removed since UniFi no longer has LTS and stable releases. Use `pkgs.unifi` instead."; # Added 2024-04-11
+   unifiStable = throw "'unifiStable' has been removed since UniFi no longer has LTS and stable releases. Use `pkgs.unifi` instead."; # Converted to throw 2024-04-11
+   untrunc = throw "'untrunc' has been renamed to/replaced by 'untrunc-anthwlock'"; # Converted to throw 2024-10-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 606a3ec60351..2d2432d21f25 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12348,10 +12348,6 @@ with pkgs;
+     matomo_5
+     matomo-beta;
+ 
+-  unifi = callPackage ../servers/unifi { };
 -
--stdenv.mkDerivation rec {
--  pname = "unifi-controller";
--  version = "8.6.9";
+-  unifi8 = unifi;
 -
--  # see https://community.ui.com/releases / https://www.ui.com/download/unifi
--  src = fetchurl {
--    url = "https://dl.ui.com/unifi/${version}/unifi_sysvinit_all.deb";
--    sha256 = "sha256-004ZJEoj23FyFEBznqrpPzQ9E6DYpD7gBxa3ewSunIo=";
--  };
--
--  nativeBuildInputs = [ dpkg ];
--
--  unpackPhase = ''
--    runHook preUnpack
--    dpkg-deb -x $src ./
--    runHook postUnpack
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out
--    cd ./usr/lib/unifi
--    cp -ar dl lib webapps $out
--
--    runHook postInstall
--  '';
--
--  passthru.tests = {
--    unifi = nixosTests.unifi;
--  };
--
--  meta = with lib; {
--    homepage = "http://www.ubnt.com/";
--    description = "Controller for Ubiquiti UniFi access points";
--    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    license = licenses.unfree;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [
--      globin
--      patryk27
--    ];
--    knownVulnerabilities = [ ];
--  };
--}
+   unpackerr = callPackage ../servers/unpackerr {
+     inherit (darwin.apple_sdk.frameworks) Cocoa WebKit;
+   };

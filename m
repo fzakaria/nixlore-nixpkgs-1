@@ -1,54 +1,35 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtbase: patch out fp.h for math.h
-Date: Mon, 11 Nov 2024 07:09:32 +0000
-Message-ID: <355140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtbase: patch out fp.h for math.h
+Date: Mon, 11 Nov 2024 07:09:33 +0000
+Message-ID: <355140.patch.e93278abfd28@nixpkgs.nixlore.dev>
+In-Reply-To: <355140@nixpkgs.nixlore.dev>
+References: <355140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355140/commits/e93278abfd28bf51b106a862d6c20ef7995c0243
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the vendored png library includes fp.h rather than math.h when TARGET_OS_MAC is set. clang-19, unlike clang-16, will set TARGET_OS_MAC and thus will try to include the non-existing file fp.h.
-
-> in file included from png.c:14:
-./pngpriv.h:524:16: fatal error: 'fp.h' file not found
-  524 | #      include <fp.h>
-      |
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the vendored png library includes fp.h rather than math.h when
+TARGET_OS_MAC is set. clang-19, unlike clang-16, will set TARGET_OS_MAC
+and thus will try to include the non-existing file fp.h.
 ---
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@emilazy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355140
-base-commit: 49837b103053240447937662127f78b12167be00
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index e3d52cf167ca..c96e20fd5699 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -165,6 +165,9 @@ stdenv.mkDerivation (finalAttrs: ({
+         --replace-fail \
+           'QMAKE_MACOSX_DEPLOYMENT_TARGET = 10.13' \
+           "QMAKE_MACOSX_DEPLOYMENT_TARGET = $MACOSX_DEPLOYMENT_TARGET"
++
++      substituteInPlace src/3rdparty/libpng/pngpriv.h \
++        --replace-fail 'include <fp.h>' 'include <math.h>'
+     '' else lib.optionalString libGLSupported ''
+       sed -i mkspecs/common/linux.conf \
+           -e "/^QMAKE_INCDIR_OPENGL/ s|$|${lib.getDev libGL}/include|" \

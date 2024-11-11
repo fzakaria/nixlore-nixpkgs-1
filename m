@@ -1,47 +1,114 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cbmc: 6.0.1 -> 6.4.0
-Date: Mon, 11 Nov 2024 03:47:25 +0000
-Message-ID: <355122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cbmc: nixfmt
+Date: Mon, 11 Nov 2024 03:47:26 +0000
+Message-ID: <355122.patch.1d2443c3d7b1@nixpkgs.nixlore.dev>
+In-Reply-To: <355122@nixpkgs.nixlore.dev>
+References: <355122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355122/commits/1d2443c3d7b13c4eb47b29edf0a3dbf5934b7f39
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cb/cbmc/package.nix | 72 ++++++++++++++++++--------------
+ 1 file changed, 41 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355122
-base-commit: 7d819dfd5e533d7f3e8785411ced8a2c3a30bf92
+diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+index 0bfb51273758..fdee35e98ec5 100644
+--- a/pkgs/by-name/cb/cbmc/package.nix
++++ b/pkgs/by-name/cb/cbmc/package.nix
+@@ -1,14 +1,15 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, testers
+-, bison
+-, cadical
+-, cbmc
+-, cmake
+-, flex
+-, makeWrapper
+-, perl
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  testers,
++  bison,
++  cadical,
++  cbmc,
++  cmake,
++  flex,
++  makeWrapper,
++  perl,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -38,18 +39,20 @@ stdenv.mkDerivation rec {
+     ./0001-Do-not-download-sources-in-cmake.patch
+   ];
+ 
+-  postPatch = ''
+-    # do not hardcode gcc
+-    substituteInPlace "scripts/bash-autocomplete/extract_switches.sh" \
+-      --replace "gcc" "$CC" \
+-      --replace "g++" "$CXX"
+-    # fix library_check.sh interpreter error
+-    patchShebangs .
+-  '' + lib.optionalString (!stdenv.cc.isGNU) ''
+-    # goto-gcc rely on gcc
+-    substituteInPlace "regression/CMakeLists.txt" \
+-      --replace "add_subdirectory(goto-gcc)" ""
+-  '';
++  postPatch =
++    ''
++      # do not hardcode gcc
++      substituteInPlace "scripts/bash-autocomplete/extract_switches.sh" \
++        --replace "gcc" "$CC" \
++        --replace "g++" "$CXX"
++      # fix library_check.sh interpreter error
++      patchShebangs .
++    ''
++    + lib.optionalString (!stdenv.cc.isGNU) ''
++      # goto-gcc rely on gcc
++      substituteInPlace "regression/CMakeLists.txt" \
++        --replace "add_subdirectory(goto-gcc)" ""
++    '';
+ 
+   postInstall = ''
+     # goto-cc expects ls_parse.py in PATH
+@@ -60,16 +63,23 @@ stdenv.mkDerivation rec {
+       --prefix PATH : "$out/share/cbmc" \
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isGNU [
+-    # Needed with GCC 12 but breaks on darwin (with clang)
+-    "-Wno-error=maybe-uninitialized"
+-  ] ++ lib.optionals stdenv.cc.isClang [
+-    # fix "argument unused during compilation"
+-    "-Wno-unused-command-line-argument"
+-  ]);
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.cc.isGNU [
++      # Needed with GCC 12 but breaks on darwin (with clang)
++      "-Wno-error=maybe-uninitialized"
++    ]
++    ++ lib.optionals stdenv.cc.isClang [
++      # fix "argument unused during compilation"
++      "-Wno-unused-command-line-argument"
++    ]
++  );
+ 
+   # TODO: add jbmc support
+-  cmakeFlags = [ "-DWITH_JBMC=OFF" "-Dsat_impl=cadical" "-Dcadical_INCLUDE_DIR=${cadical.dev}/include" ];
++  cmakeFlags = [
++    "-DWITH_JBMC=OFF"
++    "-Dsat_impl=cadical"
++    "-Dcadical_INCLUDE_DIR=${cadical.dev}/include"
++  ];
+ 
+   passthru.tests.version = testers.testVersion {
+     package = cbmc;

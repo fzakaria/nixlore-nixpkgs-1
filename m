@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] sudo-font: 2.1 -> 2.2
-Date: Mon, 11 Nov 2024 15:34:56 +0000
-Message-ID: <355224.patch.d651918be782@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] tui-journal: 0.13.1 -> 0.14.0
+Date: Mon, 11 Nov 2024 15:34:57 +0000
+Message-ID: <355224.patch.eaaf092552d3@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/d651918be7826ed3b21ee52e15daa8e22b49543d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/eaaf092552d3f743e948aa7e7083809caeeb142f
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/sudo-font/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tu/tui-journal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/su/sudo-font/package.nix b/pkgs/by-name/su/sudo-font/package.nix
-index 940c11a76b2c..d4dd350cba6e 100644
---- a/pkgs/by-name/su/sudo-font/package.nix
-+++ b/pkgs/by-name/su/sudo-font/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/tu/tui-journal/package.nix b/pkgs/by-name/tu/tui-journal/package.nix
+index 167330b9e2b7..4333e9e4f9df 100644
+--- a/pkgs/by-name/tu/tui-journal/package.nix
++++ b/pkgs/by-name/tu/tui-journal/package.nix
+@@ -11,16 +11,16 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "sudo-font";
--  version = "2.1";
-+  version = "2.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "tui-journal";
+-  version = "0.13.1";
++  version = "0.14.0";
  
-   src = fetchzip {
-     url = "https://github.com/jenskutilek/sudo-font/releases/download/v${version}/sudo.zip";
--    hash = "sha256-ER+TpODf+Inqo+XWJRNOHumzGRL4Dms5N1E+BU7Tr94=";
-+    hash = "sha256-qI43FDDXcJby2EbEow0ZBzPVOQby3+WxvhJKyjrYUp8=";
+   src = fetchFromGitHub {
+     owner = "AmmarAbouZor";
+     repo = "tui-journal";
+     rev = "v${version}";
+-    hash = "sha256-KPh+ree1XSOdURb+pM0sjJeq3NnNvPOQ+spK4g3RxGM=";
++    hash = "sha256-2I+rldbJlTkfUrEcryXj1i2OvaQDbikruJK6FEss0no=";
    };
  
-   installPhase = ''
+-  cargoHash = "sha256-YiD2MtRMGdzPeKR082n9Kx3OBMFvtcqZOd+HRg7zA5o=";
++  cargoHash = "sha256-MDyykXMvb8aVQb0vQcBPcH1yHxHm+0Hf9/ZTUYZGvko=";
+ 
+   nativeBuildInputs = [
+     pkg-config

@@ -1,24 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mathstlouis" <mathstlouis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: 1.32.3 -> 1.32.4
-Date: Mon, 11 Nov 2024 13:40:34 +0000
-Message-ID: <355129.c2468207821@nixpkgs.nixlore.dev>
-In-Reply-To: <355129@nixpkgs.nixlore.dev>
-References: <355129@nixpkgs.nixlore.dev>
+Subject: Re: versionCheckHook messed up with colored ascii art?
+Date: Mon, 11 Nov 2024 13:51:59 +0000
+Message-ID: <355114.c2468231153@nixpkgs.nixlore.dev>
+In-Reply-To: <355114@nixpkgs.nixlore.dev>
+References: <355114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355129#issuecomment-2468207821
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355114#issuecomment-2468231153
+X-GitHub-Login: mathstlouis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-355129-to-release-24.05 origin/release-24.05
-cd .worktree/backport-355129-to-release-24.05
-git switch --create backport-355129-to-release-24.05
-git cherry-pick -x 7d4246729b4466e8b8a7385815e711420c9f4b45
-```
+Sorry my mistake. It looks like 'kubectl-testkube version' runs an https call to 'https://api.github.com/repos/kubeshop/testkube/releases/latest' and fails when unreachable, not displaying current version.
+Not a nix bug. Closing the issue.

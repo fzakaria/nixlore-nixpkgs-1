@@ -1,31 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.connexion: skip failing test
-Date: Mon, 11 Nov 2024 23:34:25 +0000
-Message-ID: <355304.patch.e794f788b769@nixpkgs.nixlore.dev>
-In-Reply-To: <355304@nixpkgs.nixlore.dev>
-References: <355304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20240825.2 -> 2.20241110.0
+Date: Mon, 11 Nov 2024 23:35:29 +0000
+Message-ID: <355279.c2469289365@nixpkgs.nixlore.dev>
+In-Reply-To: <355279@nixpkgs.nixlore.dev>
+References: <355279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355304/commits/e794f788b769e959265cfe0b1cca422abf064d2c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355279#issuecomment-2469289365
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/connexion/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+VM seems to run fine
+![image](https://github.com/user-attachments/assets/40a593ad-bdff-45a9-8c6e-d93040140002)
+(i assume my ip is blacklisted, since my instance in known by some)
 
-diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
-index bd19ae31caa2..0b2368395cf3 100644
---- a/pkgs/development/python-modules/connexion/default.nix
-+++ b/pkgs/development/python-modules/connexion/default.nix
-@@ -91,6 +91,8 @@ buildPythonPackage rec {
-     "test_get_bad_default_response"
-     "test_schema_response"
-     "test_writeonly"
-+    # test expects "{'name': 'foo', 'type': 'string'}" rather than "{'type': 'string', 'name': 'foo'}"
-+    "test_invalid_type"
-   ];
- 
-   meta = with lib; {
+
+
+> They [mention](https://github.com/iv-org/invidious/releases/tag/v2.20241110.0) a new dependency on `tzdata`, was that something we needed to include?
+
+Judging by this line
+
+https://github.com/iv-org/invidious/blob/98926047586154269bb269d01e3e52e60e044035/docker/Dockerfile#L36
+
+it seems it is needed at runtime, not build time. In my minimal VM i find
+
+![image](https://github.com/user-attachments/assets/6de3c759-2487-48ca-9bf1-62b5dabdffee)
+
+But it would be nice to encode this explicitly in the nixos module if possible

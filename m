@@ -1,53 +1,98 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] invidious: 2.20240825.2 -> 2.20241110.0
-Date: Mon, 11 Nov 2024 21:13:22 +0000
-Message-ID: <355279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] invidious: 2.20240825.2 -> 2.20241110.0
+Date: Mon, 11 Nov 2024 21:13:23 +0000
+Message-ID: <355279.patch.772cc1be0b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <355279@nixpkgs.nixlore.dev>
+References: <355279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355279/commits/772cc1be0b4b2ae512f92c470725520ef78db22c
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to some changes on Youtube, channels and subscriptions were no longer displayed in invidious. This update solves the problem.
-https://github.com/iv-org/invidious/issues/5021
-https://github.com/iv-org/invidious/pull/5059
-
-## Things done
-
-Updated using the included update.sh script.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/invidious/shards.nix    | 25 +++++++++++++++----------
+ pkgs/servers/invidious/versions.json |  8 ++++----
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-  @_999eagle, @GaetanLepage, @sbruder, @pbsds
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355279
-base-commit: b7256c37d632db25692d874276088f0d610c1bff
+diff --git a/pkgs/servers/invidious/shards.nix b/pkgs/servers/invidious/shards.nix
+index 97979576efa6..bdd058481148 100644
+--- a/pkgs/servers/invidious/shards.nix
++++ b/pkgs/servers/invidious/shards.nix
+@@ -11,19 +11,24 @@
+   };
+   backtracer = {
+     url = "https://github.com/sija/backtracer.cr.git";
+-    rev = "v1.2.1";
+-    sha256 = "02r1l7rn2wsljkx495s5s7j04zgn73m2kx0hkzs7620camvlwbqq";
++    rev = "v1.2.2";
++    sha256 = "1rknyylsi14m7i77x7c3138wdw27i4f6sd78m3srw851p47bwr20";
+   };
+   db = {
+     url = "https://github.com/crystal-lang/crystal-db.git";
+-    rev = "v0.10.1";
+-    sha256 = "03c5h14z6h2mxnx949lihnyqjd19hcj38iasdwq9fp95h8cld376";
++    rev = "v0.13.1";
++    sha256 = "02b79bdv5h460ay0vkpwi5q69b1qrm9z29z02p09xb03hijxskpd";
+   };
+   exception_page = {
+     url = "https://github.com/crystal-loot/exception_page.git";
+     rev = "v0.2.2";
+     sha256 = "1c8askb9b7621jjz5pjj6b8pdbhw3r1l3dym6swg1saspf5j3jwi";
+   };
++  http_proxy = {
++    url = "https://github.com/mamantoha/http_proxy.git";
++    rev = "v0.10.3";
++    sha256 = "1hgghjy611m9bbmq8drvzs30mymkq2s4d18lp19543qls58h80vs";
++  };
+   kemal = {
+     url = "https://github.com/kemalcr/kemal.git";
+     rev = "v1.1.2";
+@@ -36,8 +41,8 @@
+   };
+   pg = {
+     url = "https://github.com/will/crystal-pg.git";
+-    rev = "v0.24.0";
+-    sha256 = "07i5bqkv5j6y6f8v5cpqdxc5wzzrvgv3ds24znv4mzv6nc84csn4";
++    rev = "v0.28.0";
++    sha256 = "0g1kdpnz7sr7hpama0y3s70v5xjhi7jm2ypb1w503cfvr30qffpm";
+   };
+   protodec = {
+     url = "https://github.com/iv-org/protodec.git";
+@@ -51,12 +56,12 @@
+   };
+   spectator = {
+     url = "https://github.com/icy-arctic-fox/spectator.git";
+-    rev = "v0.10.4";
+-    sha256 = "0rcxq2nbslvwrd8m9ajw6dzaw3hagxmkdy9s8p34cgnr4c9dijdq";
++    rev = "v0.10.6";
++    sha256 = "0w6mv1q44is2m19pyspkyiwm84h55nchsm4pp82gdbb0j9ylhckx";
+   };
+   sqlite3 = {
+     url = "https://github.com/crystal-lang/crystal-sqlite3.git";
+-    rev = "v0.18.0";
+-    sha256 = "03nnvpchhq9f9ywsm3pk2rrj4a3figw7xs96zdziwgr5znkz6x93";
++    rev = "v0.21.0";
++    sha256 = "1mhg59l6qgmf14zjrais0jfn1h5jj9j32fy7fb0gkp9zhpa7x6vs";
+   };
+ }
+diff --git a/pkgs/servers/invidious/versions.json b/pkgs/servers/invidious/versions.json
+index 4a4776b17649..42094487b886 100644
+--- a/pkgs/servers/invidious/versions.json
++++ b/pkgs/servers/invidious/versions.json
+@@ -1,9 +1,9 @@
+ {
+   "invidious": {
+-    "hash": "sha256-oNkEFATRVgPC8Bhp0v04an3LvqgsSEjLZdeblb7n8TI=",
+-    "version": "2.20240825.2",
+-    "date": "2024.08.26",
+-    "commit": "4782a670"
++    "hash": "sha256-O5Uv5Qat7Is/0gk0HVi8Hr2UPMLXQw7AwYnjOFaaTP8=",
++    "version": "2.20241110.0",
++    "date": "2024.11.10",
++    "commit": "5d2dd40b"
+   },
+   "videojs": {
+     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="

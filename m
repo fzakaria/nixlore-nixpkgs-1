@@ -1,15 +1,15 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.presenterm-export: init at 0.2.5
-Date: Mon, 11 Nov 2024 09:07:24 +0000
-Message-ID: <350458.c2467604411@nixpkgs.nixlore.dev>
-In-Reply-To: <350458@nixpkgs.nixlore.dev>
-References: <350458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] weblate: 5.7.2 -> 5.8.3
+Date: Mon, 11 Nov 2024 10:49:59 +0000
+Message-ID: <350447.merged.1731322199@nixpkgs.nixlore.dev>
+In-Reply-To: <350447@nixpkgs.nixlore.dev>
+References: <350447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350458#issuecomment-2467604411
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350447
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to also highlight that this package depends on `libtmux`, shouldn’t `libtmux` propogate `tmux` as a runtime dependency? I had to manually include `tmux` in order for the exporting PDF to work.
+Merged into master as 02fb6a77c01bc558034c024bfb562bcd7caf7e5e.

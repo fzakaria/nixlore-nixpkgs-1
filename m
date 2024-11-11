@@ -1,15 +1,35 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] udev-block-notify: init at 0.7.11
-Date: Mon, 11 Nov 2024 10:48:52 +0000
-Message-ID: <327891.merged.1731322132@nixpkgs.nixlore.dev>
-In-Reply-To: <327891@nixpkgs.nixlore.dev>
-References: <327891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0 (and dependencies)
+Date: Mon, 11 Nov 2024 12:02:42 +0000
+Message-ID: <327919.rc1836566138@nixpkgs.nixlore.dev>
+In-Reply-To: <327919.patch.6883507e9d10@nixpkgs.nixlore.dev>
+References: <327919@nixpkgs.nixlore.dev> <327919.patch.6883507e9d10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327891
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327919#discussion_r1836566138
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25719eb5935f733899deae30e5288d4ef2edad3b.
+> diff --git a/pkgs/development/python-modules/vulkan/default.nix b/pkgs/development/python-modules/vulkan/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  ];
+> +
+> +  # Not needed as we already patched pysdl2 with our SDL path
+> +  pythonRemoveDeps = [ "pysdl2-dll" ];
+> +
+> +  pythonImportsCheck = [ "vulkan" ];
+> +
+> +  meta = {
+
+Please set platforms = linux or fix:
+```
+       >   File "/nix/store/cydssrg9054ysy6yjkvqz4cf51jncl2a-python3.12-vulkan-1.3.275.1/lib/python3.12/site-packages/vulkan/__init__.py", line 1, in <module>
+       >     from vulkan._vulkan import * # noqa
+       >     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+       >   File "/nix/store/cydssrg9054ysy6yjkvqz4cf51jncl2a-python3.12-vulkan-1.3.275.1/lib/python3.12/site-packages/vulkan/_vulkan.py", line 111, in <module>
+       >     raise OSError('Cannot find Vulkan SDK version. Please ensure that it is '
+       > OSError: Cannot find Vulkan SDK version. Please ensure that it is installed and that the <sdk_root>/<version>/lib/ folder is in the library path
+```

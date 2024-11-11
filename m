@@ -1,32 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pds: init at 0.4.74, nixos/pds: init
-Date: Sun, 10 Nov 2024 18:57:14 +0000
-Message-ID: <350645.rc1835760338@nixpkgs.nixlore.dev>
-In-Reply-To: <350645.patch.6091da47e56b@nixpkgs.nixlore.dev>
-References: <350645@nixpkgs.nixlore.dev> <350645.patch.6091da47e56b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recaf: init at 4.0-unstable-2024-12-11
+Date: Mon, 11 Nov 2024 02:52:10 +0000
+Message-ID: <350589.rc1835895936@nixpkgs.nixlore.dev>
+In-Reply-To: <350589.patch.5e34a41d85da@nixpkgs.nixlore.dev>
+References: <350589@nixpkgs.nixlore.dev> <350589.patch.5e34a41d85da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#discussion_r1835760338
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350589#discussion_r1835895936
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pds.nix b/nixos/modules/services/web-apps/pds.nix
-> @@ -0,0 +1,163 @@
+> diff --git a/pkgs/by-name/re/recaf/package.nix b/pkgs/by-name/re/recaf/package.nix
+> @@ -0,0 +1,107 @@
 > [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.pds = {
-> +      description = "pds";
-> +      wants = [ "network-online.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
+> +  gradle,
+> +  makeWrapper,
+> +  makeDesktopItem,
+> +  copyDesktopItems,
+> +}:
+> +let
+> +  pname = "recaf";
+> +  version = "4.0.0-SNAPSHOT";
 
-Could common hardening options be enabled in this service? See things like `ProtectProc`, `ProtectHome`, etc.
-
-Ref: 
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Sandboxing 
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Capabilities 
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ProtectProc=
+What does this version mean? Couldn't find the tag

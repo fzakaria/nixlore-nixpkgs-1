@@ -1,34 +1,50 @@
-From: "Emily" <vcs@emily.moe>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "p11-kit: conditionalize check flags for now"
-Date: Mon, 11 Nov 2024 16:25:04 +0000
-Message-ID: <355229.patch.dc821668af86@nixpkgs.nixlore.dev>
-In-Reply-To: <355229@nixpkgs.nixlore.dev>
-References: <355229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/k3s: refactor k3s multi node test
+Date: Mon, 11 Nov 2024 16:29:45 +0000
+Message-ID: <355230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355229/commits/dc821668af86b0e6619edd899f854fd688eb6eb7
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355230
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer required to avoid rebuilds.
+## Things done
 
-This reverts commit 34f5abab7a2e7b02d4ca67bf4ea1b0979f061dcf.
+This should originally fix the multi-nde test, however, t he fix was already merged in https://github.com/NixOS/nixpkgs/pull/355964 already. This is now only the refactoring which parallelizes preliminary tasks like the node start and import of the pause image to speed up execution of the test. It also includes all nodes in connection tests and uniforms the usage of extraFlags for all nodes.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Fixes https://github.com/NixOS/nixpkgs/issues/354211
+
+@NixOS/k3s
 ---
- pkgs/by-name/p1/p11-kit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/p1/p11-kit/package.nix b/pkgs/by-name/p1/p11-kit/package.nix
-index cd041289a6a2..83db51f8f3e2 100644
---- a/pkgs/by-name/p1/p11-kit/package.nix
-+++ b/pkgs/by-name/p1/p11-kit/package.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-     ]))
-   ];
- 
--  mesonCheckFlags = lib.optionals (stdenv.buildPlatform.isDarwin && stdenv.buildPlatform.isx86_64) [
-+  mesonCheckFlags = [
-     # Tests regularly exceed the default timeout on `x86_64-darwin`.
-     "--timeout-multiplier=0"
-   ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355230
+base-commit: d2fe83e3f79405bf2b107f2f1c25bfeae5e2acc9

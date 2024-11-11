@@ -1,36 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] terraform-providers.sumologic: 3.0.0 -> 3.0.1
-Date: Mon, 11 Nov 2024 15:34:50 +0000
-Message-ID: <355224.patch.3c0e72bb3d5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] svgbob: 0.7.4 -> 0.7.6
+Date: Mon, 11 Nov 2024 15:34:51 +0000
+Message-ID: <355224.patch.be00d3580a26@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/3c0e72bb3d5c3f0905026ca6b07ce574c3e61f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/be00d3580a264bf786b84ba82f3a7f91a18055be
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sv/svgbob/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 364ac42cbf90..2815092cbe23 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1228,11 +1228,11 @@
-     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
-   },
-   "sumologic": {
--    "hash": "sha256-THjaIm6QsHNEGuafwmnU3dUQqNJiDy4qTO+3bEIGR8Q=",
-+    "hash": "sha256-T+DQ2uTkbwzTShKx1FOavOc/V/DxwBOxKPE639+mhXg=",
-     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
-     "owner": "SumoLogic",
-     "repo": "terraform-provider-sumologic",
--    "rev": "v3.0.0",
-+    "rev": "v3.0.1",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-YdWs2orKhbwAZSQYC73t4e/vvVxk8LrBPG9ZC38VcZE="
-   },
+diff --git a/pkgs/by-name/sv/svgbob/package.nix b/pkgs/by-name/sv/svgbob/package.nix
+index e2dd2e92ca2c..8d5fe7ff92ed 100644
+--- a/pkgs/by-name/sv/svgbob/package.nix
++++ b/pkgs/by-name/sv/svgbob/package.nix
+@@ -6,15 +6,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "svgbob";
+-  version = "0.7.4";
++  version = "0.7.6";
+ 
+   src = fetchCrate {
+     inherit version;
+     crateName = "svgbob_cli";
+-    hash = "sha256-qSY12WjSPMoWqJHkYnPvhCtZAuI3eq+sA+/Yr9Yssp8=";
++    hash = "sha256-mPF6GcsXl/Bcri9d8SS21+/sjssT4//ktwC620NrEUg=";
+   };
+ 
+-  cargoHash = "sha256-dgOEztAlX823M+bc+vnrOvmeWtxxCsCR6+k1Yho82EM=";
++  cargoHash = "sha256-WXjHcfccoZa+7hqFfA4vbWLMlhbkfafG1Fgilbmi60E=";
+ 
+   postInstall = ''
+     mv $out/bin/svgbob_cli $out/bin/svgbob

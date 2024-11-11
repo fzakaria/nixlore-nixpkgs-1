@@ -1,34 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwndbg: use pwntools beta version
-Date: Mon, 11 Nov 2024 08:19:53 +0000
-Message-ID: <354749.r2426376851@nixpkgs.nixlore.dev>
-In-Reply-To: <354749@nixpkgs.nixlore.dev>
-References: <354749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python312Packages.celery: disable flaky test
+Date: Mon, 11 Nov 2024 08:21:57 +0000
+Message-ID: <354728.c2467511130@nixpkgs.nixlore.dev>
+In-Reply-To: <354728@nixpkgs.nixlore.dev>
+References: <354728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354749#pullrequestreview-2426376851
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354728#issuecomment-2467511130
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354749`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- pwndbg
-- python311Packages.pwndbg
-- python311Packages.pwndbg.dist
-- python312Packages.pwndbg
-- python312Packages.pwndbg.dist
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Yup, that is half of this PR. There is another backport needed to fix paperless-ngx

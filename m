@@ -1,12 +1,12 @@
 From: "mathstlouis" <mathstlouis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] testkube: init at 2.1.56
-Date: Mon, 11 Nov 2024 01:30:15 +0000
-Message-ID: <353751.rc1835856599@nixpkgs.nixlore.dev>
-In-Reply-To: <353751.rc1835564059@nixpkgs.nixlore.dev>
-References: <353751@nixpkgs.nixlore.dev> <353751.rc1835564059@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 01:30:31 +0000
+Message-ID: <353751.rc1835857058@nixpkgs.nixlore.dev>
+In-Reply-To: <353751.rc1835564067@nixpkgs.nixlore.dev>
+References: <353751@nixpkgs.nixlore.dev> <353751.rc1835564067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353751#discussion_r1835856599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353751#discussion_r1835857058
 X-GitHub-Login: mathstlouis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "kubectl-testkube";
 > +    maintainers = with maintainers; [ ];
 
-ok fixed in 8b389a095b1cc04db34d2f6f0e5e524270ba7e04
+fixed in 8b389a095b1cc04db34d2f6f0e5e524270ba7e04

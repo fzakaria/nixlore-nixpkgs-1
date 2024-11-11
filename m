@@ -1,49 +1,49 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] filezilla: 3.67.0 -> 3.68.1
-Date: Mon, 11 Nov 2024 13:03:41 +0000
-Message-ID: <355203.patch.13daba5c275e@nixpkgs.nixlore.dev>
-In-Reply-To: <355203@nixpkgs.nixlore.dev>
-References: <355203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.sentence-transformers: 3.2.1 -> 3.3.0
+Date: Mon, 11 Nov 2024 13:04:41 +0000
+Message-ID: <355204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355203/commits/13daba5c275e164e0114d7bbd6863f66d6b42a69
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/ftp/filezilla/default.nix            | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index e8a1f90fbfa8..aaf4c330ef6b 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv
--, fetchurl
-+, fetchsvn
- , autoreconfHook
- , dbus
- , gettext
-@@ -20,13 +20,14 @@
- , Security
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "filezilla";
--  version = "3.67.0";
-+  version = "3.68.1";
- 
--  src = fetchurl {
--    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.xz";
--    hash = "sha256-5drcgH25mc60ZJhPl00+9ZtWLFlUZlgFfpsgEYOtr5o=";
-+  src = fetchsvn {
-+    url = "https://svn.filezilla-project.org/svn/FileZilla3/trunk";
-+    rev = "11205";
-+    hash = "sha256-izaNfagJYUcPRPihZ1yXwLUTHunzVXuiMITW69KPSFE=";
-   };
- 
-   configureFlags = [
+Changelog: https://github.com/UKPLab/sentence-transformers/releases/tag/3.3.0
+
+cc @dit7ya
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355204
+base-commit: d6de08ccbc439a7ec85e6c604f1879b107bc04af

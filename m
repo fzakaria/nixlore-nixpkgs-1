@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_knxd:_0.14.63_=E2=86=92_0.14.66?=
-Date: Mon, 11 Nov 2024 12:31:33 +0000
-Message-ID: <354956.c2468069225@nixpkgs.nixlore.dev>
-In-Reply-To: <354956@nixpkgs.nixlore.dev>
-References: <354956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
+Date: Mon, 11 Nov 2024 12:52:37 +0000
+Message-ID: <355032.merged.1731329557@nixpkgs.nixlore.dev>
+In-Reply-To: <355032@nixpkgs.nixlore.dev>
+References: <355032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354956#issuecomment-2468069225
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 56824b3e3511e3f5b1524c54034cc6c6e7a45d93.

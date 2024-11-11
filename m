@@ -1,87 +1,130 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ida-sdk_8: init at 8.4
-Date: Mon, 11 Nov 2024 16:43:14 +0000
-Message-ID: <355232.patch.9f43cc5b0788@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] binexport: init at 12-unstable-2024-11-01
+Date: Mon, 11 Nov 2024 16:43:15 +0000
+Message-ID: <355232.patch.cacb84d79c90@nixpkgs.nixlore.dev>
 In-Reply-To: <355232@nixpkgs.nixlore.dev>
 References: <355232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232/commits/9f43cc5b07886784989a1ba55a9a56929c38ca97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232/commits/cacb84d79c90ed77cee8f910cc7e1cf3b0c9f19b
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/id/ida-sdk_8/package.nix | 62 +++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/id/ida-sdk_8/package.nix
+ pkgs/by-name/bi/binexport/package.nix | 105 ++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/bi/binexport/package.nix
 
-diff --git a/pkgs/by-name/id/ida-sdk_8/package.nix b/pkgs/by-name/id/ida-sdk_8/package.nix
+diff --git a/pkgs/by-name/bi/binexport/package.nix b/pkgs/by-name/bi/binexport/package.nix
 new file mode 100644
-index 000000000000..9743b3c2933c
+index 000000000000..e63266f118d0
 --- /dev/null
-+++ b/pkgs/by-name/id/ida-sdk_8/package.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/bi/binexport/package.nix
+@@ -0,0 +1,105 @@
 +{
 +  lib,
-+  stdenvNoCC,
-+  requireFile,
-+  libarchive,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  git,
++
++  boost183,
++  abseil-cpp,
++  gtest,
++  protobuf,
++  ida-sdk_8,
++
++  enableBinaryNinja ? true,
++  enableIDA ? false,
 +}:
-+stdenvNoCC.mkDerivation (
-+  finalAttrs:
-+  let
-+    sdkName = "idasdk_pro${builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version}.zip";
-+  in
-+  {
-+    pname = "ida-sdk_8";
-+    version = "8.4";
++let
++  # Use what's specified in cmake/BinExportDeps.cmake
++  binaryninjaapi = fetchFromGitHub {
++    owner = "Vector35";
++    repo = "binaryninja-api";
++    rev = "59e569906828e91e4884670c2bba448702f5a31d";
++    hash = "sha256-XSVxQiLbTyrHyTubZWa0sIgL15/SXk2bl6ObLcGUj5w=";
++    fetchSubmodules = true;
++  };
 +
-+    src = requireFile {
-+      name = sdkName;
-+      hash = "sha256-NQqrsoFzxceAGYZ6xskJL9TueP1Jn/x54UqTnLnmHiE=";
-+      message = ''
-+        Unfortunately, you need to first obtain a copy of the IDA SDK v${finalAttrs.version} from Hex-Rays,
-+        as we cannot download it for you automatically.
++  inherit (stdenv.hostPlatform.extensions) sharedLibrary;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "binexport";
++  version = "12-unstable-2024-11-01";
 +
-+        Please first head to <https://my.hex-rays.com> and log in with or register your IDA account.
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "binexport";
++    rev = "23619ba62d88b3b93615d28fe3033489d12b38ac";
++    hash = "sha256-hXb/g5BuEawUjJZPRwjKFkqZTDXDGzHSRJLYqdenMlU=";
++  };
 +
-+        If you do not yet have an IDA license, click on the "Shop" tab, press "+ Add item",
-+        select "IDA Free Plan" under "Product offering", then fill in your billing information.
++  nativeBuildInputs = [
++    cmake
++    ninja
++    git
++  ];
 +
-+        Once you have acquired your license or if you have a pre-existing license,
-+        click on the "Download center" tab, select version "${finalAttrs.version}"
-+        and download "SDK Pro" under the section "SDK and Utilities".
++  buildInputs = [
++    boost183
++  ];
 +
-+        Once your SDK has been downloaded, you can add it to your Nix store by running either
-+          nix-store --add-fixed sha256 ${sdkName}
-+        or
-+          nix-prefetch-url --type sha256 file:///path/to/${sdkName}
-+      '';
-+    };
++  cmakeFlags =
++    [
++      (lib.cmakeBool "BINEXPORT_ENABLE_IDAPRO" enableIDA)
++      (lib.cmakeBool "BINEXPORT_ENABLE_BINARYNINJA" enableBinaryNinja)
 +
-+    nativeBuildInputs = [ libarchive ];
++      # Dependencies
++      (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
++      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSL" "${abseil-cpp.src}")
++      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GOOGLETEST" "${gtest.src}")
++      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PROTOBUF" "${protobuf.src}")
++    ]
++    ++ lib.optional enableBinaryNinja (
++      lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_BINARYNINJAAPI" "${binaryninjaapi}"
++    )
++    ++ lib.optional enableIDA (lib.cmakeFeature "IdaSdk_ROOT_DIR" "${ida-sdk_8}");
 +
-+    unpackCmd = "bsdtar -xf $curSrc";
++  postInstall =
++    ''
++      mkdir -p $out/bin
++      mv $out/binexport-prefix/{bxp,binexport2dump} $out/bin
 +
-+    dontBuild = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r . $out
-+
-+      runHook postInstall
++      mkdir -p $out/lib
++    ''
++    + lib.optionalString enableBinaryNinja ''
++      mv $out/binexport-prefix/binexport*_binaryninja${sharedLibrary} $out/lib
++    ''
++    + lib.optionalString enableIDA ''
++      mv $out/binexport-prefix/binexport*_ida*${sharedLibrary} $out/lib
++    ''
++    + ''
++      rmdir $out/binexport-prefix
 +    '';
 +
-+    meta = {
-+      description = "SDK for the IDA decompiler and disassembler";
-+      homepage = "https://hex-rays.com";
-+      license = with lib.licenses; [ unfree ];
-+      platforms = with lib.platforms; linux ++ darwin ++ windows;
-+      maintainers = with lib.maintainers; [ pluiedev ];
-+    };
-+  }
-+)
++  meta = {
++    description = "Export disassemblies into Protocol Buffers";
++    longDescription = ''
++      BinExport doesn't compile the IDA plugin by default as it requires a copy
++      of the proprietary IDA SDK.
++
++      If you use IDA, you can override this package with `enableIDA` set to true:
++      ```nix
++        binexport.override { enableIDA = true; }
++      ```
++      Note that this would render the entire package unfree and non-redistributable
++      due to the closed-source, proprietary nature of IDA and its SDK.
++    '';
++    homepage = "https://github.com/google/binexport";
++    license = with lib.licenses; [ asl20 ];
++    platforms = with lib.platforms; lib.intersectLists x86 (unix ++ windows);
++    maintainers = with lib.maintainers; [
++      pluiedev
++      BonusPlay
++    ];
++  };
++})

@@ -1,19 +1,51 @@
-From: "plebhash" <plebhash@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lianad: 6.0 -> 8.0
-Date: Mon, 11 Nov 2024 14:35:49 +0000
-Message-ID: <355024.r2427449996@nixpkgs.nixlore.dev>
-In-Reply-To: <355024@nixpkgs.nixlore.dev>
-References: <355024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
+Date: Mon, 11 Nov 2024 14:44:39 +0000
+Message-ID: <354955.c2468347241@nixpkgs.nixlore.dev>
+In-Reply-To: <354955@nixpkgs.nixlore.dev>
+References: <354955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355024#pullrequestreview-2427449996
-X-GitHub-Login: plebhash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#issuecomment-2468347241
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-tACK
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: plebhash <plebhash@users.noreply.github.com>
+Command: `nixpkgs-review pr 354955`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dooit
+- dooit.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dooit
+- dooit.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dooit
+- dooit.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dooit
+- dooit.dist

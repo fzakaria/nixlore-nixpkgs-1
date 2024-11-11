@@ -1,13 +1,13 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions: set pname
-Date: Mon, 11 Nov 2024 20:39:18 +0000
-Message-ID: <354740.rc1837167229@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 20:48:46 +0000
+Message-ID: <354740.rc1837178880@nixpkgs.nixlore.dev>
 In-Reply-To: <354740.rc1835522149@nixpkgs.nixlore.dev>
 References: <354740@nixpkgs.nixlore.dev> <354740.rc1835522149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354740#discussion_r1837167229
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354740#discussion_r1837178880
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        name = "${mktplcRef.publisher}-${mktplcRef.name}-${mktplcRef.version}";
 > +        name = "${mktplcRef.publisher}-${mktplcRef.name}";
 
-We could move this to after branch-of, add a changelog entry.
+Sure why not!

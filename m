@@ -1,17 +1,27 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Laptop enters suspend even when in use
-Date: Mon, 11 Nov 2024 18:54:57 +0000
-Message-ID: <318397.c2468833921@nixpkgs.nixlore.dev>
-In-Reply-To: <318397@nixpkgs.nixlore.dev>
-References: <318397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nlpo3: init at 1.3.0
+Date: Mon, 11 Nov 2024 21:49:28 +0000
+Message-ID: <318279.rc1837244752@nixpkgs.nixlore.dev>
+In-Reply-To: <318279.rc1836972092@nixpkgs.nixlore.dev>
+References: <318279@nixpkgs.nixlore.dev> <318279.rc1836972092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318397#issuecomment-2468833921
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318279#discussion_r1837244752
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are other reports of this on gnome-settings-daemon: https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/issues/771 (Repeated suspend loop on resume). I've been experiencing this problem for a while on my nvidia machine, and I do have nvidia power management enabled.
+> diff --git a/pkgs/development/python-modules/nlpo3/default.nix b/pkgs/development/python-modules/nlpo3/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  };
+> +
+> +  sourceRoot = "${src.name}/nlpo3-python";
+> +
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit src sourceRoot;
+> +    hash = "sha256-OWXD5t4Jg9/GLgwIvM1j4Ns5oFFaHWlZbGMh3cBsIQw=";
+> +  };
 
-https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/issues/611 (Suspend in multiseat not working correctly: One seat causes the entire installation to go into suspend mode).
+thx, i love u

@@ -1,53 +1,27 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dust: fix build on Darwin
-Date: Mon, 11 Nov 2024 12:07:13 +0000
-Message-ID: <355188.patch.e1ada8aab601@nixpkgs.nixlore.dev>
-In-Reply-To: <355188@nixpkgs.nixlore.dev>
-References: <355188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.283 -> 3.2.286
+Date: Mon, 11 Nov 2024 12:14:43 +0000
+Message-ID: <355179.c2468034454@nixpkgs.nixlore.dev>
+In-Reply-To: <355179@nixpkgs.nixlore.dev>
+References: <355179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355188/commits/e1ada8aab601a6a4e633503f8528518d2cdecf2f
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355179#issuecomment-2468034454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dust/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix  | 4 ----
- 2 files changed, 2 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
-index 53b095574898..6721942945e5 100644
---- a/pkgs/by-name/du/dust/package.nix
-+++ b/pkgs/by-name/du/dust/package.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, rustPlatform, AppKit, installShellFiles }:
-+{ stdenv, lib, fetchFromGitHub, rustPlatform, apple-sdk_11, installShellFiles }:
- 
- rustPlatform.buildRustPackage rec {
-   # Originally, this package was under the attribute `du-dust`, since `dust` was taken.
-@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ AppKit ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
- 
-   doCheck = false;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13d3da983e2f..458e67815da1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13881,10 +13881,6 @@ with pkgs;
- 
-   droopy = python3Packages.callPackage ../applications/networking/droopy { };
- 
--  dust = callPackage ../by-name/du/dust/package.nix {
--    inherit (darwin.apple_sdk_11_0.frameworks) AppKit;
--  };
--
-   dexed = darwin.apple_sdk_11_0.callPackage ../applications/audio/dexed {
-     inherit (darwin.apple_sdk_11_0.frameworks) Accelerate Cocoa WebKit MetalKit DiscRecording CoreAudioKit;
-     inherit (darwin.apple_sdk_11_0.libs) simd;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355179`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

@@ -1,15 +1,19 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zig
-Date: Mon, 11 Nov 2024 11:17:49 +0000
-Message-ID: <353702.c2467923253@nixpkgs.nixlore.dev>
-In-Reply-To: <353702@nixpkgs.nixlore.dev>
-References: <353702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.great-expectations: init at 1.2.1
+Date: Mon, 11 Nov 2024 12:04:07 +0000
+Message-ID: <353677.r2427118920@nixpkgs.nixlore.dev>
+In-Reply-To: <353677@nixpkgs.nixlore.dev>
+References: <353677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353702#issuecomment-2467923253
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353677#pullrequestreview-2427118920
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't know such a site existed. Thanks for letting me know.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,43 +1,85 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] flutter_rust_bridge_codegen: 2.7.0 -> 2.7.1
-Date: Mon, 11 Nov 2024 15:34:34 +0000
-Message-ID: <355224.patch.83e3baa4a41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python312Packages.wadler-lindig: init at 0.1.3
+Date: Mon, 11 Nov 2024 15:34:35 +0000
+Message-ID: <355224.patch.ff5c20563976@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/83e3baa4a41da3d4580ce39d9a1bad5dc1e0fd3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/ff5c205639765907e1328c35f31cf5398917dcc9
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/wadler-lindig/default.nix  | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wadler-lindig/default.nix
 
-diff --git a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-index 8c6146706d35..8ded3c1db399 100644
---- a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-+++ b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-@@ -6,17 +6,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "flutter_rust_bridge_codegen";
--  version = "2.7.0";
-+  version = "2.7.1";
+diff --git a/pkgs/development/python-modules/wadler-lindig/default.nix b/pkgs/development/python-modules/wadler-lindig/default.nix
+new file mode 100644
+index 000000000000..7011c0a9ef16
+--- /dev/null
++++ b/pkgs/development/python-modules/wadler-lindig/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  hatchling,
++
++  # tests
++  numpy,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "wadler-lindig";
++  version = "0.1.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "patrick-kidger";
++    repo = "wadler_lindig";
++    rev = "v${version}";
++    hash = "sha256-akb1x9UYbfEwnVS6ahpb42XnEl3y7kk3WkhwD8p7AA4=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  pythonImportsCheck = [
++    "wadler_lindig"
++  ];
++
++  nativeCheckInputs = [
++    numpy
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "A Wadler--Lindig pretty printer for Python";
++    homepage = "https://github.com/patrick-kidger/wadler_lindig";
++    changelog = "https://github.com/patrick-kidger/wadler_lindig/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ef71be85705..48bda9555c24 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17933,6 +17933,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "fzyzcjy";
-     repo = "flutter_rust_bridge";
-     rev = "v${version}";
--    hash = "sha256-XHHgKwwGI0v6PD+KQBA8AvUBqUPxefxoJXcZDwjOemQ=";
-+    hash = "sha256-I9IaBOqX93g5i26aMa/ICWKurX/82R9PvINNVWNQuNk=";
-     fetchSubmodules = true;
-   };
+   w3lib = callPackage ../development/python-modules/w3lib { };
  
--  cargoHash = "sha256-MDQFHQQWEStBwrwlGti5bY5HwACcrLrSR9Zs9DxTz/A=";
-+  cargoHash = "sha256-VZ4suSaWg2TfBjcxTuV9Ptkq/rBNmhBygtjsi5twJrk=";
-   cargoBuildFlags = "--package flutter_rust_bridge_codegen";
-   cargoTestFlags = "--package flutter_rust_bridge_codegen";
++  wadler-lindig = callPackage ../development/python-modules/wadler-lindig { };
++
+   wadllib = callPackage ../development/python-modules/wadllib { };
  
+   wagtail = callPackage ../development/python-modules/wagtail { };

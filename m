@@ -1,54 +1,51 @@
-From: "waldheinz" <waldheinz@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd leaks file descriptors
-Date: Mon, 11 Nov 2024 13:08:52 +0000
-Message-ID: <355205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildHomeAssistantComponent: inherit meta.platforms from home-assistant
+Date: Mon, 11 Nov 2024 13:10:50 +0000
+Message-ID: <355206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355205
-X-GitHub-Login: waldheinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355206
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+home-assistant-custom-components.* are meant to be used with home-assistant, they should be built for the same platforms as home-assistant.
 
-Since 89700ef3d9dbb87fd480f9dd93c92f18ad6886f4, systemd leaks file descriptors. Those are all of similar form:
+Currently home-assistant is [Linux only][1], this will prevent home-assistant-custom-component.* from building on Darwin, and save some build resources.
 
-```
-# ls -l /proc/1/fd
-lrwx------ 1 root root 64 Nov 11 11:43 345 -> anon_inode:bpf-prog
-lrwx------ 1 root root 64 Nov 11 11:43 346 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 347 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 348 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 349 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 35 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 350 -> anon_inode:bpf-prog
-lrwx------ 1 root root 64 Nov 11 11:43 351 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 352 -> anon_inode:bpf-prog
-lrwx------ 1 root root 64 Nov 11 11:43 353 -> anon_inode:bpf-prog
-lrwx------ 1 root root 64 Nov 11 11:43 354 -> 'anon_inode:[pidfd]'
-lrwx------ 1 root root 64 Nov 11 11:43 355 -> anon_inode:bpf-map
-lrwx------ 1 root root 64 Nov 11 11:43 356 -> anon_inode:bpf-prog
-...
-```
+[1]: https://github.com/NixOS/nixpkgs/blob/87a30cbaa07aea689bf90c93cfc69da7f2dcb0df/pkgs/servers/home-assistant/default.nix#L675
 
-### Steps To Reproduce
+## Things done
 
-Just run something like this:
-
-```sh
-watch "ssh root@affected-system.com 'ls /proc/1/fd | wc -l'"
-```
-
-And see the number increase by two FDs for every SSH connect.
-
-### Additional context
-
-Because of the nature of these FDs and that AFAIK systemd uses BPF magic to do this cgroup stuff, I assume that dropping this patchset: https://github.com/systemd/systemd/pull/33258 is problematic. But it does not apply cleanly anymore. Also, it seems other Linux distros running the same systemd version as NixOS are not affected. 
-
-### Notify maintainers
-
-Hi, @arianvp , @flokli and @kloenk !
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355205
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355206
+base-commit: 48b24dbc2ee0eabe7475e8cc9d49cd3e70c4773f

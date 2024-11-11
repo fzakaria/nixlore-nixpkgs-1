@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwatch: 0.3.15 -> 0.3.16
-Date: Mon, 11 Nov 2024 13:05:49 +0000
-Message-ID: <355061.merged.1731330349@nixpkgs.nixlore.dev>
-In-Reply-To: <355061@nixpkgs.nixlore.dev>
-References: <355061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple64: 2024.09.1 -> 2024.11.1
+Date: Mon, 11 Nov 2024 13:08:29 +0000
+Message-ID: <355058.r2427251613@nixpkgs.nixlore.dev>
+In-Reply-To: <355058@nixpkgs.nixlore.dev>
+References: <355058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355058#pullrequestreview-2427251613
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87a30cbaa07aea689bf90c93cfc69da7f2dcb0df.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

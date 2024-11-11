@@ -1,21 +1,15 @@
-From: "CherryKitten" <CherryKitten@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotosocial: 0.17.0 -> 0.17.3
-Date: Mon, 11 Nov 2024 08:27:51 +0000
-Message-ID: <352632.c2467522231@nixpkgs.nixlore.dev>
-In-Reply-To: <352632@nixpkgs.nixlore.dev>
-References: <352632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-app-helper: init at 3.3.4
+Date: Mon, 11 Nov 2024 09:59:40 +0000
+Message-ID: <352837.c2467718427@nixpkgs.nixlore.dev>
+In-Reply-To: <352837@nixpkgs.nixlore.dev>
+References: <352837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352632#issuecomment-2467522231
-X-GitHub-Login: CherryKitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352837#issuecomment-2467718427
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @CherryKitten Looks like `gotosocial` just got picked up, and migrated to the new pkgs/by-name standard: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/gotosocial/package.nix in this commit here: [571c71e](https://github.com/NixOS/nixpkgs/commit/571c71e6f73af34a229414f51585738894211408).
-> 
-> Sorry for more hassle, but would you mind updating your PR to the new package location?
-
-done, sorry I didn't get to it during the weekend
-
-Let's hope that's the last change to this PR before we can get it merged lol
+@SuperSandro2000 fixed :)

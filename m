@@ -1,88 +1,54 @@
-From: "Nate Eagleson" <nate@nateeag.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mighty-mike: init at 3.0.2-unstable-2024-04-01
-Date: Mon, 11 Nov 2024 07:01:02 +0000
-Message-ID: <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
-In-Reply-To: <355139@nixpkgs.nixlore.dev>
-References: <355139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtbase: patch out fp.h for math.h
+Date: Mon, 11 Nov 2024 07:09:32 +0000
+Message-ID: <355140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139/commits/86014b26f55c8e05c654a8a527ffd6a113ddb09d
-X-GitHub-Login: NateEag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355140
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mighty-mike/package.nix | 63 +++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/mi/mighty-mike/package.nix
+the vendored png library includes fp.h rather than math.h when TARGET_OS_MAC is set. clang-19, unlike clang-16, will set TARGET_OS_MAC and thus will try to include the non-existing file fp.h.
 
-diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-new file mode 100644
-index 000000000000..5abe538e8424
---- /dev/null
-+++ b/pkgs/by-name/mi/mighty-mike/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  SDL2,
-+  cmake,
-+  makeWrapper,
-+  unstableGitUpdater,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "mighty-mike";
-+  version = "3.0.2-unstable-2024-04-01";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorio";
-+    repo = "MightyMike";
-+    rev = "0a1d6c4c80a90ed6e333651cd0a438ec003cfbe5";
-+    hash = "sha256-c7o0Q9KTbJhYOZ2c/V1EdV4ibdR3AnHTCZBManJQzrw=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    SDL2
-+    cmake
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [ SDL2 ];
-+
-+  strictDeps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/share/MightyMike"
-+    mv Data ReadMe.txt "$out/share/MightyMike/"
-+
-+    install -Dm755 {.,$out/bin}/MightyMike
-+    wrapProgram $out/bin/MightyMike --chdir "$out/share/MightyMike"
-+
-+    install -Dm644 $src/packaging/io.jor.mightymike.desktop $out/share/applications/mightymike.desktop
-+    install -Dm644 $src/packaging/io.jor.mightymike.png $out/share/pixmaps/mightymike-desktopicon.png
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Port of Mighty Mike, a 1995 Macintosh game by Pangea Software, for modern operating systems";
-+    longDescription = ''
-+      This is Pangea Software's Mighty Mike updated to run on modern systems.
-+      Set in a toy store, this top-down action game is a staple of 90's Macintosh games.
-+      It was initially published in 1995 under the name Power Pete.
-+    '';
-+    homepage = "https://jorio.itch.io/mightymike";
-+    license = lib.licenses.cc-by-nc-sa-40;
-+    mainProgram = "MightyMike";
-+    maintainers = with lib.maintainers; [ nateeag ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+> in file included from png.c:14:
+./pngpriv.h:524:16: fatal error: 'fp.h' file not found
+  524 | #      include <fp.h>
+      |
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@emilazy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355140
+base-commit: 49837b103053240447937662127f78b12167be00

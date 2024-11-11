@@ -1,55 +1,54 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] oh-my-fish: fix omf-install script
-Date: Mon, 11 Nov 2024 15:34:17 +0000
-Message-ID: <355224.patch.6cbf845dcb3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nixt: 2.5.1 -> 2.6.0
+Date: Mon, 11 Nov 2024 15:34:18 +0000
+Message-ID: <355224.patch.8ca6fefe3b34@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/6cbf845dcb3e4bb42e53963095d8a00163a09a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/8ca6fefe3b349ce8e52b761846c7af5c68f16987
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passing placeholder to substituteAll or replaceVars doesn't work as
-expected, it will use the substituteAll's out path instead of the
-"caller".
 ---
- pkgs/by-name/oh/oh-my-fish/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                          | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/oh/oh-my-fish/package.nix b/pkgs/by-name/oh/oh-my-fish/package.nix
-index b91a89c0beb1..b93eb00d7862 100644
---- a/pkgs/by-name/oh/oh-my-fish/package.nix
-+++ b/pkgs/by-name/oh/oh-my-fish/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fish,
-   runtimeShell,
--  substituteAll,
-+  replaceVars,
- }:
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index 59ff96a3f42f..ab873f618f22 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -21,13 +21,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -38,14 +38,16 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -vr * $out/share/oh-my-fish
+ let
+   common = rec {
+-    version = "2.5.1";
++    version = "2.6.0";
  
-     cp -v ${
--      substituteAll {
--        name = "omf-install";
--        src = ./omf-install;
--        omf = placeholder "out";
-+      replaceVars ./omf-install {
-         inherit fish runtimeShell;
-+        # replaced below
-+        omf = null;
-       }
-     } $out/bin/omf-install
+     src = fetchFromGitHub {
+       owner = "nix-community";
+       repo = "nixd";
+       rev = version;
+-      hash = "sha256-5+ul4PxMgPkmGLB8CYpJcIcRDY/pJgByvjIHDA1Gs5A=";
++      hash = "sha256-gYC7nbZsTDOA1cJIw9JRjwjgkvSzrlQonGTT21EZeWM=";
+     };
  
-+    substituteInPlace $out/bin/omf-install \
-+      --replace-fail '@omf@' "$out"
-+
-     chmod +x $out/bin/omf-install
-     cat $out/bin/omf-install
+     nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4c00c5bcb56..2d1d1afb4d81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7511,9 +7511,7 @@ with pkgs;
+ 
+   fortran-language-server = python3.pkgs.callPackage ../development/tools/language-servers/fortran-language-server { };
+ 
+-  inherit (callPackages ../development/tools/language-servers/nixd {
+-    llvmPackages = llvmPackages_16;
+-  }) nixf nixt nixd;
++  inherit (callPackages ../development/tools/language-servers/nixd { }) nixf nixt nixd;
+ 
+   ansible-later = callPackage ../tools/admin/ansible/later.nix { };
  

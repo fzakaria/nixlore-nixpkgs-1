@@ -1,30 +1,15 @@
-From: "Philip White" <philip@0xfff.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] b2sdk: add maintainer pmw
-Date: Mon, 11 Nov 2024 07:19:23 +0000
-Message-ID: <355141.patch.98d7b852a55b@nixpkgs.nixlore.dev>
-In-Reply-To: <355141@nixpkgs.nixlore.dev>
-References: <355141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtbase: patch out fp.h for math.h
+Date: Mon, 11 Nov 2024 07:20:30 +0000
+Message-ID: <355140.c2467409511@nixpkgs.nixlore.dev>
+In-Reply-To: <355140@nixpkgs.nixlore.dev>
+References: <355140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355141/commits/98d7b852a55b5632fd6aead013ffe795d0a25060
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355140#issuecomment-2467409511
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/b2sdk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index 1be6be4e9f13..7ae608bd72fb 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -77,6 +77,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/Backblaze/b2-sdk-python";
-     changelog = "https://github.com/Backblaze/b2-sdk-python/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ pmw ];
-   };
- }
+Yes, but no. It's very likely we'll have Qt itself around for a while still.

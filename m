@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] toybox: 0.8.11 -> 0.8.12
-Date: Mon, 11 Nov 2024 15:33:58 +0000
-Message-ID: <355224.patch.ebda6e8a1253@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] networkmanager-l2tp: fix cross compilation
+Date: Mon, 11 Nov 2024 15:33:59 +0000
+Message-ID: <355224.patch.d9e07d80e174@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/ebda6e8a125392fec8f90f358c82e0bbb553cde9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/d9e07d80e174822ba115d44e43175e2207f455ef
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/toybox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/networkmanager-l2tp/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
-index 37695fb066a8..4301f58926c1 100644
---- a/pkgs/tools/misc/toybox/default.nix
-+++ b/pkgs/tools/misc/toybox/default.nix
-@@ -17,13 +17,13 @@ in
+diff --git a/pkgs/by-name/ne/networkmanager-l2tp/package.nix b/pkgs/by-name/ne/networkmanager-l2tp/package.nix
+index c27d97088518..2f726ee47d65 100644
+--- a/pkgs/by-name/ne/networkmanager-l2tp/package.nix
++++ b/pkgs/by-name/ne/networkmanager-l2tp/package.nix
+@@ -38,16 +38,20 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "toybox";
--  version = "0.8.11";
-+  version = "0.8.12";
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-  ];
++  nativeBuildInputs =
++    [
++      autoreconfHook
++      glib # for gdbus-codegen
++      pkg-config
++    ]
++    ++ lib.optionals withGnome [
++      gtk4 # for gtk4-builder-tool
++    ];
  
-   src = fetchFromGitHub {
-     owner = "landley";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-7izs2C5/czec0Dt3apL8s7luARAlw4PfUFy9Xsxb0zw=";
-+    sha256 = "sha256-D+tf2bJQlf2pLMNZdMUOoUdE3ea/KgkqoXGsnl1MVOE=";
-   };
+   buildInputs =
+     [
+       networkmanager
+       ppp
+-      glib
+       openssl
+       nss
+     ]
+@@ -67,6 +71,7 @@ stdenv.mkDerivation rec {
+   ];
  
-   depsBuildBuild = optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+   enableParallelBuilding = true;
++  strictDeps = true;
+ 
+   passthru = {
+     networkManagerPlugin = "VPN/nm-l2tp-service.name";

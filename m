@@ -1,42 +1,17 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug: ventoy - `ventoy-gui` doesn't run
-Date: Mon, 11 Nov 2024 09:02:00 +0000
-Message-ID: <332703.c2467592765@nixpkgs.nixlore.dev>
-In-Reply-To: <332703@nixpkgs.nixlore.dev>
-References: <332703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] lollypop: switch youtubeSupport dependency to yt-dlp
+Date: Mon, 11 Nov 2024 12:01:22 +0000
+Message-ID: <332668.c2468008188@nixpkgs.nixlore.dev>
+In-Reply-To: <332668@nixpkgs.nixlore.dev>
+References: <332668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332703#issuecomment-2467592765
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332668#issuecomment-2468008188
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me:
-```
-(ventoy-full.override {
-      defaultGuiType = "gtk3";
-      withGtk3 = true;
-})
-```
+> failing test on aarch64-darwin
 
-If I only do this:
-```
-(ventoy-full.override {
-      defaultGuiType = "gtk3";
-})
-```
-
-Then I get the following error:
-```
-       error: assertion '((defaultGuiType == "gtk3") -> withGtk3)' failed
-
-       at /nix/store/a41pwzpr2zqqc7djgrlc5w1vg504dwqa-nixos-24.05/nixos/pkgs/by-name/ve/ventoy/package.nix:37:1:
-
-           36| assert lib.elem defaultGuiType [ "" "gtk3" "qt5" ];
-           37| assert defaultGuiType == "gtk3" -> withGtk3;
-             | ^
-           38| assert defaultGuiType == "qt5" -> withQt5;
-```
-
-Does this mean that we always need to set both variables?
+Not failing, just not run yet.

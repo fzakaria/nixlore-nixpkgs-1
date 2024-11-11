@@ -1,27 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] invoiceplane: Build from source
-Date: Mon, 11 Nov 2024 14:58:54 +0000
-Message-ID: <353783.rc1836810185@nixpkgs.nixlore.dev>
-In-Reply-To: <353783.rc1836719675@nixpkgs.nixlore.dev>
-References: <353783@nixpkgs.nixlore.dev> <353783.rc1836719675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-files: 1.0.0-alpha.1 -> 1.0.0-alpha.3
+Date: Mon, 11 Nov 2024 15:10:10 +0000
+Message-ID: <353829.c2468403936@nixpkgs.nixlore.dev>
+In-Reply-To: <353829@nixpkgs.nixlore.dev>
+References: <353829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353783#discussion_r1836810185
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353829#issuecomment-2468403936
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/invoiceplane/package.nix b/pkgs/by-name/in/invoiceplane/package.nix
-> @@ -1,32 +1,103 @@
-> [...]
-> +    yarnConfigHook
-> +    yarnBuildHook
-> +    yarnInstallHook
-> +    # Needed for executing package.json scripts
-> +    nodePackages.grunt-cli
-> +    pkg-config
-> +    (python3.withPackages (ps: with ps; [ distutils ]))
-> +    stdenv.cc
+> > I think libXrandr can probably be removed with this update, just like in #354847.
+> 
+> It has been done.
 
-probably not in `php.buildComposerProject
+this runs fine without it so all good here.

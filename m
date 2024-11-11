@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-db: Add `--with-col` to `configureFlags`
-Date: Mon, 11 Nov 2024 14:11:33 +0000
-Message-ID: <351862.merged.1731334293@nixpkgs.nixlore.dev>
-In-Reply-To: <351862@nixpkgs.nixlore.dev>
-References: <351862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade-assistant: init at 0.5.820
+Date: Mon, 11 Nov 2024 15:12:07 +0000
+Message-ID: <352011.rc1836827801@nixpkgs.nixlore.dev>
+In-Reply-To: <352011.patch.17cb1c22c66f@nixpkgs.nixlore.dev>
+References: <352011@nixpkgs.nixlore.dev> <352011.patch.17cb1c22c66f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351862
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352011#discussion_r1836827801
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 03676a7e0ff1a54a9dabd749559ed6beca5abd5c.
+> diff --git a/pkgs/by-name/up/upgrade-assistant/package.nix b/pkgs/by-name/up/upgrade-assistant/package.nix
+> @@ -0,0 +1,16 @@
+> +{ lib, buildDotnetGlobalTool, ... }:
+
+```suggestion
+{ lib, buildDotnetGlobalTool }:
+```

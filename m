@@ -1,17 +1,27 @@
 From: "mathstlouis" <mathstlouis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] testkube: init at 2.1.56
-Date: Mon, 11 Nov 2024 01:29:17 +0000
-Message-ID: <353751.c2467059548@nixpkgs.nixlore.dev>
-In-Reply-To: <353751@nixpkgs.nixlore.dev>
-References: <353751@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 01:30:15 +0000
+Message-ID: <353751.rc1835856599@nixpkgs.nixlore.dev>
+In-Reply-To: <353751.rc1835564059@nixpkgs.nixlore.dev>
+References: <353751@nixpkgs.nixlore.dev> <353751.rc1835564059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353751#issuecomment-2467059548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353751#discussion_r1835856599
 X-GitHub-Login: mathstlouis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Thanks for your time reviewing this PR.
+> diff --git a/pkgs/by-name/te/testkube/package.nix b/pkgs/by-name/te/testkube/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  subPackages = [ "cmd/kubectl-testkube" ];
+> +
+> +  meta = with lib; {
+> +    description = "Kubernetes-native framework for test definition and execution";
+> +    homepage = "https://github.com/kubeshop/testkube/";
+> +    license = licenses.mit;
+> +    mainProgram = "kubectl-testkube";
+> +    maintainers = with maintainers; [ ];
 
-I think I addressed all your suggestions but one: I just cannot get the versioncheckhook working with testkube. When running 'kubectl-testkube version' it displays some colored ASCII art before displaying the version so I think this might mess up the version parser.
+ok fixed in 8b389a095b1cc04db34d2f6f0e5e524270ba7e04

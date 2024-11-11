@@ -1,19 +1,20 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stampdf: init at 0.9.0
-Date: Sun, 10 Nov 2024 08:59:16 +0000
-Message-ID: <275006.c2466647367@nixpkgs.nixlore.dev>
-In-Reply-To: <275006@nixpkgs.nixlore.dev>
-References: <275006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] caqe: init at 4.0.2
+Date: Mon, 11 Nov 2024 16:40:31 +0000
+Message-ID: <274885.rc1836942186@nixpkgs.nixlore.dev>
+In-Reply-To: <274885.patch.de40eed7062c@nixpkgs.nixlore.dev>
+References: <274885@nixpkgs.nixlore.dev> <274885.patch.de40eed7062c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275006#issuecomment-2466647367
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274885#discussion_r1836942186
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ca/caqe/package.nix b/pkgs/by-name/ca/caqe/package.nix
+> @@ -0,0 +1,47 @@
+> +{ stdenv
+> +, lib
 
-  1 package built:
-
-- stampdf
+Please format with the new formatter

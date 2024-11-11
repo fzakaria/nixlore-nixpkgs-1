@@ -1,17 +1,30 @@
-From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/hypridle: hypridle incorrectly starts on other DEs as it is wantedBy `graphical-session.target`
-Date: Mon, 11 Nov 2024 07:54:33 +0000
-Message-ID: <347651.c2467460486@nixpkgs.nixlore.dev>
-In-Reply-To: <347651@nixpkgs.nixlore.dev>
-References: <347651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mygene: init at 3.2.2
+Date: Mon, 11 Nov 2024 08:04:01 +0000
+Message-ID: <347629.rc1836100500@nixpkgs.nixlore.dev>
+In-Reply-To: <347629.patch.83b92b30f6af@nixpkgs.nixlore.dev>
+References: <347629@nixpkgs.nixlore.dev> <347629.patch.83b92b30f6af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347651#issuecomment-2467460486
-X-GitHub-Login: Vladimir-csp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347629#discussion_r1836100500
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Desktop Entry ID is the .desktop file itself. uwsm will search through all the sessions to find the one provided. A full path can also be passed.
+> diff --git a/pkgs/development/python-modules/mygene/default.nix b/pkgs/development/python-modules/mygene/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-/KxlzOTbZTN5BA0PrJyivVFh4cLtW90/EFwczda61Tg=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +  dependencies = [
+> +    biothings-client
+> +    requests
+> +  ] ++ (if with-pandas then [ pandas ] else [ ]);
 
-Basename of the file, but [not exactly](https://specifications.freedesktop.org/desktop-entry-spec/latest/file-naming.html#desktop-file-id). In case of applications it can be different from basename if entry file is located in a subdir. But no such rule seem to exist explicitly for `wayland-sessions`, and I doubt it will ever come to subdirs there. ...famous last words.
+```suggestion
+  ];
+```
+Please use `optional-dependencies` if necessarry.

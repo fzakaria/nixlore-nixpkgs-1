@@ -1,46 +1,30 @@
-From: "mikatammi" <mikatammi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diffusers: 0.30.3 -> 0.31.0
-Date: Mon, 11 Nov 2024 08:17:15 +0000
-Message-ID: <355152.c2467501330@nixpkgs.nixlore.dev>
-In-Reply-To: <355152@nixpkgs.nixlore.dev>
-References: <355152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioslimproto: refactor
+Date: Mon, 11 Nov 2024 08:21:49 +0000
+Message-ID: <355148.c2467510752@nixpkgs.nixlore.dev>
+In-Reply-To: <355148@nixpkgs.nixlore.dev>
+References: <355148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355152#issuecomment-2467501330
-X-GitHub-Login: mikatammi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355148#issuecomment-2467510752
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  6 packages marked as broken and skipped:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- private-gpt
-- private-gpt.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
+Command: `nixpkgs-review pr 355148`
 
-  4 packages failed to build:
+---
+### `x86_64-linux`
 
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
+  :white_check_mark: 5 packages built:
 
-  12 packages built:
-
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python312Packages.diffusers
-- python312Packages.diffusers.dist
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
+- home-assistant-component-tests.slimproto
+- python311Packages.aioslimproto
+- python311Packages.aioslimproto.dist
+- python312Packages.aioslimproto
+- python312Packages.aioslimproto.dist

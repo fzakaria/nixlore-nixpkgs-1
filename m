@@ -1,47 +1,55 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librist: fix build for musl
-Date: Mon, 11 Nov 2024 17:00:53 +0000
-Message-ID: <355235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librist: fix build for musl
+Date: Mon, 11 Nov 2024 17:00:54 +0000
+Message-ID: <355235.patch.01fe6fb38d5d@nixpkgs.nixlore.dev>
+In-Reply-To: <355235@nixpkgs.nixlore.dev>
+References: <355235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355235/commits/01fe6fb38d5d50180e322fab5d7bab6f4e764c1e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll submit this upstream, but I have to wait for my account for the VideoLAN GitLab to be approved, and I don't know how long that will take.  We have until the start of the next cycle, though, because it's too late to get this into staging-next.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/librist/musl.patch  | 16 ++++++++++++++++
+ pkgs/by-name/li/librist/package.nix |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/li/librist/musl.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355235
-base-commit: 09704d31f17bb6eb2de763ac31ec3624b811f57c
+diff --git a/pkgs/by-name/li/librist/musl.patch b/pkgs/by-name/li/librist/musl.patch
+new file mode 100644
+index 000000000000..95f432549777
+--- /dev/null
++++ b/pkgs/by-name/li/librist/musl.patch
+@@ -0,0 +1,16 @@
++diff --git a/test/rist/unit/srp_examples.c b/test/rist/unit/srp_examples.c
++index 1c5193d..6f835b5 100644
++--- a/test/rist/unit/srp_examples.c
+++++ b/test/rist/unit/srp_examples.c
++@@ -16,6 +16,11 @@
++ #define DEBUG_USE_EXAMPLE_CONSTANTS 1
++ 
++ #if HAVE_MBEDTLS
+++// musl's sched.h includes a prototype for calloc, so we need to make
+++// sure it's already been included before we redefine it to something
+++// that won't expand to a valid prototype.
+++#include <sched.h>
+++
++ #define malloc(size) _test_malloc(size, __FILE__, __LINE__)
++ #define calloc(num, size) _test_calloc(num, size, __FILE__, __LINE__)
++ #define free(obj) _test_free(obj, __FILE__, __LINE__)
+diff --git a/pkgs/by-name/li/librist/package.nix b/pkgs/by-name/li/librist/package.nix
+index 788e75eafdda..97fbece7aa27 100644
+--- a/pkgs/by-name/li/librist/package.nix
++++ b/pkgs/by-name/li/librist/package.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://github.com/NixOS/nixpkgs/pull/257020
+     ./darwin.patch
++    # https://code.videolan.org/rist/librist/-/merge_requests/257
++    ./musl.patch
+   ];
+ 
+   nativeBuildInputs = [

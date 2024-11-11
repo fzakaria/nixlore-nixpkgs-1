@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
-Date: Mon, 11 Nov 2024 09:17:23 +0000
-Message-ID: <354396.r2426491614@nixpkgs.nixlore.dev>
-In-Reply-To: <354396@nixpkgs.nixlore.dev>
-References: <354396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/athens: update docs
+Date: Mon, 11 Nov 2024 10:42:39 +0000
+Message-ID: <354508.c2467840704@nixpkgs.nixlore.dev>
+In-Reply-To: <354508@nixpkgs.nixlore.dev>
+References: <354508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#pullrequestreview-2426491614
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354508#issuecomment-2467840704
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Otherwise LGTM.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Added missing braces to the new code examples.

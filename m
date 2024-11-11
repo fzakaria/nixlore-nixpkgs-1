@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/tauri: stdenv.is* -> stdenv.hostPlatform.is*
-Date: Mon, 11 Nov 2024 19:20:33 +0000
-Message-ID: <355251.r2427994242@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 19:21:57 +0000
+Message-ID: <355251.c2468873905@nixpkgs.nixlore.dev>
 In-Reply-To: <355251@nixpkgs.nixlore.dev>
 References: <355251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355251#pullrequestreview-2427994242
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355251#issuecomment-2468873905
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-both should be hostPlatform
+No matter how often I think about it, I will always switch them up :/

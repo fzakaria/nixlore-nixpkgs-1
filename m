@@ -1,73 +1,53 @@
-From: "Philip White" <philip@0xfff.me>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] b2-tools: init at 4.2.0
-Date: Mon, 11 Nov 2024 05:19:03 +0000
-Message-ID: <355132.patch.dcb7e1b9a8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <355132@nixpkgs.nixlore.dev>
-References: <355132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] mattermost: 9.5.11 -> 9.5.12
+Date: Mon, 11 Nov 2024 05:32:08 +0000
+Message-ID: <355133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355132/commits/dcb7e1b9a8cbf1108682f546f11dc29910251565
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355133
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This depends on b2sdk upgrade from 2.5.1 to 2.6.0, so there are two commits on
-a single PR.
----
- pkgs/by-name/b2/b2-tools/package.nix | 46 ++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/b2/b2-tools/package.nix
+Fixes MMSA-2024-00386 (a High severity vulnerability, seemingly in email domain validation for invite URLs)
 
-diff --git a/pkgs/by-name/b2/b2-tools/package.nix b/pkgs/by-name/b2/b2-tools/package.nix
-new file mode 100644
-index 000000000000..ded9bd774270
---- /dev/null
-+++ b/pkgs/by-name/b2/b2-tools/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "b2-tools";
-+  version = "4.2.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "b2";
-+    hash = "sha256-ub4sscblLBzulIryZWGdBJusYuSXDeKaPMAb/2JclTk=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    argcomplete
-+    arrow
-+    b2sdk
-+    docutils
-+    phx-class-registry
-+    platformdirs
-+    rst2ansi
-+    tabulate
-+    tqdm
-+  ];
-+
-+  nativeBuildInputs = with python3Packages; [
-+    pdm-backend
-+  ];
-+
-+  meta = with lib; {
-+    description = "The command-line tool that gives easy access to all of the capabilities of B2 Cloud Storage.";
-+    homepage = "https://github.com/Backblaze/B2_Command_Line_Tool";
-+    changelog = "https://github.com/Backblaze/B2_Command_Line_Tool/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pmw ];
-+  };
-+
-+}
+https://mattermost.com/security-updates/
+
+https://github.com/mattermost/mattermost/releases/tag/v9.5.12
+
+We are tracking the 9.11 branch in unstable so need to release 9.5 ESRs in 24.05.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355133
+base-commit: 973840b5c0c7f37edb5a685a902eca5fa6e94bdb

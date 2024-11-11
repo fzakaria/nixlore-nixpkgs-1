@@ -1,23 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: move to by-name
-Date: Mon, 11 Nov 2024 20:20:49 +0000
-Message-ID: <355086.c2468959055@nixpkgs.nixlore.dev>
-In-Reply-To: <355086@nixpkgs.nixlore.dev>
-References: <355086@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: godot_4-mono
+Date: Mon, 11 Nov 2024 20:22:30 +0000
+Message-ID: <355073.c2468961331@nixpkgs.nixlore.dev>
+In-Reply-To: <355073@nixpkgs.nixlore.dev>
+References: <355073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355086#issuecomment-2468959055
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355073#issuecomment-2468961331
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nix-prefetch error seems to be unrelated to the by-name move; instead bisection points to https://github.com/NixOS/nixpkgs/pull/354367.
+Sounds like a low memory + low cores issue. LTO can require huge amount of RAM, especially if it's a big package. 
 
-In the meantime, I suggest replacing the `nix-prefetch` call with
-
-```bash
-nix-prefetch fetchFromGitHub --owner iv-org --repo invidious --rev "$new_tag"
+```nix
+requiredSystemFeatures = [ "big-parallel" ];
 ```
-
-After that invidious updates successfully but the checkPhase fails.
+Setting this should fix it by allocating higher amount of cores in Hydra.

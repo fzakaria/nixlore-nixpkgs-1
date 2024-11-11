@@ -1,26 +1,17 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hexapdf: init at 1.0.2
-Date: Sun, 10 Nov 2024 22:36:58 +0000
-Message-ID: <313917.c2466968601@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 13:38:40 +0000
+Message-ID: <313917.r2427320215@nixpkgs.nixlore.dev>
 In-Reply-To: <313917@nixpkgs.nixlore.dev>
 References: <313917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313917#issuecomment-2466968601
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313917#pullrequestreview-2427320215
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 313917`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hexapdf
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

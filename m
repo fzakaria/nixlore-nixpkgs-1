@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/spiped: use systemctl restart during activation
-Date: Sun, 10 Nov 2024 16:24:36 +0000
-Message-ID: <350705.r2425799554@nixpkgs.nixlore.dev>
-In-Reply-To: <350705@nixpkgs.nixlore.dev>
-References: <350705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdatachannel: 0.21.2 -> 0.22.2
+Date: Mon, 11 Nov 2024 01:37:03 +0000
+Message-ID: <350821.merged.1731289023@nixpkgs.nixlore.dev>
+In-Reply-To: <350821@nixpkgs.nixlore.dev>
+References: <350821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350705#pullrequestreview-2425799554
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350821
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Merged into master as 628110078b5cc2fab15b4bfac99190450c8e1a6d.

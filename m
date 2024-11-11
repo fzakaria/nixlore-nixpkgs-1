@@ -1,17 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc/immich: init
-Date: Mon, 11 Nov 2024 04:16:58 +0000
-Message-ID: <344300.c2467199239@nixpkgs.nixlore.dev>
-In-Reply-To: <344300@nixpkgs.nixlore.dev>
-References: <344300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] edex-ui: init to 2.2.8
+Date: Mon, 11 Nov 2024 10:43:27 +0000
+Message-ID: <344553.rc1836443074@nixpkgs.nixlore.dev>
+In-Reply-To: <344553.patch.7c4d47905bd5@nixpkgs.nixlore.dev>
+References: <344553@nixpkgs.nixlore.dev> <344553.patch.7c4d47905bd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344300#issuecomment-2467199239
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344553#discussion_r1836443074
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like it's worth having in the official channel-specific "proper" documentation rather than the wiki.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -23142,6 +23142,12 @@
+>      githubId = 33605526;
+>      name = "Yash Garg";
+>    };
+> +  yassinebenarbia = {
 
-I've been meaning to have another look, try it and then merge but I've been putting off migrating my Immich setup...
+This should be a separate commit

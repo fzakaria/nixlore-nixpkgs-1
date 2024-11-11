@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] go-migrate: 4.18.1 -> 4.18.2
-Date: Mon, 11 Nov 2024 15:35:23 +0000
-Message-ID: <355224.patch.831c4b8aeb99@nixpkgs.nixlore.dev>
-In-Reply-To: <355224@nixpkgs.nixlore.dev>
-References: <355224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.23.1 -> 1.24.1
+Date: Mon, 11 Nov 2024 15:38:33 +0000
+Message-ID: <355197.c2468466279@nixpkgs.nixlore.dev>
+In-Reply-To: <355197@nixpkgs.nixlore.dev>
+References: <355197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/831c4b8aeb99461b4e04e7733c66e55ebc16a696
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355197#issuecomment-2468466279
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-migrate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-migrate/package.nix b/pkgs/by-name/go/go-migrate/package.nix
-index a78acdc7941d..f5857b03ad37 100644
---- a/pkgs/by-name/go/go-migrate/package.nix
-+++ b/pkgs/by-name/go/go-migrate/package.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule rec {
-   pname = "go-migrate";
--  version = "4.18.1";
-+  version = "4.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "golang-migrate";
-     repo = "migrate";
-     rev = "v${version}";
--    sha256 = "sha256-ZZeurnoFcObrK75zkIZvz9ycdDP9AM3uX6h/4bMWpGc=";
-+    sha256 = "sha256-DRWJ5USabSQtNkyDjz8P7eOS2QBE1KaD8K8XYORBVGo=";
-   };
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-Zaq88oF5rSCSv736afyKDvTNCSIyrIGTN0kuJWqS7tg=";
-+  vendorHash = "sha256-0SbhHA5gKzODW8rHCEuZXWs8vMsVDMqJsRDPs4V1gGc=";
- 
-   subPackages = [ "cmd/migrate" ];
- 
+Using "closes" or "fixes" instead of "fulfils" will mark the issue as closed once the PR is merged.

@@ -1,40 +1,54 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/27] netclient: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:12:52 +0000
-Message-ID: <355156.patch.527e6be2dcfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/27] prisma-engines: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:12:53 +0000
+Message-ID: <355156.patch.c57fe374c322@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/527e6be2dcfd2aef0178f4f8d3ede8c944aae71c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/c57fe374c322a1adbf35a3a89fda854930fdc445
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netclient/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/tools/database/prisma-engines/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix                            | 4 +---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-index 66a2bae71f46..5351ede7bfc2 100644
---- a/pkgs/by-name/ne/netclient/package.nix
-+++ b/pkgs/by-name/ne/netclient/package.nix
-@@ -3,7 +3,6 @@
+diff --git a/pkgs/development/tools/database/prisma-engines/default.nix b/pkgs/development/tools/database/prisma-engines/default.nix
+index 7208dfb869ae..777088bb7c64 100644
+--- a/pkgs/development/tools/database/prisma-engines/default.nix
++++ b/pkgs/development/tools/database/prisma-engines/default.nix
+@@ -1,6 +1,5 @@
+ { fetchFromGitHub
  , lib
- , libX11
- , stdenv
--, darwin
- }:
+-, Security
+ , openssl
+ , pkg-config
+ , protobuf
+@@ -42,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     openssl
+     protobuf
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++  ];
  
- buildGoModule rec {
-@@ -19,8 +18,7 @@ buildGoModule rec {
+   preBuild = ''
+     export OPENSSL_DIR=${lib.getDev openssl}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a78857cceadd..4341c7de74ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -357,9 +357,7 @@ with pkgs;
  
-   vendorHash = "sha256-ENrBJ0XbCfLfzTVZEVtDBjGxupdiLI7USGVImkYWDdY=";
+   mumps_par = callPackage ../by-name/mu/mumps/package.nix { mpiSupport = true; };
  
--  buildInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Cocoa
--    ++ lib.optional stdenv.hostPlatform.isLinux libX11;
-+  buildInputs = lib.optional stdenv.hostPlatform.isLinux libX11;
+-  prisma-engines = callPackage ../development/tools/database/prisma-engines {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  prisma-engines = callPackage ../development/tools/database/prisma-engines { };
  
-   hardeningEnabled = [ "pie" ];
+   protoc-gen-dart = callPackage ../development/tools/protoc-gen-dart { };
  

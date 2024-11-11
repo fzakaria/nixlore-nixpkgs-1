@@ -1,79 +1,20 @@
-From: "tmarkov" <noreply@tmarkov.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcsc-safenet: 10.8.28 -> 10.8.1050
-Date: Mon, 11 Nov 2024 12:03:00 +0000
-Message-ID: <355186.patch.0f63e08fee53@nixpkgs.nixlore.dev>
-In-Reply-To: <355186@nixpkgs.nixlore.dev>
-References: <355186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] {ungoogled-,}chromium,chromedriver: 130.0.6723.91 -> 130.0.6723.116
+Date: Mon, 11 Nov 2024 12:03:19 +0000
+Message-ID: <355187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355186/commits/0f63e08fee53279b93cc7a8557170b993d74c57a
-X-GitHub-Login: tmarkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355187
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pc/pcsc-safenet/package.nix | 24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #354993.
 
-diff --git a/pkgs/by-name/pc/pcsc-safenet/package.nix b/pkgs/by-name/pc/pcsc-safenet/package.nix
-index 27d3c639ac8e..8863ee9b653d 100644
---- a/pkgs/by-name/pc/pcsc-safenet/package.nix
-+++ b/pkgs/by-name/pc/pcsc-safenet/package.nix
-@@ -4,24 +4,22 @@
- , autoPatchelfHook
- , dpkg
- , gtk3
--, openssl_1_1
-+, openssl
- , pcsclite
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "pcsc-safenet";
--  version = "10.8.28";
-+  version = "10.8.1050";
- 
--  debName = "Installation/Standard/Ubuntu-2004/safenetauthenticationclient_${version}_amd64.deb";
-+  debName = "Installation/Standard/Ubuntu-2204/safenetauthenticationclient_${version}_amd64.deb";
- 
-   # extract debian package from larger zip file
--  src =
--    let
--      versionWithUnderscores = builtins.replaceStrings ["."] ["_"] version;
--    in fetchzip {
--      url = "https://www.digicert.com/StaticFiles/SAC_${versionWithUnderscores}_GA_Build.zip";
--      hash = "sha256-7XWj3T9/KnmgQ05urOJV6dqgkAS/A2G7efnqjQO2ing=";
--    };
-+  src = fetchzip {
-+    # URL version name is different that the version name of the .deb file inside
-+    url = "https://www.digicert.com/StaticFiles/Linux_SAC_10_8_R1_GA.zip";
-+    hash = "sha256-Wh2Ax4ZVFKqn0yDwZmwvtUqwQNYyBng08IPfemHzZC0=";
-+  };
- 
-   dontBuild = true;
-   dontConfigure = true;
-@@ -32,12 +30,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     gtk3
--    openssl_1_1
-+    openssl
-     pcsclite
-   ];
- 
-   runtimeDependencies = [
--    openssl_1_1
-+    openssl
-   ];
- 
-   nativeBuildInputs = [
-@@ -75,7 +73,7 @@ stdenv.mkDerivation rec {
-       done
-     ) || exit
- 
--    ln -sf ${lib.getLib openssl_1_1}/lib/libcrypto.so $out/lib/libcrypto.so.1.1.0
-+    ln -sf ${lib.getLib openssl}/lib/libcrypto.so $out/lib/libcrypto.so.3
-   '';
- 
-   dontAutoPatchelf = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355187
+base-commit: 2abd5b0d60c7335701f8eeb1f4608d582761972e

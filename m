@@ -1,33 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "km-clay" <km-clay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 11 Nov 2024 21:06:37 +0000
-Message-ID: <355053.rc1837200506@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1836942540@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1836942540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyfetch: init at 0.2
+Date: Mon, 11 Nov 2024 21:23:33 +0000
+Message-ID: <354927.rc1837221729@nixpkgs.nixlore.dev>
+In-Reply-To: <354927.rc1835730899@nixpkgs.nixlore.dev>
+References: <354927@nixpkgs.nixlore.dev> <354927.rc1835730899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1837200506
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354927#discussion_r1837221729
+X-GitHub-Login: km-clay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-> @@ -131,23 +134,68 @@ in
+> diff --git a/pkgs/by-name/ti/tinyfetch/package.nix b/pkgs/by-name/ti/tinyfetch/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +                "ia32"
-> +                "x64"
-> +              ];
-> +              libc = [
-> +                "glibc"
-> +                "musl"
-> +              ];
-> +            };
+> +  src = fetchFromGitHub {
+> +    owner = "abrik1";
+> +    repo = "tinyfetch";
+> +    rev = "c23c22d8af6cf60f15e18c9859623e2faff03dbc";
+> +    hash = "sha256-nuC7Xtfg7rf6/IDhUKT2JZD9V0Hl/welNAFDJYJKwmA=";
+> +  };
+> +
+> +  buildPhase = ''
 
-I like that it is behind a unified `fetchYarnDeps`. I first implemented a `fetchYarnDepsBerry` separate function but it 1. looks ugly, 2. doesn't follow the [POLS](https://de.wikipedia.org/wiki/Principle_of_Least_Surprise) 
-Although `yarn` and `yarn-berry` are different, they are (IMHO) nicely separated by `yarnVersion`
-
-The API (so, basically the CLI) is nicely hidden behind `fetchYarnDeps` and the new `yarnBerry3ConfigHook`. 
-
-The question here is just, whether the `supportedArchitectures` will change in the future? 
-Also, when I ran `nixpkgs-review` on this PR, it did not trigger any mass rebuilds, but only rebuilt a handful of packages. So I believe, even if `supportedArchitectures` would change, it will not trigger a mass rebuild for `v1` packages
+Update: added the missing rec in the function call to make ${src.name} work so the suggested changes have been integrated,

@@ -1,29 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
-Date: Mon, 11 Nov 2024 22:38:19 +0000
-Message-ID: <355010.rc1837276763@nixpkgs.nixlore.dev>
-In-Reply-To: <355010.rc1836055296@nixpkgs.nixlore.dev>
-References: <355010@nixpkgs.nixlore.dev> <355010.rc1836055296@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: cannot set `hvac_mode` to get the value `"off"` in the configuration
+Date: Mon, 11 Nov 2024 22:48:03 +0000
+Message-ID: <354839.c2469230357@nixpkgs.nixlore.dev>
+In-Reply-To: <354839@nixpkgs.nixlore.dev>
+References: <354839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1837276763
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354839#issuecomment-2469230357
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -344,25 +344,33 @@ let
-> [...]
-> -      postgresql = postgresql.withJIT;
-> -    } f;
-> -    passthru.withoutJIT = postgresqlWithPackages {
-> -      inherit buildEnv;
-> -      postgresql = postgresql.withoutJIT;
-> -    } f;
-> +    passthru = {
-> +      inherit extraPackages;
+I'm on the master branch, commit fcfcc8e
 
-Pushed a migration to use the `extensions` lingo that matches upstream.
-
-Not touching `withPackages` or `pkgs` at this time, only the module and the package passthru.
+So I should be using the newer version of remarshal already

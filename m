@@ -1,17 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gdal: disable flaky tests; fix darwin
-Date: Mon, 11 Nov 2024 14:25:36 +0000
-Message-ID: <354783.c2468304296@nixpkgs.nixlore.dev>
-In-Reply-To: <354783@nixpkgs.nixlore.dev>
-References: <354783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typos: add passthru.tests.version and updateScript
+Date: Mon, 11 Nov 2024 14:33:22 +0000
+Message-ID: <354982.rc1836764887@nixpkgs.nixlore.dev>
+In-Reply-To: <354982.patch.8bc113158cd2@nixpkgs.nixlore.dev>
+References: <354982@nixpkgs.nixlore.dev> <354982.patch.8bc113158cd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354783#issuecomment-2468304296
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354982#discussion_r1836764887
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @khaneliman , thank you very much for your PR. It looks good to me, but I'm not sure if we can bump GDAL version at [this stage of release](https://github.com/NixOS/nixpkgs/issues/339153).
+> diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
+> @@ -17,6 +20,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      inherit version;
+> +
+> +      package = typos;
+> +      command = "typos --version";
+> +    };
 
-If you're worried about bumping the version, I could pull that part out and just disable the failing tests for this release. I didn't think the minor version bump would be blocking, though. (But, I'm not familiar with their versioning semantics)
+Unless it was failing without making those changes, that is the default behaviour for the version tester https://github.com/NixOS/nixpkgs/blob/8ebd7303198eb72927b8891bf22c28dbdda8bcd1/doc/build-helpers/testers.chapter.md?plain=1#L177-L179
+```suggestion
+    tests.version = testers.testVersion { package = typos;  };
+```

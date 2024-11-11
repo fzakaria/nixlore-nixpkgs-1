@@ -1,49 +1,49 @@
 From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libfilezilla: 0.47.0 -> 0.49.0
-Date: Mon, 11 Nov 2024 13:03:40 +0000
-Message-ID: <355203.patch.abe5d2cdef6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] filezilla: 3.67.0 -> 3.68.1
+Date: Mon, 11 Nov 2024 13:03:41 +0000
+Message-ID: <355203.patch.13daba5c275e@nixpkgs.nixlore.dev>
 In-Reply-To: <355203@nixpkgs.nixlore.dev>
 References: <355203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355203/commits/abe5d2cdef6de5d0362e8ecc4d7502c1c4f75932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355203/commits/13daba5c275e164e0114d7bbd6863f66d6b42a69
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libfilezilla/default.nix | 13 +++++++------
+ .../networking/ftp/filezilla/default.nix            | 13 +++++++------
  1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index bbbcb81797af..70fa8a793ba2 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index e8a1f90fbfa8..aaf4c330ef6b 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
 @@ -1,5 +1,5 @@
  { lib, stdenv
 -, fetchurl
 +, fetchsvn
  , autoreconfHook
+ , dbus
  , gettext
- , gnutls
-@@ -10,13 +10,14 @@
- , ApplicationServices
+@@ -20,13 +20,14 @@
+ , Security
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation {
-   pname = "libfilezilla";
--  version = "0.47.0";
-+  version = "0.49.0";
+   pname = "filezilla";
+-  version = "3.67.0";
++  version = "3.68.1";
  
 -  src = fetchurl {
--    url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-YYpYa2E773EKYzxCv92mFmbLsPyKkq1JA2HQvJHFg0E=";
+-    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.xz";
+-    hash = "sha256-5drcgH25mc60ZJhPl00+9ZtWLFlUZlgFfpsgEYOtr5o=";
 +  src = fetchsvn {
-+    url = "https://svn.filezilla-project.org/svn/libfilezilla/trunk";
-+    rev = "11192";
-+    hash = "sha256-fm1cenGwYcPz0TtMzbPXrZA7nAzwo8toBNA9cW2Gnh0=";
++    url = "https://svn.filezilla-project.org/svn/FileZilla3/trunk";
++    rev = "11205";
++    hash = "sha256-izaNfagJYUcPRPihZ1yXwLUTHunzVXuiMITW69KPSFE=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   configureFlags = [

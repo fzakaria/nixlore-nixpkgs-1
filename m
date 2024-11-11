@@ -1,15 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.opensearch-py: disable broken tests
-Date: Mon, 11 Nov 2024 12:33:43 +0000
-Message-ID: <352871.closed.1731328423@nixpkgs.nixlore.dev>
-In-Reply-To: <352871@nixpkgs.nixlore.dev>
-References: <352871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecs-agent: 1.87.0 -> 1.87.1
+Date: Mon, 11 Nov 2024 13:35:39 +0000
+Message-ID: <352958.r2427314088@nixpkgs.nixlore.dev>
+In-Reply-To: <352958@nixpkgs.nixlore.dev>
+References: <352958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352871
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352958#pullrequestreview-2427314088
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

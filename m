@@ -1,94 +1,119 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.cvxpy: 1.5.3 -> 1.6.0
-Date: Mon, 11 Nov 2024 07:41:05 +0000
-Message-ID: <355146.patch.f1ab3477cd70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.qutip: mark as broken on darwin
+Date: Mon, 11 Nov 2024 07:41:06 +0000
+Message-ID: <355146.patch.69cafaa0853a@nixpkgs.nixlore.dev>
 In-Reply-To: <355146@nixpkgs.nixlore.dev>
 References: <355146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355146/commits/f1ab3477cd709c6c558a58966acffdc06b062471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355146/commits/69cafaa0853ae8d3f116f8f9a799e1b56307abf9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cvxpy/cvxpy/compare/refs/tags/v1.5.3...v1.6.0
-
-Changelog: https://github.com/cvxpy/cvxpy/releases/tag/v1.6.0
 ---
- .../python-modules/cvxpy/default.nix            | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../python-modules/qutip/default.nix          | 54 +++++++++++--------
+ 1 file changed, 32 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index a837e141bdc5..de88b31cce3e 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
+index 14fbd3a853d8..8bf11e644f24 100644
+--- a/pkgs/development/python-modules/qutip/default.nix
++++ b/pkgs/development/python-modules/qutip/default.nix
+@@ -1,21 +1,28 @@
+ {
    lib,
-   stdenv,
    buildPythonPackage,
--  pythonOlder,
+-  cvxopt,
+-  cvxpy,
+-  cython_0,
    fetchFromGitHub,
- 
-   # build-system
-@@ -13,12 +12,12 @@
-   # dependencies
-   clarabel,
-   cvxopt,
--  ecos,
-   osqp,
-   scipy,
-   scs,
- 
-   # checks
-+  hypothesis,
+-  ipython,
+-  matplotlib,
+-  numpy,
++
++  # build-system
++  cython_0,
+   oldest-supported-numpy,
++  setuptools,
++
++  # dependencies
++  numpy,
+   packaging,
+-  pytest-rerunfailures,
++  scipy,
++
++  # tests
    pytestCheckHook,
- 
-   useOpenmp ? (!stdenv.hostPlatform.isDarwin),
-@@ -26,16 +25,14 @@
++  pytest-rerunfailures,
+   python,
+-  pythonOlder,
+-  scipy,
+-  setuptools,
++
++  # optional-dependencies
++  matplotlib,
++  ipython,
++  cvxopt,
++  cvxpy,
+ }:
  
  buildPythonPackage rec {
-   pname = "cvxpy";
--  version = "1.5.3";
-+  version = "1.6.0";
+@@ -23,11 +30,9 @@ buildPythonPackage rec {
+   version = "5.0.4";
    pyproject = true;
  
--  disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.7";
 -
    src = fetchFromGitHub {
-     owner = "cvxpy";
-     repo = "cvxpy";
+-    owner = pname;
+-    repo = pname;
++    owner = "qutip";
++    repo = "qutip";
      tag = "v${version}";
--    hash = "sha256-6RaEyFckvF3WhbfeffysMB/zt+aU1NU6B7Nm06znt9k=";
-+    hash = "sha256-t2+j0ZrvGvTv6FoNVpD2MVFZKfGgqTaN32OKwBXM3Zw=";
+     hash = "sha256-KT5Mk0w6EKTUZzGRnQ6XQPZfH5ZXVuiD+EwSflNqHNo=";
    };
+@@ -38,13 +43,13 @@ buildPythonPackage rec {
+       --replace-fail "numpy>=2.0.0" "numpy"
+   '';
  
-   # we need to patch out numpy version caps from upstream
-@@ -53,14 +50,16 @@ buildPythonPackage rec {
-   dependencies = [
-     clarabel
-     cvxopt
--    ecos
-     numpy
-     osqp
-     scipy
-     scs
+-  nativeBuildInputs = [
++  build-system = [
+     cython_0
+-    setuptools
+     oldest-supported-numpy
++    setuptools
    ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
- 
-   # Required flags from https://github.com/cvxpy/cvxpy/releases/tag/v1.1.11
-   preBuild = lib.optionalString useOpenmp ''
-@@ -84,7 +83,7 @@ buildPythonPackage rec {
-     description = "Domain-specific language for modeling convex optimization problems in Python";
-     homepage = "https://www.cvxpy.org/";
-     downloadPage = "https://github.com/cvxpy/cvxpy//releases";
--    changelog = "https://github.com/cvxpy/cvxpy/releases/tag/v${version}";
-+    changelog = "https://github.com/cvxpy/cvxpy/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ drewrisinger ];
+-  propagatedBuildInputs = [
++  dependencies = [
+     numpy
+     packaging
+     scipy
+@@ -78,16 +83,21 @@ buildPythonPackage rec {
+     graphics = [ matplotlib ];
+     ipython = [ ipython ];
+     semidefinite = [
+-      cvxpy
+       cvxopt
++      cvxpy
+     ];
    };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Open-source software for simulating the dynamics of closed and open quantum systems";
+     homepage = "https://qutip.org/";
+-    changelog = "https://github.com/qutip/qutip/releases/tag/v${version}";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ fabiangd ];
++    changelog = "https://github.com/qutip/qutip/releases/tag/${src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ fabiangd ];
++    badPlatforms = [
++      # Tests fail at ~80%
++      # ../tests/test_animation.py::test_result_state Fatal Python error: Aborted
++      lib.systems.inspect.patterns.isDarwin
++    ];
+   };
+ }

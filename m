@@ -1,82 +1,70 @@
-From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] slurm: make nvml configurable
-Date: Mon, 11 Nov 2024 15:35:19 +0000
-Message-ID: <355224.patch.87b4b84885e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] vimPlugins.LuaSnip-snippets-nvim: init at 2022-03-17
+Date: Mon, 11 Nov 2024 15:35:20 +0000
+Message-ID: <355224.patch.860d3b8fbe1c@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/87b4b84885e37c46b7fea4c15fd6c8e8808b995c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/860d3b8fbe1c63739eb02803771a35010cfd3d16
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sl/slurm/package.nix | 16 ++++++++++++++--
- pkgs/top-level/all-packages.nix   |  4 ++++
- 2 files changed, 18 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index 97b3a45c535c..60ccaecca0cc 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  runCommand,
-+  config,
-   pkg-config,
-   libtool,
-   curl,
-@@ -33,6 +35,8 @@
-   enableX11 ? true,
-   enableGtk2 ? false,
-   gtk2,
-+  enableNVML ? config.cudaSupport,
-+  nvml,
- }:
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 489b362cdaba..921b9a38f418 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -195,6 +195,18 @@ final: prev:
+     meta.homepage = "https://github.com/Yggdroot/LeaderF/";
+   };
  
- stdenv.mkDerivation rec {
-@@ -113,7 +117,14 @@ stdenv.mkDerivation rec {
-       http-parser
-     ]
-     ++ lib.optionals enableX11 [ xorg.xauth ]
--    ++ lib.optionals enableGtk2 [ gtk2 ];
-+    ++ lib.optionals enableGtk2 [ gtk2 ]
-+    ++ lib.optionals enableNVML [
-+      (runCommand "collect-nvml" { } ''
-+        mkdir $out
-+        ln -s ${nvml.dev}/include $out/include
-+        ln -s ${nvml.lib}/lib/stubs $out/lib
-+      '')
-+    ];
- 
-   configureFlags =
-     [
-@@ -132,7 +143,8 @@ stdenv.mkDerivation rec {
-       "--without-rpath" # Required for configure to pick up the right dlopen path
-     ]
-     ++ (lib.optional enableGtk2 "--disable-gtktest")
--    ++ (lib.optional (!enableX11) "--disable-x11");
-+    ++ (lib.optional (!enableX11) "--disable-x11")
-+    ++ (lib.optional (enableNVML) "--with-nvml");
- 
-   preConfigure = ''
-     patchShebangs ./doc/html/shtml2html.py
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24ca4786cd2b..41dfd075abe7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8285,6 +8285,10 @@ with pkgs;
- 
-   sloc = nodePackages.sloc;
- 
-+  slurm = callPackage ../by-name/sl/slurm/package.nix {
-+    nvml = cudaPackages.cuda_nvml_dev;
++  LuaSnip-snippets-nvim = buildVimPlugin {
++    pname = "LuaSnip-snippets.nvim";
++    version = "2022-03-17";
++    src = fetchFromGitHub {
++      owner = "molleweide";
++      repo = "LuaSnip-snippets.nvim";
++      rev = "d7e40e4cce622eab2316607dbcd8d6039bcb9fe0";
++      sha256 = "063fz3f9byzmb1qavhrjdcphr3nk4l4d19h7mzj5sx4wv7cn8nl8";
++    };
++    meta.homepage = "https://github.com/molleweide/LuaSnip-snippets.nvim/";
 +  };
 +
-   snowman = qt5.callPackage ../development/tools/analysis/snowman { };
+   MatchTagAlways = buildVimPlugin {
+     pname = "MatchTagAlways";
+     version = "2017-05-20";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 61f623e7197c..a1bdf79f6e09 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1616,6 +1616,10 @@ in
+     ];
+   };
  
-   sparse = callPackage ../development/tools/analysis/sparse {
++  LuaSnip-snippets-nvim = super.LuaSnip-snippets-nvim.overrideAttrs {
++    checkInputs = [ self.luasnip ];
++  };
++
+   lz-n = neovimUtils.buildNeovimPlugin {
+     luaAttr = luaPackages.lz-n;
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index d3e516ef2402..79c8e23cb73c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -15,6 +15,7 @@ https://github.com/martinda/Jenkinsfile-vim-syntax/,,
+ https://github.com/vigoux/LanguageTool.nvim/,,
+ https://github.com/LazyVim/LazyVim/,,
+ https://github.com/Yggdroot/LeaderF/,,
++https://github.com/molleweide/LuaSnip-snippets.nvim/,HEAD,
+ https://github.com/Valloric/MatchTagAlways/,,
+ https://github.com/numToStr/Navigator.nvim/,,
+ https://github.com/overcache/NeoSolarized/,,

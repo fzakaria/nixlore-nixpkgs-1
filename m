@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] automatic-timezoned: 2.0.45 -> 2.0.50
-Date: Mon, 11 Nov 2024 15:35:06 +0000
-Message-ID: <355224.patch.d7fe158beb03@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] sentry-native: 0.7.18 -> 0.7.19
+Date: Mon, 11 Nov 2024 15:35:07 +0000
+Message-ID: <355224.patch.4f34986ad121@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/d7fe158beb0357d7b7877f434f4c71167fa65e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/4f34986ad1216164d52da76508a8d677d8443dd9
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/se/sentry-native/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 18a7ff55a86c..386aabd5cc87 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/by-name/se/sentry-native/package.nix b/pkgs/by-name/se/sentry-native/package.nix
+index a272b26b3cfb..6f7af52806b5 100644
+--- a/pkgs/by-name/se/sentry-native/package.nix
++++ b/pkgs/by-name/se/sentry-native/package.nix
+@@ -9,13 +9,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "2.0.45";
-+  version = "2.0.50";
+ stdenv.mkDerivation rec {
+   pname = "sentry-native";
+-  version = "0.7.18";
++  version = "0.7.19";
  
    src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8fgOhmjFXC0nMs7oTfJWbn1DOmOU9RtTgR+xmV/nZ9g=";
-+    sha256 = "sha256-xXTm7/NS9XJRX/MQld7+GVOum9iW0wYfvaEve7K5cIk=";
+     owner = "getsentry";
+     repo = "sentry-native";
+     rev = version;
+-    hash = "sha256-V/2SsLxhu/EenF408RnowGCeKkGpkn1i19Ic1l7Z7f8=";
++    hash = "sha256-N9zrXr5KwcShRfh0bFlK904FN+KPdVNmxYnLxoRkWxA=";
    };
  
--  cargoHash = "sha256-4WytstmBjd0FCSxY4omrZZhcSq1xSPQKFz7S4jZukVA=";
-+  cargoHash = "sha256-WH2voVKUip5T9a4vVhe0N8YhuAiXD1JMyaIJ3lHWcrY=";
- 
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+   nativeBuildInputs = [

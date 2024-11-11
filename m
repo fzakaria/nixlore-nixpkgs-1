@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 11 Nov 2024 16:51:38 +0000
-Message-ID: <355053.c2468625028@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Subject: Re: Android Studio with nixpkgs-provided SDK does not work
+Date: Mon, 11 Nov 2024 17:24:26 +0000
+Message-ID: <355045.c2468684739@nixpkgs.nixlore.dev>
+In-Reply-To: <355045@nixpkgs.nixlore.dev>
+References: <355045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#issuecomment-2468625028
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355045#issuecomment-2468684739
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note also the CI failure.
+I usually just obliterate that file and put the correct value there with a shell hook. Not ideal, but typically solves the issue.

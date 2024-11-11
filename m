@@ -1,27 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
-Date: Mon, 11 Nov 2024 13:39:28 +0000
-Message-ID: <354396.rc1836690586@nixpkgs.nixlore.dev>
-In-Reply-To: <354396.rc1836557640@nixpkgs.nixlore.dev>
-References: <354396@nixpkgs.nixlore.dev> <354396.rc1836557640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.internetarchive: 4.1.0 -> 5.0.0
+Date: Mon, 11 Nov 2024 13:41:51 +0000
+Message-ID: <354418.r2427326621@nixpkgs.nixlore.dev>
+In-Reply-To: <354418@nixpkgs.nixlore.dev>
+References: <354418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#discussion_r1836690586
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354418#pullrequestreview-2427326621
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ff/ffmpeg-livepeer/package.nix b/pkgs/by-name/ff/ffmpeg-livepeer/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +}).overrideAttrs
-> +  (old: {
-> +    pname = "ffmpeg-livepeer";
-> +    buildInputs =
-> +      old.buildInputs or [ ]
-> +      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +        apple-sdk_11
-> +      ];
+Approved.
 
-@emilazy Done. Now I remove apple-sdk_11.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

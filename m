@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lua-language-server: move to by-name; clean derivation
-Date: Mon, 11 Nov 2024 13:02:27 +0000
-Message-ID: <355032.rc1836639689@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 13:11:04 +0000
+Message-ID: <355032.rc1836649677@nixpkgs.nixlore.dev>
 In-Reply-To: <355032.rc1836638030@nixpkgs.nixlore.dev>
 References: <355032@nixpkgs.nixlore.dev> <355032.rc1836638030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#discussion_r1836639689
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355032#discussion_r1836649677
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -    ditto
 > +    # aligned_alloc
 
-It was a comment from my understanding, right @khaneliman ?
+Reason why we have to target a non default sdk

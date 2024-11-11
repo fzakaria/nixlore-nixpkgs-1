@@ -1,15 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "kraanzu" <kraanzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awsume: 4.5.3 -> 4.5.5, add mainProgram, use --replace-fail
-Date: Mon, 11 Nov 2024 16:00:47 +0000
-Message-ID: <354996.c2468513997@nixpkgs.nixlore.dev>
-In-Reply-To: <354996@nixpkgs.nixlore.dev>
-References: <354996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
+Date: Mon, 11 Nov 2024 16:34:49 +0000
+Message-ID: <354955.c2468587993@nixpkgs.nixlore.dev>
+In-Reply-To: <354955@nixpkgs.nixlore.dev>
+References: <354955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354996#issuecomment-2468513997
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#issuecomment-2468587993
+X-GitHub-Login: kraanzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nilp0inter
+hi @khaneliman ! Thanks for merging, I wanted to ask if I should create the `dooit-extras` package in the same directory?
+
+Since it's `/pkgs/by-name/do/...` or should it be different? Thanks :)

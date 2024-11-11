@@ -1,47 +1,246 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-stage-1/networkd: Fix flushBeforeStage2
-Date: Mon, 11 Nov 2024 09:29:56 +0000
-Message-ID: <355164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-stage-1/networkd: Fix flushBeforeStage2
+Date: Mon, 11 Nov 2024 09:29:57 +0000
+Message-ID: <355164.patch.2ebe73286d38@nixpkgs.nixlore.dev>
+In-Reply-To: <355164@nixpkgs.nixlore.dev>
+References: <355164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355164/commits/2ebe73286d3827b332b7a9ace459e6e7b69f7dfb
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a trivial merge conflict with v256, so we can't pull the patch from github. I had to rebase it, fix the conflict, and add it in-tree. Hopefully the change will be backported and we can remove the patch in a future version bump.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...queued-remove-requests-before-networ.patch | 207 ++++++++++++++++++
+ pkgs/os-specific/linux/systemd/default.nix    |   2 +
+ 2 files changed, 209 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/systemd/0019-network-process-queued-remove-requests-before-networ.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355164
-base-commit: 03676a7e0ff1a54a9dabd749559ed6beca5abd5c
+diff --git a/pkgs/os-specific/linux/systemd/0019-network-process-queued-remove-requests-before-networ.patch b/pkgs/os-specific/linux/systemd/0019-network-process-queued-remove-requests-before-networ.patch
+new file mode 100644
+index 000000000000..8286d4f92fc7
+--- /dev/null
++++ b/pkgs/os-specific/linux/systemd/0019-network-process-queued-remove-requests-before-networ.patch
+@@ -0,0 +1,207 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Yu Watanabe <watanabe.yu+github@gmail.com>
++Date: Thu, 24 Oct 2024 04:40:45 +0900
++Subject: [PATCH] network: process queued remove requests before networkd is
++ stopped
++
++This makes networkd process all queued remove requests when a
++terminating or restarting signal is received. Otherwise, e.g. DHCPv4
++address will not be removed on stop, especially when
++KeepConfiguration=no.
++
++Fixes a bug introduced by 85a6f300c14d75d161cbfdb3eaf5af9594400ecd and
++its subsequent commits.
++
++Fixes #34837.
++
++Co-authored-by: Will Fancher <elvishjerricco@gmail.com>
++---
++ src/network/networkd-link.c    |  8 +++-
++ src/network/networkd-link.h    |  1 +
++ src/network/networkd-manager.c | 72 +++++++++++++++++++++++++---------
++ src/network/networkd-manager.h | 11 +++++-
++ 4 files changed, 71 insertions(+), 21 deletions(-)
++
++diff --git a/src/network/networkd-link.c b/src/network/networkd-link.c
++index 9ce75361fd..8f21504d92 100644
++--- a/src/network/networkd-link.c
+++++ b/src/network/networkd-link.c
++@@ -222,7 +222,7 @@ void link_dns_settings_clear(Link *link) {
++         link->dnssec_negative_trust_anchors = set_free_free(link->dnssec_negative_trust_anchors);
++ }
++ 
++-static void link_free_engines(Link *link) {
+++void link_free_engines(Link *link) {
++         if (!link)
++                 return;
++ 
++@@ -376,7 +376,7 @@ int link_stop_engines(Link *link, bool may_keep_dhcp) {
++         bool keep_dhcp = may_keep_dhcp &&
++                          link->network &&
++                          !link->network->dhcp_send_decline && /* IPv4 ACD for the DHCPv4 address is running. */
++-                         (link->manager->restarting ||
+++                         (link->manager->state == MANAGER_RESTARTING ||
++                           FLAGS_SET(link->network->keep_configuration, KEEP_CONFIGURATION_DHCP_ON_STOP));
++ 
++         if (!keep_dhcp) {
++@@ -1321,6 +1321,10 @@ int link_reconfigure_impl(Link *link, bool force) {
++         int r;
++ 
++         assert(link);
+++        assert(link->manager);
+++
+++        if (link->manager->state != MANAGER_RUNNING)
+++                return 0;
++ 
++         if (IN_SET(link->state, LINK_STATE_PENDING, LINK_STATE_LINGER))
++                 return 0;
++diff --git a/src/network/networkd-link.h b/src/network/networkd-link.h
++index b1b2fe42db..18586e6ccf 100644
++--- a/src/network/networkd-link.h
+++++ b/src/network/networkd-link.h
++@@ -248,6 +248,7 @@ int link_ipv6ll_gained(Link *link);
++ bool link_has_ipv6_connectivity(Link *link);
++ 
++ int link_stop_engines(Link *link, bool may_keep_dhcp);
+++void link_free_engines(Link *link);
++ 
++ const char* link_state_to_string(LinkState s) _const_;
++ LinkState link_state_from_string(const char *s) _pure_;
++diff --git a/src/network/networkd-manager.c b/src/network/networkd-manager.c
++index 4ec4550caf..979b7904e4 100644
++--- a/src/network/networkd-manager.c
+++++ b/src/network/networkd-manager.c
++@@ -425,30 +425,71 @@ static int manager_connect_rtnl(Manager *m, int fd) {
++ static int manager_post_handler(sd_event_source *s, void *userdata) {
++         Manager *manager = ASSERT_PTR(userdata);
++ 
+++        /* To release dynamic leases, we need to process queued remove requests before stopping networkd.
+++         * This is especially important when KeepConfiguration=no. See issue #34837. */
++         (void) manager_process_remove_requests(manager);
++-        (void) manager_process_requests(manager);
++-        (void) manager_clean_all(manager);
+++
+++        switch (manager->state) {
+++        case MANAGER_RUNNING:
+++                (void) manager_process_requests(manager);
+++                (void) manager_clean_all(manager);
+++                return 0;
+++
+++        case MANAGER_TERMINATING:
+++        case MANAGER_RESTARTING:
+++                if (!ordered_set_isempty(manager->remove_request_queue))
+++                        return 0; /* There are some unissued remove requests. */
+++
+++                if (netlink_get_reply_callback_count(manager->rtnl) > 0 ||
+++                    netlink_get_reply_callback_count(manager->genl) > 0 ||
+++                    fw_ctx_get_reply_callback_count(manager->fw_ctx) > 0)
+++                        return 0; /* There are some message calls waiting for their replies. */
+++
+++                manager->state = MANAGER_STOPPED;
+++                return sd_event_exit(sd_event_source_get_event(s), 0);
+++
+++        default:
+++                assert_not_reached();
+++        }
+++
++         return 0;
++ }
++ 
++-static int signal_terminate_callback(sd_event_source *s, const struct signalfd_siginfo *si, void *userdata) {
++-        Manager *m = ASSERT_PTR(userdata);
+++static int manager_stop(Manager *manager, ManagerState state) {
+++        assert(manager);
+++        assert(IN_SET(state, MANAGER_TERMINATING, MANAGER_RESTARTING));
++ 
++-        m->restarting = false;
+++        if (manager->state != MANAGER_RUNNING)
+++                return 0;
++ 
++-        log_debug("Terminate operation initiated.");
+++        switch (state) {
+++        case MANAGER_TERMINATING:
+++                log_debug("Terminate operation initiated.");
+++                break;
+++        case MANAGER_RESTARTING:
+++                log_debug("Restart operation initiated.");
+++                break;
+++        default:
+++                assert_not_reached();
+++        }
++ 
++-        return sd_event_exit(sd_event_source_get_event(s), 0);
++-}
+++        manager->state = state;
++ 
++-static int signal_restart_callback(sd_event_source *s, const struct signalfd_siginfo *si, void *userdata) {
++-        Manager *m = ASSERT_PTR(userdata);
+++        Link *link;
+++        HASHMAP_FOREACH(link, manager->links_by_index) {
+++                (void) link_stop_engines(link, /* may_keep_dhcp = */ true);
+++                link_free_engines(link);
+++        }
++ 
++-        m->restarting = true;
+++        return 0;
+++}
++ 
++-        log_debug("Restart operation initiated.");
+++static int signal_terminate_callback(sd_event_source *s, const struct signalfd_siginfo *si, void *userdata) {
+++        return manager_stop(userdata, MANAGER_TERMINATING);
+++}
++ 
++-        return sd_event_exit(sd_event_source_get_event(s), 0);
+++static int signal_restart_callback(sd_event_source *s, const struct signalfd_siginfo *si, void *userdata) {
+++        return manager_stop(userdata, MANAGER_RESTARTING);
++ }
++ 
++ static int signal_reload_callback(sd_event_source *s, const struct signalfd_siginfo *si, void *userdata) {
++@@ -614,16 +655,11 @@ int manager_new(Manager **ret, bool test_mode) {
++ }
++ 
++ Manager* manager_free(Manager *m) {
++-        Link *link;
++-
++         if (!m)
++                 return NULL;
++ 
++         free(m->state_file);
++ 
++-        HASHMAP_FOREACH(link, m->links_by_index)
++-                (void) link_stop_engines(link, true);
++-
++         m->request_queue = ordered_set_free(m->request_queue);
++         m->remove_request_queue = ordered_set_free(m->remove_request_queue);
++ 
++diff --git a/src/network/networkd-manager.h b/src/network/networkd-manager.h
++index c14a98fb97..7fc99fc1c2 100644
++--- a/src/network/networkd-manager.h
+++++ b/src/network/networkd-manager.h
++@@ -19,6 +19,15 @@
++ #include "time-util.h"
++ #include "varlink.h"
++ 
+++typedef enum ManagerState {
+++        MANAGER_RUNNING,
+++        MANAGER_TERMINATING,
+++        MANAGER_RESTARTING,
+++        MANAGER_STOPPED,
+++        _MANAGER_STATE_MAX,
+++        _MANAGER_STATE_INVALID = -EINVAL,
+++} ManagerState;
+++
++ struct Manager {
++         sd_netlink *rtnl;
++         /* lazy initialized */
++@@ -35,10 +44,10 @@ struct Manager {
++         KeepConfiguration keep_configuration;
++         IPv6PrivacyExtensions ipv6_privacy_extensions;
++ 
+++        ManagerState state;
++         bool test_mode;
++         bool enumerating;
++         bool dirty;
++-        bool restarting;
++         bool manage_foreign_routes;
++         bool manage_foreign_rules;
++         bool manage_foreign_nexthops;
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 691dd4f815ba..b333acd29fee 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -232,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0015-tpm2_context_init-fix-driver-name-checking.patch
+     ./0016-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
+     ./0017-meson.build-do-not-create-systemdstatedir.patch
++    # https://github.com/systemd/systemd/pull/34871
++    ./0019-network-process-queued-remove-requests-before-networ.patch
+ 
+     # https://github.com/systemd/systemd/issues/33392
+     (fetchpatch2 {

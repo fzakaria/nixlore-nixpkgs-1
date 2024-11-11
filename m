@@ -1,25 +1,31 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "luveti" <luveti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gridplayer
-Date: Mon, 11 Nov 2024 19:51:57 +0000
-Message-ID: <355260@nixpkgs.nixlore.dev>
+Subject: pg_config: The real pg_config can be found in the -dev output.
+Date: Mon, 11 Nov 2024 20:02:30 +0000
+Message-ID: <355261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355260
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355261
+X-GitHub-Login: luveti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Describe the bug
+`pg_config` does not work. I ran into this issue while running `timescaledb-tune`, but running `pg_config` directly does not work either. 
 
-Simple VLC-based media player that can play multiple videos at the same time. You can play as many videos as you like, the only limit is your hardware. It supports all video formats that VLC supports (which is all of them). You can save your playlist retaining information about the position, sound volume, loops, aspect ratio, etc.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`nix shell github:NixOS/nixpkgs/e1b70fb06158edd5dde073031fb367b6e709cf3f#postgresql_17 --command pg_config`
 
-**Metadata**
+The same error occurs with all previously available PostgreSQL versions as well.
 
-* homepage URL: https://github.com/vzhd1701/gridplayer
-* source URL: https://github.com/vzhd1701/gridplayer
-* license: GPL3
-* platforms: Windows, Linux, macOS
+### Notify maintainers
+
+@wolfgangwalther
+
+### Metadata
+
+
 
 ---
 
@@ -29,4 +35,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355260
+GitHub: https://github.com/NixOS/nixpkgs/issues/355261

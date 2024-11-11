@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ceptre: move to by-name; add license field; cleanup; update to 0-unstable-2024-8-26
-Date: Mon, 11 Nov 2024 14:00:03 +0000
-Message-ID: <325113.rc1836716848@nixpkgs.nixlore.dev>
-In-Reply-To: <325113.patch.43f4d40e99b8@nixpkgs.nixlore.dev>
-References: <325113@nixpkgs.nixlore.dev> <325113.patch.43f4d40e99b8@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 15:05:08 +0000
+Message-ID: <325113.rc1836818427@nixpkgs.nixlore.dev>
+In-Reply-To: <325113.rc1836716848@nixpkgs.nixlore.dev>
+References: <325113@nixpkgs.nixlore.dev> <325113.rc1836716848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#discussion_r1836716848
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#discussion_r1836818427
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +    platforms = lib.platforms.unix;
 
-```suggestion
-    platforms = lib.platforms.unix;
-    license = lib.licenses.unfree;
-```
+Looks like it got messed up during the rebase, fixed.

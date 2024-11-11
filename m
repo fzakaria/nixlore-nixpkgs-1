@@ -1,62 +1,43 @@
-From: "Moraxyc" <i@qaq.li>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] alist: 3.41.0 -> 3.42.0
-Date: Mon, 11 Nov 2024 15:34:41 +0000
-Message-ID: <355224.patch.d2f6ea506b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] scaleway-cli: 2.35.0 -> 2.36.0
+Date: Mon, 11 Nov 2024 15:34:42 +0000
+Message-ID: <355224.patch.8942252818ee@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/d2f6ea506b3a5a0b4f19e84400715df3e7c4a552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/8942252818ee878c4008c914ff6318d7a30ef30a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/scaleway/scaleway-cli/compare/v2.35.0...v2.36.0
 ---
- pkgs/by-name/al/alist/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/sc/scaleway-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
-index e2ba073fa636..2ad902adc51a 100644
---- a/pkgs/by-name/al/alist/package.nix
-+++ b/pkgs/by-name/al/alist/package.nix
-@@ -10,14 +10,14 @@
- }:
+diff --git a/pkgs/by-name/sc/scaleway-cli/package.nix b/pkgs/by-name/sc/scaleway-cli/package.nix
+index acf6a9fd26d3..707229ad5b52 100644
+--- a/pkgs/by-name/sc/scaleway-cli/package.nix
++++ b/pkgs/by-name/sc/scaleway-cli/package.nix
+@@ -6,16 +6,16 @@
+ 
  buildGoModule rec {
-   pname = "alist";
--  version = "3.41.0";
--  webVersion = "3.41.0";
-+  version = "3.42.0";
-+  webVersion = "3.42.0";
+   pname = "scaleway-cli";
+-  version = "2.35.0";
++  version = "2.36.0";
  
    src = fetchFromGitHub {
-     owner = "AlistGo";
-     repo = "alist";
-     tag = "v${version}";
--    hash = "sha256-DzqSkcyDRyiHM0yh7A+dZj7TnjhDVQoHHgV5piVcu1g=";
-+    hash = "sha256-qUW9bA2TeAVve77i43+ITxClLaO3aqm5959itf+iFqs=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -31,11 +31,11 @@ buildGoModule rec {
-   };
-   web = fetchzip {
-     url = "https://github.com/AlistGo/alist-web/releases/download/${webVersion}/dist.tar.gz";
--    hash = "sha256-1IXvst9VfxuIjUrgmJxTYm8jJQStMK+RlQibQ3fTDGs=";
-+    hash = "sha256-g2+qdLrxuyuqxlyVk32BKJCbMfXNs29KLEPxAkTQHjU=";
+     owner = "scaleway";
+     repo = "scaleway-cli";
+     rev = "v${version}";
+-    sha256 = "sha256-k+WfloaNr9qJE+y6ANgUvZnMWZjSa5YpZvHcOxk/79Q=";
++    sha256 = "sha256-xHHLOYdJ32Uo2TXdKPtYrbsx8kqGY5oF5zXGdsFTkd4=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-p6JqYmcQR6W7RE7F6NGxoiTxSOESuYjpke0rLRlxeSM=";
-+  vendorHash = "sha256-uid+uT4eOtDsCNsKqGqPc4vMDnKUatG4V2n0Z7r6ccY=";
+-  vendorHash = "sha256-HMZfka92iT7350tE35Hlo6KMnA21sJZBvaFoclmMsYw=";
++  vendorHash = "sha256-QPRUba3JUUp0wtylL21+FCTWf/BWStbOcmPwoSOeRF8=";
  
-   buildInputs = [ fuse ];
- 
-@@ -67,6 +67,7 @@ buildGoModule rec {
-         "TestHTTPAll"
-         "TestWebsocketAll"
-         "TestWebsocketCaller"
-+        "TestDownloadOrder"
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+   ldflags = [
+     "-w"

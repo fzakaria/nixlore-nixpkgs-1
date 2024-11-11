@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-sphereland: 0-unstable-2023-11-06 -> 0-unstable-2023-11-07
-Date: Mon, 11 Nov 2024 13:59:10 +0000
-Message-ID: <354784.merged.1731333550@nixpkgs.nixlore.dev>
-In-Reply-To: <354784@nixpkgs.nixlore.dev>
-References: <354784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpb: init at 1.11.1
+Date: Mon, 11 Nov 2024 13:59:14 +0000
+Message-ID: <354821.rc1836715802@nixpkgs.nixlore.dev>
+In-Reply-To: <354821.patch.fcb0131cc86c@nixpkgs.nixlore.dev>
+References: <354821@nixpkgs.nixlore.dev> <354821.patch.fcb0131cc86c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354784
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354821#discussion_r1836715802
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e607c24920e3de098fe89aeca23d76ccfb463b1f.
+> diff --git a/pkgs/by-name/mp/mpb/package.nix b/pkgs/by-name/mp/mpb/package.nix
+> @@ -0,0 +1,64 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  autoreconfHook,
+> +  gfortran,
+
+```suggestion
+  gfortran,
+  pkg-config,
+```

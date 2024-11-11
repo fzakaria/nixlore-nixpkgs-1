@@ -1,42 +1,54 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "waldheinz" <waldheinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sentence-transformers: 3.2.1 -> 3.3.0
-Date: Mon, 11 Nov 2024 13:04:42 +0000
-Message-ID: <355204.patch.24553b60f119@nixpkgs.nixlore.dev>
-In-Reply-To: <355204@nixpkgs.nixlore.dev>
-References: <355204@nixpkgs.nixlore.dev>
+Subject: systemd leaks file descriptors
+Date: Mon, 11 Nov 2024 13:08:52 +0000
+Message-ID: <355205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355204/commits/24553b60f11999e90fcb325ef12fedff5480ed03
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355205
+X-GitHub-Login: waldheinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/UKPLab/sentence-transformers/compare/refs/tags/v3.2.1...v3.3.0
+### Describe the bug
 
-Changelog: https://github.com/UKPLab/sentence-transformers/releases/tag/3.3.0
+Since 89700ef3d9dbb87fd480f9dd93c92f18ad6886f4, systemd leaks file descriptors. Those are all of similar form:
+
+```
+# ls -l /proc/1/fd
+lrwx------ 1 root root 64 Nov 11 11:43 345 -> anon_inode:bpf-prog
+lrwx------ 1 root root 64 Nov 11 11:43 346 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 347 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 348 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 349 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 35 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 350 -> anon_inode:bpf-prog
+lrwx------ 1 root root 64 Nov 11 11:43 351 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 352 -> anon_inode:bpf-prog
+lrwx------ 1 root root 64 Nov 11 11:43 353 -> anon_inode:bpf-prog
+lrwx------ 1 root root 64 Nov 11 11:43 354 -> 'anon_inode:[pidfd]'
+lrwx------ 1 root root 64 Nov 11 11:43 355 -> anon_inode:bpf-map
+lrwx------ 1 root root 64 Nov 11 11:43 356 -> anon_inode:bpf-prog
+...
+```
+
+### Steps To Reproduce
+
+Just run something like this:
+
+```sh
+watch "ssh root@affected-system.com 'ls /proc/1/fd | wc -l'"
+```
+
+And see the number increase by two FDs for every SSH connect.
+
+### Additional context
+
+Because of the nature of these FDs and that AFAIK systemd uses BPF magic to do this cgroup stuff, I assume that dropping this patchset: https://github.com/systemd/systemd/pull/33258 is problematic. But it does not apply cleanly anymore. Also, it seems other Linux distros running the same systemd version as NixOS are not affected. 
+
+### Notify maintainers
+
+Hi, @arianvp , @flokli and @kloenk !
+
 ---
- .../python-modules/sentence-transformers/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index 895b71d8cabe..1268b5d12dfb 100644
---- a/pkgs/development/python-modules/sentence-transformers/default.nix
-+++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "sentence-transformers";
--  version = "3.2.1";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "UKPLab";
-     repo = "sentence-transformers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5N5yObR3+3eV65ojFJFhzDbqtjNi/U2IhHlAaKttcVI=";
-+    hash = "sha256-nF1E0w1OApajeo1bNNPufVC86KQRY0oTSI3pgKnOWrQ=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/355205

@@ -1,59 +1,47 @@
-From: "Kalle Fagerberg" <kalle.fagerberg@riskident.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-klock: 0.7.0 -> 0.7.2
-Date: Mon, 11 Nov 2024 11:53:09 +0000
-Message-ID: <355184.patch.fa0ba6f156e4@nixpkgs.nixlore.dev>
-In-Reply-To: <355184@nixpkgs.nixlore.dev>
-References: <355184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5-mellow-themes: init at 0-unstable-2024-11-11
+Date: Mon, 11 Nov 2024 11:57:07 +0000
+Message-ID: <355185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355184/commits/fa0ba6f156e4e24f2773bac3210949e4d9b8176b
-X-GitHub-Login: applejag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355185
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/applejag/kubectl-klock/releases/tag/v0.7.1
-https://github.com/applejag/kubectl-klock/releases/tag/v0.7.2
----
- pkgs/by-name/ku/kubectl-klock/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+https://github.com/sanweiya/fcitx5-mellow-themes
 
-diff --git a/pkgs/by-name/ku/kubectl-klock/package.nix b/pkgs/by-name/ku/kubectl-klock/package.nix
-index f04f5034fb82..60d13317d661 100644
---- a/pkgs/by-name/ku/kubectl-klock/package.nix
-+++ b/pkgs/by-name/ku/kubectl-klock/package.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "kubectl-klock";
--  version = "0.7.0";
-+  version = "0.7.2";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-@@ -10,20 +10,20 @@ buildGoModule rec {
-     owner = "applejag";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MmsHxB15gCz2W2QLC6E7Ao+9iLyVaYJatUgPcMuL79M=";
-+    hash = "sha256-S7cpVRVboLkU+GgvwozJmfFAO29tKpPlk+r9mbVLxF8=";
-   };
- 
--  vendorHash = "sha256-lhawUcjB2EULpAFjBM4tdmDo08za2DfyZUvEPo4+LXE=";
-+  vendorHash = "sha256-xz1I79FklKNpWdoQdzpXYAnKM+7FJcGn04lKH2E9A50=";
- 
-   postInstall = ''
-     makeWrapper $out/bin/kubectl-klock $out/bin/kubectl_complete-klock --add-flags __complete
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Kubectl plugin to render watch output in a more readable fashion";
-     homepage = "https://github.com/applejag/kubectl-klock";
-     changelog = "https://github.com/applejag/kubectl-klock/releases/tag/v${version}";
--    license = licenses.gpl3Plus;
--    maintainers = [ maintainers.scm2342 ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ scm2342 applejag ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355185
+base-commit: 3f1e7263bb9f93e60acbd40d3f28d224a6bd6a4e

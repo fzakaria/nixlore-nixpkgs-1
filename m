@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
-Date: Mon, 11 Nov 2024 12:29:46 +0000
-Message-ID: <354396.rc1836600594@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 12:35:40 +0000
+Message-ID: <354396.rc1836607340@nixpkgs.nixlore.dev>
 In-Reply-To: <354396.rc1836557640@nixpkgs.nixlore.dev>
 References: <354396@nixpkgs.nixlore.dev> <354396.rc1836557640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#discussion_r1836600594
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#discussion_r1836607340
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        apple-sdk_11
 > +      ];
 
-Should we remove this and let this PR target staging-next then?
+I don't agree. It's now OK to merge. We should remove it when staging-next is merged.

@@ -1,33 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] daisyUI: Init at 4.9.0
-Date: Thu, 31 Oct 2024 09:51:35 +0000
-Message-ID: <300231.rc1824172807@nixpkgs.nixlore.dev>
-In-Reply-To: <300231.patch.dc763d353cdf@nixpkgs.nixlore.dev>
-References: <300231@nixpkgs.nixlore.dev> <300231.patch.dc763d353cdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sportstracker: init at 8.0.1
+Date: Mon, 11 Nov 2024 13:48:47 +0000
+Message-ID: <300075.rc1836702361@nixpkgs.nixlore.dev>
+In-Reply-To: <300075.patch.88787d55b45d@nixpkgs.nixlore.dev>
+References: <300075@nixpkgs.nixlore.dev> <300075.patch.88787d55b45d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300231#discussion_r1824172807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300075#discussion_r1836702361
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/daisyui/package.nix b/pkgs/by-name/da/daisyui/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/sp/sportstracker/package.nix b/pkgs/by-name/sp/sportstracker/package.nix
+> @@ -0,0 +1,97 @@
 > [...]
+> +  wrapGAppsHook3,
+> +  gtk3,
+> +}:
 > +
-> +  passthru.updateScript = ./update.sh;
-> +
-> +  meta = with lib; {
-> +    description = "A free and open-source Tailwind CSS component library";
-> +    homepage = "https://daisyui.com/";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.osmano807 ];
+> +let
+> +  jdkWithJFX = jdk21.override {
+> +    enableJavaFX = true;
+> +    openjfx = openjfx21.override { withWebKit = true; };
 
 ```suggestion
-  meta = {
-    description = "A free and open-source Tailwind CSS component library";
-    homepage = "https://daisyui.com/";
-    license = lib.licenses.mit;
-    maintainers = [ lib.maintainers.osmano807 ];
+    openjfx21 = openjfx21.override { withWebKit = true; };
 ```

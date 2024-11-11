@@ -1,23 +1,23 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Rstudio cranberry hibiscus
-Date: Mon, 11 Nov 2024 20:20:33 +0000
-Message-ID: <355089.rc1837151604@nixpkgs.nixlore.dev>
-In-Reply-To: <355089.patch.d0bb1406018d@nixpkgs.nixlore.dev>
-References: <355089@nixpkgs.nixlore.dev> <355089.patch.d0bb1406018d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: move to by-name
+Date: Mon, 11 Nov 2024 20:20:49 +0000
+Message-ID: <355086.c2468959055@nixpkgs.nixlore.dev>
+In-Reply-To: <355086@nixpkgs.nixlore.dev>
+References: <355086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355089#discussion_r1837151604
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355086#issuecomment-2468959055
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -27,7 +27,7 @@
->  , yaml-cpp
->  , soci
->  , postgresql
-> -, nodejs
-> +, nodejs_20
+The nix-prefetch error seems to be unrelated to the by-name move; instead bisection points to https://github.com/NixOS/nixpkgs/pull/354367.
 
-@jbedo what do you think? At Posit they use 20.x to build. Do you think it's more prudent to use the same major version, or it doesn't matter?
+In the meantime, I suggest replacing the `nix-prefetch` call with
+
+```bash
+nix-prefetch fetchFromGitHub --owner iv-org --repo invidious --rev "$new_tag"
+```
+
+After that invidious updates successfully but the checkPhase fails.

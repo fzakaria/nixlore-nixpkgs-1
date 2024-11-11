@@ -1,41 +1,84 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] paperless-ngx: 2.14.5 -> 2.14.6
-Date: Mon, 11 Nov 2024 15:34:59 +0000
-Message-ID: <355224.patch.1f5382b0010a@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python312Packages.llama-cpp-python: enable for Darwin
+Date: Mon, 11 Nov 2024 15:35:00 +0000
+Message-ID: <355224.patch.6d15d203b682@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/1f5382b0010ad12d76dcce9d9f3115def8bdef3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/6d15d203b6824564b072d8f55fe9eed1c6f7911e
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paperless-ngx/paperless-ngx/compare/refs/tags/v2.14.5...v2.14.6
+For Darwin, there's no CUDA, hence run CUDA tests only for Linux.
 
-Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.14.6
+Also, if CUDA is used, we need gcc13 or lower, otherwise the build fails
+with:
+
+unsupported GNU version! gcc versions later than 13 are not supported!
+
+This change also updates passthru tests so that they are defined on
+linux only, since darwin has no CUDA anyway.
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-cpp-python/default.nix               | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 1f91494028a5..6d780b6c3da0 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -26,13 +26,13 @@
-   xorg,
- }:
- let
--  version = "2.14.5";
-+  version = "2.14.6";
+diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
+index ec69378235e6..ade74c97bef9 100644
+--- a/pkgs/development/python-modules/llama-cpp-python/default.nix
++++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  gcc13Stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
  
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${version}";
--    hash = "sha256-ML38TErINQPjBGweCY673zFlGEjTjgJcYJTJUbTov+4=";
-+    hash = "sha256-wBm4+ohM9v25n6zEUAeaVU6mAmB3GR8n1kDYyTBlnjM=";
+@@ -33,6 +34,9 @@
+   cudaPackages ? { },
+ 
+ }:
++let
++  stdenvTarget = if cudaSupport then gcc13Stdenv else stdenv;
++in
+ buildPythonPackage rec {
+   pname = "llama-cpp-python";
+   version = "0.3.6";
+@@ -76,6 +80,8 @@ buildPythonPackage rec {
+     ]
+   );
+ 
++  stdenv = stdenvTarget;
++
+   dependencies = [
+     diskcache
+     jinja2
+@@ -99,7 +105,11 @@ buildPythonPackage rec {
+ 
+   passthru = {
+     updateScript = gitUpdater { rev-prefix = "v"; };
+-    tests.llama-cpp-python = llama-cpp-python.override { cudaSupport = true; };
++    tests = lib.optionalAttrs stdenvTarget.hostPlatform.isLinux {
++      withCuda = llama-cpp-python.override {
++        cudaSupport = true;
++      };
++    };
    };
  
-   # subpath installation is broken with uvicorn >= 0.26
+   meta = {
+@@ -109,12 +119,6 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ kirillrdy ];
+     badPlatforms = [
+-      # Segfaults during tests:
+-      # tests/test_llama.py .Fatal Python error: Segmentation fault
+-      # Current thread 0x00000001f3decf40 (most recent call first):
+-      #   File "/private/tmp/nix-build-python3.12-llama-cpp-python-0.3.2.drv-0/source/llama_cpp/_internals.py", line 51 in __init__
+-      lib.systems.inspect.patterns.isDarwin
+-
+       # cc1: error: unknown value ‘native+nodotprod+noi8mm+nosve’ for ‘-mcpu’
+       "aarch64-linux"
+     ];

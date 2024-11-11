@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.30.2 -> 0.31.0
-Date: Mon, 11 Nov 2024 09:37:17 +0000
-Message-ID: <354756.merged.1731317837@nixpkgs.nixlore.dev>
-In-Reply-To: <354756@nixpkgs.nixlore.dev>
-References: <354756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] niri: 0.1.9 -> 0.1.10
+Date: Mon, 11 Nov 2024 09:43:56 +0000
+Message-ID: <355047.r2426550335@nixpkgs.nixlore.dev>
+In-Reply-To: <355047@nixpkgs.nixlore.dev>
+References: <355047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354756
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355047#pullrequestreview-2426550335
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3d0282c8392a414b4675cc91dc7689860d8f3e.
+Approved.
+
+Reviewed-by: sodiboo <sodiboo@users.noreply.github.com>

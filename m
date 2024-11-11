@@ -1,69 +1,66 @@
 From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.isodate: 0.6.1 -> 0.7.2
-Date: Mon, 11 Nov 2024 17:53:20 +0000
-Message-ID: <355241.patch.0118778d2ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tidalapi: 0.7.6 -> 0.8.1
+Date: Mon, 11 Nov 2024 17:53:21 +0000
+Message-ID: <355241.patch.18fa25743f95@nixpkgs.nixlore.dev>
 In-Reply-To: <355241@nixpkgs.nixlore.dev>
 References: <355241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355241/commits/0118778d2ec28559a4af22e17df261ea566f7f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355241/commits/18fa25743f958b706494312a64fd2c85d361305e
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/isodate/default.nix        | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ .../python-modules/tidalapi/default.nix            | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/isodate/default.nix b/pkgs/development/python-modules/isodate/default.nix
-index e48cdcc0e861..f0e616ea30d7 100644
---- a/pkgs/development/python-modules/isodate/default.nix
-+++ b/pkgs/development/python-modules/isodate/default.nix
-@@ -2,32 +2,32 @@
+diff --git a/pkgs/development/python-modules/tidalapi/default.nix b/pkgs/development/python-modules/tidalapi/default.nix
+index dcd27bffb2bc..b76d5861ebd4 100644
+--- a/pkgs/development/python-modules/tidalapi/default.nix
++++ b/pkgs/development/python-modules/tidalapi/default.nix
+@@ -2,22 +2,22 @@
    lib,
    buildPythonPackage,
    fetchPypi,
--  unittestCheckHook,
--  six,
-+  pytestCheckHook,
-+  setuptools,
-+  setuptools-scm,
+-  python-dateutil,
+   poetry-core,
+   requests,
++  python-dateutil,
++  typing-extensions,
+   isodate,
+   ratelimit,
+-  typing-extensions,
+   mpegdash,
  }:
--
  buildPythonPackage rec {
-   pname = "isodate";
--  version = "0.6.1";
--  format = "setuptools";
-+  version = "0.7.2";
-+  pyproject = true;
+   pname = "tidalapi";
+-  version = "0.7.6";
++  version = "0.8.1";
+   pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "SMWIHefosKDWSMsCTIBi3ITnuEDtgehkx2FP08Envek=";
-+    hash = "sha256-TNGqD0PKdvSmxsApKoX0CzXsLkPjFbWfBubTIXGpU+Y=";
+-    hash = "sha256-X6U34T1sM4P+JFpOfcI7CmULcGZ4SCXwP2fFHKi1cWE=";
++    hash = "sha256-60jkJgBTNRMWH9n8mx7gbJeI2+HhEbuOkbmqlgOrOms=";
    };
  
--  propagatedBuildInputs = [ six ];
-+  buildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
+   nativeBuildInputs = [ poetry-core ];
+@@ -25,14 +25,12 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     requests
+     python-dateutil
+-    mpegdash
++    typing-extensions
+     isodate
+     ratelimit
+-    typing-extensions
++    mpegdash
+   ];
  
--  nativeCheckInputs = [ unittestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
+-  doCheck = false; # tests require internet access
+-
+   pythonImportsCheck = [ "tidalapi" ];
  
--  unittestFlagsArray = [
--    "-s"
--    "src/isodate/tests"
--  ];
-+  pythonImportsCheck = [ "isodate" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "ISO 8601 date/time parser";
-     homepage = "http://cheeseshop.python.org/pypi/isodate";
--    license = licenses.bsd0;
-+    license = lib.licenses.bsd0;
-   };
- }
+   meta = {

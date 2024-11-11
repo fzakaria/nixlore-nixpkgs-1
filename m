@@ -1,21 +1,19 @@
-From: "lavenderdotpet" <lavenderdotpet@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Ironwail_0.7.0_=E2=86=92_0.8.0?=
-Date: Mon, 11 Nov 2024 00:59:09 +0000
-Message-ID: <355049.c2467037290@nixpkgs.nixlore.dev>
-In-Reply-To: <355049@nixpkgs.nixlore.dev>
-References: <355049@nixpkgs.nixlore.dev>
+Subject: Re: jupyter notebook package is broken and service does not work
+Date: Mon, 11 Nov 2024 01:03:47 +0000
+Message-ID: <355046.c2467040440@nixpkgs.nixlore.dev>
+In-Reply-To: <355046@nixpkgs.nixlore.dev>
+References: <355046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355049#issuecomment-2467037290
-X-GitHub-Login: lavenderdotpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355046#issuecomment-2467040440
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lavenderdotpet thanks for the ping, I hadn't noticed the new release just yet (you were also quite quick to spot that!), but the PR is also ready to go. Now comes the waiting part!
-
-the dev posted about it in the Quake Mapping Discord and I hang out there a good bit 
-
-if you are in that server and curious here is a direct link to the message https://discord.com/channels/464531227509260291/491346068886519828/1305248409309024400 
-
-link to the server if you are not there https://discord.gg/Bqftq7wxqe
+Is this the case when enabled via nixos modules?
+It works fine with `nix-shell` on master branch in my environment, but do you get the same error?
+```
+nix-shell -p 'python3.withPackages (ps: with ps; [jupyter])' --run 'jupyter notebook'
+```

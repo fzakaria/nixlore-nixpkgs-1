@@ -1,15 +1,17 @@
-From: "DictXiong" <DictXiong@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rpPPPoE: 3.12 -> 4.0 and build kernel mode plugin
-Date: Mon, 11 Nov 2024 11:23:18 +0000
-Message-ID: <349480.reopened.1731324198@nixpkgs.nixlore.dev>
-In-Reply-To: <349480@nixpkgs.nixlore.dev>
-References: <349480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flat-remix-gnome: 20240721 -> 20240922
+Date: Mon, 11 Nov 2024 13:19:33 +0000
+Message-ID: <349375.r2427273250@nixpkgs.nixlore.dev>
+In-Reply-To: <349375@nixpkgs.nixlore.dev>
+References: <349375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349480
-X-GitHub-Login: DictXiong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349375#pullrequestreview-2427273250
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

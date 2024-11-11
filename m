@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Sun, 10 Nov 2024 21:35:03 +0000
-Message-ID: <321607.c2466936622@nixpkgs.nixlore.dev>
-In-Reply-To: <321607@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_swaybg_fails_to_render_webp:_Couldn=E2=80=99t_recognize_the?= =?utf-8?q?_image_file_format?=
+Date: Mon, 11 Nov 2024 11:02:48 +0000
+Message-ID: <321983.c2467895080@nixpkgs.nixlore.dev>
+In-Reply-To: <321983@nixpkgs.nixlore.dev>
+References: <321983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#issuecomment-2466936622
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321983#issuecomment-2467895080
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Sorry, when was this completed?

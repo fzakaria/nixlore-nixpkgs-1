@@ -1,41 +1,32 @@
-From: "Emily" <vcs@emily.moe>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.rio-tiler: 7.0.1 -> 7.2.2
-Date: Mon, 11 Nov 2024 15:16:32 +0000
-Message-ID: <355220.patch.e79d2ffbfca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.rio-tiler: mark broken
+Date: Mon, 11 Nov 2024 15:16:33 +0000
+Message-ID: <355220.patch.55dda6c193a4@nixpkgs.nixlore.dev>
 In-Reply-To: <355220@nixpkgs.nixlore.dev>
 References: <355220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220/commits/e79d2ffbfca7767104945be334022138bdc3b2fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220/commits/55dda6c193a4670a3a15dbe829af64a85fb2aa62
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cogeotiff/rio-tiler/compare/refs/tags/7.0.1...7.2.2
+https://github.com/cogeotiff/rio-tiler/issues/769
 ---
- pkgs/development/python-modules/rio-tiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rio-tiler/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
-index 99c7f3d12df8..c488b15fa016 100644
+index c488b15fa016..22fdd998b8c5 100644
 --- a/pkgs/development/python-modules/rio-tiler/default.nix
 +++ b/pkgs/development/python-modules/rio-tiler/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "rio-tiler";
--  version = "7.0.1";
-+  version = "7.2.2";
-   pyproject = true;
-   disabled = pythonOlder "3.8";
- 
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "cogeotiff";
-     repo = "rio-tiler";
-     rev = "refs/tags/${version}";
--    hash = "sha256-E8gKXPj1n9HZ+zvQPcG28+2Vuif4B6NBhtuS009x6rU=";
-+    hash = "sha256-uVLizNkUL7wGF0vFjPXb2iW9ILVkJcbDssXtp3E8ubE=";
+@@ -62,5 +62,8 @@ buildPythonPackage rec {
+     homepage = "https://cogeotiff.github.io/rio-tiler/";
+     license = licenses.bsd3;
+     maintainers = lib.teams.geospatial.members;
++    # Tests broken with gdal 3.10
++    # https://github.com/cogeotiff/rio-tiler/issues/769
++    broken = true;
    };
- 
-   build-system = [ hatchling ];
+ }

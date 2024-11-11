@@ -1,46 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vaultwarden: 1.32.1 -> 1.32.2
-Date: Mon, 11 Nov 2024 17:51:34 +0000
-Message-ID: <355240.patch.39a32bcebd3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vaultwarden: 1.32.2 -> 1.32.3
+Date: Mon, 11 Nov 2024 17:51:35 +0000
+Message-ID: <355240.patch.e849ec66ca4a@nixpkgs.nixlore.dev>
 In-Reply-To: <355240@nixpkgs.nixlore.dev>
 References: <355240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355240/commits/39a32bcebd3e15097e6aec0aca501d5338023aa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355240/commits/e849ec66ca4a9100e04bfcd63f29e1f27d58c02f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dani-garcia/vaultwarden/compare/1.32.1...1.32.2
+Diff: https://github.com/dani-garcia/vaultwarden/compare/1.32.2...1.32.3
 
-Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.32.2
-(cherry picked from commit fe9ef3a10bdaa6a830abf5147bd947c2b2bd1aae)
+Changelog: https://github.com/dani-garcia/vaultwarden/releases/tag/1.32.3
+(cherry picked from commit 2861aba1d1f7554707c373e39dd1bc9feaf46a9b)
 ---
  pkgs/tools/security/vaultwarden/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index 424e784c48b5..401d025ab1f5 100644
+index 401d025ab1f5..06ce1fcd332d 100644
 --- a/pkgs/tools/security/vaultwarden/default.nix
 +++ b/pkgs/tools/security/vaultwarden/default.nix
 @@ -9,16 +9,16 @@ in
  
  rustPlatform.buildRustPackage rec {
    pname = "vaultwarden";
--  version = "1.32.1";
-+  version = "1.32.2";
+-  version = "1.32.2";
++  version = "1.32.3";
  
    src = fetchFromGitHub {
      owner = "dani-garcia";
      repo = "vaultwarden";
      rev = version;
--    hash = "sha256-bjLa3/B+H49BHXU9xYAtoSsaJBtDJIm6+coGEplzxdM=";
-+    hash = "sha256-69uTSZJrqDqaOVm504XbegqyBFIQCVMPBk4lybFZctE=";
+-    hash = "sha256-69uTSZJrqDqaOVm504XbegqyBFIQCVMPBk4lybFZctE=";
++    hash = "sha256-dtzC5T96fBrIvy5LFDnwLfx1wF9aVGv/FuAUDH56yto=";
    };
  
--  cargoHash = "sha256-3JfdgGHhj2Fva9BB5vNYDX1eHk2EZl/7f6AeLRqkaGQ=";
-+  cargoHash = "sha256-lw/FmMiDE2fSVZgpjSvZXLC5635C8uNLSv0tczSOB4g=";
+-  cargoHash = "sha256-lw/FmMiDE2fSVZgpjSvZXLC5635C8uNLSv0tczSOB4g=";
++  cargoHash = "sha256-a4OwL7yD2i4uJLnSzWpwfRZRSgFFammfUOE+PHA2iw0=";
  
    # used for "Server Installed" version in admin panel
    env.VW_VERSION = version;

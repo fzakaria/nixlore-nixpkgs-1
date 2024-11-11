@@ -1,49 +1,76 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dxvk_2: 2.4 -> 2.5
-Date: Mon, 11 Nov 2024 20:53:16 +0000
-Message-ID: <355274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dxvk_2: 2.4 -> 2.5
+Date: Mon, 11 Nov 2024 20:53:17 +0000
+Message-ID: <355274.patch.e0d0c3932b80@nixpkgs.nixlore.dev>
+In-Reply-To: <355274@nixpkgs.nixlore.dev>
+References: <355274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355274/commits/e0d0c3932b807d332666600264dc165979b49213
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/doitsujin/dxvk/releases/tag/v2.5
-
-Closes https://github.com/NixOS/nixpkgs/issues/355254
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dx/dxvk_2/package.nix | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355274
-base-commit: b7256c37d632db25692d874276088f0d610c1bff
+diff --git a/pkgs/by-name/dx/dxvk_2/package.nix b/pkgs/by-name/dx/dxvk_2/package.nix
+index d8a00086abb6..76f16a19a1c4 100644
+--- a/pkgs/by-name/dx/dxvk_2/package.nix
++++ b/pkgs/by-name/dx/dxvk_2/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+   pkgsBuildHost,
+   glslang,
+   meson,
+@@ -37,16 +38,29 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dxvk";
+-  version = "2.4";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "doitsujin";
+     repo = "dxvk";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-4U0Z1oR0BKIHZ6YNT/+8sFe2I/ZKmPecInMXUho4MHg=";
++    hash = "sha256-JwEKmzYnoDhad0VKadQYEqraMogXn7BFI9kmT9F+Ts0=";
+     fetchSubmodules = true; # Needed for the DirectX headers and libdisplay-info
+   };
+ 
++  patches = [
++    # Fixes `ERROR: Index 2 out of bounds of array of size 2` error on native builds.
++    (fetchpatch2 {
++      url = "https://github.com/doitsujin/dxvk/commit/e6209d28cd9c51ad371605db4c0de27547c0d28c.patch?full_index=1";
++      hash = "sha256-zKO6YXOUKBnwcijzCldDzmDqXSkf+wWe9KmUlhsaTyM=";
++    })
++    # Fixes missing symbol error when building with GLFW support enabled.
++    (fetchpatch2 {
++      url = "https://github.com/doitsujin/dxvk/commit/62ef4854a6accf2b042f25f44db667abadc0b3fd.patch?full_index=1";
++      hash = "sha256-oXybFqoD68gTLHO1kDHll4XCfpU+s9E+PmaXQFqEy/g=";
++    })
++  ];
++
+   postPatch =
+     ''
+       substituteInPlace meson.build \
+@@ -102,5 +116,12 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.zlib;
+     badPlatforms = lib.platforms.darwin;
+     platforms = lib.platforms.windows ++ lib.platforms.unix;
++    pkgConfigModules = [
++      "dxvk-d3d10core"
++      "dxvk-d3d11"
++      "dxvk-d3d8"
++      "dxvk-d3d9"
++      "dxvk-dxgi"
++    ];
+   };
+ })

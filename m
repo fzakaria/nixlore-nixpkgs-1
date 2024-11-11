@@ -1,25 +1,32 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "rupurt" <rupurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pg_config: The real pg_config can be found in the -dev output.
-Date: Mon, 11 Nov 2024 20:15:45 +0000
-Message-ID: <355261.c2468952097@nixpkgs.nixlore.dev>
-In-Reply-To: <355261@nixpkgs.nixlore.dev>
-References: <355261@nixpkgs.nixlore.dev>
+Subject: Package request: unixODBCDrivers.duckdb
+Date: Mon, 11 Nov 2024 20:21:19 +0000
+Message-ID: <355265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355261#issuecomment-2468952097
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355265
+X-GitHub-Login: rupurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but running pg_config directly does not work either.
+**Project description**
 
-Running pg_config directly from the default output is not expected to work.
+DuckDB ODBC driver for unixODBC
 
-You'll need to run pg_config from the `-dev` output instead. This is also returned as part of the error message.
+**Metadata**
 
-Run `nix shell github:NixOS/nixpkgs/e1b70fb06158edd5dde073031fb367b6e709cf3f#postgresql_17.dev --command pg_config` instead.
+* homepage URL: https://duckdb.org/docs/guides/odbc/general.html
+* source URL: https://github.com/duckdb/duckdb
+* license: mit
+* platforms: unix, linux, darwin, ...
 
-> I ran into this issue while running timescaledb-tune
+---
 
-I *think*, from looking at the source code, that you can pass a `--pg-config=<path>` option to it. Make sure to reference the dev output and you should be good.
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355265

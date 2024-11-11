@@ -1,26 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Saturn745" <Saturn745@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.60.0 -> 1.62.0
-Date: Mon, 11 Nov 2024 01:33:26 +0000
-Message-ID: <355017.c2467063599@nixpkgs.nixlore.dev>
-In-Reply-To: <355017@nixpkgs.nixlore.dev>
-References: <355017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.30.2 -> 0.31.0
+Date: Mon, 11 Nov 2024 01:57:51 +0000
+Message-ID: <354756.r2425972768@nixpkgs.nixlore.dev>
+In-Reply-To: <354756@nixpkgs.nixlore.dev>
+References: <354756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355017#issuecomment-2467063599
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354756#pullrequestreview-2425972768
+X-GitHub-Login: Saturn745
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355017`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komikku
+Reviewed-by: Saturn745 <Saturn745@users.noreply.github.com>

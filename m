@@ -1,35 +1,158 @@
 From: "purepani" <pani0028@umn.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add purepani as maintainer
-Date: Mon, 11 Nov 2024 02:45:23 +0000
-Message-ID: <355116.patch.75a5d7a24062@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slicer3d: init at 5.6.2
+Date: Mon, 11 Nov 2024 02:45:24 +0000
+Message-ID: <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
 In-Reply-To: <355116@nixpkgs.nixlore.dev>
 References: <355116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116/commits/75a5d7a240629a3c001b3439cc6ce05341b6fbf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116/commits/1338049e989e447fcbcf65c94f6c63fc0d5b32aa
 X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sl/slicer3d/package.nix | 133 +++++++++++++++++++++++++++
+ 1 file changed, 133 insertions(+)
+ create mode 100644 pkgs/by-name/sl/slicer3d/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0fd6c5d4807f..eeb02add130a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18069,6 +18069,12 @@
-     githubId = 5636;
-     name = "Steve Purcell";
-   };
-+  purepani = {
-+    email = "purepani+nixpkgs@pm.me";
-+    github = "purepani";
-+    githubId = 7587353;
-+    name = "Satwik Pani";
+diff --git a/pkgs/by-name/sl/slicer3d/package.nix b/pkgs/by-name/sl/slicer3d/package.nix
+new file mode 100644
+index 000000000000..8c55c6e39a1c
+--- /dev/null
++++ b/pkgs/by-name/sl/slicer3d/package.nix
+@@ -0,0 +1,133 @@
++{
++  stdenv,
++  lib,
++  autoPatchelfHook,
++  makeDesktopItem,
++  glib,
++  fetchzip,
++  pulseaudio,
++  xorg,
++  zlib,
++  fontconfig,
++  libxkbcommon,
++  libGL,
++  libGLU,
++  freetype,
++  cups,
++  unixODBC,
++  libxcrypt-legacy,
++  alsa-lib,
++  postgresql,
++  nss,
++  nspr,
++  hwloc,
++  fetchurl,
++}:
++
++let
++  pname = "Slicer3D";
++  version = "5.6.2";
++
++  hwloc_old = hwloc.overrideAttrs (
++    old:
++    let
++      hwloc_version = "1.11.9";
++    in
++    {
++      version = hwloc_version;
++      src = fetchurl {
++        url = "https://www.open-mpi.org/software/hwloc/v${lib.versions.majorMinor hwloc_version}/downloads/hwloc-${hwloc_version}.tar.bz2";
++        sha256 = "sha256-OUMzGEJI1jyycIqXblfwUzfQO7UMM6owl/9cWnSoUWQ=";
++      };
++    }
++  );
++
++  desktopItem = makeDesktopItem {
++    name = "Slicer3D";
++    exec = "../Slicer";
++    desktopName = "Slicer 3D";
++    genericName = "Multi-platform, free open source software for visualization and image computing. ";
++    categories = [
++      "Graphics"
++      "MedicalSoftware"
++      "Science"
++    ];
 +  };
-   purpole = {
-     email = "mail@purpole.io";
-     github = "purpole";
++in
++stdenv.mkDerivation {
++  inherit pname version;
++  src = fetchzip {
++    name = "Slicer-${version}-linux-amd64.tar.gz";
++    url = "http://download.slicer.org/download?os=linux&stability=release&version=${version}";
++    hash = "sha256-DmJS1yrwJBcAIRnVA8VdsO4u82E1MWX+uvRC+6dEXmM=";
++    extension = "tar.gz";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  buildInputs =
++    [
++      freetype
++      zlib
++      libGL
++      libGLU
++      fontconfig
++      alsa-lib
++      postgresql
++      libxkbcommon
++      glib
++      pulseaudio
++      cups
++      unixODBC
++      libxcrypt-legacy
++      nss
++      nspr
++      hwloc
++      hwloc_old
++    ]
++    ++ (with xorg; [
++      libSM
++      libICE
++      libXrender
++      libXext
++      libX11
++      xkbutils
++      xcbutil
++      xcbutilwm
++      xcbutilimage
++      xcbutilrenderutil
++      xcbutilkeysyms
++      libXdamage
++      libXfixes
++      libXrandr
++      libXcursor
++      libXtst
++      libXcomposite
++    ]);
++
++  installPhase = ''
++    runHook preInstall
++    mkdir $out
++    cp -r . $out
++    mkdir $out/share/applications/
++    cp ${desktopItem}/share/applications/* $out/share/applications/
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    desktopItem
++  ];
++
++  meta = {
++    description = "Multi-platform, free open source software for visualization and image computing";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    mainProgram = "Slicer";
++    homepage = "https://www.slicer.org";
++    license = lib.licenses.free; # Licence is a BSD style license: https://github.com/Slicer/Slicer/blob/5.6/License.txt
++    changelog = "https://discourse.slicer.org/t/slicer-${lib.versions.major version}-${lib.versions.minor version}-summary-highlights-and-changelog";
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ purepani ];
++  };
++}

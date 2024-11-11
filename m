@@ -1,57 +1,49 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nanobind: reenable checks on x86_64-darwin
-Date: Mon, 11 Nov 2024 12:23:50 +0000
-Message-ID: <355191.patch.30c9072b8d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <355191@nixpkgs.nixlore.dev>
-References: <355191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snac2: 2.59 -> 2.62
+Date: Mon, 11 Nov 2024 12:27:09 +0000
+Message-ID: <355192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355191/commits/30c9072b8d8d8fcd5cd61460dc086c5f150bbd10
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355192
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch reenables all checks except the ones depending on tensorflow
-and jax for x64_64-darwin. They have been disabled because
-tensorflow-bin is not available on x64_64-darwin (#327844). However,
-this was overkill. The nanobind tests themselves check if tensorflow is
-available or not and skip the respective test cases.
----
- .../python-modules/nanobind/default.nix       | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+Diff: https://codeberg.org/grunfink/snac2/compare/2.59...2.62
 
-diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-index f08378fdec68..63070760c9b4 100644
---- a/pkgs/development/python-modules/nanobind/default.nix
-+++ b/pkgs/development/python-modules/nanobind/default.nix
-@@ -53,17 +53,18 @@ buildPythonPackage rec {
-     make -j $NIX_BUILD_CORES
-   '';
- 
--  # skip testing on platforms disabled for tensorflow-bin
--  doCheck = !(builtins.elem stdenv.hostPlatform.system tensorflow-bin.meta.badPlatforms);
--  nativeCheckInputs = [
--    pytestCheckHook
--    numpy
--    scipy
--    torch
--    tensorflow-bin
--    jax
--    jaxlib
--  ];
-+  nativeCheckInputs =
-+    [
-+      pytestCheckHook
-+      numpy
-+      scipy
-+      torch
-+    ]
-+    ++ lib.optionals (!(builtins.elem stdenv.hostPlatform.system tensorflow-bin.meta.badPlatforms)) [
-+      tensorflow-bin
-+      jax
-+      jaxlib
-+    ];
- 
-   meta = {
-     homepage = "https://github.com/wjakob/nanobind";
+Changelog: https://codeberg.org/grunfink/snac2/src/tag/2.62/RELEASE_NOTES.md
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [X] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355192
+base-commit: 732608dc68654fe9a4f855de60baac383c4ab80f

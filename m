@@ -1,51 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.python-multipart: 0.0.12 -> 0.0.17
-Date: Mon, 11 Nov 2024 23:34:21 +0000
-Message-ID: <355304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fixup! python312Packages.python-multipart: 0.0.12 -> 0.0.17
+Date: Mon, 11 Nov 2024 23:34:22 +0000
+Message-ID: <355304.patch.22ab04ce6b1c@nixpkgs.nixlore.dev>
+In-Reply-To: <355304@nixpkgs.nixlore.dev>
+References: <355304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355304/commits/22ab04ce6b1c03a4a578c6836cceaaf26c5d1153
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kludex/python-multipart/compare/refs/tags/0.0.12...0.0.17
-
-Changelog: https://github.com/Kludex/python-multipart/blob/0.0.17/CHANGELOG.md
-
-closes https://github.com/NixOS/nixpkgs/pull/353099
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-multipart/default.nix              | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355304
-base-commit: 6be7a5925126e3ed0e8cf4a4f8c44037cd62c0e1
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index bc02c30eeb9d..2fef7a320657 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -1,12 +1,11 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   hatchling,
+   pytestCheckHook,
+   mock,
+   pyyaml,
+-  six,
+ 
+   # for passthru.tests
+   asgi-csrf,
+@@ -21,17 +20,16 @@ buildPythonPackage rec {
+   version = "0.0.17";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "python_multipart";
+-    inherit version;
+-    hash = "sha256-QTMNgxyubi8ikCcE6tKCbqA40EGVMOrf8+qAF1rsVTg=";
++  src = fetchFromGitHub {
++    owner = "Kludex";
++    repo = "python-multipart";
++    rev = "refs/tags/${version}";
++    hash = "sha256-WtP2lPrBMRYjkae+/cMz+lN0Yf0uk2LL7RYjdOwQcXU=";
+   };
+ 
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [ six ];
+-
+-  pythonImportsCheck = [ "multipart" ];
++  pythonImportsCheck = [ "python_multipart" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -50,9 +48,9 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/Kludex/python-multipart/releases/tag/${version}";
++    changelog = "https://github.com/Kludex/python-multipart/blob/${src.rev}/CHANGELOG.md";
+     description = "Streaming multipart parser for Python";
+-    homepage = "https://github.com/andrew-d/python-multipart";
++    homepage = "https://github.com/Kludex/python-multipart";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ris ];
+   };

@@ -1,15 +1,19 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lightworks-2023.2: `version `OPENSSL_3.3.0' not found`
-Date: Sun, 10 Nov 2024 23:39:54 +0000
-Message-ID: <352255.c2466989644@nixpkgs.nixlore.dev>
-In-Reply-To: <352255@nixpkgs.nixlore.dev>
-References: <352255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 1.9.0 -> 1.9.1, build from source
+Date: Mon, 11 Nov 2024 02:57:05 +0000
+Message-ID: <352329.r2426026618@nixpkgs.nixlore.dev>
+In-Reply-To: <352329@nixpkgs.nixlore.dev>
+References: <352329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352255#issuecomment-2466989644
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352329#pullrequestreview-2426026618
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Tombert
+Approved.
+
+Please reformat `packages.nix`. Others seems fine, please test functionality carefully to avoid regression.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

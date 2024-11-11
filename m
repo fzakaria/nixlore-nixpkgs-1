@@ -1,19 +1,15 @@
-From: "dkabot" <dkabot@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.arcmenu: 55 -> 63
-Date: Mon, 11 Nov 2024 17:21:59 +0000
-Message-ID: <355126.r2427813293@nixpkgs.nixlore.dev>
-In-Reply-To: <355126@nixpkgs.nixlore.dev>
-References: <355126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.uring: disable tests
+Date: Mon, 11 Nov 2024 17:35:13 +0000
+Message-ID: <355069.c2468703728@nixpkgs.nixlore.dev>
+In-Reply-To: <355069@nixpkgs.nixlore.dev>
+References: <355069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355126#pullrequestreview-2427813293
-X-GitHub-Login: dkabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355069#issuecomment-2468703728
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I have no systems to confirm function on, but I see no basic reason this change is wrong.
-
-Reviewed-by: dkabot <dkabot@users.noreply.github.com>
+I can verify that the package now builds on Lix and the comment is more or less accurate, but I think "opaque" would be slightly more accurate than "immune". Also there are allegedly environments (various Google stuff, containerd) that disable io_uring due to concerns about kernel attack surface.

@@ -1,50 +1,16 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.80.2 -> 0.81.0
-Date: Mon, 11 Nov 2024 18:04:45 +0000
-Message-ID: <355245.patch.9586f07aa410@nixpkgs.nixlore.dev>
-In-Reply-To: <355245@nixpkgs.nixlore.dev>
-References: <355245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [release-24.05] vaultwarden: 1.32.1 -> 1.32.4
+Date: Mon, 11 Nov 2024 18:05:15 +0000
+Message-ID: <355240.c2468754251@nixpkgs.nixlore.dev>
+In-Reply-To: <355240@nixpkgs.nixlore.dev>
+References: <355240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355245/commits/9586f07aa4109bf06ac751b4ad2b9dc09bd8b591
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355240#issuecomment-2468754251
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/outline/outline/compare/v0.80.2...v0.81.0
-
-Changelog: https://github.com/outline/outline/releases
----
- pkgs/servers/web-apps/outline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index 721df17cf193..24023c930645 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.80.2";
-+  version = "0.81.0";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-kmi6H2vdzg7ftUOrzs2b5e9n1bSFHiQ0wk6Q6T/lDdk=";
-+    hash = "sha256-PgRdIdk0VJHFa+rNRV4mlZ0A/jHmAg0O9td98y1itzw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper prefetch-yarn-deps fixup-yarn-lock ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-Ibgn/J2OCP2F0hbPQi35uGAOfoZ2D5HD/E85oOTr6G0=";
-+    hash = "sha256-j0mA+2GQZNxQoEi8qwmipUXGjPL4/bY5GHAT0o92Ob0=";
-   };
- 
-   configurePhase = ''
+@K900 I hope now you see that merging this fast is not a good idea.
+I was actually in the process of preparing a true backport including a Rust bump but I lost motivation. Please deal with this mess yourself. You're annoying.

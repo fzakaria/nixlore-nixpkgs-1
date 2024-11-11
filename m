@@ -1,76 +1,27 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dxvk_2: 2.4 -> 2.5
-Date: Mon, 11 Nov 2024 20:53:17 +0000
-Message-ID: <355274.patch.e0d0c3932b80@nixpkgs.nixlore.dev>
-In-Reply-To: <355274@nixpkgs.nixlore.dev>
-References: <355274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
+Date: Mon, 11 Nov 2024 20:53:28 +0000
+Message-ID: <355271.rc1837184628@nixpkgs.nixlore.dev>
+In-Reply-To: <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
+References: <355271@nixpkgs.nixlore.dev> <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355274/commits/e0d0c3932b807d332666600264dc165979b49213
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#discussion_r1837184628
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/doitsujin/dxvk/releases/tag/v2.5
----
- pkgs/by-name/dx/dxvk_2/package.nix | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+> diff --git a/lib/derivations.nix b/lib/derivations.nix
+> @@ -206,4 +206,40 @@ in
+> [...]
+> +    {
+> +      myPackage = wrapWithWarn "myPackage has been renamed to my-package" my-package;
+> +    }
+> +    ```
+> +
+> +    :::
+> +  */
+> +  wrapWithWarn =
 
-diff --git a/pkgs/by-name/dx/dxvk_2/package.nix b/pkgs/by-name/dx/dxvk_2/package.nix
-index d8a00086abb6..76f16a19a1c4 100644
---- a/pkgs/by-name/dx/dxvk_2/package.nix
-+++ b/pkgs/by-name/dx/dxvk_2/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   pkgsBuildHost,
-   glslang,
-   meson,
-@@ -37,16 +38,29 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dxvk";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchFromGitHub {
-     owner = "doitsujin";
-     repo = "dxvk";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4U0Z1oR0BKIHZ6YNT/+8sFe2I/ZKmPecInMXUho4MHg=";
-+    hash = "sha256-JwEKmzYnoDhad0VKadQYEqraMogXn7BFI9kmT9F+Ts0=";
-     fetchSubmodules = true; # Needed for the DirectX headers and libdisplay-info
-   };
- 
-+  patches = [
-+    # Fixes `ERROR: Index 2 out of bounds of array of size 2` error on native builds.
-+    (fetchpatch2 {
-+      url = "https://github.com/doitsujin/dxvk/commit/e6209d28cd9c51ad371605db4c0de27547c0d28c.patch?full_index=1";
-+      hash = "sha256-zKO6YXOUKBnwcijzCldDzmDqXSkf+wWe9KmUlhsaTyM=";
-+    })
-+    # Fixes missing symbol error when building with GLFW support enabled.
-+    (fetchpatch2 {
-+      url = "https://github.com/doitsujin/dxvk/commit/62ef4854a6accf2b042f25f44db667abadc0b3fd.patch?full_index=1";
-+      hash = "sha256-oXybFqoD68gTLHO1kDHll4XCfpU+s9E+PmaXQFqEy/g=";
-+    })
-+  ];
-+
-   postPatch =
-     ''
-       substituteInPlace meson.build \
-@@ -102,5 +116,12 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.zlib;
-     badPlatforms = lib.platforms.darwin;
-     platforms = lib.platforms.windows ++ lib.platforms.unix;
-+    pkgConfigModules = [
-+      "dxvk-d3d10core"
-+      "dxvk-d3d11"
-+      "dxvk-d3d8"
-+      "dxvk-d3d9"
-+      "dxvk-dxgi"
-+    ];
-   };
- })
+Inherit it in `lib/default.nix` and it'll be available in `lib`

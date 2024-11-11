@@ -1,47 +1,23 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libkrun: 1.9.5 -> 1.9.6
-Date: Mon, 11 Nov 2024 17:30:49 +0000
-Message-ID: <355239.patch.d8a684b28cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <355239@nixpkgs.nixlore.dev>
-References: <355239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: allow origin url ending without slash
+Date: Mon, 11 Nov 2024 17:32:53 +0000
+Message-ID: <355216.rc1837001628@nixpkgs.nixlore.dev>
+In-Reply-To: <355216.patch.6728211ec862@nixpkgs.nixlore.dev>
+References: <355216@nixpkgs.nixlore.dev> <355216.patch.6728211ec862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355239/commits/d8a684b28cd29e6bc4422c4cecebab743c350f73
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355216#discussion_r1837001628
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/containers/libkrun/compare/refs/tags/v1.9.5...v1.9.6
----
- pkgs/by-name/li/libkrun/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -502,13 +502,13 @@ in
+>                };
+>  
+>                originUrl = mkOption {
+> -                description = "The origin URL of the service. OAuth2 redirects will only be allowed to sites under this origin. Must end with a slash.";
+> +                description = "The redirect URL of the service. By default this needs to exactly match the OAuth2 redirect target. When disabling strict-redirect-uri kanidm will only match by origin.";
 
-diff --git a/pkgs/by-name/li/libkrun/package.nix b/pkgs/by-name/li/libkrun/package.nix
-index 0da33d028e1c..7ca3769b56b3 100644
---- a/pkgs/by-name/li/libkrun/package.nix
-+++ b/pkgs/by-name/li/libkrun/package.nix
-@@ -21,20 +21,20 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libkrun";
--  version = "1.9.5";
-+  version = "1.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "libkrun";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-fVL49g71eyfYyeXI4B1qRNM90fBKjHeq0I4poz1pdME=";
-+    hash = "sha256-bseyOHgteLEUz93gL5G2zR0ssijMd86zmlvm02a7FSY=";
-   };
- 
-   outputs = [ "out" "dev" ];
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) src;
--    hash = "sha256-MW4/iB2NsCj0s9Q/h/PoCIIaDfZ/iqw+FGrsJmVR0lw=";
-+    hash = "sha256-OerD2SEJquv7bHEZw4jdxmrQn8SuIUJiYPu9E1u439o=";
-   };
- 
-   nativeBuildInputs = [
+1.4 requires strict redirect URIs, so this comment confuses me. kanidm won't even start if one or more clients are not enabled for strict.

@@ -1,27 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mastoca" <mastoca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 11 Nov 2024 16:49:31 +0000
-Message-ID: <355053.rc1836956252@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.patch.e9079eafd76a@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.patch.e9079eafd76a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Mon, 11 Nov 2024 16:51:31 +0000
+Message-ID: <354969.rc1836958634@nixpkgs.nixlore.dev>
+In-Reply-To: <354969.rc1836574635@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev> <354969.rc1836574635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1836956252
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#discussion_r1836958634
+X-GitHub-Login: mastoca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
-> @@ -1,4 +1,12 @@
-> [...]
-> +  fetchFromGitHub,
-> +  lib,
-> +  nodejs,
-> +  stdenv,
-> +  testers,
-> +  yarn,
-> +  berryVersion ? 4,
-> +}:
+> diff --git a/pkgs/by-name/ol/ollama/cuda-path.patch b/pkgs/by-name/ol/ollama/cuda-path.patch
+> @@ -0,0 +1,26 @@
+> +diff --git a/llama/Makefile b/llama/Makefile
 
-It'd be a bit nicer if the formatting change would come before the `yarn-berry` 3 commit. Also, the commit title should be: `yarn-berry3: init at 3.8.6`.
+instead of patching we could perhaps add to a linkFarm like rocmClang has? giving it a CUDA_PATH that it could append the 11 & 12 to... though tbh, I feel ollama/llama shouldn't be appending to a path in a make file.

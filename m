@@ -1,162 +1,32 @@
-From: "commiterate" <111539270+commiterate@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ec2-utils: wrap programs
-Date: Mon, 11 Nov 2024 19:51:43 +0000
-Message-ID: <355259.patch.d87f62c8170b@nixpkgs.nixlore.dev>
-In-Reply-To: <355259@nixpkgs.nixlore.dev>
-References: <355259@nixpkgs.nixlore.dev>
+Subject: Package request: gridplayer
+Date: Mon, 11 Nov 2024 19:51:57 +0000
+Message-ID: <355260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355259/commits/d87f62c8170b0124784981d4f096a9ab8f9d9cfc
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355260
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-ec2-utils/package.nix | 91 +++++++++++++-------
- 1 file changed, 59 insertions(+), 32 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/am/amazon-ec2-utils/package.nix b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-index 889a7f8280ba..348cc8245958 100644
---- a/pkgs/by-name/am/amazon-ec2-utils/package.nix
-+++ b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-@@ -1,12 +1,18 @@
- {
--  stdenv,
-   lib,
-   bash,
-+  coreutils,
-   curl,
-   fetchFromGitHub,
-   gawk,
-+  gnugrep,
-+  gnused,
-   installShellFiles,
-+  makeWrapper,
-+  nix-update-script,
-   python3,
-+  stdenv,
-+  util-linux,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -20,15 +26,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-plTBh2LAXkYVSxN0IZJQuPr7QxD7+OAqHl/Zl8JPCmg=";
-   };
- 
--  outputs = [
--    "out"
--    "man"
--  ];
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     installShellFiles
-+    makeWrapper
-   ];
- 
-   buildInputs = [
-@@ -36,51 +38,76 @@ stdenv.mkDerivation rec {
-     python3
-   ];
- 
--  postInstall = ''
--    install -Dm755 -t $out/bin/ ebsnvme-id
--    install -Dm755 -t $out/bin/ ec2-metadata
--    install -Dm755 -t $out/bin/ ec2nvme-nsid
--    install -Dm755 -t $out/bin/ ec2udev-vbd
-+  installPhase = ''
-+    mkdir $out
- 
--    install -Dm644 -t $out/lib/udev/rules.d/ 51-ec2-hvm-devices.rules
--    install -Dm644 -t $out/lib/udev/rules.d/ 51-ec2-xen-vbd-devices.rules
--    install -Dm644 -t $out/lib/udev/rules.d/ 53-ec2-read-ahead-kb.rules
--    install -Dm644 -t $out/lib/udev/rules.d/ 70-ec2-nvme-devices.rules
--    install -Dm644 -t $out/lib/udev/rules.d/ 60-cdrom_id.rules
-+    for file in {ebsnvme-id,ec2-metadata,ec2nvme-nsid,ec2udev-vbd}; do
-+      install -D -m 755 -t $out/bin "$file"
-+    done
- 
--    installManPage doc/*.8
--  '';
-+    wrapProgram $out/bin/ec2-metadata \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          curl
-+          util-linux
-+        ]
-+      }
-+
-+    wrapProgram $out/bin/ec2nvme-nsid \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+        ]
-+      }
-+
-+    wrapProgram $out/bin/ec2udev-vbd \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          coreutils
-+          gnugrep
-+          gnused
-+        ]
-+      }
-+
-+    for file in *.rules; do
-+      install -D -m 644 -t $out/lib/udev/rules.d "$file"
-+    done
- 
--  postFixup = ''
-     substituteInPlace $out/lib/udev/rules.d/{51-ec2-hvm-devices,70-ec2-nvme-devices}.rules \
--      --replace-fail '/usr/sbin' "$out/bin"
-+      --replace-fail /usr/sbin $out/bin
- 
-     substituteInPlace $out/lib/udev/rules.d/53-ec2-read-ahead-kb.rules \
--      --replace-fail '/bin/awk' '${gawk}/bin/awk'
-+      --replace-fail /bin/awk ${gawk}/bin/awk
- 
--    substituteInPlace "$out/bin/ec2-metadata" \
--      --replace-fail 'curl' '${curl}/bin/curl'
-+    installManPage doc/*.8
-   '';
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   doInstallCheck = true;
- 
--  # We cannot run
--  #     ec2-metadata --help
--  # because it actually checks EC2 metadata even if --help is given
--  # so it won't work in the test sandbox.
-+  # We can't run `ec2-metadata` since it calls IMDS even with `--help`.
-   installCheckPhase = ''
-     $out/bin/ebsnvme-id --help
-   '';
- 
--  meta = with lib; {
--    changelog = "https://github.com/amazonlinux/amazon-ec2-utils/releases/tag/v${version}";
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-     description = "Contains a set of utilities and settings for Linux deployments in EC2";
-     homepage = "https://github.com/amazonlinux/amazon-ec2-utils";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      anthonyroussel
-+      arianvp
-       ketzacoatl
-       thefloweringash
--      anthonyroussel
-     ];
-   };
- }
+Simple VLC-based media player that can play multiple videos at the same time. You can play as many videos as you like, the only limit is your hardware. It supports all video formats that VLC supports (which is all of them). You can save your playlist retaining information about the position, sound volume, loops, aspect ratio, etc.
+
+**Metadata**
+
+* homepage URL: https://github.com/vzhd1701/gridplayer
+* source URL: https://github.com/vzhd1701/gridplayer
+* license: GPL3
+* platforms: Windows, Linux, macOS
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355260

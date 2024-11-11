@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] terraform-providers.datadog: 3.50.0 -> 3.52.1
-Date: Mon, 11 Nov 2024 15:33:47 +0000
-Message-ID: <355224.patch.3beb501f4a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] oxipng: re-enable tests
+Date: Mon, 11 Nov 2024 15:33:48 +0000
+Message-ID: <355224.patch.ba542a018e44@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/3beb501f4a54ed0c3956e89b0758e3f06a7e32c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/ba542a018e441172ea3abc45b1bf2e8a4f66bfb2
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ox/oxipng/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 0a347e0492c4..2be5b6d828cf 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -317,13 +317,13 @@
-     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
-   },
-   "datadog": {
--    "hash": "sha256-naPINUxSZP12wLanGw1BUYiGkyi1uqliDieR97oD+yI=",
-+    "hash": "sha256-/RaKITbDBaTcF4xL+66gTBlEitbwj7z2NhJ60o+Cje0=",
-     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
-     "owner": "DataDog",
-     "repo": "terraform-provider-datadog",
--    "rev": "v3.50.0",
-+    "rev": "v3.52.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-LInse2bxYuGRGc28MOaMJJ6WAV0m2JF13mpvkSgyDCk="
-+    "vendorHash": "sha256-rbGBGmgOmv+PtkYlj89FXagDscrtVRl7J0ZP3n+lVdU="
-   },
-   "deno": {
-     "hash": "sha256-7IvJrhXMeAmf8e21QBdYNSJyVMEzLpat4Tm4zHWglW8=",
+diff --git a/pkgs/by-name/ox/oxipng/package.nix b/pkgs/by-name/ox/oxipng/package.nix
+index 572977337e4c..db8cb2cb3ef8 100644
+--- a/pkgs/by-name/ox/oxipng/package.nix
++++ b/pkgs/by-name/ox/oxipng/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchCrate,
++  fetchFromGitHub,
+   rustPlatform,
+ }:
+ 
+@@ -9,15 +9,16 @@ rustPlatform.buildRustPackage rec {
+   version = "9.1.3";
+   pname = "oxipng";
+ 
+-  src = fetchCrate {
+-    inherit version pname;
+-    hash = "sha256-kzN4YNsFqv/KUxpHao++oqc90Us6VllyFYkpdVUigD0=";
++  # do not use fetchCrate (only repository includes tests)
++  src = fetchFromGitHub {
++    owner = "shssoichiro";
++    repo = "oxipng";
++    tag = "v${version}";
++    hash = "sha256-8EOEcIw10hCyYi9SwDLDZ8J3ezLXa30RUY5I9ksfqTs=";
+   };
+ 
+   cargoHash = "sha256-4PCLtBJliK3uteL8EVKLBVR2YZW1gwQOiSLQok+rqug=";
+ 
+-  doCheck = !stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isDarwin;
+-
+   meta = {
+     homepage = "https://github.com/shssoichiro/oxipng";
+     description = "Multithreaded lossless PNG compression optimizer";

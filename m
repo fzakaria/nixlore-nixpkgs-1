@@ -1,156 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bindiff: init at 8-unstable-2024-11-11
-Date: Mon, 11 Nov 2024 16:43:16 +0000
-Message-ID: <355232.patch.4e485924299f@nixpkgs.nixlore.dev>
-In-Reply-To: <355232@nixpkgs.nixlore.dev>
-References: <355232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] p11-kit: fix check flag conditionalization
+Date: Mon, 11 Nov 2024 16:46:23 +0000
+Message-ID: <355233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355232/commits/4e485924299fc0c1249df1094660c069fc093179
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355233
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../allow-compilation-without-ida.patch       | 13 +++
- pkgs/by-name/bi/bindiff/package.nix           | 96 +++++++++++++++++++
- pkgs/by-name/id/ida-sdk_8/package.nix         |  2 +-
- 3 files changed, 110 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/bi/bindiff/allow-compilation-without-ida.patch
- create mode 100644 pkgs/by-name/bi/bindiff/package.nix
+Fixes: 34f5abab7a2e7b02d4ca67bf4ea1b0979f061dcf
 
-diff --git a/pkgs/by-name/bi/bindiff/allow-compilation-without-ida.patch b/pkgs/by-name/bi/bindiff/allow-compilation-without-ida.patch
-new file mode 100644
-index 000000000000..3c47f700dba4
---- /dev/null
-+++ b/pkgs/by-name/bi/bindiff/allow-compilation-without-ida.patch
-@@ -0,0 +1,13 @@
-+diff --git a/cmake/BinDiffDeps.cmake b/cmake/BinDiffDeps.cmake
-+index 057b978..3db6749 100644
-+--- a/cmake/BinDiffDeps.cmake
-++++ b/cmake/BinDiffDeps.cmake
-+@@ -29,6 +29,8 @@ if(NOT sqlite_POPULATED)
-+ endif()
-+ 
-+ # Setup IDA SDK. Uses FindIdaSdk.cmake from BinExport
-++if(BINEXPORT_ENABLE_IDAPRO)
-+ find_package(IdaSdk)
-++endif()
-+ 
-+ find_package(Protobuf 3.14 REQUIRED) # Make protobuf_generate_cpp available
-diff --git a/pkgs/by-name/bi/bindiff/package.nix b/pkgs/by-name/bi/bindiff/package.nix
-new file mode 100644
-index 000000000000..4f4bb97a131b
---- /dev/null
-+++ b/pkgs/by-name/bi/bindiff/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchzip,
-+
-+  cmake,
-+  ninja,
-+  git,
-+
-+  binexport,
-+  boost183,
-+
-+  nix-update-script,
-+
-+  enableIDA ? false,
-+}:
-+let
-+  binexport' = binexport.override { inherit enableIDA; };
-+
-+  # needs a fixed version:
-+  # https://github.com/google/bindiff/blob/c8972f08a3438049f2f5e81439a70ee56f95c549/cmake/BinDiffDeps.cmake#L16-L19
-+  sqlite = fetchzip {
-+    url = "https://sqlite.org/2024/sqlite-amalgamation-3450100.zip";
-+    hash = "sha256-bJoMjirsBjm2Qk9KPiy3yV3+8b/POlYe76/FQbciHro=";
-+  };
-+
-+  inherit (stdenv.hostPlatform.extensions) sharedLibrary;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bindiff";
-+  version = "8-unstable-2024-11-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "bindiff";
-+    rev = "c8972f08a3438049f2f5e81439a70ee56f95c549";
-+    hash = "sha256-5EVlrQqtzPPrjmoCJ/SlvSo2bRklvwveslPfeq8CN6A=";
-+  };
-+
-+  patches = [ ./allow-compilation-without-ida.patch ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    git
-+  ];
-+
-+  buildInputs = [
-+    boost183
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "BINDIFF_BINEXPORT_DIR" "${binexport'.src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SQLITE" "${sqlite}")
-+  ] ++ binexport'.cmakeFlags;
-+
-+  postInstall =
-+    ''
-+      mkdir -p $out/bin
-+    ''
-+    + lib.optionalString enableIDA ''
-+      mkdir -p $out/lib
-+      mv $out/bindiff-prefix/bindiff*_ida*${sharedLibrary} $out/lib
-+    ''
-+    + ''
-+      mv $out/bindiff-prefix/bindiff* $out/bin
-+    ''
-+    + ''
-+      rmdir $out/bindiff-prefix
-+    '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Quickly find differences and similarities in disassembled code";
-+    longDescription = ''
-+      BinDiff doesn't compile the IDA plugin by default as it requires a copy
-+      of the proprietary IDA SDK.
-+
-+      If you use IDA, you can override this package with `enableIDA` set to true:
-+      ```nix
-+        bindiff.override { enableIDA = true; }
-+      ```
-+      Note that this would render the entire package unfree and non-redistributable
-+      due to the closed-source, proprietary nature of IDA and its SDK.
-+    '';
-+    homepage = "https://zynamics.com/bindiff.html";
-+    license = with lib.licenses; [ asl20 ];
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-+    maintainers = with lib.maintainers; [
-+      pluiedev
-+      BonusPlay
-+    ];
-+  };
-+})
-diff --git a/pkgs/by-name/id/ida-sdk_8/package.nix b/pkgs/by-name/id/ida-sdk_8/package.nix
-index 9743b3c2933c..a9d2af730911 100644
---- a/pkgs/by-name/id/ida-sdk_8/package.nix
-+++ b/pkgs/by-name/id/ida-sdk_8/package.nix
-@@ -55,7 +55,7 @@ stdenvNoCC.mkDerivation (
-       description = "SDK for the IDA decompiler and disassembler";
-       homepage = "https://hex-rays.com";
-       license = with lib.licenses; [ unfree ];
--      platforms = with lib.platforms; linux ++ darwin ++ windows;
-+      platforms = with lib.platforms; lib.intersectLists x86 (unix ++ windows);
-       maintainers = with lib.maintainers; [ pluiedev ];
-     };
-   }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355233
+base-commit: 1ca0de51fab459c97f18ead24c4db5b3005a1f43

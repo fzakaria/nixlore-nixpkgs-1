@@ -1,55 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.garminconnect: 0.2.19 -> 0.2.20
-Date: Mon, 11 Nov 2024 12:58:18 +0000
-Message-ID: <355082.c2468121032@nixpkgs.nixlore.dev>
-In-Reply-To: <355082@nixpkgs.nixlore.dev>
-References: <355082@nixpkgs.nixlore.dev>
+Subject: Re: Cannot sign in to proton-pass application
+Date: Mon, 11 Nov 2024 13:01:08 +0000
+Message-ID: <355095.c2468126648@nixpkgs.nixlore.dev>
+In-Reply-To: <355095@nixpkgs.nixlore.dev>
+References: <355095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355082#issuecomment-2468121032
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355095#issuecomment-2468126648
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi @LinuxMason, I'm not actually a maintainer of the package, see https://github.com/NixOS/nixpkgs/blob/56824b3e3511e3f5b1524c54034cc6c6e7a45d93/pkgs/by-name/pr/proton-pass/package.nix#L57-L61
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@luftmensch-luftmensch, @massimogengarelli, @sebtm, I [made a simple PR to update to the latest version](https://github.com/NixOS/nixpkgs/pull/355197) but the updated version in my `result` folder gives the same ["Your session could not be resumed."](https://github.com/ProtonMail/WebClients/blob/049428c497b2997241bad266d22f6354b3cea790/packages/pass/lib/auth/service.ts#L218) error message.
 
-Command: `nixpkgs-review pr 355082`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-custom-components.garmin_connect
-- python311Packages.garminconnect
-- python312Packages.garminconnect
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-custom-components.garmin_connect
-- python311Packages.garminconnect
-- python312Packages.garminconnect
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-custom-components.garmin_connect
-- python311Packages.garminconnect
-- python312Packages.garminconnect
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- home-assistant-custom-components.garmin_connect
-- python311Packages.garminconnect
-- python312Packages.garminconnect
+Anyway, I don't use the desktop app, I just use the browser extension.

@@ -1,17 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "plebhash" <plebhash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geekbench-ai: init at 1.1.0
-Date: Sun, 10 Nov 2024 19:57:28 +0000
-Message-ID: <343152.c2466877234@nixpkgs.nixlore.dev>
-In-Reply-To: <343152@nixpkgs.nixlore.dev>
-References: <343152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liana: 6.0 -> 8.0
+Date: Mon, 11 Nov 2024 14:55:07 +0000
+Message-ID: <343429.r2427506733@nixpkgs.nixlore.dev>
+In-Reply-To: <343429@nixpkgs.nixlore.dev>
+References: <343429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343152#issuecomment-2466877234
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343429#pullrequestreview-2427506733
+X-GitHub-Login: plebhash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested this out on two systems (AMD / Nvidia GPUs), it only ran tensorflow lite CPU benchmarks.
+Approved.
 
-Not sure if that's expected?
+tACK
+
+Reviewed-by: plebhash <plebhash@users.noreply.github.com>

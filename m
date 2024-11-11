@@ -1,15 +1,17 @@
-From: "mathstlouis" <mathstlouis@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: versionCheckHook messed up with colored ascii art?
-Date: Mon, 11 Nov 2024 13:51:59 +0000
-Message-ID: <355114.closed.1731333119@nixpkgs.nixlore.dev>
-In-Reply-To: <355114@nixpkgs.nixlore.dev>
-References: <355114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gtts: 2.5.3 -> 2.5.4
+Date: Mon, 11 Nov 2024 13:52:39 +0000
+Message-ID: <355160.r2427349019@nixpkgs.nixlore.dev>
+In-Reply-To: <355160@nixpkgs.nixlore.dev>
+References: <355160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355114
-X-GitHub-Login: mathstlouis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355160#pullrequestreview-2427349019
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

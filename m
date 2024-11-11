@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: set pname
-Date: Mon, 11 Nov 2024 20:48:46 +0000
-Message-ID: <354740.rc1837178880@nixpkgs.nixlore.dev>
-In-Reply-To: <354740.rc1835522149@nixpkgs.nixlore.dev>
-References: <354740@nixpkgs.nixlore.dev> <354740.rc1835522149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm: 4.18.1 -> 4.20.0
+Date: Mon, 11 Nov 2024 21:12:31 +0000
+Message-ID: <354695.c2469028682@nixpkgs.nixlore.dev>
+In-Reply-To: <354695@nixpkgs.nixlore.dev>
+References: <354695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354740#discussion_r1837178880
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354695#issuecomment-2469028682
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
-> @@ -88,7 +88,7 @@ let
->          "vsix"
->        ])
->        // {
-> -        name = "${mktplcRef.publisher}-${mktplcRef.name}-${mktplcRef.version}";
-> +        name = "${mktplcRef.publisher}-${mktplcRef.name}";
-
-Sure why not!
+I missed the sync from master to staging by a couple hours, I will rebase tomorrow

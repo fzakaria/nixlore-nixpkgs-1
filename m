@@ -1,15 +1,17 @@
 From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Bug: ventoy - `ventoy-gui` doesn't run
-Date: Mon, 11 Nov 2024 12:29:06 +0000
-Message-ID: <332703.reopened.1731328146@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 12:58:45 +0000
+Message-ID: <332703.c2468121929@nixpkgs.nixlore.dev>
 In-Reply-To: <332703@nixpkgs.nixlore.dev>
 References: <332703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332703#issuecomment-2468121929
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> Does this mean that we always need to set both variables?
+
+You are correct. My mistake. Currently both variables need to be set otherwise it errors. I've put in a PR which would change this so only `defaultGuiType` needs to be set by the user. IMHO this simplifies the user experience without any untoward downsides that I can see.

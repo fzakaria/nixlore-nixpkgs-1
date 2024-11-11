@@ -1,35 +1,26 @@
-From: "kwaa" <kwaa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergiraf: init at 0.2.0
-Date: Mon, 11 Nov 2024 08:44:10 +0000
-Message-ID: <354870.rc1836144953@nixpkgs.nixlore.dev>
-In-Reply-To: <354870.patch.bb04b708e44a@nixpkgs.nixlore.dev>
-References: <354870@nixpkgs.nixlore.dev> <354870.patch.bb04b708e44a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
+Date: Mon, 11 Nov 2024 08:45:22 +0000
+Message-ID: <355010.rc1836146322@nixpkgs.nixlore.dev>
+In-Reply-To: <355010.rc1836142739@nixpkgs.nixlore.dev>
+References: <355010@nixpkgs.nixlore.dev> <355010.rc1836142739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354870#discussion_r1836144953
-X-GitHub-Login: kwaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1836146322
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mergiraf/package.nix b/pkgs/by-name/me/mergiraf/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "mergiraf";
-> +  version = "0.2.0";
-> +
-> +  src = fetchzip {
-> +    url = "https://codeberg.org/mergiraf/mergiraf/archive/v${version}.tar.gz";
+> diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+> @@ -26,6 +26,15 @@ let
+>      INSERT INTO sth (id) VALUES (1);
+>      CREATE TABLE xmltest ( doc xml );
+>      INSERT INTO xmltest (doc) VALUES ('<test>ok</test>'); -- check if libxml2 enabled
+> +    -- check if hardening gets relaxed
+> +    CREATE EXTENSION plv8;
+> +    DO $$
+> +      let xs = [];
+> +      for (let i = 0, n = 4000000000; i < n; i++) {
 
-```suggestion
-  src = fetchFromGitea {
-    domain = "codeberg.org";
-    owner = "mergiraf";
-    repo = "mergiraf";
-    rev = "refs/tags/v${version}";
-```
-
-I think using `fetchFromGitea` would be better.
+Also maybe add a comment that this is trying to trigger V8 JIT, to trip up `MemoryDenyWriteExecute`, since we have no guarantee JIT will actually be used.

@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libcxx: Include libc sources in input
-Date: Mon, 11 Nov 2024 04:18:27 +0000
-Message-ID: <354470.r2426081217@nixpkgs.nixlore.dev>
-In-Reply-To: <354470@nixpkgs.nixlore.dev>
-References: <354470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
+Date: Mon, 11 Nov 2024 06:44:16 +0000
+Message-ID: <354396.c2467361497@nixpkgs.nixlore.dev>
+In-Reply-To: <354396@nixpkgs.nixlore.dev>
+References: <354396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354470#pullrequestreview-2426081217
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#issuecomment-2467361497
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+@ofborg build livepeer ffmpeg-livepeer

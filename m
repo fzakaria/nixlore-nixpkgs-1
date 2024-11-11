@@ -1,17 +1,19 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "dkabot" <dkabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot sign in to proton-pass application
-Date: Mon, 11 Nov 2024 17:01:41 +0000
-Message-ID: <355095.c2468643861@nixpkgs.nixlore.dev>
-In-Reply-To: <355095@nixpkgs.nixlore.dev>
-References: <355095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.arcmenu: 55 -> 63
+Date: Mon, 11 Nov 2024 17:21:59 +0000
+Message-ID: <355126.r2427813293@nixpkgs.nixlore.dev>
+In-Reply-To: <355126@nixpkgs.nixlore.dev>
+References: <355126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355095#issuecomment-2468643861
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355126#pullrequestreview-2427813293
+X-GitHub-Login: dkabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Contributor
+Approved.
 
-If this indeed is the root cause, why is the `overrideAttrs` of the latest version from Proton's website still resulting in the same issue?
+I have no systems to confirm function on, but I see no basic reason this change is wrong.
+
+Reviewed-by: dkabot <dkabot@users.noreply.github.com>

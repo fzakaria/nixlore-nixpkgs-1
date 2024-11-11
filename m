@@ -1,18 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [release-24.05] vaultwarden: 1.32.1 -> 1.32.4
-Date: Mon, 11 Nov 2024 18:13:30 +0000
-Message-ID: <355240.c2468769053@nixpkgs.nixlore.dev>
-In-Reply-To: <355240@nixpkgs.nixlore.dev>
-References: <355240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: allow origin url ending without slash
+Date: Mon, 11 Nov 2024 18:22:28 +0000
+Message-ID: <355216.rc1837050181@nixpkgs.nixlore.dev>
+In-Reply-To: <355216.rc1837001628@nixpkgs.nixlore.dev>
+References: <355216@nixpkgs.nixlore.dev> <355216.rc1837001628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355240#issuecomment-2468769053
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355216#discussion_r1837050181
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will make a mental note not to merge updates to Vaultwarden anymore without explicit maintainer approval.
+> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+> @@ -502,13 +502,13 @@ in
+>                };
+>  
+>                originUrl = mkOption {
+> -                description = "The origin URL of the service. OAuth2 redirects will only be allowed to sites under this origin. Must end with a slash.";
+> +                description = "The redirect URL of the service. By default this needs to exactly match the OAuth2 redirect target. When disabling strict-redirect-uri kanidm will only match by origin.";
 
-It's okay to do so, if you give maintainers at least some time to respond.
-And please don't limit this to Vaultwarden. It should be applied to all packages.
+Any reason why the option is called `originUrl`, while the description says redirect url?

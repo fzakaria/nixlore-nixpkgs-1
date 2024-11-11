@@ -1,27 +1,30 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Wed, 06 Nov 2024 22:19:37 +0000
-Message-ID: <338264.rc1831779703@nixpkgs.nixlore.dev>
-In-Reply-To: <338264.rc1817913283@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev> <338264.rc1817913283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xklb: init at 3.0.024
+Date: Mon, 11 Nov 2024 12:13:56 +0000
+Message-ID: <338506.rc1836578713@nixpkgs.nixlore.dev>
+In-Reply-To: <338506@nixpkgs.nixlore.dev>
+References: <338506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#discussion_r1831779703
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338506#discussion_r1836578713
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-> @@ -117,8 +101,161 @@ let
+> diff --git a/pkgs/by-name/li/library/package.nix b/pkgs/by-name/li/library/package.nix
+> @@ -0,0 +1,93 @@
 > [...]
+> +  prePatch = ''
+> +    # doesn't exists in source distribution
+> +    sed -i "/^license.=\|^readme.=/d" pyproject.toml
+> +  '';
 > +
-> +  # A FOD that vendors the Bazel dependencies using Bazel's new vendor mode.
-> +  # See https://bazel.build/versions/7.3.0/external/vendor for details.
-> +  # Note that it may be possible to vendor less than the full set of deps in
-> +  # the future, as this is approximately 16GB.
-> +  bazelDeps =
-> +    let
-> +      bazelForDeps = if stdenv.hostPlatform.isDarwin then bazelBootstrap else bazelFhs;
+> +  build-system = [ python3.pkgs.hatchling ];
+> +
+> +  dependencies = with python3.pkgs; [
 
-I didn't try to run it on ofborg or hydra so maybe less time risk in merging current version and look into simplifying later
+```suggestion
+  dependencies = with python3Packages; [
+```
+I think python3Packages is preferred.

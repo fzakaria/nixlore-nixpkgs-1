@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaak: init at 2024.12.1
-Date: Mon, 11 Nov 2024 15:44:18 +0000
-Message-ID: <341253.r2427610090@nixpkgs.nixlore.dev>
-In-Reply-To: <341253@nixpkgs.nixlore.dev>
-References: <341253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.mkOptions: allow arbitrary option metadata
+Date: Mon, 11 Nov 2024 15:59:23 +0000
+Message-ID: <341199.c2468511044@nixpkgs.nixlore.dev>
+In-Reply-To: <341199@nixpkgs.nixlore.dev>
+References: <341199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341253#pullrequestreview-2427610090
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199#issuecomment-2468511044
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@roberth I thought maybe it makes sense to allow global variables to evalModules.
+
+
+Something like this schematically: 
+
+```
+    # Public API
+    evalModules = { modules = []; }:
+        # calls the private API
+        evalModulesPrivate = { ...  globals = ...; }:
+        
+        ...
+        
+        evalResult = evalModulesPrivate {inherit globals; };
+   in evalResult;  
+```

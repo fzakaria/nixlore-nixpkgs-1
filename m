@@ -1,49 +1,69 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment?= <clement2104.boillot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.tidalapi: 0.7.6 -> 0.8.1; python3Packages.isodate: 0.6.1 -> 0.7.2
-Date: Mon, 11 Nov 2024 17:53:19 +0000
-Message-ID: <355241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.isodate: 0.6.1 -> 0.7.2
+Date: Mon, 11 Nov 2024 17:53:20 +0000
+Message-ID: <355241.patch.0118778d2ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <355241@nixpkgs.nixlore.dev>
+References: <355241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355241/commits/0118778d2ec28559a4af22e17df261ea566f7f87
 X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated `tidalapi` to last release
-- Update outdated dependency `isodate` to `v0.7.2`
-- Add myself as maintainer for `isodate` as nobody was
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/isodate/default.nix        | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355241
-base-commit: 0f1c50858f16ba4e9743abd607cba7c66e87510a
+diff --git a/pkgs/development/python-modules/isodate/default.nix b/pkgs/development/python-modules/isodate/default.nix
+index e48cdcc0e861..f0e616ea30d7 100644
+--- a/pkgs/development/python-modules/isodate/default.nix
++++ b/pkgs/development/python-modules/isodate/default.nix
+@@ -2,32 +2,32 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  unittestCheckHook,
+-  six,
++  pytestCheckHook,
++  setuptools,
++  setuptools-scm,
+ }:
+-
+ buildPythonPackage rec {
+   pname = "isodate";
+-  version = "0.6.1";
+-  format = "setuptools";
++  version = "0.7.2";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "SMWIHefosKDWSMsCTIBi3ITnuEDtgehkx2FP08Envek=";
++    hash = "sha256-TNGqD0PKdvSmxsApKoX0CzXsLkPjFbWfBubTIXGpU+Y=";
+   };
+ 
+-  propagatedBuildInputs = [ six ];
++  buildInputs = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  nativeCheckInputs = [ unittestCheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  unittestFlagsArray = [
+-    "-s"
+-    "src/isodate/tests"
+-  ];
++  pythonImportsCheck = [ "isodate" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "ISO 8601 date/time parser";
+     homepage = "http://cheeseshop.python.org/pypi/isodate";
+-    license = licenses.bsd0;
++    license = lib.licenses.bsd0;
+   };
+ }

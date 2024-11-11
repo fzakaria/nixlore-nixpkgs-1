@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] discordo: 0-unstable-2025-01-12 -> 0-unstable-2025-01-27
-Date: Mon, 11 Nov 2024 15:34:45 +0000
-Message-ID: <355224.patch.d671f0ef4242@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] terraform-providers.spotinst: 1.207.0 -> 1.208.0
+Date: Mon, 11 Nov 2024 15:34:46 +0000
+Message-ID: <355224.patch.314320ac638a@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/d671f0ef4242429b26c8923515e1a1a2cc98db7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/314320ac638a2db0f86110fa2b7855c50e04c2b5
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/discordo/default.nix | 6 +++---
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/discordo/default.nix b/pkgs/applications/networking/discordo/default.nix
-index 06f42fbe1dad..6a2eeac25958 100644
---- a/pkgs/applications/networking/discordo/default.nix
-+++ b/pkgs/applications/networking/discordo/default.nix
-@@ -3,13 +3,13 @@
- 
- buildGoModule rec {
-   pname = "discordo";
--  version = "0-unstable-2025-01-12";
-+  version = "0-unstable-2025-01-27";
- 
-   src = fetchFromGitHub {
-     owner = "ayn2op";
-     repo = pname;
--    rev = "2f071695146188c65b51f7030a89addfa845469a";
--    hash = "sha256-k2wwFx0Wi60xpdiS7qGoHdS6TfXFlI6yDeXXfOp1ivc=";
-+    rev = "1783361d5fb839e54f4562a9c42eb478d9cc8f57";
-+    hash = "sha256-AU7gT+q1vF4WWn5o2OCiAjHjub0ig1O7/CjFnuQaN6I=";
-   };
- 
-   vendorHash = "sha256-FsZRh4k9ucmAruJa1MZ4kVVryrEuHy9StgXHvgBiWSg=";
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 364ac42cbf90..28911e7548fc 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1192,13 +1192,13 @@
+     "vendorHash": "sha256-c3R/7k7y7XS2Qli00nSj7gh/3Mj88PY4WybBTq/+pPs="
+   },
+   "spotinst": {
+-    "hash": "sha256-ovrWtOJe5AVF1oneb+9It4MMkT8uL3bBdiXJNjahYRY=",
++    "hash": "sha256-zP71u5xaWcb+LBKGU3yFAQcZnK6MlO5WRQwc8Fz9ZJY=",
+     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
+     "owner": "spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.207.0",
++    "rev": "v1.208.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-mVZbO2AH+mQeOj3I1FH2poQnQNGJUzxQNGmIv8nOqNw="
++    "vendorHash": "sha256-HNKdEwG+7IJ2YpX97qkvXZbsoJWx+u+rZXRoZzvB1XA="
+   },
+   "ssh": {
+     "hash": "sha256-1UN5QJyjCuxs2vQYlSuz2jsu/HgGTxOoWWRcv4qcwow=",

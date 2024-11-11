@@ -1,12 +1,12 @@
 From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpm-sequoia: init at 1.7.0
-Date: Mon, 11 Nov 2024 17:49:29 +0000
-Message-ID: <354645.rc1837018298@nixpkgs.nixlore.dev>
-In-Reply-To: <354645.rc1836727763@nixpkgs.nixlore.dev>
-References: <354645@nixpkgs.nixlore.dev> <354645.rc1836727763@nixpkgs.nixlore.dev>
+Date: Mon, 11 Nov 2024 17:51:53 +0000
+Message-ID: <354645.rc1837020652@nixpkgs.nixlore.dev>
+In-Reply-To: <354645.rc1836729289@nixpkgs.nixlore.dev>
+References: <354645@nixpkgs.nixlore.dev> <354645.rc1836729289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354645#discussion_r1837018298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354645#discussion_r1837020652
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,32 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/rp/rpm-sequoia/package.nix b/pkgs/by-name/rp/rpm-sequoia/package.nix
 > @@ -0,0 +1,87 @@
 > [...]
-> +      # Dependents will rely on the versioned symlinks
-> +      ''
-> +        install -d $out/lib
-> +        find target/release/ \
-> +          -maxdepth 1 \
-> +          -type l -name 'librpm_sequoia.*' \
-> +          -exec cp --no-dereference {} $out/lib/ \;
-> +      '';
+> +        # fixup pkgsLLVM.rpm-sequoia
+> +        (runCommand "objdump" { } ''
+> +          mkdir -p $out/bin
+> +          ln -s ${stdenv.cc.bintools}/bin/${stdenv.cc.bintools.targetPrefix}objdump $out/bin/objdump
+> +        '')
+> +      ];
+> +
+> +  propagatedBuildInputs = [ nettle ];
 
-https://src.fedoraproject.org/rpms/rust-rpm-sequoia/blob/f41/f/rust-rpm-sequoia.spec#_81
+I think so. 
 
-This is done manually there too.
+the `.pc` looks like:
+```
+cat result-dev/lib/pkgconfig/rpm-sequoia.pc
+prefix=/nix/store/195zhqd45snw3hyjbibmyw72f8d3c7aj-rpm-sequoia-1.7.0
+libdir=${prefix}/lib
+
+Name: rpm-sequoia
+Description: An implementation of the RPM PGP interface using Sequoia.
+URL: https://sequoia-pgp.org/
+Version: 1.7.0
+Requires.private: nettle
+Cflags:
+Libs: -L${libdir} -lrpm_sequoia
+```
+
+The consumer (`rpm`) complains about not finding nettle otherwise.
+
+I could also just making this whole thing wrong haha.

@@ -1,19 +1,42 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "chn" <chn@chn.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: add Silvermont support, remove incorrect AES support
-Date: Mon, 11 Nov 2024 04:29:52 +0000
-Message-ID: <355127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: add Silvermont support, remove incorrect AES support
+Date: Mon, 11 Nov 2024 04:29:53 +0000
+Message-ID: <355127.patch.d954930a4fc4@nixpkgs.nixlore.dev>
+In-Reply-To: <355127@nixpkgs.nixlore.dev>
+References: <355127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355127/commits/d954930a4fc417aedf0201f32bd7df2a70eea525
 X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Silvermont support.
-
-According to [gcc manual](https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html), Nehalem, Westmere, Sandybridge, Ivybridge, Haswell and Broadwell have no AES support, so I remove it.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/355127
-base-commit: e635cf8d9fb548dd4190988696621180a3114601
+ lib/systems/architectures.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
+index df8ff438b17b..a31b25772f29 100644
+--- a/lib/systems/architectures.nix
++++ b/lib/systems/architectures.nix
+@@ -11,12 +11,13 @@ rec {
+     x86-64-v3      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
+     x86-64-v4      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2" "avx512" "fma"        ];
+     # x86_64 Intel
+-    nehalem        = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes"                                    ];
+-    westmere       = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes"                                    ];
+-    sandybridge    = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
+-    ivybridge      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx"                              ];
+-    haswell        = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
+-    broadwell      = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
++    nehalem        = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    westmere       = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    silvermont     = [ "sse3" "ssse3" "sse4_1" "sse4_2"                                                  ];
++    sandybridge    = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx"                              ];
++    ivybridge      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx"                              ];
++    haswell        = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
++    broadwell      = [ "sse3" "ssse3" "sse4_1" "sse4_2"               "avx" "avx2"          "fma"        ];
+     skylake        = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2"          "fma"        ];
+     skylake-avx512 = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];
+     cannonlake     = [ "sse3" "ssse3" "sse4_1" "sse4_2"         "aes" "avx" "avx2" "avx512" "fma"        ];

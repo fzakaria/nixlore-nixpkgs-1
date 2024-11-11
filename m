@@ -1,55 +1,68 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gdal: 3.9.3 -> 3.10.0
-Date: Mon, 11 Nov 2024 15:16:27 +0000
-Message-ID: <355220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gdal: 3.9.3 -> 3.10.0
+Date: Mon, 11 Nov 2024 15:16:28 +0000
+Message-ID: <355220.patch.cd5b40ab2b03@nixpkgs.nixlore.dev>
+In-Reply-To: <355220@nixpkgs.nixlore.dev>
+References: <355220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220/commits/cd5b40ab2b03b97a5d7e40a10fc411f83192f643
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Follow up to https://github.com/NixOS/nixpkgs/pull/354783
-
-https://github.com/OSGeo/gdal/releases/tag/v3.10.0
-I see some new optional dependencies reported:
-
-    New optional dependencies
-    [libavif](https://github.com/AOMediaCodec/libavif) for AVIF driver
-    [libopendrive](https://github.com/DLR-TS/libOpenDRIVE) for XODR driver
-
-Added libavif optional dependency, but don't see libopendrive packaged.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gdal/default.nix | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355220
-base-commit: 1cd3957e37f26aceebc398bb7839a25748184405
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index b33641a3442a..a38ddad30e1c 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   callPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+ 
+   useMinimalFeatures ? false,
+   useArmadillo ? (!useMinimalFeatures),
+@@ -82,27 +81,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
+-  version = "3.9.3";
++  version = "3.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OSGeo";
+     repo = "gdal";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-8LY63s5vOVK0V37jQ60qFsaW/2D/13Xuy9/2OPLyTso=";
++    hash = "sha256-pb2xKTmJB7U1jIG80ENmZrR7vFw6YDoees43u/JhU3Y=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/OSGeo/gdal/commit/40c3212fe4ba93e5176df4cd8ae5e29e06bb6027.patch";
+-      sha256 = "sha256-D55iT6E/YdpSyfN7KUDTh1gdmIDLHXW4VC5d6D9B7ls=";
+-    })
+-    (fetchpatch {
+-      name = "arrow-18.patch";
+-      url = "https://github.com/OSGeo/gdal/commit/9a8c5c031404bbc81445291bad128bc13766cafa.patch";
+-      sha256 = "sha256-tF46DmF7ZReqY8ACTTPXohWLsRn8lVxhKF1s+r254KM=";
+-    })
+-  ];
+-
+   nativeBuildInputs =
+     [
+       bison
+@@ -301,7 +288,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # flaky on macos
+       "test_rda_download_queue"
+-      "test_ogr_gpkg_arrow_stream_huge_array"
+     ]
+     ++ lib.optionals (lib.versionOlder proj.version "8") [
+       "test_ogr_parquet_write_crs_without_id_in_datum_ensemble_members"

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mqtt2prometheus: init at 0.1.7, nixos/mqtt2prometheus: init
-Date: Sat, 09 Nov 2024 14:03:05 +0000
-Message-ID: <284258.c2466229710@nixpkgs.nixlore.dev>
-In-Reply-To: <284258@nixpkgs.nixlore.dev>
-References: <284258@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Medical 3D Slicer
+Date: Mon, 11 Nov 2024 02:46:48 +0000
+Message-ID: <284537.c2467126211@nixpkgs.nixlore.dev>
+In-Reply-To: <284537@nixpkgs.nixlore.dev>
+References: <284537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284258#issuecomment-2466229710
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284537#issuecomment-2467126211
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2096
+Hi, I made a pull request here for this package: https://github.com/NixOS/nixpkgs/pull/355116

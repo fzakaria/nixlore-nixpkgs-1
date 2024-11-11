@@ -1,45 +1,92 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python312Packages.stable-baselines3: 2.4.1-unstable-2025-01-07 -> 2.5.0
-Date: Mon, 11 Nov 2024 15:34:39 +0000
-Message-ID: <355224.patch.3a988939227f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] alist: add updateScript
+Date: Mon, 11 Nov 2024 15:34:40 +0000
+Message-ID: <355224.patch.67015516a998@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/3a988939227fe1b3c7510d18a547c42e86019c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/67015516a99843b1c56d933a21ef5af1471217bf
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DLR-RM/stable-baselines3/compare/b7c64a1aa4dd2fd3efed96e7a9ddb4d1f5c96112...v2.5.0
-
-Changelog: https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.5.0
 ---
- .../python-modules/stable-baselines3/default.nix          | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/al/alist/package.nix |  5 ++++
+ pkgs/by-name/al/alist/update.nix  | 43 +++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/al/alist/update.nix
 
-diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
-index a9d784707886..0cca87dd9857 100644
---- a/pkgs/development/python-modules/stable-baselines3/default.nix
-+++ b/pkgs/development/python-modules/stable-baselines3/default.nix
-@@ -22,16 +22,14 @@
+diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+index e2ba073fa636..997aa5522795 100644
+--- a/pkgs/by-name/al/alist/package.nix
++++ b/pkgs/by-name/al/alist/package.nix
+@@ -7,6 +7,7 @@
+   stdenv,
+   installShellFiles,
+   versionCheckHook,
++  callPackage,
  }:
- buildPythonPackage rec {
-   pname = "stable-baselines3";
--  # TODO: To this date, the latest release (2.4.1) is not compatible with numpy 2 and does not build
--  # successfully on nixpkgs
--  version = "2.4.1-unstable-2025-01-07";
-+  version = "2.5.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "alist";
+@@ -88,6 +89,10 @@ buildGoModule rec {
+     versionCheckHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "DLR-RM";
-     repo = "stable-baselines3";
--    rev = "b7c64a1aa4dd2fd3efed96e7a9ddb4d1f5c96112";
--    hash = "sha256-oyTOBRZsKkhhGKwwBN9HCV0t8+MkJYpWsTRdS+upMeI=";
-+    tag = "v${version}";
-+    hash = "sha256-4KOF/3/PxHHSo95zaqtPy5+h53VcUsMhSx85tGvXV2o=";
-   };
- 
-   build-system = [ setuptools ];
++  passthru = {
++    updateScript = lib.getExe (callPackage ./update.nix { });
++  };
++
+   meta = {
+     description = "File list/WebDAV program that supports multiple storages";
+     homepage = "https://github.com/alist-org/alist";
+diff --git a/pkgs/by-name/al/alist/update.nix b/pkgs/by-name/al/alist/update.nix
+new file mode 100644
+index 000000000000..e32f0c3e6c8d
+--- /dev/null
++++ b/pkgs/by-name/al/alist/update.nix
+@@ -0,0 +1,43 @@
++{
++  writeShellApplication,
++  nix,
++  nix-update,
++  curl,
++  jq,
++  common-updater-scripts,
++}:
++
++writeShellApplication {
++  name = "update-alist";
++  runtimeInputs = [
++    curl
++    jq
++    nix
++    common-updater-scripts
++    nix-update
++  ];
++
++  text = ''
++    # get old info
++    oldVersion=$(nix-instantiate --eval --strict -A "alist.version" | jq -e -r)
++
++    get_latest_release() {
++        local repo=$1
++        curl --fail ''${GITHUB_TOKEN:+ -H "Authorization: bearer $GITHUB_TOKEN"} \
++             -s "https://api.github.com/repos/AlistGo/$repo/releases/latest" | jq -r ".tag_name"
++    }
++
++    version=$(get_latest_release "alist")
++    version="''${version#v}"
++    webVersion=$(get_latest_release "alist-web")
++
++    if [[ "$oldVersion" == "$version" ]]; then
++        echo "Already up to date!"
++        exit 0
++    fi
++
++    update-source-version alist "$webVersion" --source-key=web --version-key=webVersion
++
++    nix-update alist --version="$version"
++  '';
++}

@@ -1,30 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "plebhash" <plebhash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typos: add passthru.tests.version and updateScript
-Date: Mon, 11 Nov 2024 14:33:22 +0000
-Message-ID: <354982.rc1836764887@nixpkgs.nixlore.dev>
-In-Reply-To: <354982.patch.8bc113158cd2@nixpkgs.nixlore.dev>
-References: <354982@nixpkgs.nixlore.dev> <354982.patch.8bc113158cd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lianad: 6.0 -> 8.0
+Date: Mon, 11 Nov 2024 14:35:49 +0000
+Message-ID: <355024.r2427449996@nixpkgs.nixlore.dev>
+In-Reply-To: <355024@nixpkgs.nixlore.dev>
+References: <355024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354982#discussion_r1836764887
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355024#pullrequestreview-2427449996
+X-GitHub-Login: plebhash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
-> @@ -17,6 +20,17 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> +  passthru = {
-> +    tests.version = testers.testVersion {
-> +      inherit version;
-> +
-> +      package = typos;
-> +      command = "typos --version";
-> +    };
+Approved.
 
-Unless it was failing without making those changes, that is the default behaviour for the version tester https://github.com/NixOS/nixpkgs/blob/8ebd7303198eb72927b8891bf22c28dbdda8bcd1/doc/build-helpers/testers.chapter.md?plain=1#L177-L179
-```suggestion
-    tests.version = testers.testVersion { package = typos;  };
-```
+tACK
+
+Reviewed-by: plebhash <plebhash@users.noreply.github.com>

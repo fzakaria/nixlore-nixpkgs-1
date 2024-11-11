@@ -1,27 +1,59 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
-Date: Mon, 11 Nov 2024 12:52:39 +0000
-Message-ID: <354396.rc1836628046@nixpkgs.nixlore.dev>
-In-Reply-To: <354396.rc1836557640@nixpkgs.nixlore.dev>
-References: <354396@nixpkgs.nixlore.dev> <354396.rc1836557640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.internetarchive: 4.1.0 -> 5.0.0
+Date: Mon, 11 Nov 2024 12:54:51 +0000
+Message-ID: <354418.c2468114459@nixpkgs.nixlore.dev>
+In-Reply-To: <354418@nixpkgs.nixlore.dev>
+References: <354418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#discussion_r1836628046
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354418#issuecomment-2468114459
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ff/ffmpeg-livepeer/package.nix b/pkgs/by-name/ff/ffmpeg-livepeer/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +}).overrideAttrs
-> +  (old: {
-> +    pname = "ffmpeg-livepeer";
-> +    buildInputs =
-> +      old.buildInputs or [ ]
-> +      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +        apple-sdk_11
-> +      ];
+## `nixpkgs-review` result
 
-According to release schedule (#339153) `staging-next` is planned to be merged into master on the 12th of November (tomorrow)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354418`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- internetarchive (python312Packages.internetarchive)
+- python311Packages.internetarchive
+- python311Packages.tubeup
+- python312Packages.tubeup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- internetarchive (python312Packages.internetarchive)
+- python311Packages.internetarchive
+- python311Packages.tubeup
+- python312Packages.tubeup
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- internetarchive (python312Packages.internetarchive)
+- python311Packages.internetarchive
+- python311Packages.tubeup
+- python312Packages.tubeup
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- internetarchive (python312Packages.internetarchive)
+- python311Packages.internetarchive
+- python311Packages.tubeup
+- python312Packages.tubeup

@@ -1,15 +1,25 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Aws updates
-Date: Sun, 10 Nov 2024 21:27:34 +0000
-Message-ID: <340368.c2466932010@nixpkgs.nixlore.dev>
-In-Reply-To: <340368@nixpkgs.nixlore.dev>
-References: <340368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scmutils: init at 20230902
+Date: Mon, 11 Nov 2024 06:36:04 +0000
+Message-ID: <340184.rc1836024157@nixpkgs.nixlore.dev>
+In-Reply-To: <340184.rc1835762560@nixpkgs.nixlore.dev>
+References: <340184@nixpkgs.nixlore.dev> <340184.rc1835762560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340368#issuecomment-2466932010
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340184#discussion_r1836024157
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok sounds good, just let me know when you need a review. And again, happy to help out with anything here.
+> diff --git a/pkgs/by-name/sc/scmutils/package.nix b/pkgs/by-name/sc/scmutils/package.nix
+> @@ -0,0 +1,68 @@
+> +{
+> +  stdenv,
+> +  fetchurl,
+> +  lib,
+> +  mitschemeX11,
+> +}:
+> +stdenv.mkDerivation rec {
+
+OK. I'll push an updated commit.

@@ -1,51 +1,59 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zap-chip-gui: actually provide a gui
-Date: Mon, 11 Nov 2024 20:08:33 +0000
-Message-ID: <355263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zap-chip-gui: actually provide a gui
+Date: Mon, 11 Nov 2024 20:08:34 +0000
+Message-ID: <355263.patch.66c0af5e3b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <355263@nixpkgs.nixlore.dev>
+References: <355263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355263/commits/66c0af5e3b6ccf78e5d5ceef81a431bf78ab2f78
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how to use this gui and it's not happy with the files I (don't) provide to it.
-
-(for context, this app is a build tool whose cli is needed by home-assistant, but only the cli is needed)
-
-the electron boilerplate was copied from bitwarden-desktop
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/za/zap-chip/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355263
-base-commit: 7353dfc54502f0743188cf635c378a08607b5be0
+diff --git a/pkgs/by-name/za/zap-chip/package.nix b/pkgs/by-name/za/zap-chip/package.nix
+index 5a358c0f32d3..8ccd3badb9df 100644
+--- a/pkgs/by-name/za/zap-chip/package.nix
++++ b/pkgs/by-name/za/zap-chip/package.nix
+@@ -4,6 +4,7 @@
+   electron_31,
+   fetchFromGitHub,
+   writers,
++  makeWrapper,
+   withGui ? false,
+ }:
+ 
+@@ -58,6 +59,8 @@ buildNpmPackage rec {
+       -c.electronVersion=${electron.version}
+   '';
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   postInstall =
+     ''
+       # this file is also used at runtime
+@@ -66,6 +69,19 @@ buildNpmPackage rec {
+     + lib.optionalString (!withGui) ''
+       # home-assistant chip-* python packages need the executable under the name zap-cli
+       mv $out/bin/zap $out/bin/zap-cli
++    ''
++    + lib.optionalString withGui ''
++      pushd dist/linux-*unpacked
++      mkdir -p $out/opt/zap-chip
++      cp -r locales resources{,.pak} $out/opt/zap-chip
++      popd
++
++      rm $out/bin/zap
++      makeWrapper '${lib.getExe electron}' "$out/bin/zap" \
++        --add-flags $out/opt/zap-chip/resources/app.asar \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++        --set-default ELECTRON_IS_DEV 0 \
++        --inherit-argv0
+     '';
+ 
+   meta = {

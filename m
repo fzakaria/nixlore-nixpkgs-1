@@ -1,17 +1,38 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot sign in to proton-pass application
-Date: Mon, 11 Nov 2024 16:48:50 +0000
-Message-ID: <355095.c2468617277@nixpkgs.nixlore.dev>
-In-Reply-To: <355095@nixpkgs.nixlore.dev>
-References: <355095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: Refactor setup process
+Date: Mon, 11 Nov 2024 16:55:03 +0000
+Message-ID: <355087.rc1836962522@nixpkgs.nixlore.dev>
+In-Reply-To: <355087.patch.84af416af626@nixpkgs.nixlore.dev>
+References: <355087@nixpkgs.nixlore.dev> <355087.patch.84af416af626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355095#issuecomment-2468617277
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355087#discussion_r1836962522
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I know where the problem is, and I apologize for this. As a temporary workaround, you can start proton-pass using the environment variable `ELECTRON_FORCE_IS_PACKAGED` set to the value `1`, just be aware that the tray icon won't load. 
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -142,43 +120,72 @@ let
+> [...]
+>      script = ''
+> +      cd "${lockdir}"
+>        GLOBIGNORE="${lib.concatStringsSep ":" concurrencyLockfiles}"
+>        rm -f -- *
+>        unset GLOBIGNORE
+> 
+>        xargs touch <<< "${toString concurrencyLockfiles}"
+> +      cd -
 
-I forgot to embed the TLS certificates inside the ASAR archive (I must have tested using an asar version I built locally instead of the one from the `result` folder). Will fix it ASAP, I am truly sorry for this!
+It would be less error prone to use a subshell:
+```suggestion
+      (
+            cd "${lockdir}"
+            GLOBIGNORE="${lib.concatStringsSep ":" concurrencyLockfiles}"
+            rm -f -- *
+            unset GLOBIGNORE
+
+            xargs touch <<< "${toString concurrencyLockfiles}"
+      )
+```
+I think we can even remove this whole section: extra files are not a problem since this is in `/run`, and `wrapInFlock` will create the files automatically  (`exec` does it).

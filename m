@@ -1,62 +1,56 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] cocogitto: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:12:46 +0000
-Message-ID: <355156.patch.8079fe3967fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] coldsnap: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:12:47 +0000
+Message-ID: <355156.patch.0fd590bab878@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/8079fe3967fcf57076667f5024b1022b810e7c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/0fd590bab8786d08bfaf56e6554fc95e8a5836b9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/cocogitto/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix              | 4 +---
- 2 files changed, 4 insertions(+), 6 deletions(-)
+ pkgs/tools/admin/coldsnap/default.nix | 4 +---
+ pkgs/top-level/all-packages.nix       | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/cocogitto/default.nix b/pkgs/development/tools/cocogitto/default.nix
-index 848b6fb2f10d..27d55e1c159f 100644
---- a/pkgs/development/tools/cocogitto/default.nix
-+++ b/pkgs/development/tools/cocogitto/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub, installShellFiles, stdenv, Security, libgit2 }:
-+{ lib, rustPlatform, fetchFromGitHub, installShellFiles, stdenv, libgit2 }:
+diff --git a/pkgs/tools/admin/coldsnap/default.nix b/pkgs/tools/admin/coldsnap/default.nix
+index 23360dc7f726..cebf69b70a6a 100644
+--- a/pkgs/tools/admin/coldsnap/default.nix
++++ b/pkgs/tools/admin/coldsnap/default.nix
+@@ -2,8 +2,6 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , openssl
+-, stdenv
+-, Security
+ , pkg-config
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "cocogitto";
-@@ -8,7 +8,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "oknozor";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-yGwGWXME9ZjFJk/3pVDRTa1phG6kd8+YhXe/MxOEdF0=";
-+    hash = "sha256-yGwGWXME9ZjFJk/3pVDRTa1phG6kd8+YhXe/MxOEdF0=";
+@@ -19,7 +17,7 @@ rustPlatform.buildRustPackage rec {
    };
+   cargoHash = "sha256-ngkoxybl52zTH4wo+sIUtU8vtzOAp+jU1RyTO2KbCgU=";
  
-   cargoHash = "sha256-iS/nRfy63bgo7MeL/5jJ3Vn6S7dG49erIZ+0516YxKM=";
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
++  buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];
  
-   nativeBuildInputs = [ installShellFiles ];
- 
--  buildInputs = [ libgit2 ] ++ lib.optional stdenv.hostPlatform.isDarwin Security;
-+  buildInputs = [ libgit2 ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd cog \
+   meta = with lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 951e228ceed4..6b3898abc936 100644
+index 6b3898abc936..21342bd6eb38 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -299,9 +299,7 @@ with pkgs;
-     perlPackages = perl538Packages;
-   };
+@@ -301,9 +301,7 @@ with pkgs;
  
--  cocogitto = callPackage ../development/tools/cocogitto {
+   cocogitto = callPackage ../development/tools/cocogitto { };
+ 
+-  coldsnap = callPackage ../tools/admin/coldsnap {
 -    inherit (darwin.apple_sdk.frameworks) Security;
 -  };
-+  cocogitto = callPackage ../development/tools/cocogitto { };
++  coldsnap = callPackage ../tools/admin/coldsnap { };
  
-   coldsnap = callPackage ../tools/admin/coldsnap {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   collision = callPackage ../applications/misc/collision { };
+ 

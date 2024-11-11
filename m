@@ -1,27 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
-Date: Mon, 11 Nov 2024 17:50:15 +0000
-Message-ID: <354936.rc1837019017@nixpkgs.nixlore.dev>
-In-Reply-To: <354936.rc1836704319@nixpkgs.nixlore.dev>
-References: <354936@nixpkgs.nixlore.dev> <354936.rc1836704319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
+Date: Mon, 11 Nov 2024 17:53:48 +0000
+Message-ID: <355053.c2468734298@nixpkgs.nixlore.dev>
+In-Reply-To: <355053@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#discussion_r1837019017
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#issuecomment-2468734298
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-> @@ -8,14 +8,79 @@ let
-> [...]
->    };
-> +
-> +  ffmpegVariant = "barebones";
-> +
-> +  # https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2466628369
-> +  # https://github.com/jellyfin/jellyfin-ffmpeg/blob/jellyfin/debian/rules
-> +  # --enable-gmp # not supported by our ffmpeg drv
-> +  withDoc = false;
+> Note also the CI failure.
 
-Headless and small have many options that are not enabled in this.
+This is caused by not adding the `yarn-berry3` and `yarn-berry4` to pkgs/by-name which doesn't make sense here 
+
+> Attribute `pkgs.yarn-berry3` is a new top-level package using `pkgs.callPackage ./pkgs/development/tools/yarn-berry { /* ... */ }`.
+  Please define it in pkgs/by-name/ya/yarn-berry3/package.nix instead.
+  See `pkgs/by-name/README.md` for more details.
+  Since the second `callPackage` argument is not `{ }`, the manual `callPackage` in pkgs/top-level/all-packages.nix is still needed.
+
+>- Attribute `pkgs.yarn-berry4` is a new top-level package using `pkgs.callPackage ./pkgs/development/tools/yarn-berry { /* ... */ }`.
+  Please define it in pkgs/by-name/ya/yarn-berry4/package.nix instead.
+  See `pkgs/by-name/README.md` for more details.
+  Since the second `callPackage` argument is `{ }`, no manual `callPackage` in pkgs/top-level/all-packages.nix is needed anymore.
+
+>This PR introduces additional instances of discouraged patterns as listed above. Merging is discouraged but would not break the base branch.

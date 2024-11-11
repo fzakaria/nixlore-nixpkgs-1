@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lomiri: Better support stand-alone greeter usage
-Date: Mon, 11 Nov 2024 19:00:29 +0000
-Message-ID: <352425.merged.1731351629@nixpkgs.nixlore.dev>
-In-Reply-To: <352425@nixpkgs.nixlore.dev>
-References: <352425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rockbox-utility: 1.4.1 -> 1.5.1
+Date: Mon, 11 Nov 2024 19:31:34 +0000
+Message-ID: <352122.c2468887932@nixpkgs.nixlore.dev>
+In-Reply-To: <352122@nixpkgs.nixlore.dev>
+References: <352122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352425
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352122#issuecomment-2468887932
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b70fb06158edd5dde073031fb367b6e709cf3f.
+Would it also be possible to install a desktop entry as per line 65 in https://github.com/NixOS/nixpkgs/pull/353311?

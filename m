@@ -1,17 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unifi: 8.5.6 -> 8.6.9
-Date: Mon, 11 Nov 2024 15:25:59 +0000
-Message-ID: <355103.r2427575205@nixpkgs.nixlore.dev>
-In-Reply-To: <355103@nixpkgs.nixlore.dev>
-References: <355103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Doxygen update and clang 19
+Date: Mon, 11 Nov 2024 15:27:11 +0000
+Message-ID: <355080.r2427577723@nixpkgs.nixlore.dev>
+In-Reply-To: <355080@nixpkgs.nixlore.dev>
+References: <355080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355103#pullrequestreview-2427575205
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355080#pullrequestreview-2427577723
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

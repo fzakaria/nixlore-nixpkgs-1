@@ -1,235 +1,101 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] minetest: format
-Date: Mon, 11 Nov 2024 16:36:15 +0000
-Message-ID: <355231.patch.5fef87ae0805@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] minetest: 5.9.1 -> 5.10.0
+Date: Mon, 11 Nov 2024 16:36:16 +0000
+Message-ID: <355231.patch.36c22b5724e7@nixpkgs.nixlore.dev>
 In-Reply-To: <355231@nixpkgs.nixlore.dev>
 References: <355231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231/commits/5fef87ae08053e6fa2f52fa97a5832adc9b632b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231/commits/36c22b5724e77d264ec40a5ddac155c5d448da44
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Format to match the new standards in nixpkgs
+Diff: https://github.com/minetest/minetest/compare/5.9.1...5.10.0
 ---
- pkgs/games/minetest/default.nix | 192 +++++++++++++++++---------------
- 1 file changed, 103 insertions(+), 89 deletions(-)
+ .../0000-mark-rm-for-substitution.patch       | 13 +++++++++
+ pkgs/games/minetest/default.nix               | 29 ++++++++++++-------
+ 2 files changed, 31 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/games/minetest/0000-mark-rm-for-substitution.patch
 
+diff --git a/pkgs/games/minetest/0000-mark-rm-for-substitution.patch b/pkgs/games/minetest/0000-mark-rm-for-substitution.patch
+new file mode 100644
+index 000000000000..8890dc2544a0
+--- /dev/null
++++ b/pkgs/games/minetest/0000-mark-rm-for-substitution.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/filesys.cpp b/src/filesys.cpp
++index 8881eb2ca..e02d87a9f 100644
++--- a/src/filesys.cpp
+++++ b/src/filesys.cpp
++@@ -384,7 +384,7 @@ bool RecursiveDelete(const std::string &path)
++ 	if (child_pid == 0) {
++ 		// Child
++ 		std::array<const char*, 4> argv = {
++-			"rm",
+++			"@RM_COMMAND@",
++ 			"-rf",
++ 			path.c_str(),
++ 			nullptr
 diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index b783765df88b..ce7fee501eb3 100644
+index ce7fee501eb3..f77eb46ff613 100644
 --- a/pkgs/games/minetest/default.nix
 +++ b/pkgs/games/minetest/default.nix
-@@ -1,43 +1,44 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, gitUpdater
--, cmake
--, coreutils
--, libpng
--, bzip2
--, curl
--, libogg
--, jsoncpp
--, libjpeg
--, libGLU
--, openal
--, libvorbis
--, sqlite
--, luajit
--, freetype
--, gettext
--, doxygen
--, ncurses
--, graphviz
--, xorg
--, gmp
--, libspatialindex
--, leveldb
--, postgresql
--, hiredis
--, libiconv
--, ninja
--, prometheus-cpp
--, OpenGL
--, OpenAL ? openal
--, Carbon
--, Cocoa
--, Kernel
--, buildClient ? true
--, buildServer ? true
--, SDL2
--, useSDL2 ? false
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  cmake,
-+  coreutils,
-+  libpng,
-+  bzip2,
-+  curl,
-+  libogg,
-+  jsoncpp,
-+  libjpeg,
-+  libGLU,
-+  openal,
-+  libvorbis,
-+  sqlite,
-+  luajit,
-+  freetype,
-+  gettext,
-+  doxygen,
-+  ncurses,
-+  graphviz,
-+  xorg,
-+  gmp,
-+  libspatialindex,
-+  leveldb,
-+  postgresql,
-+  hiredis,
-+  libiconv,
-+  ninja,
-+  prometheus-cpp,
-+  OpenGL,
-+  OpenAL ? openal,
-+  Carbon,
-+  Cocoa,
-+  Kernel,
-+  buildClient ? true,
-+  buildServer ? true,
-+  SDL2,
-+  useSDL2 ? false,
- }:
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   gitUpdater,
++  substitute,
+   cmake,
+   coreutils,
+   libpng,
+@@ -43,15 +44,30 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -81,56 +82,66 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ];
+   pname = "minetest";
+-  version = "5.9.1";
++  version = "5.10.0";
  
--  buildInputs = [
--    jsoncpp
--    gettext
--    freetype
--    sqlite
--    curl
--    bzip2
--    ncurses
--    gmp
--    libspatialindex
--  ] ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform luajit) luajit
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
--    OpenGL
--    OpenAL
--    Carbon
--    Cocoa
--    Kernel
--  ] ++ lib.optionals buildClient [
--    libpng
--    libjpeg
--    libGLU
--    openal
--    libogg
--    libvorbis
--  ] ++ lib.optionals (buildClient && useSDL2) [
--    SDL2
--  ] ++ lib.optionals (buildClient && !stdenv.hostPlatform.isDarwin && !useSDL2) [
--    xorg.libX11
--    xorg.libXi
--  ] ++ lib.optionals buildServer [
--    leveldb
--    postgresql
--    hiredis
--    prometheus-cpp
--  ];
-+  buildInputs =
-+    [
-+      jsoncpp
-+      gettext
-+      freetype
-+      sqlite
-+      curl
-+      bzip2
-+      ncurses
-+      gmp
-+      libspatialindex
-+    ]
-+    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform luajit) luajit
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      libiconv
-+      OpenGL
-+      OpenAL
-+      Carbon
-+      Cocoa
-+      Kernel
-+    ]
-+    ++ lib.optionals buildClient [
-+      libpng
-+      libjpeg
-+      libGLU
-+      openal
-+      libogg
-+      libvorbis
-+    ]
-+    ++ lib.optionals (buildClient && useSDL2) [
-+      SDL2
-+    ]
-+    ++ lib.optionals (buildClient && !stdenv.hostPlatform.isDarwin && !useSDL2) [
-+      xorg.libX11
-+      xorg.libXi
-+    ]
-+    ++ lib.optionals buildServer [
-+      leveldb
-+      postgresql
-+      hiredis
-+      prometheus-cpp
-+    ];
- 
--  postPatch = ''
--    substituteInPlace src/filesys.cpp \
--      --replace-fail "/bin/rm" "${coreutils}/bin/rm"
--  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
--  '';
-+  postPatch =
-+    ''
-+      substituteInPlace src/filesys.cpp \
-+        --replace-fail "/bin/rm" "${coreutils}/bin/rm"
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
-+    '';
- 
--  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
--    patchShebangs $out
--  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p $out/Applications
--    mv $out/minetest.app $out/Applications
--  '';
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchShebangs $out
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p $out/Applications
-+      mv $out/minetest.app $out/Applications
-+    '';
- 
-   doCheck = true;
- 
-@@ -144,7 +155,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Infinite-world block sandbox game";
-     license = licenses.lgpl21Plus;
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ fpletz fgaz ];
-+    maintainers = with maintainers; [
-+      fpletz
-+      fgaz
-+    ];
-     mainProgram = if buildClient then "minetest" else "minetestserver";
+   src = fetchFromGitHub {
+     owner = "minetest";
+     repo = "minetest";
+     rev = finalAttrs.version;
+-    hash = "sha256-0WTDhFt7GDzN4AK8U17iLkjeSMK+gOWZRq46HBTeO3w=";
++    hash = "sha256-sumwm8mJghpSriVflMQSHQM4BTmAhfI/Wl/FroLTVts=";
    };
- })
+ 
++  patches = [
++    (substitute {
++      src = ./0000-mark-rm-for-substitution.patch;
++      substitutions = [
++        "--subst-var-by"
++        "RM_COMMAND"
++        "${coreutils}/bin/rm"
++      ];
++    })
++  ];
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
++  '';
++
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_CLIENT" buildClient)
+     (lib.cmakeBool "BUILD_SERVER" buildServer)
+@@ -125,15 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
+       prometheus-cpp
+     ];
+ 
+-  postPatch =
+-    ''
+-      substituteInPlace src/filesys.cpp \
+-        --replace-fail "/bin/rm" "${coreutils}/bin/rm"
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
+-    '';
+-
+   postInstall =
+     lib.optionalString stdenv.hostPlatform.isLinux ''
+       patchShebangs $out

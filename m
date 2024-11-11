@@ -1,39 +1,147 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tochiaha" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] terraform-providers.tfe: 0.62.0 -> 0.63.0
-Date: Mon, 11 Nov 2024 15:34:32 +0000
-Message-ID: <355224.patch.c2f5a1aa35ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python313Packages.compliance-trestle: init at 3.7.0
+Date: Mon, 11 Nov 2024 15:34:33 +0000
+Message-ID: <355224.patch.e45245cdcd04@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/c2f5a1aa35ae2adf1eb0ed866b556f9efdd01fd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/e45245cdcd04848fae174597d990aa8557e329d3
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../compliance-trestle/default.nix            | 108 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 110 insertions(+)
+ create mode 100755 pkgs/development/python-modules/compliance-trestle/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 364ac42cbf90..acf44a25fb33 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1282,13 +1282,13 @@
-     "vendorHash": null
-   },
-   "tfe": {
--    "hash": "sha256-kF17NEk/faVBNXXq2ipoIqS97ENxmr1UnEJc6m9ScDw=",
-+    "hash": "sha256-PnwwIeWktTiOSRHD7Vc9NttTpIBG0D2vWS0ngGRu3Yk=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/tfe",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-tfe",
--    "rev": "v0.62.0",
-+    "rev": "v0.63.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-zDL3MOsOzMFh894xeqt+CIvKlQxDm3JLXsy2IK4ZMlE="
-+    "vendorHash": "sha256-6QIaJIlHr6c/pC6T/kQu0835Yf7l5idsTWl1sAcwXoQ="
-   },
-   "thunder": {
-     "hash": "sha256-2i1DSOSt/vbFs0QCPogEBvADhLJFKbrQzwZ20ChCQMk=",
+diff --git a/pkgs/development/python-modules/compliance-trestle/default.nix b/pkgs/development/python-modules/compliance-trestle/default.nix
+new file mode 100755
+index 000000000000..b67b80f02c01
+--- /dev/null
++++ b/pkgs/development/python-modules/compliance-trestle/default.nix
+@@ -0,0 +1,108 @@
++{
++  attrs,
++  buildPythonPackage,
++  cmarkgfm,
++  cryptography,
++  defusedxml,
++  datamodel-code-generator,
++  email-validator,
++  fetchFromGitHub,
++  furl,
++  ilcli,
++  importlib-resources,
++  jinja2,
++  lib,
++  mypy,
++  openpyxl,
++  orjson,
++  paramiko,
++  pytestCheckHook,
++  pydantic,
++  python-dotenv,
++  python-frontmatter,
++  requests,
++  ruamel-yaml,
++  setuptools,
++  setuptools-scm,
++}:
++
++buildPythonPackage rec {
++  pname = "compliance-trestle";
++  version = "3.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "oscal-compass";
++    repo = "compliance-trestle";
++    tag = "v${version}";
++    hash = "sha256-MEPleUM5gSCJjVaVbNtNzRl+Vvvk97h6Q/mOWIxFd2Q=";
++    fetchSubmodules = true;
++  };
++
++  pythonRelaxDeps = true;
++
++  postPatch = ''
++    substituteInPlace tests/trestle/misc/mypy_test.py \
++      --replace-fail "trestle'," "${placeholder "out"}/bin/trestle'," \
++  '';
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    attrs
++    cmarkgfm
++    cryptography
++    defusedxml
++    datamodel-code-generator
++    email-validator
++    furl
++    ilcli
++    importlib-resources
++    jinja2
++    openpyxl
++    orjson
++    paramiko
++    pydantic
++    python-dotenv
++    python-frontmatter
++    requests
++    ruamel-yaml
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    mypy
++  ];
++
++  disabledTests = [
++    # Requires network access
++    "test_import_from_url"
++    "test_import_from_nist"
++    "test_remote_profile_relative_cat"
++
++    # AssertionError
++    "test_profile_generate_assemble_rev_5"
++    "test_ssp_assemble_fedramp_profile"
++    "test_ssp_generate_aggregates_no_cds"
++    "test_ssp_generate_aggregates_no_param_value_orig"
++  ];
++
++  disabledTestPaths = [
++    # Requires network access
++    "tests/trestle/core/remote"
++  ];
++
++  pythonImportsCheck = [ "trestle" ];
++
++  meta = {
++    description = "An opinionated tooling platform for managing compliance as code, using continuous integration and NIST's OSCAL standard";
++    homepage = "https://github.com/oscal-compass/compliance-trestle";
++    changelog = "https://github.com/oscal-compass/compliance-trestle/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tochiaha ];
++    mainProgram = "trestle";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3ef71be85705..28ec50e3db1a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2572,6 +2572,8 @@ self: super: with self; {
+ 
+   commonregex = callPackage ../development/python-modules/commonregex { };
+ 
++  compliance-trestle = callPackage ../development/python-modules/compliance-trestle { };
++
+   complycube = callPackage ../development/python-modules/complycube { };
+ 
+   compreffor = callPackage ../development/python-modules/compreffor { };

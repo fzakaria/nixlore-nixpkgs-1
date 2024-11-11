@@ -1,22 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
-Date: Mon, 11 Nov 2024 07:19:25 +0000
-Message-ID: <354969.rc1836058765@nixpkgs.nixlore.dev>
-In-Reply-To: <354969.patch.3f631d658b12@nixpkgs.nixlore.dev>
-References: <354969@nixpkgs.nixlore.dev> <354969.patch.3f631d658b12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.30.2 -> 0.31.0
+Date: Mon, 11 Nov 2024 07:20:42 +0000
+Message-ID: <354756.c2467409850@nixpkgs.nixlore.dev>
+In-Reply-To: <354756@nixpkgs.nixlore.dev>
+References: <354756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#discussion_r1836058765
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354756#issuecomment-2467409850
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -12,6 +12,7 @@
->  
->    cmake,
->    gcc12,
-> +  git,
+I meant the commit not the title of the mr :see_no_evil: 
 
-Use gitMinimal.
+![image](https://github.com/user-attachments/assets/76300e50-5daa-4366-92dc-1ac8bfb41fd6)

@@ -1,54 +1,77 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/27] git-absorb: use new Darwin SDK pattern
-Date: Mon, 11 Nov 2024 08:13:05 +0000
-Message-ID: <355156.patch.4551bd2dbac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] git-branchless: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:13:06 +0000
+Message-ID: <355156.patch.83bd5908075f@nixpkgs.nixlore.dev>
 In-Reply-To: <355156@nixpkgs.nixlore.dev>
 References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/4551bd2dbac98830339811f0bda14ce58a8590f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/83bd5908075f294abdb502c46dde1c8dbe38b85a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/git-absorb/default.nix | 4 +---
- pkgs/top-level/all-packages.nix                             | 5 ++---
- 2 files changed, 3 insertions(+), 6 deletions(-)
+ .../git-branchless/default.nix                | 19 +++++--------------
+ pkgs/top-level/all-packages.nix               |  4 +---
+ 2 files changed, 6 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-absorb/default.nix b/pkgs/applications/version-management/git-absorb/default.nix
-index 8679f2842f9d..d2f6173bfe95 100644
---- a/pkgs/applications/version-management/git-absorb/default.nix
-+++ b/pkgs/applications/version-management/git-absorb/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles, Security }:
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, installShellFiles }:
+diff --git a/pkgs/applications/version-management/git-branchless/default.nix b/pkgs/applications/version-management/git-branchless/default.nix
+index b5dac8816441..b4997b85575b 100644
+--- a/pkgs/applications/version-management/git-branchless/default.nix
++++ b/pkgs/applications/version-management/git-branchless/default.nix
+@@ -2,15 +2,12 @@
+   lib,
+   fetchFromGitHub,
+   git,
+-  libiconv,
+   ncurses,
+   openssl,
+   pkg-config,
+   rustPlatform,
+   sqlite,
+   stdenv,
+-  Security,
+-  SystemConfiguration,
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "git-absorb";
-@@ -13,8 +13,6 @@ rustPlatform.buildRustPackage rec {
+@@ -28,17 +25,11 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = [ installShellFiles ];
+   nativeBuildInputs = [ pkg-config ];
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ Security ];
--
-   cargoHash = "sha256-Y/0In33y4mVTaE9yoBZ/3tRWcsSKgGjTCSHdjScNEj0=";
+-  buildInputs =
+-    [
+-      ncurses
+-      openssl
+-      sqlite
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Security
+-      SystemConfiguration
+-      libiconv
+-    ];
++  buildInputs = [
++    ncurses
++    openssl
++    sqlite
++  ];
  
-   postInstall = ''
+   postInstall = lib.optionalString (with stdenv; buildPlatform.canExecute hostPlatform) ''
+     $out/bin/git-branchless install-man-pages $out/share/man
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ef11cd479ca..ce9bdc171203 100644
+index ce9bdc171203..70abdc12e233 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1208,9 +1208,8 @@ with pkgs;
-   };
+@@ -1227,9 +1227,7 @@ with pkgs;
  
-   github-cli = gh;
--  git-absorb = callPackage ../applications/version-management/git-absorb {
--    inherit (darwin.apple_sdk.frameworks) Security;
+   git-archive-all = python3.pkgs.callPackage ../applications/version-management/git-archive-all { };
+ 
+-  git-branchless = callPackage ../applications/version-management/git-branchless {
+-    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
 -  };
-+
-+  git-absorb = callPackage ../applications/version-management/git-absorb { };
++  git-branchless = callPackage ../applications/version-management/git-branchless { };
  
-   git-annex-metadata-gui = libsForQt5.callPackage ../applications/version-management/git-annex-metadata-gui {
-     inherit (python3Packages) buildPythonApplication pyqt5 git-annex-adapter;
+   git-cinnabar = callPackage ../applications/version-management/git-cinnabar {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;

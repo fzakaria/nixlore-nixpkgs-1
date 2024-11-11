@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] shairport-sync: 4.3.5 -> 4.3.6
-Date: Mon, 11 Nov 2024 15:34:52 +0000
-Message-ID: <355224.patch.3ff56bf6c63a@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] gnmic: 0.39.1 -> 0.40.0
+Date: Mon, 11 Nov 2024 15:34:53 +0000
+Message-ID: <355224.patch.6179a5793e66@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/3ff56bf6c63a1bc5851f08284ac3cd4232ca1ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/6179a5793e6673991cb221c69981d8ce957b8c5b
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shairport-sync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gn/gnmic/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shairport-sync/package.nix b/pkgs/by-name/sh/shairport-sync/package.nix
-index 30a24ea39838..55e8b094f8bd 100644
---- a/pkgs/by-name/sh/shairport-sync/package.nix
-+++ b/pkgs/by-name/sh/shairport-sync/package.nix
-@@ -53,13 +53,13 @@ in
+diff --git a/pkgs/by-name/gn/gnmic/package.nix b/pkgs/by-name/gn/gnmic/package.nix
+index 527cb55f29bc..73fe10e42abe 100644
+--- a/pkgs/by-name/gn/gnmic/package.nix
++++ b/pkgs/by-name/gn/gnmic/package.nix
+@@ -9,16 +9,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "shairport-sync";
--  version = "4.3.5";
-+  version = "4.3.6";
+ buildGoModule rec {
+   pname = "gnmic";
+-  version = "0.39.1";
++  version = "0.40.0";
  
    src = fetchFromGitHub {
-     repo = "shairport-sync";
-     owner = "mikebrady";
-     tag = version;
--    hash = "sha256-GYu/n4JoghqUHnkCiSQJYm9WSLww585WKgXTEiWGq4g=";
-+    hash = "sha256-Pbg2yFa524OFOfvwZPS1/K+Vvn+bwtmo7Fbr919Smwc=";
+     owner = "openconfig";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-bFMgGPGbBWfT7M5rE6k4Q5L9srgy0UyFtAq/xOdZhxw=";
++    hash = "sha256-rdT1gCALEsPiyN+4RKmJ36CUkYmbkIyi56JjVkzzkp8=";
    };
  
-   nativeBuildInputs =
+-  vendorHash = "sha256-9A/ZcamCMUpNxG3taHrqI4JChjpSjSuwx0ZUyGAuGXo=";
++  vendorHash = "sha256-n4HBm9n3RkSmAkd29dhDN0tZ/bjVCBzQSihgY8VA1L4=";
+ 
+   ldflags = [
+     "-s"

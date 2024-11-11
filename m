@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lajp" <lajp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nitrokey-udev-rules
-Date: Mon, 11 Nov 2024 09:54:58 +0000
-Message-ID: <351921.closed.1731318898@nixpkgs.nixlore.dev>
-In-Reply-To: <351921@nixpkgs.nixlore.dev>
-References: <351921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: compile with Voikko support
+Date: Mon, 11 Nov 2024 11:05:27 +0000
+Message-ID: <351937.c2467900361@nixpkgs.nixlore.dev>
+In-Reply-To: <351937@nixpkgs.nixlore.dev>
+References: <351937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351921
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351937#issuecomment-2467900361
+X-GitHub-Login: lajp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+A friendly reminder @jtojnar, is there still something that needs to be done before approval?

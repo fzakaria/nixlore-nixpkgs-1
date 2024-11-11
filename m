@@ -1,47 +1,53 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] treewide: use new Darwin SDK pattern on some packages
-Date: Mon, 11 Nov 2024 08:12:41 +0000
-Message-ID: <355156@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] bindle: use new Darwin SDK pattern
+Date: Mon, 11 Nov 2024 08:12:42 +0000
+Message-ID: <355156.patch.6fc16edd8de1@nixpkgs.nixlore.dev>
+In-Reply-To: <355156@nixpkgs.nixlore.dev>
+References: <355156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355156/commits/6fc16edd8de1886defcd9515275ab2866efb1023
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactors several packages based on https://github.com/NixOS/nixpkgs/pull/346043. Tracked by https://github.com/NixOS/nixpkgs/issues/354146.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/bindle/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355156
-base-commit: fcf7e79c02e9ef252ce4110f4313c7b516f1ed98
+diff --git a/pkgs/servers/bindle/default.nix b/pkgs/servers/bindle/default.nix
+index bfd9b2872bc3..7655bc31107d 100644
+--- a/pkgs/servers/bindle/default.nix
++++ b/pkgs/servers/bindle/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub, stdenv, Security, pkg-config, openssl }:
++{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bindle";
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false; # Tests require a network
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ] ++ lib.optional stdenv.hostPlatform.isDarwin Security;
++  buildInputs = [ openssl ];
+ 
+   cargoHash = "sha256-RECEeo0uoGO5bBe+r++zpTjYYX3BIkT58uht2MLYkN0=";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 15d61c44a95e..f019dc75f7cd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -192,9 +192,7 @@ with pkgs;
+ 
+   appimageupdate-qt = appimageupdate.override { withQtUI = true; };
+ 
+-  bindle = callPackage ../servers/bindle {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  bindle = callPackage ../servers/bindle { };
+ 
+   stripJavaArchivesHook = makeSetupHook {
+     name = "strip-java-archives-hook";

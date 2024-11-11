@@ -1,50 +1,38 @@
-From: "Tanel Dettenborn" <tanel@ssrc.tii.ae>
+From: "TsubakiDev" <i@tsubakidev.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] screen: 4.9.1 -> 5.0.0
-Date: Mon, 11 Nov 2024 15:33:51 +0000
-Message-ID: <355224.patch.4fd304c580d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] gdlauncher-carbon: 2.0.20 -> 2.0.22
+Date: Mon, 11 Nov 2024 15:33:52 +0000
+Message-ID: <355224.patch.17c37a6fd6bf@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/4fd304c580d3704b4f3a9955b354148b4f1d73b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/17c37a6fd6bf6ed83399809971d1974181568bb3
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rational of swithing to version v5.0.0.
-4.9.1 was broken cross-compilation with GCC 14.
-
-Signed-off-by: Tanel Dettenborn <tanel@ssrc.tii.ae>
 ---
- pkgs/tools/misc/screen/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/gd/gdlauncher-carbon/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index 45319b2b79a6..0ea61f0650fa 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/by-name/gd/gdlauncher-carbon/package.nix b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
+index b76ff180ac76..2bf6074c25fb 100644
+--- a/pkgs/by-name/gd/gdlauncher-carbon/package.nix
++++ b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
+@@ -28,13 +28,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "screen";
--  version = "4.9.1";
-+  version = "5.0.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdlauncher-carbon";
+-  version = "2.0.20";
++  version = "2.0.22";
  
-   src = fetchurl {
-     url = "mirror://gnu/screen/screen-${version}.tar.gz";
--    hash = "sha256-Js7z48QlccDUhK1vrxEMXBUJH7+HKwb6eqR2bHQFrGk=";
-+    hash = "sha256-8Eo50AoOXHyGpVM4gIkDCCrV301z3xov00JZdq7ZSXE=";
+   src = appimageTools.extract {
+     inherit (finalAttrs) pname version;
+     src = fetchurl {
+       url = "https://cdn-raw.gdl.gg/launcher/GDLauncher__${finalAttrs.version}__linux__x64.AppImage";
+-      hash = "sha256-tI9RU8qO3MHbImOGw2Wl1dksNbhqrYFyGemqms8aAio=";
++      hash = "sha256-b1d39cSuVJ17rx8vjlYlyIUvqkBbhCWXuq4Z96K1I3M=";
+     };
    };
  
-   configureFlags = [
-@@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
-     "--enable-rxvt_osc"
-   ];
- 
-+  # We need _GNU_SOURCE so that mallocmock_reset() is defined: https://savannah.gnu.org/bugs/?66416
-+  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isGNU) "-D_GNU_SOURCE=1 -Wno-int-conversion -Wno-incompatible-pointer-types";
-+
-   nativeBuildInputs = [
-     autoreconfHook
-   ];

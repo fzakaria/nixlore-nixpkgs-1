@@ -1,53 +1,74 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] oxipng: re-enable tests
-Date: Mon, 11 Nov 2024 15:33:48 +0000
-Message-ID: <355224.patch.ba542a018e44@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nixos/calibre-web: restore compatibility with old dataDir values
+Date: Mon, 11 Nov 2024 15:33:49 +0000
+Message-ID: <355224.patch.d1f4d27b335d@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/ba542a018e441172ea3abc45b1bf2e8a4f66bfb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/d1f4d27b335d25163ccca61331e6d26d04fd4fa7
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ox/oxipng/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../modules/services/web-apps/calibre-web.nix | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ox/oxipng/package.nix b/pkgs/by-name/ox/oxipng/package.nix
-index 572977337e4c..db8cb2cb3ef8 100644
---- a/pkgs/by-name/ox/oxipng/package.nix
-+++ b/pkgs/by-name/ox/oxipng/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchCrate,
-+  fetchFromGitHub,
-   rustPlatform,
- }:
+diff --git a/nixos/modules/services/web-apps/calibre-web.nix b/nixos/modules/services/web-apps/calibre-web.nix
+index c0fdbaa23435..8f61a8ac9e97 100644
+--- a/nixos/modules/services/web-apps/calibre-web.nix
++++ b/nixos/modules/services/web-apps/calibre-web.nix
+@@ -2,6 +2,7 @@
  
-@@ -9,15 +9,16 @@ rustPlatform.buildRustPackage rec {
-   version = "9.1.3";
-   pname = "oxipng";
+ let
+   cfg = config.services.calibre-web;
++  dataDir = if lib.hasPrefix "/" cfg.dataDir then cfg.dataDir else "/var/lib/${cfg.dataDir}";
  
--  src = fetchCrate {
--    inherit version pname;
--    hash = "sha256-kzN4YNsFqv/KUxpHao++oqc90Us6VllyFYkpdVUigD0=";
-+  # do not use fetchCrate (only repository includes tests)
-+  src = fetchFromGitHub {
-+    owner = "shssoichiro";
-+    repo = "oxipng";
-+    tag = "v${version}";
-+    hash = "sha256-8EOEcIw10hCyYi9SwDLDZ8J3ezLXa30RUY5I9ksfqTs=";
+   inherit (lib) concatStringsSep mkEnableOption mkIf mkOption optional optionalString types;
+ in
+@@ -32,9 +33,10 @@ in
+ 
+       dataDir = mkOption {
+         type = types.str;
+-        default = "/var/lib/calibre-web";
++        default = "calibre-web";
+         description = ''
+-          The directory where Calibre-Web stores its data.
++          Where Calibre-Web stores its data.
++          Either an absolute path, or the directory name below {file}`/var/lib`.
+         '';
+       };
+ 
+@@ -107,14 +109,16 @@ in
    };
  
-   cargoHash = "sha256-4PCLtBJliK3uteL8EVKLBVR2YZW1gwQOiSLQok+rqug=";
+   config = mkIf cfg.enable {
+-    systemd.tmpfiles.settings."10-calibre-web".${cfg.dataDir}.d = {
+-      inherit (cfg) user group;
+-      mode = "0700";
++    systemd.tmpfiles.settings = lib.optionalAttrs (lib.hasPrefix "/" cfg.dataDir) {
++      "10-calibre-web".${dataDir}.d = {
++        inherit (cfg) user group;
++        mode = "0700";
++      };
+     };
  
--  doCheck = !stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isDarwin;
--
-   meta = {
-     homepage = "https://github.com/shssoichiro/oxipng";
-     description = "Multithreaded lossless PNG compression optimizer";
+     systemd.services.calibre-web = let
+-      appDb = "${cfg.dataDir}/app.db";
+-      gdriveDb = "${cfg.dataDir}/gdrive.db";
++      appDb = "${dataDir}/app.db";
++      gdriveDb = "${dataDir}/gdrive.db";
+       calibreWebCmd = "${cfg.package}/bin/calibre-web -p ${appDb} -g ${gdriveDb}";
+ 
+       settings = concatStringsSep ", " (
+@@ -151,6 +155,8 @@ in
+ 
+           ExecStart = "${calibreWebCmd} -i ${cfg.listen.ip}";
+           Restart = "on-failure";
++        } // lib.optionalAttrs (!(lib.hasPrefix "/" cfg.dataDir)) {
++          StateDirectory = cfg.dataDir;
+         };
+       };
+ 

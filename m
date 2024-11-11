@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] astal.io: 0-unstable-2025-01-13 -> 0-unstable-2025-01-23
-Date: Mon, 11 Nov 2024 15:34:24 +0000
-Message-ID: <355224.patch.a4642280f2b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] terraform-providers.tencentcloud: 1.81.152 -> 1.81.164
+Date: Mon, 11 Nov 2024 15:34:25 +0000
+Message-ID: <355224.patch.efb7e4f93593@nixpkgs.nixlore.dev>
 In-Reply-To: <355224@nixpkgs.nixlore.dev>
 References: <355224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/a4642280f2b956025ee86b7e8ba3bfee78907a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224/commits/efb7e4f93593883cb30f7a903087d452486f0e91
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/astal/buildAstalModule.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/astal/buildAstalModule.nix b/pkgs/development/libraries/astal/buildAstalModule.nix
-index dd6929161031..b6d748b141eb 100644
---- a/pkgs/development/libraries/astal/buildAstalModule.nix
-+++ b/pkgs/development/libraries/astal/buildAstalModule.nix
-@@ -39,7 +39,7 @@ let
-       cleanArgs args
-       // {
-         pname = "astal-${name}";
--        version = "0-unstable-2025-01-13";
-+        version = "0-unstable-2025-01-23";
- 
-         __structuredAttrs = true;
-         strictDeps = true;
-@@ -47,8 +47,8 @@ let
-         src = fetchFromGitHub {
-           owner = "Aylur";
-           repo = "astal";
--          rev = "cac0fc63bfe098b26753db8262f5d95ac42b281b";
--          hash = "sha256-kNtKWbQ+gMzmAF7KNSZ4Hb8/2cfSNoURCyRSB0nx2I4=";
-+          rev = "127e9cdcbf173846a3c40ddc0abfbb038df48042";
-+          hash = "sha256-ZCxxshGN7XooabArcoGkYSNx5yVunqjKJi2aTv6cznI=";
-         };
- 
-         sourceRoot = "${finalAttrs.src.name}/${sourceRoot}";
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 364ac42cbf90..1c6726bc6d9b 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1273,11 +1273,11 @@
+     "vendorHash": "sha256-VMEL2dQ1+kMRWjJP6Obc3N1OytpAkRVW/9596WhwkE4="
+   },
+   "tencentcloud": {
+-    "hash": "sha256-8WH87IFcZO5vK3kS9q94AJQ4Vv4jsFSPT0PZ1Cwt6jQ=",
++    "hash": "sha256-g4UQs7GdU5GFkrC9eeFLMYGLR2Wt2UbSSX5yP1CExT0=",
+     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
+     "owner": "tencentcloudstack",
+     "repo": "terraform-provider-tencentcloud",
+-    "rev": "v1.81.152",
++    "rev": "v1.81.164",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },

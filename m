@@ -1,61 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pdal: add upstream patch for GDAL 3.10
-Date: Mon, 11 Nov 2024 15:16:30 +0000
-Message-ID: <355220.patch.411c5609d007@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.rasterio: 1.4.0 -> 1.4.2
+Date: Mon, 11 Nov 2024 15:16:31 +0000
+Message-ID: <355220.patch.07a1577c5b89@nixpkgs.nixlore.dev>
 In-Reply-To: <355220@nixpkgs.nixlore.dev>
 References: <355220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220/commits/411c5609d007709257005454f219b351f300892f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220/commits/07a1577c5b89e96f305bc99279ffc50b758002ed
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdal/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Diff: https://github.com/rasterio/rasterio/compare/refs/tags/1.4.0...1.4.2
 
-diff --git a/pkgs/by-name/pd/pdal/package.nix b/pkgs/by-name/pd/pdal/package.nix
-index 2b43f15bef2a..c4d3d758cbce 100644
---- a/pkgs/by-name/pd/pdal/package.nix
-+++ b/pkgs/by-name/pd/pdal/package.nix
-@@ -2,6 +2,8 @@
- , stdenv
- , callPackage
- , fetchFromGitHub
-+, fetchpatch
-+, fetchurl
- , testers
+Changelog: https://github.com/rasterio/rasterio/blob/1.4.2/CHANGES.txt
+---
+ pkgs/development/python-modules/rasterio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
+index 30dd05cffbdd..8c3f93fe617b 100644
+--- a/pkgs/development/python-modules/rasterio/default.nix
++++ b/pkgs/development/python-modules/rasterio/default.nix
+@@ -33,7 +33,7 @@
  
- , enableE57 ? lib.meta.availableOn stdenv.hostPlatform libe57format
-@@ -37,6 +39,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-aRWVBCMGr/FX3g8tF7PP3sarN2DHx7AG3vvGAkQTuAM=";
+ buildPythonPackage rec {
+   pname = "rasterio";
+-  version = "1.4.0";
++  version = "1.4.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+     owner = "rasterio";
+     repo = "rasterio";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-A8o8FYuhlzL6Wl6sfB7D2KRAKZl28E6K2AdUik9zmgs=";
++    hash = "sha256-YGSd0IG6TWnHmDiVEE3F2KNQ4dXJhkPqAJsIrWyuHos=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "pdal-tests-gdal-3.10-compatibility.patch";
-+      url = "https://github.com/PDAL/PDAL/commit/e6df3aa21f84ea49c79c338b87fe2e2797f4e44f.patch";
-+      hash = "sha256-8AeWcMeZXth6y+Ox1rhK7cEySql//Jig46rHw7PyJh4=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -109,6 +119,14 @@ stdenv.mkDerivation (finalAttrs: {
-     "pdal_app_plugin_test"
-   ];
- 
-+  # Add binary test file that we can’t apply from the patch.
-+  postPatch = ''
-+    ln -s ${fetchurl {
-+      url = "https://github.com/PDAL/PDAL/raw/e6df3aa21f84ea49c79c338b87fe2e2797f4e44f/test/data/gdal/1234_red_0_green_0_blue.tif";
-+      hash = "sha256-x/jHMhZTKmQxlTkswDGszhBIfP/qgY0zJ8QIz+wR5S4=";
-+    }} test/data/gdal/1234_red_0_green_0_blue.tif
-+  '';
-+
-   checkPhase = ''
-     runHook preCheck
-     # tests are flaky and they seem to fail less often when they don't run in
+   postPatch = ''

@@ -1,51 +1,31 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: `2.2.0` -> `3.0.2`
-Date: Mon, 11 Nov 2024 14:44:39 +0000
-Message-ID: <354955.c2468347241@nixpkgs.nixlore.dev>
-In-Reply-To: <354955@nixpkgs.nixlore.dev>
-References: <354955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typos: add passthru.tests.version and updateScript
+Date: Mon, 11 Nov 2024 14:47:45 +0000
+Message-ID: <354982.rc1836793938@nixpkgs.nixlore.dev>
+In-Reply-To: <354982.rc1836764887@nixpkgs.nixlore.dev>
+References: <354982@nixpkgs.nixlore.dev> <354982.rc1836764887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354955#issuecomment-2468347241
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354982#discussion_r1836793938
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
+> @@ -17,6 +20,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>  
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      inherit version;
+> +
+> +      package = typos;
+> +      command = "typos --version";
+> +    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354955`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dooit
-- dooit.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dooit
-- dooit.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dooit
-- dooit.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dooit
-- dooit.dist
+@kachick sorry for the orginal typo, i updated the comment but you had updated by then. it should be 
+```nix
+tests.version = testers.testVersion { package = typos; };
+```
+Which specifies the package. Terribly sorry.

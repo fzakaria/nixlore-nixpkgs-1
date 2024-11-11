@@ -1,47 +1,113 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/systemd-stage-1: Do not run code from stage 2 until it's actually time to switch-root.
-Date: Mon, 11 Nov 2024 09:41:39 +0000
-Message-ID: <355166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chroot-realpath: init
+Date: Mon, 11 Nov 2024 09:41:40 +0000
+Message-ID: <355166.patch.ec02a76ff518@nixpkgs.nixlore.dev>
+In-Reply-To: <355166@nixpkgs.nixlore.dev>
+References: <355166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355166/commits/ec02a76ff51822a6ad78f50988b432bc9e4949a9
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, stage 2 code is run too early. We should not be running any code from `/sysroot` until it is actually time to switch root. For instance, this will be critical when `systemd-pcrphase` is implemented, because currently stage 2 code has access to the `enter-initrd` phase in the TPM2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now it's placed between initrd-switch-root.target and
+initrd-switch-root.service, meaning it is truly the last thing to
+happen before switch-root, as it should be.
 ---
+ pkgs/by-name/ch/chroot-realpath/package.nix   | 21 ++++++++++++++++
+ .../by-name/ch/chroot-realpath/src/Cargo.lock |  7 ++++++
+ .../by-name/ch/chroot-realpath/src/Cargo.toml |  9 +++++++
+ .../ch/chroot-realpath/src/src/main.rs        | 24 +++++++++++++++++++
+ 4 files changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chroot-realpath/package.nix
+ create mode 100644 pkgs/by-name/ch/chroot-realpath/src/Cargo.lock
+ create mode 100644 pkgs/by-name/ch/chroot-realpath/src/Cargo.toml
+ create mode 100644 pkgs/by-name/ch/chroot-realpath/src/src/main.rs
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355166
-base-commit: 02fb6a77c01bc558034c024bfb562bcd7caf7e5e
+diff --git a/pkgs/by-name/ch/chroot-realpath/package.nix b/pkgs/by-name/ch/chroot-realpath/package.nix
+new file mode 100644
+index 000000000000..af537cb48e45
+--- /dev/null
++++ b/pkgs/by-name/ch/chroot-realpath/package.nix
+@@ -0,0 +1,21 @@
++{
++  lib,
++  rustPlatform,
++}:
++
++let
++  cargo = lib.importTOML ./src/Cargo.toml;
++in
++rustPlatform.buildRustPackage {
++  pname = cargo.package.name;
++  version = cargo.package.version;
++
++  src = ./src;
++
++  cargoLock.lockFile = ./src/Cargo.lock;
++
++  meta = {
++    description = "Output a path's realpath within a chroot.";
++    maintainers = [ lib.maintainers.elvishjerricco ];
++  };
++}
+diff --git a/pkgs/by-name/ch/chroot-realpath/src/Cargo.lock b/pkgs/by-name/ch/chroot-realpath/src/Cargo.lock
+new file mode 100644
+index 000000000000..d00f13df1877
+--- /dev/null
++++ b/pkgs/by-name/ch/chroot-realpath/src/Cargo.lock
+@@ -0,0 +1,7 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 3
++
++[[package]]
++name = "chroot-realpath"
++version = "0.1.0"
+diff --git a/pkgs/by-name/ch/chroot-realpath/src/Cargo.toml b/pkgs/by-name/ch/chroot-realpath/src/Cargo.toml
+new file mode 100644
+index 000000000000..52348e7596e9
+--- /dev/null
++++ b/pkgs/by-name/ch/chroot-realpath/src/Cargo.toml
+@@ -0,0 +1,9 @@
++[package]
++name = "chroot-realpath"
++version = "0.1.0"
++edition = "2021"
++
++[dependencies]
++
++[profile.release]
++opt-level = "z"
+diff --git a/pkgs/by-name/ch/chroot-realpath/src/src/main.rs b/pkgs/by-name/ch/chroot-realpath/src/src/main.rs
+new file mode 100644
+index 000000000000..4e7873bf0798
+--- /dev/null
++++ b/pkgs/by-name/ch/chroot-realpath/src/src/main.rs
+@@ -0,0 +1,24 @@
++use std::env;
++use std::io::{stdout, Error, ErrorKind, Write};
++use std::os::unix::ffi::OsStrExt;
++use std::os::unix::fs;
++
++fn main() -> std::io::Result<()> {
++    let args: Vec<String> = env::args().collect();
++
++    if args.len() != 3 {
++        return Err(Error::new(
++            ErrorKind::InvalidInput,
++            format!("Usage: {} <chroot> <path>", args[0]),
++        ));
++    }
++
++    fs::chroot(&args[1])?;
++    std::env::set_current_dir("/")?;
++
++    let path = std::fs::canonicalize(&args[2])?;
++
++    stdout().write_all(path.into_os_string().as_bytes())?;
++
++    Ok(())
++}

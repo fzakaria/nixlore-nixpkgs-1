@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dufs: 0.42.0 -> 0.43.0
-Date: Tue, 12 Nov 2024 15:47:22 +0000
-Message-ID: <355321.merged.1731426442@nixpkgs.nixlore.dev>
-In-Reply-To: <355321@nixpkgs.nixlore.dev>
-References: <355321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bazel_7: remove FHS wrapper for Linux, seems to not be needed
+Date: Tue, 12 Nov 2024 15:47:43 +0000
+Message-ID: <355451.c2470889527@nixpkgs.nixlore.dev>
+In-Reply-To: <355451@nixpkgs.nixlore.dev>
+References: <355451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355321
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355451#issuecomment-2470889527
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8daea9e07a73670fc386ece4f4471f58a943715a.
+@ofborg build bazel_7

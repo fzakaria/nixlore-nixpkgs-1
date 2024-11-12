@@ -1,29 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmenu-extended: init at 1.2.1
-Date: Fri, 08 Nov 2024 12:20:47 +0000
-Message-ID: <301107.rc1834313764@nixpkgs.nixlore.dev>
-In-Reply-To: <301107.patch.30c1750c6f6a@nixpkgs.nixlore.dev>
-References: <301107@nixpkgs.nixlore.dev> <301107.patch.30c1750c6f6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
+Date: Tue, 12 Nov 2024 20:13:48 +0000
+Message-ID: <301416.rc1838714300@nixpkgs.nixlore.dev>
+In-Reply-To: <301416.patch.843b91a0eee0@nixpkgs.nixlore.dev>
+References: <301416@nixpkgs.nixlore.dev> <301416.patch.843b91a0eee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301107#discussion_r1834313764
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1838714300
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dmenu-extended/package.nix b/pkgs/by-name/dm/dmenu-extended/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+> @@ -1,122 +1,178 @@
 > [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "An extension to dmenu for quickly opening files and folders";
-> +    homepage = "https://github.com/MarkHedleyJones/dmenu-extended";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ByteSudoer ];
-> +    mainProgram = "dmenu-extended";
+> -    lists.optionals (cudaVersionAtLeast "12.0") [ final.libnvjitlink.lib ]
+> -  );
+> +      brokenConditions = prevAttrs.brokenConditions // {
+> +        "libnvjitlink missing (CUDA >= 12.0)" =
+> +          !(cudaAtLeast "12.0" -> (libnvjitlink != null && libnvjitlink.lib != null));
+> +        "libcusparse missing (CUDA >= 12.1)" =
+> +          !(cudaAtLeast "12.1" -> (libcusparse != null && libcusparse.lib != null));
+> +      };
 
-```suggestion
-    mainProgram = "dmenu_extended_run";
-```
+Just noticed this leaks into the `.drv` file, affecting the hash

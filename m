@@ -1,29 +1,33 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `luarocks-packages-updater` script is flaky
-Date: Tue, 12 Nov 2024 13:25:37 +0000
-Message-ID: <339236.c2470525626@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 14:21:30 +0000
+Message-ID: <339236.c2470667356@nixpkgs.nixlore.dev>
 In-Reply-To: <339236@nixpkgs.nixlore.dev>
 References: <339236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2470525626
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2470667356
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-even after the rockspec update I get. 
 ```
-wget 'https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz'
---2024-11-12 13:54:55--  https://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz
-Resolving www.inf.puc-rio.br (www.inf.puc-rio.br)... 139.82.16.205
-Connecting to www.inf.puc-rio.br (www.inf.puc-rio.br)|139.82.16.205|:443... connected.
-ERROR: cannot verify www.inf.puc-rio.br's certificate, issued by ‘CN=R10,O=Let's Encrypt,C=US’:
-  Unable to locally verify the issuer's authority.
-To connect to www.inf.puc-rio.br insecurely, use `--no-check-certificate'.
+$ nix-shell -p openssl
+
+[nix-shell:~]$ openssl s_client -connect www.inf.puc-rio.br:443
+Connecting to 139.82.16.205
+CONNECTED(00000003)
+depth=0 CN=www.inf.puc-rio.br
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 CN=www.inf.puc-rio.br
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 CN=www.inf.puc-rio.br
+verify return:1
 ```
 
-firefox doesn't seem to mind though but firefox embeds its own certficiate store I think.
-I dont know how "lets encrypt" operates but I would assume it's one of the most dynamic out there ?
-the `cacert` package is a tag NSS_3_104_RTM. The repo contains lots of tags but does that mean we need https://github.com/nss-dev/nss/tree/NSS_3_106_RTM ? I tried `nix-shell maintainers/scripts/update.nix --argstr package cacert` which didn't seem to do anything, so I updated the package to NSS_3_106_RTM but as it's a core package, I am afraid it's rebuilding the work.
-Any insight @fpletz @lukegb ?
+They appear to be missing the leaf->intermediate chain, so we can't chain it back to the root store. wget doesn't implement AIA chasing so we can't resolve the certificate.
+
+Note that on MacOS the system wget uses Secure Transport, which _does_ implement AIA chasing.

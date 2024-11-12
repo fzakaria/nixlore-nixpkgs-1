@@ -1,19 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devmode: make reusable
-Date: Tue, 12 Nov 2024 08:54:35 +0000
-Message-ID: <354556.r2428869293@nixpkgs.nixlore.dev>
-In-Reply-To: <354556@nixpkgs.nixlore.dev>
-References: <354556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.setuptools: 75.1.0 -> 75.1.1
+Date: Tue, 12 Nov 2024 09:12:58 +0000
+Message-ID: <354579.c2469981509@nixpkgs.nixlore.dev>
+In-Reply-To: <354579@nixpkgs.nixlore.dev>
+References: <354579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354556#pullrequestreview-2428869293
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354579#issuecomment-2469981509
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-If it has been tested, I'm good.
-
-Reviewed-by: mightyiam <mightyiam@users.noreply.github.com>
+Can't we just merge this and then rebase https://github.com/NixOS/nixpkgs/pull/354627?

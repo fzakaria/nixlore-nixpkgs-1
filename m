@@ -1,48 +1,69 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
-Date: Tue, 12 Nov 2024 22:44:47 +0000
-Message-ID: <355545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
+Date: Tue, 12 Nov 2024 22:44:48 +0000
+Message-ID: <355545.patch.a05f1b8b10de@nixpkgs.nixlore.dev>
+In-Reply-To: <355545@nixpkgs.nixlore.dev>
+References: <355545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545/commits/a05f1b8b10de4517bf646438a58b8f4edcf17d1f
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cinnyapp/cinny/releases/tag/v4.2.3
-Fixes for [CVE-2024-50336](https://nvd.nist.gov/vuln/detail/CVE-2024-50336) / [GHSA-xvg8-m4x3-w6xr](https://github.com/matrix-org/matrix-js-sdk/security/advisories/GHSA-xvg8-m4x3-w6xr).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ci/cinny-desktop/package.nix   | 6 +++---
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355545
-base-commit: 45d55abd3964711133c2c3bdfdae82e178e9ce55
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 48bbe1fe8427..47e60f7d720b 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -20,18 +20,18 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "cinny-desktop";
+   # We have to be using the same version as cinny-web or this isn't going to work.
+-  version = "4.2.2";
++  version = "4.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny-desktop";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-W8WSnfUqWTtyb6x0Kmej5sAxsi1Kh/uDkIx6SZhgSvw=";
++    hash = "sha256-yNGzgkZXz/VroGGnZFqo5n2v3cE6/tvpQv5U4p27row=";
+   };
+ 
+   sourceRoot = "${src.name}/src-tauri";
+ 
+-  cargoHash = "sha256-rg4NdxyJfnEPmFjb2wKJcF7ga7t5WNX/LB0haOvGbXU=";
++  cargoHash = "sha256-0EIKozFwy7XihFRpjLZ3Am7h1wOU7ZGcHSoTnFnYzTU=";
+ 
+   postPatch =
+     let
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index b4eda88f64a7..58b9e26d7890 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -14,16 +14,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "cinny-unwrapped";
+-  version = "4.2.2";
++  version = "4.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     rev = "v${version}";
+-    hash = "sha256-S8vOydjQLL2JK5g8B/PBaDRd+Er3JEKrsYSkDrOdi2k=";
++    hash = "sha256-BoUQURCfEu5kocMm8T25cVl8hgZGxcxrMzQZOl2fAbY=";
+   };
+ 
+-  npmDepsHash = "sha256-W3XXrhg7BblS0w4jI6oQDNggt7G56AzHQKC9tD0TrvU=";
++  npmDepsHash = "sha256-fDoia6evCmXZgeIKL0coRo3yunX1dfud31ROgmop2Sc=";
+ 
+   # Fix error: no member named 'aligned_alloc' in the global namespace
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (

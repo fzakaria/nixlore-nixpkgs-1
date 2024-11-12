@@ -1,27 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
-Date: Tue, 12 Nov 2024 16:18:53 +0000
-Message-ID: <353724.rc1838391661@nixpkgs.nixlore.dev>
-In-Reply-To: <353724.rc1835513393@nixpkgs.nixlore.dev>
-References: <353724@nixpkgs.nixlore.dev> <353724.rc1835513393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.bids-validator: fix build
+Date: Tue, 12 Nov 2024 16:50:32 +0000
+Message-ID: <353943.c2471057269@nixpkgs.nixlore.dev>
+In-Reply-To: <353943@nixpkgs.nixlore.dev>
+References: <353943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#discussion_r1838391661
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353943#issuecomment-2471057269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  pname = "apidog";
-> +  version = "2.6.28";
-> +  name = "${pname}-${version}";
-> +
-> +  # First fetch the zip file
-> +  zipFile = fetchzip {
-> +    url = "https://file-assets.apidog.com/download/Apidog-linux-latest.zip";
-> +    sha256 = "sha256-8Lhyt3GkwBKBpdyd1phqDRPVsBZUwUNVpzG8UlaevwI=";
-
-@KiaraGrouwstra I just pushed the changes for the archive.org url :+1:
+@ofborg build python312Packages.heudiconv python312Packages.heudiconv.passthru.tests

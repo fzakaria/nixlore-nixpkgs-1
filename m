@@ -1,40 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miru: 5.5.6 -> 5.5.8, `with lib;` cleanup
-Date: Tue, 12 Nov 2024 09:26:32 +0000
-Message-ID: <355380.c2470019412@nixpkgs.nixlore.dev>
-In-Reply-To: <355380@nixpkgs.nixlore.dev>
-References: <355380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Tue, 12 Nov 2024 09:32:27 +0000
+Message-ID: <355231.c2470032779@nixpkgs.nixlore.dev>
+In-Reply-To: <355231@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355380#issuecomment-2470019412
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#issuecomment-2470032779
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks @Mindavi for the review.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355380`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- miru
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- miru
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- miru
+I'd also like some approval from the maintainers. At which point I'll write the release notes and then we can look to merge :slightly_smiling_face:

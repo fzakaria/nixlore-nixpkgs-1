@@ -1,49 +1,45 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aspell: fix clang-19 with upstream patch
-Date: Tue, 12 Nov 2024 13:25:04 +0000
-Message-ID: <355425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aspell: fix clang-19 with upstream patch
+Date: Tue, 12 Nov 2024 13:25:05 +0000
+Message-ID: <355425.patch.54b60d082895@nixpkgs.nixlore.dev>
+In-Reply-To: <355425@nixpkgs.nixlore.dev>
+References: <355425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355425/commits/54b60d082895f3da4d7bd93ad22444f187257dd2
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/GNUAspell/aspell/commit/ee6cbb12ff36a1e6618d7388a78dd4e0a2b44041
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/aspell/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@emilazy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355425
-base-commit: 235d9330858f6cd5205136d9b222eedbb4d2b010
+diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+index 8c152d32ef6c..c5ac805f6be5 100644
+--- a/pkgs/development/libraries/aspell/default.nix
++++ b/pkgs/development/libraries/aspell/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, fetchzip, perl, ncurses
++{ lib, stdenv, fetchpatch, fetchurl, fetchzip, perl, ncurses
+ 
+   # for tests
+ , aspell, glibc, runCommand
+@@ -27,7 +27,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-1toSs01C1Ff6YE5DWtSEp0su/80SD/QKzWuz+yiH0hs=";
+   };
+ 
+-  patches = lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
++  patches = [
++    # fix gcc-15 / clang-19 build. can remove on next update
++    (fetchpatch {
++      name = "fix-gcc-15-build.patch";
++      url = "https://github.com/GNUAspell/aspell/commit/ee6cbb12ff36a1e6618d7388a78dd4e0a2b44041.patch";
++      hash = "sha256-rW1FcfARdtT4wX+zGd2x/1K8zRp9JZhdR/zRd8RwPZA=";
++    })
++  ] ++ lib.optional searchNixProfiles ./data-dirs-from-nix-profiles.patch;
+ 
+   postPatch = ''
+     patch interfaces/cc/aspell.h < ${./clang.patch}

@@ -1,33 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `luarocks-packages-updater` script is flaky
-Date: Tue, 12 Nov 2024 14:21:30 +0000
-Message-ID: <339236.c2470667356@nixpkgs.nixlore.dev>
-In-Reply-To: <339236@nixpkgs.nixlore.dev>
-References: <339236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beatsabermodmanager: 0.0.5 -> 0.0.7
+Date: Tue, 12 Nov 2024 16:22:05 +0000
+Message-ID: <339370.c2470975498@nixpkgs.nixlore.dev>
+In-Reply-To: <339370@nixpkgs.nixlore.dev>
+References: <339370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2470667356
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339370#issuecomment-2470975498
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-shell -p openssl
+@ImUrX Hey  I noticed the source files for the tagged version of the package hasn't been updated but the prepacked binaries have (see screenshot below)... I think it may be for the best to target against the git source instead of the tagged releases since there's been [a couple of commits made that fixed the application version's number](https://github.com/affederaffe/BeatSaberModManager/compare/v0.0.6...main). Additionally, there's actually a [pretty major bug](https://github.com/affederaffe/BeatSaberModManager/issues/39) right now that I found that the manager isn't saving the mods 😓
 
-[nix-shell:~]$ openssl s_client -connect www.inf.puc-rio.br:443
-Connecting to 139.82.16.205
-CONNECTED(00000003)
-depth=0 CN=www.inf.puc-rio.br
-verify error:num=20:unable to get local issuer certificate
-verify return:1
-depth=0 CN=www.inf.puc-rio.br
-verify error:num=21:unable to verify the first certificate
-verify return:1
-depth=0 CN=www.inf.puc-rio.br
-verify return:1
-```
-
-They appear to be missing the leaf->intermediate chain, so we can't chain it back to the root store. wget doesn't implement AIA chasing so we can't resolve the certificate.
-
-Note that on MacOS the system wget uses Secure Transport, which _does_ implement AIA chasing.
+![image](https://github.com/user-attachments/assets/5416d47e-1d23-4707-9b77-a67752689892)

@@ -1,45 +1,17 @@
-From: "Saturn745" <gitcommits.8lvon@passinbox.com>
+From: "bonsairobo" <bonsairobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.31.0 -> 0.31.1
-Date: Tue, 12 Nov 2024 03:20:20 +0000
-Message-ID: <355333.patch.ca3d8f570bff@nixpkgs.nixlore.dev>
-In-Reply-To: <355333@nixpkgs.nixlore.dev>
-References: <355333@nixpkgs.nixlore.dev>
+Subject: Re: Cannot change `database_path` for matrix-conduit service
+Date: Tue, 12 Nov 2024 03:33:28 +0000
+Message-ID: <355318.c2469522624@nixpkgs.nixlore.dev>
+In-Reply-To: <355318@nixpkgs.nixlore.dev>
+References: <355318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355333/commits/ca3d8f570bfff6e1879a63c553efb5eca46117df
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355318#issuecomment-2469522624
+X-GitHub-Login: bonsairobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/netbirdio/netbird/compare/v0.31.0...0.31.1
+I just read through the relevant parts of the [systemd documentation](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html). It sounds like it's not `DynamicUser` but moreso `StateDirectory` that limits where the database may live. The reason for using `DynamicUser` is to prevent recycling user and group IDs which may be used to access files that might get leaked after deleting the user/group that owns them.
 
-Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.31.1
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index b1d49675dbd8..c1b746003be7 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.31.0";
-+  version = "0.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     rev = "v${version}";
--    hash = "sha256-e3oiIVma4p3tAfDUwKC9zzgTWDjqXZSWsykR47eE+kE=";
-+    hash = "sha256-tSMzLnqPwbMU/3k0JnubtWJ6GtaCtewBmBzUWrDocDY=";
-   };
- 
--  vendorHash = "sha256-kEwGJ2+xe7ct9ckMAE4l+2cBYcUXpoDVM3DohtzHqeY=";
-+  vendorHash = "sha256-XzJ+FzGlJpnRjDt0IDbe1i7zCEDgy0L9hE/Ltqo+SoE=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+I think it would be reasonable to add another option that explicitly allows placing the database in a custom location, so long as that option explicitly documents the security tradeoff.

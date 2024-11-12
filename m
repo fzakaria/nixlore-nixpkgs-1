@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.python-multipart: 0.0.12 -> 0.0.17
-Date: Tue, 12 Nov 2024 09:48:49 +0000
-Message-ID: <355304.c2470068525@nixpkgs.nixlore.dev>
-In-Reply-To: <355304@nixpkgs.nixlore.dev>
-References: <355304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-web: passthru conf to allow extending it via modules without discarding already set config
+Date: Tue, 12 Nov 2024 09:50:57 +0000
+Message-ID: <355225.r2429097876@nixpkgs.nixlore.dev>
+In-Reply-To: <355225@nixpkgs.nixlore.dev>
+References: <355225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355304#issuecomment-2470068525
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355225#pullrequestreview-2429097876
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Into python-updates, please.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

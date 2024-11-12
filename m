@@ -1,66 +1,45 @@
-From: "tomsrobots" <tomsrobots@users.noreply.github.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: xwayland "ninja: fatal: posix_spawn: No such file or directory"
-Date: Tue, 12 Nov 2024 18:11:41 +0000
-Message-ID: <355482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librewolf: 132.0.1 -> 132.0.1-1
+Date: Tue, 12 Nov 2024 18:14:40 +0000
+Message-ID: <355483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355482
-X-GitHub-Login: tomsrobots
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355483
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After updating to the latest flake on Unstable, I can no longer build and it looks like xwayland is the culprit. I am using Hyprland and including it in my configuration with the following:
-```
-{
-  programs.hyprland.enable = true;
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
-  xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
+## Things done
 
-  environment.systemPackages = with pkgs; [
-    hyprpicker
-    hyprcursor
-    hyprlock
-    hypridle
-    hyprpaper
-  ];
-}
-```
-
-When I build I get the following failure:
-```
-WARNING: Project specifies a minimum meson_version '>= 0.56.0' but uses features which were added in newer versions:
- * 0.62.0: {'pkgconfig.generate implicit variable for builtin directories'}
-
-xwayland 24.1.4
-
-  User defined options
-    auto_features    : enabled
-    bindir           : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/bin
-    buildtype        : plain
-    includedir       : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/include
-    infodir          : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/share/info
-    libdir           : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/lib
-    libexecdir       : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/libexec
-    localedir        : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/share/locale
-    mandir           : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/share/man
-    prefix           : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4
-    sbindir          : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/sbin
-    wrap_mode        : nodownload
-    default_font_path: /run/current-system/sw/share/X11/fonts
-    libunwind        : true
-    xcsecurity       : true
-    xkb_bin_dir      : /nix/store/ccf74j10l70plfqcgzyi98acqxx6nn0d-xkbcomp-1.4.7/bin
-    xkb_dir          : /nix/store/x0fhf03s4yprml8a0m3yzpxsq11anar8-xkeyboard-config-2.43/etc/X11/xkb
-    xkb_output_dir   : /nix/store/fidnip13ky1r8nwvs91s0i5p40wk2ylx-xwayland-24.1.4/share/X11/xkb/compiled
-
-Found ninja-1.12.1 at /nix/store/m5d2zsm9252fdr825lahyqxpn2av8136-ninja-1.12.1/bin/ninja
-mesonConfigurePhase: enabled\ parallel\ building
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-build flags: -j16
-ninja: fatal: posix_spawn: No such file or directory
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355482
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355483
+base-commit: ab20acce154962198bfc31e7f0a21bfa64ce0e7c

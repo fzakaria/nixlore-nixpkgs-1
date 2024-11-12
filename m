@@ -1,48 +1,48 @@
 From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.rectangle-packer: init at 2.0.2
-Date: Tue, 12 Nov 2024 20:25:16 +0000
-Message-ID: <355506.patch.52ffcb6cd485@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.klayout: init at 0.29.8
+Date: Tue, 12 Nov 2024 20:25:17 +0000
+Message-ID: <355506.patch.6f738e08020e@nixpkgs.nixlore.dev>
 In-Reply-To: <355506@nixpkgs.nixlore.dev>
 References: <355506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506/commits/52ffcb6cd48558837534f583a54fd2398c65add1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506/commits/6f738e08020e547aad51ba6538c01deed916e076
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rectangle-packer/default.nix              | 46 +++++++++++++++++++
+ .../python-modules/klayout/default.nix        | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/rectangle-packer/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/klayout/default.nix
 
-diff --git a/pkgs/development/python-modules/rectangle-packer/default.nix b/pkgs/development/python-modules/rectangle-packer/default.nix
+diff --git a/pkgs/development/python-modules/klayout/default.nix b/pkgs/development/python-modules/klayout/default.nix
 new file mode 100644
-index 000000000000..53a58f1246b6
+index 000000000000..a70f384459f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/rectangle-packer/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/klayout/default.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
++  fetchPypi,
++  curl,
 +  cython,
-+  pytestCheckHook,
++  expat,
++  libpng,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rectangle-packer";
-+  version = "2.0.2";
++  pname = "klayout";
++  version = "0.29.8";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Penlect";
-+    repo = "rectangle-packer";
-+    rev = version;
-+    hash = "sha256-YsMLB9jfAC5yB8TnlY9j6ybXM2ILireOgQ8m8wYo4ts=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-21EPhFb/JMZdyuHDXIxhnLTpHUPxKU24cnodH9oX2q8=";
 +  };
 +
 +  build-system = [
@@ -50,36 +50,32 @@ index 000000000000..53a58f1246b6
 +    setuptools
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'Cython<3.0.0' 'Cython'
-+  '';
++  buildInputs = [
++    curl
++    expat
++    libpng
++  ];
 +
-+  pythonImportsCheck = [ "rpack" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  preCheck = ''
-+    rm -r rpack
-+  '';
++  pythonImportsCheck = [ "klayout" ];
 +
 +  meta = with lib; {
-+    description = "Pack a set of rectangles into a bounding box with minimum area";
-+    homepage = "https://github.com/Penlect/rectangle-packer";
-+    license = licenses.mit;
++    description = "KLayout’s Python API";
++    homepage = "https://github.com/KLayout/klayout";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ fbeffa ];
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 82fa2848eb79..69a70fb37512 100644
+index 69a70fb37512..b69f15324023 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13914,6 +13914,8 @@ self: super: with self; {
+@@ -7005,6 +7005,8 @@ self: super: with self; {
  
-   rectpack = callPackage ../development/python-modules/rectpack { };
+   klaus = callPackage ../development/python-modules/klaus { };
  
-+  rectangle-packer = callPackage ../development/python-modules/rectangle-packer { };
++  klayout = callPackage ../development/python-modules/klayout { };
 +
-   recurring-ical-events = callPackage ../development/python-modules/recurring-ical-events { };
+   klein = callPackage ../development/python-modules/klein { };
  
-   recursive-pth-loader = toPythonModule (callPackage ../development/python-modules/recursive-pth-loader { });
+   kmapper = callPackage ../development/python-modules/kmapper { };

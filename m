@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: remove unused `patchRegistryDeps`
-Date: Tue, 12 Nov 2024 20:15:16 +0000
-Message-ID: <355252.merged.1731442516@nixpkgs.nixlore.dev>
-In-Reply-To: <355252@nixpkgs.nixlore.dev>
-References: <355252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: patch with XSA-464
+Date: Tue, 12 Nov 2024 20:15:31 +0000
+Message-ID: <355434.r2430605140@nixpkgs.nixlore.dev>
+In-Reply-To: <355434@nixpkgs.nixlore.dev>
+References: <355434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355252
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355434#pullrequestreview-2430605140
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3ead4bb4ecaf7fcaf500d90449094360ad3f17b1.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

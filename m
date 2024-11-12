@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minifox: init at 0.13
-Date: Tue, 05 Nov 2024 14:36:45 +0000
-Message-ID: <280265.r2415814990@nixpkgs.nixlore.dev>
-In-Reply-To: <280265@nixpkgs.nixlore.dev>
-References: <280265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/systemd-boot: init boot counting"
+Date: Tue, 12 Nov 2024 20:54:09 +0000
+Message-ID: <280147.c2471561178@nixpkgs.nixlore.dev>
+In-Reply-To: <280147@nixpkgs.nixlore.dev>
+References: <280147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280265#pullrequestreview-2415814990
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280147#issuecomment-2471561178
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have left some suggestions. If you are no longer interested in this PR feel free to close.
+Oh no. This looks dead, isn't it?

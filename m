@@ -1,13 +1,13 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_25: init at 2.25.2
-Date: Tue, 12 Nov 2024 21:35:39 +0000
-Message-ID: <355350.c2471632335@nixpkgs.nixlore.dev>
-In-Reply-To: <355350@nixpkgs.nixlore.dev>
-References: <355350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jsonargparse: 4.33.2 -> 4.34.0
+Date: Tue, 12 Nov 2024 21:36:23 +0000
+Message-ID: <355524.c2471633525@nixpkgs.nixlore.dev>
+In-Reply-To: <355524@nixpkgs.nixlore.dev>
+References: <355524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355350#issuecomment-2471632335
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355524#issuecomment-2471633525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 355350`
+Command: `nixpkgs-review pr 355524`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :x: 5 packages failed to build:
+  :white_check_mark: 4 packages built:
 
-- nixVersions.nix_2_25
-- nixVersions.nix_2_25.debug
-- nixVersions.nix_2_25.dev
-- nixVersions.nix_2_25.doc
-- nixVersions.nix_2_25.man
+- python311Packages.jsonargparse
+- python311Packages.jsonargparse.dist
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist

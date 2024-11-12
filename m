@@ -1,58 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.optuna: 4.0.0 -> 4.1.0
-Date: Tue, 12 Nov 2024 02:09:50 +0000
-Message-ID: <355324.patch.c4b7d21c6b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <355324@nixpkgs.nixlore.dev>
-References: <355324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ventoy: fix defaultGuiType option
+Date: Tue, 12 Nov 2024 02:11:16 +0000
+Message-ID: <355196.rc1837389610@nixpkgs.nixlore.dev>
+In-Reply-To: <355196.patch.45f9734009c5@nixpkgs.nixlore.dev>
+References: <355196@nixpkgs.nixlore.dev> <355196.patch.45f9734009c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355324/commits/c4b7d21c6b0e03b5701dc5d61a887519ac3284aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355196#discussion_r1837389610
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/optuna/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/ve/ventoy/package.nix b/pkgs/by-name/ve/ventoy/package.nix
+> @@ -28,14 +28,12 @@
+> [...]
+> -, withQt5 ? false
+> +, withGtk3 ? defaultGuiType == "gtk3"
+> +, withQt5 ? defaultGuiType == "qt5"
+>  , libsForQt5
+>  }:
+>  
+>  assert lib.elem defaultGuiType [ "" "gtk3" "qt5" ];
+> -assert defaultGuiType == "gtk3" -> withGtk3;
 
-diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-index 37675f4b5807..85f3062a8b9b 100644
---- a/pkgs/development/python-modules/optuna/default.nix
-+++ b/pkgs/development/python-modules/optuna/default.nix
-@@ -37,30 +37,28 @@
-   torchvision,
-   tqdm,
-   wandb,
--  wheel,
-   xgboost,
- }:
- 
- buildPythonPackage rec {
-   pname = "optuna";
--  version = "4.0.0";
-+  version = "4.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "optuna";
-     repo = "optuna";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZCK6otX90s8SB91TLkKwJ4net2dGmAKdIESeHXy87K0=";
-+    hash = "sha256-wIgYExxJEWFxEadBuCsxEIcW2/J6EVybW1jp83gIMjY=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
--    wheel
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     alembic
-     colorlog
-     numpy
+The asserts should be kept, given that the user can possibly set the inputs in weird ways.

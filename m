@@ -1,17 +1,27 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: init at 2.2.6
-Date: Tue, 12 Nov 2024 15:38:06 +0000
-Message-ID: <353814.c2470865422@nixpkgs.nixlore.dev>
-In-Reply-To: <353814@nixpkgs.nixlore.dev>
-References: <353814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
+Date: Tue, 12 Nov 2024 16:18:53 +0000
+Message-ID: <353724.rc1838391661@nixpkgs.nixlore.dev>
+In-Reply-To: <353724.rc1835513393@nixpkgs.nixlore.dev>
+References: <353724@nixpkgs.nixlore.dev> <353724.rc1835513393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353814#issuecomment-2470865422
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#discussion_r1838391661
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i seem to also get a run-time error tho about the db, for which it similarly defaults to trying to write to the nix store:
+> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  pname = "apidog";
+> +  version = "2.6.28";
+> +  name = "${pname}-${version}";
+> +
+> +  # First fetch the zip file
+> +  zipFile = fetchzip {
+> +    url = "https://file-assets.apidog.com/download/Apidog-linux-latest.zip";
+> +    sha256 = "sha256-8Lhyt3GkwBKBpdyd1phqDRPVsBZUwUNVpzG8UlaevwI=";
 
-You need to change the database path in `settings.json`. I am going to update my instructions with this precision, thanks!
+@KiaraGrouwstra I just pushed the changes for the archive.org url :+1:

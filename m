@@ -1,27 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daggerfall-unity: init at 1.1.1
-Date: Tue, 12 Nov 2024 22:03:21 +0000
-Message-ID: <350177.rc1838830801@nixpkgs.nixlore.dev>
-In-Reply-To: <350177.rc1838037836@nixpkgs.nixlore.dev>
-References: <350177@nixpkgs.nixlore.dev> <350177.rc1838037836@nixpkgs.nixlore.dev>
+Subject: Re: xen: ipxe is passed as directory (of the package) but not the firmware file
+Date: Tue, 12 Nov 2024 23:01:19 +0000
+Message-ID: <350179.closed.1731452479@nixpkgs.nixlore.dev>
+In-Reply-To: <350179@nixpkgs.nixlore.dev>
+References: <350179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350177#discussion_r1838830801
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350179
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/daggerfall-unity/package.nix b/pkgs/by-name/da/daggerfall-unity/package.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      cp --recursive * "$out"
-> +    ''
-> +    + (lib.strings.concatStringsSep "\n" (
-> +      map (docFile: ''
-> +        cp "${docFile}" "$out/share/doc/${docFile.name}"
-> +      '') docFiles
-> +    ))
-> +    + ''
-
-Done, thanks!
+Closed.

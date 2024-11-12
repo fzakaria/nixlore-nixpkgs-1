@@ -1,30 +1,40 @@
-From: "Xinglu Chen" <public@yoctocell.xyz>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] protobuf3: add yoctocell as maintainer
-Date: Tue, 12 Nov 2024 09:13:17 +0000
-Message-ID: <355381.patch.65622e274d2c@nixpkgs.nixlore.dev>
-In-Reply-To: <355381@nixpkgs.nixlore.dev>
-References: <355381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: re-add perl to $PATH
+Date: Tue, 12 Nov 2024 09:16:08 +0000
+Message-ID: <355266.c2469988363@nixpkgs.nixlore.dev>
+In-Reply-To: <355266@nixpkgs.nixlore.dev>
+References: <355266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355381/commits/65622e274d2c8cb143bde0df0fb86e4d711ceacf
-X-GitHub-Login: yoctocell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355266#issuecomment-2469988363
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/generic-v3.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
-index cfcaa5551526..8326b2eabb82 100644
---- a/pkgs/development/libraries/protobuf/generic-v3.nix
-+++ b/pkgs/development/libraries/protobuf/generic-v3.nix
-@@ -52,6 +52,7 @@ mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation {
-     license = lib.licenses.bsd3;
-     mainProgram = "protoc";
-     platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ yoctocell ];
-   };
- };
- in mkProtobufDerivation(if (stdenv.buildPlatform != stdenv.hostPlatform)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355266`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- immich
+- immich-machine-learning
+- immich-machine-learning.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- immich
+- immich-machine-learning
+- immich-machine-learning.dist
+
+---
+### `aarch64-darwin`

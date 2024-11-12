@@ -1,22 +1,30 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uvloop: use system libuv
-Date: Tue, 12 Nov 2024 18:36:14 +0000
-Message-ID: <351870.c2471287459@nixpkgs.nixlore.dev>
-In-Reply-To: <351870@nixpkgs.nixlore.dev>
-References: <351870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
+Date: Tue, 12 Nov 2024 18:54:36 +0000
+Message-ID: <351933.rc1838613177@nixpkgs.nixlore.dev>
+In-Reply-To: <351933.rc1838528467@nixpkgs.nixlore.dev>
+References: <351933@nixpkgs.nixlore.dev> <351933.rc1838528467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351870#issuecomment-2471287459
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#discussion_r1838613177
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to python-updates, but 1263 commits from the haskell-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the haskell-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to haskell-updates
-- If the changes should go to the python-updates branch, rebase your PR onto the merge base with the python-updates branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/python-updates HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto df07f2434ab2dc7f52e9479ff77688aa286dc22a c0c77416acb81f698a292bae7bf3c1d524d421d9
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/ma/marytts/package.nix b/pkgs/by-name/ma/marytts/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "marytts";
+> +  version = "5.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "marytts";
+> +    repo = "marytts";
+> +    rev = "1c2aaa0751b7cef8ae83216dd78b4c61232b3840";
+
+I mentioned this above in the PR description: 5.2.1 is quite literally impossible to package (you're welcome to try tracking down lost build artifacts if you want to)
+> NOTE: The latest stable version, 5.2.1, is unfortunately impossible to package as there exists no prebuilt artifacts of it remaining and some of its dependencies have been pulled from Maven Central. The latest unstable version works just fine though
+
+EDIT: I think I know why now — I somehow didn't change the package version to unstable 🤦🏼‍♀️

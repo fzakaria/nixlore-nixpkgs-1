@@ -1,49 +1,56 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "Massimo Gengarelli" <massimo.gengarelli@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proton-pass: fix login failures caused by missing TLS certificates
-Date: Tue, 12 Nov 2024 09:52:02 +0000
-Message-ID: <355388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proton-pass: fix login failures caused by missing TLS certificates
+Date: Tue, 12 Nov 2024 09:52:03 +0000
+Message-ID: <355388.patch.e09ef55467a9@nixpkgs.nixlore.dev>
+In-Reply-To: <355388@nixpkgs.nixlore.dev>
+References: <355388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355388/commits/e09ef55467a909d7c87c4b32de1478fbc9365b5c
 X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using ASAR, we need to hardcode the path where the assets will be found, otherwise it won't work.
-
-Closes #355095
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When using ASAR, we need to hardcode the path where the assets will be
+found, otherwise it won't work.
 ---
+ pkgs/by-name/pr/proton-pass/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355388
-base-commit: 50ff833cd80058c16c846f934dcb591b49eb8046
+diff --git a/pkgs/by-name/pr/proton-pass/package.nix b/pkgs/by-name/pr/proton-pass/package.nix
+index 82ab6501009e..954126d7e91d 100644
+--- a/pkgs/by-name/pr/proton-pass/package.nix
++++ b/pkgs/by-name/pr/proton-pass/package.nix
+@@ -25,11 +25,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     asar
+   ];
+ 
+-  # Rebuild the ASAR archive with the assets embedded
++  # Rebuild the ASAR archive, hardcoding the resourcesPath
+   preInstall = ''
+     asar extract usr/lib/proton-pass/resources/app.asar tmp
+-    cp -r usr/lib/proton-pass/resources/assets/ tmp/
+     rm usr/lib/proton-pass/resources/app.asar
++    substituteInPlace tmp/.webpack/main/index.js \
++      --replace-fail "process.resourcesPath" "'$out/share/proton-pass'"
+     asar pack tmp/ usr/lib/proton-pass/resources/app.asar
+     rm -fr tmp
+   '';
+@@ -38,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
+     mkdir -p $out/share/proton-pass
+     cp -r usr/share/ $out/
+-    cp -r usr/lib/proton-pass/resources/app.asar $out/share/proton-pass/
++    cp -r usr/lib/proton-pass/resources/{app.asar,assets} $out/share/proton-pass/
+     runHook postInstall
+   '';
+ 
+@@ -46,6 +47,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     makeWrapper ${lib.getExe electron} $out/bin/proton-pass \
+       --add-flags $out/share/proton-pass/app.asar \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
+       --set-default ELECTRON_IS_DEV 0 \
+       --inherit-argv0
+   '';

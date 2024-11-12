@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.41 -> 0.4.42
-Date: Tue, 12 Nov 2024 07:25:15 +0000
-Message-ID: <355138.r2428751743@nixpkgs.nixlore.dev>
-In-Reply-To: <355138@nixpkgs.nixlore.dev>
-References: <355138@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.wsgidav: No module named 'cheroot'
+Date: Tue, 12 Nov 2024 08:02:19 +0000
+Message-ID: <355155.closed.1731398539@nixpkgs.nixlore.dev>
+In-Reply-To: <355155@nixpkgs.nixlore.dev>
+References: <355155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355138#pullrequestreview-2428751743
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355155
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Closed.

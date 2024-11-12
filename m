@@ -1,66 +1,49 @@
-From: "Samuel Tardieu" <sam@rfc1149.net>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-twig: init
-Date: Tue, 12 Nov 2024 12:10:18 +0000
-Message-ID: <355404.patch.07ccfe68437c@nixpkgs.nixlore.dev>
-In-Reply-To: <355404@nixpkgs.nixlore.dev>
-References: <355404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gollama: init at 1.27.17
+Date: Tue, 12 Nov 2024 12:14:14 +0000
+Message-ID: <355405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355404/commits/07ccfe68437c7cd4fc368df73a9b50b646db9a6e
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355405
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
- .../tree-sitter/grammars/tree-sitter-twig.json       | 12 ++++++++++++
- .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
- 3 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-twig.json
+Closes #355119
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index d4a5de263d2a..f67e28ff950f 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -103,6 +103,7 @@
-   tree-sitter-toml = lib.importJSON ./tree-sitter-toml.json;
-   tree-sitter-tsq = lib.importJSON ./tree-sitter-tsq.json;
-   tree-sitter-turtle = lib.importJSON ./tree-sitter-turtle.json;
-+  tree-sitter-twig = lib.importJSON ./tree-sitter-twig.json;
-   tree-sitter-typescript = lib.importJSON ./tree-sitter-typescript.json;
-   tree-sitter-typst = lib.importJSON ./tree-sitter-typst.json;
-   tree-sitter-uiua = lib.importJSON ./tree-sitter-uiua.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-twig.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-twig.json
-new file mode 100644
-index 000000000000..bb283c7ca620
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-twig.json
-@@ -0,0 +1,12 @@
-+{
-+  "url": "https://github.com/kaermorchen/tree-sitter-twig",
-+  "rev": "082de47a4a9bab710a4b5284324bd9b60655859b",
-+  "date": "2023-07-29T12:16:03+03:00",
-+  "path": "/nix/store/0mgjx9hzgdnn8svyc89flhr2g6gav473-tree-sitter-twig",
-+  "sha256": "0n9dgm9gld69k8x505y00lh922pacq51vzvfzn62claahvmq5kc2",
-+  "hash": "sha256-gs2C64ZKUSaM/W7/HQpm6gqRIAXAF1A6msk0+lJ9LVk=",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index 3c45e4b74089..a48c279f1533 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -455,6 +455,10 @@ let
-       orga = "grafana";
-       repo = "tree-sitter-river";
-     };
-+    "tree-sitter-twig" = {
-+      orga = "kaermorchen";
-+      repo = "tree-sitter-twig";
-+    };
-   };
- 
-   allGrammars =
+Add [gollama](https://github.com/sammcj/gollama) to nixpkgs, a go tool for managing ollama models.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355405
+base-commit: 03bf2d9300890eab1cd7e574fbbb02dd2858aa99

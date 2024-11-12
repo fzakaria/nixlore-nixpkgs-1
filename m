@@ -1,15 +1,17 @@
-From: "wetneb" <wetneb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request:mergiraf
-Date: Tue, 12 Nov 2024 16:12:31 +0000
-Message-ID: <354822.c2470951666@nixpkgs.nixlore.dev>
-In-Reply-To: <354822@nixpkgs.nixlore.dev>
-References: <354822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlboiler: 4.16.2 -> 4.17.0
+Date: Tue, 12 Nov 2024 16:34:17 +0000
+Message-ID: <355014.r2430127012@nixpkgs.nixlore.dev>
+In-Reply-To: <355014@nixpkgs.nixlore.dev>
+References: <355014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354822#issuecomment-2470951666
-X-GitHub-Login: wetneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355014#pullrequestreview-2430127012
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about the mess, I made 0.3.0 which hopefully solves the problem!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

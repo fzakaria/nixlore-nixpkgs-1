@@ -1,22 +1,27 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2: switch to apple-sdk_11
-Date: Tue, 12 Nov 2024 08:34:35 +0000
-Message-ID: <355344.rc1837679027@nixpkgs.nixlore.dev>
-In-Reply-To: <355344.patch.97e7b8bed53b@nixpkgs.nixlore.dev>
-References: <355344@nixpkgs.nixlore.dev> <355344.patch.97e7b8bed53b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-utils: wrap programs
+Date: Tue, 12 Nov 2024 08:36:23 +0000
+Message-ID: <355259.rc1837681538@nixpkgs.nixlore.dev>
+In-Reply-To: <355259.patch.d87f62c8170b@nixpkgs.nixlore.dev>
+References: <355259@nixpkgs.nixlore.dev> <355259.patch.d87f62c8170b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355344#discussion_r1837679027
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355259#discussion_r1837681538
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ngtcp2/default.nix b/pkgs/development/libraries/ngtcp2/default.nix
-> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
->      nghttp3
->      quictls
->    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> diff --git a/pkgs/by-name/am/amazon-ec2-utils/package.nix b/pkgs/by-name/am/amazon-ec2-utils/package.nix
+> @@ -20,64 +26,84 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +  meta = {
+>      description = "Contains a set of utilities and settings for Linux deployments in EC2";
+>      homepage = "https://github.com/amazonlinux/amazon-ec2-utils";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [
 
-```suggestion
-```
+We can add me as a maintainer here

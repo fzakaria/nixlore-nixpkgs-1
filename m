@@ -1,72 +1,71 @@
 From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.rectpack: init at 0.2.2
-Date: Tue, 12 Nov 2024 20:25:14 +0000
-Message-ID: <355506.patch.8cd90aba7cf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.ruamel-yaml-string: init at 0.1.1
+Date: Tue, 12 Nov 2024 20:25:15 +0000
+Message-ID: <355506.patch.60cde9e4b9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <355506@nixpkgs.nixlore.dev>
 References: <355506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506/commits/8cd90aba7cf9cf3a79ec410a7c0cbee45cddd1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506/commits/60cde9e4b9f226a7ea526efddcb9b3aaca9ee6a8
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rectpack/default.nix       | 33 +++++++++++++++++++
+ .../ruamel-yaml-string/default.nix            | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/rectpack/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ruamel-yaml-string/default.nix
 
-diff --git a/pkgs/development/python-modules/rectpack/default.nix b/pkgs/development/python-modules/rectpack/default.nix
+diff --git a/pkgs/development/python-modules/ruamel-yaml-string/default.nix b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
 new file mode 100644
-index 000000000000..d469d7021ef3
+index 000000000000..0634359f6511
 --- /dev/null
-+++ b/pkgs/development/python-modules/rectpack/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  setuptools,
++  ruamel-yaml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rectpack";
-+  version = "0.2.2";
++  pname = "ruamel-yaml-string";
++  version = "0.1.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "secnot";
-+    repo = "rectpack";
-+    rev = version;
-+    hash = "sha256-kU0TT3wiudcLXrT+lYPYHYRtf7aNj/IKpnYKb/H91ng=";
++  src = fetchPypi {
++    inherit version;
++    pname = "ruamel.yaml.string";
++    hash = "sha256-enrtzAVdRcAE04t1b1hHTr77EGhR9M5WzlhBVwl4Q1A=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  # tests are base on nose
-+  doCheck = false;
++  dependencies = [ ruamel-yaml ];
 +
-+  pythonImportsCheck = [ "rectpack" ];
++  pythonImportsCheck = [ "ruamel.yaml" ];
 +
 +  meta = with lib; {
-+    description = "Collection of algorithms for solving the 2D knapsack problem";
-+    homepage = "https://github.com/secnot/rectpack";
-+    license = licenses.asl20;
++    description = "Add dump_to_string/dumps method that returns YAML document as string";
++    homepage = "https://sourceforge.net/projects/ruamel-yaml-string/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fbeffa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6a004a1d6b3..22129349db53 100644
+index 22129349db53..82fa2848eb79 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13912,6 +13912,8 @@ self: super: with self; {
+@@ -14334,6 +14334,8 @@ self: super: with self; {
  
-   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
+   ruamel-yaml-clib = callPackage ../development/python-modules/ruamel-yaml-clib { };
  
-+  rectpack = callPackage ../development/python-modules/rectpack { };
++  ruamel-yaml-string = callPackage ../development/python-modules/ruamel-yaml-string { };
 +
-   recurring-ical-events = callPackage ../development/python-modules/recurring-ical-events { };
+   rubicon-objc = callPackage ../development/python-modules/rubicon-objc { };
  
-   recursive-pth-loader = toPythonModule (callPackage ../development/python-modules/recursive-pth-loader { });
+   rubymarshal = callPackage ../development/python-modules/rubymarshal { };

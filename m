@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Tue, 12 Nov 2024 05:14:11 +0000
-Message-ID: <355053.c2469627000@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gaphor: 2.26.0 -> 2.27.0
+Date: Tue, 12 Nov 2024 06:21:54 +0000
+Message-ID: <355050.merged.1731392514@nixpkgs.nixlore.dev>
+In-Reply-To: <355050@nixpkgs.nixlore.dev>
+References: <355050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#issuecomment-2469627000
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355050
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Think this recommendation applies here: https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions
-
-Awesome, thanks for the pointer!
+Merged into master as 25dfc053af54e8ce7d12c726734d04177574248a.

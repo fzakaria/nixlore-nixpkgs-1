@@ -1,17 +1,28 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: 2.20240825.2 -> 2.20241110.0
-Date: Tue, 12 Nov 2024 11:08:10 +0000
-Message-ID: <355279.r2429287435@nixpkgs.nixlore.dev>
-In-Reply-To: <355279@nixpkgs.nixlore.dev>
-References: <355279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
+Date: Tue, 12 Nov 2024 11:09:35 +0000
+Message-ID: <355393.c2470246143@nixpkgs.nixlore.dev>
+In-Reply-To: <355393@nixpkgs.nixlore.dev>
+References: <355393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355279#pullrequestreview-2429287435
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#issuecomment-2470246143
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 355393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+  10 packages built:
+
+- open-webui
+- open-webui.dist
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
+- python311Packages.primp
+- python311Packages.primp.dist
+- python312Packages.duckduckgo-search
+- python312Packages.duckduckgo-search.dist
+- python312Packages.primp
+- python312Packages.primp.dist

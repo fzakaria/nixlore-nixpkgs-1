@@ -1,36 +1,55 @@
-From: "Anifyuli" <Anifyuli@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`conda`_4.11.0_=E2=86=92_24.9.3.dev41?=
-Date: Tue, 12 Nov 2024 03:12:53 +0000
-Message-ID: <355332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.schwifty: 2024.9.0 -> 2024.11.0
+Date: Tue, 12 Nov 2024 03:13:40 +0000
+Message-ID: <355310.c2469506064@nixpkgs.nixlore.dev>
+In-Reply-To: <355310@nixpkgs.nixlore.dev>
+References: <355310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355332
-X-GitHub-Login: Anifyuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355310#issuecomment-2469506064
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `conda`
-- Latest released version: 24.9.3.dev41
+## `nixpkgs-review` result
 
-- Current version on the unstable channel: 4.11.0
-- Current version on the stable/release channel: 4.11.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@jluttine @bhipple @stuebinm @mcmah309
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Command: `nixpkgs-review pr 355310`
 
 ---
+### `x86_64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 3 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- banking
+- python311Packages.schwifty
+- python312Packages.schwifty
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355332
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- banking
+- python311Packages.schwifty
+- python312Packages.schwifty
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- banking
+- python311Packages.schwifty
+- python312Packages.schwifty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- banking
+- python311Packages.schwifty
+- python312Packages.schwifty

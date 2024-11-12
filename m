@@ -1,31 +1,43 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miniflux: add adamcstephens as maintainer
-Date: Tue, 12 Nov 2024 15:17:55 +0000
-Message-ID: <355453.patch.49b9f8f39bd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] miniflux: 2.2.2 -> 2.2.3
+Date: Tue, 12 Nov 2024 15:17:56 +0000
+Message-ID: <355453.patch.b028d7c423c7@nixpkgs.nixlore.dev>
 In-Reply-To: <355453@nixpkgs.nixlore.dev>
 References: <355453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355453/commits/49b9f8f39bd52b6291ad5f92cac9fb8759152505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355453/commits/b028d7c423c78cc1a72ca6c1ce5632240b3cbcde
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://miniflux.app/releases/2.2.3.html
 ---
- pkgs/by-name/mi/miniflux/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mi/miniflux/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/mi/miniflux/package.nix b/pkgs/by-name/mi/miniflux/package.nix
-index 457c22e7d243..74b79f27c972 100644
+index 74b79f27c972..09e7c4f6927d 100644
 --- a/pkgs/by-name/mi/miniflux/package.nix
 +++ b/pkgs/by-name/mi/miniflux/package.nix
-@@ -35,7 +35,7 @@ buildGoModule rec {
-     description = "Minimalist and opinionated feed reader";
-     homepage = "https://miniflux.app/";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ rvolosatovs benpye emilylange ];
-+    maintainers = with maintainers; [ rvolosatovs benpye emilylange adamcstephens ];
-     mainProgram = "miniflux";
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "miniflux";
+-  version = "2.2.2";
++  version = "2.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "miniflux";
+     repo = "v2";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-FAeUhB05mDcdlHzJRLJR9mSKeqpKWed4Kxa89j/pjOQ=";
++    hash = "sha256-B/joQJ64/NPiZo1JEAhcrHLQ67m1oVTbmBk3drZ8lC4=";
    };
- }
+ 
+-  vendorHash = "sha256-FVm6kTZFp6qSUUuB2R4owzSxk+zfBWW1o7kOFadSS38=";
++  vendorHash = "sha256-hzgfuwewJDIz/iaBU3lyB2/mAxYGTWsKkaqAiCkPQQ0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

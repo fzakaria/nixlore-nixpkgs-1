@@ -1,47 +1,48 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "wattmto" <dev@wattmto.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] maintainers: rename milran to wattmto
-Date: Tue, 12 Nov 2024 11:09:44 +0000
-Message-ID: <355397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: Update email and rename
+Date: Tue, 12 Nov 2024 11:09:45 +0000
+Message-ID: <355397.patch.adcf88bfe863@nixpkgs.nixlore.dev>
+In-Reply-To: <355397@nixpkgs.nixlore.dev>
+References: <355397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355397/commits/adcf88bfe863bd9d7f96f18b2c277ed105ea0135
 X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename maintainer and update email.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355397
-base-commit: 436183649d8cffec0bac55fdab4a2c5308a1f083
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d3ecb904c794..6c44d1832a30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14352,12 +14352,6 @@
+     githubId = 5378535;
+     name = "Milo Gertjejansen";
+   };
+-  milran = {
+-    email = "milranmike@protonmail.com";
+-    github = "wattmto";
+-    githubId = 93639059;
+-    name = "Milran Mike";
+-  };
+   mimame = {
+     email = "miguel.madrid.mencia@gmail.com";
+     github = "mimame";
+@@ -23327,6 +23321,12 @@
+     github = "water-sucks";
+     githubId = 68445574;
+   };
++  wattmto = {
++    email = "dev@wattmto.dev";
++    github = "wattmto";
++    githubId = 93639059;
++    name = "wattmto";
++  };
+   waynr = {
+     name = "Wayne Warren";
+     email = "wayne.warren.s@gmail.com";

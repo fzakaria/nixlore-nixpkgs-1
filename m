@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocoapods: 1.15.1 -> 1.16.2
-Date: Tue, 12 Nov 2024 14:58:48 +0000
-Message-ID: <353856.c2470763530@nixpkgs.nixlore.dev>
-In-Reply-To: <353856@nixpkgs.nixlore.dev>
-References: <353856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: init at 2.2.6
+Date: Tue, 12 Nov 2024 15:38:06 +0000
+Message-ID: <353814.c2470865422@nixpkgs.nixlore.dev>
+In-Reply-To: <353814@nixpkgs.nixlore.dev>
+References: <353814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353856#issuecomment-2470763530
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353814#issuecomment-2470865422
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> i seem to also get a run-time error tho about the db, for which it similarly defaults to trying to write to the nix store:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4830
+You need to change the database path in `settings.json`. I am going to update my instructions with this precision, thanks!

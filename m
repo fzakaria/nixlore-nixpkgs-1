@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages_8_19.autosubst-ocaml: init at 1.1
+Subject: Re: [PATCH 0/1] autosubst2: init at 0-unstable-2022-07-04
 Date: Tue, 12 Nov 2024 02:41:53 +0000
-Message-ID: <355194.c2469477345@nixpkgs.nixlore.dev>
-In-Reply-To: <355194@nixpkgs.nixlore.dev>
-References: <355194@nixpkgs.nixlore.dev>
+Message-ID: <355211.c2469477353@nixpkgs.nixlore.dev>
+In-Reply-To: <355211@nixpkgs.nixlore.dev>
+References: <355211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355194#issuecomment-2469477345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355211#issuecomment-2469477353
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

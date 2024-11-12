@@ -1,27 +1,32 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "mateowoetam" <mateowoetam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
-Date: Tue, 12 Nov 2024 14:01:02 +0000
-Message-ID: <355393.rc1838154858@nixpkgs.nixlore.dev>
-In-Reply-To: <355393.rc1837933167@nixpkgs.nixlore.dev>
-References: <355393@nixpkgs.nixlore.dev> <355393.rc1837933167@nixpkgs.nixlore.dev>
+Subject: Package request: N-Link
+Date: Tue, 12 Nov 2024 14:01:33 +0000
+Message-ID: <355438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#discussion_r1838154858
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355438
+X-GitHub-Login: mateowoetam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-> @@ -13,24 +13,23 @@
-> [...]
-> -    owner = "deedy5";
-> -    repo = "duckduckgo_search";
-> -    rev = "refs/tags/v${version}";
-> -    hash = "sha256-5AuPAv78ePrnCr5L4CfIu/fq7Ha19zC78zg8JLu3U2A=";
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "duckduckgo_search";
-> +    hash = "sha256-cTF9De45PLLA+40u7cdrug2Mk8dS/pe+ADDDm4n9Bfk=";
+**Project description**
 
-`duckduckgo-search` src method does not have a direct impact, but we can revert it if you prefer
+N-link is a free, cross-platform computer linking program for the TI-Nspire, compatible with the CX-II model. It provides a method for linking the TI-Nspire calculator to a computer for data transfer and management.
+
+**Metadata**
+
+* homepage URL: https://github.com/lights0123/n-link
+* source URL: https://github.com/lights0123/n-link
+* license: GPL-3.0
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355438

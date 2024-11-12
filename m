@@ -1,52 +1,45 @@
-From: "nat" <nat@nekopon.pl>
+From: "medv" <medv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8821cu: unstable-2024-05-03 -> unstable-2024-09-27
-Date: Tue, 12 Nov 2024 00:18:29 +0000
-Message-ID: <355308.patch.fd70778e9b5f@nixpkgs.nixlore.dev>
-In-Reply-To: <355308@nixpkgs.nixlore.dev>
-References: <355308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.1.31 -> 1.1.34
+Date: Tue, 12 Nov 2024 00:23:15 +0000
+Message-ID: <355309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355308/commits/fd70778e9b5f71e01e2a1b3de829b9e9e032e1d4
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355309
+X-GitHub-Login: medv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8821cu/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
-index 9d83d4b4c28a..440a66ca341f 100644
---- a/pkgs/os-specific/linux/rtl8821cu/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rtl8821cu";
--  version = "${kernel.version}-unstable-2024-05-03";
-+  version = "${kernel.version}-unstable-2024-09-27";
- 
-   src = fetchFromGitHub {
-     owner = "morrownr";
-     repo = "8821cu-20210916";
--    rev = "3eacc28b721950b51b0249508cc31e6e54988a0c";
--    hash = "sha256-JP7mvwhnKqmkb/B0l4vhc11TBjjUA1Ubzbj/IVEXvBM=";
-+    rev = "2dce552dc6aa0cdab427bfa810c3df002eab0078";
-+    hash = "sha256-8hGAfZyDCGl0RnPnYjc7iMEulZvoIGe2ghfIfoiz7ZI=";
-   };
- 
-   hardeningDisable = [ "pic" ];
-@@ -18,9 +18,9 @@ stdenv.mkDerivation {
- 
-   prePatch = ''
-     substituteInPlace ./Makefile \
--      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
--      --replace /sbin/depmod \# \
--      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+      --replace-fail /lib/modules/ "${kernel.dev}/lib/modules/" \
-+      --replace-fail /sbin/depmod \# \
-+      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-   '';
- 
-   preInstall = ''
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355309
+base-commit: c0c77416acb81f698a292bae7bf3c1d524d421d9

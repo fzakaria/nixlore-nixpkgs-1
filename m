@@ -1,15 +1,17 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airdrop-cli: init at 0-unstable-2024-04-13
-Date: Tue, 12 Nov 2024 12:06:24 +0000
-Message-ID: <355209.r2429415308@nixpkgs.nixlore.dev>
-In-Reply-To: <355209@nixpkgs.nixlore.dev>
-References: <355209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ppx=5Fderiving:_5.2.1_=E2=86=92_6?= =?utf-8?q?.0.3?=
+Date: Tue, 12 Nov 2024 12:08:34 +0000
+Message-ID: <355378.r2429419811@nixpkgs.nixlore.dev>
+In-Reply-To: <355378@nixpkgs.nixlore.dev>
+References: <355378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355209#pullrequestreview-2429415308
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355378#pullrequestreview-2429419811
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

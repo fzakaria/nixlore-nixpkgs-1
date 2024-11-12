@@ -1,27 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
+Subject: Re: [PATCH 0/2] python312Packages.playwrightcapture: 1.27.0 -> 1.27.1, python312Packages.lacuscore: 1.12.0 -> 1.12.3
 Date: Tue, 12 Nov 2024 21:16:41 +0000
-Message-ID: <355393.rc1838783370@nixpkgs.nixlore.dev>
-In-Reply-To: <355393.patch.06d09b00d91e@nixpkgs.nixlore.dev>
-References: <355393@nixpkgs.nixlore.dev> <355393.patch.06d09b00d91e@nixpkgs.nixlore.dev>
+Message-ID: <355521.c2471601230@nixpkgs.nixlore.dev>
+In-Reply-To: <355521@nixpkgs.nixlore.dev>
+References: <355521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#discussion_r1838783370
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355521#issuecomment-2471601230
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-> @@ -13,24 +13,24 @@
-> [...]
->  
->    build-system = [ setuptools ];
->  
->    dependencies = [
->      click
->      primp
-> -  ];
-> +  ] ++ optional-dependencies.lxml;
+## `nixpkgs-review` result
 
-Why this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355521`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- lacus
+- lacus.dist
+- python311Packages.lacuscore
+- python311Packages.lacuscore.dist
+- python311Packages.playwrightcapture
+- python311Packages.playwrightcapture.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist

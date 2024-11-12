@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/graphics: clarify assertion message for enable32Bit configuration
-Date: Tue, 12 Nov 2024 03:17:48 +0000
-Message-ID: <355033.merged.1731381468@nixpkgs.nixlore.dev>
-In-Reply-To: <355033@nixpkgs.nixlore.dev>
-References: <355033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: use new Darwin SDK pattern
+Date: Tue, 12 Nov 2024 04:55:53 +0000
+Message-ID: <354904.merged.1731387353@nixpkgs.nixlore.dev>
+In-Reply-To: <354904@nixpkgs.nixlore.dev>
+References: <354904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355033
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354904
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5703364874eba73190bd94e42a0f21871837d277.
+Merged into master as c2bdfe6700b720e0099e018e59f8f735a98fc110.

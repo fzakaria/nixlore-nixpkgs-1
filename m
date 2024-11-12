@@ -1,54 +1,52 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpm-sequoia: fixup darwin build
-Date: Tue, 12 Nov 2024 22:14:51 +0000
-Message-ID: <355540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpm-sequoia: fixup darwin build
+Date: Tue, 12 Nov 2024 22:14:52 +0000
+Message-ID: <355540.patch.bed1d1e44aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <355540@nixpkgs.nixlore.dev>
+References: <355540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355540/commits/bed1d1e44aa3297ae35da614f97d853766115148
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building derivations that depends on rpm on darwin, we get the following error:
+When building derivations that depends on rpm on darwin, we get the
+following error:
 ```
 dyld[69225]: Library not loaded: /nix/store/cz9sppfrs9ag34lq2pq6wmhspwcnvbxq-rpm-sequoia-1.7.0/lib/librpm_sequoia.1.7.0.dylib
   Referenced from: <0EA94AC5-F54A-3791-9374-4092232F33A1> /nix/store/mak6qp2pvgz19dn0fb0pr2lksgca43qp-rpm-4.20.0/lib/librpmio.10.2.0.dylib
   Reason: tried: '/nix/store/cz9sppfrs9ag34lq2pq6wmhspwcnvbxq-rpm-sequoia-1.7.0/lib/librpm_sequoia.1.7.0.dylib' (no such file), '/System/Vol>
 cpio: premature end of archive
 ```
+
 This commit adds the correct symlinks on darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rp/rpm-sequoia/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355540
-base-commit: 45d55abd3964711133c2c3bdfdae82e178e9ce55
+diff --git a/pkgs/by-name/rp/rpm-sequoia/package.nix b/pkgs/by-name/rp/rpm-sequoia/package.nix
+index d3ecf9fa91f6..4718e8c6c876 100644
+--- a/pkgs/by-name/rp/rpm-sequoia/package.nix
++++ b/pkgs/by-name/rp/rpm-sequoia/package.nix
+@@ -55,13 +55,17 @@ rustPlatform.buildRustPackage rec {
+     ''
+     +
+       # Dependents will rely on the versioned symlinks
+-      ''
++      lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+         install -d $out/lib
+         find target/release/ \
+           -maxdepth 1 \
+           -type l -name 'librpm_sequoia.*' \
+           -exec cp --no-dereference {} $out/lib/ \;
+-      '';
++      ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      install -d $out/lib
++      ln -s librpm_sequoia.dylib $out/lib/librpm_sequoia.${version}.dylib
++    '';
+ 
+   passthru.updateScript = nix-update-script { };
+ 

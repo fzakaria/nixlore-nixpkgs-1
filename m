@@ -1,32 +1,48 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
-Date: Tue, 12 Nov 2024 16:43:36 +0000
-Message-ID: <355271.rc1838437992@nixpkgs.nixlore.dev>
-In-Reply-To: <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
-References: <355271@nixpkgs.nixlore.dev> <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] linuxPackages.rtl8821cu: unstable-2024-05-03 -> unstable-2024-09-27
+Date: Tue, 12 Nov 2024 16:52:33 +0000
+Message-ID: <355467.c2471064599@nixpkgs.nixlore.dev>
+In-Reply-To: <355467@nixpkgs.nixlore.dev>
+References: <355467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#discussion_r1838437992
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355467#issuecomment-2471064599
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/derivations.nix b/lib/derivations.nix
-> @@ -206,4 +206,40 @@ in
-> [...]
-> +      myPackage = wrapWithWarn "myPackage has been renamed to my-package" my-package;
-> +    }
-> +    ```
-> +
-> +    :::
-> +  */
-> +  wrapWithWarn =
-> +    msg: pkg:
+## `nixpkgs-review` result
 
-Since package is not as well defined as a derivation is. And you also call it 'The derivation to wrap.' in your docs.
-```suggestion
-    msg: drv:
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Or did you really mean package? This includes derivations that are built by `mkDerivation` rather than only `builtins.derivation`
+Command: `nixpkgs-review pr 355467`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.rtl8821cu
+
+  :white_check_mark: 19 packages built:
+
+- linuxKernel.packages.linux_4_19.rtl8821cu
+- linuxKernel.packages.linux_4_19_hardened.rtl8821cu
+- linuxKernel.packages.linux_5_10.rtl8821cu
+- linuxKernel.packages.linux_5_10_hardened.rtl8821cu
+- linuxKernel.packages.linux_5_15.rtl8821cu
+- linuxKernel.packages.linux_5_15_hardened.rtl8821cu
+- linuxKernel.packages.linux_5_4.rtl8821cu
+- linuxKernel.packages.linux_6_1.rtl8821cu
+- linuxKernel.packages.linux_6_11.rtl8821cu
+- linuxKernel.packages.linux_6_11_hardened.rtl8821cu
+- linuxKernel.packages.linux_6_1_hardened.rtl8821cu
+- linuxKernel.packages.linux_6_6.rtl8821cu
+- linuxKernel.packages.linux_hardened.rtl8821cu (linuxKernel.packages.linux_6_6_hardened.rtl8821cu)
+- linuxKernel.packages.linux_latest_libre.rtl8821cu
+- linuxKernel.packages.linux_libre.rtl8821cu
+- linuxKernel.packages.linux_lqx.rtl8821cu
+- linuxKernel.packages.linux_xanmod.rtl8821cu
+- linuxKernel.packages.linux_xanmod_latest.rtl8821cu (linuxKernel.packages.linux_xanmod_stable.rtl8821cu)
+- linuxKernel.packages.linux_zen.rtl8821cu

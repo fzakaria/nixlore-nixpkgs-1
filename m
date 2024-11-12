@@ -1,130 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "badboy" <badboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-assistant: 2.2.7 -> 2.3.2
-Date: Tue, 12 Nov 2024 19:33:17 +0000
-Message-ID: <355494.patch.d1b042e2fa06@nixpkgs.nixlore.dev>
-In-Reply-To: <355494@nixpkgs.nixlore.dev>
-References: <355494@nixpkgs.nixlore.dev>
+Subject: Build failure: mpc for *-darwin
+Date: Tue, 12 Nov 2024 19:33:41 +0000
+Message-ID: <355495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355494/commits/d1b042e2fa06ff6055deb13ac09c5ac0db6eab6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355495
+X-GitHub-Login: badboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/music-assistant/server/releases/tag/2.3.0
-https://github.com/music-assistant/server/releases/tag/2.3.1
-https://github.com/music-assistant/server/releases/tag/2.3.2
----
- pkgs/by-name/mu/music-assistant/package.nix      |  4 ++--
- pkgs/by-name/mu/music-assistant/providers.nix    | 16 +++++++++++-----
- .../mu/music-assistant/update-providers.py       |  6 +++++-
- 3 files changed, 18 insertions(+), 8 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-index 65f46c184a42..accdd06710cc 100644
---- a/pkgs/by-name/mu/music-assistant/package.nix
-+++ b/pkgs/by-name/mu/music-assistant/package.nix
-@@ -24,14 +24,14 @@ in
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "music-assistant";
--  version = "2.2.7";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "server";
-     rev = "refs/tags/${version}";
--    hash = "sha256-GMjeNX8C027F+Wl/HfluWap9pDOeQwlM9qOs0Sp5tTI=";
-+    hash = "sha256-q71LczFsJAvZaWCQg4Lgzg2XX4XDFvA3x255Re00D9Q=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
-index d085e4f1e89e..793dc672f0b6 100644
---- a/pkgs/by-name/mu/music-assistant/providers.nix
-+++ b/pkgs/by-name/mu/music-assistant/providers.nix
-@@ -1,12 +1,15 @@
- # Do not edit manually, run ./update-providers.py
- 
- {
--  version = "2.2.6";
-+  version = "2.3.2";
-   providers = {
-     airplay = ps: [
-     ];
-     apple_music = ps: [
-     ]; # missing pywidevine
-+    bluesound = ps: with ps; [
-+      pyblu
-+    ];
-     builtin = ps: [
-     ];
-     chromecast = ps: with ps; [
-@@ -40,6 +43,8 @@
-     opensubsonic = ps: with ps; [
-       py-opensonic
-     ];
-+    player_group = ps: [
-+    ];
-     plex = ps: with ps; [
-       plexapi
-     ];
-@@ -48,6 +53,8 @@
-     radiobrowser = ps: with ps; [
-       radios
-     ];
-+    siriusxm = ps: [
-+    ]; # missing sxm
-     slimproto = ps: with ps; [
-       aioslimproto
-     ];
-@@ -55,10 +62,11 @@
-       bidict
-       snapcast
-     ];
--    sonos = ps: with ps; [
-+    sonos = ps: [
-+    ]; # missing aiosonos
-+    sonos_s1 = ps: with ps; [
-       defusedxml
-       soco
--      sonos-websocket
-     ];
-     soundcloud = ps: [
-     ]; # missing soundcloudpy
-@@ -76,8 +84,6 @@
-     ];
-     tunein = ps: [
-     ];
--    ugp = ps: [
--    ];
-     ytmusic = ps: with ps; [
-       yt-dlp
-       ytmusicapi
-diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
-index cb2683120b14..5016f918deba 100755
---- a/pkgs/by-name/mu/music-assistant/update-providers.py
-+++ b/pkgs/by-name/mu/music-assistant/update-providers.py
-@@ -16,6 +16,7 @@ from typing import Dict, Final, List, Optional, Set, Union, cast
- from urllib.request import urlopen
- 
- from jinja2 import Environment
-+from mashumaro.exceptions import MissingField
- from packaging.requirements import Requirement
- 
- TEMPLATE = """# Do not edit manually, run ./update-providers.py
-@@ -113,7 +114,10 @@ async def get_provider_manifests(version: str = "master") -> List:
-         from music_assistant.common.models.provider import ProviderManifest  # type: ignore
- 
-         for fn in basedir.glob("**/manifest.json"):
--            manifests.append(await ProviderManifest.parse(fn))
-+            try:
-+                manifests.append(await ProviderManifest.parse(fn))
-+            except MissingField as ex:
-+                print(f"Error parsing {fn}", ex)
- 
-     return manifests
- 
+Steps to reproduce the behavior:
+1. build latest *mpc*
+
+### Build log
+```
+Running phase: unpackPhase
+unpacking source archive /nix/store/ngjdci7g2jhfvl9v9vhj8983nmqfwsiz-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+mesonConfigurePhase flags: --prefix=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35 --libdir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/lib --libexecdir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/libexec --bindir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/bin --sbindir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/sbin --includedir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/include --mandir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/share/man --infodir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/share/info --localedir=/nix/store/f2v1lkl91m62mnhxw4gl5qk2gk0n7c9x-mpc-0.35/share/locale -Dauto_features=enabled -Dwrap_mode=nodownload --buildtype=plain
+The Meson build system
+Version: 1.5.2
+Source dir: /private/tmp/nix-build-mpc-0.35.drv-0/source
+Build dir: /private/tmp/nix-build-mpc-0.35.drv-0/source/build
+Build type: native build
+Project name: mpc
+Project version: 0.35
+C compiler for the host machine: clang (clang 16.0.6 "clang version 16.0.6")
+C linker for the host machine: clang ld64 951.9
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Checking for function "strndup" : YES 
+Checking for function "iconv" : NO 
+
+meson.build:31:2: ERROR: Problem encountered: iconv() not available
+```
+### Additional context
+
+Updated in https://github.com/NixOS/nixpkgs/pull/347387
+Hydra failure for aarch64-darwin: https://hydra.nixos.org/build/277151066
+Same for x86_64-darwin.
+
+I'm able to build the package by setting:
+```
+mesonAutoFeatures  = "auto";
+```
+which still results in:
+```
+Checking for function "iconv" : NO
+```
+but continues the meson setup and build then.
+
+### Notify maintainers
+
+@AndersonTorres
+
+### Metadata
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355495

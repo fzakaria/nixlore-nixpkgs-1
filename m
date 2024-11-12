@@ -1,43 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yafc-ce: 2.1.0 -> 2.3.1
-Date: Tue, 12 Nov 2024 21:47:12 +0000
-Message-ID: <355085.c2471650963@nixpkgs.nixlore.dev>
-In-Reply-To: <355085@nixpkgs.nixlore.dev>
-References: <355085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: Refactor setup process
+Date: Tue, 12 Nov 2024 22:05:40 +0000
+Message-ID: <355087.rc1838832974@nixpkgs.nixlore.dev>
+In-Reply-To: <355087.rc1836962522@nixpkgs.nixlore.dev>
+References: <355087@nixpkgs.nixlore.dev> <355087.rc1836962522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355085#issuecomment-2471650963
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355087#discussion_r1838832974
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -142,43 +120,72 @@ let
+> [...]
+>      script = ''
+> +      cd "${lockdir}"
+>        GLOBIGNORE="${lib.concatStringsSep ":" concurrencyLockfiles}"
+>        rm -f -- *
+>        unset GLOBIGNORE
+> 
+>        xargs touch <<< "${toString concurrencyLockfiles}"
+> +      cd -
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355085`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yafc-ce
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- yafc-ce
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yafc-ce
+Agreed, I'll remove it then :slightly_smiling_face:

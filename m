@@ -1,19 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kwaa" <kwaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg-livepeer: init at 7.0.1; livepeer: 0.5.20 -> 0.8.0
-Date: Tue, 12 Nov 2024 01:19:37 +0000
-Message-ID: <354396.r2428402484@nixpkgs.nixlore.dev>
-In-Reply-To: <354396@nixpkgs.nixlore.dev>
-References: <354396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
+Date: Tue, 12 Nov 2024 02:06:53 +0000
+Message-ID: <354408.c2469445427@nixpkgs.nixlore.dev>
+In-Reply-To: <354408@nixpkgs.nixlore.dev>
+References: <354408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354396#pullrequestreview-2428402484
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408#issuecomment-2469445427
+X-GitHub-Login: kwaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@ofborg build livepeer ffmpeg-livepeer
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Command: `nixpkgs-review pr 354408`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hatsu

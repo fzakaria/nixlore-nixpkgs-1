@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.schwifty: 2024.9.0 -> 2024.11.0
-Date: Tue, 12 Nov 2024 00:31:24 +0000
-Message-ID: <355310.patch.bf93f13ddfc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.schwifty: remove unnecessary pytest-cov
+Date: Tue, 12 Nov 2024 00:31:25 +0000
+Message-ID: <355310.patch.e31fad4b1748@nixpkgs.nixlore.dev>
 In-Reply-To: <355310@nixpkgs.nixlore.dev>
 References: <355310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355310/commits/bf93f13ddfc03ee52f598b40cb7aad572299e7a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355310/commits/e31fad4b17481ef7334bd511d298b39cfc7d6b15
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/schwifty/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/schwifty/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/schwifty/default.nix b/pkgs/development/python-modules/schwifty/default.nix
-index 02a70e00ecec..ca6beb124865 100644
+index ca6beb124865..d94adfdc7ba7 100644
 --- a/pkgs/development/python-modules/schwifty/default.nix
 +++ b/pkgs/development/python-modules/schwifty/default.nix
-@@ -24,14 +24,14 @@
+@@ -18,7 +18,6 @@
  
- buildPythonPackage rec {
-   pname = "schwifty";
--  version = "2024.9.0";
-+  version = "2024.11.0";
-   pyproject = true;
+   # tests
+   pytestCheckHook,
+-  pytest-cov,
+   pythonOlder,
+ }:
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rO6fUCFYfCVPxfd+vvzWL+sMDDqA/qRSPUUTB90E8zA=";
-+    hash = "sha256-0KrtAxaEA7Qz3lFdZj3wlRaUGucBUoUNo6/jwkIlX2o=";
+@@ -50,7 +49,6 @@ buildPythonPackage rec {
    };
  
-   build-system = [
+   nativeCheckInputs = [
+-    pytest-cov
+     pytestCheckHook
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 

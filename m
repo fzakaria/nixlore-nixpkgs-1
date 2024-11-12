@@ -1,45 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imagemagick: fix build on Darwin
-Date: Tue, 12 Nov 2024 19:34:51 +0000
-Message-ID: <355497.patch.f6e74a657bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <355497@nixpkgs.nixlore.dev>
-References: <355497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
+Date: Tue, 12 Nov 2024 19:40:28 +0000
+Message-ID: <355271.c2471416310@nixpkgs.nixlore.dev>
+In-Reply-To: <355271@nixpkgs.nixlore.dev>
+References: <355271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355497/commits/f6e74a657bfbd0d4502b9667920175e59927b7f1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#issuecomment-2471416310
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4aa45b36fe22dd8a3fdccb97a42ffe50f47c56c8)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@Ma27 great question. This is a problem at the interface between Nix and Nixpkgs. As far as I know, we currently don't have a good way to make explicit that an attribute or package is an alias. Some ideas:
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 96d9321b572d..98929155a7bc 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch2
- , pkg-config
- , libtool
- , bzip2Support ? true, bzip2
-@@ -60,6 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-NrTIx1OvwPIeVlA39hGkXZ2Atk4FCsU3/55SZeSc40E=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/ImageMagick/ImageMagick/commit/bf5650f0dd41b500102a129d6867cb568f4edee4.patch";
-+      hash = "sha256-nxvSTyNZ35DqjR41nM5uidWwRFWzd1e/LFE0n3fpbb8=";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
-   outputMan = "out"; # it's tiny
- 
+A `meta.isAlias` attribute
+ - would require deep-ish evaluation by the CLI, and probably a new function that sets it
+ - doesn't work for whole package sets
+
+A special attribute in the package set, e.g. `recurseIntoAttrs { __aliases = ["foo"]; foo = pkgs.foo_2; }`
+ - efficient (unless you would derive it from package values, in which case it'd be ~equal)
+ - more robust, as an alias that fails to eval would not even be traversed by the CLI
+ - perhaps less "intuitive", not being part of the package, but often that's actually _accurate_ because it's the attribute that's to be avoided, not the package

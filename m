@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: set SSHOPTS earlier so that we resolve the correct hostname
-Date: Tue, 12 Nov 2024 15:06:13 +0000
-Message-ID: <354283.rc1838267587@nixpkgs.nixlore.dev>
-In-Reply-To: <354283.patch.76d4d46b0c71@nixpkgs.nixlore.dev>
-References: <354283@nixpkgs.nixlore.dev> <354283.patch.76d4d46b0c71@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 16:24:58 +0000
+Message-ID: <354283.rc1838402263@nixpkgs.nixlore.dev>
+In-Reply-To: <354283.rc1838267587@nixpkgs.nixlore.dev>
+References: <354283@nixpkgs.nixlore.dev> <354283.rc1838267587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354283#discussion_r1838267587
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354283#discussion_r1838402263
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 >  cleanup() {
 
-this function and the trap below also should be moved up
+Right! I moved it up.

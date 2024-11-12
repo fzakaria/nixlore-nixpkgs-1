@@ -1,44 +1,85 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] miniflux: 2.2.2 -> 2.2.3
-Date: Tue, 12 Nov 2024 18:36:16 +0000
-Message-ID: <355485.patch.162418f07182@nixpkgs.nixlore.dev>
-In-Reply-To: <355485@nixpkgs.nixlore.dev>
-References: <355485@nixpkgs.nixlore.dev>
+Subject: apple_sdk's setup hook breaks /usr/bin/git in devshells
+Date: Tue, 12 Nov 2024 18:39:48 +0000
+Message-ID: <355486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355485/commits/162418f07182e68fb6921154838d38d07013d005
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://miniflux.app/releases/2.2.3.html
-(cherry picked from commit b028d7c423c78cc1a72ca6c1ce5632240b3cbcde)
----
- pkgs/servers/miniflux/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+apple_sdk now has a setup hook that sets the environment variable `DEVELOPER_DIR`. This is propagated to devshells through stdenv. When /usr/bin/git from Apple's Xcode Command Line Tools is run in a Nix devshell, it references `DEVELOPER_DIR`, changes its behavior, and fails. Other tools from Xcode Command Line Tools may also be affected.
 
-diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-index 62c8e0d593cd..f7f4c7cf757b 100644
---- a/pkgs/servers/miniflux/default.nix
-+++ b/pkgs/servers/miniflux/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "miniflux";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     rev = "refs/tags/${version}";
--    hash = "sha256-FAeUhB05mDcdlHzJRLJR9mSKeqpKWed4Kxa89j/pjOQ=";
-+    hash = "sha256-B/joQJ64/NPiZo1JEAhcrHLQ67m1oVTbmBk3drZ8lC4=";
-   };
- 
--  vendorHash = "sha256-FVm6kTZFp6qSUUuB2R4owzSxk+zfBWW1o7kOFadSS38=";
-+  vendorHash = "sha256-hzgfuwewJDIz/iaBU3lyB2/mAxYGTWsKkaqAiCkPQQ0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Download flake in https://github.com/midchildan/playground/blob/main/2024-11-darwin-devshell/flake.nix
+2. Run commands in https://github.com/midchildan/playground/blob/main/2024-11-darwin-devshell/README.md
+
+### Expected behavior
+Apple's /usr/bin/git runs normally in a devshell.
+
+### Screenshots
+```
+❯ git rev-parse HEAD
+warning: unhandled Target key DefaultVariant
+warning: unhandled Target key SupportedTargets
+warning: unhandled Target key VersionMap
+warning: unhandled Target key Variants
+warning: unhandled Target key DebuggerOptions
+warning: unhandled Product key iOSSupportVersion
+warning: unhandled Target key DefaultVariant
+warning: unhandled Target key SupportedTargets
+warning: unhandled Target key VersionMap
+warning: unhandled Target key Variants
+warning: unhandled Target key DebuggerOptions
+warning: unhandled Product key iOSSupportVersion
+warning: unhandled Target key DefaultVariant
+warning: unhandled Target key SupportedTargets
+warning: unhandled Target key VersionMap
+warning: unhandled Target key Variants
+warning: unhandled Target key DebuggerOptions
+warning: unhandled Product key iOSSupportVersion
+error: tool 'git' not found
+```
+
+### Additional context
+I'm not sure if there's a good fix for this. In a typical devshell, `DEVELOPER_DIR` and maybe also `SDKROOT` are probably unnecessary. But in some cases like running `nix develop` against a package, there might be a need. I don't think there's a way to distinguish the two without knowing the user intent.
+
+Furthermore, I used Devenv in my example and easy workarounds like setting `env.DEVELOPER_DIR = ""` or `enterShell = "unset DEVELOPER_DIR"` didn't work because they ran either too early or too late. Both of these cases are in the reproduction code. The workaround that worked was adding a setup hook that unsets the environment variables to stdenv. So maybe something similar can be added to Nixpkgs as `stdenvNoAppleSdkVars`, but there's still a discoverability problem.
+
+```nix
+stdenv = pkgs.stdenvAdapters.overrideInStdenv pkgs.stdenvNoCC [
+  (pkgs.makeSetupHook { name = "unset-apple-sdk-vars"; } (
+    pkgs.writeShellScript "unset-apple-sdk-vars.sh" ''
+      unset DEVELOPER_DIR SDKROOT
+    ''
+  ))
+];
+```
+
+### Notify maintainers
+
+@reckenrode 
+
+### Metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.0.0, macOS 15.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `""`
+ - nixpkgs: `/Users/midchildan/.nix-defexpr/50-home-manager/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355486

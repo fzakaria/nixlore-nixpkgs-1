@@ -1,47 +1,49 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] normcap: 0.5.8 -> 0.5.9
-Date: Tue, 12 Nov 2024 00:45:32 +0000
-Message-ID: <355312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] normcap: 0.5.8 -> 0.5.9
+Date: Tue, 12 Nov 2024 00:45:33 +0000
+Message-ID: <355312.patch.c2713e9c7b5e@nixpkgs.nixlore.dev>
+In-Reply-To: <355312@nixpkgs.nixlore.dev>
+References: <355312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355312/commits/c2713e9c7b5efb6f4ac2043501394a4aa56698ef
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/dynobo/normcap/releases/tag/v0.5.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/no/normcap/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355312
-base-commit: c0c77416acb81f698a292bae7bf3c1d524d421d9
+diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
+index 8404231fa392..6640d8faf3e0 100644
+--- a/pkgs/by-name/no/normcap/package.nix
++++ b/pkgs/by-name/no/normcap/package.nix
+@@ -27,7 +27,7 @@ in
+ 
+ ps.buildPythonApplication rec {
+   pname = "normcap";
+-  version = "0.5.8";
++  version = "0.5.9";
+   format = "pyproject";
+ 
+   disabled = ps.pythonOlder "3.9";
+@@ -36,7 +36,7 @@ ps.buildPythonApplication rec {
+     owner = "dynobo";
+     repo = "normcap";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iMlW8oEt4OSipJaQ2XzBZeBVqiZP/C1sM0f5LYjv7/A=";
++    hash = "sha256-K8BkPRHmcJSzYPxv49a1whKpe+StK7m0ea7t2YNUESw=";
+   };
+ 
+   pythonRemoveDeps = [
+@@ -175,6 +175,7 @@ ps.buildPythonApplication rec {
+   meta = with lib; {
+     description = "OCR powered screen-capture tool to capture information instead of images";
+     homepage = "https://dynobo.github.io/normcap/";
++    changelog = "https://github.com/dynobo/normcap/releases/tag/v${version}";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ cafkafk pbsds ];
+     mainProgram = "normcap";

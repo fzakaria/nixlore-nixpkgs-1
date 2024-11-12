@@ -1,22 +1,33 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Tue, 12 Nov 2024 03:36:19 +0000
-Message-ID: <354032.rc1837436765@nixpkgs.nixlore.dev>
-In-Reply-To: <354032.patch.ccf9ca7beb00@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev> <354032.patch.ccf9ca7beb00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-tado: 0.17.6 -> 0.17.7
+Date: Tue, 12 Nov 2024 04:42:29 +0000
+Message-ID: <353809.c2469590611@nixpkgs.nixlore.dev>
+In-Reply-To: <353809@nixpkgs.nixlore.dev>
+References: <353809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r1837436765
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353809#issuecomment-2469590611
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird/dashboard.nix b/nixos/modules/services/networking/netbird/dashboard.nix
-> @@ -39,8 +39,6 @@ in
->  
->      package = mkPackageOption pkgs "netbird-dashboard" { };
->  
-> -    enableNginx = mkEnableOption "Nginx reverse-proxy to serve the dashboard";
+## `nixpkgs-review` result
 
-Should `mkRemovedOptionModule` be added for this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353809`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.tado
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.python-tado
+- python311Packages.python-tado.dist
+- python312Packages.python-tado
+- python312Packages.python-tado.dist

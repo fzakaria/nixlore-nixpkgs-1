@@ -1,17 +1,21 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] microcode-intel: 20241029 -> 20241112
-Date: Tue, 12 Nov 2024 23:41:40 +0000
-Message-ID: <355551.r2431082152@nixpkgs.nixlore.dev>
-In-Reply-To: <355551@nixpkgs.nixlore.dev>
-References: <355551@nixpkgs.nixlore.dev>
+Subject: Re: nix help links mangled
+Date: Tue, 12 Nov 2024 23:47:45 +0000
+Message-ID: <355548.c2471873798@nixpkgs.nixlore.dev>
+In-Reply-To: <355548@nixpkgs.nixlore.dev>
+References: <355548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355551#pullrequestreview-2431082152
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355548#issuecomment-2471873798
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The `@docroot@` looks weird but it's just because Nix doesn't pre-process its markdown files before displaying them, as it isn't expecting to show links anyway. The issue exists for all links, not just `@docroot@`:
 
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+```text
+$ nix help | grep "show help"
+      · 8;;./nix3-help.mdnix help8;; - show help about nix or a particular subcommand 
+      · 8;;./nix3-help-stores.mdnix help-stores8;; - show help about store types and their settings 
+```

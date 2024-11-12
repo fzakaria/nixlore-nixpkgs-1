@@ -1,15 +1,18 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: change pytestFlagsArray in preCheck hook
-Date: Tue, 12 Nov 2024 20:38:45 +0000
-Message-ID: <354791.merged.1731443925@nixpkgs.nixlore.dev>
-In-Reply-To: <354791@nixpkgs.nixlore.dev>
-References: <354791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zx: 8.2.0 -> 8.2.2
+Date: Tue, 12 Nov 2024 20:40:03 +0000
+Message-ID: <354884.c2471538697@nixpkgs.nixlore.dev>
+In-Reply-To: <354884@nixpkgs.nixlore.dev>
+References: <354884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354791
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354884#issuecomment-2471538697
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9af710b68ec6115bd3bd7f8b2306597a1a04e98b.
+@emilylange I have the time to re-bump the package, thank you for asking!
+(I'll be adding a commit to the PR, to allow individual versions to be fetched from `nixpkgs`; I'll go back to using tags in the next one)
+
+I'll ping you directly after I do so, if you don't mind.

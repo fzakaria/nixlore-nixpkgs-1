@@ -1,62 +1,47 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hermes-json: fix vendored simdjson with clang-19
-Date: Tue, 12 Nov 2024 21:47:08 +0000
-Message-ID: <355529.patch.f97a0692cb01@nixpkgs.nixlore.dev>
-In-Reply-To: <355529@nixpkgs.nixlore.dev>
-References: <355529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_18: 18.20.4 -> 18.20.5
+Date: Tue, 12 Nov 2024 21:49:31 +0000
+Message-ID: <355530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355529/commits/f97a0692cb014d0dc87276c55b62ffee5ee949e9
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355530
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 33 +++++++++++++++++--
- 1 file changed, 30 insertions(+), 3 deletions(-)
+https://github.com/nodejs/node/releases/tag/v18.20.5
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index bd174babd549..c7f935d4288a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2578,9 +2578,36 @@ self: super: {
-     testTarget = "tests";
-   }) super.conduit-aeson;
- 
--  # Upper bounds are too strict:
--  # https://github.com/velveteer/hermes/pull/22
--  hermes-json = doJailbreak super.hermes-json;
-+  hermes-json = overrideCabal (drv: {
-+    # Upper bounds are too strict:
-+    # https://github.com/velveteer/hermes/pull/22
-+    jailbreak = true;
-+
-+    # vendored simdjson breaks with clang-19. apply patches that work with
-+    # a more recent simdjson so we can un-vendor it
-+    patches = drv.patches or [] ++ [
-+      (fetchpatch {
-+        url = "https://github.com/velveteer/hermes/commit/6fd9904d93a5c001aadb27c114345a6958904d71.patch";
-+        hash = "sha256-Pv09XP0/VjUiAFp237Adj06PIZU21mQRh7guTlKksvA=";
-+        excludes = [
-+          ".github/*"
-+          "hermes-bench/*"
-+        ];
-+      })
-+      (fetchpatch {
-+        url = "https://github.com/velveteer/hermes/commit/ca8dddbf52f9d7788460a056fefeb241bcd09190.patch";
-+        hash = "sha256-tDDGS0QZ3YWe7+SP09wnxx6lIWL986ce5Zhqr7F2sBk=";
-+        excludes = [
-+          "README.md"
-+          ".github/*"
-+          "hermes-bench/*"
-+        ];
-+      })
-+    ];
-+    postPatch = drv.postPatch or "" + ''
-+      ln -fs ${pkgs.simdjson.src} simdjson
-+    '';
-+  }) super.hermes-json;
- 
-   # Disabling doctests.
-   regex-tdfa = overrideCabal {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355530
+base-commit: 1200719b873adadbb1fcf102febca7695880a1de

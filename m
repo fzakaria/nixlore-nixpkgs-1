@@ -1,51 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
+From: "adrlau" <adrlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 130.0.6723.91 -> 131.0.6778.69
-Date: Tue, 12 Nov 2024 19:48:16 +0000
-Message-ID: <355498.patch.39eb7fc47da7@nixpkgs.nixlore.dev>
-In-Reply-To: <355498@nixpkgs.nixlore.dev>
-References: <355498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama init at 1.27.17
+Date: Tue, 12 Nov 2024 19:48:21 +0000
+Message-ID: <355493.c2471430534@nixpkgs.nixlore.dev>
+In-Reply-To: <355493@nixpkgs.nixlore.dev>
+References: <355493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355498/commits/39eb7fc47da728cae1c684c91cc01eac9bca80fe
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355493#issuecomment-2471430534
+X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 28890bccec41..31828fbfed43 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -166,11 +166,11 @@ let
- 
-   linux = stdenv.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "130.0.6723.91";
-+    version = "131.0.6778.69";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-30RwtLlU4GhqDhbHTZMqrih77d2yOFeIBiOG3CugvLo=";
-+      hash = "sha256-7aE6RZE5kB3DaJFUDdc2Ter8SsZZM0JzYmKn1hF1BUs=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -266,11 +266,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "130.0.6723.92";
-+    version = "131.0.6778.70";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/adlhlvvxwq7oxwh4d3ghghzdnhaq_130.0.6723.92/GoogleChrome-130.0.6723.92.dmg";
--      hash = "sha256-R1YCj0Ou+pyGUCxh6ATTTPIb5qUTnGROZypuAh8SlAg=";
-+      url = "http://dl.google.com/release2/chrome/acwi7l3xj4g6lag6mccophfiv2aa_131.0.6778.70/GoogleChrome-131.0.6778.70.dmg";
-+      hash = "sha256-Gikqdh9g3FAnWBLrxMtbomKceIaMsz/GnguiEUpKJW0=";
-     };
- 
-     dontPatch = true;
+Duplicate

@@ -1,27 +1,25 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
-Date: Tue, 12 Nov 2024 14:54:41 +0000
-Message-ID: <355393.rc1838247842@nixpkgs.nixlore.dev>
-In-Reply-To: <355393.rc1837933167@nixpkgs.nixlore.dev>
-References: <355393@nixpkgs.nixlore.dev> <355393.rc1837933167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Tue, 12 Nov 2024 14:55:03 +0000
+Message-ID: <355231.rc1838248458@nixpkgs.nixlore.dev>
+In-Reply-To: <355231.patch.95c217af2622@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev> <355231.patch.95c217af2622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#discussion_r1838247842
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#discussion_r1838248458
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-> @@ -13,24 +13,23 @@
-> [...]
-> -    owner = "deedy5";
-> -    repo = "duckduckgo_search";
-> -    rev = "refs/tags/v${version}";
-> -    hash = "sha256-5AuPAv78ePrnCr5L4CfIu/fq7Ha19zC78zg8JLu3U2A=";
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "duckduckgo_search";
-> +    hash = "sha256-cTF9De45PLLA+40u7cdrug2Mk8dS/pe+ADDDm4n9Bfk=";
+> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+> @@ -125,14 +125,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        prometheus-cpp
+>      ];
+>  
+> -  postPatch =
+> -    ''
+> -      substituteInPlace src/filesys.cpp \
+> -        --replace-fail "/bin/rm" "${coreutils}/bin/rm"
 
-Amended it to [python3Packages.duckduckgo-search: 6.3.2 -> 6.3.4](https://github.com/NixOS/nixpkgs/pull/355393/commits/731c5123ac05e935fe9042cde61f842d39d12712) commit
+Looks like they changed it to relative `"rm"` (https://github.com/minetest/minetest/pull/15238). I think we still want to patch it

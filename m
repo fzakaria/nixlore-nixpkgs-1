@@ -1,27 +1,28 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-utils: wrap programs
-Date: Tue, 12 Nov 2024 17:16:48 +0000
-Message-ID: <355259.rc1838491555@nixpkgs.nixlore.dev>
-In-Reply-To: <355259.rc1837681538@nixpkgs.nixlore.dev>
-References: <355259@nixpkgs.nixlore.dev> <355259.rc1837681538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bazel_7: remove FHS wrapper for Linux, seems to not be needed
+Date: Tue, 12 Nov 2024 17:16:55 +0000
+Message-ID: <355451.rc1838491744@nixpkgs.nixlore.dev>
+In-Reply-To: <355451.patch.33125979f6b9@nixpkgs.nixlore.dev>
+References: <355451@nixpkgs.nixlore.dev> <355451.patch.33125979f6b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355259#discussion_r1838491555
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355451#discussion_r1838491744
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazon-ec2-utils/package.nix b/pkgs/by-name/am/amazon-ec2-utils/package.nix
-> @@ -20,64 +26,84 @@ stdenv.mkDerivation rec {
-> [...]
-> +
-> +  meta = {
->      description = "Contains a set of utilities and settings for Linux deployments in EC2";
->      homepage = "https://github.com/amazonlinux/amazon-ec2-utils";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+> @@ -204,8 +197,8 @@ let
+>        buildPhase = ''
+>          runHook preBuild
+>          export HOME=$(mktemp -d)
+> -        (cd bazel_src; ${bazelForDeps}/bin/bazel --server_javabase=${runJdk} mod deps --curses=no;
+> -        ${bazelForDeps}/bin/bazel --server_javabase=${runJdk} vendor src:bazel_nojdk \
+> +        (cd bazel_src; ${bazelForDeps}/bin/bazel --batch --server_javabase=${runJdk} mod deps --curses=no;
+> +        ${bazelForDeps}/bin/bazel --batch --server_javabase=${runJdk} vendor src:bazel_nojdk \
 
-Added.
+```suggestion
+        (cd bazel_src; ${bazelForDeps}/bin/bazel --batch --toolchain_resolution_debug --server_javabase=${runJdk} mod deps --curses=no;
+        ${bazelForDeps}/bin/bazel --batch --toolchain_resolution_debug --server_javabase=${runJdk} vendor src:bazel_nojdk \
+```

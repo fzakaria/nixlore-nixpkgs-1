@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rav1e: fix clang-19 by using system libgit2 / lib
-Date: Tue, 12 Nov 2024 00:18:57 +0000
-Message-ID: <355124.merged.1731370737@nixpkgs.nixlore.dev>
-In-Reply-To: <355124@nixpkgs.nixlore.dev>
-References: <355124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven.mavenPatchPomHook: init, add to buildMavenPackage
+Date: Tue, 12 Nov 2024 00:26:04 +0000
+Message-ID: <355153.c2469345392@nixpkgs.nixlore.dev>
+In-Reply-To: <355153@nixpkgs.nixlore.dev>
+References: <355153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355124
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355153#issuecomment-2469345392
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into llvm-19 as 235d9330858f6cd5205136d9b222eedbb4d2b010.
+Such a refactor is slightly more complicated than I thought. Let's do that later.

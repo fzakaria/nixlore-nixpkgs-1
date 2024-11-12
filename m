@@ -1,22 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytado: remove
-Date: Tue, 12 Nov 2024 05:28:40 +0000
-Message-ID: <355347.c2469642274@nixpkgs.nixlore.dev>
-In-Reply-To: <355347@nixpkgs.nixlore.dev>
-References: <355347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.82.1 -> 3.85.1
+Date: Tue, 12 Nov 2024 05:30:03 +0000
+Message-ID: <355320.r2428605467@nixpkgs.nixlore.dev>
+In-Reply-To: <355320@nixpkgs.nixlore.dev>
+References: <355320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355347#issuecomment-2469642274
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355320#pullrequestreview-2428605467
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you! No complaints from me.
 
-Command: `nixpkgs-review pr 355347`
-
----
-### `x86_64-linux`
+Reviewed-by: jsoo1 <jsoo1@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: 1.34.0 -> 1.40.1
-Date: Tue, 12 Nov 2024 07:20:04 +0000
-Message-ID: <355101.merged.1731396004@nixpkgs.nixlore.dev>
-In-Reply-To: <355101@nixpkgs.nixlore.dev>
-References: <355101@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gollama
+Date: Tue, 12 Nov 2024 07:20:44 +0000
+Message-ID: <355119.c2469774104@nixpkgs.nixlore.dev>
+In-Reply-To: <355119@nixpkgs.nixlore.dev>
+References: <355119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355101
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355119#issuecomment-2469774104
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b44b70f8d07ca27e3b6e06ca2aee20adba3ab7a0.
+I've almost packaged it, seems like a test case fails causing the build to fail

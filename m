@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninja_1_11: init at 1.11.1
-Date: Tue, 12 Nov 2024 14:33:36 +0000
-Message-ID: <354367.c2470698585@nixpkgs.nixlore.dev>
-In-Reply-To: <354367@nixpkgs.nixlore.dev>
-References: <354367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: set SSHOPTS earlier so that we resolve the correct hostname
+Date: Tue, 12 Nov 2024 15:06:13 +0000
+Message-ID: <354283.rc1838267587@nixpkgs.nixlore.dev>
+In-Reply-To: <354283.patch.76d4d46b0c71@nixpkgs.nixlore.dev>
+References: <354283@nixpkgs.nixlore.dev> <354283.patch.76d4d46b0c71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354367#issuecomment-2470698585
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354283#discussion_r1838267587
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be easy to `passthru` the `rev` in the overridden `fetchFromGitHub`, I think. The current derivation is perfectly correct as‐is. It’d be fine if someone were to change it to be more compatible, of course, but I do think this should just be fixed in `nix-prefetch`.
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -450,15 +461,6 @@ if [[ ! -z "$specialisation" && ! "$action" = switch && ! "$action" = test ]]; t
+> [...]
+> -if [[ ${#tmpDir} -ge 60 ]]; then
+> -    # Very long tmp dirs lead to "too long for Unix domain socket"
+> -    # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
+> -    rmdir "$tmpDir"
+> -    tmpDir=$(TMPDIR= mktemp -t -d nixos-rebuild.XXXXXX)
+> -fi
+> -
+>  cleanup() {
+
+this function and the trap below also should be moved up

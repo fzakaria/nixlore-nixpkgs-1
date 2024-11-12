@@ -1,30 +1,31 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mighty-mike: init at 3.0.2-unstable
-Date: Tue, 12 Nov 2024 11:33:43 +0000
-Message-ID: <355139.rc1837947804@nixpkgs.nixlore.dev>
-In-Reply-To: <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
-References: <355139@nixpkgs.nixlore.dev> <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gollama
+Date: Tue, 12 Nov 2024 12:28:15 +0000
+Message-ID: <355119.c2470403848@nixpkgs.nixlore.dev>
+In-Reply-To: <355119@nixpkgs.nixlore.dev>
+References: <355119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#discussion_r1837947804
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355119#issuecomment-2470403848
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    longDescription = ''
-> +      This is Pangea Software's Mighty Mike updated to run on modern systems.
-> +      Set in a toy store, this top-down action game is a staple of 90's Macintosh games.
-> +      It was initially published in 1995 under the name Power Pete.
-> +    '';
-> +    homepage = "https://jorio.itch.io/mightymike";
-> +    license = lib.licenses.cc-by-sa-40;
-> +    mainProgram = "MightyMike";
+Sweet, if you start a PR I can take a look at it
 
-```suggestion
-    maintainers = with lib.maintainers = [ nateeag ];
-    mainProgram = "MightyMike";
-```
+On Tue, Nov 12, 2024 at 12:21 AM Emmanuel Genga ***@***.***>
+wrote:
+
+> I've almost packaged it, seems like a test case fails causing the build to
+> fail
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/355119#issuecomment-2469774104>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAK7YVAP3XQC6PMBO7TZG6L2AGT6DAVCNFSM6AAAAABRQ5ZFZOVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDINRZG43TIMJQGQ>
+> .
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>

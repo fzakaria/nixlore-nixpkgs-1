@@ -1,33 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-tado: 0.17.6 -> 0.17.7
-Date: Tue, 12 Nov 2024 04:42:29 +0000
-Message-ID: <353809.c2469590611@nixpkgs.nixlore.dev>
-In-Reply-To: <353809@nixpkgs.nixlore.dev>
-References: <353809@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fderiving=5Fyojson:_3.7.0_?= =?utf-8?q?=E2=86=92_3.9.0?=
+Date: Tue, 12 Nov 2024 07:30:14 +0000
+Message-ID: <353784.merged.1731396614@nixpkgs.nixlore.dev>
+In-Reply-To: <353784@nixpkgs.nixlore.dev>
+References: <353784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353809#issuecomment-2469590611
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353784
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353809`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.tado
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.python-tado
-- python311Packages.python-tado.dist
-- python312Packages.python-tado
-- python312Packages.python-tado.dist
+Merged into master as 083249aeb5cf5c61aa54fc4cfb7fac68c4fd3443.

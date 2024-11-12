@@ -1,37 +1,72 @@
 From: "Xinglu Chen" <public@yoctocell.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Revert "python3Packages.protobuf3: remove"
-Date: Tue, 12 Nov 2024 09:13:15 +0000
-Message-ID: <355381.patch.ba4fc8def026@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.lark-oapi: init at 1.3.6
+Date: Tue, 12 Nov 2024 09:13:16 +0000
+Message-ID: <355381.patch.a7b3d5a43f2f@nixpkgs.nixlore.dev>
 In-Reply-To: <355381@nixpkgs.nixlore.dev>
 References: <355381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355381/commits/ba4fc8def026a687de9e850fdbaac1cf710d81d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355381/commits/a7b3d5a43f2f0c332fe797f59778839b1af5806c
 X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 23d2b40cae5f2d21601e950b8bb576b0487590d0.
-
-Needed for packaging python3Packages.lark-oapi.
 ---
- pkgs/top-level/python-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/lark-oapi/default.nix      | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lark-oapi/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9abac7174fad..9c7b19365fd6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12066,6 +12066,11 @@ self: super: with self; {
-   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
-   protobuf = protobuf5;
- 
-+  # Protobuf 3.x
-+  protobuf3 = callPackage ../development/python-modules/protobuf/3.nix {
-+    protobuf = pkgs.protobuf3_20;
+diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
+new file mode 100644
+index 000000000000..5f08797469ed
+--- /dev/null
++++ b/pkgs/development/python-modules/lark-oapi/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  requests,
++  requests-toolbelt,
++  setuptools,
++  pycryptodome,
++  websockets,
++  protobuf3,
++  httpx,
++}:
++
++buildPythonPackage rec {
++  pname = "lark-oapi";
++  version = "1.3.6";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-jhis9H7z94KCJy2EM79Hy44ouDnmSIXirJ7fOCZA2G8=";
 +  };
 +
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
- 
-   # Protobuf 4.x
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    requests
++    requests-toolbelt
++    pycryptodome
++    websockets
++    protobuf3
++    httpx
++  ];
++
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [ "lark_oapi" ];
++
++  meta = {
++    homepage = "https://github.com/larksuite/oapi-sdk-python";
++    description = "Larksuite development interface SDK";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ yoctocell ];
++  };
++}

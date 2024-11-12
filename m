@@ -1,19 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daggerfall-unity: init at 1.1.1
-Date: Tue, 12 Nov 2024 12:46:13 +0000
-Message-ID: <350177.r2429482277@nixpkgs.nixlore.dev>
-In-Reply-To: <350177@nixpkgs.nixlore.dev>
-References: <350177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
+Date: Tue, 12 Nov 2024 14:49:45 +0000
+Message-ID: <350069.r2429824339@nixpkgs.nixlore.dev>
+In-Reply-To: <350069@nixpkgs.nixlore.dev>
+References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350177#pullrequestreview-2429482277
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#pullrequestreview-2429824339
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-No issues from me :slightly_smiling_face:
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>

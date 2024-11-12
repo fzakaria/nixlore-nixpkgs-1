@@ -1,15 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Tue, 12 Nov 2024 09:39:29 +0000
-Message-ID: <355053.r2429053257@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpb: init at 1.11.1
+Date: Tue, 12 Nov 2024 09:43:02 +0000
+Message-ID: <354821.r2429078196@nixpkgs.nixlore.dev>
+In-Reply-To: <354821@nixpkgs.nixlore.dev>
+References: <354821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#pullrequestreview-2429053257
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354821#pullrequestreview-2429078196
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks pretty good, though I wouldn't feel comfortable to merge this because I don't know the `yarn config set`tings in `yarnBerryConfigHook` but they looks pretty reasonable.
+Approved.
+
+Thank you very much! Looks perfect to me, now! :sheep: :smiley: 
+
+I'm always happy to help in the scientific ecosystem and having a few more contributors is certainly a good thing. :)
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

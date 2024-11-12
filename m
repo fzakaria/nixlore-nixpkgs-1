@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] microcode-intel: 20241029 -> 20241112
-Date: Tue, 12 Nov 2024 23:32:39 +0000
-Message-ID: <355551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcode-intel: 20241029 -> 20241112
+Date: Tue, 12 Nov 2024 23:32:40 +0000
+Message-ID: <355551.patch.1ad84cc52331@nixpkgs.nixlore.dev>
+In-Reply-To: <355551@nixpkgs.nixlore.dev>
+References: <355551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355551/commits/1ad84cc52331c9ff06ee8e379ce28dc09fe18b8b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #355528.
+Release notes: https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/blob/microcode-20241112/releasenote.md
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit 2bdf3a8fd9e22afb375f38d3c286e18877eb6e1b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/355551
-base-commit: 454a9c87163c8902e86d67b1e7b3daeffe19e4c8
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index 5103437ccb53..778ffdcf61e5 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20241029";
++  version = "20241112";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    hash = "sha256-iS7OSWjAYBRHP7X1C+DiMwX2xudA6tXX6cEv/IcICxc=";
++    hash = "sha256-dvXt4SX/90oFM4GR9R7C2udhZ+plxnabOZpbtwN3V8Q=";
+   };
+ 
+   nativeBuildInputs = [ iucode-tool libarchive ];

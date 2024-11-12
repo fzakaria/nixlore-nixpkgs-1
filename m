@@ -1,17 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Tue, 12 Nov 2024 11:06:43 +0000
-Message-ID: <332699.c2470240301@nixpkgs.nixlore.dev>
-In-Reply-To: <332699@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev>
+Subject: Re: Bug: ventoy - `ventoy-gui` doesn't run
+Date: Tue, 12 Nov 2024 11:28:58 +0000
+Message-ID: <332703.c2470285110@nixpkgs.nixlore.dev>
+In-Reply-To: <332703@nixpkgs.nixlore.dev>
+References: <332703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#issuecomment-2470240301
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332703#issuecomment-2470285110
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I moved the modules to `services/finance`, which I forgot to do before.
+> Is it not possible to automate the gui type?
 
-I also don't know if there any more suggestions, but I think this PR is in a good state to be merged as a first iteration, which we can build upon and improve later on.
+If you mean change the default so it includes a gui, then sure this is possible. But you would need to make a good argument / case for it with the package maintainer. I recommend opening another issue if you feel strongly about it and can justify your case, as this one will be closed soon and marked completed.

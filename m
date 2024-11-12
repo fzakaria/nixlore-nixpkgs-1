@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.1.91 -> 1.1.92
-Date: Tue, 12 Nov 2024 12:21:08 +0000
-Message-ID: <355408.patch.44f08394de16@nixpkgs.nixlore.dev>
-In-Reply-To: <355408@nixpkgs.nixlore.dev>
-References: <355408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: init at 1.27.17
+Date: Tue, 12 Nov 2024 12:21:59 +0000
+Message-ID: <355405.rc1838009921@nixpkgs.nixlore.dev>
+In-Reply-To: <355405.patch.33aec5e694ae@nixpkgs.nixlore.dev>
+References: <355405@nixpkgs.nixlore.dev> <355405.patch.33aec5e694ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355408/commits/44f08394de161e607cf7f36f15843eb6378d69fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355405#discussion_r1838009921
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  vendorHash = "sha256-MbadjPW9Oq3lRVa+Qcq4GXaZnBL0n6qLh5I2hJ0XhaY=";
+> +
+> +  doCheck = false;
+> +
+> +  ldFlags = [
+> +    "-s"
+> +    "-w"
 
-diff --git a/pkgs/by-name/ci/civo/package.nix b/pkgs/by-name/ci/civo/package.nix
-index d68c7628defe..e7b176e71db7 100644
---- a/pkgs/by-name/ci/civo/package.nix
-+++ b/pkgs/by-name/ci/civo/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "civo";
--  version = "1.1.91";
-+  version = "1.1.92";
- 
-   src = fetchFromGitHub {
-     owner = "civo";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-1RemtyaIyL5OqAfl+njL/DeFXPMUT5vghXwHOjmsgl0=";
-+    hash = "sha256-nsH/6OVvCOU4f9UZNFOm9AtyN9L4tXB285580g3SsxE=";
-   };
- 
--  vendorHash = "sha256-dzhSfC864ievkbM0Mt6itlAzlk3211tQmpFrCYFR0s8=";
-+  vendorHash = "sha256-G3ijLi3ZbURVHkjUwylFWwxRyxroppVUFJveKw5qLq8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Do we have to override version? https://github.com/sammcj/gollama/blob/v1.27.17/main.go#L91

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Nxllpointer" <Nxllpointer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: sha256 -> hash attribute for github.com fetchers
-Date: Sun, 10 Nov 2024 03:50:15 +0000
-Message-ID: <327369.closed.1731210615@nixpkgs.nixlore.dev>
-In-Reply-To: <327369@nixpkgs.nixlore.dev>
-References: <327369@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rhythia
+Date: Tue, 12 Nov 2024 18:54:56 +0000
+Message-ID: <327415.c2471321475@nixpkgs.nixlore.dev>
+In-Reply-To: <327415@nixpkgs.nixlore.dev>
+References: <327415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327369
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327415#issuecomment-2471321475
+X-GitHub-Login: Nxllpointer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Luk45135 you can run it using my flake `github:Nxllpointer/nxllnix#rhyrhia`

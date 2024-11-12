@@ -1,27 +1,17 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ersatztv: init at 25.8.0; nixos/ersatztv init module
-Date: Tue, 12 Nov 2024 01:19:58 +0000
-Message-ID: <348655.rc1837361028@nixpkgs.nixlore.dev>
-In-Reply-To: <348655.rc1800451987@nixpkgs.nixlore.dev>
-References: <348655@nixpkgs.nixlore.dev> <348655.rc1800451987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 24.04.3 -> 24.10.4
+Date: Tue, 12 Nov 2024 09:02:13 +0000
+Message-ID: <348692.r2428950121@nixpkgs.nixlore.dev>
+In-Reply-To: <348692@nixpkgs.nixlore.dev>
+References: <348692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r1837361028
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348692#pullrequestreview-2428950121
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +        type = path;
-> +        default = "/var/lib/ersatztv";
-> +        description = ''
-> +          Directory containing the server configuration files and SQLite Database file
-> +        '';
-> +      };
-> +
-> +      baseUrl = mkOption {
+Approved.
 
-It ends up as an environment variable on the service, so it needs to be in Nix
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

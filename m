@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmars: init at 0.9.4
-Date: Tue, 12 Nov 2024 20:28:41 +0000
-Message-ID: <347177.rc1838731345@nixpkgs.nixlore.dev>
-In-Reply-To: <347177.rc1837390431@nixpkgs.nixlore.dev>
-References: <347177@nixpkgs.nixlore.dev> <347177.rc1837390431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtsls: init at 0.2.6
+Date: Tue, 12 Nov 2024 21:13:27 +0000
+Message-ID: <347284.merged.1731446007@nixpkgs.nixlore.dev>
+In-Reply-To: <347284@nixpkgs.nixlore.dev>
+References: <347284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347177#discussion_r1838731345
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347284
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pm/pmars/package.nix b/pkgs/by-name/pm/pmars/package.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +      and as an assembly language teaching aid. pMARS is under active development by a group of Core War enthusiasts who
-> +      put a lot of time into this project.
-> +    '';
-> +    homepage = "http://www.koth.org/pmars/";
-> +    license = lib.licenses.gpl2Plus;
-> +    mainProgram = "pmars";
-> +    maintainers = with lib.maintainers; [ OPNA2608 ];
-> +    platforms = lib.platforms.unix;
-
-I've fixed building `pmars-x11` on x86_64-darwin and tested it under XQuartz. Can't test aarch64-darwin though.
+Merged into master as 4ac41e0f5f72a5b1c4a92cd633ee447c3952c8ec.

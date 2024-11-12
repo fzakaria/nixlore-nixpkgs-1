@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.1.3 -> 4.2.0
-Date: Tue, 12 Nov 2024 08:09:49 +0000
-Message-ID: <355374.patch.f61784326da5@nixpkgs.nixlore.dev>
-In-Reply-To: <355374@nixpkgs.nixlore.dev>
-References: <355374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_25: init at 2.25.2
+Date: Tue, 12 Nov 2024 08:15:01 +0000
+Message-ID: <355350.c2469861014@nixpkgs.nixlore.dev>
+In-Reply-To: <355350@nixpkgs.nixlore.dev>
+References: <355350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355374/commits/f61784326da56b1d97520ec9a420bd61cc422cfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355350#issuecomment-2469861014
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../universal-remote-card/default.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
-index 0794821804ab..57d74029e3d9 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/universal-remote-card/default.nix
-@@ -5,18 +5,18 @@
- 
- buildNpmPackage rec {
-   pname = "universal-remote-card";
--  version = "4.1.3";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "android-tv-card";
-     rev = version;
--    hash = "sha256-/O+VOrUKhljhrvQ3WiygtZmdf0HTRFaeeU7bP35U3go=";
-+    hash = "sha256-f0t9tSAkCYfJ4y6IMcQu4TfCkBjnSr2x7aZTcgr2klw=";
-   };
- 
-   patches = [ ./dont-call-git.patch ];
- 
--  npmDepsHash = "sha256-J0aE1wY7VAi8qSzjUyubsSagCsalqrHox2HHAhZoUIE=";
-+  npmDepsHash = "sha256-/+MF+9QWiqJi787k3ta7wN8fhElUxVlZY5SLWxy3VTk=";
- 
-   installPhase = ''
-     runHook preInstall
+I would suggest to split the PR into two. First one just adds 2.25 and the second one does the actual switch. If in the future it turns out that the switch goes smoothly we can upgrade nix right away.

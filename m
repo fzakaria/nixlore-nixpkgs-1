@@ -1,15 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 130.0.6723.91 -> 131.0.6778.69
-Date: Tue, 12 Nov 2024 20:12:21 +0000
-Message-ID: <355498.closed.1731442341@nixpkgs.nixlore.dev>
-In-Reply-To: <355498@nixpkgs.nixlore.dev>
-References: <355498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: remove unused `patchRegistryDeps`
+Date: Tue, 12 Nov 2024 20:15:03 +0000
+Message-ID: <355252.r2430604318@nixpkgs.nixlore.dev>
+In-Reply-To: <355252@nixpkgs.nixlore.dev>
+References: <355252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355498
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355252#pullrequestreview-2430604318
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,42 +1,853 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tidb: 8.3.0 -> 8.4.0
-Date: Tue, 12 Nov 2024 01:09:14 +0000
-Message-ID: <355315.patch.a9a55a246b26@nixpkgs.nixlore.dev>
-In-Reply-To: <355315@nixpkgs.nixlore.dev>
-References: <355315@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/9]_adns:_clean=E2=80=90ups_and_fixes?=
+Date: Tue, 12 Nov 2024 01:11:24 +0000
+Message-ID: <355171.c2469386791@nixpkgs.nixlore.dev>
+In-Reply-To: <355171@nixpkgs.nixlore.dev>
+References: <355171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355315/commits/a9a55a246b2600ccd0b11b4cacd5817371d07977
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355171#issuecomment-2469386791
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tidb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tidb/package.nix b/pkgs/by-name/ti/tidb/package.nix
-index 3c251dacb7d2..be1b9d39290a 100644
---- a/pkgs/by-name/ti/tidb/package.nix
-+++ b/pkgs/by-name/ti/tidb/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tidb";
--  version = "8.3.0";
-+  version = "8.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "pingcap";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dlLT1vwRZ6vbfCRcMxevJQ99T2Aq4qaAVwitmcd9yJ4=";
-+    sha256 = "sha256-AVREHQnEBCU5Z9aiYWVi2jzZ5amb/Bc0jJogwGunU84=";
-   };
- 
--  vendorHash = "sha256-NZv4DrPygSNCcK0A7VTGz0wIuHSR+Tf5Dhf5JuqiQ5A=";
-+  vendorHash = "sha256-zRTFmXNTc2M24q8ClqsjNsok4RMi1Yyfe2ItE8I2Ww4=";
- 
-   ldflags = [
-     "-X github.com/pingcap/tidb/pkg/parser/mysql.TiDBReleaseVersion=${version}"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355171`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 228 packages marked as broken and skipped:
+
+- ajour
+- almanah
+- amarok
+- amarok-kf5
+- amarok-kf5.doc
+- amarok.doc
+- balsa
+- budgie-gsettings-overrides
+- cinnamon-gsettings-overrides
+- clevis
+- clevis.man
+- colloid-kde
+- colloid-kde.sddm
+- deepin.dde-gsettings-schemas
+- dino
+- dnf-plugins-core
+- dnf-plugins-core.man
+- dnf4
+- dnf4.man
+- dnf4.py
+- dnf5
+- dnf5.man
+- evolutionWithPlugins
+- exaile
+- firewalld-gui
+- folks
+- folks.dev
+- folks.devdoc
+- frescobaldi
+- frescobaldi.dist
+- git-sim
+- git-sim.dist
+- gnome-calendar
+- gnome-music
+- gnome-recipes
+- gnome.gvfs
+- gnome.nixos-gsettings-overrides
+- gnunet-gtk
+- gnupg22
+- graphite-kde-theme
+- grilo-plugins
+- haruna
+- hash-slinger
+- herwig
+- hid-tools
+- hid-tools.dist
+- kaffeine
+- kazv
+- kde-rounded-corners
+- kdePackages.applet-window-buttons6
+- kdePackages.karousel
+- kdePackages.krohnkite
+- kdePackages.kzones
+- kdePackages.sierra-breeze-enhanced
+- kgeotag
+- kile
+- kmplayer
+- kphotoalbum
+- krita-plugin-gmic
+- krunner-pass
+- krunner-translator
+- kup
+- kwalletcli
+- labplot
+- latte-dock
+- layan-kde
+- libdnf
+- libdnf.dev
+- libdnf.py
+- libsForQt5.alkimia
+- libsForQt5.applet-window-buttons
+- libsForQt5.arianna
+- libsForQt5.bismuth
+- libsForQt5.falkon
+- libsForQt5.kdelibs4support
+- libsForQt5.kdelibs4support.dev
+- libsForQt5.kdevelop
+- libsForQt5.kpurpose
+- libsForQt5.kpurpose.bin
+- libsForQt5.kpurpose.dev
+- libsForQt5.krohnkite
+- libsForQt5.krunner
+- libsForQt5.krunner.bin
+- libsForQt5.krunner.dev
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.parachute
+- libsForQt5.plasma-applet-caffeine-plus
+- libsForQt5.plasma-framework
+- libsForQt5.plasma-framework.bin
+- libsForQt5.plasma-framework.dev
+- libsForQt5.sierra-breeze-enhanced
+- libsForQt5.soundkonverter
+- libsForQt5.tokodon
+- lightly-boehs
+- lightly-qt
+- ludusavi
+- luksmeta
+- maia-icon-theme
+- malcontent-ui
+- malcontent-ui.dev
+- malcontent-ui.lib
+- manim
+- manim-slides
+- manim-slides.dist
+- manim.dist
+- mate.mate-control-center
+- mate.mate-panel-with-applets
+- mate.mate-settings-daemon-wrapped
+- mate.mate-utils
+- matrix-gtk-theme
+- mediawriter
+- microdnf
+- mojave-gtk-theme
+- nordic
+- nordic.sddm
+- open-webui
+- open-webui.dist
+- openvas-scanner
+- ostree-rs-ext
+- pantheon.elementary-gsettings-schemas
+- pass-secret-service
+- pass-secret-service.dist
+- pass-wayland
+- passExtensions.pass-tomb
+- peruse
+- pg-gvm
+- plasma-pass
+- plasma-theme-switcher
+- plasma5Packages.alkimia
+- plasma5Packages.applet-window-buttons
+- plasma5Packages.arianna
+- plasma5Packages.bismuth
+- plasma5Packages.falkon
+- plasma5Packages.kdelibs4support
+- plasma5Packages.kdelibs4support.dev
+- plasma5Packages.kdevelop
+- plasma5Packages.kpurpose
+- plasma5Packages.kpurpose.bin
+- plasma5Packages.kpurpose.dev
+- plasma5Packages.krohnkite
+- plasma5Packages.krunner
+- plasma5Packages.krunner.bin
+- plasma5Packages.krunner.dev
+- plasma5Packages.kwin-dynamic-workspaces
+- plasma5Packages.kwin-tiling
+- plasma5Packages.kzones
+- plasma5Packages.parachute
+- plasma5Packages.plasma-applet-caffeine-plus
+- plasma5Packages.plasma-framework
+- plasma5Packages.plasma-framework.bin
+- plasma5Packages.plasma-framework.dev
+- plasma5Packages.sierra-breeze-enhanced
+- plasma5Packages.soundkonverter
+- plasma5Packages.tokodon
+- poezio
+- poezio.dist
+- polonium
+- pypass
+- pypass.dist
+- python311Packages.dnf-plugins-core
+- python311Packages.dnf-plugins-core.man
+- python311Packages.dnf4
+- python311Packages.dnf4.man
+- python311Packages.dnf4.py
+- python311Packages.libdnf
+- python311Packages.libdnf.dev
+- python311Packages.libdnf.py
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-backend.dist
+- python311Packages.paperwork-shell
+- python311Packages.paperwork-shell.dist
+- python311Packages.proton-vpn-network-manager
+- python311Packages.proton-vpn-network-manager.dist
+- python311Packages.pypass
+- python311Packages.pypass.dist
+- python312Packages.dnf-plugins-core
+- python312Packages.dnf-plugins-core.man
+- python312Packages.dnf4
+- python312Packages.dnf4.man
+- python312Packages.dnf4.py
+- python312Packages.libdnf
+- python312Packages.libdnf.dev
+- python312Packages.libdnf.py
+- python312Packages.manim
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.manim.dist
+- python312Packages.paperwork-backend
+- python312Packages.paperwork-backend.dist
+- python312Packages.paperwork-shell
+- python312Packages.paperwork-shell.dist
+- python312Packages.proton-vpn-network-manager
+- python312Packages.proton-vpn-network-manager.dist
+- python312Packages.pypass
+- python312Packages.pypass.dist
+- qt6Packages.sierra-breeze-enhanced
+- rstudioServerWrapper
+- rstudioWrapper
+- rt
+- schleuder
+- sherpa
+- sierra-breeze-enhanced
+- sirikali
+- skrooge
+- soundkonverter
+- spamassassin
+- spamassassin.devdoc
+- supergfxctl-plasmoid
+- surf
+- tang
+- tang.man
+- tokyonight-gtk-theme
+- udiskie
+- udiskie.dist
+- utterly-nord-plasma
+- vimix-gtk-themes
+- virt-manager-qt
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+- yosys-bluespec
+
+  :x: 60 packages failed to build:
+
+- blocksat-cli (python312Packages.blocksat-cli)
+- blocksat-cli.dist (python312Packages.blocksat-cli.dist)
+- dar
+- dar.dev
+- gpg-mdp
+- irrd
+- irrd.dist
+- ledger-agent (python312Packages.ledger-agent)
+- ledger-agent.dist (python312Packages.ledger-agent.dist)
+- pam_gnupg
+- pycoin (python312Packages.pycoin)
+- pycoin.dist (python312Packages.pycoin.dist)
+- pynac
+- python311Packages.abjad
+- python311Packages.abjad.dist
+- python311Packages.blocksat-cli
+- python311Packages.blocksat-cli.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python311Packages.ledger-agent
+- python311Packages.ledger-agent.dist
+- python311Packages.ledgerblue
+- python311Packages.ledgerblue.dist
+- python311Packages.proton-core
+- python311Packages.proton-core.dist
+- python311Packages.proton-keyring-linux
+- python311Packages.proton-keyring-linux.dist
+- python311Packages.proton-vpn-api-core
+- python311Packages.proton-vpn-api-core.dist
+- python311Packages.pycoin
+- python311Packages.pycoin.dist
+- python311Packages.pytikz-allefeld
+- python311Packages.pytikz-allefeld.dist
+- python311Packages.recoll
+- python311Packages.rivet
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist
+- python312Packages.ledgerblue
+- python312Packages.ledgerblue.dist
+- python312Packages.proton-core
+- python312Packages.proton-core.dist
+- python312Packages.proton-keyring-linux
+- python312Packages.proton-keyring-linux.dist
+- python312Packages.proton-vpn-api-core
+- python312Packages.proton-vpn-api-core.dist
+- python312Packages.pytikz-allefeld
+- python312Packages.pytikz-allefeld.dist
+- recoll (python312Packages.recoll)
+- rivet (python312Packages.rivet)
+- quassel
+- quasselClient
+- recoll-nox
+- sage
+- sageWithDoc
+- singular
+- texmacs
+- thepeg
+- therion
+
+  :white_check_mark: 532 packages built:
+
+- R
+- R.tex
+- adns
+- advi
+- aerc
+- afew
+- afew.dist
+- afew.doc
+- afew.man
+- aider-chat
+- aider-chat.dist
+- aligator
+- aligator.doc
+- apt-offline
+- apt-offline.dist
+- apt-offline.man
+- aptly
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- auctex
+- auctex.tex
+- auto-multiple-choice
+- blackbox
+- blahtexml
+- blahtexml.doc
+- bonmin
+- browserpass
+- buildah
+- buildah-unwrapped
+- buildah-unwrapped.man
+- buildah.man
+- c-intro-and-ref
+- caerbannog
+- casadi
+- catdvi
+- catdvi.dev
+- cddlib
+- crocoddyl
+- crocoddyl.doc
+- cve-bin-tool
+- cve-bin-tool.dist
+- dblatex
+- dblatexFull
+- debian-devscripts
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dot2tex (python312Packages.dot2tex)
+- dot2tex.dist (python312Packages.dot2tex.dist)
+- duplicity
+- duplicity.dist
+- duply
+- eclib
+- emacsPackages.abgaben
+- emacsPackages.el-secretario-mu4e
+- emacsPackages.evil-mu4e
+- emacsPackages.helm-mu
+- emacsPackages.mu4e
+- emacsPackages.mu4e-alert
+- emacsPackages.mu4e-column-faces
+- emacsPackages.mu4e-conversation
+- emacsPackages.mu4e-jump-to-list
+- emacsPackages.mu4e-marker-icons
+- emacsPackages.mu4e-overview
+- emacsPackages.mu4e-query-fragments
+- emacsPackages.mu4e-views
+- emacsPackages.mu4easy
+- emacsPackages.outlook
+- envio
+- extractpdfmark
+- fdroidserver
+- fdroidserver.dist
+- gap
+- gap-full
+- gap-minimal
+- gcr
+- gcr.dev
+- gcr.devdoc
+- gcr_4
+- gcr_4.bin
+- gcr_4.dev
+- gcr_4.devdoc
+- gfan
+- giac
+- giac.doc
+- git-annex (haskellPackages.git-annex)
+- git-annex.doc (haskellPackages.git-annex.doc)
+- git-branchstack
+- git-branchstack.dist
+- git-credential-gopass
+- git-credential-manager
+- git-crypt
+- git-remote-gcrypt
+- git-remote-gcrypt.man
+- gitRepo (git-repo)
+- git-revise (python312Packages.git-revise)
+- git-revise.dist (python312Packages.git-revise.dist)
+- git-secret
+- gmime3
+- gmime3.dev
+- gnome-online-accounts
+- gnome-online-accounts.dev
+- gnucobol
+- gnucobol.bin
+- gnucobol.dev
+- gnucobol.lib
+- gnunet
+- gnupg (gnupg24)
+- gnupg1 (gnupg1compat)
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
+- gp2c
+- gpa
+- gpg-tui
+- gpgme (kdePackages.gpgme)
+- gpgme.dev (kdePackages.gpgme.dev)
+- gpgme.info (kdePackages.gpgme.info)
+- grepm
+- haskellPackages.bindings-gpgme
+- haskellPackages.bindings-gpgme.doc
+- haskellPackages.hsdns
+- haskellPackages.hsdns.doc
+- haskellPackages.notmuch
+- haskellPackages.notmuch.doc
+- haskellPackages.nvfetcher
+- haskellPackages.nvfetcher.doc
+- heaptrack
+- iceshelf
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- jujutsu
+- rep (kakounePlugins.rep)
+- kdePackages.qgpgme (qt6Packages.qgpgme)
+- kdePackages.qgpgme.dev (qt6Packages.qgpgme.dev)
+- kdePackages.qgpgme.info (qt6Packages.qgpgme.info)
+- kdiff3
+- keepassxc
+- keepkey-agent (python312Packages.keepkey-agent)
+- keepkey-agent.dist (python312Packages.keepkey-agent.dist)
+- keybase
+- keychain
+- krename
+- kronometer
+- krusader
+- ktimetracker
+- latte-integrale
+- lazyjj
+- lbdb
+- lcalc
+- libcryptui
+- libjcat
+- libjcat.bin
+- libjcat.dev
+- libjcat.devdoc
+- libjcat.installedTests
+- libjcat.man
+- libsForQt5.frameworkintegration (plasma5Packages.frameworkintegration)
+- libsForQt5.frameworkintegration.bin (plasma5Packages.frameworkintegration.bin)
+- libsForQt5.frameworkintegration.dev (plasma5Packages.frameworkintegration.dev)
+- libsForQt5.kactivities (plasma5Packages.kactivities)
+- libsForQt5.kactivities.bin (plasma5Packages.kactivities.bin)
+- libsForQt5.kactivities.dev (plasma5Packages.kactivities.dev)
+- libsForQt5.kcmutils (plasma5Packages.kcmutils)
+- libsForQt5.kcmutils.bin (plasma5Packages.kcmutils.bin)
+- libsForQt5.kcmutils.dev (plasma5Packages.kcmutils.dev)
+- libsForQt5.kdav (plasma5Packages.kdav)
+- libsForQt5.kdav.dev (plasma5Packages.kdav.dev)
+- libsForQt5.kdeclarative (plasma5Packages.kdeclarative)
+- libsForQt5.kdeclarative.bin (plasma5Packages.kdeclarative.bin)
+- libsForQt5.kdeclarative.dev (plasma5Packages.kdeclarative.dev)
+- libsForQt5.kdesignerplugin (plasma5Packages.kdesignerplugin)
+- libsForQt5.kdesignerplugin.bin (plasma5Packages.kdesignerplugin.bin)
+- libsForQt5.kdesignerplugin.dev (plasma5Packages.kdesignerplugin.dev)
+- libsForQt5.khtml (plasma5Packages.khtml)
+- libsForQt5.khtml.bin (plasma5Packages.khtml.bin)
+- libsForQt5.khtml.dev (plasma5Packages.khtml.dev)
+- libsForQt5.kinit (plasma5Packages.kinit)
+- libsForQt5.kinit.dev (plasma5Packages.kinit.dev)
+- libsForQt5.kio (plasma5Packages.kio)
+- libsForQt5.kio.dev (plasma5Packages.kio.dev)
+- libsForQt5.kmediaplayer (plasma5Packages.kmediaplayer)
+- libsForQt5.kmediaplayer.bin (plasma5Packages.kmediaplayer.bin)
+- libsForQt5.kmediaplayer.dev (plasma5Packages.kmediaplayer.dev)
+- libsForQt5.knewstuff (plasma5Packages.knewstuff)
+- libsForQt5.knewstuff.bin (plasma5Packages.knewstuff.bin)
+- libsForQt5.knewstuff.dev (plasma5Packages.knewstuff.dev)
+- libsForQt5.knotifyconfig (plasma5Packages.knotifyconfig)
+- libsForQt5.knotifyconfig.dev (plasma5Packages.knotifyconfig.dev)
+- libsForQt5.kparts (plasma5Packages.kparts)
+- libsForQt5.kparts.bin (plasma5Packages.kparts.bin)
+- libsForQt5.kparts.dev (plasma5Packages.kparts.dev)
+- libsForQt5.kross (plasma5Packages.kross)
+- libsForQt5.kross.bin (plasma5Packages.kross.bin)
+- libsForQt5.kross.dev (plasma5Packages.kross.dev)
+- libsForQt5.ktexteditor (plasma5Packages.ktexteditor)
+- libsForQt5.ktexteditor.bin (plasma5Packages.ktexteditor.bin)
+- libsForQt5.ktexteditor.dev (plasma5Packages.ktexteditor.dev)
+- libsForQt5.kwallet (plasma5Packages.kwallet)
+- libsForQt5.kwallet.bin (plasma5Packages.kwallet.bin)
+- libsForQt5.kwallet.dev (plasma5Packages.kwallet.dev)
+- libsForQt5.kxmlrpcclient (plasma5Packages.kxmlrpcclient)
+- libsForQt5.kxmlrpcclient.dev (plasma5Packages.kxmlrpcclient.dev)
+- libsForQt5.qgpgme (plasma5Packages.qgpgme)
+- libsForQt5.qgpgme.dev (plasma5Packages.qgpgme.dev)
+- libsForQt5.qgpgme.info (plasma5Packages.qgpgme.info)
+- lieer
+- lieer.dist
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- mim-solvers
+- mmv
+- mu
+- mu.mu4e
+- muchsync
+- mujmap
+- mutt
+- mutt.doc
+- mutt.info
+- nasty
+- ne
+- neomutt
+- nix-prefetch-docker
+- notifymuch
+- notifymuch.dist
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- notmuch.bindingconfig
+- notmuch.emacs
+- notmuch.info
+- notmuch.man
+- notus-scanner (python312Packages.notus-scanner)
+- notus-scanner.dist (python312Packages.notus-scanner.dist)
+- nuweb
+- nvfetcher
+- oauth2ms
+- onlykey-agent
+- onlykey-agent.dist
+- openshift
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- paperless-ngx
+- pari
+- pass (pass-nodmenu)
+- pass2csv
+- pass2csv.dist
+- passExtensions.pass-import
+- passExtensions.pass-import.dist
+- passff-host
+- perl538Packages.GnuPGInterface
+- perl538Packages.GnuPGInterface.devdoc
+- perl540Packages.GnuPGInterface
+- perl540Packages.GnuPGInterface.devdoc
+- php81Extensions.gnupg
+- php82Extensions.gnupg
+- php83Extensions.gnupg
+- php84Extensions.gnupg
+- phrasendrescher
+- pinocchio
+- pinocchio.doc
+- postgresql12JitPackages.plr
+- postgresql12Packages.plr
+- postgresql13JitPackages.plr
+- postgresql13Packages.plr
+- postgresql14JitPackages.plr
+- postgresql14Packages.plr
+- postgresql15JitPackages.plr
+- postgresql15Packages.plr
+- postgresqlJitPackages.plr (postgresql16JitPackages.plr)
+- postgresqlPackages.plr (postgresql16Packages.plr)
+- postgresql17JitPackages.plr
+- postgresql17Packages.plr
+- profanity
+- prometheus-xmpp-alerts
+- prometheus-xmpp-alerts.dist
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- prs
+- python311Packages.aerosandbox
+- python311Packages.aerosandbox.dist
+- python311Packages.aioharmony
+- python311Packages.aioharmony.dist
+- python311Packages.aligator
+- python311Packages.aligator.doc
+- python311Packages.bundlewrap-pass
+- python311Packages.bundlewrap-pass.dist
+- python311Packages.casadi
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- python311Packages.crocoddyl
+- python311Packages.crocoddyl.doc
+- python311Packages.cypari2
+- python311Packages.cypari2.dist
+- python311Packages.cysignals
+- python311Packages.cysignals.dist
+- python311Packages.dot2tex
+- python311Packages.dot2tex.dist
+- python311Packages.example-robot-data
+- python311Packages.example-robot-data.doc
+- python311Packages.fpylll
+- python311Packages.fpylll.dist
+- python311Packages.gehomesdk
+- python311Packages.gehomesdk.dist
+- python311Packages.gekitchen
+- python311Packages.gekitchen.dist
+- python311Packages.git-annex-adapter
+- python311Packages.git-annex-adapter.dist
+- python311Packages.git-revise
+- python311Packages.git-revise.dist
+- python311Packages.gpgme
+- python311Packages.gpgme.dev
+- python311Packages.gpgme.info
+- python311Packages.keepkey-agent
+- python311Packages.keepkey-agent.dist
+- python311Packages.keyring-pass
+- python311Packages.keyring-pass.dist
+- python311Packages.libagent
+- python311Packages.libagent.dist
+- python311Packages.limnoria
+- python311Packages.limnoria.dist
+- python311Packages.mim-solvers
+- python311Packages.neuralfoil
+- python311Packages.neuralfoil.dist
+- python311Packages.notmuch
+- python311Packages.notmuch.dist
+- python311Packages.notmuch2
+- python311Packages.notmuch2.dist
+- python311Packages.notus-scanner
+- python311Packages.notus-scanner.dist
+- python311Packages.pinocchio
+- python311Packages.pinocchio.doc
+- python311Packages.pplpy
+- python311Packages.pplpy.dist
+- python311Packages.pplpy.doc
+- python311Packages.primecountpy
+- python311Packages.primecountpy.dist
+- python311Packages.proxsuite-nlp
+- python311Packages.proxsuite-nlp.doc
+- python311Packages.pylatex
+- python311Packages.pylatex.dist
+- python311Packages.pypandoc
+- python311Packages.pypandoc.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-gnupg
+- python311Packages.python-gnupg.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- python311Packages.radian
+- python311Packages.radian.dist
+- python311Packages.rchitect
+- python311Packages.rchitect.dist
+- python311Packages.rpy2
+- python311Packages.rpy2.dist
+- python311Packages.sdkmanager
+- python311Packages.sdkmanager.dist
+- python311Packages.slixmpp
+- python311Packages.slixmpp.dist
+- python311Packages.sphinxcontrib-bayesnet
+- python311Packages.sphinxcontrib-bayesnet.dist
+- python311Packages.sphinxcontrib-tikz
+- python311Packages.sphinxcontrib-tikz.dist
+- python311Packages.trezor-agent
+- python311Packages.trezor-agent.dist
+- python311Packages.tsid
+- python311Packages.tsid.doc
+- python312Packages.aerosandbox
+- python312Packages.aerosandbox.dist
+- python312Packages.aioharmony
+- python312Packages.aioharmony.dist
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.bundlewrap-pass
+- python312Packages.bundlewrap-pass.dist
+- python312Packages.casadi
+- python312Packages.cnvkit
+- python312Packages.cnvkit.dist
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.cypari2
+- python312Packages.cypari2.dist
+- python312Packages.cysignals
+- python312Packages.cysignals.dist
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.fpylll
+- python312Packages.fpylll.dist
+- python312Packages.gehomesdk
+- python312Packages.gehomesdk.dist
+- python312Packages.gekitchen
+- python312Packages.gekitchen.dist
+- python312Packages.git-annex-adapter
+- python312Packages.git-annex-adapter.dist
+- python312Packages.gpgme
+- python312Packages.gpgme.dev
+- python312Packages.gpgme.info
+- python312Packages.keyring-pass
+- python312Packages.keyring-pass.dist
+- python312Packages.libagent
+- python312Packages.libagent.dist
+- python312Packages.limnoria
+- python312Packages.limnoria.dist
+- python312Packages.mim-solvers
+- python312Packages.neuralfoil
+- python312Packages.neuralfoil.dist
+- python312Packages.notmuch
+- python312Packages.notmuch.dist
+- python312Packages.notmuch2
+- python312Packages.notmuch2.dist
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.pplpy
+- python312Packages.pplpy.dist
+- python312Packages.pplpy.doc
+- python312Packages.primecountpy
+- python312Packages.primecountpy.dist
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.pylatex
+- python312Packages.pylatex.dist
+- python312Packages.pypandoc
+- python312Packages.pypandoc.dist
+- python312Packages.python-gnupg
+- python312Packages.python-gnupg.dist
+- python312Packages.radian
+- python312Packages.radian.dist
+- python312Packages.rchitect
+- python312Packages.rchitect.dist
+- python312Packages.rpy2
+- python312Packages.rpy2.dist
+- sdkmanager (python312Packages.sdkmanager)
+- sdkmanager.dist (python312Packages.sdkmanager.dist)
+- python312Packages.slixmpp
+- python312Packages.slixmpp.dist
+- python312Packages.sphinxcontrib-bayesnet
+- python312Packages.sphinxcontrib-bayesnet.dist
+- python312Packages.sphinxcontrib-tikz
+- python312Packages.sphinxcontrib-tikz.dist
+- trezor-agent (python312Packages.trezor-agent)
+- trezor-agent.dist (python312Packages.trezor-agent.dist)
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python312Packages.unstructured
+- python312Packages.unstructured.dist
+- qtpass
+- quarto
+- regpg
+- reno
+- reno.dist
+- resorter
+- ripasso-cursive
+- rnp
+- rnp.dev
+- rnp.lib
+- rsibreak
+- rubyPackages.gpgme (rubyPackages_3_3.gpgme)
+- rubyPackages_3_1.gpgme
+- rubyPackages_3_2.gpgme
+- rubyPackages_3_4.gpgme
+- sagetex.tex
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- sequoia-wot
+- sheesy-cli
+- skopeo
+- skopeo.man
+- skribilo
+- spark (spark3 ,spark_3_5)
+- spark_3_4
+- spip
+- ssh-to-pgp
+- sylpheed
+- sympow
+- tests.pkg-config.defaultPkgConfigPackages.libR
+- texliveBasic
+- texliveBasic.info
+- texliveBasic.man
+- texliveBookPub
+- texliveBookPub.info
+- texliveBookPub.man
+- texliveConTeXt
+- texliveConTeXt.info
+- texliveConTeXt.man
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveGUST
+- texliveGUST.info
+- texliveGUST.man
+- texliveInfraOnly
+- texliveInfraOnly.info
+- texliveInfraOnly.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- texliveMinimal
+- texliveMinimal.info
+- texliveMinimal.man
+- texliveSmall
+- texliveSmall.info
+- texliveSmall.man
+- texliveTeTeX
+- texliveTeTeX.info
+- texliveTeTeX.man
+- tmuxPlugins.pass
+- tsid
+- tsid.doc
+- vimPlugins.aider-nvim
+- vscode-extensions.reditorsupport.r
+- wayback-machine-archiver
+- wayback-machine-archiver.dist
+- wget2
+- wget2.dev
+- wget2.lib
+- xmppc
+- yadm
+- zeyple
+
+No regressions. Will try to remember to consider getting in touch with upstream at some point.

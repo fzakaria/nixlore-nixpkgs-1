@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papilo: init at 2.3.0
-Date: Mon, 11 Nov 2024 17:30:14 +0000
-Message-ID: <273295.r2427826740@nixpkgs.nixlore.dev>
-In-Reply-To: <273295@nixpkgs.nixlore.dev>
-References: <273295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
+Date: Tue, 12 Nov 2024 20:55:16 +0000
+Message-ID: <273062.c2471562924@nixpkgs.nixlore.dev>
+In-Reply-To: <273062@nixpkgs.nixlore.dev>
+References: <273062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273295#pullrequestreview-2427826740
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273062#issuecomment-2471562924
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Is someone working on fixing this marvel?

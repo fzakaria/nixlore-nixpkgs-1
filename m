@@ -1,95 +1,109 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.polyfactory: init at 2.18.0
-Date: Tue, 12 Nov 2024 12:47:21 +0000
-Message-ID: <355414.patch.1dd9f1d67dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.picologging: init at 0.9.4
+Date: Tue, 12 Nov 2024 12:47:22 +0000
+Message-ID: <355414.patch.e0b119b80ffe@nixpkgs.nixlore.dev>
 In-Reply-To: <355414@nixpkgs.nixlore.dev>
 References: <355414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355414/commits/1dd9f1d67dc3cb1e42091f825ab2923641fefff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355414/commits/e0b119b80ffe6d7f3adab509ddd41c17908dd632
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/polyfactory/default.nix    | 56 +++++++++++++++++++
+ .../python-modules/picologging/default.nix    | 56 +++++++++++++++++++
+ .../python-modules/polyfactory/default.nix    |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/polyfactory/default.nix
+ 3 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/picologging/default.nix
 
-diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
+diff --git a/pkgs/development/python-modules/picologging/default.nix b/pkgs/development/python-modules/picologging/default.nix
 new file mode 100644
-index 000000000000..ed1e9211ca97
+index 000000000000..80a96cb6161f
 --- /dev/null
-+++ b/pkgs/development/python-modules/polyfactory/default.nix
++++ b/pkgs/development/python-modules/picologging/default.nix
 @@ -0,0 +1,56 @@
 +{
 +  buildPythonPackage,
 +  lib,
-+  fetchPypi,
-+  hatchling,
-+  hypothesis,
-+  faker,
-+  msgspec,
-+  sqlalchemy,
-+  aiosqlite,
-+  typing-extensions,
-+  pymongo,
-+  pytest-asyncio,
-+  pydantic,
++  fetchFromGitHub,
 +  pytestCheckHook,
-+  email-validator,
++  setuptools,
++  scikit-build,
++  cmake,
++  ninja,
++  python,
++  flaky,
++  hypothesis,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "polyfactory";
-+  version = "2.18.0";
++  pname = "picologging";
++  version = "0.9.4";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit version pname;
-+    hash = "sha256-BNi01JhuQGzUwWzAHou3Rwg4QtV6XA26Y6Ie5e91umY=";
++  src = fetchFromGitHub {
++    # 0.9.4 only release on github
++    owner = "microsoft";
++    repo = "picologging";
++    rev = "refs/tags/${version}";
++    hash = "sha256-t75D7aNKAifzeCPwtyKp8LoiXtbbXspRFYnsI0gx+V4=";
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    faker
-+    typing-extensions
-+    hypothesis
-+    pydantic
-+    sqlalchemy
-+    msgspec
-+    pymongo
-+    aiosqlite
-+    email-validator
++  build-system = [
++    setuptools
++    cmake
++    scikit-build
++    ninja
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-asyncio
 +  ];
 +
++  dontUseCmakeConfigure = true;
++
++  dependencies = [
++    flaky
++    hypothesis
++  ];
++
++  pythonImportCheck = [ "picologging" ];
++
 +  meta = {
-+    homepage = "https://polyfactory.litestar.dev/";
++    homepage = "https://github.com/microsoft/picologging";
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    changelog = "https://github.com/litestar-org/polyfactory/releases/tag/v${version}";
-+    description = "Simple and powerful factories for mock data generation";
++    changelog = "https://github.com/microsoft/picologging/releases/tag/${version}";
++    description = "optimized logging library for Python";
 +    license = lib.licenses.mit;
 +  };
 +}
+diff --git a/pkgs/development/python-modules/polyfactory/default.nix b/pkgs/development/python-modules/polyfactory/default.nix
+index ed1e9211ca97..8dbe673ba693 100644
+--- a/pkgs/development/python-modules/polyfactory/default.nix
++++ b/pkgs/development/python-modules/polyfactory/default.nix
+@@ -45,6 +45,8 @@ buildPythonPackage rec {
+     pytest-asyncio
+   ];
+ 
++  pythonImporeCheck = [ "polyfactory" ];
++
+   meta = {
+     homepage = "https://polyfactory.litestar.dev/";
+     platforms = lib.platforms.unix;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c0fe5e270bd..e6c2fb5befc4 100644
+index e6c2fb5befc4..d4772b30efe1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10731,6 +10731,8 @@ self: super: with self; {
+@@ -10166,6 +10166,8 @@ self: super: with self; {
  
-   polyline = callPackage ../development/python-modules/polyline { };
+   picobox = callPackage ../development/python-modules/picobox { };
  
-+  polyfactory = callPackage ../development/python-modules/polyfactory { };
++  picologging = callPackage ../development/python-modules/picologging { };
 +
-   polygon3 = callPackage ../development/python-modules/polygon3 { };
+   picos = callPackage ../development/python-modules/picos { };
  
-   polyswarm-api = callPackage ../development/python-modules/polyswarm-api { };
+   picosvg = callPackage ../development/python-modules/picosvg { };

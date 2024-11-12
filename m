@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.archinfo: 9.2.127 -> 9.2.128
-Date: Tue, 12 Nov 2024 20:41:27 +0000
-Message-ID: <355511.patch.7cbb66324fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.ailment: 9.2.127 -> 9.2.128
+Date: Tue, 12 Nov 2024 20:41:28 +0000
+Message-ID: <355511.patch.1aee3f183b68@nixpkgs.nixlore.dev>
 In-Reply-To: <355511@nixpkgs.nixlore.dev>
 References: <355511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355511/commits/7cbb66324fca95da5fb74d1f03d03b05c507ccc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355511/commits/1aee3f183b68c78d1f49af2a7659f79090b0f5de
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/archinfo/compare/refs/tags/v9.2.127...v9.2.128
+Diff: https://github.com/angr/ailment/compare/refs/tags/v9.2.127...v9.2.128
 ---
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ pkgs/development/python-modules/ailment/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index 7b0f033ec87f..9cbdd72e979f 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 3fb23cba1ce0..69174d4fd0ee 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "archinfo";
+   pname = "ailment";
 -  version = "9.2.127";
 +  version = "9.2.128";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.11";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "archinfo";
+     repo = "ailment";
      rev = "refs/tags/v${version}";
--    hash = "sha256-hIjL0pa4/TNnyFq61R0ND8o2mEjeRwUJ/S1wP1VglYg=";
-+    hash = "sha256-uNzT3doBHbbRLjxTtndQx+03M9zCdOI+FuTmVea1C1M=";
+-    hash = "sha256-yd4O4REUjTRYZ3lODlsxmbbPHY7Z2X217wQWSn3Uv3U=";
++    hash = "sha256-08cIIFuo0Kf3jLtH6STPRAJVo+0ywFCcOo5rpXHXnwA=";
    };
  
    build-system = [ setuptools ];

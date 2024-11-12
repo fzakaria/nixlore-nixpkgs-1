@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jorikvanveen" <jorikvanveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steamctl: init at 0.9.5
-Date: Tue, 12 Nov 2024 13:31:33 +0000
-Message-ID: <347186.r2429606023@nixpkgs.nixlore.dev>
-In-Reply-To: <347186@nixpkgs.nixlore.dev>
-References: <347186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Tue, 12 Nov 2024 13:57:43 +0000
+Message-ID: <347222.c2470600508@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347186#pullrequestreview-2429606023
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2470600508
+X-GitHub-Login: jorikvanveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I've been using this build on my 64GB workstation for a few weeks now with no issues. Do we need to get this working on 32GB machines before it can be merged?

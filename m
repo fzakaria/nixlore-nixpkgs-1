@@ -1,58 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xercesc: 3.2.5 -> 3.3.0
-Date: Tue, 12 Nov 2024 00:40:03 +0000
-Message-ID: <348674.c2469357205@nixpkgs.nixlore.dev>
-In-Reply-To: <348674@nixpkgs.nixlore.dev>
-References: <348674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ersatztv: init at 25.8.0; nixos/ersatztv init module
+Date: Tue, 12 Nov 2024 01:19:58 +0000
+Message-ID: <348655.rc1837361028@nixpkgs.nixlore.dev>
+In-Reply-To: <348655.rc1800451987@nixpkgs.nixlore.dev>
+References: <348655@nixpkgs.nixlore.dev> <348655.rc1800451987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348674#issuecomment-2469357205
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348655#discussion_r1837361028
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +        type = path;
+> +        default = "/var/lib/ersatztv";
+> +        description = ''
+> +          Directory containing the server configuration files and SQLite Database file
+> +        '';
+> +      };
+> +
+> +      baseUrl = mkOption {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348674`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- enigma
-- sumo
-
-  :x: 3 packages failed to build:
-
-- brewtarget
-- saga
-- xmlcopyeditor
-
-  :white_check_mark: 22 packages built:
-
-- blahtexml
-- blahtexml.doc
-- dbxml
-- dbxml.bin
-- dbxml.dev
-- far2l
-- geant4
-- gr-framework
-- grass
-- libcutl
-- opensaml-cpp
-- pdal
-- pwsafe
-- python311Packages.geant4
-- python312Packages.geant4
-- shibboleth-sp
-- tests.pkg-config.defaultPkgConfigPackages.xerces-c
-- xalanc
-- xercesc
-- xml-security-c
-- xml-tooling-c
-- xqilla
+It ends up as an environment variable on the service, so it needs to be in Nix

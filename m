@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-web: passthru conf to allow extending it via modules without discarding already set config
-Date: Tue, 12 Nov 2024 12:25:34 +0000
-Message-ID: <355225.c2470398367@nixpkgs.nixlore.dev>
-In-Reply-To: <355225@nixpkgs.nixlore.dev>
-References: <355225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librist: fix build for musl
+Date: Tue, 12 Nov 2024 12:30:03 +0000
+Message-ID: <355235.merged.1731414603@nixpkgs.nixlore.dev>
+In-Reply-To: <355235@nixpkgs.nixlore.dev>
+References: <355235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355225#issuecomment-2470398367
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355235
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Merged into staging as c987152a89bea43eb0e4b205dcefae2da240c553.

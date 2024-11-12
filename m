@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.1.3 -> 4.2.0
-Date: Tue, 12 Nov 2024 08:22:31 +0000
-Message-ID: <355374.merged.1731399751@nixpkgs.nixlore.dev>
-In-Reply-To: <355374@nixpkgs.nixlore.dev>
-References: <355374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] godot_4-mono: fix build on aarch64 and hydra
+Date: Tue, 12 Nov 2024 08:24:03 +0000
+Message-ID: <355322.r2428862128@nixpkgs.nixlore.dev>
+In-Reply-To: <355322@nixpkgs.nixlore.dev>
+References: <355322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355374
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355322#pullrequestreview-2428862128
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 787264df644cc07c545b1683639ef030cbff4ef4.
+Approved.
+
+Approved, will merge after eval
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

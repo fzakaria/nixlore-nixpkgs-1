@@ -1,17 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven.mavenPatchPomHook: init, add to buildMavenPackage
-Date: Tue, 12 Nov 2024 00:52:39 +0000
-Message-ID: <355153.c2469367570@nixpkgs.nixlore.dev>
-In-Reply-To: <355153@nixpkgs.nixlore.dev>
-References: <355153@nixpkgs.nixlore.dev>
+Subject: Re: Cannot sign in to proton-pass application
+Date: Tue, 12 Nov 2024 01:11:10 +0000
+Message-ID: <355095.c2469386580@nixpkgs.nixlore.dev>
+In-Reply-To: <355095@nixpkgs.nixlore.dev>
+References: <355095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355153#issuecomment-2469367570
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355095#issuecomment-2469386580
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gol
+> nix run github:massix/nixpkgs/fix/proton-pass-login#proton-pass
 
-`gol` is the package that I've been using to test this change.
+I can confirm that your fix works great.
+
+Thanks for sharing that. Appreciate your efforts for maintaining this significantly important application.

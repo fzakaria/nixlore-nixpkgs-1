@@ -1,53 +1,59 @@
-From: "Matt Wittmann" <mcwitt@gmail.com>
+From: "SomeoneSerge" <else+nixpkgs@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cudaPackages.nsight_systems: fix binary discovery
-Date: Tue, 12 Nov 2024 16:59:17 +0000
-Message-ID: <355470.patch.34136f47c4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cudaPackages.nsight_systems: fix rmPatterns
+Date: Tue, 12 Nov 2024 16:59:18 +0000
+Message-ID: <355470.patch.1adb3c491512@nixpkgs.nixlore.dev>
 In-Reply-To: <355470@nixpkgs.nixlore.dev>
 References: <355470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355470/commits/34136f47c4adc14e5fa8b70b10fcfb8d649cf50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355470/commits/1adb3c49151228c5cc78afed6c9caa11ac16055f
 X-GitHub-Login: Teofil98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the "#VERSION_RSPLIT#" error
-
-(cherry picked from commit 88b047562543dad746c8fb3992193e859f99f7b5)
+Quotation prevented the deletion of the vendored libssl, leading to runtime errors
 ---
- pkgs/development/cuda-modules/cuda/overrides.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/development/cuda-modules/cuda/overrides.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index 3970830e7567..8b02a9dc0db3 100644
+index 8b02a9dc0db3..646703e372c7 100644
 --- a/pkgs/development/cuda-modules/cuda/overrides.nix
 +++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -330,6 +330,9 @@ filterAndCreateOverrides {
+@@ -288,6 +288,7 @@ filterAndCreateOverrides {
+       cudaOlder,
+       gst_all_1,
+       lib,
++      libssh,
+       nss,
+       numactl,
+       pulseaudio,
+@@ -315,7 +316,9 @@ filterAndCreateOverrides {
+       # https://github.com/ConnorBaker/cuda-redist-find-features/issues/11
+       env.rmPatterns = toString [
+         "nsight-systems/*/*/lib{arrow,jpeg}*"
+-        "nsight-systems/*/*/lib{ssl,ssh,crypto}*"
++        "nsight-systems/*/*/libssl*"
++        "nsight-systems/*/*/libssh*"
++        "nsight-systems/*/*/libcrypto*"
+         "nsight-systems/*/*/libboost*"
+         "nsight-systems/*/*/libexec"
+         "nsight-systems/*/*/libQt*"
+@@ -328,7 +331,7 @@ filterAndCreateOverrides {
+         prevAttrs.postPatch or ""
+         + ''
            for path in $rmPatterns; do
-             rm -r "$path"
+-            rm -r "$path"
++            rm -r $path
            done
-+        ''
-+        + ''
-+          patchShebangs nsight-systems
-         '';
-       nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ qt.wrapQtAppsHook ];
-       buildInputs = prevAttrs.buildInputs ++ [
-@@ -358,6 +361,17 @@ filterAndCreateOverrides {
-         "Qt 5 missing (<2022.4.2.1)" = !(versionOlder version "2022.4.2.1" -> qt5 != null);
-         "Qt 6 missing (>=2022.4.2.1)" = !(versionAtLeast version "2022.4.2.1" -> qt6 != null);
-       };
-+      postInstall =
-+        let
-+          inherit (prevAttrs) version;
-+          versionString = with lib.versions; "${majorMinor version}.${patch version}";
-+        in
-+        ''
-+          moveToOutput 'nsight-systems/*/host-linux-*' "''${!outputBin}"
-+          moveToOutput 'nsight-systems/*/target-linux-*' "''${!outputBin}"
-+          substituteInPlace $bin/bin/nsys $bin/bin/nsys-ui \
-+            --replace-fail 'nsight-systems-#VERSION_RSPLIT#' nsight-systems/${versionString}
-+        '';
-     };
+         ''
+         + ''
+@@ -353,6 +356,7 @@ filterAndCreateOverrides {
+         xorg.libXdamage
+         xorg.libXrandr
+         xorg.libXtst
++        libssh
+       ];
  
-   nvidia_driver =
+       brokenConditions = prevAttrs.brokenConditions // {

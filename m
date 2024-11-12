@@ -1,27 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devmode: make reusable
-Date: Tue, 12 Nov 2024 08:34:27 +0000
-Message-ID: <354556.rc1837678873@nixpkgs.nixlore.dev>
-In-Reply-To: <354556.patch.0ca0659136fe@nixpkgs.nixlore.dev>
-References: <354556@nixpkgs.nixlore.dev> <354556.patch.0ca0659136fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.setuptools: 75.1.0 -> 75.1.1
+Date: Tue, 12 Nov 2024 08:38:15 +0000
+Message-ID: <354579.c2469905841@nixpkgs.nixlore.dev>
+In-Reply-To: <354579@nixpkgs.nixlore.dev>
+References: <354579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354556#discussion_r1837678873
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354579#issuecomment-2469905841
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devmode/package.nix b/pkgs/by-name/de/devmode/package.nix
-> @@ -1,22 +1,22 @@
-> [...]
->  }:
->  let
->    inherit (nodejs_latest.pkgs) live-server;
-> 
-> -  error_page = writeShellScriptBin "error_page" ''
-> -    echo "<!DOCTYPE html>
-> +  error-page = writeShellScriptBin "error-page" ''
-> +    cat << EOF
-
-Neat trick
+We have setuptools 75.3.0 in #354627, so this should really only go into staging-24.11.

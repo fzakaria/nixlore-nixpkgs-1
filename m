@@ -1,71 +1,85 @@
 From: "Federico Beffa" <beffa@fbengineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.ruamel-yaml-string: init at 0.1.1
-Date: Tue, 12 Nov 2024 20:25:15 +0000
-Message-ID: <355506.patch.60cde9e4b9f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.rectangle-packer: init at 2.0.2
+Date: Tue, 12 Nov 2024 20:25:16 +0000
+Message-ID: <355506.patch.52ffcb6cd485@nixpkgs.nixlore.dev>
 In-Reply-To: <355506@nixpkgs.nixlore.dev>
 References: <355506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506/commits/60cde9e4b9f226a7ea526efddcb9b3aaca9ee6a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506/commits/52ffcb6cd48558837534f583a54fd2398c65add1
 X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ruamel-yaml-string/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/ruamel-yaml-string/default.nix
+ .../rectangle-packer/default.nix              | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rectangle-packer/default.nix
 
-diff --git a/pkgs/development/python-modules/ruamel-yaml-string/default.nix b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
+diff --git a/pkgs/development/python-modules/rectangle-packer/default.nix b/pkgs/development/python-modules/rectangle-packer/default.nix
 new file mode 100644
-index 000000000000..0634359f6511
+index 000000000000..53a58f1246b6
 --- /dev/null
-+++ b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/rectangle-packer/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
-+  ruamel-yaml,
++  cython,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ruamel-yaml-string";
-+  version = "0.1.1";
++  pname = "rectangle-packer";
++  version = "2.0.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "ruamel.yaml.string";
-+    hash = "sha256-enrtzAVdRcAE04t1b1hHTr77EGhR9M5WzlhBVwl4Q1A=";
++  src = fetchFromGitHub {
++    owner = "Penlect";
++    repo = "rectangle-packer";
++    rev = version;
++    hash = "sha256-YsMLB9jfAC5yB8TnlY9j6ybXM2ILireOgQ8m8wYo4ts=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    cython
++    setuptools
++  ];
 +
-+  dependencies = [ ruamel-yaml ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'Cython<3.0.0' 'Cython'
++  '';
 +
-+  pythonImportsCheck = [ "ruamel.yaml" ];
++  pythonImportsCheck = [ "rpack" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  preCheck = ''
++    rm -r rpack
++  '';
 +
 +  meta = with lib; {
-+    description = "Add dump_to_string/dumps method that returns YAML document as string";
-+    homepage = "https://sourceforge.net/projects/ruamel-yaml-string/";
++    description = "Pack a set of rectangles into a bounding box with minimum area";
++    homepage = "https://github.com/Penlect/rectangle-packer";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fbeffa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22129349db53..82fa2848eb79 100644
+index 82fa2848eb79..69a70fb37512 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14334,6 +14334,8 @@ self: super: with self; {
+@@ -13914,6 +13914,8 @@ self: super: with self; {
  
-   ruamel-yaml-clib = callPackage ../development/python-modules/ruamel-yaml-clib { };
+   rectpack = callPackage ../development/python-modules/rectpack { };
  
-+  ruamel-yaml-string = callPackage ../development/python-modules/ruamel-yaml-string { };
++  rectangle-packer = callPackage ../development/python-modules/rectangle-packer { };
 +
-   rubicon-objc = callPackage ../development/python-modules/rubicon-objc { };
+   recurring-ical-events = callPackage ../development/python-modules/recurring-ical-events { };
  
-   rubymarshal = callPackage ../development/python-modules/rubymarshal { };
+   recursive-pth-loader = toPythonModule (callPackage ../development/python-modules/recursive-pth-loader { });

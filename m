@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-bigquery: 3.26.0 -> 3.27.0
-Date: Tue, 12 Nov 2024 13:42:25 +0000
-Message-ID: <355432.patch.ec9bdee8594e@nixpkgs.nixlore.dev>
-In-Reply-To: <355432@nixpkgs.nixlore.dev>
-References: <355432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [release-24.05] vaultwarden: 1.32.1 -> 1.32.4
+Date: Tue, 12 Nov 2024 13:45:45 +0000
+Message-ID: <355240.c2470570860@nixpkgs.nixlore.dev>
+In-Reply-To: <355240@nixpkgs.nixlore.dev>
+References: <355240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355432/commits/ec9bdee8594ef47c3758b4e8fec88c886a468166
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355240#issuecomment-2470570860
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-bigquery/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Please deal with this mess yourself. You're annoying.
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigquery/default.nix b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-index 82018221e002..3d29e7ee1646 100644
---- a/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigquery/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-bigquery";
--  version = "3.26.0";
-+  version = "3.27.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_bigquery";
-     inherit version;
--    hash = "sha256-7b3HiL7qZZ4EwK9/5NzW2RVTRLmJUaDVBVvS8V2kuiM=";
-+    hash = "sha256-N5xSQFTXsJD6VtDCJmLMbmRYpiKbZ1TA5xd+OnNCHSw=";
-   };
- 
-   build-system = [ setuptools ];
+@dotlambda You need to be more civil when people do things you don’t like. Rushed handling or not, it’s been months now that I’ve seen you overstep the CoC and do your own unreviewed self‐merged reverts whenever you’re irritated by other contributors, sometimes for things as simple and harmless as not respecting your priority for trivial updates, and I am becoming seriously concerned by it.
+
+(FWIW CI broke on the original PR because the GitHub Action workflows are written incorrectly and always fail on merged PRs.)

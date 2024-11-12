@@ -1,38 +1,30 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskellPackages: disable shared libraries on android-prebuilt
-Date: Tue, 12 Nov 2024 22:39:40 +0000
-Message-ID: <355543.patch.571e7eb5d272@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskellPackages.android-activity: unmark broken on android
+Date: Tue, 12 Nov 2024 22:39:41 +0000
+Message-ID: <355543.patch.3094b65aa725@nixpkgs.nixlore.dev>
 In-Reply-To: <355543@nixpkgs.nixlore.dev>
 References: <355543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543/commits/571e7eb5d272b9c6b0700fe49b14501e6f090c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543/commits/3094b65aa7251027bb186554b9a40395a72c9a87
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build of `pkgsCross.aarch64-android-prebuilt.haskell.packages.ghc910.attoparsec`:
-```
-RPATH of binary /nix/store/g6ncgk2b04mv722hh2jgfbixyawbwabv-attoparsec-aarch64-unknown-linux-android-0.14.4/lib/ghc-9.10.1/lib/aarch64-android-ghc-9.10.1-inplace/libHSattoparsec-0.14.4-GkMCGqk5eKArKmd1r9IB7-ghc9.10.1.so contains a forbidden reference to /build/
-```
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-arm.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 6e5cb29be5fb..4c7db9d149e9 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -82,7 +82,10 @@ in
-   profilingDetail ? "exported-functions",
-   # TODO enable shared libs for cross-compiling
-   enableSharedExecutables ? false,
--  enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false),
-+  enableSharedLibraries ?
-+    !stdenv.hostPlatform.isStatic
-+    && (ghc.enableShared or false)
-+    && !stdenv.hostPlatform.useAndroidPrebuilt,
-   enableDeadCodeElimination ? (!stdenv.hostPlatform.isDarwin), # TODO: use -dead_strip for darwin
-   # Disabling this for ghcjs prevents this crash: https://gitlab.haskell.org/ghc/ghc/-/issues/23235
-   enableStaticLibraries ?
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index 36d746e4e987..9b12e09880b8 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -124,3 +124,7 @@ self: super:
+   # https://github.com/haskell-crypto/cryptonite/issues/367
+   cryptonite = dontCheck super.cryptonite;
+ }
++// lib.optionalAttrs (with pkgs.stdenv.hostPlatform; isAarch && isAndroid) {
++  # android is not currently allowed as 'supported-platforms' by hackage2nix
++  android-activity = unmarkBroken super.android-activity;
++}

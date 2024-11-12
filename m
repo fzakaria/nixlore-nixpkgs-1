@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openbsd.sys (OpenBSD kernel): init
-Date: Tue, 12 Nov 2024 20:50:53 +0000
-Message-ID: <353935.rc1838754523@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 21:05:40 +0000
+Message-ID: <353935.rc1838770318@nixpkgs.nixlore.dev>
 In-Reply-To: <353935.rc1834695906@nixpkgs.nixlore.dev>
 References: <353935@nixpkgs.nixlore.dev> <353935.rc1834695906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353935#discussion_r1838754523
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353935#discussion_r1838770318
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    echo 'includes:' >>Makefile
 > +  '';
 
-Well, not so sure what other people do, but I did that in cc-wrapper and bintools-wrapper at least!
+I think I misunderstood how exactly people were formatting this method, so my searches didn't find examples. Hopefully this is better.

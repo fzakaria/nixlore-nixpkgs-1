@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ndstool: 2.1.2 -> 2.3.1
-Date: Tue, 12 Nov 2024 02:56:35 +0000
-Message-ID: <355329.patch.576d95005ba7@nixpkgs.nixlore.dev>
-In-Reply-To: <355329@nixpkgs.nixlore.dev>
-References: <355329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pipenv-poetry-migrate: 0.5.10 -> 0.5.11
+Date: Tue, 12 Nov 2024 02:58:14 +0000
+Message-ID: <355195.c2469491993@nixpkgs.nixlore.dev>
+In-Reply-To: <355195@nixpkgs.nixlore.dev>
+References: <355195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355329/commits/576d95005ba7ada604fa401ca4588a8fe3bceb98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355195#issuecomment-2469491993
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nd/ndstool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nd/ndstool/package.nix b/pkgs/by-name/nd/ndstool/package.nix
-index 6bbc5f50d644..6a61ff825ff2 100644
---- a/pkgs/by-name/nd/ndstool/package.nix
-+++ b/pkgs/by-name/nd/ndstool/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ndstool";
--  version = "2.1.2";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "devkitPro";
-     repo = "ndstool";
-     rev = "v${version}";
--    sha256 = "0isnm0is5k6dgi2n2c3mysyr5hpwikp5g0s3ix7ms928z04l8ccm";
-+    sha256 = "sha256-121xEmbt1WBR1wi4RLw9/iLHqkpyXImXKiCNnLCYnJs=";
-   };
- 
-   nativeBuildInputs = [ autoconf automake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355195`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.pipenv-poetry-migrate
+- python312Packages.pipenv-poetry-migrate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.pipenv-poetry-migrate
+- python312Packages.pipenv-poetry-migrate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.pipenv-poetry-migrate
+- python312Packages.pipenv-poetry-migrate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python311Packages.pipenv-poetry-migrate
+- python312Packages.pipenv-poetry-migrate

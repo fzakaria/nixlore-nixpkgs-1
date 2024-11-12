@@ -1,47 +1,26 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cinny-{unwrapped,desktop}: fix darwin
-Date: Tue, 12 Nov 2024 22:44:49 +0000
-Message-ID: <355545.patch.d84508c0d43c@nixpkgs.nixlore.dev>
-In-Reply-To: <355545@nixpkgs.nixlore.dev>
-References: <355545@nixpkgs.nixlore.dev>
+Subject: Problem with Plasma 6 on stable
+Date: Tue, 12 Nov 2024 22:46:10 +0000
+Message-ID: <355546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545/commits/d84508c0d43c781e7d686d00a9a8fbc0e34abe5c
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355546
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ci/cinny-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-index 58b9e26d7890..515638274145 100644
---- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
-+++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
-@@ -2,13 +2,13 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
-+  giflib,
-   python3,
-   pkg-config,
-   pixman,
-   cairo,
-   pango,
-   stdenv,
--  darwin,
-   olm,
- }:
- 
-@@ -39,7 +39,7 @@ buildNpmPackage rec {
-     pixman
-     cairo
-     pango
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.CoreText ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ giflib ];
- 
-   installPhase = ''
-     runHook preInstall
+Select iso from official site (Plasma 6) and boot from iso. Display Manger will crash
+Select iso from official site (Gnome version) during instalation select Plasma version (Plasma 5 is working), Display manager will crash.
+
+Workaround: 
+1) Choose Gnome Iso and during instalation select Plasma 5
+2) Switch to ustable and rebuild
+3) Change related settings from plasma 5 to 6
+
+Please remove Plasma 6 iso from the website and gnome installer. Looks like there is still issue on stable with Plasma 6
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355546

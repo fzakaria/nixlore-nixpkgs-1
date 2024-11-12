@@ -1,27 +1,27 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gollama: init at 1.27.17
-Date: Tue, 12 Nov 2024 13:47:03 +0000
-Message-ID: <355405.rc1838130717@nixpkgs.nixlore.dev>
-In-Reply-To: <355405.rc1838009921@nixpkgs.nixlore.dev>
-References: <355405@nixpkgs.nixlore.dev> <355405.rc1838009921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
+Date: Tue, 12 Nov 2024 13:47:33 +0000
+Message-ID: <355393.rc1838131510@nixpkgs.nixlore.dev>
+In-Reply-To: <355393.rc1837933167@nixpkgs.nixlore.dev>
+References: <355393@nixpkgs.nixlore.dev> <355393.rc1837933167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355405#discussion_r1838130717
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#discussion_r1838131510
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+> @@ -13,24 +13,23 @@
 > [...]
-> +
-> +  vendorHash = "sha256-MbadjPW9Oq3lRVa+Qcq4GXaZnBL0n6qLh5I2hJ0XhaY=";
-> +
-> +  doCheck = false;
-> +
-> +  ldFlags = [
-> +    "-s"
-> +    "-w"
+> -    owner = "deedy5";
+> -    repo = "duckduckgo_search";
+> -    rev = "refs/tags/v${version}";
+> -    hash = "sha256-5AuPAv78ePrnCr5L4CfIu/fq7Ha19zC78zg8JLu3U2A=";
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "duckduckgo_search";
+> +    hash = "sha256-cTF9De45PLLA+40u7cdrug2Mk8dS/pe+ADDDm4n9Bfk=";
 
-Apologies, I don't fully understand the question.
+I currently fail to understand why changing the `src` would have an impact on the tests. Do you mind giving me a clearer explanation?

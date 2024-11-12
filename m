@@ -1,53 +1,72 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] changedetection-io: 0.46.04 -> 0.47.06
-Date: Tue, 12 Nov 2024 12:46:49 +0000
-Message-ID: <355413.patch.bcb1f91f3e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] versitygw: init a 1.0.8
+Date: Tue, 12 Nov 2024 12:46:50 +0000
+Message-ID: <355413.patch.6c69ff0fec26@nixpkgs.nixlore.dev>
 In-Reply-To: <355413@nixpkgs.nixlore.dev>
 References: <355413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355413/commits/bcb1f91f3e51cf6764250d6816a372b00160fb6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355413/commits/6c69ff0fec26ef50245a861be64751e9d143e6fd
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update
----
- pkgs/by-name/ch/changedetection-io/package.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+versitygw: update hashes and version
 
-diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
-index b87d71867d41..b5a13a11a1ec 100644
---- a/pkgs/by-name/ch/changedetection-io/package.nix
-+++ b/pkgs/by-name/ch/changedetection-io/package.nix
-@@ -5,26 +5,17 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.46.04";
-+  version = "0.47.06";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V1nGVURA4nksDX0kXxfPbO/rB0nmECqpfysenpzcfZs=";
-+    hash = "sha256-kRoHCnXYWG09lrIiBA14OzhtbTqghXck5JXXNAMMtyc=";
-   };
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "apprise~=1.8.0" "apprise" \
--      --replace "cryptography~=3.4" "cryptography" \
--      --replace "dnspython==2.6.1" "dnspython" \
--      --replace "pytest ~=7.2" "" \
--      --replace "pytest-flask ~=1.2" "" \
--      --replace "selenium~=4.14.0" "selenium" \
--      --replace "werkzeug~=3.0" "werkzeug"
--  '';
-+  pythonRelaxDeps = true;
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     apprise
+versitygw:update description and add a versionCheckHook
+
+versitygw: update
+---
+ pkgs/by-name/ve/versitygw/package.nix | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ve/versitygw/package.nix
+
+diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
+new file mode 100644
+index 000000000000..1d05a8e86b0e
+--- /dev/null
++++ b/pkgs/by-name/ve/versitygw/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  versionCheckHook,
++}:
++
++buildGoModule rec {
++  pname = "versitygw";
++  version = "1.0.8";
++
++  src = fetchFromGitHub {
++    owner = "versity";
++    repo = "versitygw";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-hrGPHl8vfLsL1JMcaU+RAQj6CaBJKsW+Q2AGCbgYUSA=";
++  };
++
++  vendorHash = "sha256-zZufxxZZ5Lfr0vWcygXdiRK+bhUr/+MFk4ajJGz5TMI=";
++
++  doCheck = false; # Require access to online S3 services
++
++  ldFlags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeInputChecks = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = [ "--version" ];
++
++  meta = {
++    description = "Versity s3 gateway, a high-performance S3 translation service";
++    homepage = "https://github.com/versity/versitygw";
++    changelog = "https://github.com/versity/versitygw/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ genga898 ];
++    mainProgram = "versitygw";
++  };
++}

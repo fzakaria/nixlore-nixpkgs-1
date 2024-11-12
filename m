@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfwbar: 1.0_beta15 -> 1.0_beta16
-Date: Tue, 12 Nov 2024 09:39:46 +0000
-Message-ID: <355214.r2429070245@nixpkgs.nixlore.dev>
-In-Reply-To: <355214@nixpkgs.nixlore.dev>
-References: <355214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] azure-cli: 2.65.0 -> 2.66.0
+Date: Tue, 12 Nov 2024 09:42:38 +0000
+Message-ID: <355163.c2470054696@nixpkgs.nixlore.dev>
+In-Reply-To: <355163@nixpkgs.nixlore.dev>
+References: <355163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355214#pullrequestreview-2429070245
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355163#issuecomment-2470054696
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+any reason to wait for branch off ? i thought something like azure-cli will need to be constantly backported

@@ -1,23 +1,19 @@
-From: "barsoosayque" <barsoosayque@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: luarocks-packages-updater runs into rate limits
-Date: Tue, 12 Nov 2024 12:09:26 +0000
-Message-ID: <347478.c2470365921@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 13:30:51 +0000
+Message-ID: <347478.c2470536923@nixpkgs.nixlore.dev>
 In-Reply-To: <347478@nixpkgs.nixlore.dev>
 References: <347478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347478#issuecomment-2470365921
-X-GitHub-Login: barsoosayque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347478#issuecomment-2470536923
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just encountered the same error while trying to update `teal-language-server`. I tried both
-```
-nix run nixpkgs#luarocks-packages-updater -- -p 10 -t "$TOKEN"
-```
-and 
-```
-nix-shell -p luarocks-packages-updater --run "luarocks-packages-updater -p 10 -t $TOKEN"
-```
-but nothing seems to work ? I get 403s from github.
+You can use `--debug=DEBUG` to have more info https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2335589466.
+the 403 seems like an error on your side: are you using the correct token ? are you some weird network ? and so on. 
+First try to make it work with `--proc=1`.
+Also at the moment there seems to be an issue with `lpeg` so you could remove it from maintainers/scripts/luarocks-packages.csv
+https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2470525626 or pass an alternate csv file to the updater with `-i`

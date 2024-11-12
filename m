@@ -1,27 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: set SSHOPTS earlier so that we resolve the correct hostname
-Date: Tue, 12 Nov 2024 16:24:58 +0000
-Message-ID: <354283.rc1838402263@nixpkgs.nixlore.dev>
-In-Reply-To: <354283.rc1838267587@nixpkgs.nixlore.dev>
-References: <354283@nixpkgs.nixlore.dev> <354283.rc1838267587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litecli: 1.11.0 -> 1.12.3
+Date: Tue, 12 Nov 2024 16:55:03 +0000
+Message-ID: <354267.r2430183749@nixpkgs.nixlore.dev>
+In-Reply-To: <354267@nixpkgs.nixlore.dev>
+References: <354267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354283#discussion_r1838402263
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354267#pullrequestreview-2430183749
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -450,15 +461,6 @@ if [[ ! -z "$specialisation" && ! "$action" = switch && ! "$action" = test ]]; t
-> [...]
-> -if [[ ${#tmpDir} -ge 60 ]]; then
-> -    # Very long tmp dirs lead to "too long for Unix domain socket"
-> -    # SSH ControlPath errors. Especially macOS sets long TMPDIR paths.
-> -    rmdir "$tmpDir"
-> -    tmpDir=$(TMPDIR= mktemp -t -d nixos-rebuild.XXXXXX)
-> -fi
-> -
->  cleanup() {
+Approved.
 
-Right! I moved it up.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

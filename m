@@ -1,28 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unyaffs: init at 0.9
-Date: Tue, 12 Nov 2024 02:28:54 +0000
-Message-ID: <348979.rc1837400124@nixpkgs.nixlore.dev>
-In-Reply-To: <348979.patch.474fcca65360@nixpkgs.nixlore.dev>
-References: <348979@nixpkgs.nixlore.dev> <348979.patch.474fcca65360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubi_reader: 0.8.5 -> 0.8.9
+Date: Tue, 12 Nov 2024 08:35:35 +0000
+Message-ID: <349029.r2428887962@nixpkgs.nixlore.dev>
+In-Reply-To: <349029@nixpkgs.nixlore.dev>
+References: <349029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348979#discussion_r1837400124
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349029#pullrequestreview-2428887962
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11816,6 +11816,12 @@
->      github = "krzaczek";
->      githubId = 5773701;
->    };
-> +  KSJ2000 = {
-> +    email = "katsho123@outlook.com";
-> +    name = "KSJ2000";
-> +    github = "KSJ2000";
-> +    githubID = 184105270;
+Approved.
 
-```suggestion
-    githubId = 184105270;
-```
+Reviewed-by: vlaci <vlaci@users.noreply.github.com>

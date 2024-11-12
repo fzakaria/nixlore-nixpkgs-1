@@ -1,159 +1,121 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] i3: reformat with nixfmt-rfc-style
-Date: Tue, 12 Nov 2024 14:12:16 +0000
-Message-ID: <355441.patch.a267891f09ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] i3: modernize
+Date: Tue, 12 Nov 2024 14:12:17 +0000
+Message-ID: <355441.patch.e51816b27e8d@nixpkgs.nixlore.dev>
 In-Reply-To: <355441@nixpkgs.nixlore.dev>
 References: <355441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355441/commits/a267891f09ffaddc245fa983faaabc9269d870d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355441/commits/e51816b27e8d8aa855f5bd9e1119d6416660aa1c
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/i3/default.nix            | 108 ++++++++++++++----
- 1 file changed, 86 insertions(+), 22 deletions(-)
+ .../window-managers/i3/default.nix            | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index 26a46ab4cfef..4e32b76380c4 100644
+index 4e32b76380c4..d5f7211b51e4 100644
 --- a/pkgs/applications/window-managers/i3/default.nix
 +++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -1,9 +1,38 @@
--{ fetchurl, lib, stdenv, pkg-config, makeWrapper, meson, ninja, installShellFiles, libxcb, xcbutilkeysyms
--, xcbutil, xcbutilwm, xcbutilxrm, libstartup_notification, libX11, pcre2, libev
--, yajl, xcb-util-cursor, perl, pango, perlPackages, libxkbcommon
--, xorgserver, xvfb-run, xdotool, xorg, which
--, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, findXMLCatalogs
--, nixosTests
-+{
-+  fetchurl,
-+  lib,
-+  stdenv,
-+  pkg-config,
-+  makeWrapper,
-+  meson,
-+  ninja,
-+  installShellFiles,
-+  libxcb,
-+  xcbutilkeysyms,
-+  xcbutil,
-+  xcbutilwm,
-+  xcbutilxrm,
-+  libstartup_notification,
-+  libX11,
-+  pcre2,
-+  libev,
-+  yajl,
-+  xcb-util-cursor,
-+  perl,
-+  pango,
-+  perlPackages,
-+  libxkbcommon,
-+  xorgserver,
-+  xvfb-run,
-+  xdotool,
-+  xorg,
-+  which,
-+  asciidoc,
-+  xmlto,
-+  docbook_xml_dtd_45,
-+  docbook_xsl,
-+  findXMLCatalogs,
-+  nixosTests,
+@@ -35,12 +35,12 @@
+   nixosTests,
  }:
  
- stdenv.mkDerivation rec {
-@@ -16,8 +45,17 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "i3";
+   version = "4.24";
+ 
+   src = fetchurl {
+-    url = "https://i3wm.org/downloads/${pname}-${version}.tar.xz";
++    url = "https://i3wm.org/downloads/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
+     hash = "sha256-W679Dl548br7eshd7qQrzTy/5l8SeaqW9+SWYWN6yYE=";
    };
  
-   nativeBuildInputs = [
--    pkg-config makeWrapper meson ninja installShellFiles perl
--    asciidoc xmlto docbook_xml_dtd_45 docbook_xsl findXMLCatalogs
-+    pkg-config
-+    makeWrapper
-+    meson
-+    ninja
-+    installShellFiles
-+    perl
-+    asciidoc
-+    xmlto
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+    findXMLCatalogs
+@@ -59,8 +59,8 @@ stdenv.mkDerivation rec {
    ];
  
    mesonFlags = [
-@@ -25,14 +63,36 @@ stdenv.mkDerivation rec {
-     "-Dmans=true"
+-    "-Ddocs=true"
+-    "-Dmans=true"
++    (lib.mesonBool "docs" true)
++    (lib.mesonBool "mans" true)
    ];
  
--  buildInputs = [
--    libxcb xcbutilkeysyms xcbutil xcbutilwm xcbutilxrm libxkbcommon
--    libstartup_notification libX11 pcre2 libev yajl xcb-util-cursor perl pango
--    perlPackages.AnyEventI3 perlPackages.X11XCB perlPackages.IPCRun
--    perlPackages.ExtUtilsPkgConfig perlPackages.InlineC
--  ] ++ lib.optionals doCheck [
--    xorgserver xvfb-run xdotool xorg.setxkbmap xorg.xrandr which
--  ];
-+  buildInputs =
-+    [
-+      libxcb
-+      xcbutilkeysyms
-+      xcbutil
-+      xcbutilwm
-+      xcbutilxrm
-+      libxkbcommon
-+      libstartup_notification
-+      libX11
-+      pcre2
-+      libev
-+      yajl
-+      xcb-util-cursor
-+      perl
-+      pango
-+      perlPackages.AnyEventI3
-+      perlPackages.X11XCB
-+      perlPackages.IPCRun
-+      perlPackages.ExtUtilsPkgConfig
-+      perlPackages.InlineC
-+    ]
-+    ++ lib.optionals doCheck [
-+      xorgserver
-+      xvfb-run
-+      xdotool
-+      xorg.setxkbmap
-+      xorg.xrandr
-+      which
-+    ];
+   buildInputs =
+@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
+       perlPackages.ExtUtilsPkgConfig
+       perlPackages.InlineC
+     ]
+-    ++ lib.optionals doCheck [
++    ++ lib.optionals finalAttrs.doCheck [
+       xorgserver
+       xvfb-run
+       xdotool
+@@ -94,8 +94,6 @@ stdenv.mkDerivation rec {
+       which
+     ];
  
-   configureFlags = [ "--disable-builddir" ];
- 
-@@ -79,16 +139,20 @@ stdenv.mkDerivation rec {
- 
-   separateDebugInfo = true;
- 
--  passthru.tests = { inherit (nixosTests) i3wm; };
+-  configureFlags = [ "--disable-builddir" ];
 -
-+  passthru.tests = {
-+    inherit (nixosTests) i3wm;
-+  };
+   postPatch = ''
+     patchShebangs .
  
-   meta = with lib; {
+@@ -103,7 +101,7 @@ stdenv.mkDerivation rec {
+     # patchShebangs can't replace a shebang in the middle of a file.
+     if [ -f testcases/t/318-i3-dmenu-desktop.t ]; then
+       substituteInPlace testcases/t/318-i3-dmenu-desktop.t \
+-        --replace-fail "#!/usr/bin/env perl" "#!${perl}/bin/perl"
++        --replace-fail "#!/usr/bin/env perl" "#!${lib.getExe perl}"
+     fi
+   '';
+ 
+@@ -111,6 +109,8 @@ stdenv.mkDerivation rec {
+   doCheck = stdenv.hostPlatform.isLinux;
+ 
+   checkPhase = ''
++    runHook preCheck
++
+     test_failed=
+     # "| cat" disables fancy progress reporting which makes the log unreadable.
+     ./complete-run.pl -p 1 --keep-xserver-output | cat || test_failed="complete-run.pl returned $?"
+@@ -126,6 +126,8 @@ stdenv.mkDerivation rec {
+       echo "===== End of test log ====="
+       false
+     fi
++
++    runHook postCheck
+   '';
+ 
+   postInstall = ''
+@@ -143,16 +145,16 @@ stdenv.mkDerivation rec {
+     inherit (nixosTests) i3wm;
+   };
+ 
+-  meta = with lib; {
++  meta = {
      description = "Tiling window manager";
--    homepage    = "https://i3wm.org";
--    maintainers = with maintainers; [ modulistic fpletz ];
-+    homepage = "https://i3wm.org";
-+    maintainers = with maintainers; [
-+      modulistic
-+      fpletz
-+    ];
+     homepage = "https://i3wm.org";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       modulistic
+       fpletz
+     ];
      mainProgram = "i3";
--    license     = licenses.bsd3;
--    platforms   = platforms.all;
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
+-    license = licenses.bsd3;
+-    platforms = platforms.all;
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.all;
  
      longDescription = ''
        A tiling window manager primarily targeted at advanced users and
+@@ -162,5 +164,4 @@ stdenv.mkDerivation rec {
+       UTF-8 clean.
+     '';
+   };
+-
+-}
++})

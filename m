@@ -1,15 +1,32 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valkey: 7.2.7 -> 8.0.1
-Date: Tue, 12 Nov 2024 16:46:44 +0000
-Message-ID: <347906.c2471047583@nixpkgs.nixlore.dev>
-In-Reply-To: <347906@nixpkgs.nixlore.dev>
-References: <347906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eclipses: 2024-06 -> 2024-09
+Date: Tue, 12 Nov 2024 21:45:14 +0000
+Message-ID: <347639.r2430760695@nixpkgs.nixlore.dev>
+In-Reply-To: <347639@nixpkgs.nixlore.dev>
+References: <347639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347906#issuecomment-2471047583
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347639#pullrequestreview-2430760695
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on x86_64-linux and aarch64-darwin now
+Approved.
+
+Result of `nixpkgs-review pr 347639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-dsl
+- eclipses.eclipse-embedcpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-sdk
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

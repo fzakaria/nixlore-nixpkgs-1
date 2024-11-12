@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python312Packages.weasyprint: 62.3 -> 63.0
-Date: Tue, 12 Nov 2024 08:39:33 +0000
-Message-ID: <355224.c2469908423@nixpkgs.nixlore.dev>
-In-Reply-To: <355224@nixpkgs.nixlore.dev>
-References: <355224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_25: init at 2.25.2
+Date: Tue, 12 Nov 2024 08:42:54 +0000
+Message-ID: <355350.c2469915324@nixpkgs.nixlore.dev>
+In-Reply-To: <355350@nixpkgs.nixlore.dev>
+References: <355350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224#issuecomment-2469908423
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355350#issuecomment-2469915324
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+ > You want the `latest` bump moved to another PR?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4828
+Yes I think this would speed up the process a bit.

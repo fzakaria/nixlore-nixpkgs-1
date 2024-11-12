@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.python-multipart: 0.0.12 -> 0.0.17
-Date: Tue, 12 Nov 2024 18:32:07 +0000
-Message-ID: <355304.merged.1731436327@nixpkgs.nixlore.dev>
-In-Reply-To: <355304@nixpkgs.nixlore.dev>
-References: <355304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniflux: 2.2.2 -> 2.2.3
+Date: Tue, 12 Nov 2024 18:35:05 +0000
+Message-ID: <355453.c2471285399@nixpkgs.nixlore.dev>
+In-Reply-To: <355453@nixpkgs.nixlore.dev>
+References: <355453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355304
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355453#issuecomment-2471285399
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as e14932305d3c29bbec14223818ee7ca87e2052f9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355453`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- miniflux

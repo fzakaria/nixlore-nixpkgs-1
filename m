@@ -1,18 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Catnap
-Date: Tue, 12 Nov 2024 18:03:05 +0000
-Message-ID: <354603.c2471224628@nixpkgs.nixlore.dev>
-In-Reply-To: <354603@nixpkgs.nixlore.dev>
-References: <354603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remarshal_0_17: init at 0.17.1; pkgs.formats.yaml_1_1: rename from pkgs.formats.yaml
+Date: Tue, 12 Nov 2024 18:17:11 +0000
+Message-ID: <354687.merged.1731435431@nixpkgs.nixlore.dev>
+In-Reply-To: <354687@nixpkgs.nixlore.dev>
+References: <354687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354603#issuecomment-2471224628
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354687
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> due to inactivity I have decided to close the issue. in the feature I might try to create my own package for it.
-
-i highly recommend not to;
-there is so much actually *useful* package we need to package, and if you skilled enough - we glad to see you with 'em. if you really need this one - just create a flake with cachix / garnix ci! :D
+Merged into master as 7661bb7fe98b1e8ea14e0da098b107d22d80be7e.

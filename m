@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.locust: init at 2.31.2
-Date: Sun, 10 Nov 2024 19:11:16 +0000
-Message-ID: <334644.c2466850666@nixpkgs.nixlore.dev>
-In-Reply-To: <334644@nixpkgs.nixlore.dev>
-References: <334644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 11.1.2 -> 11.1.3, build from source
+Date: Tue, 12 Nov 2024 07:53:28 +0000
+Message-ID: <334933.c2469823230@nixpkgs.nixlore.dev>
+In-Reply-To: <334933@nixpkgs.nixlore.dev>
+References: <334933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334644#issuecomment-2466850666
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334933#issuecomment-2469823230
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test `StandaloneIntegrationTests.test_autostart_w_run_time` and others fail due to attempted network access.
+Fixed conflict and updated to 10.1.1.
+This is ready for review but it can wait until this release cycle ends.

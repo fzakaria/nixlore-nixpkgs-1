@@ -1,32 +1,20 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: conda-build
-Date: Tue, 12 Nov 2024 04:33:38 +0000
-Message-ID: <355340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] bashly: 1.1.10 -> 1.2.6
+Date: Tue, 12 Nov 2024 04:34:55 +0000
+Message-ID: <355341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355340
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355341
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-24.05`, triggered by a label in #355134.
 
-Commands and tools for building conda packages
-
-**Metadata**
-
-* homepage URL: https://docs.conda.io/projects/conda-build/
-* source URL: https://github.com/conda/conda-build
-* license: bsd
-* platforms: unix, linux, darwin, ...
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/355340
+GitHub: https://github.com/NixOS/nixpkgs/pull/355341
+base-commit: e39f5c80e49a2abbf2b5631890476591072623fd

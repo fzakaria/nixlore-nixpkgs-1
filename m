@@ -1,17 +1,23 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
-Date: Tue, 12 Nov 2024 18:23:12 +0000
-Message-ID: <355271.c2471262904@nixpkgs.nixlore.dev>
-In-Reply-To: <355271@nixpkgs.nixlore.dev>
-References: <355271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: add support for more image formats
+Date: Tue, 12 Nov 2024 18:25:07 +0000
+Message-ID: <355248.rc1838577993@nixpkgs.nixlore.dev>
+In-Reply-To: <355248.patch.49653722da96@nixpkgs.nixlore.dev>
+References: <355248@nixpkgs.nixlore.dev> <355248.patch.49653722da96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#issuecomment-2471262904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355248#discussion_r1838577993
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I ask why we're showing aliases in search tooling in the first place? Given that these are removed frequently it seems better to not show them in the first place (unless explicitly enabled perhaps).
+> diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+> @@ -95,6 +99,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      ++ lib.optional stdenv.hostPlatform.isLinux libseccomp
+>      ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration;
+>  
+> +  # add support for more image formats
+> +  GDK_PIXBUF_MODULE_FILE = gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
 
-Like, please don't consider this comment blocking, this seems like a reasonable (and probably quicker) fix. But to me it seems we have an underlying issue here.
+Given the usage of gnome internals here cc @jtojnar

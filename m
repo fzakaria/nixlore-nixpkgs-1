@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade-assistant: init at 0.5.820
-Date: Tue, 12 Nov 2024 14:12:56 +0000
-Message-ID: <352011.r2429719748@nixpkgs.nixlore.dev>
-In-Reply-To: <352011@nixpkgs.nixlore.dev>
-References: <352011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ecsk: init at 0.9.3
+Date: Tue, 12 Nov 2024 14:47:41 +0000
+Message-ID: <351894.r2429818389@nixpkgs.nixlore.dev>
+In-Reply-To: <351894@nixpkgs.nixlore.dev>
+References: <351894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352011#pullrequestreview-2429719748
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351894#pullrequestreview-2429818389
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+LGTM
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

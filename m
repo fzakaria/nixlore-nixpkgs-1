@@ -1,42 +1,67 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.286 -> 3.2.291
-Date: Tue, 12 Nov 2024 20:25:50 +0000
-Message-ID: <355507.patch.171278f7d1b5@nixpkgs.nixlore.dev>
-In-Reply-To: <355507@nixpkgs.nixlore.dev>
-References: <355507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.private-gpt: Fix build by adding python-multipart to pythonRelaxDeps
+Date: Tue, 12 Nov 2024 20:26:47 +0000
+Message-ID: <355396.c2471516535@nixpkgs.nixlore.dev>
+In-Reply-To: <355396@nixpkgs.nixlore.dev>
+References: <355396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355507/commits/171278f7d1b51fa6f0c1f8602a7c17b43ce25ba3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355396#issuecomment-2471516535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.286...3.2.291
+## `nixpkgs-review` result
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.291
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355396`
+
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 03e3afcb0658..c0cea09646f5 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.286";
-+  version = "3.2.291";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-HW1maTuRqieOzvdpMAxs4h5SpTZ3FyKGmmDof0UItOE=";
-+    hash = "sha256-CpLJD76FK2kX4p8M41S/GmGAwfTX1ugyyl10MEG4WNY=";
-   };
- 
-   patches = [ ./flake8-compat-5.x.patch ];
+  :white_check_mark: 6 packages built:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist

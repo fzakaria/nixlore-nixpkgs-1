@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
-Date: Tue, 12 Nov 2024 09:32:27 +0000
-Message-ID: <355231.c2470032779@nixpkgs.nixlore.dev>
-In-Reply-To: <355231@nixpkgs.nixlore.dev>
-References: <355231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-shell: init at 0.2.2
+Date: Tue, 12 Nov 2024 09:32:58 +0000
+Message-ID: <355193.c2470033860@nixpkgs.nixlore.dev>
+In-Reply-To: <355193@nixpkgs.nixlore.dev>
+References: <355193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#issuecomment-2470032779
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355193#issuecomment-2470033860
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Mindavi for the review.
-
-I'd also like some approval from the maintainers. At which point I'll write the release notes and then we can look to merge :slightly_smiling_face:
+@yunfachi Done.

@@ -1,27 +1,29 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytmx: 3.31 -> 3.32
-Date: Tue, 12 Nov 2024 07:26:48 +0000
-Message-ID: <288668.rc1837597130@nixpkgs.nixlore.dev>
-In-Reply-To: <288668.rc1837272425@nixpkgs.nixlore.dev>
-References: <288668@nixpkgs.nixlore.dev> <288668.rc1837272425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone-python: init at 0.1.12
+Date: Tue, 12 Nov 2024 15:45:46 +0000
+Message-ID: <288952.rc1838336288@nixpkgs.nixlore.dev>
+In-Reply-To: <288952.patch.09fa1c430715@nixpkgs.nixlore.dev>
+References: <288952@nixpkgs.nixlore.dev> <288952.patch.09fa1c430715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288668#discussion_r1837597130
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288952#discussion_r1838336288
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytmx/default.nix b/pkgs/development/python-modules/pytmx/default.nix
-> @@ -7,22 +7,30 @@
+> diff --git a/pkgs/development/python-modules/rclone-python/default.nix b/pkgs/development/python-modules/rclone-python/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +    hash = "sha256-zRrMk812gAZoCAeYq4Uz/1RwJ0lJc7szyZ3IQDYZOd4=";
->    };
->  
-> +  nativeBuildInputs = [
-> +    setuptools-scm
-> +  ];
 > +
->    propagatedBuildInputs = [
+> +  # tests require working internet connection
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "rclone_python" ];
+> +
+> +  meta = {
+> +    description = "A python wrapper for rclone that makes rclone's functionality usable in python.";
 
-Thanks.
+```suggestion
+    description = "Python wrapper for rclone";
+```

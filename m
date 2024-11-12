@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: NOTONOTO
-Date: Tue, 12 Nov 2024 12:30:48 +0000
-Message-ID: <353795.closed.1731414648@nixpkgs.nixlore.dev>
-In-Reply-To: <353795@nixpkgs.nixlore.dev>
-References: <353795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
+Date: Tue, 12 Nov 2024 13:02:01 +0000
+Message-ID: <354029.rc1838064533@nixpkgs.nixlore.dev>
+In-Reply-To: <354029.rc1835336116@nixpkgs.nixlore.dev>
+References: <354029@nixpkgs.nixlore.dev> <354029.rc1835336116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353795
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#discussion_r1838064533
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+
+Done.

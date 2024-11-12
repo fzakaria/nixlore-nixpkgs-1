@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtquick3d: fix clang-19 with upstream patch
-Date: Tue, 12 Nov 2024 14:02:54 +0000
-Message-ID: <355238.merged.1731420174@nixpkgs.nixlore.dev>
-In-Reply-To: <355238@nixpkgs.nixlore.dev>
-References: <355238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: init at 1.27.17
+Date: Tue, 12 Nov 2024 14:03:56 +0000
+Message-ID: <355405.rc1838159512@nixpkgs.nixlore.dev>
+In-Reply-To: <355405.rc1838009921@nixpkgs.nixlore.dev>
+References: <355405@nixpkgs.nixlore.dev> <355405.rc1838009921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355238
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355405#discussion_r1838159512
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into llvm-19 as e3779ff9ec73075ddea973aee0e41f955bcfccf8.
+> diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  vendorHash = "sha256-MbadjPW9Oq3lRVa+Qcq4GXaZnBL0n6qLh5I2hJ0XhaY=";
+> +
+> +  doCheck = false;
+> +
+> +  ldFlags = [
+> +    "-s"
+> +    "-w"
+
+It works

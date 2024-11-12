@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fusion: init at 0.8.9
-Date: Tue, 12 Nov 2024 17:51:00 +0000
-Message-ID: <353616.rc1838536580@nixpkgs.nixlore.dev>
-In-Reply-To: <353616.patch.ac7ebadd11a3@nixpkgs.nixlore.dev>
-References: <353616@nixpkgs.nixlore.dev> <353616.patch.ac7ebadd11a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocoapods: 1.15.1 -> 1.16.2
+Date: Tue, 12 Nov 2024 18:12:57 +0000
+Message-ID: <353856.c2471243435@nixpkgs.nixlore.dev>
+In-Reply-To: <353856@nixpkgs.nixlore.dev>
+References: <353856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353616#discussion_r1838536580
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353856#issuecomment-2471243435
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/fusion.nix b/nixos/modules/services/web-apps/fusion.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +      description = ''
-> +        The paths to the TLS certificate and key files for Fusion.
-> +
-> +        If these options are set, then Fusion can only be accessed through a secure
-> +        TLS connection. If you are using a reverse proxy like Nginx to handle HTTPS,
-> +        please leave these unset.
-> +      '';
-> +    };
-
-Not sure if we just want to use nginx here all the time or wire this into acme directly.
+Thanks merging, @SuperSandro2000, very helpful for my current project! Much appreciated! 👍

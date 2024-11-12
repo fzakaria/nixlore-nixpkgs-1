@@ -1,93 +1,54 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: choose-gui
-Date: Tue, 12 Nov 2024 22:14:44 +0000
-Message-ID: <355539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rpm-sequoia: fixup darwin build
+Date: Tue, 12 Nov 2024 22:14:51 +0000
+Message-ID: <355540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355539
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355540
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build `choose-gui`
-
-### Build log
-
+When building derivations that depends on rpm on darwin, we get the following error:
 ```
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/zw5j1zjfgv50bw9n9520p2ky2sx32xls-source
-source root is source
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: configurePhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-no configure script, doing nothing
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-warning: unhandled Target key DefaultVariant
-warning: unhandled Target key SupportedTargets
-warning: unhandled Target key VersionMap
-warning: unhandled Target key Variants
-warning: unhandled Target key DebuggerOptions
-warning: unhandled Product key iOSSupportVersion
-warning: unhandled Target key DefaultVariant
-warning: unhandled Target key SupportedTargets
-warning: unhandled Target key VersionMap
-warning: unhandled Target key Variants
-warning: unhandled Target key DebuggerOptions
-warning: unhandled Product key iOSSupportVersion
-warning: unhandled Target key DefaultVariant
-warning: unhandled Target key SupportedTargets
-warning: unhandled Target key VersionMap
-warning: unhandled Target key Variants
-warning: unhandled Target key DebuggerOptions
-warning: unhandled Product key iOSSupportVersion
-Build settings from the command line:
-    ARCHS=arm64
-    SYMROOT=./output
-
-=== BUILD TARGET choose OF PROJECT choose WITH CONFIGURATION Release ===
-
-Check dependencies
-
-Write auxiliary files
-/bin/mkdir -p /var/empty/Library/Developer/Xcode/DerivedData/choose-ewaktwiqwuyfrcfcxsdyvajhyuum/Build/Intermediates/choose.build/Release/choose.build
-
-** BUILD FAILED **
-
-The following build commands failed:
-(0 failures)
+dyld[69225]: Library not loaded: /nix/store/cz9sppfrs9ag34lq2pq6wmhspwcnvbxq-rpm-sequoia-1.7.0/lib/librpm_sequoia.1.7.0.dylib
+  Referenced from: <0EA94AC5-F54A-3791-9374-4092232F33A1> /nix/store/mak6qp2pvgz19dn0fb0pr2lksgca43qp-rpm-4.20.0/lib/librpmio.10.2.0.dylib
+  Reason: tried: '/nix/store/cz9sppfrs9ag34lq2pq6wmhspwcnvbxq-rpm-sequoia-1.7.0/lib/librpm_sequoia.1.7.0.dylib' (no such file), '/System/Vol>
+cpio: premature end of archive
 ```
+This commit adds the correct symlinks on darwin.
 
-### Notify maintainers
+## Things done
 
-@heywoodlh 
-
-### Metadata
-
-```sh
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
- ```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355539
+GitHub: https://github.com/NixOS/nixpkgs/pull/355540
+base-commit: 45d55abd3964711133c2c3bdfdae82e178e9ce55

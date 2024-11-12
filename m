@@ -1,15 +1,17 @@
-From: "deivpaukst" <deivpaukst@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Odin lang raylib is broken
-Date: Tue, 12 Nov 2024 15:47:17 +0000
-Message-ID: <348498.c2470888453@nixpkgs.nixlore.dev>
-In-Reply-To: <348498@nixpkgs.nixlore.dev>
-References: <348498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hifile: 0.9.9.13 -> 0.9.9.15, add update script; maintainers/ymstnt: update name
+Date: Tue, 12 Nov 2024 17:31:18 +0000
+Message-ID: <348540.r2430274725@nixpkgs.nixlore.dev>
+In-Reply-To: <348540@nixpkgs.nixlore.dev>
+References: <348540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348498#issuecomment-2470888453
-X-GitHub-Login: deivpaukst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348540#pullrequestreview-2430274725
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm aswell that on a Wayland only DE (COSMIC), raylib errors out with the exact same error.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

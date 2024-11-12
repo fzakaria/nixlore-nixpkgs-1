@@ -1,76 +1,52 @@
-From: "qbisi" <qbisicwate@gmail.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pybind11-stubgen: init at 2.5.1
-Date: Tue, 12 Nov 2024 14:21:45 +0000
-Message-ID: <355442.patch.1bd2aeb9d95d@nixpkgs.nixlore.dev>
-In-Reply-To: <355442@nixpkgs.nixlore.dev>
-References: <355442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icinga2: 2.14.2 -> 2.14.3
+Date: Tue, 12 Nov 2024 14:22:25 +0000
+Message-ID: <355443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355442/commits/1bd2aeb9d95dcce25b8f23d9cdb62a5af9f3b9dc
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355443
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pybind11-stubgen/default.nix              | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybind11-stubgen/default.nix
+Fixes critical CVE-2024-49369 by updating Icinga 2 to 2.14.3.
 
-diff --git a/pkgs/development/python-modules/pybind11-stubgen/default.nix b/pkgs/development/python-modules/pybind11-stubgen/default.nix
-new file mode 100644
-index 000000000000..09af1cb1b301
---- /dev/null
-+++ b/pkgs/development/python-modules/pybind11-stubgen/default.nix
-@@ -0,0 +1,37 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pybind11-stubgen";
-+  version = "2.5.1";
-+  pyproject = true;
-+
-+  build-system = [ setuptools ];
-+
-+  src = fetchFromGitHub {
-+    owner = "sizmailov";
-+    repo = "pybind11-stubgen";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-PJiiRSQ92vP5LKWCgBuowkuDdTmC22xyuax2wsH0wOM=";
-+  };
-+
-+  # For testing purposes, the upstream source uses a shell script to build the pybind11
-+  # project and compares the generated stub file with a preset one.
-+  # This process requires network access and takes considerable time to complete.
-+  # Therefore, I disabled the check phase.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pybind11_stubgen" ];
-+
-+  meta = {
-+    changelog = "https://github.com/sizmailov/pybind11-stubgen/releases/tag/v${version}";
-+    description = "Generates stubs for python modules";
-+    homepage = "https://github.com/sizmailov/pybind11-stubgen";
-+    license = lib.licenses.bsd3Lbnl;
-+    maintainers = with lib.maintainers; [ qbisi ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b39c8f8c6b85..d785decd9b5e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11144,6 +11144,8 @@ self: super: with self; {
- 
-   pybind11 = callPackage ../development/python-modules/pybind11 { };
- 
-+  pybind11-stubgen = callPackage ../development/python-modules/pybind11-stubgen { };
-+
-   pybindgen = callPackage ../development/python-modules/pybindgen { };
- 
-   pyblackbird = callPackage ../development/python-modules/pyblackbird { };
+- https://github.com/Icinga/icinga2/releases/tag/v2.14.3
+- https://github.com/Icinga/icinga2/security/advisories/GHSA-j7wq-r9mg-9wpv
+- https://icinga.com/blog/2024/11/12/critical-icinga-2-security-releases-2-14-3/
+- https://icinga.com/blog/2024/11/04/icinga2-security-pre-announcement/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355443
+base-commit: 25218cad33b8764550c58041e6ef47b4d8bf594e

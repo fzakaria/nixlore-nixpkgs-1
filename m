@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_adns:_clean=E2=80=90ups_and_fixes?=
-Date: Tue, 12 Nov 2024 01:12:00 +0000
-Message-ID: <355171.merged.1731373920@nixpkgs.nixlore.dev>
-In-Reply-To: <355171@nixpkgs.nixlore.dev>
-References: <355171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tabby: fix typo
+Date: Tue, 12 Nov 2024 01:14:02 +0000
+Message-ID: <355223.r2428398771@nixpkgs.nixlore.dev>
+In-Reply-To: <355223@nixpkgs.nixlore.dev>
+References: <355223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355171
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355223#pullrequestreview-2428398771
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1d370645dc124a8dcf122e4c513023219d096358.
+Approved.
+
+No worries, everything seems to be in good order!
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

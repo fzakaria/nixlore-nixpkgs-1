@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kangaru: init at 4.3.2
-Date: Tue, 12 Nov 2024 10:48:50 +0000
-Message-ID: <349770.merged.1731408530@nixpkgs.nixlore.dev>
-In-Reply-To: <349770@nixpkgs.nixlore.dev>
-References: <349770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libamqpcpp: build with cmake support
+Date: Tue, 12 Nov 2024 11:34:01 +0000
+Message-ID: <349764.c2470295158@nixpkgs.nixlore.dev>
+In-Reply-To: <349764@nixpkgs.nixlore.dev>
+References: <349764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349764#issuecomment-2470295158
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9880ca7cc1710e7960a34c3f8e3ff2d9272b038d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349764`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libamqpcpp

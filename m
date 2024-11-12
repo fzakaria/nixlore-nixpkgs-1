@@ -1,173 +1,54 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM fails to launch Plasma wayland session
-Date: Tue, 12 Nov 2024 22:37:54 +0000
-Message-ID: <355533.c2471734935@nixpkgs.nixlore.dev>
-In-Reply-To: <355533@nixpkgs.nixlore.dev>
-References: <355533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] haskellPackages: fixes for pkgsCross.aarch64-android-prebuilt
+Date: Tue, 12 Nov 2024 22:39:38 +0000
+Message-ID: <355543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355533#issuecomment-2471734935
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also had problem with plasma 6 solution was:
-Migrate from stable to unstable channel
+Allows building a ton of non-TH libs under haskell.packages.910.
 
-Here is my working config
-
+Libs needing TH fail with
 ```
-kcynk@nixos:~/Documents/Containers/Whisper]$ cat /etc/nixos/configuration.nix 
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+<no location info>: error:
+    Couldn't find a target code interpreter. Try with -fexternal-interpreter
+```
+The build of 9.8 fails due to some ghc bug somewhere when parsing the quadruple as if it was a triple. Still looking into it
 
-{ config, pkgs, ... }:
+## Things done
 
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+---
 
-  # Disable ping
-  boot.kernel.sysctl."net.ipv4.icmp_echo_ignore_all" = "1";
+Add a :+1: [reaction] to [pull requests you find important].
 
-  # Disable IPv6
-  boot.kernel.sysctl."net.ipv6.conf.all.disable_ipv6" = "1";
-  boot.kernel.sysctl."net.ipv6.conf.lo.disable_ipv6" = "1";
-  boot.kernel.sysctl."net.ipv6.conf.enp0s31f6_ipv6" = "1";
-  boot.kernel.sysctl."net.ipv6.conf.wlp0s20f3_ipv6" = "1";
-  boot.kernel.sysctl."net.ipv6.conf.docker0_ipv6" = "1";
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  # Hostname
-  networking.hostName = "nixos"; # Define your hostname.
-
-  # Enable networking
-  networking.networkmanager.enable = true;
-
-  # Hosts
-  networking.extraHosts =
-  ''
-    192.168.122.36 al8-master1.centrum.ldap
-    192.168.122.37 al8-master2.centrum.ldap
-    192.168.122.11 al8-worker1.centrum.ldap
-    192.168.122.168 al8-worker2.centrum.ldap
-  '';
-
-  # Set your time zone.
-  time.timeZone = "Europe/Warsaw";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "pl_PL.UTF-8";
-    LC_IDENTIFICATION = "pl_PL.UTF-8";
-    LC_MEASUREMENT = "pl_PL.UTF-8";
-    LC_MONETARY = "pl_PL.UTF-8";
-    LC_NAME = "pl_PL.UTF-8";
-    LC_NUMERIC = "pl_PL.UTF-8";
-    LC_PAPER = "pl_PL.UTF-8";
-    LC_TELEPHONE = "pl_PL.UTF-8";
-    LC_TIME = "pl_PL.UTF-8";
-  };
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
- # services.xserver.desktopManager.plasma5.enable = true;
-  services.displayManager.defaultSession = "plasma";
-  services.displayManager.sddm.wayland.enable = true;
-  services.desktopManager.plasma6.enable = true;
-  services.desktopManager.plasma6.enableQt5Integration = false;
-
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "pl";
-    variant = "";
-  };
-
-  # Configure console keymap
-  console.keyMap = "pl2";
-
-  # Enable CUPS to print documents.
-  services.printing.enable = true;
-
-  # Enable sound with pipewire.
-  hardware.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
-  };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.kcynk = {
-    isNormalUser = true;
-    description = "xyz";
-    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" ];
-    packages = with pkgs; [ kate ];
-  };
-
-  # Enable automatic login for the user.
-  services.displayManager.autoLogin.enable = true;
-  services.displayManager.autoLogin.user = "kcynk";
-
-  # Install firefox.
-  programs.firefox.enable = true;
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # Exclude software
-  environment.plasma6.excludePackages = with pkgs.libsForQt5; [ plasma-browser-integration oxygen elisa ];
-
-  # Disable xterm
-  services.xserver.excludePackages = [ pkgs.xterm ];
-  services.xserver.desktopManager.xterm.enable = false;
-
-  # Docker
-  virtualisation.docker.enable = true;
- 
-  # Libvirt + virt-manager
-  virtualisation.libvirtd.enable = true;
- # virtualisation.libvirtd.hooks.network = {   };
-  programs.virt-manager.enable = true;
-
-  # Install software
-  environment.systemPackages = with pkgs; [ 
-    vim 
-    foliate 
-    keepassxc 
-    git  
-    ticktick 
-    libreoffice-qt6-fresh 
-    sshpass 
-    ansible_2_16
-  ];
-
-  # Version
-  system.stateVersion = "24.11"; # Did you read the comment?
-
-}
-``
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355543
+base-commit: 2f50a3af8b7665456ba627ae993ddef5d7c9840c

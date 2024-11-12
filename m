@@ -1,38 +1,53 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: workerd
-Date: Tue, 12 Nov 2024 15:48:40 +0000
-Message-ID: <355460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] termscp: 1.15.0 -> 1.16.1
+Date: Tue, 12 Nov 2024 15:50:31 +0000
+Message-ID: <355461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355460
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355461
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Workerd](https://github.com/cloudflare/workerd) is a JavaScript / Wasm server runtime based on the same code that powers [Cloudflare Workers](https://workers.dev/).
+Fixes https://github.com/NixOS/nixpkgs/issues/353401
+Superseeds https://github.com/NixOS/nixpkgs/pull/349034
+ZHF: #352882
 
-`workerd` interacts with [wrangler](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/wr/wrangler/package.nix) but at present isn't compiled from source or available separately. This has caused a number of issues [1](https://github.com/NixOS/nixpkgs/issues/235329) [2](https://github.com/NixOS/nixpkgs/issues/265653) [3](https://github.com/NixOS/nixpkgs/issues/322571).
+Releases:
+- https://github.com/veeso/termscp/releases/tag/v0.16.0
+- https://github.com/veeso/termscp/releases/tag/v0.16.1
 
-Providing `workerd` as its own package has been [mused upon](https://github.com/NixOS/nixpkgs/issues/352287#issuecomment-2453513249). An [existing request](https://github.com/NixOS/nixpkgs/issues/176235) for [miniflare](https://github.com/cloudflare/miniflare) could likely be closed as `workerd` supersedes `miniflare`.
+## Things done
 
-`workerd` is built with bazel, typically a [bleeding-edge version](https://github.com/cloudflare/workerd/blob/main/.bazelversion) beyond what [is in](https://github.com/NixOS/nixpkgs/blob/76612b17c0ce71689921ca12d9ffdc9c23ce40b2/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix#L46) `nixpkgs`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It requires Node, Python, CC and tcl to build, and left to its own devices `bazel` attempts to download the compilers/runtimes necessary for this, which naturally are not NixOS compatible. The `envoy` package faces similar difficulties and resorts to [patching out the problematic code](https://github.com/NixOS/nixpkgs/blob/e6fa8c6399e996409853ae5e38b5fce1c44a06cd/pkgs/by-name/en/envoy/package.nix#L83).
-
-CC wrangler maintainers: @dezren39 @seanrmurphy @ryand56 
-
-**Metadata**
-
-* homepage URL: https://github.com/cloudflare/workerd
-* license: Apache 2
-* platforms: POSIX
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355460
+GitHub: https://github.com/NixOS/nixpkgs/pull/355461
+base-commit: 048e6a29fdc0eafe8b48ff4e2e365fd0b58711f0

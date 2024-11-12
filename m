@@ -1,30 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
-Date: Tue, 12 Nov 2024 09:44:11 +0000
-Message-ID: <355271.rc1837786447@nixpkgs.nixlore.dev>
-In-Reply-To: <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
-References: <355271@nixpkgs.nixlore.dev> <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: refactor k3s multi node test
+Date: Tue, 12 Nov 2024 09:44:26 +0000
+Message-ID: <355230.rc1837786794@nixpkgs.nixlore.dev>
+In-Reply-To: <355230.rc1837571548@nixpkgs.nixlore.dev>
+References: <355230@nixpkgs.nixlore.dev> <355230.rc1837571548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#discussion_r1837786447
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355230#discussion_r1837786794
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/derivations.nix b/lib/derivations.nix
-> @@ -206,4 +206,40 @@ in
+> diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
+> @@ -183,52 +179,42 @@ import ../make-test-python.nix (
 > [...]
-> +    {
-> +      myPackage = wrapWithWarn "myPackage has been renamed to my-package" my-package;
-> +    }
-> +    ```
 > +
-> +    :::
-> +  */
-> +  wrapWithWarn =
+> +        server.succeed("k3s kubectl cluster-info")
+> +        # Also wait for our service account to show up; it takes a sec
+> +        server.wait_until_succeeds("k3s kubectl get serviceaccount default")
+> +
+> +        # Now create a pod on each node via a daemonset and verify they can talk to each other.
+> +        server.succeed("k3s kubectl apply -f ${networkTestDaemonset}")
+> +        server.succeed("k3s kubectl rollout status daemonset test")
 
-I'm ok for this to be top level in `lib`, but then a slightly more specific name would be nice.
-Starting with `warn` makes it more discoverable in the repl.
-How about `warnOnInstantiate` or `warnOutputs`?
-(well, depends on the outcome of the other comment - maybe skip this one for now)
+As long as we don't set a node selector and don't set any taints on nodes, this schedules a pod on every node. But indeed this only waits for successful rollout of the daemonset, instead of verifying that 3 pods are ready. I don't think this makes a difference here but I will just revert the check so that it does exactly the same as before.

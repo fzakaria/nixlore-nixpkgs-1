@@ -1,41 +1,23 @@
-From: "ocfox" <i@ocfox.me>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] showmethekey: 1.15.0 -> 1.15.1
-Date: Tue, 12 Nov 2024 05:39:10 +0000
-Message-ID: <355351.patch.23119d1eb495@nixpkgs.nixlore.dev>
-In-Reply-To: <355351@nixpkgs.nixlore.dev>
-References: <355351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-mellow-themes: init at 0-unstable-2024-11-11
+Date: Tue, 12 Nov 2024 05:42:02 +0000
+Message-ID: <355185.r2428618038@nixpkgs.nixlore.dev>
+In-Reply-To: <355185@nixpkgs.nixlore.dev>
+References: <355185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355351/commits/23119d1eb4956b617fe65cf866d8e875db852bb5
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355185#pullrequestreview-2428618038
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AlynxZhou/showmethekey/compare/refs/tags/v1.15.0...v1.15.1
+Approved.
 
-Changelog: https://github.com/AlynxZhou/showmethekey/releases/tag/v1.15.1
----
- pkgs/by-name/sh/showmethekey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+diff looks good to me, 
+I suggest adding a updater for auto updating:
+```nix
+passthru.updateScript = unstableGitUpdater { };
+```
 
-diff --git a/pkgs/by-name/sh/showmethekey/package.nix b/pkgs/by-name/sh/showmethekey/package.nix
-index c7d390e971fe..3b9bbca688d8 100644
---- a/pkgs/by-name/sh/showmethekey/package.nix
-+++ b/pkgs/by-name/sh/showmethekey/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "showmethekey";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "AlynxZhou";
-     repo = "showmethekey";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zlLpQZbjEJjgCxlHGaiDFGRZ/6tz5fpKVLVqtjO4pHM=";
-+    hash = "sha256-odlIgWFmhDqju7U5Y9q6apUEAqZUvMUA7/eU7LMltQs=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

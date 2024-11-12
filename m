@@ -1,17 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: imagemagick-7.1.1-40 on Darwin
-Date: Tue, 12 Nov 2024 22:02:05 +0000
-Message-ID: <355519.c2471673550@nixpkgs.nixlore.dev>
-In-Reply-To: <355519@nixpkgs.nixlore.dev>
-References: <355519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
+Date: Tue, 12 Nov 2024 22:03:28 +0000
+Message-ID: <355416.c2471675594@nixpkgs.nixlore.dev>
+In-Reply-To: <355416@nixpkgs.nixlore.dev>
+References: <355416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355519#issuecomment-2471673550
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#issuecomment-2471675594
+X-GitHub-Login: Vladimir-csp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from @reckenrode via matrix:
-
-https://github.com/ImageMagick/ImageMagick/commit/bf5650f0dd41b500102a129d6867cb568f4edee4
+My idea is to reuse `systemd-xdg-autostart-condition` which is a predictable mechanism from systemd's implementation of XDG Autostart. I would avoid custom solutions like probing for compositor-specific files or content of `XDG_SESSION_DESKTOP`.

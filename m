@@ -1,15 +1,27 @@
-From: "darbster145" <darbster145@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Tue, 12 Nov 2024 20:20:57 +0000
-Message-ID: <347222.c2471505093@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmars: init at 0.9.4
+Date: Tue, 12 Nov 2024 20:28:41 +0000
+Message-ID: <347177.rc1838731345@nixpkgs.nixlore.dev>
+In-Reply-To: <347177.rc1837390431@nixpkgs.nixlore.dev>
+References: <347177@nixpkgs.nixlore.dev> <347177.rc1837390431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2471505093
-X-GitHub-Login: darbster145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347177#discussion_r1838731345
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built it on 32gb both x86_64 and aarch64 linux. Aarch64 works with the changes @youwen5 made
+> diff --git a/pkgs/by-name/pm/pmars/package.nix b/pkgs/by-name/pm/pmars/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +      and as an assembly language teaching aid. pMARS is under active development by a group of Core War enthusiasts who
+> +      put a lot of time into this project.
+> +    '';
+> +    homepage = "http://www.koth.org/pmars/";
+> +    license = lib.licenses.gpl2Plus;
+> +    mainProgram = "pmars";
+> +    maintainers = with lib.maintainers; [ OPNA2608 ];
+> +    platforms = lib.platforms.unix;
+
+I've fixed building `pmars-x11` on x86_64-darwin and tested it under XQuartz. Can't test aarch64-darwin though.

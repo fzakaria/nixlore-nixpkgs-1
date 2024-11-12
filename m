@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JManch" <JManch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fde-tools
-Date: Tue, 12 Nov 2024 18:03:11 +0000
-Message-ID: <355036.c2471224843@nixpkgs.nixlore.dev>
-In-Reply-To: <355036@nixpkgs.nixlore.dev>
-References: <355036@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: cannot set `hvac_mode` to get the value `"off"` in the configuration
+Date: Tue, 12 Nov 2024 18:15:32 +0000
+Message-ID: <354839.c2471248221@nixpkgs.nixlore.dev>
+In-Reply-To: <354839@nixpkgs.nixlore.dev>
+References: <354839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355036#issuecomment-2471224843
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354839#issuecomment-2471248221
+X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-once set in `pkgs/by-name/fd/fde-toos/package.nix`, it should build with `nix-build -A fde-tools`.
-However, this derivation is a very rough sketch, so dont expected much from it
+This should be fixed by #354687

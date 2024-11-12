@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `buildGoModule`: remove `buildFlags`/`buildFlagsArray`
-Date: Tue, 12 Nov 2024 07:33:41 +0000
-Message-ID: <349487.c2469793064@nixpkgs.nixlore.dev>
-In-Reply-To: <349487@nixpkgs.nixlore.dev>
-References: <349487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rpPPPoE: 3.12 -> 4.0 and build kernel mode plugin
+Date: Tue, 12 Nov 2024 14:06:26 +0000
+Message-ID: <349480.r2429702101@nixpkgs.nixlore.dev>
+In-Reply-To: <349480@nixpkgs.nixlore.dev>
+References: <349480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349487#issuecomment-2469793064
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349480#pullrequestreview-2429702101
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/68
+Would be good to squash the last two commits. LGTM otherwise

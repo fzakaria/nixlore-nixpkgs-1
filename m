@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-fhs - ldconfig warnings
-Date: Tue, 12 Nov 2024 09:25:34 +0000
-Message-ID: <352717.c2470017285@nixpkgs.nixlore.dev>
-In-Reply-To: <352717@nixpkgs.nixlore.dev>
-References: <352717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: use makeBinaryWrapper to wrap kitty executable
+Date: Tue, 12 Nov 2024 10:11:20 +0000
+Message-ID: <352795.c2470119863@nixpkgs.nixlore.dev>
+In-Reply-To: <352795@nixpkgs.nixlore.dev>
+References: <352795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352717#issuecomment-2470017285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352795#issuecomment-2470119863
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We probably can but the warnings are not fatal or important really. 
-
-I just noticed that when using console tools like esphome which spawns platformio multiple times, you get quite a log spam.
-
-Before we piped the output to /dev/null. I tried hacking some c++ together but I really don't have a plan what I am doing.
+@wegank Hello, could I ask for your attention on this PR?

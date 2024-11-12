@@ -1,68 +1,28 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bonsairobo" <bonsairobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.b2sdk: 2.5.1 -> 2.6.0; backblaze-b2: 4.0.1 -> 4.2.0
-Date: Tue, 12 Nov 2024 01:24:45 +0000
-Message-ID: <355202.c2469398763@nixpkgs.nixlore.dev>
-In-Reply-To: <355202@nixpkgs.nixlore.dev>
-References: <355202@nixpkgs.nixlore.dev>
+Subject: Cannot change `database_path` for matrix-conduit service
+Date: Tue, 12 Nov 2024 01:28:54 +0000
+Message-ID: <355318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355202#issuecomment-2469398763
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355318
+X-GitHub-Login: bonsairobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I want to change `services.matrix-conduit.global.database_path` so that I can store the database on a specific device that I've provisioned for this purpose. This is for operational purposes; there are advantages to storing user data on cloud storage volumes with triple replication vs storing on the machine's boot drive.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+However, `database_path` is marked as read-only, citing the service's reliance on the `DynamicUser` mechanism:
 
-Command: `nixpkgs-review pr 355202`
+> Note that due to using the DynamicUser feature of systemd, this value should not be changed and is set to be read only.
 
----
-### `x86_64-linux`
+I don't have a deep understanding of `DynamicUser`, but I assume this is a security feature.
 
-  :white_check_mark: 6 packages built:
+I am currently considering vendoring this module into my own config so that I can remove `DynamicUser`.
 
-- backblaze-b2
-- deja-dup
-- duplicity
-- duply
-- python311Packages.b2sdk
-- python312Packages.b2sdk
+Is there some way we can remove this limitation directly in nixpkgs?
+
+Maintainer: @pstn
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- backblaze-b2
-- deja-dup
-- duplicity
-- duply
-- python311Packages.b2sdk
-- python312Packages.b2sdk
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- duplicity <https://gist.github.com/natsukium/d38894d9be0ef433e9bc2cfa44823a60>
-- duply
-
-  :white_check_mark: 3 packages built:
-
-- backblaze-b2
-- python311Packages.b2sdk
-- python312Packages.b2sdk
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- backblaze-b2
-- duplicity
-- duply
-- python311Packages.b2sdk
-- python312Packages.b2sdk
+GitHub: https://github.com/NixOS/nixpkgs/issues/355318

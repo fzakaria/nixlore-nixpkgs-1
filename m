@@ -1,27 +1,17 @@
-From: "NateEag" <NateEag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mighty-mike: init at 3.0.2-unstable
-Date: Tue, 12 Nov 2024 16:00:23 +0000
-Message-ID: <355139.rc1838361241@nixpkgs.nixlore.dev>
-In-Reply-To: <355139.rc1837947804@nixpkgs.nixlore.dev>
-References: <355139@nixpkgs.nixlore.dev> <355139.rc1837947804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mar1d: fix build
+Date: Tue, 12 Nov 2024 16:20:30 +0000
+Message-ID: <355125.c2470971785@nixpkgs.nixlore.dev>
+In-Reply-To: <355125@nixpkgs.nixlore.dev>
+References: <355125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#discussion_r1838361241
-X-GitHub-Login: NateEag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355125#issuecomment-2470971785
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    longDescription = ''
-> +      This is Pangea Software's Mighty Mike updated to run on modern systems.
-> +      Set in a toy store, this top-down action game is a staple of 90's Macintosh games.
-> +      It was initially published in 1995 under the name Power Pete.
-> +    '';
-> +    homepage = "https://jorio.itch.io/mightymike";
-> +    license = lib.licenses.cc-by-sa-40;
-> +    mainProgram = "MightyMike";
+Nitpick: I'd suggest applying nixfmt for each commit, as line 15 of `pkgs/by-name/ma/mar1d/package.nix` in this PR appears to be non-compliant ; same goes for #355115:
 
-Oops, thanks - this is what I get for hacking too late at night. 😅
+https://github.com/NixOS/nixpkgs/blob/403a63403242ee2ab497fc1f80fbcf5b380ac4a4/pkgs/by-name/be/benthos/package.nix#L25-L29

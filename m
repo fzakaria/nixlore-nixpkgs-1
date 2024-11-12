@@ -1,59 +1,49 @@
-From: "Teofil98" <Teofil98@users.noreply.github.com>
+From: "Teofil Bodea" <teofil.bodea@tum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cudaPackages.nsight_systems: fix autoPatchelf errors (and more)
-Date: Tue, 12 Nov 2024 16:59:15 +0000
-Message-ID: <355470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cudaPackages_12.nsight_systems: fix autoPatchelf errors
+Date: Tue, 12 Nov 2024 16:59:16 +0000
+Message-ID: <355470.patch.c5a3da688ac5@nixpkgs.nixlore.dev>
+In-Reply-To: <355470@nixpkgs.nixlore.dev>
+References: <355470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355470/commits/c5a3da688ac5dfa2e36c6fb1f44e50354a444cd5
 X-GitHub-Login: Teofil98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add the following missing dependencies for cudaPackages.nsight_systems: boost178, e2fsprogs and libQtPropertyBrowser.so
-
-Should address #354189 
-
-There are still some issues, possibly with a wrapper somewhere.
-Running `nix-build -A cudaPackages.nsight_systems` completes successfully. The `nsys` binary can then be run without problems from the `result` folder.
-
-However, creating a simple shell with `cudaPackages.nsight_systems` and running `nsys` gives the following error:
-```
-Error: Nsight Systems #VERSION_RSPLIT# hasn't been installed with CUDA Toolkit #CUDA_MAJOR#.#CUDA_MINOR#
-```
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
-
+Adds a patch-version of boost hard-coded for a particular release
 ---
+ pkgs/development/cuda-modules/generic-builders/manifest.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355470
-base-commit: 1200719b873adadbb1fcf102febca7695880a1de
+diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+index 26f4f1b972ae..df44845ed265 100644
+--- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
++++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+@@ -25,6 +25,8 @@
+   # See ./modules/generic/manifests/feature/release.nix
+   featureRelease,
+   cudaMajorMinorVersion,
++  boost178,
++  e2fsprogs,
+ }:
+ let
+   inherit (lib)
+@@ -216,6 +218,8 @@ backendStdenv.mkDerivation (finalAttrs: {
+     # nvcc forces us to use an older gcc
+     # NB: We don't actually know if this is the right thing to do
+     (lib.getLib stdenv.cc.cc)
++    boost178
++    e2fsprogs
+   ];
+ 
+   # Picked up by autoPatchelf
+@@ -287,6 +291,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+   autoPatchelfIgnoreMissingDeps = [
+     "libcuda.so"
+     "libcuda.so.*"
++    "libQtPropertyBrowser.so"
+   ];
+ 
+   # _multioutPropagateDev() currently expects a space-separated string rather than an array

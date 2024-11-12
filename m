@@ -1,49 +1,124 @@
-From: "yoctocell" <yoctocell@users.noreply.github.com>
+From: "Xinglu Chen" <public@yoctocell.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.lark-oapi: init at 1.3.6
-Date: Tue, 12 Nov 2024 09:13:13 +0000
-Message-ID: <355381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Revert "protobuf3_20: remove"
+Date: Tue, 12 Nov 2024 09:13:14 +0000
+Message-ID: <355381.patch.11b2bc73cb94@nixpkgs.nixlore.dev>
+In-Reply-To: <355381@nixpkgs.nixlore.dev>
+References: <355381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355381/commits/11b2bc73cb943f14898bf3c8cdb426e09cbbb605
 X-GitHub-Login: yoctocell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts #334067 because [lark-oapi](https://github.com/larksuite/oapi-sdk-python) depends on protobuf <=3.20.  Doing `import lark_oapi` works in the python repl.
+This reverts commit 2cc1c9efd81ef0411bf00f932773a40c36c07504.
 
-cc @aaronjheng
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Needed for packaging python3Packages.lark-oapi.
 ---
+ pkgs/development/libraries/protobuf/3.20.nix  |  6 ++
+ .../libraries/protobuf/generic-v3.nix         | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 3 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/3.20.nix
+ create mode 100644 pkgs/development/libraries/protobuf/generic-v3.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355381
-base-commit: 656ca67f5ba19f169abd56ee043fcf0c9a5bb4aa
+diff --git a/pkgs/development/libraries/protobuf/3.20.nix b/pkgs/development/libraries/protobuf/3.20.nix
+new file mode 100644
+index 000000000000..bae3550f8f05
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/3.20.nix
+@@ -0,0 +1,6 @@
++{ callPackage, ... } @ args:
++
++callPackage ./generic-v3.nix ({
++  version = "3.20.3";
++  sha256 = "sha256-u/1Yb8+mnDzc3OwirpGESuhjkuKPgqDAvlgo3uuzbbk=";
++} // args)
+diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
+new file mode 100644
+index 000000000000..cfcaa5551526
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/generic-v3.nix
+@@ -0,0 +1,59 @@
++{ lib, stdenv
++, fetchFromGitHub
++, autoreconfHook, zlib, gtest, buildPackages
++, version, sha256
++, ...
++}:
++
++let
++mkProtobufDerivation = buildProtobuf: stdenv: stdenv.mkDerivation {
++  pname = "protobuf";
++  inherit version;
++
++  # make sure you test also -A pythonPackages.protobuf
++  src = fetchFromGitHub {
++    owner = "protocolbuffers";
++    repo = "protobuf";
++    rev = "v${version}";
++    inherit sha256;
++  };
++
++  postPatch = ''
++    rm -rf gmock
++    cp -r ${gtest.src}/googlemock gmock
++    cp -r ${gtest.src}/googletest googletest
++    chmod -R a+w gmock
++    chmod -R a+w googletest
++    ln -s ../googletest gmock/gtest
++  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/google/protobuf/testing/googletest.cc \
++      --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
++  '';
++
++  nativeBuildInputs = [ autoreconfHook buildPackages.which buildPackages.stdenv.cc buildProtobuf ];
++
++  buildInputs = [ zlib ];
++  configureFlags = lib.optional (buildProtobuf != null) "--with-protoc=${buildProtobuf}/bin/protoc";
++
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
++  dontDisableStatic = true;
++
++  meta = {
++    description = "Google's data interchange format";
++    longDescription =
++      ''Protocol Buffers are a way of encoding structured data in an efficient
++        yet extensible format. Google uses Protocol Buffers for almost all of
++        its internal RPC protocols and file formats.
++      '';
++    homepage = "https://developers.google.com/protocol-buffers/";
++    license = lib.licenses.bsd3;
++    mainProgram = "protoc";
++    platforms = lib.platforms.unix;
++  };
++};
++in mkProtobufDerivation(if (stdenv.buildPlatform != stdenv.hostPlatform)
++                        then (mkProtobufDerivation null buildPackages.stdenv)
++                        else null) stdenv
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69b69cea9e58..d1b3c8bcda72 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10161,6 +10161,9 @@ with pkgs;
+       protobuf_21 = callPackage ../development/libraries/protobuf/21.nix {
+         abseil-cpp = abseil-cpp_202103;
+       };
++      protobuf3_20 = callPackage ../development/libraries/protobuf/3.20.nix {
++        abseil-cpp = abseil-cpp_202103;
++      };
+     })
+     protobuf_29
+     protobuf_28
+@@ -10170,6 +10173,7 @@ with pkgs;
+     protobuf_24
+     protobuf_23
+     protobuf_21
++    protobuf3_20
+     ;
+ 
+   flatbuffers = callPackage ../development/libraries/flatbuffers { };

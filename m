@@ -1,17 +1,26 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlohmann_json: patch tests to compile on clang-19
-Date: Tue, 12 Nov 2024 07:45:26 +0000
-Message-ID: <354913.c2469810757@nixpkgs.nixlore.dev>
-In-Reply-To: <354913@nixpkgs.nixlore.dev>
-References: <354913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
+Date: Tue, 12 Nov 2024 07:48:19 +0000
+Message-ID: <355010.rc1837620585@nixpkgs.nixlore.dev>
+In-Reply-To: <355010.rc1836054386@nixpkgs.nixlore.dev>
+References: <355010@nixpkgs.nixlore.dev> <355010.rc1836054386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354913#issuecomment-2469810757
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1837620585
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be a good idea to upstream the patch and use an URL to the patch instead?
+> diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+> @@ -42,6 +51,7 @@ let
+>            services.postgresql = {
+>              inherit (package) ;
+>              enable = true;
+> +            extraPlugins = ps: with ps; [ plv8 ];
 
-I posted the diff in the bug report. https://github.com/nlohmann/json/issues/4490#issuecomment-2469778369. one test is ifdef-ed out and the others are missing `char8_t` due to not being build with c++20 (I assume) along with the types I removed for the test to compile. so I assume that the diff needs some work before it would be accepted for a PR. and using a url from an unmerged PR is now discouraged given that we've seen a few (perhaps just 1) examples of GitHub garbage collecting commits that are not part of a repository.
+If you add something like this to `services.postgresql`, you will get an eval error becaue of plv8 marked as broken:
+
+```nix
+            enableJIT = lib.hasInfix "-jit-" package.name;
+```

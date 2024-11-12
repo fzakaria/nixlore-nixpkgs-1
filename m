@@ -1,48 +1,34 @@
-From: "Michal Kazior" <kazikcz@gmail.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-image: fix raspberry pi 0 boot
-Date: Tue, 12 Nov 2024 16:53:25 +0000
-Message-ID: <355469.patch.b5a3634ea1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <355469@nixpkgs.nixlore.dev>
-References: <355469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
+Date: Tue, 12 Nov 2024 16:58:09 +0000
+Message-ID: <355271.rc1838464527@nixpkgs.nixlore.dev>
+In-Reply-To: <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
+References: <355271@nixpkgs.nixlore.dev> <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355469/commits/b5a3634ea1fc968c2ff31ef4333bb6008e24197f
-X-GitHub-Login: kazikcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#discussion_r1838464527
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Raspberry Pi 0 was stuck at rainbow image on hdmi
-output and was not booting.
+> diff --git a/lib/derivations.nix b/lib/derivations.nix
+> @@ -206,4 +206,40 @@ in
+> [...]
+> +  */
+> +  wrapWithWarn =
+> +    msg: pkg:
+> +    pkg
+> +    // {
+> +      drvPath = lib.warn msg pkg.drvPath;
+> +    }
+> +    // builtins.listToAttrs (
 
-Both dtbs are needed _and_ the enable_uart=1. Any
-of them missing leaves RPI0 stuck at the rainbow
-image.
----
- nixos/modules/installer/sd-card/sd-image-raspberrypi.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This reminds me of
 
-diff --git a/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix b/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix
-index 103d6787a03c..0e6eb251091c 100644
---- a/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-raspberrypi.nix
-@@ -17,6 +17,10 @@
-   sdImage = {
-     populateFirmwareCommands = let
-       configTxt = pkgs.writeText "config.txt" ''
-+        # u-boot refuses to start (gets stuck at rainbow polygon) without this,
-+        # at least on Raspberry Pi 0.
-+        enable_uart=1
-+
-         # Prevent the firmware from smashing the framebuffer setup done by the mainline kernel
-         # when attempting to show low-voltage or overtemperature warnings.
-         avoid_warnings=1
-@@ -28,7 +32,7 @@
-         kernel=u-boot-rpi1.bin
-       '';
-       in ''
--        (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf $NIX_BUILD_TOP/firmware/)
-+        (cd ${pkgs.raspberrypifw}/share/raspberrypi/boot && cp bootcode.bin fixup*.dat start*.elf *.dtb $NIX_BUILD_TOP/firmware/)
-         cp ${pkgs.ubootRaspberryPiZero}/u-boot.bin firmware/u-boot-rpi0.bin
-         cp ${pkgs.ubootRaspberryPi}/u-boot.bin firmware/u-boot-rpi1.bin
-         cp ${configTxt} firmware/config.txt
+https://github.com/NixOS/nix/blob/2e2198fd912a8725eabd96fc4530cc92401dafad/src/libexpr/primops/derivation.nix#L35
+
+instead of adding a new default output here `pkgs.outputs or [ "out" ]` i would map over the existing list
+`pkg.all` which is an empty list. 
+
+Your current line assumes there must be some default output added called "out"

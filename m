@@ -1,19 +1,29 @@
-From: "contrun" <contrun@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8821cu: unstable-2024-05-03 -> unstable-2024-09-27
-Date: Tue, 12 Nov 2024 12:57:54 +0000
-Message-ID: <355308.r2429526887@nixpkgs.nixlore.dev>
-In-Reply-To: <355308@nixpkgs.nixlore.dev>
-References: <355308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
+Date: Tue, 12 Nov 2024 12:57:58 +0000
+Message-ID: <355416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355308#pullrequestreview-2429526887
-X-GitHub-Login: contrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Since https://github.com/NixOS/nixpkgs/pull/355959 have been merged we can finally get this going.
 
-Haven't tried this. Seems good to me.
+This PR makes the service only start with "wayland-session@Hyprland.target". This needs a UWSM configured setup.
 
-Reviewed-by: contrun <contrun@users.noreply.github.com>
+Finally closes https://github.com/NixOS/nixpkgs/issues/347651
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - With my own configuration
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355416
+base-commit: ebada934ba4fd393f8dd89e8fc3a32a95e83c098

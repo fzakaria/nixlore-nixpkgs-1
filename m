@@ -1,18 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheevy" <sheevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpb: init at 1.11.1
-Date: Tue, 12 Nov 2024 09:57:03 +0000
-Message-ID: <354821.r2429107890@nixpkgs.nixlore.dev>
-In-Reply-To: <354821@nixpkgs.nixlore.dev>
-References: <354821@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 10:01:05 +0000
+Message-ID: <354821.rc1837813113@nixpkgs.nixlore.dev>
+In-Reply-To: <354821.rc1837803219@nixpkgs.nixlore.dev>
+References: <354821@nixpkgs.nixlore.dev> <354821.rc1837803219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354821#pullrequestreview-2429107890
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354821#discussion_r1837813113
+X-GitHub-Login: sheevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the nested `with` statement. 
-Note, I changed the title of the PR to conform with the contributing guidelines.
+> diff --git a/pkgs/by-name/mp/mpb/package.nix b/pkgs/by-name/mp/mpb/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    description = "MIT Photonic-Bands: computation of photonic band structures in periodic media";
+> +    homepage = "https://mpb.readthedocs.io/en/latest/";
+> +    license = licenses.gpl2Only;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [
+> +      sheepforce
+> +    ];
+> +  };
 
-Otherwise LGTM.
+Will do. Shall I also change it in `meep/default.nix` (I based mpb derivation on that file)?

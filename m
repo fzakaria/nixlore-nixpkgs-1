@@ -1,121 +1,49 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.backports-cached-property: remove
-Date: Tue, 12 Nov 2024 13:02:10 +0000
-Message-ID: <355418.patch.a45548f79e90@nixpkgs.nixlore.dev>
-In-Reply-To: <355418@nixpkgs.nixlore.dev>
-References: <355418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hpuefi: only build on x86_64
+Date: Tue, 12 Nov 2024 13:05:10 +0000
+Message-ID: <355419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355418/commits/a45548f79e90ef35e68cae22471ebfb3e293f7b4
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355419
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backports-cached-property has been removed, since we no longer need to
-backport to python3.7
----
- .../backports-cached-property/default.nix     | 45 -------------------
- .../python-modules/curtsies/default.nix       |  3 +-
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 2 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/development/python-modules/backports-cached-property/default.nix
+ZHF: https://github.com/NixOS/nixpkgs/issues/352882
 
-diff --git a/pkgs/development/python-modules/backports-cached-property/default.nix b/pkgs/development/python-modules/backports-cached-property/default.nix
-deleted file mode 100644
-index c2a0bc245915..000000000000
---- a/pkgs/development/python-modules/backports-cached-property/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  pythonOlder,
--  setuptools-scm,
--  wheel,
--  pytestCheckHook,
--  pytest-mock,
--  pytest-sugar,
--}:
--
--buildPythonPackage rec {
--  pname = "backports-cached-property";
--  version = "1.0.2";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.8";
--
--  src = fetchFromGitHub {
--    owner = "penguinolog";
--    repo = "backports.cached_property";
--    rev = version;
--    hash = "sha256-rdgKbVQaELilPrN4ve8RbbaLiT14Xex0esy5vUX2ZBc=";
--  };
--
--  nativeBuildInputs = [ setuptools-scm ];
--
--  propagatedBuildInputs = [ wheel ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-mock
--    pytest-sugar
--  ];
--
--  pythonImportsCheck = [ "backports.cached_property" ];
--
--  meta = with lib; {
--    description = "Python 3.8 functools.cached_property backport to python 3.6";
--    homepage = "https://github.com/penguinolog/backports.cached_property";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ izorkin ];
--  };
--}
-diff --git a/pkgs/development/python-modules/curtsies/default.nix b/pkgs/development/python-modules/curtsies/default.nix
-index 7be20c559019..b979610a7411 100644
---- a/pkgs/development/python-modules/curtsies/default.nix
-+++ b/pkgs/development/python-modules/curtsies/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  backports-cached-property,
-   blessed,
-   buildPythonPackage,
-   cwcwidth,
-@@ -29,7 +28,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     blessed
-     cwcwidth
--  ] ++ lib.optionals (pythonOlder "3.8") [ backports-cached-property ];
-+  ];
- 
-   nativeCheckInputs = [
-     pyte
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 681d882159a4..57136e3d2326 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -68,6 +68,7 @@ mapAliases ({
-   awkward0 = throw "awkward0 has been removed, use awkward instead"; # added 2022-12-13
-   azure-functions-devops-build = throw "azure-functions-devops-build has been removed, because it is abandoned"; # added 2024-10-04
-   Babel = babel; # added 2022-05-06
-+  backports-cached-property = throw "backports-cached-property has been removed, since we no longer need to backport to python3.7"; # added 2024-11-12
-   backports-shutil-get-terminal-size = throw "backports-shutil-get-terminal-size has been removed, since we no longer need to backport to python3.2"; # added 2024-11-12
-   backports-shutil-which = throw "backports-shutil-which has been removed, since we no longer need to backport to python3.2"; # added 2024-11-12
-   backports-zoneinfo = throw "backports-zoneinfo has been removed, since we no longer need to backport to python3.8"; # added 2024-11-12
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 14c411e3d193..3d87bd78de2d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1432,8 +1432,6 @@ self: super: with self; {
- 
-   backoff = callPackage ../development/python-modules/backoff { };
- 
--  backports-cached-property = callPackage ../development/python-modules/backports-cached-property { };
--
-   backports-datetime-fromisoformat = callPackage ../development/python-modules/backports-datetime-fromisoformat { };
- 
-   backports-entry-points-selectable = callPackage ../development/python-modules/backports-entry-points-selectable { };
+## Things done
+
+It always fail on aarch64 because asm. It wasn't expected to run non-x86 system.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355419
+base-commit: d330b319fa0cbc6a7f9cebe4d48283cbfb6a808a

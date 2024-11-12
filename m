@@ -1,39 +1,27 @@
-From: "wxt" <3264117476@qq.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trinity: 1.9-unstable-2023-07-10 -> 1.9-unstable-2024-09-19
-Date: Tue, 12 Nov 2024 13:57:21 +0000
-Message-ID: <355437.patch.25a1708f211b@nixpkgs.nixlore.dev>
-In-Reply-To: <355437@nixpkgs.nixlore.dev>
-References: <355437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
+Date: Tue, 12 Nov 2024 13:58:17 +0000
+Message-ID: <355393.rc1838149268@nixpkgs.nixlore.dev>
+In-Reply-To: <355393.rc1837933167@nixpkgs.nixlore.dev>
+References: <355393@nixpkgs.nixlore.dev> <355393.rc1837933167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355437/commits/25a1708f211bd39dc54d4f325d590e48cb3f1d21
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#discussion_r1838149268
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trinity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+> @@ -13,24 +13,23 @@
+> [...]
+> -    owner = "deedy5";
+> -    repo = "duckduckgo_search";
+> -    rev = "refs/tags/v${version}";
+> -    hash = "sha256-5AuPAv78ePrnCr5L4CfIu/fq7Ha19zC78zg8JLu3U2A=";
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "duckduckgo_search";
+> +    hash = "sha256-cTF9De45PLLA+40u7cdrug2Mk8dS/pe+ADDDm4n9Bfk=";
 
-diff --git a/pkgs/by-name/tr/trinity/package.nix b/pkgs/by-name/tr/trinity/package.nix
-index 799477e198b5..ba745c5252dd 100644
---- a/pkgs/by-name/tr/trinity/package.nix
-+++ b/pkgs/by-name/tr/trinity/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trinity";
--  version = "1.9-unstable-2023-07-10";
-+  version = "1.9-unstable-2024-09-19";
- 
-   src = fetchFromGitHub {
-     owner = "kernelslacker";
-     repo = "trinity";
--    rev = "e71872454d26baf37ae1d12e9b04a73d64179555";
--    hash = "sha256-Zy+4L1CuB2Ul5iF+AokDkAW1wheDzoCTNkvRZFGRNps=";
-+    rev = "ba2360ed84a8c521d9c34af9c909315ea7c62aad";
-+    hash = "sha256-lj27EtMzj+ULrAJh27rjiuL3/SzW/NRMG65l8sBi8k4=";
-   };
- 
-   postPatch = ''
+But for what I understand, PyPI package the python code so it produces an already lighter version of the package when we fetch it, it does not fetch the entire repo. Is however has the constraint that we can't run the tests because it only package the python module files, but in our case this doesn't have an impact because we don't run them.

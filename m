@@ -1,15 +1,15 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "charB66" <charB66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Exegol update 4.3.1 to 4.3.8
-Date: Mon, 11 Nov 2024 20:04:10 +0000
-Message-ID: <345103.c2468935241@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 05:52:27 +0000
+Message-ID: <345103.c2469667241@nixpkgs.nixlore.dev>
 In-Reply-To: <345103@nixpkgs.nixlore.dev>
 References: <345103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345103#issuecomment-2468935241
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345103#issuecomment-2469667241
+X-GitHub-Login: charB66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @charB66 sorry again but could you please upgrade to 4.3.8 ?
+Hello @AkechiShiro, yes of course.

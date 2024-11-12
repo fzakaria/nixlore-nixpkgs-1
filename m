@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "davidducos" <davidducos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Mon, 11 Nov 2024 17:01:31 +0000
-Message-ID: <325824.r2423118266@nixpkgs.nixlore.dev>
-In-Reply-To: <325824@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
+Date: Tue, 12 Nov 2024 11:31:36 +0000
+Message-ID: <325566.rc1837944938@nixpkgs.nixlore.dev>
+In-Reply-To: <325566@nixpkgs.nixlore.dev>
+References: <325566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#pullrequestreview-2423118266
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566#discussion_r1837944938
+X-GitHub-Login: davidducos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK this PR has been waiting for too long. We can merge this I guess without a module, but I don't think I'll be able to help reviewing the module. Should be good to go after these changes.
+> diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
+> @@ -1,43 +1,81 @@
+> [...]
+> -  ];
+> +    zlib zstd util-linux
+> +  ] ++ lib.optionals stdenv.isLinux [ libselinux libsepol ];
+>  
+>    cmakeFlags = [
+>      "-DCMAKE_SKIP_BUILD_RPATH=ON"
+>      "-DMYSQL_INCLUDE_DIR=${lib.getDev libmysqlclient}/include/mysql"
+>      "-DWITH_ZSTD=ON"
+
+This `     "-DWITH_ZSTD=ON"` can be removed, it is not used anymore

@@ -1,33 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 8.6.0 -> 8.6.1
-Date: Tue, 12 Nov 2024 23:11:18 +0000
-Message-ID: <355034.c2471807635@nixpkgs.nixlore.dev>
-In-Reply-To: <355034@nixpkgs.nixlore.dev>
-References: <355034@nixpkgs.nixlore.dev>
+Subject: Re: Package request:mergiraf
+Date: Tue, 12 Nov 2024 23:18:59 +0000
+Message-ID: <354822.c2471821620@nixpkgs.nixlore.dev>
+In-Reply-To: <354822@nixpkgs.nixlore.dev>
+References: <354822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355034#issuecomment-2471807635
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354822#issuecomment-2471821620
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see this is just a bump, but there's a x86 darwin failure from wrong SDK version. Could you replace the darwin build inputs with `apple-sdk_11` to fix that.
+It looks like the original repo contains a flake now: https://codeberg.org/mergiraf/mergiraf/src/branch/main/flake.nix
 
-```nix
-++ lib.optionals stdenv.hostPlatform.isDarwin (
-      with darwin.apple_sdk.frameworks;
-      [
-        Carbon
-        Cocoa
-        OpenGL
-        Security
-      ]
-    );
-```
-to
-
-```nix
-++ lib.optionals stdenv.hostPlatform.isDarwin [
-        apple-sdk_11
-      ];
+Do we even still need to package this here or should users just depend on that directly?

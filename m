@@ -1,19 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
-Date: Tue, 12 Nov 2024 21:58:20 +0000
-Message-ID: <354969.r2430780520@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 22:01:37 +0000
+Message-ID: <354969.c2471672857@nixpkgs.nixlore.dev>
 In-Reply-To: <354969@nixpkgs.nixlore.dev>
 References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#pullrequestreview-2430780520
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2471672857
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Working, tested on CPU
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Diff LGTM, but there's a lot of changes and I would wait for @abysssol 's review on this. WDYT ?

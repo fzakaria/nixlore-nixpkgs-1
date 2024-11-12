@@ -1,47 +1,43 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_tree-sitter:_0.24.3_=E2=86=92_0.24.4?=
-Date: Tue, 12 Nov 2024 13:39:13 +0000
-Message-ID: <355429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_tree-sitter:_0.24.3_=E2=86=92_0.24.4?=
+Date: Tue, 12 Nov 2024 13:39:14 +0000
+Message-ID: <355429.patch.bf92ca56f46b@nixpkgs.nixlore.dev>
+In-Reply-To: <355429@nixpkgs.nixlore.dev>
+References: <355429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355429/commits/bf92ca56f46baec4f269552d6b0491fa3fb20576
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://github.com/tree-sitter/tree-sitter/releases/tag/v0.24.4)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/tree-sitter/tree-sitter/compare/v0.24.3...v0.24.4
 ---
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355429
-base-commit: c987152a89bea43eb0e4b205dcefae2da240c553
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index 87915de31ec4..5ac947c072f8 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -27,8 +27,8 @@ let
+   # 2) nix-build -A tree-sitter.updater.update-all-grammars
+   # 3) Set GITHUB_TOKEN env variable to avoid api rate limit (Use a Personal Access Token from https://github.com/settings/tokens It does not need any permissions)
+   # 4) run the ./result script that is output by that (it updates ./grammars)
+-  version = "0.24.3";
+-  hash = "sha256-2Pg4D1Pf1Ex6ykXouAJvD1NVfg5CH4rCQcSTAJmYwd4=";
++  version = "0.24.4";
++  hash = "sha256-DIlPEz8oTzLm5BZHPjIQCHDHUXdUhL+LRrkld11HzXw=";
+ 
+   src = fetchFromGitHub {
+     owner = "tree-sitter";
+@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage {
+   pname = "tree-sitter";
+   inherit src version;
+ 
+-  cargoHash = "sha256-0ZoXf0eV3kmHaRoHcWrVEgoWnYNBsY9GiFfy84H+0mc=";
++  cargoHash = "sha256-32CcOb5op+7QOgLSw+8rvMW3GjJ0jaQsryX5DiW+bIk=";
+ 
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isDarwin [ Security CoreServices ];

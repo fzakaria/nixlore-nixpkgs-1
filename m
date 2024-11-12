@@ -1,15 +1,15 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] Linux kernel updates 2024-11-08
-Date: Tue, 12 Nov 2024 07:41:59 +0000
-Message-ID: <354567.c2469805572@nixpkgs.nixlore.dev>
-In-Reply-To: <354567@nixpkgs.nixlore.dev>
-References: <354567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpm-cmake: Set CURRENT_CPM_VERSION; adopt; format
+Date: Tue, 12 Nov 2024 07:47:12 +0000
+Message-ID: <354654.merged.1731397632@nixpkgs.nixlore.dev>
+In-Reply-To: <354654@nixpkgs.nixlore.dev>
+References: <354654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354567#issuecomment-2469805572
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354654
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created https://github.com/NixOS/nixpkgs/issues/355369 for easy reference.
+Merged into master as efa952e65bb675d3fc8c8d29640df691879136cc.

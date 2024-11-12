@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] i3: 4.23 -> 4.24
-Date: Tue, 12 Nov 2024 14:15:34 +0000
-Message-ID: <355441.r2429726798@nixpkgs.nixlore.dev>
-In-Reply-To: <355441@nixpkgs.nixlore.dev>
-References: <355441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redka: 0.5.2 -> 0.5.3
+Date: Tue, 12 Nov 2024 14:15:41 +0000
+Message-ID: <355334.r2429727134@nixpkgs.nixlore.dev>
+In-Reply-To: <355334@nixpkgs.nixlore.dev>
+References: <355334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355441#pullrequestreview-2429726798
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355334#pullrequestreview-2429727134
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are refactoring anyway, perhaps it's time to move to `finalAttrs`.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

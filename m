@@ -1,22 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.python-multipart: 0.0.12 -> 0.0.17
-Date: Tue, 12 Nov 2024 14:22:43 +0000
-Message-ID: <355304.rc1838191774@nixpkgs.nixlore.dev>
-In-Reply-To: <355304.rc1838097761@nixpkgs.nixlore.dev>
-References: <355304@nixpkgs.nixlore.dev> <355304.rc1838097761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Tue, 12 Nov 2024 14:23:23 +0000
+Message-ID: <355231.r2429737202@nixpkgs.nixlore.dev>
+In-Reply-To: <355231@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355304#discussion_r1838191774
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#pullrequestreview-2429737202
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
-> @@ -50,8 +48,9 @@ buildPythonPackage rec {
->    };
->  
->    meta = with lib; {
-> +    changelog = "https://github.com/Kludex/python-multipart/blob/${src.rev}/CHANGELOG.md";
+Changes requested.
 
-Why would it?
+Thanks!
+
+This is a breaking change, so let's wait for the 24.11 branch-off before merging.
+
+While we wait, there is a minetest module that I think we should rename as well.
+
+Also could you please reformat the file in a separate commit so the diff is easier to review?

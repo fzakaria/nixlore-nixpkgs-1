@@ -1,17 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] distribution: 3.0.0-beta.1 -> 3.0.0-rc.1
-Date: Tue, 12 Nov 2024 07:53:51 +0000
-Message-ID: <354430.r2428803216@nixpkgs.nixlore.dev>
-In-Reply-To: <354430@nixpkgs.nixlore.dev>
-References: <354430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatsu: 0.2.2 -> 0.3.0
+Date: Tue, 12 Nov 2024 07:54:13 +0000
+Message-ID: <354408.merged.1731398053@nixpkgs.nixlore.dev>
+In-Reply-To: <354408@nixpkgs.nixlore.dev>
+References: <354408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354430#pullrequestreview-2428803216
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354408
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Merged into master as 980c70c72eb8839b10a8a95825929c7ead7e6f88.

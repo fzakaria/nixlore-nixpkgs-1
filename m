@@ -1,38 +1,28 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-sparks: 0.3.0 -> 0.4.0
-Date: Tue, 12 Nov 2024 06:58:25 +0000
-Message-ID: <355362.patch.418f88871b26@nixpkgs.nixlore.dev>
-In-Reply-To: <355362@nixpkgs.nixlore.dev>
-References: <355362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: refactor k3s multi node test
+Date: Tue, 12 Nov 2024 06:59:21 +0000
+Message-ID: <355230.rc1837571548@nixpkgs.nixlore.dev>
+In-Reply-To: <355230.patch.cd96421ea908@nixpkgs.nixlore.dev>
+References: <355230@nixpkgs.nixlore.dev> <355230.patch.cd96421ea908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355362/commits/418f88871b26ff094475c66e1f707b0412ea15b6
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355230#discussion_r1837571548
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-sparks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
+> @@ -183,52 +179,42 @@ import ../make-test-python.nix (
+> [...]
+> +
+> +        server.succeed("k3s kubectl cluster-info")
+> +        # Also wait for our service account to show up; it takes a sec
+> +        server.wait_until_succeeds("k3s kubectl get serviceaccount default")
+> +
+> +        # Now create a pod on each node via a daemonset and verify they can talk to each other.
+> +        server.succeed("k3s kubectl apply -f ${networkTestDaemonset}")
+> +        server.succeed("k3s kubectl rollout status daemonset test")
 
-diff --git a/pkgs/by-name/fo/forge-sparks/package.nix b/pkgs/by-name/fo/forge-sparks/package.nix
-index f7fb36ad2c60..ca7c38d343f6 100644
---- a/pkgs/by-name/fo/forge-sparks/package.nix
-+++ b/pkgs/by-name/fo/forge-sparks/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "forge-sparks";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "rafaelmardojai";
-     repo = "forge-sparks";
-     rev = finalAttrs.version;
--    hash = "sha256-1Aq9Bv1UEckoA9IkQ9++rM6623GD41hgBJoeXKr2ipM=";
-+    hash = "sha256-H607u/VBuzzoYrYZc8fLqCQMZ+jRJOVZ34U8yKHfmYk=";
-     fetchSubmodules = true;
-   };
- 
+I'm not entirely sure whether that has the same semantics as before.
+Wouldn't this also succeed if a node becomes unschedulable for whatever reason?

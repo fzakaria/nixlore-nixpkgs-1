@@ -1,30 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/luksroot: make it harder to accidentially break cryptsetup
-Date: Tue, 12 Nov 2024 15:54:34 +0000
-Message-ID: <355464.patch.b861831405b0@nixpkgs.nixlore.dev>
-In-Reply-To: <355464@nixpkgs.nixlore.dev>
-References: <355464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustlings: 6.3.0 -> 6.4.0
+Date: Tue, 12 Nov 2024 15:55:41 +0000
+Message-ID: <355313.r2430012326@nixpkgs.nixlore.dev>
+In-Reply-To: <355313@nixpkgs.nixlore.dev>
+References: <355313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355464/commits/b861831405b0799cd74e8f74a61c91368a228477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355313#pullrequestreview-2430012326
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 70b455871b4b..c1a5e9c3877d 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -1094,6 +1094,7 @@ in
- 
-     };
-     # We do this because we need the udev rules from the package
-+    services.lvm.enable = true;
-     boot.initrd.services.lvm.enable = true;
- 
-     boot.initrd.preFailCommands = mkIf (!config.boot.initrd.systemd.enable) postCommands;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "SergioRibera" <SergioRibera@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
-Date: Tue, 12 Nov 2024 15:01:25 +0000
-Message-ID: <320146.c2470770522@nixpkgs.nixlore.dev>
-In-Reply-To: <320146@nixpkgs.nixlore.dev>
-References: <320146@nixpkgs.nixlore.dev>
+Date: Tue, 12 Nov 2024 15:38:23 +0000
+Message-ID: <320146.rc1838323480@nixpkgs.nixlore.dev>
+In-Reply-To: <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
+References: <320146@nixpkgs.nixlore.dev> <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#issuecomment-2470770522
-X-GitHub-Login: SergioRibera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1838323480
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst Hey there, thanks a lot for the review, the error seems a bit strange to me since it happens when the platform is not supported, anyway I made the suggested changes, I hope it works correctly with that
+> diff --git a/pkgs/by-name/si/simplemoji/package.nix b/pkgs/by-name/si/simplemoji/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      xorg.libxcb
+> +      xorg.libX11
+> +    ];
+> +
+> +  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
+> +    wayland
+> +    libxkbcommon
+> +    xorg.libX11
+
+Also add libXcursor, libXrandr, libXi

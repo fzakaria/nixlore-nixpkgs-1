@@ -1,85 +1,55 @@
-From: "Marco Santonastaso" <marco@santonastaso.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] conduktor-ctl: init at 0.4.0
-Date: Tue, 12 Nov 2024 15:35:06 +0000
-Message-ID: <355458.patch.b5e8ee3b3abf@nixpkgs.nixlore.dev>
-In-Reply-To: <355458@nixpkgs.nixlore.dev>
-References: <355458@nixpkgs.nixlore.dev>
+Subject: Re: DHCP on network bridges
+Date: Tue, 12 Nov 2024 15:36:07 +0000
+Message-ID: <355450.c2470860172@nixpkgs.nixlore.dev>
+In-Reply-To: <355450@nixpkgs.nixlore.dev>
+References: <355450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355458/commits/b5e8ee3b3abf2f1af37eef75d62fdaf582f488fa
-X-GitHub-Login: marnas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355450#issuecomment-2470860172
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/conduktor-ctl/package.nix | 60 +++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/co/conduktor-ctl/package.nix
+Correction: Since `virbr0` is denied in dhcpcd.conf, I renamed it to `foo0`. No difference though.
 
-diff --git a/pkgs/by-name/co/conduktor-ctl/package.nix b/pkgs/by-name/co/conduktor-ctl/package.nix
-new file mode 100644
-index 000000000000..2b5cd8832535
---- /dev/null
-+++ b/pkgs/by-name/co/conduktor-ctl/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  stdenv,
-+  versionCheckHook,
-+}:
-+buildGoModule rec {
-+  pname = "conduktor-ctl";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "conduktor";
-+    repo = "ctl";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-NNhaYBhLCCVXBbZKKefPRk1CD8GQm98FvChgeHvPDKs=";
-+  };
-+
-+  vendorHash = "sha256-kPCBzLU6aH6MNlKZcKKFcli99ZmdOtPV5+5gxPs5GH4=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [ "-X github.com/conduktor/ctl/utils.version=${version}" ];
-+
-+  checkPhase = ''
-+    go test ./...
-+  '';
-+
-+  postInstall =
-+    ''
-+      mv $out/bin/ctl $out/bin/conduktor
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd conduktor \
-+        --bash <($out/bin/conduktor completion bash) \
-+        --fish <($out/bin/conduktor completion fish) \
-+        --zsh <($out/bin/conduktor completion zsh)
-+    '';
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  versionCheckProgram = "${placeholder "out"}/bin/conduktor";
-+
-+  versionCheckProgramArg = "version";
-+
-+  meta = {
-+    description = "CLI tool to interact with the Conduktor Console and Gateway";
-+    mainProgram = "conduktor";
-+    homepage = "https://github.com/conduktor/ctl";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      conduktorbot
-+      marnas
-+    ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+}
+Edit: I switched to systemd-networkd. If you don't see the need to fix the script-based implementation, feel free to close this issue.
+
+If someone needs it: 
+
+```nix
+    networking.useNetworkd = true;
+    systemd.network = {
+      enable = true;
+      netdevs = {
+        "30-br0" = {
+          netdevConfig = {
+            Kind = "bridge";
+            Name = "br0";
+            MACAddress = "none";
+          };
+        };
+      };
+      networks = {
+        "30-enp45s0" = {
+          name = "enp45s0";
+          bridge = ["br0"];
+        };
+        "30-br0" = {
+          name = "br0";
+          DHCP = "yes";
+        };
+      };
+      links = {
+        "30-br0" = {
+          matchConfig = {
+            OriginalName = "br0";
+          };
+          linkConfig = {
+            MACAddressPolicy = "none";
+          };
+        };
+      };
+    };
+```

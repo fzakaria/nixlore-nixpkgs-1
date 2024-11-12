@@ -1,49 +1,88 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprwall: init at 0.1.8
-Date: Tue, 12 Nov 2024 09:39:15 +0000
-Message-ID: <355386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprwall: init at 0.1.8
+Date: Tue, 12 Nov 2024 09:39:16 +0000
+Message-ID: <355386.patch.ae53b42a9787@nixpkgs.nixlore.dev>
+In-Reply-To: <355386@nixpkgs.nixlore.dev>
+References: <355386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355386/commits/ae53b42a97870331a61c74ebd951bc04502220b8
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #355314
+hyprwall: update icon hash and description
 
-Add [hyprwall](https://github.com/hyprutils/hyprwall) to nixpkgs, a gui for setting wallpapers with hyprpaper.
+hyprwall: remove desktopitems and add postInstall command
 
-## Things done
+hyprwall: update dependencies
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+hyprwall: update
 
+hyprwall: update
 ---
+ pkgs/by-name/hy/hyprwall/package.nix | 54 ++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprwall/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355386
-base-commit: 83cabf210fb7b5f0adc67142ceb4dab95519ccdd
+diff --git a/pkgs/by-name/hy/hyprwall/package.nix b/pkgs/by-name/hy/hyprwall/package.nix
+new file mode 100644
+index 000000000000..787abfefa90f
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprwall/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++
++  pkg-config,
++  glib,
++  pango,
++  gtk3,
++  wrapGAppsHook4,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hyprwall";
++  version = "0.1.8";
++
++  src = fetchFromGitHub {
++    owner = "hyprutils";
++    repo = "hyprwall";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dzPd+5cws3hKhdd1CKKEO7EWMS0XW0y1vqxg1XKX+gY=";
++  };
++
++  cargoHash = "sha256-gT2ysWHckcUl1yx5tciy6kSvZZ0srrs4OwI1mr/58Pc=";
++
++  nativeBuildInputs = [
++    pkg-config
++    glib
++    pango
++    wrapGAppsHook4
++  ];
++
++  # Required in build process, prevents gdk-sys build error.
++  buildInputs = [
++    gtk3
++  ];
++
++  postInstall = ''
++    install -Dm644 hyprwall.desktop -t $out/share/applications
++    install -Dm644 hyprwall.png -t $out/share/pixmaps
++    substituteInPlace "$out/share/applications/hyprwall.desktop" \
++      --replace-fail 'Exec=/usr/bin/hyprwall' "Exec=hyprwall"
++  '';
++
++  meta = {
++    description = "GUI for setting wallpapers with hyprpaper";
++    homepage = "https://github.com/hyprutils/hyprwall";
++    changelog = "https://github.com/hyprutils/hyprwall/releases/tag/v${version}";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ genga898 ];
++    mainProgram = "hyprwall";
++    platforms = lib.platforms.linux;
++  };
++}

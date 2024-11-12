@@ -1,40 +1,38 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] haskellPackages.ghc: don't depend on libiconv on android-prebuilt
-Date: Tue, 12 Nov 2024 22:39:39 +0000
-Message-ID: <355543.patch.f08bf9d01a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] haskellPackages: disable shared libraries on android-prebuilt
+Date: Tue, 12 Nov 2024 22:39:40 +0000
+Message-ID: <355543.patch.571e7eb5d272@nixpkgs.nixlore.dev>
 In-Reply-To: <355543@nixpkgs.nixlore.dev>
 References: <355543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543/commits/f08bf9d01a17accf82f699c8bc1898b6c421cc55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355543/commits/571e7eb5d272b9c6b0700fe49b14501e6f090c71
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build of `pkgsCross.aarch64-android-prebuilt.haskell.packages.ghc910.primitive`:
+Fixes build of `pkgsCross.aarch64-android-prebuilt.haskell.packages.ghc910.attoparsec`:
 ```
-aarch64-unknown-linux-android-ld: error: attempted static link of dynamic object /nix/store/dc4sk70a32x7qzvqr81rq9036cslrlw3-libiconv-aarch64-unknown-linux-android-1.17/lib/libiconv.so
-<no location info>: error:
-    `aarch64-unknown-linux-android-ld' failed in phase `Merge objects'. (Exit code: 1)
+RPATH of binary /nix/store/g6ncgk2b04mv722hh2jgfbixyawbwabv-attoparsec-aarch64-unknown-linux-android-0.14.4/lib/ghc-9.10.1/lib/aarch64-android-ghc-9.10.1-inplace/libHSattoparsec-0.14.4-GkMCGqk5eKArKmd1r9IB7-ghc9.10.1.so contains a forbidden reference to /build/
 ```
 ---
- pkgs/development/compilers/ghc/common-hadrian.nix | 5 ++++-
+ pkgs/development/haskell-modules/generic-builder.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index f94890b91358..f4f40bec3f22 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -359,7 +359,10 @@ let
-     ++ lib.optional enableDwarf elfutils
-     ++ lib.optional (!enableNativeBignum) gmp
-     ++ lib.optional (
--      platform.libc != "glibc" && !targetPlatform.isWindows && !targetPlatform.isGhcjs
-+      platform.libc != "glibc"
-+      && !targetPlatform.isWindows
-+      && !targetPlatform.isGhcjs
-+      && !targetPlatform.useAndroidPrebuilt
-     ) libiconv;
- 
-   # TODO(@sternenseemann): is buildTarget LLVM unnecessary?
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 6e5cb29be5fb..4c7db9d149e9 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -82,7 +82,10 @@ in
+   profilingDetail ? "exported-functions",
+   # TODO enable shared libs for cross-compiling
+   enableSharedExecutables ? false,
+-  enableSharedLibraries ? !stdenv.hostPlatform.isStatic && (ghc.enableShared or false),
++  enableSharedLibraries ?
++    !stdenv.hostPlatform.isStatic
++    && (ghc.enableShared or false)
++    && !stdenv.hostPlatform.useAndroidPrebuilt,
+   enableDeadCodeElimination ? (!stdenv.hostPlatform.isDarwin), # TODO: use -dead_strip for darwin
+   # Disabling this for ghcjs prevents this crash: https://gitlab.haskell.org/ghc/ghc/-/issues/23235
+   enableStaticLibraries ?

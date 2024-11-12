@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gittuf: 0.6.2 -> 0.7.0
-Date: Tue, 12 Nov 2024 12:17:29 +0000
-Message-ID: <355406.patch.a9eb46aa3df4@nixpkgs.nixlore.dev>
-In-Reply-To: <355406@nixpkgs.nixlore.dev>
-References: <355406@nixpkgs.nixlore.dev>
+Subject: Ventoy missing code to enable GUI
+Date: Tue, 12 Nov 2024 12:19:50 +0000
+Message-ID: <355407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355406/commits/a9eb46aa3df4515179d0413724aeb7c79a68a594
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355407
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gittuf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Ventoy and ventoy-full both do not have the GUI for the application applied by default. The following code will enable it for either GTK and QT respectively.
 
-diff --git a/pkgs/by-name/gi/gittuf/package.nix b/pkgs/by-name/gi/gittuf/package.nix
-index 8dfca387e94a..a8035b0e7e37 100644
---- a/pkgs/by-name/gi/gittuf/package.nix
-+++ b/pkgs/by-name/gi/gittuf/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gittuf";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "gittuf";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-iPaYwZUnIu9GeyY4kBhj+9gIINYx+pGSWJqPekh535g=";
-+    hash = "sha256-IS330rgX6nXerqbaKslq1UvPnBVezZs8Q97IQvSs4sE=";
-   };
- 
--  vendorHash = "sha256-mafN+Nrr0AtfMjnXNoEIuz90kJa58pgY2vUOlv7v+TE=";
-+  vendorHash = "sha256-2EEE7M16MO0M9X0W1tPXBiKlokXMoHSJjscdjaerEjE=";
- 
-   ldflags = [ "-X github.com/gittuf/gittuf/internal/version.gitVersion=${version}" ];
- 
+To fix the no GUI issue, add these options to the package:
+
+for GNOME:
+```
+environment.systemPackages = with pkgs; [
+    (ventoy.override {
+      defaultGuiType = "gtk3";
+      withGtk3 = true;
+    })
+];
+```
+
+For KDE:
+```
+environment.systemPackages = with pkgs; [
+    (ventoy.override {
+      defaultGuiType = "qt5";
+      withQt5 = true;
+    })
+]; 
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install ventoy or ventoy-full
+2. Realize there is no GUI application.
+3. Add the proper code for your DE in the steps above and switch your build.
+
+### Expected behavior
+The application should have a GUI for all users to enjoy by default.
+
+### Additional context
+Credit for this quick fix goes to @balataca 
+
+https://github.com/NixOS/nixpkgs/issues/332703#issuecomment-2436260056
+
+### Notify maintainers
+@AndersonTorres
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355407

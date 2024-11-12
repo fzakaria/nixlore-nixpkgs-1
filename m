@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] silx: init at 2.1.1, fabio: init at 24.4.0
-Date: Mon, 11 Nov 2024 15:16:09 +0000
-Message-ID: <340000.r2427099245@nixpkgs.nixlore.dev>
-In-Reply-To: <340000@nixpkgs.nixlore.dev>
-References: <340000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-device: make openssh settings a default
+Date: Tue, 12 Nov 2024 19:29:16 +0000
+Message-ID: <339786.r2430504714@nixpkgs.nixlore.dev>
+In-Reply-To: <339786@nixpkgs.nixlore.dev>
+References: <339786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340000#pullrequestreview-2427099245
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339786#pullrequestreview-2430504714
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

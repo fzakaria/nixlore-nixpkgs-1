@@ -1,17 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-option: fix build against nix 2.24
-Date: Wed, 13 Nov 2024 22:53:24 +0000
-Message-ID: <355745.r2434638292@nixpkgs.nixlore.dev>
-In-Reply-To: <355745@nixpkgs.nixlore.dev>
-References: <355745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slimevr: init at 0.13.2
+Date: Wed, 13 Nov 2024 22:53:47 +0000
+Message-ID: <355597.c2474988365@nixpkgs.nixlore.dev>
+In-Reply-To: <355597@nixpkgs.nixlore.dev>
+References: <355597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355745#pullrequestreview-2434638292
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355597#issuecomment-2474988365
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+An auto-update from the latest github release is missing.
+In https://github.com/NixOS/nixpkgs/pull/320999 it was: `passthru.updateScript = nix-update-script { };`

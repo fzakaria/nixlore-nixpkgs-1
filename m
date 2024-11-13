@@ -1,21 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trafficserver: 9.2.5 -> 9.2.6
-Date: Wed, 13 Nov 2024 22:52:18 +0000
-Message-ID: <355733.c2474986586@nixpkgs.nixlore.dev>
-In-Reply-To: <355733@nixpkgs.nixlore.dev>
-References: <355733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: fix build against nix 2.24
+Date: Wed, 13 Nov 2024 22:53:24 +0000
+Message-ID: <355745.r2434638292@nixpkgs.nixlore.dev>
+In-Reply-To: <355745@nixpkgs.nixlore.dev>
+References: <355745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733#issuecomment-2474986586
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355745#pullrequestreview-2434638292
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was working on this on too and the configure script for this release was broken on Darwin, leading to linker errors. Using `autoreconfHook` fixed it.
+Approved.
 
-Browsing past upstream issues, it appears that this has happened several times in the past. So maybe it's a good idea to always use `autoreconfHook`.
-
-https://github.com/apache/trafficserver/pull/8556#issuecomment-995319215
-
-This might eliminate the need to patch the configure script, but I haven't gotten around to confirming that yet.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

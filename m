@@ -1,17 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] picom: 12.4 -> 12.5; picom-pijulius: 8.2-unstable-2024-10-30 -> 8.2-unstable-2024-11-12
-Date: Wed, 13 Nov 2024 12:10:51 +0000
-Message-ID: <355617.r2432918277@nixpkgs.nixlore.dev>
-In-Reply-To: <355617@nixpkgs.nixlore.dev>
-References: <355617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages: deprecate 'format = "other/pyproject"'
+Date: Wed, 13 Nov 2024 12:19:39 +0000
+Message-ID: <355654.rc1840163584@nixpkgs.nixlore.dev>
+In-Reply-To: <355654.patch.a85486a681e0@nixpkgs.nixlore.dev>
+References: <355654@nixpkgs.nixlore.dev> <355654.patch.a85486a681e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355617#pullrequestreview-2432918277
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355654#discussion_r1840163584
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -154,6 +154,7 @@ in
+>  , ... } @ attrs:
+>  
+>  assert (pyproject != null) -> (format == null);
+> +assert lib.assertMsg (format != "other") "${namePrefix}${attrs.pname}: `format = \"other\"` is deprecated. Use `pyproject = false` instead.";
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Might be better to keep `lib.warn` for a release, and change to assert/throw in the next.

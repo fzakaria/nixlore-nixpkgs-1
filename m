@@ -1,29 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anyrun: mark darwin unsupported
-Date: Wed, 13 Nov 2024 01:51:42 +0000
-Message-ID: <355557.rc1839211732@nixpkgs.nixlore.dev>
-In-Reply-To: <355557.patch.e52b835f2535@nixpkgs.nixlore.dev>
-References: <355557@nixpkgs.nixlore.dev> <355557.patch.e52b835f2535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-i18n: fix build with newer versions of Clang
+Date: Wed, 13 Nov 2024 01:59:20 +0000
+Message-ID: <355565.r2431498875@nixpkgs.nixlore.dev>
+In-Reply-To: <355565@nixpkgs.nixlore.dev>
+References: <355565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355557#discussion_r1839211732
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355565#pullrequestreview-2431498875
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
-> @@ -73,5 +71,6 @@ rustPlatform.buildRustPackage rec {
->        NotAShelf
->      ];
->      mainProgram = "anyrun";
-> +    supportedSystems = lib.platforms.linux;
+Approved.
 
-```suggestion
-    platforms = lib.platforms.linux;
-```
-or leave platforms alone and set 
-
-```nix
-badPlatforms = lib.platforms.darwin;
-```
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

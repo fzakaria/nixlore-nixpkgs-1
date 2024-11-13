@@ -1,22 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "yunfachi" <yunfachi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anyrun: mark darwin unsupported
-Date: Wed, 13 Nov 2024 18:46:08 +0000
-Message-ID: <355557.rc1840995315@nixpkgs.nixlore.dev>
-In-Reply-To: <355557.rc1840491084@nixpkgs.nixlore.dev>
-References: <355557@nixpkgs.nixlore.dev> <355557.rc1840491084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/alist: init
+Date: Wed, 13 Nov 2024 18:47:15 +0000
+Message-ID: <355716.r2434071004@nixpkgs.nixlore.dev>
+In-Reply-To: <355716@nixpkgs.nixlore.dev>
+References: <355716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355557#discussion_r1840995315
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#pullrequestreview-2434071004
+X-GitHub-Login: yunfachi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
-> @@ -69,5 +69,6 @@ rustPlatform.buildRustPackage rec {
->        NotAShelf
->      ];
->      mainProgram = "anyrun";
-> +    badPlatforms = lib.platforms.darwin;
+Many descriptions do not end with a period, and some are not capitalized correctly. Please fix this.
 
-Done, with note.
+I believe `null` would be more appropriate for the logic that disables `http_port` and `https_port`. However, you might need to change these `null` values to `-1` specifically for the `genJqSecretsReplacementSnippet` context.
+
+Additionally, you need to add a new module in the [NixOS 24.11 release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md#new-modules-sec-release-2411-new-modules) in alphabetical order.

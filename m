@@ -1,30 +1,47 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/nextcloud: do not default to sqlite
-Date: Wed, 13 Nov 2024 07:26:16 +0000
-Message-ID: <355606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youki: add systemd build flag
+Date: Wed, 13 Nov 2024 07:28:55 +0000
+Message-ID: <355607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355606
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355607
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This PR adds the feature-flag `systemd` to the cargo build flags (as requested by #355531).
 
-The nextcloud NixOS module currently defaults to sqlite as the database implementation for Nextcloud. This is problematic however because upstream Nextcloud does not appear to treat sqlite as a production-ready DB backend, thereby giving it little to no support.
+## Things done
 
-https://docs.nextcloud.com/server/latest/admin_manual/installation/system_requirements.html only recommends SQLite for "testing and minimal-instances" and https://docs.nextcloud.com/server/latest/admin_manual/configuration_database/linux_database_configuration.html doesn't mention SQLite at all.
-
-I've already encountered a breaking issue pertaining to the database with a relatively basic instance when trying to import my contacts and apparently this is ["expected behaviour"](https://help.nextcloud.com/t/import-partially-failed-general-error-5-database-is-locked/188032).
-
-This issue is further exacerbated by the fact that [it hasn't been possible to convert databases for months](https://github.com/nextcloud/server/issues/45257) and there's no sign of that changing any time soon.
-
-If such a basic task is enough to break nextcloud's SQLite support, I wouldn't consider it to be usable to a degree where it could reasonably be the default DB implementation for the NixOS module, especially if there's no way to reasonably switch to something else.
-
-I can't really comment on which of mysql or postgres would be the better alternative but I'd gravitate toward postgres personally.
-
-cc @Ma27 @SuperSandro2000 @onny
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355606
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355607
+base-commit: 9f2d3e2c21a00fc69281ae4fc01574a3e97f8e35

@@ -1,65 +1,45 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] trafficserver: auto reconfigure broken configure script
-Date: Wed, 13 Nov 2024 18:56:36 +0000
-Message-ID: <355733.patch.f1c275c4ff7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] trafficserver: remove unneeded substitutes
+Date: Wed, 13 Nov 2024 18:56:37 +0000
+Message-ID: <355733.patch.c3f05c4a15be@nixpkgs.nixlore.dev>
 In-Reply-To: <355733@nixpkgs.nixlore.dev>
 References: <355733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733/commits/f1c275c4ff7f99b7327c178c7df0ed5625027318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733/commits/c3f05c4a15be9ec353b02381b20ac1a35ebee1c7
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build on macOS 11
-
-Upstream recommends always running autoreconf:
-https://github.com/apache/trafficserver/pull/8556#issuecomment-995319215
-
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/tr/trafficserver/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/tr/trafficserver/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/tr/trafficserver/package.nix b/pkgs/by-name/tr/trafficserver/package.nix
-index 76981da02a17..f5a0fda12af0 100644
+index f5a0fda12af0..56c0d3babbc2 100644
 --- a/pkgs/by-name/tr/trafficserver/package.nix
 +++ b/pkgs/by-name/tr/trafficserver/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchzip
-+, autoreconfHook
- , makeWrapper
- , nixosTests
- , pkg-config
-@@ -10,7 +11,6 @@
- , pcre
- , perlPackages
- , python3
--, catch2
- # recommended dependencies
- , withHwloc ? true
- , hwloc
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-   #
-   # [1]: https://github.com/apache/trafficserver/pull/5617
-   # [2]: https://github.com/apache/trafficserver/blob/3fd2c60/configure.ac#L742-L788
--  nativeBuildInputs = [ makeWrapper pkg-config file python3 ]
-+  nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config file python3 ]
-     ++ (with perlPackages; [ perl ExtUtilsMakeMaker ])
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ linuxHeaders ];
- 
-@@ -93,10 +93,8 @@ stdenv.mkDerivation rec {
-       src/traffic_via/test_traffic_via \
-       src/traffic_logstats/tests \
+@@ -95,11 +95,11 @@ stdenv.mkDerivation rec {
        tools/check-unused-dependencies
--
--    substituteInPlace configure --replace '/usr/bin/file' '${file}/bin/file'
    '' + lib.optionalString stdenv.hostPlatform.isLinux ''
--    substituteInPlace configure \
-+    substituteInPlace configure.ac \
-       --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
+     substituteInPlace configure.ac \
+-      --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
++      --replace-fail '/usr/include/linux' '${linuxHeaders}/include/linux'
    '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
      # 'xcrun leaks' probably requires non-free XCode
+     substituteInPlace iocore/net/test_certlookup.cc \
+-      --replace 'xcrun leaks' 'true'
++      --replace-fail 'xcrun leaks' 'true'
+   '';
+ 
+   configureFlags = [
+@@ -121,7 +121,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = ''
+-    substituteInPlace rc/trafficserver.service --replace "syslog.target" ""
+     install -Dm644 rc/trafficserver.service $out/lib/systemd/system/trafficserver.service
+ 
+     wrapProgram $out/bin/tspush \

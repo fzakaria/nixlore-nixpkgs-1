@@ -1,15 +1,27 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request:mergiraf
-Date: Wed, 13 Nov 2024 13:12:47 +0000
-Message-ID: <354822.c2473585547@nixpkgs.nixlore.dev>
-In-Reply-To: <354822@nixpkgs.nixlore.dev>
-References: <354822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbytesize: fix cross compilation
+Date: Wed, 13 Nov 2024 13:18:21 +0000
+Message-ID: <354886.rc1840256084@nixpkgs.nixlore.dev>
+In-Reply-To: <354886.rc1839748178@nixpkgs.nixlore.dev>
+References: <354886@nixpkgs.nixlore.dev> <354886.rc1839748178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354822#issuecomment-2473585547
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354886#discussion_r1840256084
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A version was already added upstream and I've updated it to version 0.3.0 meaning we can close this issue now. https://github.com/NixOS/nixpkgs/pull/354870
+> diff --git a/pkgs/by-name/li/libbytesize/package.nix b/pkgs/by-name/li/libbytesize/package.nix
+> @@ -33,17 +33,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      gtk-doc
+> +      libxslt
+> +      pkg-config
+> +      python3Packages.python
+> +    ]
+> +    ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+> +      python3Packages.pythonImportsCheckHook
+> +    ];
+
+yes! well, `nativeInstallCheckInputs`, good catch

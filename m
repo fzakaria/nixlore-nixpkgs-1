@@ -1,49 +1,124 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] picom: 12.4 -> 12.5; picom-pijulius: 8.2-unstable-2024-10-30 -> 8.2-unstable-2024-11-12
-Date: Wed, 13 Nov 2024 08:20:00 +0000
-Message-ID: <355617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] picom: nixfmt
+Date: Wed, 13 Nov 2024 08:20:01 +0000
+Message-ID: <355617.patch.0b4a7c770933@nixpkgs.nixlore.dev>
+In-Reply-To: <355617@nixpkgs.nixlore.dev>
+References: <355617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355617/commits/0b4a7c770933bafc718200a2d005aee2c82a8aa9
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/yshui/picom/releases/tag/v12.5
-
-Closes https://github.com/NixOS/nixpkgs/issues/355643
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/picom/package.nix | 84 +++++++++++++++++--------------
+ 1 file changed, 46 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355617
-base-commit: e0e61b8668974af37396c5060f33f1eb70c75ef5
+diff --git a/pkgs/by-name/pi/picom/package.nix b/pkgs/by-name/pi/picom/package.nix
+index ae649d49c456..8646eed571c1 100644
+--- a/pkgs/by-name/pi/picom/package.nix
++++ b/pkgs/by-name/pi/picom/package.nix
+@@ -1,34 +1,35 @@
+-{ asciidoctor
+-, dbus
+-, docbook_xml_dtd_45
+-, docbook_xsl
+-, fetchFromGitHub
+-, lib
+-, libconfig
+-, libdrm
+-, libev
+-, libGL
+-, libepoxy
+-, libX11
+-, libxcb
+-, libxdg_basedir
+-, libXext
+-, libxml2
+-, libxslt
+-, makeWrapper
+-, meson
+-, ninja
+-, pcre2
+-, pixman
+-, pkg-config
+-, stdenv
+-, uthash
+-, xcbutil
+-, xcbutilimage
+-, xcbutilrenderutil
+-, xorgproto
+-, xwininfo
+-, withDebug ? false
++{
++  asciidoctor,
++  dbus,
++  docbook_xml_dtd_45,
++  docbook_xsl,
++  fetchFromGitHub,
++  lib,
++  libconfig,
++  libdrm,
++  libev,
++  libGL,
++  libepoxy,
++  libX11,
++  libxcb,
++  libxdg_basedir,
++  libXext,
++  libxml2,
++  libxslt,
++  makeWrapper,
++  meson,
++  ninja,
++  pcre2,
++  pixman,
++  pkg-config,
++  stdenv,
++  uthash,
++  xcbutil,
++  xcbutilimage,
++  xcbutilrenderutil,
++  xorgproto,
++  xwininfo,
++  withDebug ? false,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -90,12 +91,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # In debug mode, also copy src directory to store. If you then run `gdb picom`
+   # in the bin directory of picom store path, gdb finds the source files.
+-  postInstall = ''
+-    wrapProgram $out/bin/picom-trans \
+-      --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
+-  '' + lib.optionalString withDebug ''
+-    cp -r ../src $out/
+-  '';
++  postInstall =
++    ''
++      wrapProgram $out/bin/picom-trans \
++        --prefix PATH : ${lib.makeBinPath [ xwininfo ]}
++    ''
++    + lib.optionalString withDebug ''
++      cp -r ../src $out/
++    '';
+ 
+   meta = with lib; {
+     description = "Fork of XCompMgr, a sample compositing manager for X servers";
+@@ -115,7 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = licenses.mit;
+     homepage = "https://github.com/yshui/picom";
+-    maintainers = with maintainers; [ ertes gepbird twey thiagokokada ];
++    maintainers = with maintainers; [
++      ertes
++      gepbird
++      twey
++      thiagokokada
++    ];
+     platforms = platforms.linux;
+     mainProgram = "picom";
+   };

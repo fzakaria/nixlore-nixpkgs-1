@@ -1,24 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
-Date: Wed, 13 Nov 2024 00:58:23 +0000
-Message-ID: <355366.c2472057543@nixpkgs.nixlore.dev>
-In-Reply-To: <355366@nixpkgs.nixlore.dev>
-References: <355366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
+Date: Wed, 13 Nov 2024 00:58:32 +0000
+Message-ID: <355506.rc1839107875@nixpkgs.nixlore.dev>
+In-Reply-To: <355506.patch.60cde9e4b9f2@nixpkgs.nixlore.dev>
+References: <355506@nixpkgs.nixlore.dev> <355506.patch.60cde9e4b9f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2472057543
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1839107875
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build error (aarch64-darwin):
-```sh
-       > Finished cargoCheckHook
-       > checkPhase completed in 1 minutes 45 seconds
-       > Running phase: glibPreInstallPhase
-       > Running phase: glibPreInstallPhase
-       > Running phase: installPhase
-       > Executing tauriInstallHook
-       > mv: cannot stat '/nix/store/4wxc38ls8z07gfrmiqq9zw81zplk740g-gitbutler-0.13.13/Applications/GitButler.app/Contents/MacOS/GitButler': No such file or directory
-```
+> diff --git a/pkgs/development/python-modules/ruamel-yaml-string/default.nix b/pkgs/development/python-modules/ruamel-yaml-string/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    inherit version;
+> +    pname = "ruamel.yaml.string";
+> +    hash = "sha256-enrtzAVdRcAE04t1b1hHTr77EGhR9M5WzlhBVwl4Q1A=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
+> +
+> +  doCheck = false;
+
+Why do you disable tests?

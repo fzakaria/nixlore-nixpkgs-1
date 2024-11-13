@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Tue, 12 Nov 2024 17:57:36 +0000
-Message-ID: <321607.merged.1731434256@nixpkgs.nixlore.dev>
-In-Reply-To: <321607@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pgraph-python: init at 0.6.2
+Date: Wed, 13 Nov 2024 12:11:37 +0000
+Message-ID: <321909.c2473436786@nixpkgs.nixlore.dev>
+In-Reply-To: <321909@nixpkgs.nixlore.dev>
+References: <321909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321909#issuecomment-2473436786
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d78511dc830b1105caff71eb675928bef277ba84.
+@ofborg build python312Packages.pgraph-python

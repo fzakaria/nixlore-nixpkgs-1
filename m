@@ -1,51 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.1.31 -> 1.1.34
-Date: Wed, 13 Nov 2024 02:41:08 +0000
-Message-ID: <355309.c2472246311@nixpkgs.nixlore.dev>
-In-Reply-To: <355309@nixpkgs.nixlore.dev>
-References: <355309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsm: 0.20.1 -> 0.20.4
+Date: Wed, 13 Nov 2024 02:41:12 +0000
+Message-ID: <355428.merged.1731465672@nixpkgs.nixlore.dev>
+In-Reply-To: <355428@nixpkgs.nixlore.dev>
+References: <355428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355309#issuecomment-2472246311
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355428
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355309`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bun
-- helix-gpt
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bun
-- helix-gpt
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- bun <https://gist.github.com/natsukium/1e4f17705854ea50f27a09aaae79907e>
-- helix-gpt
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- bun
-- helix-gpt
+Merged into master as ba3b5f1759fcf90324b99bf29b758cb907fcad19.

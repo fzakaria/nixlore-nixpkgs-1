@@ -1,86 +1,84 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] python312Packages.rospkg: init at 1.5.1
-Date: Wed, 13 Nov 2024 09:08:58 +0000
-Message-ID: <355629.patch.b82f764692d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] python312Packages.rosdistro: init at 1.0.1
+Date: Wed, 13 Nov 2024 09:08:59 +0000
+Message-ID: <355629.patch.5a44f5358fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <355629@nixpkgs.nixlore.dev>
 References: <355629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/b82f764692d48f31260da2bc09d67ae7f8725a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/5a44f5358fd3616ee5b8b7e3da6747c53f5e5186
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rospkg/default.nix         | 62 +++++++++++++++++++
- .../python-modules/rospkg/setup-hook.sh       |  1 +
+ .../python-modules/rosdistro/default.nix      | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/rospkg/default.nix
- create mode 100644 pkgs/development/python-modules/rospkg/setup-hook.sh
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rosdistro/default.nix
 
-diff --git a/pkgs/development/python-modules/rospkg/default.nix b/pkgs/development/python-modules/rospkg/default.nix
+diff --git a/pkgs/development/python-modules/rosdistro/default.nix b/pkgs/development/python-modules/rosdistro/default.nix
 new file mode 100644
-index 000000000000..cc446dfff347
+index 000000000000..f84c39b970b1
 --- /dev/null
-+++ b/pkgs/development/python-modules/rospkg/default.nix
++++ b/pkgs/development/python-modules/rosdistro/default.nix
 @@ -0,0 +1,62 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  rospkg,
-+  catkin-pkg,
++  rosdistro,
 +  pyyaml,
-+  distro,
++  setuptools,
++  catkin-pkg,
++  rospkg,
 +  pytestCheckHook,
 +  nix-update-script,
 +  testers,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rospkg";
-+  version = "1.5.1";
++  pname = "rosdistro";
++  version = "1.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "ros-infrastructure";
-+    repo = "rospkg";
++    repo = "rosdistro";
 +    tag = version;
-+    hash = "sha256-b++/sa3rRaSqyMRQeju+cr6ENJZ0m0HbCA7Ep05Kcc4=";
++    hash = "sha256-ETsQzWsoGrThxNI/L3pWEzkhmrh+jpy/KIkojPMTkLw=";
 +  };
 +
++  build-system = [ setuptools ];
++
 +  dependencies = [
-+    catkin-pkg
 +    pyyaml
-+    distro
++    catkin-pkg
++    rospkg
 +  ];
 +
-+  checkInputs = [ pytestCheckHook ];
-+  disabledTests = [
-+    # Requires distutils
-+    "test_rospkg_os_detect"
++  checkInputs = [
++    pytestCheckHook
 +  ];
 +
-+  setupHook = ./setup-hook.sh;
++  doCheck = false; # Disabled until I can get distutils to be found in checkPhase
 +
 +  passthru = {
 +    updateScript = nix-update-script { };
 +    tests.helpTest = testers.runCommand {
-+      name = "rospkg";
++      name = "rosdistro";
 +      script = ''
-+        rospkg --help
++        rosdistro_build_cache --help
 +        touch $out
 +      '';
-+      nativeBuildInputs = [ rospkg ];
++      nativeBuildInputs = [ rosdistro ];
 +    };
 +  };
 +
 +  meta = {
-+    description = "Library for retrieving information about ROS packages and stacks";
-+    homepage = "https://wiki.ros.org/rospkg";
-+    mainProgram = "rosversion";
++    description = "A tool to work with rosdistro files";
++    homepage = "https://wiki.ros.org/rosdistro";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [
 +      pandapip1
@@ -88,23 +86,16 @@ index 000000000000..cc446dfff347
 +    ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/rospkg/setup-hook.sh b/pkgs/development/python-modules/rospkg/setup-hook.sh
-new file mode 100644
-index 000000000000..cb4a79899a71
---- /dev/null
-+++ b/pkgs/development/python-modules/rospkg/setup-hook.sh
-@@ -0,0 +1 @@
-+export ROS_OS_OVERRIDE=nixos
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9430ec06372..6e6d7278d124 100644
+index 6e6d7278d124..7f28b08d09b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -14304,6 +14304,8 @@ self: super: with self; {
  
    ropper = callPackage ../development/python-modules/ropper { };
  
-+  rospkg = callPackage ../development/python-modules/rospkg { };
++  rosdistro = callPackage ../development/python-modules/rosdistro { };
 +
-   rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };
+   rospkg = callPackage ../development/python-modules/rospkg { };
  
-   rouge-score = callPackage ../development/python-modules/rouge-score { };
+   rotary-embedding-torch = callPackage ../development/python-modules/rotary-embedding-torch { };

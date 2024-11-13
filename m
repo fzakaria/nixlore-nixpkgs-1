@@ -1,17 +1,26 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
-Date: Wed, 13 Nov 2024 17:20:12 +0000
-Message-ID: <355545.r2433945135@nixpkgs.nixlore.dev>
-In-Reply-To: <355545@nixpkgs.nixlore.dev>
-References: <355545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] termscp: 1.15.0 -> 1.16.1
+Date: Wed, 13 Nov 2024 17:27:51 +0000
+Message-ID: <355461.c2474282659@nixpkgs.nixlore.dev>
+In-Reply-To: <355461@nixpkgs.nixlore.dev>
+References: <355461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545#pullrequestreview-2433945135
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355461#issuecomment-2474282659
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355461`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termscp

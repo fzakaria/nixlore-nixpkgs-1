@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages: don't depend on setup hooks' bash eval (part with fewer rebuilds)
-Date: Wed, 13 Nov 2024 12:11:44 +0000
-Message-ID: <354811.merged.1731499904@nixpkgs.nixlore.dev>
-In-Reply-To: <354811@nixpkgs.nixlore.dev>
-References: <354811@nixpkgs.nixlore.dev>
+Subject: Re: Package request:mergiraf
+Date: Wed, 13 Nov 2024 13:12:47 +0000
+Message-ID: <354822.c2473585547@nixpkgs.nixlore.dev>
+In-Reply-To: <354822@nixpkgs.nixlore.dev>
+References: <354822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354811
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354822#issuecomment-2473585547
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70bad31fbc9b212281c2b5b03a8603291a91e545.
+A version was already added upstream and I've updated it to version 0.3.0 meaning we can close this issue now. https://github.com/NixOS/nixpkgs/pull/354870

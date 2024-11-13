@@ -1,17 +1,48 @@
-From: "emhamm" <emhamm@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd leaks file descriptors
-Date: Wed, 13 Nov 2024 14:11:25 +0000
-Message-ID: <355205.c2473730886@nixpkgs.nixlore.dev>
-In-Reply-To: <355205@nixpkgs.nixlore.dev>
-References: <355205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
+Date: Wed, 13 Nov 2024 14:14:18 +0000
+Message-ID: <355545.c2473741555@nixpkgs.nixlore.dev>
+In-Reply-To: <355545@nixpkgs.nixlore.dev>
+References: <355545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355205#issuecomment-2473730886
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545#issuecomment-2473741555
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why this is NixOS-specific. Can you elaborate? It sounds like an upstream bug that should be backported?
+## `nixpkgs-review` result
 
-I have tested it with fedora 41 - systemd 256.7, kernel 6.11.7 - this distribution does not suffer from this bug. The package they build does not contain any patches targeting bpf as far as I can tell https://src.fedoraproject.org/rpms/systemd/tree/f41
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355545 --extra-nixpkgs-config '{ allowInsecurePredicate = pkg: true; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- cinny-desktop
+
+  :white_check_mark: 1 package built:
+
+- cinny (cinny-unwrapped)
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- cinny (cinny-unwrapped)
+- cinny-desktop
+
+logs: https://gist.github.com/Scrumplex/be27c52a030d081a27b8dabd4e877a3d

@@ -1,22 +1,28 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] picom: 12.4 -> 12.5; picom-pijulius: 8.2-unstable-2024-10-30 -> 8.2-unstable-2024-11-12
-Date: Wed, 13 Nov 2024 12:39:34 +0000
-Message-ID: <355617.c2473505741@nixpkgs.nixlore.dev>
-In-Reply-To: <355617@nixpkgs.nixlore.dev>
-References: <355617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages: deprecate 'format = "other/pyproject"'
+Date: Wed, 13 Nov 2024 12:41:59 +0000
+Message-ID: <355654.rc1840202172@nixpkgs.nixlore.dev>
+In-Reply-To: <355654.rc1840163584@nixpkgs.nixlore.dev>
+References: <355654@nixpkgs.nixlore.dev> <355654.rc1840163584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355617#issuecomment-2473505741
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355654#discussion_r1840202172
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -154,6 +154,7 @@ in
+>  , ... } @ attrs:
+>  
+>  assert (pyproject != null) -> (format == null);
+> +assert lib.assertMsg (format != "other") "${namePrefix}${attrs.pname}: `format = \"other\"` is deprecated. Use `pyproject = false` instead.";
 
-## `nixpkgs-review` result
+> Since these changes are just replacements, and the release included is 25.05 in 6 months, I think we could throw an error.
 
-:white_check_mark: 2 packages built:
+That will still be a show stopper for people using unstable channel. Such changes are not completely unacceptable, but we generally don't do this.
 
-- picom
-- picom-pijulius
+> We easily miss warnings, and I'm exhausted of pointing them out in reviews.
+
+Ofborg will turn it into an error so such new patterns won't be accepted into Nixpkgs.

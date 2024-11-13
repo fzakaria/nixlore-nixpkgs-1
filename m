@@ -1,27 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
-Date: Wed, 13 Nov 2024 23:15:28 +0000
-Message-ID: <355669.rc1841308989@nixpkgs.nixlore.dev>
-In-Reply-To: <355669.patch.31eae88e3634@nixpkgs.nixlore.dev>
-References: <355669@nixpkgs.nixlore.dev> <355669.patch.31eae88e3634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: mark broken
+Date: Wed, 13 Nov 2024 23:16:07 +0000
+Message-ID: <355713.c2475017443@nixpkgs.nixlore.dev>
+In-Reply-To: <355713@nixpkgs.nixlore.dev>
+References: <355713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1841308989
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355713#issuecomment-2475017443
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +  wayland,
-> +  # misc. rt dep:
-> +  pulseaudio,
-> +
-> +  # msc. de-vendored deps
-> +  boost,
-> +  discord-rpc,
-> +  rapidjson, # required transitive: discord-rpc dependency
+@paparodeo I agree the sensible thing to do is to `mark broken`. But unfortunately, many people at nixpkgs force contributors to fix packages which they don't understand or have context of. I think, reporting a false positive build dependency as broken should have a low barrier, and contributors should not be forced into fixing things that do not concern them. And this should not be frowned upon.
 
-Is this not propagated automatically? That's annoying.
+I actually wanted to remove all these unmaintained packages. Either someone steps up to maintain, or these packages should be made inactive (since they are broken).

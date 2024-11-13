@@ -1,27 +1,37 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.duckduckgo-search: 6.3.2 -> 6.3.4; python312Packages.primp: 0.6.4 -> 0.6.5
-Date: Wed, 13 Nov 2024 09:59:54 +0000
-Message-ID: <355393.rc1839883397@nixpkgs.nixlore.dev>
-In-Reply-To: <355393.rc1838783179@nixpkgs.nixlore.dev>
-References: <355393@nixpkgs.nixlore.dev> <355393.rc1838783179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oils-for-unix: 0.23.0 -> 0.24.0
+Date: Wed, 13 Nov 2024 10:02:41 +0000
+Message-ID: <355218.r2432520564@nixpkgs.nixlore.dev>
+In-Reply-To: <355218@nixpkgs.nixlore.dev>
+References: <355218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355393#discussion_r1839883397
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355218#pullrequestreview-2432520564
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-> @@ -13,24 +13,24 @@
-> [...]
->    disabled = pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
->      owner = "deedy5";
->      repo = "duckduckgo_search";
-> -    rev = "refs/tags/v${version}";
-> -    hash = "sha256-5AuPAv78ePrnCr5L4CfIu/fq7Ha19zC78zg8JLu3U2A=";
-> +    rev = "v${version}";
+Approved.
 
-Ooh ok I did not know :) I will change it as soon as possible
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355218`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oils-for-unix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- oils-for-unix
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

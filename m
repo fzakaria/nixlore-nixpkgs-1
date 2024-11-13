@@ -1,60 +1,47 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.9.16 -> 1.9.16p2
-Date: Wed, 13 Nov 2024 13:49:20 +0000
-Message-ID: <355672.patch.e98441f15fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <355672@nixpkgs.nixlore.dev>
-References: <355672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipxe: 1.21.1-unstable-2024-09-27 -> 1.21.1-unstable-2024-10-29
+Date: Wed, 13 Nov 2024 13:49:21 +0000
+Message-ID: <355673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355672/commits/e98441f15fdb883b4d36765a7399c19e826bcc27
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355673
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/sudo/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+R-RyanTM forgot to update this package as it is throttled. The last attempt was in early October.
 
-diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
-index 1fecbceb98cb..dfa6b854727a 100644
---- a/pkgs/by-name/su/sudo/package.nix
-+++ b/pkgs/by-name/su/sudo/package.nix
-@@ -1,6 +1,5 @@
- { lib
- , stdenv
--, fetchpatch
- , fetchurl
- , buildPackages
- , coreutils
-@@ -17,13 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "sudo";
-   # be sure to check if nixos/modules/security/sudo.nix needs updating when bumping
-   # e.g. links to man pages, value constraints etc.
--  version = "1.9.16";
-+  version = "1.9.16p2";
- 
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/sudo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-wNhNeX8GtzL8Vz0LeYroMSjCvDMFIFfwW1YOxry/oD0=";
-+    hash = "sha256-l2qlbT47KnVZMweGQoit23SMnBNuJdlanMaZqvp3I5w=";
-   };
- 
-   prePatch = ''
-@@ -31,14 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace src/Makefile.in --replace 04755 0755
-   '';
- 
--  patches = [
--    # Fix for https://github.com/NixOS/nixpkgs/issues/354544
--    (fetchpatch {
--      url = "https://www.sudo.ws/repos/sudo/raw-rev/71e3f5a288e1ac21151b1b9577f0fe3745671cf7";
--      hash = "sha256-L4AF1ee+qW9QKLrUzL5+hC5EznNC9k7sNeVGNBAJ6S4=";
--    })
--  ];
--
-   configureFlags = [
-     "--with-env-editor"
-     "--with-editor=/run/current-system/sw/bin/nano"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 355673"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355673
+base-commit: fe0ab2747612f6df8091438bb3bac0fcee942853

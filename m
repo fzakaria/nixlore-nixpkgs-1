@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergiraf: init at 0.2.0
-Date: Wed, 13 Nov 2024 09:52:48 +0000
-Message-ID: <354870.merged.1731491568@nixpkgs.nixlore.dev>
-In-Reply-To: <354870@nixpkgs.nixlore.dev>
-References: <354870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intentrace: init at 0.2.4
+Date: Wed, 13 Nov 2024 09:59:10 +0000
+Message-ID: <354843.r2432510305@nixpkgs.nixlore.dev>
+In-Reply-To: <354843@nixpkgs.nixlore.dev>
+References: <354843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354870
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354843#pullrequestreview-2432510305
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6733601f454b3e7ad93ba99654ebf7fdb58cfe6c.
+Approved.
+
+Only other thing would be to update to `0.2.5` but I'm fine either way
+LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

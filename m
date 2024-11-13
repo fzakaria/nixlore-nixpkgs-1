@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.psutil: use placeholder "out" instead of $out
-Date: Wed, 13 Nov 2024 18:48:01 +0000
-Message-ID: <354785.rc1840997646@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 19:46:12 +0000
+Message-ID: <354785.rc1841068986@nixpkgs.nixlore.dev>
 In-Reply-To: <354785.rc1838765541@nixpkgs.nixlore.dev>
 References: <354785@nixpkgs.nixlore.dev> <354785.rc1838765541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354785#discussion_r1840997646
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354785#discussion_r1841068986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  preCheck = ''
 > +    appendToVar pytestFlagsArray "$out/${python.sitePackages}/psutil/tests/test_system.py"
 
-Sure thing, thx!
+The commit message should be reworded.

@@ -1,15 +1,51 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Node.js can become unkillable even with `kill -9` on Linux 6.1.113 or 6.6.57
-Date: Wed, 13 Nov 2024 19:17:16 +0000
-Message-ID: <355567.closed.1731525436@nixpkgs.nixlore.dev>
-In-Reply-To: <355567@nixpkgs.nixlore.dev>
-References: <355567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord: various updates
+Date: Wed, 13 Nov 2024 19:19:00 +0000
+Message-ID: <355721.c2474519051@nixpkgs.nixlore.dev>
+In-Reply-To: <355721@nixpkgs.nixlore.dev>
+References: <355721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355567
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355721#issuecomment-2474519051
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355721`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb

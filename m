@@ -1,39 +1,55 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] afsctool: 1.7.0 -> 1.7.3
-Date: Wed, 13 Nov 2024 06:05:20 +0000
-Message-ID: <355590.patch.d4fb1d3a52ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] afsctool: use new Darwin SDK pattern
+Date: Wed, 13 Nov 2024 06:05:21 +0000
+Message-ID: <355590.patch.85036e32ff17@nixpkgs.nixlore.dev>
 In-Reply-To: <355590@nixpkgs.nixlore.dev>
 References: <355590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355590/commits/d4fb1d3a52aef8240a170a5bbb6ab75a472a0195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355590/commits/85036e32ff17b41099f7fbbe4d5a39c082032468
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/afsctool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/afsctool/default.nix | 3 +--
+ pkgs/top-level/all-packages.nix             | 4 +---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/afsctool/default.nix b/pkgs/tools/filesystems/afsctool/default.nix
-index 303ec05bf834..92fe70c5a523 100644
+index 92fe70c5a523..f0d8f0ba7af0 100644
 --- a/pkgs/tools/filesystems/afsctool/default.nix
 +++ b/pkgs/tools/filesystems/afsctool/default.nix
-@@ -11,13 +11,13 @@
+@@ -6,7 +6,6 @@
+ , git
+ , zlib
+ , sparsehash
+-, CoreServices
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "afsctool";
--  version = "1.7.0";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "RJVB";
-     repo = pname;
--    rev = version;
--    hash = "sha256-rqca7gpH46hk4MEPMHqYnteYJnGpLS/gu4XP7xWqDzo=";
-+    rev = "v${version}";
-+    hash = "sha256-cZ0P9cygj+5GgkDRpQk7P9z8zh087fpVfrYXMRRVUAI=";
+@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ pkg-config cmake git ];
+-  buildInputs = [ zlib sparsehash CoreServices ];
++  buildInputs = [ zlib sparsehash ];
+ 
+   meta = with lib; {
+     description = "Utility that allows end-users to leverage HFS+/APFS compression";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f3e57b21703..13924a2a7e55 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -946,9 +946,7 @@ with pkgs;
+ 
+   libdislocator = callPackage ../tools/security/aflplusplus/libdislocator.nix { };
+ 
+-  afsctool = callPackage ../tools/filesystems/afsctool {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
++  afsctool = callPackage ../tools/filesystems/afsctool { };
+ 
+   aioblescan = with python3Packages; toPythonApplication aioblescan;
+ 

@@ -1,17 +1,20 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readsb: init at 3.14.1641
-Date: Sun, 10 Nov 2024 10:16:15 +0000
-Message-ID: <314706.r2425711749@nixpkgs.nixlore.dev>
-In-Reply-To: <314706@nixpkgs.nixlore.dev>
-References: <314706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msgraph-cli: init a 1.9.0
+Date: Wed, 13 Nov 2024 20:07:04 +0000
+Message-ID: <314619.rc1841093771@nixpkgs.nixlore.dev>
+In-Reply-To: <314619.patch.ae1d8fc4da79@nixpkgs.nixlore.dev>
+References: <314619@nixpkgs.nixlore.dev> <314619.patch.ae1d8fc4da79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314706#pullrequestreview-2425711749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314619#discussion_r1841093771
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ms/msgraph-cli/package.nix b/pkgs/by-name/ms/msgraph-cli/package.nix
+> @@ -0,0 +1,38 @@
+> +{ lib
+> +, buildDotnetModule
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Please format with the new formatter.

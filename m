@@ -1,8 +1,8 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `angryipscanner`: not actually broken?
-Date: Wed, 13 Nov 2024 13:28:23 +0000
-Message-ID: <355412.closed.1731504503@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 13:28:24 +0000
+Message-ID: <355412.closed.1731504504@nixpkgs.nixlore.dev>
 In-Reply-To: <355412@nixpkgs.nixlore.dev>
 References: <355412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

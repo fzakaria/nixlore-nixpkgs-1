@@ -1,17 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: fix x86 darwin
-Date: Wed, 13 Nov 2024 15:15:39 +0000
-Message-ID: <355552.c2473911682@nixpkgs.nixlore.dev>
-In-Reply-To: <355552@nixpkgs.nixlore.dev>
-References: <355552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: refactor k3s multi node test
+Date: Wed, 13 Nov 2024 15:16:40 +0000
+Message-ID: <355230.c2473914746@nixpkgs.nixlore.dev>
+In-Reply-To: <355230@nixpkgs.nixlore.dev>
+References: <355230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355552#issuecomment-2473911682
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355230#issuecomment-2473914746
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> worried about maintainability if something within the SDK decides to be a hiccup for some reason - but i am fine with it.
+I could reproduce error I got when bumping K3s to `1.31.2+k3s1` when running the test in RPi4 in this PR.
+Meaning:
+1) problem is unrelated to `1.31.2+k3s1` bump
+2) problem is unrelated to this PR (since it showed up in K3s bump PR)
+3) this PR doesn't solve `etcd` error for RPi4, it's something else.
 
-Min SDK version will be increased in next release so most derivations that have to declare it can pull it out at that point. Right now x86 is set to apple-sdk_10_13 (I believe) so this just bumps it to match the current aarch64 default.
+I should open an issue for it.
+
+Ran test at `master` but etcd error didn't show up. Weird. I was not expecting that.
+Now I'm confused about what is going on.

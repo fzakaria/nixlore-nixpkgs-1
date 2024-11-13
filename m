@@ -1,50 +1,55 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/50] convco: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:38 +0000
-Message-ID: <355564.patch.88bd0ddb3665@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/50] cook-cli: format rfc style
+Date: Wed, 13 Nov 2024 01:03:39 +0000
+Message-ID: <355564.patch.2da99f5c87f5@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/88bd0ddb36655ae23516641a3010c80809ec5662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/2da99f5c87f54d5656943362ba557c84b594ee89
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/convco/package.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ pkgs/by-name/co/cook-cli/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/co/convco/package.nix b/pkgs/by-name/co/convco/package.nix
-index 8e76730abb15..d23dec0837da 100644
---- a/pkgs/by-name/co/convco/package.nix
-+++ b/pkgs/by-name/co/convco/package.nix
-@@ -1,13 +1,10 @@
- {
--  stdenv,
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-   cmake,
--  libiconv,
-   openssl,
-   pkg-config,
--  darwin,
+diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
+index 846d3fb52777..5990e30bfe5a 100644
+--- a/pkgs/by-name/co/cook-cli/package.nix
++++ b/pkgs/by-name/co/cook-cli/package.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, buildNpmPackage
+-, rustPlatform
+-, pkg-config
+-, openssl
+-, darwin
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildNpmPackage,
++  rustPlatform,
++  pkg-config,
++  openssl,
++  darwin,
  }:
- 
  rustPlatform.buildRustPackage rec {
-@@ -28,12 +25,7 @@ rustPlatform.buildRustPackage rec {
-     pkg-config
-   ];
+   pname = "cook-cli";
+@@ -20,7 +21,10 @@ rustPlatform.buildRustPackage rec {
  
--  buildInputs =
--    [ openssl ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libiconv
--      darwin.apple_sdk.frameworks.Security
--    ];
-+  buildInputs = [ openssl ];
+   cargoHash = "sha256-6lnURuE1cgNAniHl5ozXo1W3cLYYje7er+ZhvZDKdVg=";
  
-   checkFlags = [
-     # disable test requiring networking
+-  nativeBuildInputs = [ pkg-config openssl ];
++  nativeBuildInputs = [
++    pkg-config
++    openssl
++  ];
+ 
+   buildInputs = [
+     openssl

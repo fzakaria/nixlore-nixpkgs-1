@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] printrun: 2.1.0 -> 2.2.0
-Date: Mon, 11 Nov 2024 13:18:52 +0000
-Message-ID: <350632.merged.1731331132@nixpkgs.nixlore.dev>
-In-Reply-To: <350632@nixpkgs.nixlore.dev>
-References: <350632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gtklock: 3.0.0 -> 4.0.0 and plugins
+Date: Wed, 13 Nov 2024 12:34:52 +0000
+Message-ID: <350671.rc1840191051@nixpkgs.nixlore.dev>
+In-Reply-To: <350671.rc1822704135@nixpkgs.nixlore.dev>
+References: <350671@nixpkgs.nixlore.dev> <350671.rc1822704135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350632
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350671#discussion_r1840191051
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cab7b5c2e9ba5cc0812a9e4c560ff38fadc4101.
+> diff --git a/pkgs/by-name/gt/gtklock/package.nix b/pkgs/by-name/gt/gtklock/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +  pam,
+> +  gtk-session-lock,
+> +  runCommand,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gtklock";
+> +  # Must run nixpkgs-review between version changes
+
+Oh I forgot `nixpkgs-review` actually doesn't run `passthru.tests`

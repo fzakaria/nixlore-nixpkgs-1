@@ -1,45 +1,27 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdnf: fixup support for rpm >= 4.19
-Date: Wed, 13 Nov 2024 20:36:01 +0000
-Message-ID: <355750.patch.ba0feae0144c@nixpkgs.nixlore.dev>
-In-Reply-To: <355750@nixpkgs.nixlore.dev>
-References: <355750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lima`: 0.22.1 -> 1.0.1 (also fixes `vz`)
+Date: Wed, 13 Nov 2024 20:39:53 +0000
+Message-ID: <355729.rc1841131218@nixpkgs.nixlore.dev>
+In-Reply-To: <355729.rc1841005693@nixpkgs.nixlore.dev>
+References: <355729@nixpkgs.nixlore.dev> <355729.rc1841005693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355750/commits/ba0feae0144c1e8ef04cfcb7249caf164d983803
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355729#discussion_r1841131218
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdnf/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -7,29 +7,34 @@
+> [...]
+> -  vendorHash = "sha256-P0Qnfu/cqLveAwz9jf/wTXxkoh0jvazlE5C/PcUrWsA=";
+> +  passthru.updateScript = nix-update-script { };
+>  
+> -  nativeBuildInputs = [ makeWrapper installShellFiles ]
+> +  vendorHash = "sha256-nNSBwvhKSWs6to37+RLziYQqVOYfvjYib3fRRALACho=";
+> +
+> +  nativeBuildInputs = [ makeWrapper installShellFiles patchelf ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcrun sigtool ];
 
-diff --git a/pkgs/by-name/td/tdnf/package.nix b/pkgs/by-name/td/tdnf/package.nix
-index 745f6af0eeee..315b53a8fe2f 100644
---- a/pkgs/by-name/td/tdnf/package.nix
-+++ b/pkgs/by-name/td/tdnf/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch2
- , cmake
- , curl
- , gpgme
-@@ -23,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-p9g+b7Fqq8V6QSaikEQMMHWqBf4UtRA9a/VtH+s5JUM=";
-   };
- 
-+  patches = [
-+    # Support for rpm >= 4.19
-+    (fetchpatch2 {
-+      url = "https://patch-diff.githubusercontent.com/raw/vmware/tdnf/pull/410.patch";
-+      hash = "sha256-p/ix5O1J/lj2fw7qJokT+wPN4ROoulnVqByfxgFvuEo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Not sure at this point. I saw it complaining about it missing in a build, but at least with the latest SDK, I don't see it anymore. I will remove it.

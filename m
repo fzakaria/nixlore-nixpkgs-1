@@ -1,65 +1,101 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] python312Packages.osrf-pycommon: init at 2.1.4
-Date: Wed, 13 Nov 2024 09:09:02 +0000
-Message-ID: <355629.patch.124e71946436@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] python312Packages.catkin-tools: init at 0.9.4
+Date: Wed, 13 Nov 2024 09:09:03 +0000
+Message-ID: <355629.patch.dd5d1a9cbce7@nixpkgs.nixlore.dev>
 In-Reply-To: <355629@nixpkgs.nixlore.dev>
 References: <355629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/124e719464369b9cf73ef1ebe9d1d5de4b52e9e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/dd5d1a9cbce70077f8d6e3fb3509816dc5237008
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/osrf-pycommon/default.nix  | 43 +++++++++++++++++++
+ .../python-modules/catkin-tools/default.nix   | 79 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/osrf-pycommon/default.nix
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/catkin-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/osrf-pycommon/default.nix b/pkgs/development/python-modules/osrf-pycommon/default.nix
+diff --git a/pkgs/development/python-modules/catkin-tools/default.nix b/pkgs/development/python-modules/catkin-tools/default.nix
 new file mode 100644
-index 000000000000..779a9d828f58
+index 000000000000..3e4a5039f6f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/osrf-pycommon/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/catkin-tools/default.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  catkin-tools,
 +  setuptools,
-+  flake8,
++  osrf-pycommon,
++  pyyaml,
++  catkin-pkg,
++  mock,
 +  pytestCheckHook,
 +  nix-update-script,
++  testers,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "osrf-pycommon";
-+  version = "2.1.4";
++  pname = "catkin-tools";
++  version = "0.9.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "osrf";
-+    repo = "osrf_pycommon";
++    owner = "catkin";
++    repo = "catkin_tools";
 +    tag = version;
-+    hash = "sha256-NOedHm5ERwZHA16qfvoG5bfh+g1n6CXms9JbLvqRejg=";
++    hash = "sha256-8OQbN58zaCbxg/TEGJGwbBsfmSfpN+jjT7zf1eG2Dnc=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    flake8
++  dependencies = [
++    osrf-pycommon
++    pyyaml
++    catkin-pkg
 +  ];
 +
-+  pythonImportsCheck = [ "osrf_pycommon" ];
++  checkInputs = [
++    pytestCheckHook
++    mock
++  ];
 +
-+  passthru.updateScript = nix-update-script { };
++  pythonImportsCheck = [ "catkin_tools" ];
++
++  disabledTestPaths = [
++    # Has duplicate basenames which causes issues
++    "tests/system"
++    # Can't find flake8 even when installed. Also not necessary to test functionality.
++    "tests/test_code_format.py"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      versionTest = testers.testVersion {
++        package = catkin-tools;
++        command = "HOME=$(mktemp -d) catkin --version";
++        version = version;
++      };
++      helpTest = testers.runCommand {
++        name = "catkin-tools";
++        script = ''
++          HOME=$(mktemp -d) catkin --help
++          touch $out
++        '';
++        nativeBuildInputs = [ catkin-tools ];
++      };
++    };
++  };
 +
 +  meta = {
-+    description = "Commonly needed Python modules, used by Python software developed at OSRF";
-+    homepage = "https://github.com/osrf/osrf_pycommon";
++    description = "Command line tools for working with catkin";
++    homepage = "https://catkin-tools.readthedocs.io/";
++    mainProgram = "catkin";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      pandapip1
@@ -68,15 +104,15 @@ index 000000000000..779a9d828f58
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 079fd6114222..495b15272e94 100644
+index 495b15272e94..3934894cf319 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9923,6 +9923,8 @@ self: super: with self; {
+@@ -2117,6 +2117,8 @@ self: super: with self; {
  
-   osqp = callPackage ../development/python-modules/osqp { };
+   catkin-pkg = callPackage ../development/python-modules/catkin-pkg { };
  
-+  osrf-pycommon = callPackage ../development/python-modules/osrf-pycommon { };
++  catkin-tools = callPackage ../development/python-modules/catkin-tools { };
 +
-   oss2 = callPackage ../development/python-modules/oss2 { };
+   catppuccin = callPackage ../development/python-modules/catppuccin { };
  
-   ossfs = callPackage ../development/python-modules/ossfs { };
+   cattrs = callPackage ../development/python-modules/cattrs { };

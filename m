@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: init at 0.20.13
-Date: Wed, 13 Nov 2024 10:45:55 +0000
-Message-ID: <352354.r2432632846@nixpkgs.nixlore.dev>
-In-Reply-To: <352354@nixpkgs.nixlore.dev>
-References: <352354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: 1.18.0 -> 1.18.1, vault-bin: 1.18.0 -> 1.18.1
+Date: Wed, 13 Nov 2024 11:26:32 +0000
+Message-ID: <352529.c2473297792@nixpkgs.nixlore.dev>
+In-Reply-To: <352529@nixpkgs.nixlore.dev>
+References: <352529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352354#pullrequestreview-2432632846
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352529#issuecomment-2473297792
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352529`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vault
+- vault-bin

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 1.85.0 -> 1.85.2
-Date: Wed, 13 Nov 2024 13:09:17 +0000
-Message-ID: <355527.merged.1731503357@nixpkgs.nixlore.dev>
-In-Reply-To: <355527@nixpkgs.nixlore.dev>
-References: <355527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
+Date: Wed, 13 Nov 2024 13:09:34 +0000
+Message-ID: <355416.c2473576631@nixpkgs.nixlore.dev>
+In-Reply-To: <355416@nixpkgs.nixlore.dev>
+References: <355416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355527
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#issuecomment-2473576631
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1464da63228b59ea1677f2e27f7cf635931eb5c9.
+The 2nd option in this comment has the code for XDG autostart condition https://github.com/NixOS/nixpkgs/issues/347651#issuecomment-2465911345.

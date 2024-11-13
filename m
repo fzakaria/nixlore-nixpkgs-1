@@ -1,15 +1,15 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "kaleocheng" <kaleocheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.spotifyd` generates incorrect/incomplete systemd service
-Date: Wed, 13 Nov 2024 03:23:48 +0000
-Message-ID: <354825.c2472291815@nixpkgs.nixlore.dev>
-In-Reply-To: <354825@nixpkgs.nixlore.dev>
-References: <354825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Wed, 13 Nov 2024 03:31:28 +0000
+Message-ID: <354969.c2472298648@nixpkgs.nixlore.dev>
+In-Reply-To: <354969@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354825#issuecomment-2472291815
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2472298648
+X-GitHub-Login: kaleocheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to using the home-manager module for spotifyd and a user that has linger enabled because of problems like this. I'll probably try getting the system module to work but for now I'm satisfied with my setup
+The AMD [build failures](https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2468201706) seems  to be a known issue  https://github.com/ollama/ollama/issues/7565

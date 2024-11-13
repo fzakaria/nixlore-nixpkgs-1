@@ -1,15 +1,16 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Sun, 10 Nov 2024 18:52:49 +0000
-Message-ID: <293017.closed.1731264769@nixpkgs.nixlore.dev>
-In-Reply-To: <293017@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6: Application Menu Does not Refresh List when Applications added/removed
+Date: Wed, 13 Nov 2024 09:02:50 +0000
+Message-ID: <292632.c2472899090@nixpkgs.nixlore.dev>
+In-Reply-To: <292632@nixpkgs.nixlore.dev>
+References: <292632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292632#issuecomment-2472899090
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've got this issue and I installed my NixOS within the last week.
+Using stable and I get the same issues, the favourites section of plasma doesn't launch anything and I also can't edit them after a `nixos-rebuild` if the packages get changed.

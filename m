@@ -1,216 +1,290 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] dotnet: install man pages for source-built sdk
-Date: Wed, 13 Nov 2024 21:20:44 +0000
-Message-ID: <355753.patch.d2d56972fc89@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] dotnet: run postFixup based on hostPlatform
+Date: Wed, 13 Nov 2024 21:20:45 +0000
+Message-ID: <355753.patch.003135da3224@nixpkgs.nixlore.dev>
 In-Reply-To: <355753@nixpkgs.nixlore.dev>
 References: <355753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753/commits/d2d56972fc89f280233f86184a69bc995866ae6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753/commits/003135da3224fc76cff37045891ef4b05712741d
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/dotnet/combine-packages.nix     | 27 +++++++++-----
- .../development/compilers/dotnet/packages.nix | 20 ++++++++---
- pkgs/development/compilers/dotnet/vmr.nix     |  9 +++++
- pkgs/development/compilers/dotnet/wrapper.nix | 35 +++++++++++--------
- 4 files changed, 62 insertions(+), 29 deletions(-)
+ .../compilers/dotnet/build-dotnet.nix         | 260 +++++++++---------
+ 1 file changed, 131 insertions(+), 129 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index 90c85d6baa8c..2b5554b2eb94 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -18,7 +18,7 @@ assert lib.assertMsg ((builtins.length dotnetPackages) > 0) ''
-         `with dotnetCorePackages; combinePackages [
-             sdk_6_0 aspnetcore_7_0
-          ];`'';
--buildEnv {
-+(buildEnv {
-   name = "dotnet-core-combined";
-   paths = map (x: x.unwrapped) dotnetPackages;
-   pathsToLink = map (x: "/share/dotnet/${x}") [
-@@ -31,13 +31,17 @@ buildEnv {
-   ];
-   ignoreCollisions = true;
-   nativeBuildInputs = [ makeWrapper ];
--  postBuild = ''
--    mkdir -p "$out"/share/dotnet
--    cp "${cli.unwrapped}"/share/dotnet/dotnet $out/share/dotnet
--    cp -R "${cli}"/nix-support "$out"/
--    mkdir "$out"/bin
--    ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
--  '';
-+  postBuild =
-+    ''
-+      mkdir -p "$out"/share/dotnet
-+      cp "${cli.unwrapped}"/share/dotnet/dotnet $out/share/dotnet
-+      cp -R "${cli}"/nix-support "$out"/
-+      mkdir "$out"/bin
-+      ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
-+    ''
-+    + lib.optionalString (cli ? man) ''
-+      ln -s ${cli.man} $man
-+    '';
-   passthru = {
-     inherit (cli) icu;
+diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
+index 7ff441c39162..68218f71bd42 100644
+--- a/pkgs/development/compilers/dotnet/build-dotnet.nix
++++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
+@@ -91,136 +91,138 @@ let
+   );
  
-@@ -49,4 +53,9 @@ buildEnv {
-   };
- 
-   inherit (cli) meta;
--}
-+}).overrideAttrs
-+  ({
-+    outputs = [
-+      "out"
-+    ] ++ lib.optional (cli ? man) "man";
-+  })
-diff --git a/pkgs/development/compilers/dotnet/packages.nix b/pkgs/development/compilers/dotnet/packages.nix
-index abc7c0527291..8ab1c3b72637 100644
---- a/pkgs/development/compilers/dotnet/packages.nix
-+++ b/pkgs/development/compilers/dotnet/packages.nix
-@@ -13,7 +13,21 @@
- 
- let
-   mkWrapper = callPackage ./wrapper.nix { };
--  mkCommon = type: args: mkWrapper type (stdenvNoCC.mkDerivation args);
-+  mkCommon =
-+    type: args:
-+    mkWrapper type (
-+      stdenvNoCC.mkDerivation (
-+        args
-+        // {
-+          outputs = args.outputs or [ "out" ] ++ [ "man" ];
-+          postFixup =
-+            args.postFixup or ""
-+            + ''
-+              ln -s ${vmr.man} $man
-+            '';
-+        }
-+      )
-+    );
-   inherit (vmr) targetRid releaseManifest;
- 
-   # TODO: do this properly
-@@ -156,8 +170,6 @@ let
-     src = vmr;
-     dontUnpack = true;
- 
--    outputs = [ "out" ];
+ in
+-mkWrapper type (stdenv.mkDerivation rec {
+-  inherit pname version;
 -
-     installPhase = ''
-       runHook preInstall
- 
-@@ -182,8 +194,6 @@ let
-     src = vmr;
-     dontUnpack = true;
- 
--    outputs = [ "out" ];
--
-     installPhase = ''
-       runHook preInstall
- 
-diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-index 94a2eaaea746..4f48584060c9 100644
---- a/pkgs/development/compilers/dotnet/vmr.nix
-+++ b/pkgs/development/compilers/dotnet/vmr.nix
-@@ -27,6 +27,7 @@
-   callPackage,
-   unzip,
-   yq,
-+  installShellFiles,
- 
-   baseName ? "dotnet",
-   bootstrapSdk,
-@@ -90,6 +91,7 @@ stdenv.mkDerivation rec {
+-  # Some of these dependencies are `dlopen()`ed.
+-  nativeBuildInputs =
+-    [
+-      makeWrapper
+-    ]
+-    ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
+-    ++ lib.optionals (type == "sdk" && stdenv.hostPlatform.isDarwin) [
++mkWrapper type (
++  stdenv.mkDerivation rec {
++    inherit pname version;
++
++    # Some of these dependencies are `dlopen()`ed.
++    nativeBuildInputs =
++      [
++        makeWrapper
++      ]
++      ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
++      ++ lib.optionals (type == "sdk" && stdenv.hostPlatform.isDarwin) [
++        xmlstarlet
++        sigtool
++      ];
++
++    buildInputs = [
++      stdenv.cc.cc
++      zlib
++      icu
++      libkrb5
++      curl
        xmlstarlet
-       unzip
-       yq
-+      installShellFiles
-     ]
-     ++ lib.optionals (lib.versionAtLeast version "9") [
-       nodejs
-@@ -419,6 +421,11 @@ stdenv.mkDerivation rec {
-     runHook postBuild
-   '';
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
-   installPhase =
-     let
-       assets = if (lib.versionAtLeast version "9") then "assets" else targetArch;
-@@ -448,6 +455,8 @@ stdenv.mkDerivation rec {
-           # TODO: should we fix executable flags here? see dotnetInstallHook
-       done
- 
-+      installManPage src/sdk/documentation/manpages/sdk/*
-+
-       runHook postInstall
-     '';
- 
-diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-index 43affe153c38..d5d03e184661 100644
---- a/pkgs/development/compilers/dotnet/wrapper.nix
-+++ b/pkgs/development/compilers/dotnet/wrapper.nix
-@@ -27,21 +27,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = unwrapped;
-   dontUnpack = true;
- 
--  doInstallCheck = true;
+-      sigtool
+-    ];
+-
+-  buildInputs = [
+-    stdenv.cc.cc
+-    zlib
+-    icu
+-    libkrb5
+-    curl
+-    xmlstarlet
+-  ] ++ lib.optional stdenv.hostPlatform.isLinux lttng-ust_2_12;
+-
+-  src = fetchurl (
+-    srcs.${hostRid} or (throw "Missing source (url and hash) for host RID: ${hostRid}")
+-  );
+-
+-  sourceRoot = ".";
+-
+-  postPatch =
+-    if type == "sdk" then
+-      (
+-        ''
+-          xmlstarlet ed \
+-            --inplace \
+-            -s //_:Project -t elem -n Import \
+-            -i \$prev -t attr -n Project -v "${extraTargets}" \
+-            sdk/*/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets
+-        ''
+-        + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-          codesign --remove-signature packs/Microsoft.NETCore.App.Host.osx-*/*/runtimes/osx-*/native/{apphost,singlefilehost}
+-        ''
+-      )
+-    else
+-      null;
+-
+-  dontPatchELF = true;
+-  noDumpEnvVars = true;
 -
 -  installPhase = ''
 -    runHook preInstall
--    mkdir -p "$out"/bin "$out"/share/dotnet
--    ln -s "$src"/bin/* "$out"/bin
+-
+-    mkdir -p $out/share/doc/$pname/$version
+-    mv LICENSE.txt $out/share/doc/$pname/$version/
+-    mv ThirdPartyNotices.txt $out/share/doc/$pname/$version/
+-
+-    mkdir -p $out/share/dotnet
+-    cp -r ./ $out/share/dotnet
+-
+-    mkdir -p $out/bin
+-    ln -s $out/share/dotnet/dotnet $out/bin/dotnet
+-
 -    runHook postInstall
 -  '';
 -
--  installCheckPhase = ''
--    runHook preInstallCheck
--    $out/bin/dotnet --info
--    runHook postInstallCheck
+-  # Tell autoPatchelf about runtime dependencies.
+-  # (postFixup phase is run before autoPatchelfHook.)
+-  postFixup = lib.optionalString stdenv.targetPlatform.isLinux ''
+-    patchelf \
+-      --add-needed libicui18n.so \
+-      --add-needed libicuuc.so \
+-      $out/share/dotnet/shared/Microsoft.NETCore.App/*/libcoreclr.so \
+-      $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Globalization.Native.so \
+-      $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
+-    patchelf \
+-      --add-needed libgssapi_krb5.so \
+-      $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Net.Security.Native.so \
+-      $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
+-    patchelf \
+-      --add-needed libssl.so \
+-      $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Security.Cryptography.Native.OpenSsl.so \
+-      $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
 -  '';
 -
-   setupHooks =
-     [
-       ./dotnet-setup-hook.sh
-@@ -57,6 +42,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  outputs = [ "out" ] ++ lib.optional (unwrapped ? man) "man";
+-  # fixes: Could not load ICU data. UErrorCode: 2
+-  propagatedSandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    (allow file-read* (subpath "/usr/share/icu"))
+-    (allow file-read* (subpath "/private/var/db/mds/system"))
+-    (allow mach-lookup (global-name "com.apple.SecurityServer")
+-                       (global-name "com.apple.system.opendirectoryd.membership"))
+-  '';
+-
+-  passthru =
+-    {
+-      inherit icu hasILCompiler;
+-    }
+-    // lib.optionalAttrs (type == "sdk") {
+-      packages = commonPackages ++ hostPackages.${hostRid} ++ targetPackages.${targetRid};
+-      inherit targetPackages;
+-
+-      updateScript =
++    ] ++ lib.optional stdenv.hostPlatform.isLinux lttng-ust_2_12;
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p "$out"/bin "$out"/share/dotnet
-+    ln -s "$src"/bin/* "$out"/bin
-+    runHook postInstall
-+  '';
++    src = fetchurl (
++      srcs.${hostRid} or (throw "Missing source (url and hash) for host RID: ${hostRid}")
++    );
 +
-   postInstall = ''
-     # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete
-     installShellCompletion --cmd dotnet \
-@@ -65,6 +59,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       --fish ${./completions/dotnet.fish}
-   '';
- 
-+  doInstallCheck = true;
++    sourceRoot = ".";
 +
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    $out/bin/dotnet --info
-+    runHook postInstallCheck
-+  '';
++    postPatch =
++      if type == "sdk" then
++        (
++          ''
++            xmlstarlet ed \
++              --inplace \
++              -s //_:Project -t elem -n Import \
++              -i \$prev -t attr -n Project -v "${extraTargets}" \
++              sdk/*/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.targets
++          ''
++          + lib.optionalString stdenv.hostPlatform.isDarwin ''
++            codesign --remove-signature packs/Microsoft.NETCore.App.Host.osx-*/*/runtimes/osx-*/native/{apphost,singlefilehost}
++          ''
++        )
++      else
++        null;
 +
-+  postFixup = lib.optionalString (unwrapped ? man) ''
-+    ln -s ${unwrapped.man} "$man"
-+  '';
-   passthru = unwrapped.passthru // {
-     inherit unwrapped;
-     tests =
++    dontPatchELF = true;
++    noDumpEnvVars = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/share/doc/$pname/$version
++      mv LICENSE.txt $out/share/doc/$pname/$version/
++      mv ThirdPartyNotices.txt $out/share/doc/$pname/$version/
++
++      mkdir -p $out/share/dotnet
++      cp -r ./ $out/share/dotnet
++
++      mkdir -p $out/bin
++      ln -s $out/share/dotnet/dotnet $out/bin/dotnet
++
++      runHook postInstall
++    '';
++
++    # Tell autoPatchelf about runtime dependencies.
++    # (postFixup phase is run before autoPatchelfHook.)
++    postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++      patchelf \
++        --add-needed libicui18n.so \
++        --add-needed libicuuc.so \
++        $out/share/dotnet/shared/Microsoft.NETCore.App/*/libcoreclr.so \
++        $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Globalization.Native.so \
++        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
++      patchelf \
++        --add-needed libgssapi_krb5.so \
++        $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Net.Security.Native.so \
++        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
++      patchelf \
++        --add-needed libssl.so \
++        $out/share/dotnet/shared/Microsoft.NETCore.App/*/*System.Security.Cryptography.Native.OpenSsl.so \
++        $out/share/dotnet/packs/Microsoft.NETCore.App.Host.${hostRid}/*/runtimes/${hostRid}/native/*host
++    '';
++
++    # fixes: Could not load ICU data. UErrorCode: 2
++    propagatedSandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
++      (allow file-read* (subpath "/usr/share/icu"))
++      (allow file-read* (subpath "/private/var/db/mds/system"))
++      (allow mach-lookup (global-name "com.apple.SecurityServer")
++                         (global-name "com.apple.system.opendirectoryd.membership"))
++    '';
++
++    passthru =
++      {
++        inherit icu hasILCompiler;
++      }
++      // lib.optionalAttrs (type == "sdk") {
++        packages = commonPackages ++ hostPackages.${hostRid} ++ targetPackages.${targetRid};
++        inherit targetPackages;
++
++        updateScript =
++          let
++            majorVersion = lib.concatStringsSep "." (lib.take 2 (lib.splitVersion version));
++          in
++          [
++            ./update.sh
++            majorVersion
++          ];
++      };
++
++    meta = with lib; {
++      description = builtins.getAttr type descriptions;
++      homepage = "https://dotnet.github.io/";
++      license = licenses.mit;
++      maintainers = with maintainers; [
++        kuznero
++        mdarocha
++        corngood
++      ];
++      mainProgram = "dotnet";
++      platforms = lib.filter (
++        platform:
+         let
+-          majorVersion = lib.concatStringsSep "." (lib.take 2 (lib.splitVersion version));
++          e = builtins.tryEval (systemToDotnetRid platform);
+         in
+-        [
+-          ./update.sh
+-          majorVersion
+-        ];
++        e.success && srcs ? "${e.value}"
++      ) lib.platforms.all;
++      sourceProvenance = with lib.sourceTypes; [
++        binaryBytecode
++        binaryNativeCode
++      ];
+     };
+-
+-  meta = with lib; {
+-    description = builtins.getAttr type descriptions;
+-    homepage = "https://dotnet.github.io/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      kuznero
+-      mdarocha
+-      corngood
+-    ];
+-    mainProgram = "dotnet";
+-    platforms = lib.filter (
+-      platform:
+-      let
+-        e = builtins.tryEval (systemToDotnetRid platform);
+-      in
+-      e.success && srcs ? "${e.value}"
+-    ) lib.platforms.all;
+-    sourceProvenance = with lib.sourceTypes; [
+-      binaryBytecode
+-      binaryNativeCode
+-    ];
+-  };
+-})
++  }
++)

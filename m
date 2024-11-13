@@ -1,19 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql: 16.4 -> 17.0
-Date: Wed, 13 Nov 2024 19:01:29 +0000
-Message-ID: <345260.c2474486199@nixpkgs.nixlore.dev>
-In-Reply-To: <345260@nixpkgs.nixlore.dev>
-References: <345260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Exegol update 4.3.1 to 4.3.8
+Date: Wed, 13 Nov 2024 20:53:56 +0000
+Message-ID: <345103.c2474762396@nixpkgs.nixlore.dev>
+In-Reply-To: <345103@nixpkgs.nixlore.dev>
+References: <345103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345260#issuecomment-2474486199
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345103#issuecomment-2474762396
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Let's make sure we revert #354526 before merge.
+Result of `nixpkgs-review pr 345103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Put that in and rebased.
+  2 packages built:
 
-Since current staging won't make it to 24.11 anymore anyway, this should be good to go @ma27.
+- exegol
+- exegol.dist

@@ -1,15 +1,48 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hermes-json: fix vendored simdjson with clang-19
-Date: Wed, 13 Nov 2024 14:23:31 +0000
-Message-ID: <355529.merged.1731507811@nixpkgs.nixlore.dev>
-In-Reply-To: <355529@nixpkgs.nixlore.dev>
-References: <355529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
+Date: Wed, 13 Nov 2024 14:23:47 +0000
+Message-ID: <355545.rc1840401147@nixpkgs.nixlore.dev>
+In-Reply-To: <355545.patch.d84508c0d43c@nixpkgs.nixlore.dev>
+References: <355545@nixpkgs.nixlore.dev> <355545.patch.d84508c0d43c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355529
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545#discussion_r1840401147
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into llvm-19 as 8616ed97c4e52d66b7a292b3e1283fa3fb967cb0.
+> diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+
+The following patch fixes the darwin build:
+```patch
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index 58b9e26d7890..515638274145 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -2,13 +2,13 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  giflib,
+   python3,
+   pkg-config,
+   pixman,
+   cairo,
+   pango,
+   stdenv,
+-  darwin,
+   olm,
+ }:
+ 
+@@ -39,7 +39,7 @@ buildNpmPackage rec {
+     pixman
+     cairo
+     pango
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.CoreText ];
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ giflib ];
+ 
+   installPhase = ''
+     runHook preInstall
+
+```

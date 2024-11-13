@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: support cross compilation
-Date: Wed, 13 Nov 2024 14:03:18 +0000
-Message-ID: <334097.merged.1731506598@nixpkgs.nixlore.dev>
-In-Reply-To: <334097@nixpkgs.nixlore.dev>
-References: <334097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] komika-fonts: init at 0-unstable-2024-08-12
+Date: Wed, 13 Nov 2024 21:13:14 +0000
+Message-ID: <334261.c2474796737@nixpkgs.nixlore.dev>
+In-Reply-To: <334261@nixpkgs.nixlore.dev>
+References: <334261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334097
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334261#issuecomment-2474796737
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ee63a651d79072bf15c6f9d2d7140bd7375f7ed.
+Something went wrong when i squashed commits, looking into it
+Update: fixed license, squashed commits properly! Thanks for looking at that :smile:

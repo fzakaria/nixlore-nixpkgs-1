@@ -1,67 +1,49 @@
-From: "wxt" <3264117476@qq.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rustus: 0.7.6 -> 0.7.6-unstable-2024-05-10
-Date: Wed, 13 Nov 2024 06:09:31 +0000
-Message-ID: <355593.patch.e3b3940ed98f@nixpkgs.nixlore.dev>
-In-Reply-To: <355593@nixpkgs.nixlore.dev>
-References: <355593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wapiti: 3.2.0 -> 3.2.1
+Date: Wed, 13 Nov 2024 06:13:20 +0000
+Message-ID: <355594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355593/commits/e3b3940ed98f41c29786d8c65e1229f43969cf88
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355594
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustus/package.nix | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+Diff: https://github.com/wapiti-scanner/wapiti/compare/refs/tags/3.2.0...3.2.1
 
-diff --git a/pkgs/by-name/ru/rustus/package.nix b/pkgs/by-name/ru/rustus/package.nix
-index 41a09a2d1e09..b1588cde67a7 100644
---- a/pkgs/by-name/ru/rustus/package.nix
-+++ b/pkgs/by-name/ru/rustus/package.nix
-@@ -11,7 +11,7 @@
- 
- let
-   pname = "rustus";
--  version = "0.7.6";
-+  version = "0.7.6-unstable-2024-05-10";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -19,15 +19,11 @@ rustPlatform.buildRustPackage {
-   src = fetchFromGitHub {
-     owner = "s3rius";
-     repo = pname;
--    rev = version;
--    hash = "sha256-osxdqwNUONCScFarpQV48C7CR1DVR/mCttaglqiAKPo=";
-+    rev = "a7ebbc3f4c367b0c71b49972b1f6ebbeb08634b8";
-+    hash = "sha256-S3hq6G78HRQVLJuuwfC6U7NQXMSdllrC/ZolVPZRTsA=";
-   };
- 
--  cargoPatch = [
--    ./0001-update-time-rs.diff
--  ];
--
--  cargoHash = "sha256-10mJ+9VznzHDmdKAsT3YamyG/P0JF8oPeVHaX44NWM4=";
-+  cargoHash = "sha256-uN0nXI15LxtSQpUCOJ8QIdgw2OyQO3i5alTik/fI8GI=";
- 
-   env.OPENSSL_NO_VENDOR = 1;
- 
-@@ -67,12 +63,12 @@ rustPlatform.buildRustPackage {
-   #   "--skip=util::tests::test_process_multi_addr"
-   # ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "TUS protocol implementation in Rust";
-     mainProgram = "rustus";
-     homepage = "https://s3rius.github.io/rustus/";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ happysalada ];
--    platforms = platforms.all;
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ happysalada ];
-+    platforms = lib.platforms.all;
-   };
- }
+Changelog: https://github.com/wapiti-scanner/wapiti/blob/3.2.1/doc/ChangeLog_Wapiti
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355594
+base-commit: 081cc2c431912460a96f4b34c3dd9f54eec9597c

@@ -1,15 +1,15 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beszel-agent: init at 0.7.4; beszel: 0.6.2 -> 0.7.4
-Date: Wed, 13 Nov 2024 20:51:24 +0000
-Message-ID: <354978.c2474758532@nixpkgs.nixlore.dev>
-In-Reply-To: <354978@nixpkgs.nixlore.dev>
-References: <354978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.24.3.4754 -> 1.25.4.4818
+Date: Wed, 13 Nov 2024 21:03:06 +0000
+Message-ID: <355016.c2474780268@nixpkgs.nixlore.dev>
+In-Reply-To: <355016@nixpkgs.nixlore.dev>
+References: <355016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354978#issuecomment-2474758532
-X-GitHub-Login: giorgiga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355016#issuecomment-2474780268
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(actually, I won't post a new PR)
+@ofborg eval

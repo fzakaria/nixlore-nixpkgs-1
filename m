@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.meross-iot: 0.4.7.3 -> 0.4.7.5
-Date: Wed, 13 Nov 2024 06:07:04 +0000
-Message-ID: <355591.patch.509edbf1b5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <355591@nixpkgs.nixlore.dev>
-References: <355591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mypy_1.11.2_=E2=86=92_1.13?=
+Date: Wed, 13 Nov 2024 06:07:27 +0000
+Message-ID: <355592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355591/commits/509edbf1b5c0f7ebe42c2e6be2418c253d4cecae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355592
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/meross-iot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: mypy
+- Latest released version: 1.13
 
-diff --git a/pkgs/development/python-modules/meross-iot/default.nix b/pkgs/development/python-modules/meross-iot/default.nix
-index 2359d5fc340b..c704714e9a45 100644
---- a/pkgs/development/python-modules/meross-iot/default.nix
-+++ b/pkgs/development/python-modules/meross-iot/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "meross-iot";
--  version = "0.4.7.3";
-+  version = "0.4.7.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "albertogeniola";
-     repo = "MerossIot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Ne9m6umPmX3uXAyY9/Ucvi/rPdHrGJgD5IrZ+BBQweI=";
-+    hash = "sha256-CEBZVbUkRMWw95imL1k3q7Z3Nkyzwleh5C/s0XxfhfQ=";
-   };
- 
-   build-system = [ setuptools ];
+- Current version on the unstable channel: 1.11.2
+- Current version on the stable/release channel: 1.11.2
+
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@LnL7
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355592

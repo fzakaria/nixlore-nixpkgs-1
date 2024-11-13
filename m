@@ -1,17 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switch-to-configuration: correctly handle template instances with '.' in name
-Date: Tue, 05 Nov 2024 18:44:12 +0000
-Message-ID: <286202.r2416435033@nixpkgs.nixlore.dev>
-In-Reply-To: <286202@nixpkgs.nixlore.dev>
-References: <286202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appium: init at 2.4.1
+Date: Wed, 13 Nov 2024 13:13:03 +0000
+Message-ID: <286471.c2473586164@nixpkgs.nixlore.dev>
+In-Reply-To: <286471@nixpkgs.nixlore.dev>
+References: <286471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286202#pullrequestreview-2416435033
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286471#issuecomment-2473586164
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+@NyCodeGHG can you explain what you did in the lockfile, to create the patch?

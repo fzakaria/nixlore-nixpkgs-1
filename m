@@ -1,48 +1,55 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/50] caligula: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:11 +0000
-Message-ID: <355564.patch.a69ce092a04f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/50] cargo-bump: format rfc style
+Date: Wed, 13 Nov 2024 01:03:12 +0000
+Message-ID: <355564.patch.5f708a60bcc6@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/a69ce092a04fe2551d580a66dfa56d0257143ec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/5f708a60bcc6873e69b088c7d507f270d69115a4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/caligula/package.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/by-name/ca/cargo-bump/package.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ca/caligula/package.nix b/pkgs/by-name/ca/caligula/package.nix
-index 7f5d2208e2a6..3ca824eea497 100644
---- a/pkgs/by-name/ca/caligula/package.nix
-+++ b/pkgs/by-name/ca/caligula/package.nix
-@@ -3,8 +3,6 @@
-   rustPlatform,
-   fetchFromGitHub,
-   llvmPackages,
--  stdenv,
--  darwin,
+diff --git a/pkgs/by-name/ca/cargo-bump/package.nix b/pkgs/by-name/ca/cargo-bump/package.nix
+index e40d79a14089..4affd512c04b 100644
+--- a/pkgs/by-name/ca/cargo-bump/package.nix
++++ b/pkgs/by-name/ca/cargo-bump/package.nix
+@@ -1,9 +1,10 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, stdenv
+-, darwin
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  stdenv,
++  darwin,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -24,16 +22,6 @@ rustPlatform.buildRustPackage rec {
-     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
-   };
+@@ -19,13 +20,9 @@ rustPlatform.buildRustPackage rec {
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
--    with darwin.apple_sdk.frameworks;
--    [
--      Cocoa
--      IOKit
--      Foundation
--      DiskArbitration
--    ]
--  );
--
-   RUSTFLAGS = "--cfg tracing_unstable";
+   cargoHash = "sha256-mp2y5q0GYfSlB5aPC6MY9Go8a2JAiPKtVYL9SewfloI=";
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
+-  ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
  
    meta = with lib; {
+     description = "Increments the version number of the current project";

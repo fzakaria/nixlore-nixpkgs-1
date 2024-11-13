@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] activemq: 6.1.3 -> 6.1.4
-Date: Wed, 13 Nov 2024 01:28:51 +0000
-Message-ID: <355570.patch.8a6d38531537@nixpkgs.nixlore.dev>
-In-Reply-To: <355570@nixpkgs.nixlore.dev>
-References: <355570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoraise: fix darwin
+Date: Wed, 13 Nov 2024 01:35:01 +0000
+Message-ID: <355568.c2472124570@nixpkgs.nixlore.dev>
+In-Reply-To: <355568@nixpkgs.nixlore.dev>
+References: <355568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355570/commits/8a6d38531537205fd560234e4dd919094ea07db5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355568#issuecomment-2472124570
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/activemq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ac/activemq/package.nix b/pkgs/by-name/ac/activemq/package.nix
-index 81a6b540f232..c691f398bb9c 100644
---- a/pkgs/by-name/ac/activemq/package.nix
-+++ b/pkgs/by-name/ac/activemq/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "6.1.3";
-+  version = "6.1.4";
- in
- stdenvNoCC.mkDerivation {
-   pname = "activemq";
-@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://archive.apache.org/dist/activemq/${version}/apache-activemq-${version}-bin.tar.gz";
--    hash = "sha256-ytFOgW6ZDxMScJ6/wij0KJXYxUxlLTzVbwtRRWNdx5Q=";
-+    hash = "sha256-8b0no0XUNOw3U2ULWtNW9R7DAWXtAajvh0nGuTkVNfM=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355568`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- autoraise
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- autoraise

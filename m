@@ -1,20 +1,15 @@
-From: "Mayeu" <Mayeu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 15 to 16
-Date: Wed, 13 Nov 2024 08:42:35 +0000
-Message-ID: <344265.c2472854347@nixpkgs.nixlore.dev>
-In-Reply-To: <344265@nixpkgs.nixlore.dev>
-References: <344265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libuv: 1.48.0 -> 1.49.2
+Date: Wed, 13 Nov 2024 14:18:55 +0000
+Message-ID: <344438.merged.1731507535@nixpkgs.nixlore.dev>
+In-Reply-To: <344438@nixpkgs.nixlore.dev>
+References: <344438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344265#issuecomment-2472854347
-X-GitHub-Login: Mayeu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344438
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beside a now needed rebase, what is needed for this to be merged to the repo?
-
-Kubo is currently releasing a RC for the v0.32 and this PR is needed since the PR for upgrading to [v0.30](https://github.com/NixOS/nixpkgs/pull/341513) has been open (more than 1 month ago now).
-
-@Luflosi I guess you don't have merge right for this?
-@elitak do you have merge right? If so, what's needed for this PR to be merged?
+Merged into staging as e480b4caec9942076b8a2af4c9a80e4590ca574b.

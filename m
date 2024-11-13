@@ -1,145 +1,47 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "asamonik" <asamonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/incus: test incus-user
-Date: Wed, 13 Nov 2024 11:27:19 +0000
-Message-ID: <355645.patch.0214dd4ef2d6@nixpkgs.nixlore.dev>
-In-Reply-To: <355645@nixpkgs.nixlore.dev>
-References: <355645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xlights: 2024.16 -> 2024.18
+Date: Wed, 13 Nov 2024 11:30:29 +0000
+Message-ID: <355646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355645/commits/0214dd4ef2d6af86c0e597144fdb647354ebee9a
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355646
+X-GitHub-Login: asamonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/incus/incusd-options.nix | 90 ++++++++++++++++++----------
- 1 file changed, 58 insertions(+), 32 deletions(-)
+Xlights update from 2024.16 -> 2024.18. Tested by me, working as intended.
 
-diff --git a/nixos/tests/incus/incusd-options.nix b/nixos/tests/incus/incusd-options.nix
-index a223f1c8cb55..634d236b05d9 100644
---- a/nixos/tests/incus/incusd-options.nix
-+++ b/nixos/tests/incus/incusd-options.nix
-@@ -44,7 +44,7 @@ import ../make-test-python.nix (
-           preseed = {
-             networks = [
-               {
--                name = "nixostestbr0";
-+                name = "incusbr0";
-                 type = "bridge";
-                 config = {
-                   "ipv4.address" = "10.0.100.1/24";
-@@ -58,12 +58,12 @@ import ../make-test-python.nix (
-                 devices = {
-                   eth0 = {
-                     name = "eth0";
--                    network = "nixostestbr0";
-+                    network = "incusbr0";
-                     type = "nic";
-                   };
-                   root = {
-                     path = "/";
--                    pool = "nixostest_pool";
-+                    pool = "default";
-                     size = "35GiB";
-                     type = "disk";
-                   };
-@@ -72,43 +72,69 @@ import ../make-test-python.nix (
-             ];
-             storage_pools = [
-               {
--                name = "nixostest_pool";
-+                name = "default";
-                 driver = "dir";
-               }
-             ];
-           };
-         };
-+
-       };
-+
-       networking.nftables.enable = true;
-+
-+      users.users.testuser = {
-+        isNormalUser = true;
-+        shell = pkgs.bashInteractive;
-+        group = "incus";
-+        uid = 1000;
-+      };
-     };
- 
--    testScript = ''
--      def instance_is_up(_) -> bool:
--          status, _ = machine.execute("incus exec container --disable-stdin --force-interactive /run/current-system/sw/bin/systemctl -- is-system-running")
--          return status == 0
--
--      machine.wait_for_unit("incus.service")
--      machine.wait_for_unit("incus-preseed.service")
--
--      with subtest("Container image can be imported"):
--          machine.succeed("incus image import ${container-image-metadata} ${container-image-rootfs} --alias nixos")
--
--      with subtest("Container can be launched and managed"):
--          machine.succeed("incus launch nixos container")
--          with machine.nested("Waiting for instance to start and be usable"):
--            retry(instance_is_up)
--          machine.succeed("echo true | incus exec container /run/current-system/sw/bin/bash -")
--
--      with subtest("Verify preseed resources created"):
--          machine.succeed("incus profile show default")
--          machine.succeed("incus network info nixostestbr0")
--          machine.succeed("incus storage show nixostest_pool")
--
--      with subtest("Instance is stopped when softDaemonRestart is disabled and services is stopped"):
--          pid = machine.succeed("incus info container | grep 'PID'").split(":")[1].strip()
--          machine.succeed(f"ps {pid}")
--          machine.succeed("systemctl stop incus")
--          machine.fail(f"ps {pid}")
--    '';
-+    testScript = # python
-+      ''
-+        def wait_for_instance(name: str, project: str = "default"):
-+            def instance_is_up(_) -> bool:
-+                status, _ = machine.execute(f"incus exec {name} --disable-stdin --force-interactive --project {project} -- /run/current-system/sw/bin/systemctl is-system-running")
-+                return status == 0
-+
-+            with machine.nested(f"Waiting for instance {name} to start and be usable"):
-+              retry(instance_is_up)
-+
-+        machine.wait_for_unit("incus.service")
-+        machine.wait_for_unit("incus-preseed.service")
-+
-+        with subtest("Container image can be imported"):
-+            machine.succeed("incus image import ${container-image-metadata} ${container-image-rootfs} --alias nixos")
-+
-+        with subtest("Container can be launched and managed"):
-+            machine.succeed("incus launch nixos instance1")
-+            wait_for_instance("instance1")
-+            machine.succeed("echo true | incus exec instance1 /run/current-system/sw/bin/bash -")
-+
-+        with subtest("Verify preseed resources created"):
-+            machine.succeed("incus profile show default")
-+            machine.succeed("incus network info incusbr0")
-+            machine.succeed("incus storage show default")
-+
-+        with subtest("Instance is stopped when softDaemonRestart is disabled and services is stopped"):
-+            pid = machine.succeed("incus info instance1 | grep 'PID'").split(":")[1].strip()
-+            machine.succeed(f"ps {pid}")
-+            machine.succeed("systemctl stop incus")
-+            machine.fail(f"ps {pid}")
-+
-+        with subtest("incus-user allows restricted access for users"):
-+            machine.fail("incus project show user-1000")
-+            machine.succeed("su - testuser bash -c 'incus list'")
-+            # a project is created dynamically for the user
-+            machine.succeed("incus project show user-1000")
-+            # users shouldn't be able to list storage pools
-+            machine.fail("su - testuser bash -c 'incus storage list'")
-+
-+        with subtest("incus-user allows users to launch instances"):
-+            machine.succeed("su - testuser bash -c 'incus image import ${container-image-metadata} ${container-image-rootfs} --alias nixos'")
-+            machine.succeed("su - testuser bash -c 'incus launch nixos instance2'")
-+            wait_for_instance("instance2", "user-1000")
-+      '';
-   }
- )
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355646
+base-commit: 61f65fee89858de2a5c8ed65473208322665341c

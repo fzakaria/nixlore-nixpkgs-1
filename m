@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Remove mkaito
-Date: Wed, 13 Nov 2024 18:57:30 +0000
-Message-ID: <355650.merged.1731524250@nixpkgs.nixlore.dev>
-In-Reply-To: <355650@nixpkgs.nixlore.dev>
-References: <355650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lima`: 0.22.1 -> 1.0.1 (also fixes `vz`)
+Date: Wed, 13 Nov 2024 18:58:02 +0000
+Message-ID: <355729.r2434164613@nixpkgs.nixlore.dev>
+In-Reply-To: <355729@nixpkgs.nixlore.dev>
+References: <355729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355650
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355729#pullrequestreview-2434164613
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97dfe7efe4791f4ca657ddecc75874d1c1a5a40b.
+Looks good! The [Go `Virtualization.framework` library](https://github.com/Code-Hex/vz) they use has availability checks up to macOS 15, so I think `apple-sdk_15` is the best choice here for full functionality.

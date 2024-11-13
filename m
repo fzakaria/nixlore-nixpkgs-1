@@ -1,15 +1,19 @@
-From: "m1dugh" <m1dugh@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
-Date: Wed, 13 Nov 2024 09:50:28 +0000
-Message-ID: <350777.c2473022968@nixpkgs.nixlore.dev>
-In-Reply-To: <350777@nixpkgs.nixlore.dev>
-References: <350777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clatd: add enableNetworkManagerIntegration option
+Date: Wed, 13 Nov 2024 11:23:09 +0000
+Message-ID: <350688.r2432801075@nixpkgs.nixlore.dev>
+In-Reply-To: <350688@nixpkgs.nixlore.dev>
+References: <350688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2473022968
-X-GitHub-Login: m1dugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350688#pullrequestreview-2432801075
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Binary-Eater , I fixed your comments, except for the `desktop` file.
+Approved.
+
+looks good to me
+
+Reviewed-by: hax404 <hax404@users.noreply.github.com>

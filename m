@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
-Date: Wed, 13 Nov 2024 12:21:41 +0000
-Message-ID: <355416.c2473459162@nixpkgs.nixlore.dev>
-In-Reply-To: <355416@nixpkgs.nixlore.dev>
-References: <355416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sentence-transformers: 3.2.1 -> 3.3.0
+Date: Wed, 13 Nov 2024 12:53:28 +0000
+Message-ID: <355204.merged.1731502408@nixpkgs.nixlore.dev>
+In-Reply-To: <355204@nixpkgs.nixlore.dev>
+References: <355204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#issuecomment-2473459162
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This would work only if `XDG_SESSION_DESKTOP` is set and only if it is set to `Hyprland`. Uwsm does that (it takes the first item of `XDG_CURRENT_DESKTOP`), but other solutions may not. 
-
- _Originally posted by @Vladimir-csp in [0021223](https://github.com/NixOS/nixpkgs/commit/0021223389162bffd43b58d466a925087181abf4#r149014092)_
-
-I suppose so, but why Hyprland does not set the variable by default (as in force it)? @fufexan
+Merged into master as de80afd0e3b07e060d3b6d60402e854edffeb33b.

@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vkdevicechooser: init at 1.1
-Date: Wed, 13 Nov 2024 11:35:42 +0000
-Message-ID: <332235.r2432827654@nixpkgs.nixlore.dev>
-In-Reply-To: <332235@nixpkgs.nixlore.dev>
-References: <332235@nixpkgs.nixlore.dev>
+Subject: Re: firefox: discord tab crashes, but not in firefox-bin
+Date: Wed, 13 Nov 2024 12:31:51 +0000
+Message-ID: <332540.c2473482096@nixpkgs.nixlore.dev>
+In-Reply-To: <332540@nixpkgs.nixlore.dev>
+References: <332540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332235#pullrequestreview-2432827654
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332540#issuecomment-2473482096
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@lovesegfault
+@Hexadecimaaal
+@taku0

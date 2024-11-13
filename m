@@ -1,48 +1,102 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/incus: add incus-user service and socket
-Date: Wed, 13 Nov 2024 11:27:17 +0000
-Message-ID: <355645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/incus: add incus-user service and socket
+Date: Wed, 13 Nov 2024 11:27:18 +0000
+Message-ID: <355645.patch.ea9923c62f04@nixpkgs.nixlore.dev>
+In-Reply-To: <355645@nixpkgs.nixlore.dev>
+References: <355645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355645/commits/ea9923c62f04285b1fdb4c80d65c7d4913661c12
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the `incus` group with `incus-user.service` and `incus-user.socket` systemd units.
-See: https://linuxcontainers.org/incus/docs/main/tutorial/first_steps/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 +
+ nixos/modules/virtualisation/incus.nix        | 38 ++++++++++++++++++-
+ 2 files changed, 39 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355645
-base-commit: 61f65fee89858de2a5c8ed65473208322665341c
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 000df6e978b4..60b1eb449813 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -860,6 +860,8 @@
+ 
+ - `qgis` and `qgis-ltr` are now built without `grass` by default. `grass` support can be enabled with `qgis.override { withGrass = true; }`.
+ 
++- `virtualisation.incus` module gained new `incus-user.service` and `incus-user.socket` systemd units. It is now possible to add a user to `incus` group instead of `incus-admin` for increased security.
++
+ ## Detailed Migration Information {#sec-release-24.11-migration}
+ 
+ ### `sound` options removal {#sec-release-24.11-migration-sound}
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 777e3b28f200..aa2102f49f0d 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -153,7 +153,10 @@ in
+ 
+         Users in the "incus-admin" group can interact with
+         the daemon (e.g. to start or stop containers) using the
+-        {command}`incus` command line tool, among others
++        {command}`incus` command line tool, among others.
++        Users in the "incus" group can also interact with
++        the daemon, but with lower permissions
++        (i.e. administrative operations are forbidden).
+       '';
+ 
+       package = lib.mkPackageOption pkgs "incus-lts" { };
+@@ -359,6 +362,27 @@ in
+       };
+     };
+ 
++    systemd.services.incus-user = {
++      description = "Incus Container and Virtual Machine Management User Daemon";
++
++      inherit environment;
++
++      after = [
++        "incus.service"
++        "incus-user.socket"
++      ];
++
++      requires = [
++        "incus-user.socket"
++      ];
++
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/incus-user --group incus";
++
++        Restart = "on-failure";
++      };
++    };
++
+     systemd.services.incus-startup = lib.mkIf cfg.softDaemonRestart {
+       description = "Incus Instances Startup/Shutdown";
+ 
+@@ -391,6 +415,17 @@ in
+       };
+     };
+ 
++    systemd.sockets.incus-user = {
++      description = "Incus user UNIX socket";
++      wantedBy = [ "sockets.target" ];
++
++      socketConfig = {
++        ListenStream = "/var/lib/incus/unix.socket.user";
++        SocketMode = "0660";
++        SocketGroup = "incus";
++      };
++    };
++
+     systemd.services.incus-preseed = lib.mkIf (cfg.preseed != null) {
+       description = "Incus initialization with preseed file";
+ 
+@@ -409,6 +444,7 @@ in
+       };
+     };
+ 
++    users.groups.incus = { };
+     users.groups.incus-admin = { };
+ 
+     users.users.root = {

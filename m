@@ -1,10 +1,12 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc: document commonly used fetchgit flags
-Date: Wed, 13 Nov 2024 15:29:45 +0000
-Message-ID: <355685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc: document commonly used fetchgit flags
+Date: Wed, 13 Nov 2024 15:29:46 +0000
+Message-ID: <355685.patch.1712d71ea76c@nixpkgs.nixlore.dev>
+In-Reply-To: <355685@nixpkgs.nixlore.dev>
+References: <355685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355685/commits/1712d71ea76c317a841d0f1308c8236fc43dee0a
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,38 +17,94 @@ https://discourse.nixos.org/t/how-to-use-git-lfs-with-fetchgit/55975 for a
 documented instance where this confused a user.
 
 This still isn't complete but the remaining ones I felt were rather niche and I
-am not familiar enough with the to sufficiently document their purpose or usage.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+am not familiar enough with them to sufficiently document their purpose or
+usage.
 ---
+ doc/build-helpers/fetchers.chapter.md | 72 ++++++++++++++++++++-------
+ 1 file changed, 55 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355685
-base-commit: 360e88231c3137c6aedc60c7f5570ae1722ec83e
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index 21cadfaa21fa..d37a2fecaccd 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -755,25 +755,63 @@ Used with Subversion. Expects `url` to a Subversion directory, `rev`, and `hash`
+ 
+ Used with Git. Expects `url` to a Git repo, `rev`, and `hash`. `rev` in this case can be full the git commit id (SHA1 hash) or a tag name like `refs/tags/v1.0`.
+ 
+-Additionally, the following optional arguments can be given: `fetchSubmodules = true` makes `fetchgit` also fetch the submodules of a repository. If `deepClone` is set to true, the entire repository is cloned as opposing to just creating a shallow clone. `deepClone = true` also implies `leaveDotGit = true` which means that the `.git` directory of the clone won't be removed after checkout.
++Additionally, the following optional arguments can be given:
+ 
+-If only parts of the repository are needed, `sparseCheckout` can be used. This will prevent git from fetching unnecessary blobs from server, see [git sparse-checkout](https://git-scm.com/docs/git-sparse-checkout) for more information:
++*`fetchSubmodules`* (Boolean)
+ 
+-```nix
+-{ stdenv, fetchgit }:
+-
+-stdenv.mkDerivation {
+-  name = "hello";
+-  src = fetchgit {
+-    url = "https://...";
+-    sparseCheckout = [
+-      "directory/to/be/included"
+-      "another/directory"
+-    ];
+-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+-  };
+-}
+-```
++: Whether to also fetch the submodules of a repository.
++
++*`fetchLFS`* (Boolean)
++
++: Whether to fetch LFS objects.
++
++*`postFetch`* (String)
++
++: Shell code executed after the file has been fetched successfully.
++  This can do things like check or transform the file.
++
++*`leaveDotGit`* (Boolean)
++
++: Whether the `.git` directory of the clone should *not* be removed after checkout.
++
++  Be warned though that the git repository format is not stable and this flag is therefore not suitable for actual use by itself.
++  Only use this for testing purposes or in conjunction with removing the `.git` directory in `postFetch`.
++
++*`deepClone`* (Boolean)
++
++: Clone the entire repository as opposing to just creating a shallow clone.
++  This implies `leaveDotGit`.
++
++*`sparseCheckout`* (List of String)
++
++: Prevent git from fetching unnecessary blobs from server.
++  This is useful if only parts of the repository are needed.
++
++  ::: {.example #ex-fetchgit-sparseCheckout}
++
++  # Use `sparseCheckout` to only include some directories:
++
++  ```nix
++  { stdenv, fetchgit }:
++
++  stdenv.mkDerivation {
++    name = "hello";
++    src = fetchgit {
++      url = "https://...";
++      sparseCheckout = [
++        "directory/to/be/included"
++        "another/directory"
++      ];
++      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++    };
++  }
++  ```
++  :::
++
++  See [git sparse-checkout](https://git-scm.com/docs/git-sparse-checkout) for more information.
++
++Some additional parameters for niche use-cases can be found listed in the function parameters in the declaration of `fetchgit`: `pkgs/build-support/fetchgit/default.nix`.
++Future parameters additions might also happen without immediately being documented here.
+ 
+ ## `fetchfossil` {#fetchfossil}
+ 

@@ -1,35 +1,30 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/29] buildDotnetModule: respect self-contained setting in restore
-Date: Wed, 13 Nov 2024 21:20:50 +0000
-Message-ID: <355753.patch.aa0289eda408@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/29] netcoredbg: explicitly disable dotnet-runtime
+Date: Wed, 13 Nov 2024 21:20:51 +0000
+Message-ID: <355753.patch.d9f506c5c354@nixpkgs.nixlore.dev>
 In-Reply-To: <355753@nixpkgs.nixlore.dev>
 References: <355753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753/commits/aa0289eda408174dc490a729ed77d6542ec2e49d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753/commits/d9f506c5c35456ea5e49a5ab91593e8c2caf0937
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-dotnet-module/hooks/dotnet-configure-hook.sh      | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ne/netcoredbg/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-index 4e08534f992e..aa7823331c42 100644
---- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-+++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-configure-hook.sh
-@@ -24,6 +24,12 @@ dotnetConfigureHook() {
-         local -r parallelFlag="--disable-parallel"
-     fi
+diff --git a/pkgs/by-name/ne/netcoredbg/package.nix b/pkgs/by-name/ne/netcoredbg/package.nix
+index 6d091e257b6f..48d62500e116 100644
+--- a/pkgs/by-name/ne/netcoredbg/package.nix
++++ b/pkgs/by-name/ne/netcoredbg/package.nix
+@@ -43,6 +43,7 @@ let
  
-+    if [[ -n ${dotnetSelfContainedBuild-} ]]; then
-+        dotnetRestoreFlagsArray+=("-p:SelfContained=true")
-+    else
-+        dotnetRestoreFlagsArray+=("-p:SelfContained=false")
-+    fi
-+
-     dotnetRestore() {
-         local -r projectFile="${1-}"
-         for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
+   managed = buildDotnetModule {
+     inherit pname version src dotnet-sdk;
++    dotnet-runtime = null;
+ 
+     projectFile = "src/managed/ManagedPart.csproj";
+     nugetDeps = ./deps.nix;

@@ -1,296 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.optax: 0.2.3 -> 0.2.4
-Date: Wed, 13 Nov 2024 15:58:12 +0000
-Message-ID: <355655.c2474028837@nixpkgs.nixlore.dev>
-In-Reply-To: <355655@nixpkgs.nixlore.dev>
-References: <355655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pay-respects: init at 0.4.18; nixos/pay-respects: init module
+Date: Wed, 13 Nov 2024 16:00:07 +0000
+Message-ID: <355694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355655#issuecomment-2474028837
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355694
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A maintained replacement for `thefuck`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Resolves #355631
 
-Command: `nixpkgs-review pr 355655`
+## Things done
 
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  :white_check_mark: 76 packages built:
-
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.corner
-- python311Packages.corner.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.nutpie
-- python311Packages.nutpie.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  :white_check_mark: 76 packages built:
-
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.corner
-- python311Packages.corner.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.nutpie
-- python311Packages.nutpie.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 32 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 22 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-
-  :white_check_mark: 30 packages built:
-
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/355694
+base-commit: 7f560e226f2c73370dfce11dcddb5377b3a923b9

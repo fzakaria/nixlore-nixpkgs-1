@@ -1,50 +1,93 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/50] pkgs/by-name/[abc].+ Migrate to new Darwin SDK
-Date: Wed, 13 Nov 2024 01:02:56 +0000
-Message-ID: <355564@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/50] aegisub: migrate to new apple-sdk pattern
+Date: Wed, 13 Nov 2024 01:02:57 +0000
+Message-ID: <355564.patch.1c98d0315617@nixpkgs.nixlore.dev>
+In-Reply-To: <355564@nixpkgs.nixlore.dev>
+References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/1c98d03156172d003419531370ba571f6b158dd4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Removed references to darwin.apple_sdk.frameworks.
-2. Automatically formatted to RFC style.
-
-Tracking: #354146
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ae/aegisub/package.nix | 34 +++++++----------------------
+ 1 file changed, 8 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355564
-base-commit: 526e1f65881f46ac90f8ec46221959fc88c3fa77
+diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+index da6bd3107312..530e6ac00189 100644
+--- a/pkgs/by-name/ae/aegisub/package.nix
++++ b/pkgs/by-name/ae/aegisub/package.nix
+@@ -4,7 +4,6 @@
+   boost,
+   cmake,
+   config,
+-  darwin,
+   expat,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -46,16 +45,6 @@
+   useBundledLuaJIT ? false,
+ }:
+ 
+-let
+-  inherit (darwin.apple_sdk.frameworks)
+-    AppKit
+-    Carbon
+-    Cocoa
+-    CoreFoundation
+-    CoreText
+-    IOKit
+-    OpenAL;
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aegisub";
+   version = "3.3.3";
+@@ -101,20 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+   ]
+   ++ lib.optionals alsaSupport [ alsa-lib ]
+-  ++ lib.optionals openalSupport [
+-    (if stdenv.hostPlatform.isDarwin then OpenAL else openal)
+-  ]
++  ++ lib.optionals (openalSupport && !stdenv.hostPlatform.isDarwin) [ openal ]
+   ++ lib.optionals portaudioSupport [ portaudio ]
+   ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
+-  ++ lib.optionals spellcheckSupport [ hunspell ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    AppKit
+-    Carbon
+-    Cocoa
+-    CoreFoundation
+-    CoreText
+-    IOKit
+-  ];
++  ++ lib.optionals spellcheckSupport [ hunspell ];
+ 
+   hardeningDisable = [
+     "bindnow"
+@@ -148,6 +127,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeBuildDir = "build-directory";
+ 
++  cmakeFlags = lib.optionals (stdenv.hostPlatform.isDarwin && !openalSupport) [
++    # OpenAL is in the SDK and linked unless we disable it
++    "-DWITH_OPENAL=OFF"
++  ];
++
+   strictDeps = true;
+ 
+   meta = {
+@@ -161,9 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     # The Aegisub sources are itself BSD/ISC, but they are linked against GPL'd
+     # softwares - so the resulting program will be GPL
+-    license = with lib.licenses; [
+-      bsd3
+-    ];
++    license = with lib.licenses; [ bsd3 ];
+     mainProgram = "aegisub";
+     maintainers = with lib.maintainers; [ AndersonTorres wegank ];
+     platforms = lib.platforms.unix;

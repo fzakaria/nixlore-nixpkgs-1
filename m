@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/bat: init bat module
-Date: Wed, 13 Nov 2024 00:19:38 +0000
-Message-ID: <350079.rc1839062034@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 14:01:33 +0000
+Message-ID: <350079.rc1840338162@nixpkgs.nixlore.dev>
 In-Reply-To: <350079.rc1838567385@nixpkgs.nixlore.dev>
 References: <350079@nixpkgs.nixlore.dev> <350079.rc1838567385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350079#discussion_r1839062034
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350079#discussion_r1840338162
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    enableExtras = mkEnableOption "`bat`'s extra scripts and utilities";
 > +    # TODO: Somehow turn this into a structured submodule per RFC 0042.
 
-Yes, extraConfig. It being lines feels strange because it is really just a list of arguments
+Not exactly sure if I did this correctly, but extraConfig is now a `listOf` `str`

@@ -1,310 +1,156 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/alist: init
-Date: Wed, 13 Nov 2024 17:47:42 +0000
-Message-ID: <355716.patch.662685a42111@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixosTests.alist: init
+Date: Wed, 13 Nov 2024 17:47:43 +0000
+Message-ID: <355716.patch.bf5eb535c367@nixpkgs.nixlore.dev>
 In-Reply-To: <355716@nixpkgs.nixlore.dev>
 References: <355716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716/commits/662685a421112b0572b4faac365439e7fdef4e85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716/commits/bf5eb535c36719dcaefa3a3153be7e1165d71027
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/web-apps/alist.nix | 272 ++++++++++++++++++++++
- 2 files changed, 273 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/alist.nix
+ nixos/tests/alist.nix     | 118 ++++++++++++++++++++++++++++++++++++++
+ nixos/tests/all-tests.nix |   1 +
+ 2 files changed, 119 insertions(+)
+ create mode 100644 nixos/tests/alist.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0d91b467bff9..d22770a22fc0 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1525,6 +1525,7 @@
-   ./services/web-apps/actual.nix
-   ./services/web-apps/agorakit.nix
-   ./services/web-apps/akkoma.nix
-+  ./services/web-apps/alist.nix
-   ./services/web-apps/alps.nix
-   ./services/web-apps/anuko-time-tracker.nix
-   ./services/web-apps/artalk.nix
-diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
+diff --git a/nixos/tests/alist.nix b/nixos/tests/alist.nix
 new file mode 100644
-index 000000000000..765b193c4d91
+index 000000000000..943b0a9fea2f
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/alist.nix
-@@ -0,0 +1,272 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
++++ b/nixos/tests/alist.nix
+@@ -0,0 +1,118 @@
++{ lib, ... }:
 +let
-+  cfg = config.services.alist;
-+  settingsFormat = pkgs.formats.json { };
++  certs = import ./common/acme/server/snakeoil-certs.nix;
++  domain = certs.domain;
 +in
 +{
-+  meta = {
-+    maintainers = with lib.maintainers; [ moraxyc ];
-+  };
++  name = "alist";
 +
-+  options = {
-+    services.alist = {
-+      enable = lib.mkEnableOption "alist, a file list program";
-+      debug = lib.mkEnableOption "debug mode of alist";
++  meta.maintainers = with lib.maintainers; [ moraxyc ];
 +
-+      user = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+        description = "Alist user name. If this is not set, a user named `alist` will be created.";
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      security.pki.certificateFiles = [ certs.ca.cert ];
++      environment.systemPackages = with pkgs; [
++        curl
++        alist
++        sudo
++      ];
++      networking.hosts = {
++        "::1" = [ domain ];
 +      };
-+
-+      group = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = null;
-+        description = "Alist group name. If this is not set, a group named `alist` will be created.";
-+      };
-+
-+      stateDir = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/var/lib/alist";
-+        description = "Alist stores data and config file in this directory.";
-+      };
-+
-+      mutableConfig = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = "Allow Alist to persist settings in the config file.";
-+      };
-+
-+      extraFlags = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = [ ];
-+        example = [ "--dev" ];
-+        description = ''
-+          Extra flags passed to the alist command.
-+        '';
-+      };
-+
-+      package = lib.mkPackageOption pkgs "alist" { };
-+
-+      settings = lib.mkOption {
-+        type = lib.types.submodule {
-+          freeformType = settingsFormat.type;
-+          options = {
-+            jwt_secret = lib.mkOption {
-+              type = lib.types.nullOr (lib.types.attrsOf lib.types.path);
-+              example = {
-+                _secret = "/run/secrets/alist-jwt";
-+              };
-+              default = null;
-+              description = ''
-+                The secret used to sign the JWT token, should be a random string.
-+
-+                This setting is optional. However, please note that if `mutableConfig`
-+                is set to false and this option is not configured, Alist will generate
-+                a different `jwt_secret` each time it restarts.
-+                This may affect the functionality of the `sign` feature as well as session persistence.
-+              '';
-+            };
-+            database = {
-+              type = lib.mkOption {
-+                type = lib.types.enum [
-+                  "sqlite3"
-+                  "mysql"
-+                  "postgres"
-+                ];
-+                default = "sqlite3";
-+                description = ''
-+                  Database type to use.
-+                '';
-+              };
-+              password = lib.mkOption {
-+                type = lib.types.nullOr (lib.types.attrsOf lib.types.path);
-+                default = null;
-+                example = {
-+                  _secret = "/run/secrets/alist-db-password";
-+                };
-+                description = "Database password";
-+              };
-+              db_file = lib.mkOption {
-+                type = lib.types.str;
-+                default = "/var/lib/alist/data.db";
-+                description = "Location where to store the database. This is only used by sqlite3.";
-+              };
-+              dsn = lib.mkOption {
-+                type = lib.types.nullOr lib.types.str;
-+                default = null;
-+                example = "";
-+                description = ''
-+                  A flexible way to configure the database connection.
-+                  Supports connecting via Unix sockets or other non-standard configurations.
-+
-+                  Example (MySQL):
-+                    `root:password@unix(/run/mysqld/mysqld.sock)/testdb?charset=utf8mb4&parseTime=True&loc=Local`
-+
-+                  Example (PostgreSQL):
-+                    `user=username password=password host=/run/postgresql dbname=dbname port=5432 sslmode=disable``
-+
-+                  For more details, see <https://gorm.io/docs/connecting_to_the_database.html>.
-+                '';
-+              };
-+            };
-+            scheme = {
-+              address = lib.mkOption {
-+                type = lib.types.str;
-+                default = "[::1]";
-+                description = ''
-+                  The ip address to listen on.
-+                '';
-+              };
-+              http_port = lib.mkOption {
-+                type = lib.types.nullOr lib.types.port;
-+                default = 5244;
-+                apply = v: if v != null then v else -1;
-+                description = ''
-+                  The http port to listen on, default `5244`, set it to `null` to disable `http`.
-+                '';
-+              };
-+              https_port = lib.mkOption {
-+                type = lib.types.nullOr lib.types.port;
-+                default = null;
-+                apply = v: if v != null then v else -1;
-+                description = ''
-+                  The https port to listen on, default `null`, set it to non `null` to enable `https`.
-+                '';
-+              };
-+              unix_file = lib.mkOption {
-+                type = lib.types.nullOr lib.types.str;
-+                default = null;
-+                description = ''
-+                  Unix socket file path to listen on, default empty, set it to non empty to enable unix socket.
-+                '';
-+              };
-+              unix_file_perm = lib.mkOption {
-+                type = lib.types.nullOr lib.types.str;
-+                default = null;
-+                description = ''
-+                  Unix socket file permission, set to the appropriate permissions, like `0644`.
-+                '';
-+              };
-+            };
++      services.alist = {
++        enable = true;
++        mutableConfig = true;
++        settings = {
++          scheme = {
++            # Test CAP_NET_BIND_SERVICE
++            https_port = 443;
++            http_port = 5244;
++            cert_file = certs.${domain}.cert;
++            key_file = certs.${domain}.key;
 +          };
 +        };
-+        # Remove jwt_secret to let Alist generate a random one.
-+        apply = s: if s.jwt_secret == null then lib.removeAttrs s [ "jwt_secret" ] else s;
-+        default = { };
-+        description = ''
-+          The alist configuration, see <https://alist.nn.ci/config/configuration.html>
-+          for possible options.
-+
-+          Options containing secret data should be set to an attribute set
-+          containing the attribute `_secret`. This attribute should be a string
-+          or structured JSON with `quote = false;`, pointing to a file that
-+          contains the value the option should be set to.
-+        '';
 +      };
 +    };
-+  };
 +
-+  config = lib.mkIf cfg.enable {
-+    services.alist.settings = {
-+      # Let Alist read tls-related configurations from environment variables
-+      force = false;
-+      # systemd.services.alist.serviceConfig.PrivateTmp
-+      temp_dir = "/tmp";
-+    };
++  testScript = ''
++    import json
 +
-+    # Alist may store files in local paths, so make the alist user permanent.
-+    users.users.alist = lib.mkIf (cfg.user == null) {
-+      description = "Alist user";
-+      isSystemUser = true;
-+      group = if (cfg.group == null) then "alist" else cfg.group;
-+    };
-+    users.groups.alist = lib.mkIf (cfg.group == null) { };
++    machine.wait_for_unit("alist.service")
 +
-+    systemd.services.alist = {
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      # If mutableConfig is true, overwrite the contents of cfg.settings to the existing configuration
-+      preStart =
-+        utils.genJqSecretsReplacementSnippet cfg.settings "/run/alist/new"
-+        + lib.optionalString cfg.mutableConfig ''
-+          if [ -e "${cfg.stateDir}/config.json" ]; then
-+            cp "${cfg.stateDir}/config.json" /run/alist/old
-+            ${lib.getExe pkgs.jq} -s '.[0] * .[1]' /run/alist/old /run/alist/new > /run/alist/result
-+            mv /run/alist/result /run/alist/new
-+            rm -f /run/alist/old
-+          fi
-+        ''
-+        + ''
-+          mv /run/alist/new "${cfg.stateDir}/config.json"
-+        ''
-+        + lib.optionalString ((cfg.settings.scheme.cert_file or null) != null) ''
-+          export ALIST_CERT_FILE="''${CREDENTIALS_DIRECTORY}/tls-cert"
-+        ''
-+        + lib.optionalString ((cfg.settings.scheme.key_file or null) != null) ''
-+          export ALIST_KEY_FILE="''${CREDENTIALS_DIRECTORY}/tls-key"
-+        '';
-+      serviceConfig =
-+        let
-+          needPerm =
-+            (cfg.settings.scheme.http_port != -1 && cfg.settings.scheme.http_port < 1024)
-+            || (cfg.settings.scheme.https_port != -1 && cfg.settings.scheme.https_port < 1024);
-+        in
-+        {
-+          ExecStart =
-+            "${lib.getExe cfg.package} server --log-std "
-+            + lib.escapeShellArgs (
-+              [
-+                "--data"
-+                cfg.stateDir
-+              ]
-+              ++ lib.optional cfg.debug "--debug"
-+              ++ cfg.extraFlags
-+            );
-+          Type = "simple";
-+          User = if cfg.user == null then "alist" else cfg.user;
-+          Group = if cfg.group == null then "alist" else cfg.group;
-+          Restart = "on-failure";
-+          RestartSec = "10s";
-+          StateDirectory = "alist";
-+          RuntimeDirectory = "alist";
-+          WorkingDirectory = cfg.stateDir;
-+          LoadCredential =
-+            lib.optional (
-+              (cfg.settings.scheme.cert_file or null) != null
-+            ) "tls-cert:${cfg.settings.scheme.cert_file}"
-+            ++ lib.optional (
-+              (cfg.settings.scheme.key_file or null) != null
-+            ) "tls-key:${cfg.settings.scheme.key_file}";
++    # Test mutableConfig
++    with subtest("mutableConfig"):
++        machine.succeed("systemctl stop alist")
++        machine.succeed("""
++            echo '{"scheme": {"force_https": true}}' > /var/lib/alist/config.json
++        """)
++        machine.succeed("systemctl start alist")
++        machine.wait_for_unit("alist.service")
++        # Verify
++        result = json.loads(machine.succeed("cat /var/lib/alist/config.json"))
++        assert result['scheme']['force_https'] is True
++        machine.wait_for_open_port(5244)
++        machine.wait_for_open_port(443)
++        assert "https://${domain}" in machine.succeed("curl -I http://${domain}:5244/")
 +
-+          # Hardening
-+          PrivateTmp = true;
-+          PrivateUsers = !needPerm; # incompatible with CAP_NET_BIND_SERVICE
-+          NoNewPrivileges = true;
-+          RestrictSUIDSGID = true;
-+          RemoveIPC = true;
-+          PrivateDevices = true;
-+          ProtectClock = true;
-+          ProtectControlGroups = true;
-+          ProtectKernelLogs = true;
-+          ProtectKernelModules = true;
-+          ProtectHostname = true;
-+          ProtectProc = "invisible";
-+          MemoryDenyWriteExecute = true;
-+          UMask = "0077";
-+          AmbientCapabilities = lib.optional needPerm "CAP_NET_BIND_SERVICE";
-+          CapabilityBoundingSet = lib.optional needPerm "CAP_NET_BIND_SERVICE";
-+          SystemCallFilter = [
-+            "@system-service"
-+            "~@privileged"
-+          ];
-+        };
-+    };
-+  };
++    with subtest("Ping"):
++        assert "pong" in machine.succeed("curl --fail --max-time 10 http://${domain}:5244/ping")
++        assert "pong" in machine.succeed("curl --fail --max-time 10 https://${domain}/ping")
++
++    # Set admin password
++    machine.succeed("alist admin set password --data /var/lib/alist")
++
++    with subtest("Get token"):
++        result = json.loads(machine.succeed("""
++            curl --fail -X POST --json '{ "username": "admin", "password": "password"}' \
++            https://${domain}/api/auth/login
++        """))
++        token = result['data']['token']
++
++    with subtest("Add local storage"):
++        machine.succeed("sudo -ualist mkdir -p /var/lib/alist/storage1")
++        result = machine.succeed("""
++          curl --fail -X POST --header 'Authorization: %s' \
++              --json '{
++                "mount_path": "/storage1",
++                "order": 0,
++                "remark": "",
++                "cache_expiration": 30,
++                "web_proxy": false,
++                "webdav_policy": "native_proxy",
++                "down_proxy_url": "",
++                "extract_folder": "front",
++                "enable_sign": false,
++                "driver": "Local",
++                "order_by": "name",
++                "order_direction": "asc",
++                "addition": "{\\"root_folder_path\\":\\"/var/lib/alist/storage1\\",\\"thumbnail\\":false,\\"thumb_cache_folder\\":\\"\\",\\"show_hidden\\":true,\\"mkdir_perm\\":\\"777\\"}"
++              }' 'https://${domain}/api/admin/storage/create'
++        """ % token)
++
++    with subtest("Upload and Download"):
++        machine.succeed(f"""
++          echo HelloWorld > /tmp/hello
++          curl -X PUT --form 'file=@/tmp/hello' \
++            --header 'Authorization: {token}' \
++            --header 'File-Path: %2Fstorage1%2Fhello' \
++            --header 'As-Task: false' \
++            'https://${domain}/api/fs/form'
++        """)
++        result = json.loads(machine.succeed("""
++          curl -X POST --header 'Authorization: %s' \
++            --json '{
++                "path": "/storage1/hello",
++                "password": "",
++                "page": 1,
++                "per_page": 0,
++                "refresh": false
++              }' 'https://${domain}/api/fs/get'
++        """ % token))
++        sign = result['data']['sign']
++        assert "HelloWorld" in machine.succeed("curl --fail 'https://${domain}/d/storage1/hello?sign=%s'" % sign)
++
++        # Verify local file
++        assert "HelloWorld" in machine.succeed("cat /var/lib/alist/storage1/hello")
++  '';
 +}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 652e0fd503e9..14f42c76d2b3 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -201,6 +201,7 @@ in
+     _module.args.confined = true;
+   };
+   alice-lg = runTest ./alice-lg.nix;
++  alist = runTest ./alist.nix;
+   alloy = runTest ./alloy.nix;
+   allTerminfo = runTest ./all-terminfo.nix;
+   alps = runTest ./alps.nix;

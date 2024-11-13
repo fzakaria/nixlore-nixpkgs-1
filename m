@@ -1,17 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.73 -> 0.0.74
-Date: Wed, 13 Nov 2024 01:04:33 +0000
-Message-ID: <355553.r2431298663@nixpkgs.nixlore.dev>
-In-Reply-To: <355553@nixpkgs.nixlore.dev>
-References: <355553@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-i18n on Darwin
+Date: Wed, 13 Nov 2024 01:09:17 +0000
+Message-ID: <355537.c2472077163@nixpkgs.nixlore.dev>
+In-Reply-To: <355537@nixpkgs.nixlore.dev>
+References: <355537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355553#pullrequestreview-2431298663
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355537#issuecomment-2472077163
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+Looks like this was broken by the Clang 16 update last year. I opened https://github.com/NixOS/nixpkgs/pull/355565 to fix.

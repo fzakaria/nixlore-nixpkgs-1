@@ -1,30 +1,39 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v4l2-to-ndi: init at 0-unstable-2022-09-14
-Date: Tue, 12 Nov 2024 14:08:31 +0000
-Message-ID: <279586.rc1838167999@nixpkgs.nixlore.dev>
-In-Reply-To: <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
-References: <279586@nixpkgs.nixlore.dev> <279586.patch.7c9ed8196298@nixpkgs.nixlore.dev>
+Subject: Re: swayosd: New version isn't backwards compatible and doesn't work out of the box
+Date: Wed, 13 Nov 2024 19:40:10 +0000
+Message-ID: <280041.c2474583192@nixpkgs.nixlore.dev>
+In-Reply-To: <280041@nixpkgs.nixlore.dev>
+References: <280041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279586#discussion_r1838167999
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280041#issuecomment-2474583192
+X-GitHub-Login: haras-unicorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/v4/v4l2-to-ndi/package.nix b/pkgs/by-name/v4/v4l2-to-ndi/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  curl,
-> +  avahi,
-> +  ndi,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "v4l2-to-ndi";
-> +  version = "unstable-2022-09-14";
+For anyone running into this issue - for me the fix was adding this in my nixos configuration
 
-```suggestion
-  version = "0-unstable-2022-09-14";
+```nix
+    environment.systemPackages = [ pkgs.swayosd ];
+    services.udev.packages = [ pkgs.swayosd ];
+
+    systemd.services.swayosd-libinput-backend = {
+      description = "SwayOSD LibInput backend for listening to certain keys like CapsLock, ScrollLock, VolumeUp, etc.";
+      documentation = [ "https://github.com/ErikReider/SwayOSD" ];
+      wantedBy = [ "graphical.target" ];
+      partOf = [ "graphical.target" ];
+      after = [ "graphical.target" ];
+
+      serviceConfig = {
+        Type = "dbus";
+        BusName = "org.erikreider.swayosd";
+        ExecStart = "${pkgs.swayosd}/bin/swayosd-libinput-backend";
+        Restart = "on-failure";
+      };
+    };
 ```
-I missed this last time.
+
+now im getting nice ui about caps lock num lock and all the various locks on my screen :)
+
+i found this file in the result of the swayosd package - maybe there should be a nixos module for swayosd-libinput-backend service?

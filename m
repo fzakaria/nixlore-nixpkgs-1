@@ -1,84 +1,45 @@
-From: "wattmto" <dev@wattmto.dev>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macskk: init at 1.4.1
-Date: Wed, 13 Nov 2024 10:06:28 +0000
-Message-ID: <355636.patch.807dd189263c@nixpkgs.nixlore.dev>
-In-Reply-To: <355636@nixpkgs.nixlore.dev>
-References: <355636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kcl: 0.10.0 -> 0.10.9
+Date: Wed, 13 Nov 2024 10:22:20 +0000
+Message-ID: <355637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355636/commits/807dd189263c3d2adc0087c7a0e0f2822a639352
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355637
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/macskk/package.nix | 59 ++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/ma/macskk/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ma/macskk/package.nix b/pkgs/by-name/ma/macskk/package.nix
-new file mode 100644
-index 000000000000..c366d41a76fe
---- /dev/null
-+++ b/pkgs/by-name/ma/macskk/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  _7zz,
-+  cpio,
-+  xar,
-+  darwin,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "macskk";
-+  version = "1.4.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/mtgto/macSKK/releases/download/${finalAttrs.version}/macSKK-${finalAttrs.version}.dmg";
-+    hash = "sha256-lLIFVGwt3VDsXRRGczY5VeqUyUgkX+G9tB3SGrO0voM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    _7zz
-+    cpio
-+    xar
-+  ] ++ lib.optionals stdenvNoCC.hostPlatform.isAarch64 [ darwin.autoSignDarwinBinariesHook ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    7zz x $src
-+    xar -xf macSKK-${finalAttrs.version}.pkg
-+    cat app.pkg/Payload | gunzip -dc | cpio -i
-+    cat dict.pkg/Payload | gunzip -dc | cpio -i
-+
-+    runHook postUnpack
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out"/Library/{Containers,Input\ Methods}
-+    mkdir -p "$out/bin"
-+    cp -a "Library/Input Methods/macSKK.app" "$out/Library/Input Methods/"
-+    cp -a "Library/Containers/net.mtgto.inputmethod.macSKK" "$out/Library/Containers/"
-+    ln -s "$out/Library/Input Methods/macSKK.app/Contents/MacOS/macSKK" "$out/bin/macSKK"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Yet Another macOS SKK Input Method";
-+    homepage = "https://github.com/mtgto/macSKK";
-+    changelog = "https://github.com/mtgto/macSKK/blob/${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ wattmto ];
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "macSKK";
-+  };
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355637
+base-commit: fa06fc608800145cdeff66994ddc5fec3fccfe24

@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fritz-exporter: 2.5.0 -> 2.5.1
-Date: Wed, 13 Nov 2024 18:54:24 +0000
-Message-ID: <355688.c2474473613@nixpkgs.nixlore.dev>
-In-Reply-To: <355688@nixpkgs.nixlore.dev>
-References: <355688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lima`: 0.22.1 -> 1.0.1 (also fixes `vz`)
+Date: Wed, 13 Nov 2024 18:54:29 +0000
+Message-ID: <355729.rc1841005693@nixpkgs.nixlore.dev>
+In-Reply-To: <355729.patch.9254e653c164@nixpkgs.nixlore.dev>
+References: <355729@nixpkgs.nixlore.dev> <355729.patch.9254e653c164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355688#issuecomment-2474473613
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355729#discussion_r1841005693
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -7,29 +7,34 @@
+> [...]
+> -  vendorHash = "sha256-P0Qnfu/cqLveAwz9jf/wTXxkoh0jvazlE5C/PcUrWsA=";
+> +  passthru.updateScript = nix-update-script { };
+>  
+> -  nativeBuildInputs = [ makeWrapper installShellFiles ]
+> +  vendorHash = "sha256-nNSBwvhKSWs6to37+RLziYQqVOYfvjYib3fRRALACho=";
+> +
+> +  nativeBuildInputs = [ makeWrapper installShellFiles patchelf ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcrun sigtool ];
+
+`xcbuild.xcrun` is no longer required. What’s `patchelf` for?

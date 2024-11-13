@@ -1,17 +1,17 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lockfiles bloat the Nixpkgs tarball
-Date: Wed, 13 Nov 2024 10:43:58 +0000
-Message-ID: <327064.c2473150944@nixpkgs.nixlore.dev>
-In-Reply-To: <327064@nixpkgs.nixlore.dev>
-References: <327064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] visual-hexdiff: init at 0.0.53
+Date: Wed, 13 Nov 2024 12:17:56 +0000
+Message-ID: <327172.c2473450143@nixpkgs.nixlore.dev>
+In-Reply-To: <327172@nixpkgs.nixlore.dev>
+References: <327172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327064#issuecomment-2473150944
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327172#issuecomment-2473450143
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> zstd or other means of compression are not relevant to this discussion.
+> Is there any way to signal the name this package has on Repology?
 
-Well, if nix could decompress and cache files, say `builtins.fromJSON (builtins.decompress ./lock.json.zstd)`
+Yes, by making the necessary changes in https://github.com/repology/repology-rules/. Though in this case we may also need to rename hexdiff in nixpkgs.

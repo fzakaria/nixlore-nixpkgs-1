@@ -1,35 +1,43 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] scarab: add sigmasquadron as co-maintainer
-Date: Wed, 13 Nov 2024 16:42:46 +0000
-Message-ID: <355700.patch.ade41e6fd783@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] seabios: adopt
+Date: Wed, 13 Nov 2024 16:42:47 +0000
+Message-ID: <355700.patch.2ed86e28551d@nixpkgs.nixlore.dev>
 In-Reply-To: <355700@nixpkgs.nixlore.dev>
 References: <355700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355700/commits/ade41e6fd7832b4696be7cae737a59d076cbae16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355700/commits/2ed86e28551d21963ce6f27b85ead00a133446be
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also removes an unused parenthesis.
+
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/tools/games/scarab/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/se/seabios/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/games/scarab/default.nix b/pkgs/tools/games/scarab/default.nix
-index 62cd0f2b4c4a..4bf15142a618 100644
---- a/pkgs/tools/games/scarab/default.nix
-+++ b/pkgs/tools/games/scarab/default.nix
-@@ -76,7 +76,10 @@ buildDotnetModule rec {
-     downloadPage = "https://github.com/fifty-six/Scarab/releases";
-     changelog = "https://github.com/fifty-six/Scarab/releases/tag/v${version}";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ huantian ];
-+    maintainers = with lib.maintainers; [
-+      huantian
-+      sigmasquadron
-+    ];
-     mainProgram = "Scarab";
-     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/se/seabios/package.nix b/pkgs/by-name/se/seabios/package.nix
+index a6070810332b..619db76a88d8 100644
+--- a/pkgs/by-name/se/seabios/package.nix
++++ b/pkgs/by-name/se/seabios/package.nix
+@@ -9,7 +9,7 @@
+   ___build-type ? "csm",
+ }:
+ 
+-assert lib.elem (___build-type) [
++assert lib.elem ___build-type [
+   "coreboot"
+   # SeaBIOS with CSM (Compatible Support Module) support; learn more at
+   # https://www.electronicshub.org/what-is-csm-bios/
+@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+       use of coreboot.
+     '';
+     license = with lib.licenses; [ lgpl3Plus ];
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [ sigmasquadron ];
+     platforms = lib.systems.inspect.patternLogicalAnd lib.systems.inspect.patterns.isUnix lib.systems.inspect.patterns.isx86;
+     badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
    };

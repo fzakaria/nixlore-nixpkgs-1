@@ -1,19 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pylibjpeg-libjpeg: enable tests
-Date: Wed, 13 Nov 2024 01:47:49 +0000
-Message-ID: <330028.c2472144647@nixpkgs.nixlore.dev>
-In-Reply-To: <330028@nixpkgs.nixlore.dev>
-References: <330028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardinfo2: init at 2.2.4
+Date: Wed, 13 Nov 2024 09:22:52 +0000
+Message-ID: <330051.rc1839821416@nixpkgs.nixlore.dev>
+In-Reply-To: <330051.rc1837082065@nixpkgs.nixlore.dev>
+References: <330051@nixpkgs.nixlore.dev> <330051.rc1837082065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330028#issuecomment-2472144647
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330051#discussion_r1839821416
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I fixed the previous `gdcm` build failure on Darwin in another PR but there's now a new Darwin-specific error in that dependency.
-> 
-> So was it finally resolved? I think we can temporarily not enable test before solving the problem.
+> diff --git a/pkgs/by-name/ha/hardinfo2/package.nix b/pkgs/by-name/ha/hardinfo2/package.nix
+> @@ -28,15 +28,15 @@
+> [...]
+> +  version = "2.2.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "hardinfo2";
+>      repo = "hardinfo2";
+> -    rev = "260d4c58520ec38743b8ce6554c89cf622227e90"; # features fixes for nixos
+> -    hash = "sha256-r29+r3KWvbdlzP3zVa/AcKT3WavanJvMtQmRDUMDVkU=";
+> +    rev = "refs/tags/release-${finalAtrs.version}"; # features fixes for nixos
 
-It was possible to remove `gdcm` from the test inputs.
+Outdated comment still exists.

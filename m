@@ -1,17 +1,37 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eddie: init at 2.24.4
-Date: Wed, 13 Nov 2024 10:15:01 +0000
-Message-ID: <332532.r2432552571@nixpkgs.nixlore.dev>
-In-Reply-To: <332532@nixpkgs.nixlore.dev>
-References: <332532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vkdevicechooser: init at 1.1
+Date: Wed, 13 Nov 2024 11:35:38 +0000
+Message-ID: <332235.rc1840095906@nixpkgs.nixlore.dev>
+In-Reply-To: <332235.patch.94a555610950@nixpkgs.nixlore.dev>
+References: <332235@nixpkgs.nixlore.dev> <332235.patch.94a555610950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332532#pullrequestreview-2432552571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332235#discussion_r1840095906
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vk/vkdevicechooser/package.nix b/pkgs/by-name/vk/vkdevicechooser/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    meson
+> +    jq
+> +  ];
+> +
+> +  buildInputs = [
+> +    vulkan-headers
+> +    vulkan-utility-libraries
+> +    ninja
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+  nativeBuildInputs = [
+    meson
+    ninja
+    jq
+  ];
+
+  buildInputs = [
+    vulkan-headers
+    vulkan-utility-libraries
+```

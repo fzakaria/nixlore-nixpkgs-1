@@ -1,12 +1,12 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] steamguard-cli: add sigmasquadron as co-maintainer
-Date: Wed, 13 Nov 2024 16:42:44 +0000
-Message-ID: <355700.patch.4f41851f812e@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] fish: add sigmasquadron as co-maintainer
+Date: Wed, 13 Nov 2024 16:42:45 +0000
+Message-ID: <355700.patch.d4f3fe7de3c0@nixpkgs.nixlore.dev>
 In-Reply-To: <355700@nixpkgs.nixlore.dev>
 References: <355700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355700/commits/4f41851f812e94128eec495f4cfd8f74dadf206d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355700/commits/d4f3fe7de3c08389160b9ed1c3b057b959d20fe3
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/st/steamguard-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/programs/fish.nix | 2 +-
+ pkgs/shells/fish/default.nix    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/steamguard-cli/package.nix b/pkgs/by-name/st/steamguard-cli/package.nix
-index c5e8ac3f29e5..5293f90e7ebd 100644
---- a/pkgs/by-name/st/steamguard-cli/package.nix
-+++ b/pkgs/by-name/st/steamguard-cli/package.nix
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/dyc3/steamguard-cli";
-     license = with licenses; [ gpl3Only ];
-     mainProgram = "steamguard";
--    maintainers = with maintainers; [ surfaceflinger ];
-+    maintainers = with maintainers; [ surfaceflinger sigmasquadron ];
-     platforms = platforms.linux;
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index ef31a404bcb8..4d1eb6c36d99 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -313,5 +313,5 @@ in
+     '';
+ 
    };
+-
++  meta.maintainers = with lib.maintainers; [ sigmasquadron ];
  }
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 75353691a663..16462ba09f6e 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -315,7 +315,7 @@ let
+       changelog = "https://github.com/fish-shell/fish-shell/releases/tag/${version}";
+       license = licenses.gpl2Only;
+       platforms = platforms.unix;
+-      maintainers = with maintainers; [ adamcstephens cole-h winter ];
++      maintainers = with maintainers; [ adamcstephens cole-h winter sigmasquadron ];
+       mainProgram = "fish";
+     };
+ 

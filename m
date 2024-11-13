@@ -1,175 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "andrew-myer" <andrew-myer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docmost: init at 0.5.0
-Date: Wed, 13 Nov 2024 22:26:49 +0000
-Message-ID: <355762.patch.8d607a3c67ce@nixpkgs.nixlore.dev>
-In-Reply-To: <355762@nixpkgs.nixlore.dev>
-References: <355762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] semgrep{,-core}: 1.74.0 -> 1.104.0
+Date: Wed, 13 Nov 2024 22:33:04 +0000
+Message-ID: <355763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355762/commits/8d607a3c67cea0e46ea0eab54c1b716ab3e61ab5
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355763
+X-GitHub-Login: andrew-myer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docmost/bcrypt-lib.nix | 49 ++++++++++++++
- pkgs/by-name/do/docmost/package.nix    | 93 ++++++++++++++++++++++++++
- 2 files changed, 142 insertions(+)
- create mode 100644 pkgs/by-name/do/docmost/bcrypt-lib.nix
- create mode 100644 pkgs/by-name/do/docmost/package.nix
+Update semgrep to 1.96.0
 
-diff --git a/pkgs/by-name/do/docmost/bcrypt-lib.nix b/pkgs/by-name/do/docmost/bcrypt-lib.nix
-new file mode 100644
-index 000000000000..d8ecf08783bc
---- /dev/null
-+++ b/pkgs/by-name/do/docmost/bcrypt-lib.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  node-pre-gyp,
-+}:
-+let
-+  version = "5.1.1";
-+in
-+buildNpmPackage {
-+  pname = "bcrypt-lib";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "kelektiv";
-+    repo = "node.bcrypt.js";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-mgfYEgvgC5JwgUhU8Kn/f1D7n9ljnIODkKotEcxQnDQ=";
-+  };
-+
-+  npmDepsHash = "sha256-CPXZ/yLEjTBIyTPVrgCvb+UGZJ6yRZUJOvBSZpLSABY=";
-+
-+  nativeBuildInputs = [
-+    node-pre-gyp
-+  ];
-+
-+  npmBuildScript = "install";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    node-pre-gyp install --build-from-source
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+    cp -r lib -t $out
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Library that helps with hashing passwords";
-+    homepage = "https://github.com/kelektiv/node.bcrypt.js";
-+    license = with lib.licenses; [ mit ];
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+  };
-+}
-diff --git a/pkgs/by-name/do/docmost/package.nix b/pkgs/by-name/do/docmost/package.nix
-new file mode 100644
-index 000000000000..6aa792fdd546
---- /dev/null
-+++ b/pkgs/by-name/do/docmost/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  callPackage,
-+  stdenv,
-+  fetchFromGitHub,
-+  nodejs,
-+  pnpm,
-+  faketty,
-+  makeBinaryWrapper,
-+  jq,
-+}:
-+let
-+  bcrypt-lib = callPackage ./bcrypt-lib.nix { };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "docmost";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "docmost";
-+    repo = "docmost";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-IsnPIltC+xvkzqcioX4SLEcIBK3z+prlSQkgLfhsR8k=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "client"
-+  ];
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpm.configHook
-+    # See https://github.com/nrwl/nx/issues/22445 for why this is necessary
-+    faketty
-+    makeBinaryWrapper
-+    jq
-+  ];
-+
-+  pnpmWorkspaces = [
-+    "@docmost/editor-ext"
-+    "client"
-+    "server"
-+  ];
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      pnpmWorkspaces
-+      ;
-+    hash = "sha256-L3+eUwwoXPUYV9NIuG3MmqZH9gIsQJmu8zGIy/v2oF0=";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    faketty pnpm nx run @docmost/editor-ext:build
-+    faketty pnpm build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $client
-+    cp -r apps/client/dist $client
-+
-+    mkdir -p $out/bin
-+    cp -r apps/server/dist $out/dist
-+    cp -r node_modules $out/node_modules
-+
-+    makeWrapper ${lib.getExe nodejs} $out/bin/docmost \
-+      --add-flags "$out/dist/main.js"
-+  '';
-+
-+  postFixup = ''
-+    # Fix bcrypt node module
-+    install -D ${bcrypt-lib}/lib/binding/napi-v3/bcrypt_lib.node -t $out/node_modules/.pnpm/bcrypt@${bcrypt-lib.version}/node_modules/bcrypt/lib/binding/napi-v3
-+  '';
-+
-+  passthru.bcrypt-lib = bcrypt-lib;
-+
-+  meta = {
-+    description = "https://docmost.com/";
-+    homepage = "https://github.com/docmost/docmost";
-+    changelog = "https://github.com/docmost/docmost/releases/tag/v${finalAttrs.version}";
-+    license = with lib.licenses; [ agpl3Only ];
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    inherit (nodejs.meta) platforms;
-+    mainProgram = "docmost";
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355763
+base-commit: 77efc48642865afdd057ba4a0ffe9650490aa46b

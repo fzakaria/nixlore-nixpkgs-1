@@ -1,35 +1,19 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
-Date: Wed, 13 Nov 2024 15:08:01 +0000
-Message-ID: <355545.c2473889590@nixpkgs.nixlore.dev>
-In-Reply-To: <355545@nixpkgs.nixlore.dev>
-References: <355545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.postgresql: run tests with JIT as well
+Date: Wed, 13 Nov 2024 15:12:50 +0000
+Message-ID: <355502.r2433553994@nixpkgs.nixlore.dev>
+In-Reply-To: <355502@nixpkgs.nixlore.dev>
+References: <355502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545#issuecomment-2473889590
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355502#pullrequestreview-2433553994
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We'll probably want to expose JIT support via an attribute, but I won't block a correctness-fix on that.
 
-Command: `nixpkgs-review pr 355545`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- cinny (cinny-unwrapped)
-- cinny-desktop
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

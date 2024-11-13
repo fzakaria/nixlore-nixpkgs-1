@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbytesize: fix cross compilation
-Date: Wed, 13 Nov 2024 08:38:18 +0000
-Message-ID: <354886.rc1839748178@nixpkgs.nixlore.dev>
-In-Reply-To: <354886.patch.d2bde715f228@nixpkgs.nixlore.dev>
-References: <354886@nixpkgs.nixlore.dev> <354886.patch.d2bde715f228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "haskell.compiler.ghc98: 9.8.3 -> 9.8.2"
+Date: Wed, 13 Nov 2024 08:55:31 +0000
+Message-ID: <354789.r2432339666@nixpkgs.nixlore.dev>
+In-Reply-To: <354789@nixpkgs.nixlore.dev>
+References: <354789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354886#discussion_r1839748178
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354789#pullrequestreview-2432339666
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libbytesize/package.nix b/pkgs/by-name/li/libbytesize/package.nix
-> @@ -33,17 +33,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      gtk-doc
-> +      libxslt
-> +      pkg-config
-> +      python3Packages.python
-> +    ]
-> +    ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +      python3Packages.pythonImportsCheckHook
-> +    ];
+Approved.
 
-`nativeCheckInputs`?
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>

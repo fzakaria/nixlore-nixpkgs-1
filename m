@@ -1,19 +1,17 @@
-From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.29.0 -> 11.30.0
-Date: Wed, 13 Nov 2024 09:24:04 +0000
-Message-ID: <355515.r2432418010@nixpkgs.nixlore.dev>
-In-Reply-To: <355515@nixpkgs.nixlore.dev>
-References: <355515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oils-for-unix: 0.23.0 -> 0.24.0
+Date: Wed, 13 Nov 2024 09:24:31 +0000
+Message-ID: <355218.c2472961112@nixpkgs.nixlore.dev>
+In-Reply-To: <355218@nixpkgs.nixlore.dev>
+References: <355218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355515#pullrequestreview-2432418010
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355218#issuecomment-2472961112
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4832

@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nanobind: reenable checks on x86_64-darwin
-Date: Wed, 13 Nov 2024 22:30:09 +0000
-Message-ID: <355191.merged.1731537009@nixpkgs.nixlore.dev>
-In-Reply-To: <355191@nixpkgs.nixlore.dev>
-References: <355191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.32.1 -> 1.32.2
+Date: Wed, 13 Nov 2024 23:23:52 +0000
+Message-ID: <355353.merged.1731540232@nixpkgs.nixlore.dev>
+In-Reply-To: <355353@nixpkgs.nixlore.dev>
+References: <355353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355191
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355353
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a731d0d3502d9d718d0c90b2f0aac9b7e4d3369.
+Merged into master as 58d559379f9b765e6aef7746bf644d7fe54e7867.

@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbytesize: fix cross compilation
-Date: Wed, 13 Nov 2024 13:49:28 +0000
-Message-ID: <354886.c2473675391@nixpkgs.nixlore.dev>
-In-Reply-To: <354886@nixpkgs.nixlore.dev>
-References: <354886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdlib: 1.8.38 -> 1.8.39
+Date: Wed, 13 Nov 2024 14:04:54 +0000
+Message-ID: <354893.rc1840346310@nixpkgs.nixlore.dev>
+In-Reply-To: <354893.patch.23be0bbe8a92@nixpkgs.nixlore.dev>
+References: <354893@nixpkgs.nixlore.dev> <354893.patch.23be0bbe8a92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354886#issuecomment-2473675391
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354893#discussion_r1840346310
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also not a blocker for this PR, but we can disable python binding support when not building the python module, just by not introducing python, see https://github.com/storaged-project/libbytesize/blob/dedf521975c2d9aa96ba0c43bcea76bb6e675796/configure.ac#L54
+> diff --git a/pkgs/by-name/td/tdlib/package.nix b/pkgs/by-name/td/tdlib/package.nix
+> @@ -30,6 +49,8 @@ stdenv.mkDerivation {
+>      sed -i "/vptr/d" test/CMakeLists.txt
+>    '';
+>  
+> +  passthru.updateScript = "${updateScript}/bin/update-tdlib";
+
+```suggestion
+  passthru.updateScript = lib.getExe updateScript;
+```
+
+Otherwise LGTM.

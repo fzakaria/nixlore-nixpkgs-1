@@ -1,29 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiojobs: fix build
-Date: Wed, 13 Nov 2024 19:37:50 +0000
-Message-ID: <355659.c2474574677@nixpkgs.nixlore.dev>
-In-Reply-To: <355659@nixpkgs.nixlore.dev>
-References: <355659@nixpkgs.nixlore.dev>
+Subject: bitwig-studio: package for non-linux platforms
+Date: Wed, 13 Nov 2024 19:38:09 +0000
+Message-ID: <355739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355659#issuecomment-2474574677
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355739
+X-GitHub-Login: lylythechosenone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+**Project description**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Digital Audio Workstation
 
-Command: `nixpkgs-review pr 355659`
+Bitwig is already packaged for x86_64-linux (as `bitwig-studio`). However, it is available for at least aarch64-darwin and x86_64-darwin additionally. This is a request to support those two platforms.
+
+**Metadata**
+
+* homepage URL: https://bitwig.com
+* source URL: N/A
+* license: closed-source
+* platforms: Windows, macOS (darwin), Linux
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- python311Packages.aiojobs
-- python311Packages.aiojobs.dist
-- python312Packages.aiojobs
-- python312Packages.aiojobs.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355739

@@ -1,72 +1,45 @@
-From: "simonzkl" <simonzkl@users.noreply.github.com>
+From: "bodby" <bodby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Darwin cross `pkgsBuildBuild`/`pkgsBuildHost` evaluation regression
-Date: Wed, 13 Nov 2024 08:53:47 +0000
-Message-ID: <355622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] shantell-sans: init at 1.011
+Date: Wed, 13 Nov 2024 08:55:30 +0000
+Message-ID: <355623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355622
-X-GitHub-Login: simonzkl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355623
+X-GitHub-Login: bodby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Things done
 
-The `pkgsBuildHost.<x>` and `pkgsBuildBuild.<x>` derivations evaluate differently when using a cross-compiling nixpkgs instance (darwin -> linux). This is expected for packages like `pkg-config` where `host` matters, but not for everything else (e.g. `jq`). The end result is that almost everything in `nativeBuildInputs` misses the binary cache and needs to be rebuilt. This could be fixed by moving these packages to `depsBuildBuild`, but this is a massive change both in nixpkgs and downstream projects.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This is a regression from `nixos-24.05`. It also works as expected when cross-compiling `x86_64-linux` -> `aarch64-linux`, so I think it's something specific to the darwin stdenv in unstable.
-
-### Steps To Reproduce
-```
-nix-repl> pkgs = import nixpkgs { system = "aarch64-darwin"; }
-nix-repl> pkgsCross = import nixpkgs { system = "aarch64-darwin"; crossSystem = "aarch64-linux"; }
-
-nix-repl> pkgs.jq
-«derivation /nix/store/gsdqx9n5hclwkadf6hxhlqhd309sb3nn-jq-1.7.1.drv»
-
-nix-repl> pkgsCross.pkgsBuildBuild.jq
-«derivation /nix/store/gsdqx9n5hclwkadf6hxhlqhd309sb3nn-jq-1.7.1.drv»
-
-nix-repl> pkgsCross.pkgsBuildHost.jq  
-«derivation /nix/store/wxq745g9912lmyakff9mpmjnf3rx6dd3-jq-1.7.1.drv»
-```
-### Expected behavior
-```
-nix-repl> pkgs = import nixpkgs { system = "aarch64-darwin"; }
-nix-repl> pkgsCross = import nixpkgs { system = "aarch64-darwin"; crossSystem = "aarch64-linux"; }
-
-nix-repl> pkgs.jq
-«derivation /nix/store/gsdqx9n5hclwkadf6hxhlqhd309sb3nn-jq-1.7.1.drv»
-
-nix-repl> pkgsCross.pkgsBuildBuild.jq
-«derivation /nix/store/gsdqx9n5hclwkadf6hxhlqhd309sb3nn-jq-1.7.1.drv»
-
-nix-repl> pkgsCross.pkgsBuildHost.jq  
-«derivation /nix/store/gsdqx9n5hclwkadf6hxhlqhd309sb3nn-jq-1.7.1.drv»
-```
-### Additional context
-
-Nixpkgs revision: `76612b17c0ce71689921ca12d9ffdc9c23ce40b2`
-
-### Notify maintainers
-
-@NixOS/darwin-team
-
-### Metadata
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.6.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/808lp63z6yiraikjpzcfk3xg1frpd2s0-source`
- ```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355622
+GitHub: https://github.com/NixOS/nixpkgs/pull/355623
+base-commit: ecfee66ef8a77f579e35743cb5ab88190f6489d8

@@ -1,45 +1,69 @@
-From: "bodby" <bodby@users.noreply.github.com>
+From: "bodby" <baraa.homsi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] shantell-sans: init at 1.011
-Date: Wed, 13 Nov 2024 08:55:30 +0000
-Message-ID: <355623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] shantell-sans: init at 1.011
+Date: Wed, 13 Nov 2024 08:55:31 +0000
+Message-ID: <355623.patch.64abc0a019e3@nixpkgs.nixlore.dev>
+In-Reply-To: <355623@nixpkgs.nixlore.dev>
+References: <355623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355623/commits/64abc0a019e39e927a1fa60accd10e35c42f55b6
 X-GitHub-Login: bodby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix           |  6 ++++++
+ pkgs/data/fonts/shantell-sans/default.nix | 26 +++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/data/fonts/shantell-sans/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355623
-base-commit: ecfee66ef8a77f579e35743cb5ab88190f6489d8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 74b8a15d61f3..2cfaa4e16248 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3041,6 +3041,12 @@
+     githubId = 6375609;
+     name = "Bob van der Linden";
+   };
++  bodby = {
++    email = "baraa.homsi@proton.me";
++    github = "bodby";
++    githubId = 49784526;
++    name = "bodby";
++  };
+   bodil = {
+     email = "nix@bodil.org";
+     github = "bodil";
+diff --git a/pkgs/data/fonts/shantell-sans/default.nix b/pkgs/data/fonts/shantell-sans/default.nix
+new file mode 100644
+index 000000000000..5636b209db68
+--- /dev/null
++++ b/pkgs/data/fonts/shantell-sans/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchzip, stdenvNoCC }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "shantell-sans";
++  version = "1.011";
++
++  src = fetchzip {
++    url = "https://github.com/arrowtype/shantell-sans/releases/download/${version}/Shantell_Sans_${version}.zip";
++    hash = "sha256-xgE4BSl2A7yeVP5hWWUViBDoU8pZ8KkJJrsSfGRIjOk=";
++  };
++
++  installPhase = ''
++    install -D -t $out/share/fonts/opentype/ $(find $src -type f -name '*.otf')
++
++    install -D -t $out/share/fonts/truetype/ "$(find $src -type f -name '*.ttf')"
++    mv $out/share/fonts/truetype/"ShantellSans[BNCE,INFM,SPAC,ital,wght].ttf" $out/share/fonts/truetype/Shantell_Sans_Variable.ttf
++  '';
++
++  meta = with lib; {
++    homepage = "https://shantellsans.com/";
++    description = "A marker-style font built for creative expression, typographic play, and animation.";
++    license = licenses.ofl;
++    maintainers = [ maintainers.bodby ];
++    platforms = platforms.all;
++  };
++}

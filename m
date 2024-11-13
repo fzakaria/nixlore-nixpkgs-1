@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zx: 8.2.0 -> 8.2.2
-Date: Wed, 13 Nov 2024 18:00:09 +0000
-Message-ID: <354884.merged.1731520809@nixpkgs.nixlore.dev>
-In-Reply-To: <354884@nixpkgs.nixlore.dev>
-References: <354884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psutil: use placeholder "out" instead of $out
+Date: Wed, 13 Nov 2024 18:48:01 +0000
+Message-ID: <354785.rc1840997646@nixpkgs.nixlore.dev>
+In-Reply-To: <354785.rc1838765541@nixpkgs.nixlore.dev>
+References: <354785@nixpkgs.nixlore.dev> <354785.rc1838765541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354884
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354785#discussion_r1840997646
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27d7247c36f48092032c3ae673eaeab91d8aa746.
+> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+> @@ -43,15 +43,15 @@ buildPythonPackage rec {
+>    # https://github.com/giampaolo/psutil/issues/1715
+>    doCheck = !stdenv.hostPlatform.isDarwin;
+>  
+> +  # Note: $out must be referenced as test import paths are relative
+> +  preCheck = ''
+> +    appendToVar pytestFlagsArray "$out/${python.sitePackages}/psutil/tests/test_system.py"
+
+Sure thing, thx!

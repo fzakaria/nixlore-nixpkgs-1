@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] archipelago: build from source
-Date: Wed, 13 Nov 2024 23:55:39 +0000
-Message-ID: <355563.c2475062148@nixpkgs.nixlore.dev>
-In-Reply-To: <355563@nixpkgs.nixlore.dev>
-References: <355563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
+Date: Wed, 13 Nov 2024 23:56:23 +0000
+Message-ID: <355668.rc1841338290@nixpkgs.nixlore.dev>
+In-Reply-To: <355668.rc1840356028@nixpkgs.nixlore.dev>
+References: <355668@nixpkgs.nixlore.dev> <355668.rc1840356028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563#issuecomment-2475062148
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#discussion_r1841338290
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @MinerSebas, you tested my last archipelago PR, and was wondering if you'd like to test this one as well. Feel free not to, but more testers would be good on this as it is a pretty major change.
+> diff --git a/pkgs/by-name/kc/kcl-language-server/package.nix b/pkgs/by-name/kc/kcl-language-server/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  meta = with lib; {
+> +    description = "The kcl language server";
+> +    homepage = "https://github.com/KittyCAD/kcl-lsp";
+> +    license = licenses.mit;
+> +    maintainers = [ ];
+
+Since you are adding the package, you should be the maintainer.

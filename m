@@ -1,27 +1,21 @@
-From: "hackerncoder" <hackerncoder@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] megasync: 4.9.1.0 -> 5.6.1.0
-Date: Tue, 12 Nov 2024 21:55:21 +0000
-Message-ID: <352162.rc1838823147@nixpkgs.nixlore.dev>
-In-Reply-To: <352162.rc1838814471@nixpkgs.nixlore.dev>
-References: <352162@nixpkgs.nixlore.dev> <352162.rc1838814471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 1.9.0 -> 1.9.1, build from source
+Date: Wed, 13 Nov 2024 00:17:41 +0000
+Message-ID: <352329.r2431188334@nixpkgs.nixlore.dev>
+In-Reply-To: <352329@nixpkgs.nixlore.dev>
+References: <352329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352162#discussion_r1838823147
-X-GitHub-Login: hackerncoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352329#pullrequestreview-2431188334
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
-> @@ -1,75 +1,91 @@
-> [...]
->      unzip
->    ];
->    buildInputs = [
->      c-ares
->      cryptopp
->      curl
->      ffmpeg
-> +    freeimage
+Approved.
 
-No. I don't think so, it's "used to manage thumbnails/previews" (https://github.com/meganz/sdk/blob/master/examples/win32/README.md?plain=1#L50). I'll disable it.
+Impressive, I suspect there have been a lot of fixes upstream to make it easier these days. It overall looks OK to me. But we'll have to see how this shakes out; it's possible the maintenance burden will be greater, and this approach will be more fragile &mdash; but maybe it will remain relatively stable too; I've seen it go both ways.
+
+A future update I'd like to see with expressions like this is an update script to try and handle all the tedious logic like `outputHashes` handling, and so that the Ryan bot can do work for us. But I'm not going to block the PR on that.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

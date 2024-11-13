@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Wed, 13 Nov 2024 11:43:18 +0000
-Message-ID: <353513.rc1840107847@nixpkgs.nixlore.dev>
-In-Reply-To: <353513.patch.4285cd58c8d9@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev> <353513.patch.4285cd58c8d9@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 11:49:24 +0000
+Message-ID: <353513.rc1840117812@nixpkgs.nixlore.dev>
+In-Reply-To: <353513.rc1840107847@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev> <353513.rc1840107847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1840107847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#discussion_r1840117812
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,6 +25,7 @@ Content-Transfer-Encoding: 8bit
 > +            if id.startswith("opt-") or id.startswith("auto-generated-"):
 
 ```suggestion
-            # filter out automatically generated identifiers from module options and library documentation
-            if id.startswith("opt-") or id.startswith("auto-generated-"):
+            if id.startswith("opt-") or id.startswith("auto-generated-") or id.startswith("function-library-"):
 ```
+
+We probably want to catch those, too. Not sure if this removes too much, because I can't grep out of the code if there are such identifiers created manually. Very likely not, since it's [created by nixdoc](https://github.com/nix-community/nixdoc/blob/4fa541a7b270a255caf6bbceeb29d919e6e66704/src/commonmark.rs#L164), but we have to hope that noone wanted to be clever.

@@ -1,15 +1,17 @@
-From: "dan-smetana" <dan-smetana@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] canon-cups-ufr2: fix color printing issues
-Date: Tue, 12 Nov 2024 06:10:26 +0000
-Message-ID: <332213.c2469687347@nixpkgs.nixlore.dev>
-In-Reply-To: <332213@nixpkgs.nixlore.dev>
-References: <332213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eddie: init at 2.24.4
+Date: Wed, 13 Nov 2024 10:15:01 +0000
+Message-ID: <332532.r2432552571@nixpkgs.nixlore.dev>
+In-Reply-To: <332532@nixpkgs.nixlore.dev>
+References: <332532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332213#issuecomment-2469687347
-X-GitHub-Login: dan-smetana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332532#pullrequestreview-2432552571
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

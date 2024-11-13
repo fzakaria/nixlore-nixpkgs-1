@@ -1,58 +1,21 @@
-From: "Rahul Rameshbabu" <sergeantsagara@protonmail.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] {gpauth,gpclient}: 2.3.7 -> 2.3.9
-Date: Wed, 13 Nov 2024 22:47:04 +0000
-Message-ID: <355768.patch.d42fed462be9@nixpkgs.nixlore.dev>
-In-Reply-To: <355768@nixpkgs.nixlore.dev>
-References: <355768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trafficserver: 9.2.5 -> 9.2.6
+Date: Wed, 13 Nov 2024 22:52:18 +0000
+Message-ID: <355733.c2474986586@nixpkgs.nixlore.dev>
+In-Reply-To: <355733@nixpkgs.nixlore.dev>
+References: <355733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355768/commits/d42fed462be9ef5d01741bb744699e70540d97f5
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733#issuecomment-2474986586
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Rahul Rameshbabu <sergeantsagara@protonmail.com>
----
- pkgs/by-name/gp/gpauth/package.nix   | 6 +++---
- pkgs/by-name/gp/gpclient/package.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+I was working on this on too and the configure script for this release was broken on Darwin, leading to linker errors. Using `autoreconfHook` fixed it.
 
-diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
-index 43f59252de7f..102cfe3ddf58 100644
---- a/pkgs/by-name/gp/gpauth/package.nix
-+++ b/pkgs/by-name/gp/gpauth/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gpauth";
--  version = "2.3.7";
-+  version = "2.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "yuezk";
-     repo = "GlobalProtect-openconnect";
-     rev = "v${version}";
--    hash = "sha256-Zr888II65bUjrbStZfD0AYCXKY6VdKVJHQhbKwaY3is=";
-+    hash = "sha256-s+uCpNrwQvdIINLSIbtcCCBg469J2xtlyiwDYqtXrQs=";
-   };
- 
-   buildAndTestSubdir = "apps/gpauth";
--  cargoHash = "sha256-AuYw8CC0bMJzIJJQXhcQajQ4SACz4aKv6rG4HMq7U18=";
-+  cargoHash = "sha256-QHqPVsMPKgAhhZwah3g1jqidl3UnvvKZnM4r1coUHSs=";
- 
-   nativeBuildInputs = [
-     perl
-diff --git a/pkgs/by-name/gp/gpclient/package.nix b/pkgs/by-name/gp/gpclient/package.nix
-index d9547ccf8bae..a662c56f718a 100644
---- a/pkgs/by-name/gp/gpclient/package.nix
-+++ b/pkgs/by-name/gp/gpclient/package.nix
-@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
-   inherit (gpauth) version src meta;
- 
-   buildAndTestSubdir = "apps/gpclient";
--  cargoHash = "sha256-aJYFBvVrj1n2+9WLLBH5WTRRzTle19LsdJ2DielJYik=";
-+  cargoHash = "sha256-lKfcWKOxpXEB28JajypOdyJNxLIAI8udMlaEo+6pecQ=";
- 
-   nativeBuildInputs = [
-     perl
+Browsing past upstream issues, it appears that this has happened several times in the past. So maybe it's a good idea to always use `autoreconfHook`.
+
+https://github.com/apache/trafficserver/pull/8556#issuecomment-995319215
+
+This might eliminate the need to patch the configure script, but I haven't gotten around to confirming that yet.

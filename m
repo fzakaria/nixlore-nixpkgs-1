@@ -1,39 +1,51 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/50] cargo-raze: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:21 +0000
-Message-ID: <355564.patch.cbf47b7dc447@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/50] cargo-unfmt: format rfc style
+Date: Wed, 13 Nov 2024 01:03:22 +0000
+Message-ID: <355564.patch.7c4f91302ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/cbf47b7dc4470e7786f390b96a2e5f30180ef3e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/7c4f91302ab359e61965f90f9d209eb43ab10b35
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-raze/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ca/cargo-unfmt/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-raze/package.nix b/pkgs/by-name/ca/cargo-raze/package.nix
-index ca381ef562dd..b535914fff53 100644
---- a/pkgs/by-name/ca/cargo-raze/package.nix
-+++ b/pkgs/by-name/ca/cargo-raze/package.nix
-@@ -7,7 +7,6 @@
-   curl,
-   libgit2,
-   openssl,
--  darwin,
+diff --git a/pkgs/by-name/ca/cargo-unfmt/package.nix b/pkgs/by-name/ca/cargo-unfmt/package.nix
+index e53cc07c330c..21aee2c3ebe3 100644
+--- a/pkgs/by-name/ca/cargo-unfmt/package.nix
++++ b/pkgs/by-name/ca/cargo-unfmt/package.nix
+@@ -1,9 +1,10 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, rustPlatform
+-, darwin
+-, libiconv
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  darwin,
++  libiconv,
  }:
- let
-   version = "0.16.1";
-@@ -36,7 +35,7 @@ rustPlatform.buildRustPackage {
-     libgit2
-     openssl
-     curl
--  ] ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security;
+ 
+ rustPlatform.buildRustPackage {
+@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-mMeHTYCUIZR3jVvTxfyH4I9wGfUdCWcyn9djnksAY8k=";
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    libiconv
++    darwin.apple_sdk.frameworks.Security
 +  ];
  
-   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # Darwin issue: Os { code: 24, kind: Uncategorized, message: "Too many open files" }
+   # Doc tests are broken on 0.3.3
+   doCheck = false;

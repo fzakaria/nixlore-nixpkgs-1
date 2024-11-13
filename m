@@ -1,17 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.optax: 0.2.3 -> 0.2.4
-Date: Wed, 13 Nov 2024 16:05:08 +0000
-Message-ID: <355655.r2433710995@nixpkgs.nixlore.dev>
-In-Reply-To: <355655@nixpkgs.nixlore.dev>
-References: <355655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddnet: fix x86 darwin
+Date: Wed, 13 Nov 2024 16:10:52 +0000
+Message-ID: <355675.c2474064533@nixpkgs.nixlore.dev>
+In-Reply-To: <355675@nixpkgs.nixlore.dev>
+References: <355675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355655#pullrequestreview-2433710995
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355675#issuecomment-2474064533
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355675`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddnet
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddnet

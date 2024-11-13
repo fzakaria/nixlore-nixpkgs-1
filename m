@@ -1,30 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
-Date: Wed, 13 Nov 2024 16:11:54 +0000
-Message-ID: <355010.c2474068863@nixpkgs.nixlore.dev>
-In-Reply-To: <355010@nixpkgs.nixlore.dev>
-References: <355010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
+Date: Wed, 13 Nov 2024 16:18:14 +0000
+Message-ID: <354823.c2474088150@nixpkgs.nixlore.dev>
+In-Reply-To: <354823@nixpkgs.nixlore.dev>
+References: <354823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#issuecomment-2474068863
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823#issuecomment-2474088150
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt OK rebased now to have a look. :) 
+Thanks for the feedback @steeleduncan.
 
-> I don't understand what that means. I might have missed something, but I think the current approach in here, i.e. adding plv8 to the postgresql test, will break this for the JIT variants. (After rebasing on my fix, ofc)
+> no `with lib` #208242 
 
-To me the conversation above read like the hardening checks in the module itself were the issue, however these can be evaluated even if the extensions are marked as broken.
+Done on all three packages mentioned.
 
-But you're right, using plv8 in the test-case is the problem.
+> `refs/tags/${version}` is safer should there be a branch with the same name as the tag
 
-> We already have 120 instances of PostgreSQL VM tests, I'd be reluctant to create five more.
+Unfortunately there is none [1].
 
-I'd be fine with doing the plv8 check only in the non-JIT test-cases of the `postgres` test for now to get this out.
-But I'd like to split this off to make sure we also have reasonable coverage of MemoryDenyWriteExecute being turned on.
+[1]: https://github.com/lukasschwab/arxiv.py/branches/all
 
-An idea I just had was that we could actually build a single VM test for all extensions that require testing using the VM-test framework, but that'd obviously have the downside that `postgresqlPackages.X.tests` would fail if an unrelated extension is broken.
-
-Idk. personally I'd be fine with the amount of VM tests, it's not like I'd expect contributors to run all of them.
+-- 
+octvs

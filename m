@@ -1,49 +1,43 @@
-From: "mykiwi" <mykiwi@users.noreply.github.com>
+From: "Romain Gautier" <mykiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php83Packages.castor: 0.18.2 -> 0.20.0
-Date: Wed, 13 Nov 2024 16:04:57 +0000
-Message-ID: <355696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php83Packages.castor: 0.18.2 -> 0.20.0
+Date: Wed, 13 Nov 2024 16:04:58 +0000
+Message-ID: <355696.patch.0b609ebe3e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <355696@nixpkgs.nixlore.dev>
+References: <355696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355696/commits/0b609ebe3e3a60fb3b7941807c702fd597a8f645
 X-GitHub-Login: mykiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jolicode/castor/releases/tag/v0.19.0
-https://github.com/jolicode/castor/releases/tag/v0.19.1
-https://github.com/jolicode/castor/releases/tag/v0.20.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Romain Gautier <mail@romain.sh>
 ---
+ pkgs/development/php-packages/castor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355696
-base-commit: a9db65e0dd5b279d33fb55af5b8ec4041e3de5f0
+diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+index 0cdb680def16..1a85238782fd 100644
+--- a/pkgs/development/php-packages/castor/default.nix
++++ b/pkgs/development/php-packages/castor/default.nix
+@@ -9,16 +9,16 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "castor";
+-  version = "0.18.2";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jolicode";
+     repo = "castor";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-f+vz3SFXnZS67dyHQyycONBtfydMVh2XjB/4r9QIak8=";
++    hash = "sha256-/ceWw2/ct0+89XKgLzNywkd7/tIYI1+k1h05c6vaqIU=";
+   };
+ 
+-  vendorHash = "sha256-U/L+iJ/DKCiUEbSUc/BgYeKakv0BdK6Eq5BJjtwb1Yk=";
++  vendorHash = "sha256-w8CyN3iLgC8seN01yC8ikQQs773A/rT3z5n+emEKqDE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

@@ -1,28 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libkrunfw: 4.4.2 -> 4.5.1, libkrun: 1.9.5 -> 1.9.6
-Date: Wed, 13 Nov 2024 05:35:24 +0000
-Message-ID: <355239.c2472435476@nixpkgs.nixlore.dev>
-In-Reply-To: <355239@nixpkgs.nixlore.dev>
-References: <355239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.286 -> 3.2.291
+Date: Wed, 13 Nov 2024 06:05:49 +0000
+Message-ID: <355507.c2472477305@nixpkgs.nixlore.dev>
+In-Reply-To: <355507@nixpkgs.nixlore.dev>
+References: <355507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355239#issuecomment-2472435476
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355507#issuecomment-2472477305
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 355239` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  2 packages marked as broken and skipped:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- libkrun-sev
-- libkrun-sev.dev
+Command: `nixpkgs-review pr 355507`
 
-  5 packages built:
+---
+### `x86_64-linux`
 
-- krun
-- krunvm
-- libkrun
-- libkrun.dev
-- libkrunfw
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

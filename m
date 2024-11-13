@@ -1,52 +1,49 @@
-From: =?utf-8?q?Guillaume_Cl=C3=A9roux?= <73357644+gcleroux@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.33.17 -> 0.33.21
-Date: Wed, 13 Nov 2024 15:49:49 +0000
-Message-ID: <355691.patch.a74d8de73dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <355691@nixpkgs.nixlore.dev>
-References: <355691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.118.0 -> 1.119.0
+Date: Wed, 13 Nov 2024 15:50:28 +0000
+Message-ID: <355692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355691/commits/a74d8de73dd0aaea063a3aa87b8f3d1f9408796d
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355692
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tilt/assets.nix  | 2 +-
- pkgs/by-name/ti/tilt/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ChangeLog: https://github.com/element-hq/synapse/releases/tag/v1.119.0
 
-diff --git a/pkgs/by-name/ti/tilt/assets.nix b/pkgs/by-name/ti/tilt/assets.nix
-index a1edf18d594d..11db3253d34f 100644
---- a/pkgs/by-name/ti/tilt/assets.nix
-+++ b/pkgs/by-name/ti/tilt/assets.nix
-@@ -53,7 +53,7 @@ stdenvNoCC.mkDerivation {
-     dontInstall = true;
- 
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-5f9lKRD6vc2FOnUeSxK/zlu/tshS1+RCSB0slGSO/Rc=";
-+    outputHash = "sha256-1poTBB9cm0EHeIvXhan6/kaxr22LXvhHD4Y+JBocioE=";
-     outputHashMode = "recursive";
-   };
- 
-diff --git a/pkgs/by-name/ti/tilt/package.nix b/pkgs/by-name/ti/tilt/package.nix
-index bb52c7e63301..42a493d4ebd5 100644
---- a/pkgs/by-name/ti/tilt/package.nix
-+++ b/pkgs/by-name/ti/tilt/package.nix
-@@ -5,13 +5,13 @@ let args = rec {
-       /* Do not use "dev" as a version. If you do, Tilt will consider itself
-         running in development environment and try to serve assets from the
-         source tree, which is not there once build completes.  */
--      version = "0.33.17";
-+      version = "0.33.21";
- 
-       src = fetchFromGitHub {
-         owner = "tilt-dev";
-         repo = "tilt";
-         rev = "v${version}";
--        hash = "sha256-GzWnTq3X615A/jRjYhBriRYaH4tjv+yg2/zHIJuKXPE=";
-+        hash = "sha256-3LFsTaz47QAIDGId/Tl3G7xP5b9gc25X+ZeMaVhXf8w=";
-       };
-     };
- 
+Please leave this open for at least a day while this is running on some homeservers to test.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355692
+base-commit: 2408c7f62dcbcbfd641bd58c5ceff26e8868a173

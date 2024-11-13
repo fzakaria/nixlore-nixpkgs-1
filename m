@@ -1,49 +1,56 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/50] aiken: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:02:59 +0000
-Message-ID: <355564.patch.148dd5834eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/50] amp: migrate to new apple-sdk pattern
+Date: Wed, 13 Nov 2024 01:03:00 +0000
+Message-ID: <355564.patch.164c9b1f62bb@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/148dd5834eeb68a32c1329b4fd9eca98deb4c677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/164c9b1f62bb5e3815ef3ece5c691e492afea0d7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ai/aiken/package.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ pkgs/by-name/am/amp/package.nix | 20 +++++---------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/ai/aiken/package.nix b/pkgs/by-name/ai/aiken/package.nix
-index 34ffc4a35ada..64dc1a15f3ae 100644
---- a/pkgs/by-name/ai/aiken/package.nix
-+++ b/pkgs/by-name/ai/aiken/package.nix
-@@ -4,8 +4,6 @@
-   pkg-config,
-   rustPlatform,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/am/amp/package.nix b/pkgs/by-name/am/amp/package.nix
+index 2d0890b63d67..bf6a255090b8 100644
+--- a/pkgs/by-name/am/amp/package.nix
++++ b/pkgs/by-name/am/amp/package.nix
+@@ -9,7 +9,6 @@
+   xorg,
+   cmake,
+   libgit2,
 -  darwin,
--  stdenv,
+   curl,
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -21,16 +19,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-aylmZFb+UaK3OEpJLOf4NuT4uMLRhdUg+cSjzxRo7t8=";
- 
+@@ -33,20 +32,11 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+     python3
+   ];
 -  buildInputs =
--    [ openssl ]
+-    [
+-      openssl
+-      xorg.libxcb
+-      libgit2
+-    ]
 -    ++ lib.optionals stdenv.hostPlatform.isDarwin (
 -      with darwin.apple_sdk.frameworks;
 -      [
+-        curl
 -        Security
--        CoreServices
--        SystemConfiguration
+-        AppKit
 -      ]
 -    );
-+  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++    xorg.libxcb
++    libgit2
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl ];
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   # Tests need to write to the theme directory in HOME.
+   preCheck = "export HOME=`mktemp -d`";

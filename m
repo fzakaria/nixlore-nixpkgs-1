@@ -1,41 +1,144 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] nixos-option: explicitly cast to int from size_t
-Date: Wed, 13 Nov 2024 20:35:26 +0000
-Message-ID: <355748.patch.e8d76d62a287@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] nixos-option: don't throw errors in main
+Date: Wed, 13 Nov 2024 20:35:27 +0000
+Message-ID: <355748.patch.2cfcb6f44242@nixpkgs.nixlore.dev>
 In-Reply-To: <355748@nixpkgs.nixlore.dev>
 References: <355748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355748/commits/e8d76d62a2871f14b6162c4f464bffd3c041f29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355748/commits/2cfcb6f44242c7789d481b57351ca5f9c2dc9b28
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to make the linter happy.
+https://clang.llvm.org/extra/clang-tidy/checks/bugprone/exception-escape.html
 ---
- pkgs/tools/nix/nixos-option/src/nixos-option.cc | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../nix/nixos-option/src/nixos-option.cc      | 108 +++++++++---------
+ 1 file changed, 55 insertions(+), 53 deletions(-)
 
 diff --git a/pkgs/tools/nix/nixos-option/src/nixos-option.cc b/pkgs/tools/nix/nixos-option/src/nixos-option.cc
-index 87056765435b..6361a6d414a7 100644
+index 6361a6d414a7..0c8a0be72329 100644
 --- a/pkgs/tools/nix/nixos-option/src/nixos-option.cc
 +++ b/pkgs/tools/nix/nixos-option/src/nixos-option.cc
-@@ -397,7 +397,7 @@ void printValue(Context & ctx, Out & out, std::variant<Value, std::exception_ptr
+@@ -593,65 +593,67 @@ void printOne(Context & ctx, Out & out, const std::string & path)
  
- void printList(Context & ctx, Out & out, Value & v)
+ int main(int argc, char ** argv)
  {
--    Out listOut(out, "[", "]", v.listSize());
-+    Out listOut(out, "[", "]", static_cast<int>(v.listSize()));
-     for (unsigned int n = 0; n < v.listSize(); ++n) {
-         printValue(ctx, listOut, *v.listElems()[n], "");
-         listOut << Out::sep;
-@@ -406,7 +406,7 @@ void printList(Context & ctx, Out & out, Value & v)
+-    bool recursive = false;
+-    std::string path = ".";
+-    std::string optionsExpr = "(import <nixpkgs/nixos> {}).options";
+-    std::string configExpr = "(import <nixpkgs/nixos> {}).config";
+-    std::vector<std::string> args;
+-
+-    struct MyArgs : nix::LegacyArgs, nix::MixEvalArgs
+-    {
+-        using nix::LegacyArgs::LegacyArgs;
+-    };
+-
+-    MyArgs myArgs(std::string(nix::baseNameOf(argv[0])), [&](Strings::iterator & arg, const Strings::iterator & end) {
+-        if (*arg == "--help") {
+-            nix::showManPage("nixos-option");
+-        } else if (*arg == "--version") {
+-            nix::printVersion("nixos-option");
+-        } else if (*arg == "-r" || *arg == "--recursive") {
+-            recursive = true;
+-        } else if (*arg == "--path") {
+-            path = nix::getArg(*arg, arg, end);
+-        } else if (*arg == "--options_expr") {
+-            optionsExpr = nix::getArg(*arg, arg, end);
+-        } else if (*arg == "--config_expr") {
+-            configExpr = nix::getArg(*arg, arg, end);
+-        } else if (!arg->empty() && arg->at(0) == '-') {
+-            return false;
+-        } else {
+-            args.push_back(*arg);
+-        }
+-        return true;
+-    });
++    return nix::handleExceptions(argv[0], [&]() {
++        bool recursive = false;
++        std::string path = ".";
++        std::string optionsExpr = "(import <nixpkgs/nixos> {}).options";
++        std::string configExpr = "(import <nixpkgs/nixos> {}).config";
++        std::vector<std::string> args;
++
++        struct MyArgs : nix::LegacyArgs, nix::MixEvalArgs
++        {
++            using nix::LegacyArgs::LegacyArgs;
++        };
++
++        MyArgs myArgs(std::string(nix::baseNameOf(argv[0])), [&](Strings::iterator & arg, const Strings::iterator & end) {
++            if (*arg == "--help") {
++                nix::showManPage("nixos-option");
++            } else if (*arg == "--version") {
++                nix::printVersion("nixos-option");
++            } else if (*arg == "-r" || *arg == "--recursive") {
++                recursive = true;
++            } else if (*arg == "--path") {
++                path = nix::getArg(*arg, arg, end);
++            } else if (*arg == "--options_expr") {
++                optionsExpr = nix::getArg(*arg, arg, end);
++            } else if (*arg == "--config_expr") {
++                configExpr = nix::getArg(*arg, arg, end);
++            } else if (!arg->empty() && arg->at(0) == '-') {
++                return false;
++            } else {
++                args.push_back(*arg);
++            }
++            return true;
++        });
  
- void printAttrs(Context & ctx, Out & out, Value & v, const std::string & path)
- {
--    Out attrsOut(out, "{", "}", v.attrs()->size());
-+    Out attrsOut(out, "{", "}", static_cast<int>(v.attrs()->size()));
-     for (const auto & a : v.attrs()->lexicographicOrder(ctx.state.symbols)) {
-         if (!forbiddenRecursionName(a->name, ctx.state.symbols)) {
-             std::string_view name = ctx.state.symbols[a->name];
+-    myArgs.parseCmdline(nix::argvToStrings(argc, argv));
++        myArgs.parseCmdline(nix::argvToStrings(argc, argv));
+ 
+-    nix::initNix();
+-    nix::initGC();
+-    nix::settings.readOnlyMode = true;
+-    auto store = nix::openStore();
++        nix::initNix();
++        nix::initGC();
++        nix::settings.readOnlyMode = true;
++        auto store = nix::openStore();
+ 
+-    auto evalStore = myArgs.evalStoreUrl ? nix::openStore(*myArgs.evalStoreUrl)
+-                                       : nix::openStore();
+-    auto state = nix::make_ref<nix::EvalState>(
+-        myArgs.lookupPath, evalStore, nix::fetchSettings, nix::evalSettings);
++        auto evalStore = myArgs.evalStoreUrl ? nix::openStore(*myArgs.evalStoreUrl)
++                                             : nix::openStore();
++        auto state = nix::make_ref<nix::EvalState>(
++            myArgs.lookupPath, evalStore, nix::fetchSettings, nix::evalSettings);
+ 
+-    Value optionsRoot = parseAndEval(*state, optionsExpr, path);
+-    Value configRoot = parseAndEval(*state, configExpr, path);
++        Value optionsRoot = parseAndEval(*state, optionsExpr, path);
++        Value configRoot = parseAndEval(*state, configExpr, path);
+ 
+-    Context ctx{*state, *myArgs.getAutoArgs(*state), optionsRoot, configRoot};
+-    Out out(std::cout);
++        Context ctx{*state, *myArgs.getAutoArgs(*state), optionsRoot, configRoot};
++        Out out(std::cout);
+ 
+-    auto print = recursive ? printRecursive : printOne;
+-    if (args.empty()) {
+-        print(ctx, out, "");
+-    }
+-    for (const auto & arg : args) {
+-        print(ctx, out, arg);
+-    }
++        auto print = recursive ? printRecursive : printOne;
++        if (args.empty()) {
++            print(ctx, out, "");
++        }
++        for (const auto & arg : args) {
++            print(ctx, out, arg);
++        }
+ 
+-    ctx.state.maybePrintStats();
++        ctx.state.maybePrintStats();
+ 
+-    return 0;
++        return 0;
++    });
+ }

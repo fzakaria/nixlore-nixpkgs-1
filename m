@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation-bin: init at 0.1-7294
-Date: Wed, 30 Oct 2024 09:07:01 +0000
-Message-ID: <336021.c2446258265@nixpkgs.nixlore.dev>
-In-Reply-To: <336021@nixpkgs.nixlore.dev>
-References: <336021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chicago95: init at 3.0.1
+Date: Wed, 13 Nov 2024 09:34:43 +0000
+Message-ID: <335968.r2432445506@nixpkgs.nixlore.dev>
+In-Reply-To: <335968@nixpkgs.nixlore.dev>
+References: <335968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336021#issuecomment-2446258265
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335968#pullrequestreview-2432445506
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #352326
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

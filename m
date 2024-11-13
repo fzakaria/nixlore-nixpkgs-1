@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lima`: 0.22.1 -> 1.0.1 (also fixes `vz`)
-Date: Wed, 13 Nov 2024 18:54:29 +0000
-Message-ID: <355729.rc1841005693@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 18:54:36 +0000
+Message-ID: <355729.rc1841005827@nixpkgs.nixlore.dev>
 In-Reply-To: <355729.patch.9254e653c164@nixpkgs.nixlore.dev>
 References: <355729@nixpkgs.nixlore.dev> <355729.patch.9254e653c164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355729#discussion_r1841005693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355729#discussion_r1841005827
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
 > @@ -7,29 +7,34 @@
 > [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-ZX2FSZz9q56zWPSHPvXUOf2lzBupjgdTXgWpH1SBJY8=";
+> +    sha256 = "sha256-XYB8Nxbs76xmiiZ7IYfgn+UgUr6CLOalQrl6Ibo+DRc=";
+>    };
+>  
 > -  vendorHash = "sha256-P0Qnfu/cqLveAwz9jf/wTXxkoh0jvazlE5C/PcUrWsA=";
 > +  passthru.updateScript = nix-update-script { };
->  
-> -  nativeBuildInputs = [ makeWrapper installShellFiles ]
-> +  vendorHash = "sha256-nNSBwvhKSWs6to37+RLziYQqVOYfvjYib3fRRALACho=";
-> +
-> +  nativeBuildInputs = [ makeWrapper installShellFiles patchelf ]
->      ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcrun sigtool ];
 
-`xcbuild.xcrun` is no longer required. What’s `patchelf` for?
+Nit: This conventionally goes down before `meta`.

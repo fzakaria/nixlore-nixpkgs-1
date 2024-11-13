@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sgx-psw+aesmd: 2.24 -> 2.25
-Date: Tue, 12 Nov 2024 21:33:39 +0000
-Message-ID: <353041.c2471629281@nixpkgs.nixlore.dev>
-In-Reply-To: <353041@nixpkgs.nixlore.dev>
-References: <353041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-cli: 0.27.5 -> 0.28.0
+Date: Wed, 13 Nov 2024 07:03:21 +0000
+Message-ID: <352644.c2472644628@nixpkgs.nixlore.dev>
+In-Reply-To: <352644@nixpkgs.nixlore.dev>
+References: <352644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353041#issuecomment-2471629281
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352644#issuecomment-2472644628
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the removal of the nixos `debug` option is still a breaking change, so this still has to wait for branch off, which is tomorrow. I'll probably merge this week end, remind me next week if I forget.
+For some reason it breaks with a hash mismatch now. Can you take a look?

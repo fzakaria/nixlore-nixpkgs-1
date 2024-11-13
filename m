@@ -1,30 +1,28 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.mkOptions: allow arbitrary option metadata
-Date: Mon, 11 Nov 2024 15:59:23 +0000
-Message-ID: <341199.c2468511044@nixpkgs.nixlore.dev>
-In-Reply-To: <341199@nixpkgs.nixlore.dev>
-References: <341199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qubes-vmm-xen: init at 4.19.0-5, qubes-seabios: init at 4.0.2
+Date: Wed, 13 Nov 2024 21:41:10 +0000
+Message-ID: <341429.rc1841208420@nixpkgs.nixlore.dev>
+In-Reply-To: <341429.patch.49093fe598e7@nixpkgs.nixlore.dev>
+References: <341429@nixpkgs.nixlore.dev> <341429.patch.49093fe598e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341199#issuecomment-2468511044
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341429#discussion_r1841208420
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I thought maybe it makes sense to allow global variables to evalModules.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13510,6 +13510,10 @@ self: super: with self; {
+>  
+>    quaternion = callPackage ../development/python-modules/quaternion { };
+>  
+> +  qubes-vmm-pyxen = toPythonModule (pkgs.qubes-vmm-xen.override {
 
-
-Something like this schematically: 
-
+```suggestion
+  qubes-vmm-xen = toPythonModule (pkgs.qubes-vmm-xen.override {
 ```
-    # Public API
-    evalModules = { modules = []; }:
-        # calls the private API
-        evalModulesPrivate = { ...  globals = ...; }:
-        
-        ...
-        
-        evalResult = evalModulesPrivate {inherit globals; };
-   in evalResult;  
-```
+
+py prefix was there because I wasn't sure how to access non-overidden packages from python module.
+
+I don't like name collisions here, but it seems to be norm (e.g see hwdata/python3Packages.hwdata)

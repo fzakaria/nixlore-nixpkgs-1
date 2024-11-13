@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aquamarine: 0.4.4 -> 0.4.5
-Date: Wed, 13 Nov 2024 10:34:11 +0000
-Message-ID: <355598.c2473127910@nixpkgs.nixlore.dev>
-In-Reply-To: <355598@nixpkgs.nixlore.dev>
-References: <355598@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: do not default to sqlite
+Date: Wed, 13 Nov 2024 10:36:13 +0000
+Message-ID: <355606.c2473132902@nixpkgs.nixlore.dev>
+In-Reply-To: <355606@nixpkgs.nixlore.dev>
+References: <355606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355598#issuecomment-2473127910
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355606#issuecomment-2473132902
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be merely this PR which is some sort of experimental thing, explicitly untested: https://github.com/hyprwm/aquamarine/pull/104
-
-I think we should hold off on that until branch-off.
+Do we need to change more than https://github.com/NixOS/nixpkgs/blob/76612b17c0ce71689921ca12d9ffdc9c23ce40b2/nixos/modules/services/web-apps/nextcloud.nix#L420 to pgsql? Probably enable postgresql itself?

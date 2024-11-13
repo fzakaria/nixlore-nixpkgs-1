@@ -1,13 +1,13 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "h3ndrik" <h3ndrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Wed, 13 Nov 2024 14:12:09 +0000
-Message-ID: <347353.rc1840363060@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 16:07:37 +0000
+Message-ID: <347353.rc1840709386@nixpkgs.nixlore.dev>
 In-Reply-To: <347353.rc1840347812@nixpkgs.nixlore.dev>
 References: <347353@nixpkgs.nixlore.dev> <347353.rc1840347812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r1840363060
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r1840709386
+X-GitHub-Login: h3ndrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.str // {
 > +        # We don't want users to be able to pass a path literal here but
 
-A path literal will cause the file to be added to the nix store. which is world readable. A string prevents that and is also what you get from e.g. sops-nix
+Thanks, guess I have to fix a few other configs then. Great work btw, works fine.

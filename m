@@ -1,17 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
-Date: Wed, 13 Nov 2024 03:17:00 +0000
-Message-ID: <355366.r2431679177@nixpkgs.nixlore.dev>
-In-Reply-To: <355366@nixpkgs.nixlore.dev>
-References: <355366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speedtest: init at 1.3.0
+Date: Wed, 13 Nov 2024 03:17:16 +0000
+Message-ID: <355387.rc1839330878@nixpkgs.nixlore.dev>
+In-Reply-To: <355387.rc1839293870@nixpkgs.nixlore.dev>
+References: <355387@nixpkgs.nixlore.dev> <355387.rc1839293870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#pullrequestreview-2431679177
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355387#discussion_r1839330878
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sp/speedtest/package.nix b/pkgs/by-name/sp/speedtest/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  pyproject = false;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Ketok4321";
+> +    repo = "speedtest";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-A4Pc35SdEo7qIWfcq2s2Bdq+cP1IWi/yrLun3w4FlO8=";
+> +    leaveDotGit = true;
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+TIL. Thanks!

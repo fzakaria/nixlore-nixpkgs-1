@@ -1,30 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] picom: 12.4 -> 12.5; picom-pijulius: 8.2-unstable-2024-10-30 -> 8.2-unstable-2024-11-12
-Date: Wed, 13 Nov 2024 08:42:49 +0000
-Message-ID: <355617.c2472854878@nixpkgs.nixlore.dev>
-In-Reply-To: <355617@nixpkgs.nixlore.dev>
-References: <355617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] guymager: init at 0.8.13
+Date: Wed, 13 Nov 2024 08:44:18 +0000
+Message-ID: <355620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355617#issuecomment-2472854878
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355620
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.05`, triggered by a label in #278529.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355617`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- picom-pijulius
-
-  :white_check_mark: 1 package built:
-
-- picom
+GitHub: https://github.com/NixOS/nixpkgs/pull/355620
+base-commit: f51403765e9c1edf886fad5e420079afb9d11176

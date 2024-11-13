@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] discord: various updates
-Date: Wed, 13 Nov 2024 18:24:16 +0000
-Message-ID: <355721.c2474407455@nixpkgs.nixlore.dev>
-In-Reply-To: <355721@nixpkgs.nixlore.dev>
-References: <355721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimUtils: plugins shouldn't be overrided by dependencies
+Date: Wed, 13 Nov 2024 18:24:48 +0000
+Message-ID: <355680.c2474408515@nixpkgs.nixlore.dev>
+In-Reply-To: <355680@nixpkgs.nixlore.dev>
+References: <355680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355721#issuecomment-2474407455
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#issuecomment-2474408515
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux stable was already done in https://github.com/NixOS/nixpkgs/pull/355553
+> I add an overrided nvim-treesitter with all grammars. Today I added orgmode and it depends on nvim-treesitter with org grammar only. Then all other grammars disappeared because my nvim-treesitter is overrided.
+
+Could you send an MRE flake please?

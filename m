@@ -1,15 +1,20 @@
-From: "jljox" <jljox@users.noreply.github.com>
+From: "yechielw" <yechielw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl: 0.10.0 -> 0.10.9
-Date: Wed, 13 Nov 2024 10:27:23 +0000
-Message-ID: <355637.closed.1731493643@nixpkgs.nixlore.dev>
-In-Reply-To: <355637@nixpkgs.nixlore.dev>
-References: <355637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] burpsuite: 2024.8.5 -> 2024.9.5
+Date: Wed, 13 Nov 2024 10:30:59 +0000
+Message-ID: <355638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355637
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355638
+X-GitHub-Login: yechielw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355638
+base-commit: fa06fc608800145cdeff66994ddc5fec3fccfe24

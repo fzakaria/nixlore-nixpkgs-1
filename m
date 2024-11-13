@@ -1,15 +1,15 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skypeforlinux: 8.131.0.202 -> 8.132.0.201
-Date: Wed, 13 Nov 2024 07:48:11 +0000
-Message-ID: <355492.c2472719527@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 07:48:21 +0000
+Message-ID: <355492.c2472719897@nixpkgs.nixlore.dev>
 In-Reply-To: <355492@nixpkgs.nixlore.dev>
 References: <355492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355492#issuecomment-2472719527
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355492#issuecomment-2472719897
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merge completed (#306934)

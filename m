@@ -1,24 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psutil: use placeholder "out" instead of $out
-Date: Wed, 13 Nov 2024 19:46:12 +0000
-Message-ID: <354785.rc1841068986@nixpkgs.nixlore.dev>
-In-Reply-To: <354785.rc1838765541@nixpkgs.nixlore.dev>
-References: <354785@nixpkgs.nixlore.dev> <354785.rc1838765541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel-agent: init at 0.7.4; beszel: 0.6.2 -> 0.7.4
+Date: Wed, 13 Nov 2024 19:47:53 +0000
+Message-ID: <354978.c2474611224@nixpkgs.nixlore.dev>
+In-Reply-To: <354978@nixpkgs.nixlore.dev>
+References: <354978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354785#discussion_r1841068986
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354978#issuecomment-2474611224
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-> @@ -43,15 +43,15 @@ buildPythonPackage rec {
->    # https://github.com/giampaolo/psutil/issues/1715
->    doCheck = !stdenv.hostPlatform.isDarwin;
->  
-> +  # Note: $out must be referenced as test import paths are relative
-> +  preCheck = ''
-> +    appendToVar pytestFlagsArray "$out/${python.sitePackages}/psutil/tests/test_system.py"
-
-The commit message should be reworded.
+Closing, as beszel 0.8.0 has been released (will post a new PR)

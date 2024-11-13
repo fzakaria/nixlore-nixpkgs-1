@@ -1,27 +1,32 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceptre: move to by-name; add license field; cleanup; update to 0-unstable-2024-8-26
-Date: Mon, 11 Nov 2024 15:05:08 +0000
-Message-ID: <325113.rc1836818427@nixpkgs.nixlore.dev>
-In-Reply-To: <325113.rc1836716848@nixpkgs.nixlore.dev>
-References: <325113@nixpkgs.nixlore.dev> <325113.rc1836716848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
+Date: Wed, 13 Nov 2024 20:09:19 +0000
+Message-ID: <325545.rc1841096178@nixpkgs.nixlore.dev>
+In-Reply-To: <325545.patch.5a2a28b60963@nixpkgs.nixlore.dev>
+References: <325545@nixpkgs.nixlore.dev> <325545.patch.5a2a28b60963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#discussion_r1836818427
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#discussion_r1841096178
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceptre/package.nix b/pkgs/by-name/ce/ceptre/package.nix
-> @@ -1,29 +1,39 @@
+> diff --git a/pkgs/by-name/se/seagoat/package.nix b/pkgs/by-name/se/seagoat/package.nix
+> @@ -0,0 +1,60 @@
 > [...]
->      homepage = "https://github.com/chrisamaphone/interactive-lp";
-> -    maintainers = with maintainers; [ pSub ];
-> -    platforms = platforms.unix;
-> +    maintainers = with lib.maintainers; [
-> +      NotAShelf
-> +      pSub
-> +    ];
-> +    platforms = lib.platforms.unix;
+> +  ripgrep,
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
+> +  pname = "seagoat";
+> +  version = "0.48.4";
+> +  pyproject = true;
+> +
 
-Looks like it got messed up during the rebase, fixed.
+```suggestion
+  pythonRelaxDeps = [
+    "setuptools"
+  ];
+```
+Does not build otherwise.

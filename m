@@ -1,45 +1,81 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
-Date: Wed, 13 Nov 2024 18:19:06 +0000
-Message-ID: <355723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] bazel_7: 7.4.0 -> 7.4.1
+Date: Wed, 13 Nov 2024 18:19:07 +0000
+Message-ID: <355723.patch.369ca2bdb61e@nixpkgs.nixlore.dev>
+In-Reply-To: <355723@nixpkgs.nixlore.dev>
+References: <355723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723/commits/369ca2bdb61e3a5f962e8e04112d572f2e1f8e57
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-managers/bazel/bazel_7/default.nix     | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355723
-base-commit: a56d8a9a8a6747338d56f8b5b1aaded544f83722
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+index 1a77dea97574..6c84ef64515b 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+@@ -47,7 +47,7 @@
+   # Always assume all markers valid (this is needed because we remove markers; they are non-deterministic).
+   # Also, don't clean up environment variables (so that NIX_ environment variables are passed to compilers).
+   enableNixHacks ? false,
+-  version ? "7.4.0",
++  version ? "7.4.1",
+ }:
+ 
+ let
+@@ -55,7 +55,7 @@ let
+ 
+   src = fetchurl {
+     url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+-    hash = "sha256-GY1wu3O5O7K2MMJv6wjE+DLnUgwjkHdmcqhT1o9G9Cg=";
++    hash = "sha256-gzhmGLxIn02jYmbvJiDsZKUmxobPBwQTMsr/fJU6+vU=";
+   };
+ 
+   defaultShellUtils =
+@@ -112,23 +112,23 @@ let
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel_nojdk-${version}-linux-x86_64";
+-          hash = "sha256-0glQLNAU0aT7+3Hzv0+IzgvJlfs7y8wflEwFssIvnkk=";
++          hash = "sha256-CYL1paAtzTbfl7TfsqwJry/dkoTO/yZdHrX0NSA1+Ig=";
+         }
+       else if stdenv.hostPlatform.system == "aarch64-linux" then
+         fetchurl {
+           url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel_nojdk-${version}-linux-arm64";
+-          hash = "sha256-736PrTFckHyChRh0Uv8zNtCppQYhfZWECl9+44cs6Qo=";
++          hash = "sha256-6DzTEx218/Qq38eMWvXOX/t9VJDyPczz6Edh4eHdOfg=";
+         }
+       else if stdenv.hostPlatform.system == "x86_64-darwin" then
+         fetchurl {
+           url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-darwin-x86_64";
+-          hash = "sha256-FX7ZKKG7uoteEvx0fBqpsoB3Gj0aJNaC2IXgJ2ffgz4=";
++          hash = "sha256-Ut00wXzJezqlvf49RcTjk4Im8j3Qv7R77t1iWpU/HwU=";
+         }
+       else
+         fetchurl {
+           # stdenv.hostPlatform.system == "aarch64-darwin"
+           url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-darwin-arm64";
+-          hash = "sha256-+EP+HssT4aISUZwLKkSuuXjGQm9lheNJDr7WZw1v0pU=";
++          hash = "sha256-ArEXuX0JIa5NT04R0n4sCTA4HfQW43NDXV0EGcaibyQ=";
+         };
+ 
+     nativeBuildInputs = defaultShellUtils;
+@@ -248,10 +248,10 @@ let
+         else if stdenv.hostPlatform.system == "aarch64-linux" then
+           "sha256-NW/JMVC7k2jBW+d8syMl9L5tDB7SQENJtlMFjAKascI="
+         else if stdenv.hostPlatform.system == "aarch64-darwin" then
+-          "sha256-QVk0Qr86U350oLJ5P50SE6CUYqn5XEqgGCXVf+89wVY="
++          lib.fakeHash
+         else
+           # x86_64-darwin
+-          "sha256-VDrqS9YByYxboF6AcjAR0BRZa5ioGgX1pjx09zPfWTE=";
++          lib.fakeHash;
+       outputHashAlgo = "sha256";
+ 
+     };

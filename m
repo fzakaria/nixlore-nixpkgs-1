@@ -1,61 +1,51 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/50] browsers: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:06 +0000
-Message-ID: <355564.patch.dcd1ea0a93aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/50] bunbun: migrate to new apple-sdk pattern
+Date: Wed, 13 Nov 2024 01:03:07 +0000
+Message-ID: <355564.patch.152c682d6940@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/dcd1ea0a93aa315e65094692cd8914ed990330d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/152c682d6940d02fe84c917cb096288a97aca461
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/browsers/package.nix | 25 ++++++++-----------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+ pkgs/by-name/bu/bunbun/package.nix | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/br/browsers/package.nix b/pkgs/by-name/br/browsers/package.nix
-index 74a3f85694ef..0ee51a88bc78 100644
---- a/pkgs/by-name/br/browsers/package.nix
-+++ b/pkgs/by-name/br/browsers/package.nix
-@@ -10,8 +10,6 @@
-   glib,
-   gtk3,
-   pango,
+diff --git a/pkgs/by-name/bu/bunbun/package.nix b/pkgs/by-name/bu/bunbun/package.nix
+index 4bb2f8b0df0b..7e977f5b6f83 100644
+--- a/pkgs/by-name/bu/bunbun/package.nix
++++ b/pkgs/by-name/bu/bunbun/package.nix
+@@ -2,8 +2,6 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
 -  stdenv,
 -  darwin,
+   versionCheckHook,
+   nix-update-script,
  }:
+@@ -21,18 +19,7 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage rec {
-@@ -38,21 +36,14 @@ rustPlatform.buildRustPackage rec {
-     wrapGAppsHook3
-   ];
+   cargoHash = "sha256-UEUK8GBkyzUv2J6uTjRdyoIiHVKLDYYj1aOnl+rgzmk=";
  
--  buildInputs =
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+-    with darwin.apple_sdk.frameworks;
 -    [
--      atk
--      cairo
--      gdk-pixbuf
--      glib
--      gtk3
--      pango
+-      CoreFoundation
+-      IOKit
+-      SystemConfiguration
 -    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk.frameworks.AppKit
--      darwin.apple_sdk.frameworks.CoreGraphics
--      darwin.apple_sdk.frameworks.CoreText
--      darwin.apple_sdk.frameworks.Foundation
--    ];
-+  buildInputs = [
-+    atk
-+    cairo
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    pango
-+  ];
+-  );
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
+   versionCheckProgramArg = [ "--version" ];
+   doInstallCheck = true;
  
-   postInstall = ''
-     install -m 444 \

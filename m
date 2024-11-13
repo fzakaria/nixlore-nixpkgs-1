@@ -1,17 +1,27 @@
-From: "bodby" <bodby@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] shantell-sans: init at 1.011
-Date: Wed, 13 Nov 2024 09:31:31 +0000
-Message-ID: <355623.c2472976823@nixpkgs.nixlore.dev>
-In-Reply-To: <355623@nixpkgs.nixlore.dev>
-References: <355623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] picom: 12.4 -> 12.5; picom-pijulius: 8.2-unstable-2024-10-30 -> 8.2-unstable-2024-11-12
+Date: Wed, 13 Nov 2024 09:34:01 +0000
+Message-ID: <355617.c2472982407@nixpkgs.nixlore.dev>
+In-Reply-To: <355617@nixpkgs.nixlore.dev>
+References: <355617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355623#issuecomment-2472976823
-X-GitHub-Login: bodby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355617#issuecomment-2472982407
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build -A shantell-sans` returns "attribute `shantell-sans` in selection path `shantell-sans` not found". I can `nix-build -A` on other packages in the same directory, though (pkgs/data/fonts/).
+## `nixpkgs-review` result
 
-I think it's not using my current working directory and instead using my system's nixpkgs. I tried changing NIX_PATH and using `-I .` but neither one works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355617`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- picom
+- picom-pijulius

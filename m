@@ -1,31 +1,40 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] csharp-ls: fix updateScript
-Date: Wed, 13 Nov 2024 21:20:47 +0000
-Message-ID: <355753.patch.97318b96d6d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] dotnet/update.sh: nix-hash -> nix hash convert
+Date: Wed, 13 Nov 2024 21:20:48 +0000
+Message-ID: <355753.patch.193378ead289@nixpkgs.nixlore.dev>
 In-Reply-To: <355753@nixpkgs.nixlore.dev>
 References: <355753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753/commits/97318b96d6d093ba93b825b03b065fb3d07ad1c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753/commits/193378ead289f55648c17b84226827bfcc21e5e2
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cs/csharp-ls/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/dotnet/update.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cs/csharp-ls/package.nix b/pkgs/by-name/cs/csharp-ls/package.nix
-index 75ad3c6aaf13..1ae39b36d2bb 100644
---- a/pkgs/by-name/cs/csharp-ls/package.nix
-+++ b/pkgs/by-name/cs/csharp-ls/package.nix
-@@ -17,7 +17,7 @@ buildDotnetGlobalTool rec {
-   dotnet-sdk = sdk_8_0;
-   dotnet-runtime = sdk_8_0;
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+index 8598f1f5d783..b7ebe92c0841 100755
+--- a/pkgs/development/compilers/dotnet/update.sh
++++ b/pkgs/development/compilers/dotnet/update.sh
+@@ -40,7 +40,7 @@ platform_sources () {
  
--  passthru.tests = {
-+  passthru = {
-     updateScript = nix-update-script { };
-   };
+         [[ -z "$url" || -z "$hash" ]] && continue
  
+-        hash=$(nix-hash --to-sri --type sha512 "$hash")
++        hash=$(nix hash convert --to sri --hash-algo sha512 "$hash")
+ 
+         echo "      $rid = {
+         url = \"$url\";
+@@ -63,7 +63,7 @@ generate_package_list() {
+             echo "Failed to fetch hash for $url" >&2
+             exit 1
+         fi
+-        hash=$(nix-hash --to-sri --type sha256 "$hash")
++        hash=$(nix hash convert --to sri --hash-algo sha256 "$hash")
+ 
+         echo "$indent(fetchNupkg { pname = \"${pkg}\"; version = \"${version}\"; hash = \"${hash}\"; })"
+     done

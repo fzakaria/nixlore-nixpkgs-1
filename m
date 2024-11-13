@@ -1,89 +1,48 @@
-From: "genga" <genga898@gmail.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vinput: init at 0.6.2
-Date: Wed, 13 Nov 2024 21:29:56 +0000
-Message-ID: <355754.patch.4c455cf2c76a@nixpkgs.nixlore.dev>
-In-Reply-To: <355754@nixpkgs.nixlore.dev>
-References: <355754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 17.3.6 -> 17.3.7
+Date: Wed, 13 Nov 2024 21:31:08 +0000
+Message-ID: <355755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355754/commits/4c455cf2c76a3cf6f001728a70a3c8cc47e86be7
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355755
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.vinput: add meta
+https://about.gitlab.com/releases/2024/11/13/patch-release-gitlab-17-5-2-released/
+## Things done
 
-python3Packages.vinput: update
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Also tested manually on my instance.
+
 ---
- .../python-modules/vinput/default.nix         | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/vinput/default.nix
 
-diff --git a/pkgs/development/python-modules/vinput/default.nix b/pkgs/development/python-modules/vinput/default.nix
-new file mode 100644
-index 000000000000..6eb2c72affc2
---- /dev/null
-+++ b/pkgs/development/python-modules/vinput/default.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  setuptools,
-+  wheel,
-+  testers,
-+  vinput,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "vinput";
-+  version = "0.6.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "xslendix";
-+    repo = "libvinput.py";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-86oNsbdw59zvxQvn05Q493mAoZdIBWUu/GtQvIJiEEY=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace "vinput/_binding.py" \
-+      --replace-fail  "dir_path = os.path.dirname(os.path.realpath(__file__))" "dir_path = "$out/""
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  pythonImports = [
-+    "vinput"
-+  ];
-+
-+  passthru = {
-+    tests.version = testers.testVersion { package = vinput; };
-+  };
-+
-+  meta = {
-+    description = "Python bindings for libvinput";
-+    homepage = "https://github.com/xslendix/libvinput.py";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ genga898 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9999d745e3ac..f86aa8357756 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17430,6 +17430,8 @@ self: super: with self; {
- 
-   vine = callPackage ../development/python-modules/vine { };
- 
-+  vinput = callPackage ../development/python-modules/vinput { };
-+
-   virt-firmware = callPackage ../development/python-modules/virt-firmware { };
- 
-   virtkey = callPackage ../development/python-modules/virtkey { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355755
+base-commit: 52b48e2033feb2b39f0f39dd52736d03c289e01b

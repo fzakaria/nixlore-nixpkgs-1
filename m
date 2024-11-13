@@ -1,20 +1,19 @@
-From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashprog: 1.2 -> 1.3
-Date: Wed, 13 Nov 2024 09:23:13 +0000
-Message-ID: <355415.c2472958298@nixpkgs.nixlore.dev>
-In-Reply-To: <355415@nixpkgs.nixlore.dev>
-References: <355415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.29.0 -> 11.30.0
+Date: Wed, 13 Nov 2024 09:24:04 +0000
+Message-ID: <355515.r2432418010@nixpkgs.nixlore.dev>
+In-Reply-To: <355515@nixpkgs.nixlore.dev>
+References: <355515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355415#issuecomment-2472958298
-X-GitHub-Login: funkeleinhorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355515#pullrequestreview-2432418010
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flashprog.passthru.tests on x86_64-darwin failed to build:
+Approved.
 
-```
-cli_common.c:68:86: error: declaration shadows a variable in the global scope [-Werror,-Wshadow]
-int cli_parse_log_args(struct log_args *const args, const int opt, const char *const optarg)
-```
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

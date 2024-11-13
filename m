@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2: switch to apple-sdk_11
-Date: Wed, 13 Nov 2024 01:57:03 +0000
-Message-ID: <355344.r2431488357@nixpkgs.nixlore.dev>
-In-Reply-To: <355344@nixpkgs.nixlore.dev>
-References: <355344@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-i18n on Darwin
+Date: Wed, 13 Nov 2024 01:59:28 +0000
+Message-ID: <355537.closed.1731463168@nixpkgs.nixlore.dev>
+In-Reply-To: <355537@nixpkgs.nixlore.dev>
+References: <355537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355344#pullrequestreview-2431488357
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355537
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Closed.

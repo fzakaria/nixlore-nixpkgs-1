@@ -1,30 +1,137 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
-Date: Wed, 13 Nov 2024 13:59:08 +0000
-Message-ID: <355668.rc1840333090@nixpkgs.nixlore.dev>
-In-Reply-To: <355668@nixpkgs.nixlore.dev>
-References: <355668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynvim: 0.5.1 -> 0.5.2
+Date: Wed, 13 Nov 2024 14:00:50 +0000
+Message-ID: <355660.c2473703239@nixpkgs.nixlore.dev>
+In-Reply-To: <355660@nixpkgs.nixlore.dev>
+References: <355660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#discussion_r1840333090
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355660#issuecomment-2473703239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kcl-language-server/package.nix b/pkgs/by-name/kc/kcl-language-server/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-87S+8uyACWx6URGJGcFdfPbH6UJnR+7685zFSof27Do=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  meta = with lib; {
-> +    description = "The kcl language server";
+## `nixpkgs-review` result
 
-```suggestion
-    description = "The kcl language server";
-```
-This description needs to be improved to make clear which KCL LSP is this. Mention of KittyCAD is important to show it is unrelated to [Kubernetes KCL](https://www.kcl-lang.io/).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355660`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python311Packages.pynvim
+- python311Packages.pynvim-pp
+- python311Packages.pynvim-pp.dist
+- python311Packages.pynvim.dist
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- ranger
+- ranger.dist
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
+- vimPlugins.ranger-nvim
+- vimPlugins.sved
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python311Packages.pynvim
+- python311Packages.pynvim-pp
+- python311Packages.pynvim-pp.dist
+- python311Packages.pynvim.dist
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- ranger
+- ranger.dist
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
+- vimPlugins.ranger-nvim
+- vimPlugins.sved
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 22 packages built:
+
+- gnvim
+- lunarvim
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python311Packages.pynvim
+- python311Packages.pynvim-pp
+- python311Packages.pynvim-pp.dist
+- python311Packages.pynvim.dist
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- ranger
+- ranger.dist
+- termpdfpy
+- termpdfpy.dist
+- vim-startuptime
+- vimPlugins.ranger-nvim
+- vimPlugins.sved
+
+---
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- neovide
+- termpdfpy
+- termpdfpy.dist
+
+  :white_check_mark: 20 packages built:
+
+- gnvim
+- lunarvim
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- python311Packages.pynvim
+- python311Packages.pynvim-pp
+- python311Packages.pynvim-pp.dist
+- python311Packages.pynvim.dist
+- python312Packages.pynvim
+- python312Packages.pynvim-pp
+- python312Packages.pynvim-pp.dist
+- python312Packages.pynvim.dist
+- ranger
+- ranger.dist
+- vim-startuptime
+- vimPlugins.ranger-nvim
+- vimPlugins.sved

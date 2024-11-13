@@ -1,15 +1,47 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim-node-client: init at 5.3.0
-Date: Wed, 13 Nov 2024 12:43:38 +0000
-Message-ID: <317333.c2473515095@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 13:06:39 +0000
+Message-ID: <317333.c2473569763@nixpkgs.nixlore.dev>
 In-Reply-To: <317333@nixpkgs.nixlore.dev>
 References: <317333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#issuecomment-2473515095
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#issuecomment-2473569763
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally was able to circle back to this and fix it. Will init at 5.3.0 now, so the issue with there not being a tag is resolved now. Should be good, assuming no other issues.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 317333`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neovim-node-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neovim-node-client
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- neovim-node-client
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- neovim-node-client

@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circom: fix hash
-Date: Wed, 13 Nov 2024 09:23:00 +0000
-Message-ID: <355217.merged.1731489780@nixpkgs.nixlore.dev>
-In-Reply-To: <355217@nixpkgs.nixlore.dev>
-References: <355217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashprog: 1.2 -> 1.3
+Date: Wed, 13 Nov 2024 09:23:13 +0000
+Message-ID: <355415.c2472958298@nixpkgs.nixlore.dev>
+In-Reply-To: <355415@nixpkgs.nixlore.dev>
+References: <355415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355217
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355415#issuecomment-2472958298
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a47142cb3e153e1d89267f20663e2a0e80fef21.
+flashprog.passthru.tests on x86_64-darwin failed to build:
+
+```
+cli_common.c:68:86: error: declaration shadows a variable in the global scope [-Werror,-Wshadow]
+int cli_parse_log_args(struct log_args *const args, const int opt, const char *const optarg)
+```

@@ -1,17 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: fix x86 darwin
-Date: Wed, 13 Nov 2024 14:26:38 +0000
-Message-ID: <355675.c2473775767@nixpkgs.nixlore.dev>
-In-Reply-To: <355675@nixpkgs.nixlore.dev>
-References: <355675@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pay-respects
+Date: Wed, 13 Nov 2024 14:30:36 +0000
+Message-ID: <355631.c2473786025@nixpkgs.nixlore.dev>
+In-Reply-To: <355631@nixpkgs.nixlore.dev>
+References: <355631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355675#issuecomment-2473775767
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355631#issuecomment-2473786025
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you trying to fix `ddclient` or `ddnet`? `ddclient` (the file you have modified here) is not supported on darwin it seems (`platforms = platforms.linux`)
-
-lmao... curse you telescope!
+@marcusramberg should `thefuck` be dropped as unmaintained upstream and replaced with this?
+I'm interested in packaging this, and it doesn't look like it's worth it to spend maintainer effort on `thefuck` any longer.

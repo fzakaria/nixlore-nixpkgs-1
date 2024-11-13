@@ -1,53 +1,55 @@
-From: "Tombert" <Tombert@users.noreply.github.com>
+From: "Thomas Gebert" <thomas@gebert.app>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightworks: 2023.2 -> 2025.1
-Date: Wed, 13 Nov 2024 02:51:18 +0000
-Message-ID: <355576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightworks: 2023.2 -> 2025.1
+Date: Wed, 13 Nov 2024 02:51:19 +0000
+Message-ID: <355576.patch.bd0c863eb4c2@nixpkgs.nixlore.dev>
+In-Reply-To: <355576@nixpkgs.nixlore.dev>
+References: <355576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355576/commits/bd0c863eb4c27b20716022d51dc630f04b7d6384
 X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Bump version of Lightworks to 2025.1.  Add explicit dependencies for libdrm and libpulseaudio to make it so that things load correctly.
-
-This has been tested and is working in a flake. https://github.com/Tombert/lightworks-flake/
-
-@antonxy
-@vojta001
-@kashw2
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/lightworks/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355576
-base-commit: bc8f8d1be58e8c8383e683a06e1e1e57893fff87
+diff --git a/pkgs/by-name/li/lightworks/package.nix b/pkgs/by-name/li/lightworks/package.nix
+index 5ecd39de3d93..867819f53272 100644
+--- a/pkgs/by-name/li/lightworks/package.nix
++++ b/pkgs/by-name/li/lightworks/package.nix
+@@ -25,6 +25,8 @@
+   libvdpau,
+   twolame,
+   gmp,
++  libdrm,
++  libpulseaudio,
+ }:
+ let
+   fullPath = lib.makeLibraryPath [
+@@ -49,18 +51,20 @@ let
+     libvdpau
+     twolame
+     gmp
++    libdrm
++    libpulseaudio
+   ];
+ 
+   lightworks = stdenv.mkDerivation rec {
+-    version = "2023.2";
+-    rev = "146752";
++    version = "2025.1";
++    rev = "148287";
+     pname = "lightworks";
+ 
+     src =
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://cdn.lwks.com/releases/${version}/lightworks_${version}_r${rev}.deb";
+-          sha256 = "sha256-Xjcqdhe85YdPX8AHpKmo/K77AURg0JvtqIvilQOV2ek=";
++          sha256 = "sha256-opYbWzZYim5wqSaxDeGmc10XxFkkE521PDB8OULh7Jc=";
+         }
+       else
+         throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";

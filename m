@@ -1,15 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add missing variant requirements for amf
-Date: Wed, 13 Nov 2024 18:32:12 +0000
-Message-ID: <353118.merged.1731522732@nixpkgs.nixlore.dev>
-In-Reply-To: <353118@nixpkgs.nixlore.dev>
-References: <353118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 51.13 -> 51.15; add Gliczy as maintainer
+Date: Wed, 13 Nov 2024 18:39:01 +0000
+Message-ID: <353501.rc1840985233@nixpkgs.nixlore.dev>
+In-Reply-To: <353501.rc1840908941@nixpkgs.nixlore.dev>
+References: <353501@nixpkgs.nixlore.dev> <353501.rc1840908941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353118
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353501#discussion_r1840985233
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 727175b548a7160f150339d2693d2445afb73767.
+> diff --git a/pkgs/by-name/bo/bottles-unwrapped/package.nix b/pkgs/by-name/bo/bottles-unwrapped/package.nix
+> @@ -25,17 +24,18 @@
+> [...]
+>    pname = "bottles-unwrapped";
+> -  version = "51.13";
+> +  version = "51.15";
+>  
+>    src = fetchFromGitHub {
+>      owner = "bottlesdevs";
+>      repo = "bottles";
+>      rev = version;
+
+Took care of that.
+Thanks for reviewing this.

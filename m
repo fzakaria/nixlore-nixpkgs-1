@@ -1,32 +1,15 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] limo: init at 1.0.8.2; libloot: init at 0.24.1
-Date: Tue, 12 Nov 2024 06:17:18 +0000
-Message-ID: <342877.c2469694944@nixpkgs.nixlore.dev>
-In-Reply-To: <342877@nixpkgs.nixlore.dev>
-References: <342877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/spotifyd: add package and credentialsFile options to module
+Date: Wed, 13 Nov 2024 03:21:52 +0000
+Message-ID: <342913.c2472290055@nixpkgs.nixlore.dev>
+In-Reply-To: <342913@nixpkgs.nixlore.dev>
+References: <342913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342877#issuecomment-2469694944
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342913#issuecomment-2472290055
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Limo has been updated to 1.0.8.2
-
-All I had to do was change this in an overlay to update it:
-
-```nix
-src = prev.fetchFromGitHub {
-    owner = "limo-app";
-    repo = "limo";
-    rev = "v1.0.8.2";
-    hash = "sha256-6rv1IjWb/nrymd57CtrlAjX2KfMYlYNnfiodiRAJ1Ok=";
-};
-
-postInstall = '''';
-
-cmakeFlags = old.cmakeFlags ++ [
-    "-DLIMO_INSTALL_PREFIX=${placeholder "out"}"
-];
-```
+I've moved to using the home-manager module for spotifyd because of many issues with system-wide pulseaudio / pipewire, therefore I'm changing this to a draft.

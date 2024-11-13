@@ -1,27 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
-Date: Wed, 13 Nov 2024 23:49:54 +0000
-Message-ID: <355669.rc1841334181@nixpkgs.nixlore.dev>
-In-Reply-To: <355669.rc1841313078@nixpkgs.nixlore.dev>
-References: <355669@nixpkgs.nixlore.dev> <355669.rc1841313078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.32.0 -> 7.33.0; signal-desktop-beta:7.33.0-beta.1 -> 7.34.0-beta.2
+Date: Wed, 13 Nov 2024 23:50:05 +0000
+Message-ID: <355769.c2475056017@nixpkgs.nixlore.dev>
+In-Reply-To: <355769@nixpkgs.nixlore.dev>
+References: <355769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1841334181
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355769#issuecomment-2475056017
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +    (lib.cmakeBool "ENABLE_OPENGL" withOpenGL)
-> +    (lib.cmakeBool "ENABLE_LUAJIT" withLuaJIT)
-> +    (lib.cmakeBool "ENABLE_DISCORD_RPC" withDiscordRPC)
-> +    (lib.cmakeBool "ENABLE_QT_GUI" withQtGui)
-> +    (lib.cmakeBool "DISABLE_SSE4" (!sse4Support))
-> +    (lib.cmakeBool "ENABLE_LTO" true)
-> +    (lib.cmakeBool "USE_SYSTEM_SDL2" true)
-> +    # "-DENABLE_TESTS=ON"
+## `nixpkgs-review` result
 
-Gotcha, looking into that would be very cool if they are able to be run
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355769`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- signal-desktop
+- signal-desktop-beta

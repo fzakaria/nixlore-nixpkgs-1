@@ -1,79 +1,72 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python312Packages.pymem: init at 1.13.1
-Date: Wed, 13 Nov 2024 00:59:51 +0000
-Message-ID: <355563.patch.3c7a73995de6@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python312Packages.pyevermizer: init at 0.48.0
+Date: Wed, 13 Nov 2024 00:59:52 +0000
+Message-ID: <355563.patch.6fef59bf2652@nixpkgs.nixlore.dev>
 In-Reply-To: <355563@nixpkgs.nixlore.dev>
 References: <355563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563/commits/3c7a73995de6f9019b043fa4b7e313c42ed3505e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563/commits/6fef59bf26522b2cd28bb883bd1494962c352d0e
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymem/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymem/default.nix
+ .../python-modules/pyevermizer/default.nix    | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyevermizer/default.nix
 
-diff --git a/pkgs/development/python-modules/pymem/default.nix b/pkgs/development/python-modules/pymem/default.nix
+diff --git a/pkgs/development/python-modules/pyevermizer/default.nix b/pkgs/development/python-modules/pyevermizer/default.nix
 new file mode 100644
-index 000000000000..f01ef5207afb
+index 000000000000..8292f42ab8d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymem/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/pyevermizer/default.nix
+@@ -0,0 +1,33 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  poetry-core,
 +  setuptools,
-+  regex,
 +  nix-update-script,
 +}:
 +buildPythonPackage rec {
-+  pname = "pymem";
-+  version = "1.13.1";
++  pname = "pyevermizer";
++  version = "0.48.0";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "Pymem";
-+    hash = "sha256-grUAQOLoUXnccC2T1IV7R14NLrRJvV8cUNP0DrBa4a0=";
++    inherit pname version;
++    hash = "sha256-9TNqiWzc/0sUN+FC9t9j/LYRyJFptdn/VBek5n3QZVs=";
 +  };
 +
-+  build-system = [
-+    poetry-core
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [ regex ];
-+
-+  pythonImportsCheck = [ "pymem" ];
++  pythonImportsCheck = [ "pyevermizer" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python library to manipulate Windows processes";
-+    homepage = "https://github.com/srounet/Pymem";
-+    license = lib.licenses.mit;
++    description = "Python wrapper for Secret of Evermore Randomizer";
++    homepage = "https://github.com/black-sliver/pyevermizer";
++    license = with lib.licenses; [
++      gpl3Only
++      lgpl3Only
++    ];
 +    maintainers = with lib.maintainers; [ pyrox0 ];
-+    # While this is a windows-only library, it being on linux systems is harmless and sometimes required.
-+    platforms = lib.platforms.windows ++ lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 80cf4c5e1fee..566d84317513 100644
+index 566d84317513..5ac7185637a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11877,6 +11877,8 @@ self: super: with self; {
+@@ -11479,6 +11479,8 @@ self: super: with self; {
  
-   pymelcloud = callPackage ../development/python-modules/pymelcloud { };
+   pyerfa = callPackage ../development/python-modules/pyerfa { };
  
-+  pymem = callPackage ../development/python-modules/pymem { };
++  pyevermizer = callPackage ../development/python-modules/pyevermizer { };
 +
-   pymemcache = callPackage ../development/python-modules/pymemcache { };
+   pyevmasm = callPackage ../development/python-modules/pyevmasm { };
  
-   pymemoize = callPackage ../development/python-modules/pymemoize { };
+   pyevilgenius = callPackage ../development/python-modules/pyevilgenius { };

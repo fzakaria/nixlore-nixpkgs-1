@@ -1,12 +1,12 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] keepassxc: add sigmasquadron as co-maintainer
-Date: Wed, 13 Nov 2024 16:42:30 +0000
-Message-ID: <355700.patch.d890c3f85893@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] OVMF: add sigmasquadron as co-maintainer
+Date: Wed, 13 Nov 2024 16:42:31 +0000
+Message-ID: <355700.patch.4a972e311577@nixpkgs.nixlore.dev>
 In-Reply-To: <355700@nixpkgs.nixlore.dev>
 References: <355700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355700/commits/d890c3f858939fb2c696d3cea0110e7f9830e5fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355700/commits/4a972e31157759d33a4651575d6c307e2117b6a8
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/applications/misc/keepassxc/default.nix | 2 +-
+ pkgs/applications/virtualization/OVMF/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/keepassxc/default.nix b/pkgs/applications/misc/keepassxc/default.nix
-index e548e2ee6b7e..941c658fea71 100644
---- a/pkgs/applications/misc/keepassxc/default.nix
-+++ b/pkgs/applications/misc/keepassxc/default.nix
-@@ -154,7 +154,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://keepassxc.org/";
-     license = licenses.gpl2Plus;
-     mainProgram = "keepassxc";
--    maintainers = with maintainers; [ blankparticle ];
-+    maintainers = with maintainers; [ blankparticle sigmasquadron ];
-     platforms = platforms.linux ++ platforms.darwin;
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 35336ad8ad3f..ac2f2f2302f5 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -205,7 +205,7 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+     homepage = "https://github.com/tianocore/tianocore.github.io/wiki/OVMF";
+     license = lib.licenses.bsd2;
+     platforms = metaPlatforms;
+-    maintainers = with lib.maintainers; [ adamcstephens raitobezarius mjoerg ];
++    maintainers = with lib.maintainers; [ adamcstephens raitobezarius mjoerg sigmasquadron ];
+     broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
    };
- }
+ })

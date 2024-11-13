@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lomiri.*: OTA-6
-Date: Wed, 13 Nov 2024 09:28:02 +0000
-Message-ID: <355289.c2472968908@nixpkgs.nixlore.dev>
-In-Reply-To: <355289@nixpkgs.nixlore.dev>
-References: <355289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: fix build for x86_64-darwin on rosetta
+Date: Wed, 13 Nov 2024 09:28:20 +0000
+Message-ID: <355368.merged.1731490100@nixpkgs.nixlore.dev>
+In-Reply-To: <355368@nixpkgs.nixlore.dev>
+References: <355368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355289#issuecomment-2472968908
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355368
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test lomiri
+Merged into master as 1e21561aaca926cbf33ed03431be3aae9378a6d7.

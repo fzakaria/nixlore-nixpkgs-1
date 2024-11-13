@@ -1,36 +1,64 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] gz-common: init
-Date: Wed, 13 Nov 2024 09:09:08 +0000
-Message-ID: <355629.patch.1cbda22b584a@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] gz-msgs: init
+Date: Wed, 13 Nov 2024 09:09:09 +0000
+Message-ID: <355629.patch.795ac5db6f4e@nixpkgs.nixlore.dev>
 In-Reply-To: <355629@nixpkgs.nixlore.dev>
 References: <355629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/1cbda22b584aeac64b3981deb174809c115ed458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/795ac5db6f4ef997140148da3d0850a446998f79
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gz-common/3.nix    | 27 ++++++++
- pkgs/development/libraries/gz-common/4.nix    | 28 ++++++++
- pkgs/development/libraries/gz-common/5.nix    | 19 ++++++
- pkgs/development/libraries/gz-common/6.nix    | 19 ++++++
- .../libraries/gz-common/generic.nix           | 66 +++++++++++++++++++
+ pkgs/development/libraries/gz-msgs/10.nix     |  0
+ pkgs/development/libraries/gz-msgs/11.nix     | 17 ++++++
+ pkgs/development/libraries/gz-msgs/5.nix      | 27 +++++++++
+ pkgs/development/libraries/gz-msgs/8.nix      | 27 +++++++++
+ pkgs/development/libraries/gz-msgs/9.nix      |  0
+ .../development/libraries/gz-msgs/generic.nix | 55 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               | 11 ++++
- 6 files changed, 170 insertions(+)
- create mode 100644 pkgs/development/libraries/gz-common/3.nix
- create mode 100644 pkgs/development/libraries/gz-common/4.nix
- create mode 100644 pkgs/development/libraries/gz-common/5.nix
- create mode 100644 pkgs/development/libraries/gz-common/6.nix
- create mode 100644 pkgs/development/libraries/gz-common/generic.nix
+ 7 files changed, 137 insertions(+)
+ create mode 100644 pkgs/development/libraries/gz-msgs/10.nix
+ create mode 100644 pkgs/development/libraries/gz-msgs/11.nix
+ create mode 100644 pkgs/development/libraries/gz-msgs/5.nix
+ create mode 100644 pkgs/development/libraries/gz-msgs/8.nix
+ create mode 100644 pkgs/development/libraries/gz-msgs/9.nix
+ create mode 100644 pkgs/development/libraries/gz-msgs/generic.nix
 
-diff --git a/pkgs/development/libraries/gz-common/3.nix b/pkgs/development/libraries/gz-common/3.nix
+diff --git a/pkgs/development/libraries/gz-msgs/10.nix b/pkgs/development/libraries/gz-msgs/10.nix
 new file mode 100644
-index 000000000000..e7d4ac321ecd
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/development/libraries/gz-msgs/11.nix b/pkgs/development/libraries/gz-msgs/11.nix
+new file mode 100644
+index 000000000000..1a5ba42ef601
 --- /dev/null
-+++ b/pkgs/development/libraries/gz-common/3.nix
++++ b/pkgs/development/libraries/gz-msgs/11.nix
+@@ -0,0 +1,17 @@
++{
++  callPackage,
++  fetchpatch,
++  gz-cmake_4,
++  gz-math_8,
++  gz-utils_3,
++}:
++
++(callPackage ./generic.nix {
++  gz-cmake = gz-cmake_4;
++  gz-math = gz-math_8;
++  gz-utils = gz-utils_3;
++})
++  {
++    version = "11.0.2";
++    hash = "sha256-PUhFOmVPRiOVWfOjAU8z8dcxKPdcoTrgRwDGXP/vsUs=";
++  }
+diff --git a/pkgs/development/libraries/gz-msgs/5.nix b/pkgs/development/libraries/gz-msgs/5.nix
+new file mode 100644
+index 000000000000..708b3b949317
+--- /dev/null
++++ b/pkgs/development/libraries/gz-msgs/5.nix
 @@ -0,0 +1,27 @@
 +{
 +  callPackage,
@@ -46,124 +74,73 @@ index 000000000000..e7d4ac321ecd
 +    gz-utils = null;
 +  })
 +  {
-+    version = "3.16.0";
-+    hash = "sha256-lK3c+aB+46/Pid9vO/gxUh6zicPHf4u2llvwW6KD0Ec=";
++    version = "5.11.0";
++    hash = "sha256-i2n8x6ubf7ibujfC8v8BcKyPRQTzLoyWMGoOEoKTBys=";
 +  }
 +).overrideAttrs
 +  (finalAttrs: {
-+    # Fix missing cstdint include
++    # Don't require Protobuf 3
 +    patches = [
 +      (fetchpatch {
-+        url = "https://github.com/gazebosim/gz-common/commit/1243852c4bd8525ffc760a620e7d97f94cc2375c.patch";
-+        hash = "sha256-Smk1EWcBB520kFmyrs+nka8Fj7asedhqagMDfq2liwY=";
++        url = "https://github.com/gazebosim/gz-msgs/commit/0c0926c37042ac8f5aeb49ac36101acd3e084c6b.patch";
++        hash = "sha256-QnR1WtB4gbgyJKbQ4doMhfSjJBksEeQ3Us4y9KqCWeY=";
 +      })
 +    ];
 +  })
-diff --git a/pkgs/development/libraries/gz-common/4.nix b/pkgs/development/libraries/gz-common/4.nix
+diff --git a/pkgs/development/libraries/gz-msgs/8.nix b/pkgs/development/libraries/gz-msgs/8.nix
 new file mode 100644
-index 000000000000..498bcbfea1fe
+index 000000000000..b784953d125b
 --- /dev/null
-+++ b/pkgs/development/libraries/gz-common/4.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/libraries/gz-msgs/8.nix
+@@ -0,0 +1,27 @@
 +{
 +  callPackage,
 +  fetchpatch,
 +  ignition-cmake_2,
 +  ignition-math_6,
-+  ignition-utils_1,
 +}:
 +
 +(
 +  (callPackage ./generic.nix {
 +    gz-cmake = ignition-cmake_2;
 +    gz-math = ignition-math_6;
-+    gz-utils = ignition-utils_1;
++    gz-utils = null;
 +  })
 +  {
-+    version = "4.7.0";
-+    hash = "sha256-y8qp0UVXxSJm0aJeUD64+aG+gfNEboInW7F6tvHYTPI=";
++    version = "8.7.0";
++    hash = "sha256-hG4UJfcq6DsyMqTWIcUQ15UCQNfdzTzwvJBpR9kmu84=";
 +  }
 +).overrideAttrs
 +  (finalAttrs: {
-+    # Fix missing cstdint include
++    # Don't require Protobuf 3
 +    patches = [
 +      (fetchpatch {
-+        url = "https://github.com/gazebosim/gz-common/commit/1243852c4bd8525ffc760a620e7d97f94cc2375c.patch";
-+        hash = "sha256-Smk1EWcBB520kFmyrs+nka8Fj7asedhqagMDfq2liwY=";
++        url = "https://github.com/gazebosim/gz-msgs/commit/0c0926c37042ac8f5aeb49ac36101acd3e084c6b.patch";
++        hash = "sha256-QnR1WtB4gbgyJKbQ4doMhfSjJBksEeQ3Us4y9KqCWeY=";
 +      })
 +    ];
 +  })
-diff --git a/pkgs/development/libraries/gz-common/5.nix b/pkgs/development/libraries/gz-common/5.nix
+diff --git a/pkgs/development/libraries/gz-msgs/9.nix b/pkgs/development/libraries/gz-msgs/9.nix
 new file mode 100644
-index 000000000000..f8d68074f0b3
---- /dev/null
-+++ b/pkgs/development/libraries/gz-common/5.nix
-@@ -0,0 +1,19 @@
-+{
-+  callPackage,
-+  fetchpatch,
-+  gz-cmake_4,
-+  gz-math_8,
-+  gz-utils_3,
-+}:
-+
-+(
-+  (callPackage ./generic.nix {
-+    gz-cmake = gz-cmake_4;
-+    gz-math = gz-math_8;
-+    gz-utils = gz-utils_3;
-+  })
-+  {
-+    version = "5.7.0";
-+    hash = "sha256-Oo4dGN2vsVaElKf/KYjjJq6tlYLRPr0/uh6urGxvDdc=";
-+  }
-+)
-diff --git a/pkgs/development/libraries/gz-common/6.nix b/pkgs/development/libraries/gz-common/6.nix
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/development/libraries/gz-msgs/generic.nix b/pkgs/development/libraries/gz-msgs/generic.nix
 new file mode 100644
-index 000000000000..7e32f3488437
+index 000000000000..09127a460651
 --- /dev/null
-+++ b/pkgs/development/libraries/gz-common/6.nix
-@@ -0,0 +1,19 @@
-+{
-+  callPackage,
-+  fetchpatch,
-+  gz-cmake_4,
-+  gz-math_8,
-+  gz-utils_3,
-+}:
-+
-+(
-+  (callPackage ./generic.nix {
-+    gz-cmake = gz-cmake_4;
-+    gz-math = gz-math_8;
-+    gz-utils = gz-utils_3;
-+  })
-+  {
-+    version = "6.0.1";
-+    hash = "sha256-gVyqzyvdGxXKRm0mpiR1nIYvceWwUDMmp85bHTEpZOE=";
-+  }
-+)
-diff --git a/pkgs/development/libraries/gz-common/generic.nix b/pkgs/development/libraries/gz-common/generic.nix
-new file mode 100644
-index 000000000000..bbfb575bf164
---- /dev/null
-+++ b/pkgs/development/libraries/gz-common/generic.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/libraries/gz-msgs/generic.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  fetchpatch,
 +  cmake,
-+  pkg-config,
++  tinyxml-2,
++  protobuf,
 +  gz-cmake,
 +  gz-math,
 +  gz-utils,
-+  libuuid,
-+  tinyxml-2,
-+  freeimage,
-+  gts,
-+  ffmpeg,
++  python3,
 +}:
 +
 +{
@@ -172,41 +149,33 @@ index 000000000000..bbfb575bf164
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gz-common";
++  pname = "gz-msgs";
 +  inherit version;
 +
 +  src = fetchFromGitHub {
 +    owner = "gazebosim";
-+    repo = "gz-common";
++    repo = "gz-msgs";
 +    tag = "${
-+      if lib.versionAtLeast finalAttrs.version "5.0.0" then "gz-common" else "ignition-common"
++      if lib.versionAtLeast finalAttrs.version "9.0.0" then "gz-msgs" else "ignition-msgs"
 +    }${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
 +    inherit hash;
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
++
++  # TODO: More propagated inputs. Is this necessary?
++  propagatedNativeBuildInputs = [ gz-cmake ];
++  propagatedBuildInputs = [
++    protobuf
 +    gz-math
 +    gz-utils
 +    tinyxml-2
-+    gts
-+    freeimage # >:(
-+    ffmpeg
++    python3
 +  ];
 +
-+  # TODO: Do these really need to be propagated?
-+  propagatedNativeBuildInputs = [ gz-cmake ];
-+  propagatedBuildInputs = [ libuuid ];
-+
 +  meta = {
-+    homepage = "https://gazebosim.org/libs/common/";
-+    description = "Miscellaneous libraries for Gazebo";
-+    longDescription = ''
-+      Gazebo Common, a component of Gazebo, provides a set of libraries that cover many different use cases.
-+      An audio-visual library supports processing audio and video files,
-+      a graphics library can load a variety 3D mesh file formats into a generic in-memory representation,
-+      and the core library of Gazebo Common contains functionality that spans Base64 encoding/decoding to thread pools.
-+    '';
++    homepage = "https://gazebosim.org/libs/msgs";
++    description = "Protobuf messages and functions for robot applications.";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      pandapip1
@@ -216,24 +185,24 @@ index 000000000000..bbfb575bf164
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90ca21df994c..5e286cb24a64 100644
+index 5e286cb24a64..e9d15b77e3c5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3588,6 +3588,17 @@ with pkgs;
-     gz-cmake_3
-     gz-cmake_4;
+@@ -3619,6 +3619,17 @@ with pkgs;
+     gz-math_7
+     gz-math_8;
  
 +  inherit ({
-+    ignition-common_3 = callPackage ../development/libraries/gz-common/3.nix { };
-+    ignition-common_4 = callPackage ../development/libraries/gz-common/4.nix { };
-+    gz-common_5 = callPackage ../development/libraries/gz-common/5.nix { };
-+    gz-common_6 = callPackage ../development/libraries/gz-common/6.nix { };
++    ignition-msgs_5 = callPackage ../development/libraries/gz-msgs/5.nix { };
++    ignition-msgs_8 = callPackage ../development/libraries/gz-msgs/8.nix { };
++    gz-msgs_11 = callPackage ../development/libraries/gz-msgs/11.nix { };
 +  })
-+    ignition-common_3
-+    ignition-common_4
-+    gz-common_5
-+    gz-common_6;
++    ignition-msgs_5
++    ignition-msgs_8
++    gz-msgs_9
++    gz-msgs_10
++    gz-msgs_11;
 +
-   inherit ({
-     ignition-utils_1 = callPackage ../development/libraries/gz-utils/1.nix { };
-     gz-utils_2 = callPackage ../development/libraries/gz-utils/2.nix { };
+   gzip = callPackage ../tools/compression/gzip { };
+ 
+   pdisk = callPackage ../tools/system/pdisk {

@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcrwallet: 2.0.4 -> 2.0.5
-Date: Wed, 13 Nov 2024 02:08:01 +0000
-Message-ID: <355573.patch.6f1462c28c22@nixpkgs.nixlore.dev>
-In-Reply-To: <355573@nixpkgs.nixlore.dev>
-References: <355573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] granted: 0.36.1 -> 0.36.3
+Date: Wed, 13 Nov 2024 02:19:20 +0000
+Message-ID: <355574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355573/commits/6f1462c28c22c9feb9a8fa069b96486135bcf90e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355574
+X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dcrwallet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Diff:** https://github.com/common-fate/granted/compare/v0.36.1...v0.36.3
+**Changelog:**
+- https://github.com/common-fate/granted/releases/tag/v0.36.2
+- https://github.com/common-fate/granted/releases/tag/v0.36.3
 
-diff --git a/pkgs/by-name/dc/dcrwallet/package.nix b/pkgs/by-name/dc/dcrwallet/package.nix
-index 1773d45157ce..0450bbf6b0a0 100644
---- a/pkgs/by-name/dc/dcrwallet/package.nix
-+++ b/pkgs/by-name/dc/dcrwallet/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dcrwallet";
--  version = "2.0.4";
-+  version = "2.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "decred";
-     repo = "dcrwallet";
-     rev = "release-v${version}";
--    hash = "sha256-JKux64ANtoBumfVU2OyAyLgHDNZMe/bn+SMuQ8qV43M=";
-+    hash = "sha256-0Sqv71G/hxk793kY/j9+HH4P1/W+/do87TZascd8UoI=";
-   };
- 
--  vendorHash = "sha256-ic8328r3BpycC2NiErTiFtRIkQaBhYcBwRgq/t9hmT8=";
-+  vendorHash = "sha256-UyU6aSgkHNIi8mP9IUHzD/o726l/XyfgBJOfdCksywo=";
- 
-   subPackages = [ "." ];
- 
+**Maintainers**: @jlbribeiro (me)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355574
+base-commit: e0bef3977e5122c99dd4dd084ba4cf15f69b85e4

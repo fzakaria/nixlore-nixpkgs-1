@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Litestar
-Date: Wed, 13 Nov 2024 02:33:07 +0000
-Message-ID: <345816.closed.1731465187@nixpkgs.nixlore.dev>
-In-Reply-To: <345816@nixpkgs.nixlore.dev>
-References: <345816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulkan-hdr-layer-kwin6: init at 0-unstable-2024-10-19
+Date: Wed, 13 Nov 2024 08:57:33 +0000
+Message-ID: <345805.r2432344720@nixpkgs.nixlore.dev>
+In-Reply-To: <345805@nixpkgs.nixlore.dev>
+References: <345805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345816
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345805#pullrequestreview-2432344720
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

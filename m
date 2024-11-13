@@ -1,21 +1,33 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] shantell-sans: init at 1.011
-Date: Wed, 13 Nov 2024 09:05:45 +0000
-Message-ID: <355623.c2472905295@nixpkgs.nixlore.dev>
-In-Reply-To: <355623@nixpkgs.nixlore.dev>
-References: <355623@nixpkgs.nixlore.dev>
+Subject: Package request: docmost
+Date: Wed, 13 Nov 2024 09:08:03 +0000
+Message-ID: <355628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355623#issuecomment-2472905295
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355628
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do you build (not test) default.nix packages like this with `nix-build`? I did it with `pkgs = import <nixpkgs> {};` but I feel like there should be a way to test it without modifying anything.
+**Project description**
 
-At project root of this repository, run `nix-build -A foo`
+Open-source collaborative wiki and documentation software.
 
-> Do I need to rename the .ttf to get rid of the brackets in its name?
+**Metadata**
 
-Not sure, sorry. You should try locally to see if programs pick up this font correctly, I think
+* homepage URL: https://docmost.com/
+* source URL: https://github.com/docmost/docmost
+* documentation URL: https://docmost.com/docs/
+* license: AGPL-3.0
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355628

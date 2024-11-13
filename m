@@ -1,47 +1,49 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/50] arti: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:02:58 +0000
-Message-ID: <355564.patch.5bda7c848692@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/50] aiken: migrate to new apple-sdk pattern
+Date: Wed, 13 Nov 2024 01:02:59 +0000
+Message-ID: <355564.patch.148dd5834eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/5bda7c8486925b646f6c4109c31311b713a3dfb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/148dd5834eeb68a32c1329b4fd9eca98deb4c677
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arti/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/by-name/ai/aiken/package.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index 0fdb1f50115e..a527cd328e70 100644
---- a/pkgs/by-name/ar/arti/package.nix
-+++ b/pkgs/by-name/ar/arti/package.nix
-@@ -6,7 +6,6 @@
+diff --git a/pkgs/by-name/ai/aiken/package.nix b/pkgs/by-name/ai/aiken/package.nix
+index 34ffc4a35ada..64dc1a15f3ae 100644
+--- a/pkgs/by-name/ai/aiken/package.nix
++++ b/pkgs/by-name/ai/aiken/package.nix
+@@ -4,8 +4,6 @@
    pkg-config,
-   sqlite,
-   openssl,
+   rustPlatform,
+   fetchFromGitHub,
 -  darwin,
+-  stdenv,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -26,15 +25,7 @@ rustPlatform.buildRustPackage rec {
+@@ -21,16 +19,7 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+   cargoHash = "sha256-aylmZFb+UaK3OEpJLOf4NuT4uMLRhdUg+cSjzxRo7t8=";
  
 -  buildInputs =
--    [ sqlite ]
--    ++ lib.optionals stdenv.isLinux [ openssl ]
--    ++ lib.optionals stdenv.isDarwin (
+-    [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin (
 -      with darwin.apple_sdk.frameworks;
 -      [
+-        Security
 -        CoreServices
+-        SystemConfiguration
 -      ]
 -    );
-+  buildInputs = [ sqlite ] ++ lib.optionals stdenv.isLinux [ openssl ];
++  buildInputs = [ openssl ];
  
-   cargoBuildFlags = [
-     "--package"
+   nativeBuildInputs = [ pkg-config ];
+ 

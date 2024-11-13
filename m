@@ -1,49 +1,70 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/50] attic-client: migrate to new apple-sdk platform
-Date: Wed, 13 Nov 2024 01:03:02 +0000
-Message-ID: <355564.patch.d263d61e81a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/50] azurite: format rfc style
+Date: Wed, 13 Nov 2024 01:03:03 +0000
+Message-ID: <355564.patch.8305726347ae@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/d263d61e81a69bb6eb8f2ccf323f3055b6784810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/8305726347ae88d09ea5267cddc617818917ec5a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/at/attic-client/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/by-name/az/azurite/package.nix | 37 +++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
-index c71c5af241d7..0dac507af94a 100644
---- a/pkgs/by-name/at/attic-client/package.nix
-+++ b/pkgs/by-name/at/attic-client/package.nix
-@@ -8,7 +8,6 @@
-   pkg-config,
-   stdenv,
-   installShellFiles,
--  darwin,
-   crates ? [ "attic-client" ],
+diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
+index de63807785f2..cb4a4bfecf74 100644
+--- a/pkgs/by-name/az/azurite/package.nix
++++ b/pkgs/by-name/az/azurite/package.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, buildNpmPackage
+-, fetchFromGitHub
+-, stdenv
+-, darwin
+-, libsecret
+-, pkg-config
+-, python3
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  stdenv,
++  darwin,
++  libsecret,
++  pkg-config,
++  python3,
  }:
- rustPlatform.buildRustPackage {
-@@ -27,14 +26,10 @@ rustPlatform.buildRustPackage {
-     installShellFiles
-   ];
  
--  buildInputs =
--    [
--      nix
--      boost
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin (
--      with darwin.apple_sdk.frameworks; [ SystemConfiguration ]
--    );
-+  buildInputs = [
-+    nix
-+    boost
+ buildNpmPackage rec {
+@@ -21,13 +22,19 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-+ptjsz2MDIB/aqu4UxkBLCcehtamFdmswNUsHs23LuE=";
+ 
+-  nativeBuildInputs = [ pkg-config python3 ];
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    libsecret
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin; [
+-    Security
+-    apple_sdk.frameworks.AppKit
+-  ]);
++  nativeBuildInputs = [
++    pkg-config
++    python3
 +  ];
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [ libsecret ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin (
++      with darwin;
++      [
++        Security
++        apple_sdk.frameworks.AppKit
++      ]
++    );
  
-   cargoLock = {
-     lockFile = ./Cargo.lock;
+   meta = {
+     description = "An open source Azure Storage API compatible server";

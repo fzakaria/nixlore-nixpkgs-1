@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.29.0 -> 11.30.0
-Date: Wed, 13 Nov 2024 13:15:22 +0000
-Message-ID: <355515.merged.1731503722@nixpkgs.nixlore.dev>
-In-Reply-To: <355515@nixpkgs.nixlore.dev>
-References: <355515@nixpkgs.nixlore.dev>
+Subject: Re: systemd leaks file descriptors
+Date: Wed, 13 Nov 2024 13:16:51 +0000
+Message-ID: <355205.c2473594899@nixpkgs.nixlore.dev>
+In-Reply-To: <355205@nixpkgs.nixlore.dev>
+References: <355205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355515
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355205#issuecomment-2473594899
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83cabf210fb7b5f0adc67142ceb4dab95519ccdd.
+systemd v257-rc1 fixes it as well. 
+
+And it is not only ssh, it seems every systemd service unit which restarts leaks FDs.

@@ -1,32 +1,26 @@
-From: =?utf-8?b?6LCi6Ie06YKmIChYSUUgWmhpYmFuZyk=?= <Yeking@Red54.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rl-2505: ndppd: mention default rule method change
-Date: Wed, 13 Nov 2024 07:18:13 +0000
-Message-ID: <355605.patch.05985a6a0514@nixpkgs.nixlore.dev>
-In-Reply-To: <355605@nixpkgs.nixlore.dev>
-References: <355605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-gra: 0.6.0 -> 0.6.2; karlender: 0.10.4 -> 0.10.11
+Date: Wed, 13 Nov 2024 07:18:29 +0000
+Message-ID: <355603.c2472668289@nixpkgs.nixlore.dev>
+In-Reply-To: <355603@nixpkgs.nixlore.dev>
+References: <355603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355605/commits/05985a6a05140f381269221eef009bc3b52b88f2
-X-GitHub-Login: Red54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355603#issuecomment-2472668289
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: 谢致邦 (XIE Zhibang) <Yeking@Red54.com>
----
- nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 3a4f2f869a2f..2104500a7421 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -360,6 +360,8 @@
- 
- - `programs.fzf.keybindings` now supports the fish shell.
- 
-+- `services.ndppd.proxies.<name>.rules.<name>.method` now defaults to "static".
-+
- - `gerbera` now has wavpack support.
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+Build fails, will look into it soon
+```
+karlender> error: couldn't read `src/../target/gra-gen/compiled.gresource`: No such file or directory (os error 2)
+karlender>    --> src/main.rs:272:26
+karlender>     |
+karlender> 272 |     let resource_bytes = include_bytes!("../target/gra-gen/compiled.gresource");
+karlender>     |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+karlender>     |
+karlender>     = note: this error originates in the macro `include_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+karlender> 
+karlender> error: could not compile `karlender` (bin "karlender") due to 1 previous error
+```

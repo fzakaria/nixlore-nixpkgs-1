@@ -1,42 +1,17 @@
-From: "Jean-Luc Jox" <jeanluc.jox@gmail.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcl: 0.10.0 -> 0.10.9
-Date: Wed, 13 Nov 2024 10:22:21 +0000
-Message-ID: <355637.patch.68cd7124978d@nixpkgs.nixlore.dev>
-In-Reply-To: <355637@nixpkgs.nixlore.dev>
-References: <355637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.73.3 -> 0.73.4
+Date: Wed, 13 Nov 2024 10:24:43 +0000
+Message-ID: <355582.r2432578408@nixpkgs.nixlore.dev>
+In-Reply-To: <355582@nixpkgs.nixlore.dev>
+References: <355582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355637/commits/68cd7124978dba127d191fae8573f47ce862fbcf
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355582#pullrequestreview-2432578408
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kc/kcl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
-index 890f7bf33c40..e62997bbbadb 100644
---- a/pkgs/by-name/kc/kcl/package.nix
-+++ b/pkgs/by-name/kc/kcl/package.nix
-@@ -11,16 +11,16 @@
- }:
- buildGo123Module rec {
-   pname = "kcl";
--  version = "0.10.0";
-+  version = "0.10.9";
- 
-   src = fetchFromGitHub {
-     owner = "kcl-lang";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-0KxT4t77EDB7Vr/cb+P20ARRR+7g5uZiF5QYOArUhgI=";
-+    hash = "sha256-V9HLUv018gCkzrt1mGNENZVjXCSvqEneQIgIwxawxKM=";
-   };
- 
--  vendorHash = "sha256-9APQDYCBvG38y0ZYuacfyUmjoEV9jGqRg7OZ7mArzIU=";
-+  vendorHash = "sha256-y8KWiy6onZmYdpanXcSQDmYv51pLfo1NTdg+EaR6p0E=";
- 
-   # By default, libs and bins are stripped. KCL will crash on darwin if they are.
-   dontStrip = stdenv.hostPlatform.isDarwin;
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

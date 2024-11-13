@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettierd: remove mkYarnPackage usage
-Date: Tue, 12 Nov 2024 21:44:22 +0000
-Message-ID: <341902.r2430759415@nixpkgs.nixlore.dev>
-In-Reply-To: <341902@nixpkgs.nixlore.dev>
-References: <341902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zitadel.console: remove mkYarnPackage usage
+Date: Wed, 13 Nov 2024 09:43:41 +0000
+Message-ID: <341784.c2473004953@nixpkgs.nixlore.dev>
+In-Reply-To: <341784@nixpkgs.nixlore.dev>
+References: <341784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341902#pullrequestreview-2430759415
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341784#issuecomment-2473004953
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+zitadel

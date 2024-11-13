@@ -1,36 +1,17 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenv: elaborate on nature of mass rebuilds
-Date: Wed, 13 Nov 2024 13:10:48 +0000
-Message-ID: <355667.patch.719c731df3f1@nixpkgs.nixlore.dev>
-In-Reply-To: <355667@nixpkgs.nixlore.dev>
-References: <355667@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: x11-fonts gunzip: cannot execute: required file not found
+Date: Wed, 13 Nov 2024 13:15:05 +0000
+Message-ID: <355634.c2473590845@nixpkgs.nixlore.dev>
+In-Reply-To: <355634@nixpkgs.nixlore.dev>
+References: <355634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355667/commits/719c731df3f1b48570fc1e89d83e27d78ee26b23
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355634#issuecomment-2473590845
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 2cda43d5632f..9952a6ae0623 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -115,8 +115,11 @@ let
-       '' + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
-         export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
-       ''
--      # TODO this should be uncommented, but it causes stupid mass rebuilds. I
--      # think the best solution would just be to fixup linux RPATHs so we don't
-+      # TODO this should be uncommented, but it causes stupid mass rebuilds due to
-+      # `pkgsCross.*.buildPackages` not being the same, resulting in cross-compiling
-+      # for a target rebuilding all of `nativeBuildInputs` for that target.
-+      #
-+      # I think the best solution would just be to fixup linux RPATHs so we don't
-       # need to set `-rpath` anywhere.
-       # + lib.optionalString targetPlatform.isDarwin ''
-       #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
+https://discourse.nixos.org/t/build-failure-x11-fonts-gunzip-cannot-execute-required-file-not-found/55991/1

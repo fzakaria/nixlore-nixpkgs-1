@@ -1,28 +1,28 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python312Packages.maseya-z3pr: init at 1.0.0.rc1
-Date: Wed, 13 Nov 2024 00:59:53 +0000
-Message-ID: <355563.patch.d7f6c92654e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python312Packages.xxtea: init at 3.3.0
+Date: Wed, 13 Nov 2024 00:59:54 +0000
+Message-ID: <355563.patch.d984ae003276@nixpkgs.nixlore.dev>
 In-Reply-To: <355563@nixpkgs.nixlore.dev>
 References: <355563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563/commits/d7f6c92654e7af7c5b8425ee0f2fff76b4b747e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563/commits/d984ae003276a71334271a5852dd56ab70457f7f
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/maseya-z3pr/default.nix    | 38 +++++++++++++++++++
+ .../python-modules/xxtea/default.nix          | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/maseya-z3pr/default.nix
+ create mode 100644 pkgs/development/python-modules/xxtea/default.nix
 
-diff --git a/pkgs/development/python-modules/maseya-z3pr/default.nix b/pkgs/development/python-modules/maseya-z3pr/default.nix
+diff --git a/pkgs/development/python-modules/xxtea/default.nix b/pkgs/development/python-modules/xxtea/default.nix
 new file mode 100644
-index 000000000000..822be6e8d76c
+index 000000000000..3a0e139e3840
 --- /dev/null
-+++ b/pkgs/development/python-modules/maseya-z3pr/default.nix
++++ b/pkgs/development/python-modules/xxtea/default.nix
 @@ -0,0 +1,38 @@
 +{
 +  lib,
@@ -33,45 +33,45 @@ index 000000000000..822be6e8d76c
 +  nix-update-script,
 +}:
 +buildPythonPackage rec {
-+  pname = "maseya-z3pr";
-+  version = "1.0.0.rc1";
++  pname = "xxtea";
++  version = "3.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Maseya";
-+    repo = "z3pr-py";
++    owner = "ifduyue";
++    repo = "xxtea";
 +    rev = "v${version}";
-+    hash = "sha256-T/UN/AkVbvIDBynzUcwPzKB/PfvfI3IrGWxppFcfjD4=";
++    hash = "sha256-pGiGvdHaTDPHJcuRU+2axhWpodDGNDGDmZeF0OnzMRg=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pytestFlagsArray = [ "tests/*_test.py" ];
++  pytestFlagsArray = [ "tests/test.py" ];
 +
-+  pythonImportsCheck = [ "maseya.z3pr" ];
++  pythonImportsCheck = [ "xxtea" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Zelda 3 Palette Randomizer";
-+    homepage = "https://github.com/Maseya/z3pr-py";
-+    changelog = "https://github.com/Maseya/z3pr-py/blob/master/CHANGELOG.md";
-+    license = lib.licenses.lgpl3Only;
++    description = "XXTEA implemented as a Python extension module";
++    homepage = "https://github.com/ifduyue/xxtea";
++    changelog = "https://github.com/ifduyue/xxtea/blob/master/CHANGELOG.rst";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ac7185637a9..6e89690974aa 100644
+index 6e89690974aa..3ffb3f46b0c3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7798,6 +7798,8 @@ self: super: with self; {
+@@ -17997,6 +17997,8 @@ self: super: with self; {
  
-   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
+   xdxf2html = callPackage ../development/python-modules/xdxf2html { };
  
-+  maseya-z3pr = callPackage ../development/python-modules/maseya-z3pr { };
++  xxtea = callPackage ../development/python-modules/xxtea { };
 +
-   mashumaro = callPackage ../development/python-modules/mashumaro { };
+   xyzservices = callPackage ../development/python-modules/xyzservices { };
  
-   masky = callPackage ../development/python-modules/masky { };
+   y-py = callPackage ../development/python-modules/y-py { };

@@ -1,40 +1,48 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/50] cargo-wasi: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:27 +0000
-Message-ID: <355564.patch.f7c36cae3ece@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/50] cargo-xwin: format rfc style
+Date: Wed, 13 Nov 2024 01:03:28 +0000
+Message-ID: <355564.patch.838e784cd4e9@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/f7c36cae3ece7fa773fc2fea1b002c566e91f494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/838e784cd4e92cea82fd34829217147ca5c3591b
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-wasi/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-xwin/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-wasi/package.nix b/pkgs/by-name/ca/cargo-wasi/package.nix
-index 2bbdfdeb40a5..a7b11b87ec96 100644
---- a/pkgs/by-name/ca/cargo-wasi/package.nix
-+++ b/pkgs/by-name/ca/cargo-wasi/package.nix
-@@ -5,7 +5,6 @@
-   pkg-config,
-   stdenv,
-   openssl,
--  darwin,
+diff --git a/pkgs/by-name/ca/cargo-xwin/package.nix b/pkgs/by-name/ca/cargo-xwin/package.nix
+index 4f3b16c4ddee..5bb45bda2829 100644
+--- a/pkgs/by-name/ca/cargo-xwin/package.nix
++++ b/pkgs/by-name/ca/cargo-xwin/package.nix
+@@ -1,8 +1,9 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, darwin
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  darwin,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -23,8 +22,7 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
+@@ -18,9 +19,7 @@ rustPlatform.buildRustPackage rec {
  
-   buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [ Security ]);
-+    lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+   cargoHash = "sha256-xVG1nET020rfMIjhIcCtNr9ZCj8SgQAvXePjyKSPjUs=";
  
-   # Checks need to be disabled here because the current test suite makes assumptions
-   # about the surrounding environment that aren't Nix friendly. See these lines for specifics:
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Security
+-  ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+ 
+   meta = with lib; {
+     description = "Cross compile Cargo project to Windows MSVC target with ease";

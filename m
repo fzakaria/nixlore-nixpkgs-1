@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "mateusauler" <mateusauler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 2.5.3 -> 2.5.4
-Date: Wed, 13 Nov 2024 16:07:20 +0000
-Message-ID: <355392.merged.1731514040@nixpkgs.nixlore.dev>
-In-Reply-To: <355392@nixpkgs.nixlore.dev>
-References: <355392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
+Date: Wed, 13 Nov 2024 16:08:14 +0000
+Message-ID: <355484.c2474054915@nixpkgs.nixlore.dev>
+In-Reply-To: <355484@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355392
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#issuecomment-2474054915
+X-GitHub-Login: mateusauler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 155168226cb666d242306e13d7dbdaa8a76d20e1.
+Awesome! I'm willing to co-maintain the package, if you'd like.

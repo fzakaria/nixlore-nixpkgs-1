@@ -1,30 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Wed, 13 Nov 2024 00:52:14 +0000
-Message-ID: <355506.rc1839102256@nixpkgs.nixlore.dev>
-In-Reply-To: <355506.patch.8cd90aba7cf9@nixpkgs.nixlore.dev>
-References: <355506@nixpkgs.nixlore.dev> <355506.patch.8cd90aba7cf9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
+Date: Wed, 13 Nov 2024 00:56:34 +0000
+Message-ID: <355366.c2472055402@nixpkgs.nixlore.dev>
+In-Reply-To: <355366@nixpkgs.nixlore.dev>
+References: <355366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1839102256
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2472055402
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rectpack/default.nix b/pkgs/development/python-modules/rectpack/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "rectpack";
-> +    rev = version;
-> +    hash = "sha256-kU0TT3wiudcLXrT+lYPYHYRtf7aNj/IKpnYKb/H91ng=";
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  # tests are base on nose
+Result of `nixpkgs-review pr 355366` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  # tests are base on nose
-  doCheck = false;
-```
+  1 package failed to build:
+
+- gitbutler

@@ -1,15 +1,29 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 3.0.18 -> 3.0.19
-Date: Wed, 13 Nov 2024 13:39:47 +0000
-Message-ID: <355632.merged.1731505187@nixpkgs.nixlore.dev>
-In-Reply-To: <355632@nixpkgs.nixlore.dev>
-References: <355632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyramid-multiauth: fix build
+Date: Wed, 13 Nov 2024 13:41:39 +0000
+Message-ID: <355630.rc1840302170@nixpkgs.nixlore.dev>
+In-Reply-To: <355630.patch.816904329c52@nixpkgs.nixlore.dev>
+References: <355630@nixpkgs.nixlore.dev> <355630.patch.816904329c52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355630#discussion_r1840302170
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35f27405c7438b899220384c37a1f7c0918d4dc9.
+> diff --git a/pkgs/development/python-modules/pyramid-multiauth/default.nix b/pkgs/development/python-modules/pyramid-multiauth/default.nix
+> @@ -19,17 +20,20 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  nativeBuildInputs = [ setuptools ];
+> +  build-system = [
+> +    setuptools
+> +    setuptools-scm
+> +  ];
+>  
+>    propagatedBuildInputs = [ pyramid ];
+
+```suggestion
+  dependencies = [ pyramid ];
+```

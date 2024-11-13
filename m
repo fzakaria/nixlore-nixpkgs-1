@@ -1,17 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-gra: 0.6.0 -> 0.6.2; karlender: 0.10.4 -> 0.10.11
-Date: Wed, 13 Nov 2024 23:49:09 +0000
-Message-ID: <355603.r2434700104@nixpkgs.nixlore.dev>
-In-Reply-To: <355603@nixpkgs.nixlore.dev>
-References: <355603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
+Date: Wed, 13 Nov 2024 23:49:54 +0000
+Message-ID: <355669.rc1841334181@nixpkgs.nixlore.dev>
+In-Reply-To: <355669.rc1841313078@nixpkgs.nixlore.dev>
+References: <355669@nixpkgs.nixlore.dev> <355669.rc1841313078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355603#pullrequestreview-2434700104
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1841334181
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +    (lib.cmakeBool "ENABLE_OPENGL" withOpenGL)
+> +    (lib.cmakeBool "ENABLE_LUAJIT" withLuaJIT)
+> +    (lib.cmakeBool "ENABLE_DISCORD_RPC" withDiscordRPC)
+> +    (lib.cmakeBool "ENABLE_QT_GUI" withQtGui)
+> +    (lib.cmakeBool "DISABLE_SSE4" (!sse4Support))
+> +    (lib.cmakeBool "ENABLE_LTO" true)
+> +    (lib.cmakeBool "USE_SYSTEM_SDL2" true)
+> +    # "-DENABLE_TESTS=ON"
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Gotcha, looking into that would be very cool if they are able to be run

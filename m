@@ -1,19 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module system: "jig"
-Date: Wed, 13 Nov 2024 16:01:23 +0000
-Message-ID: <355648.c2474036960@nixpkgs.nixlore.dev>
-In-Reply-To: <355648@nixpkgs.nixlore.dev>
-References: <355648@nixpkgs.nixlore.dev>
+Subject: Package request: artiq
+Date: Wed, 13 Nov 2024 16:03:27 +0000
+Message-ID: <355695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355648#issuecomment-2474036960
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355695
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought so before, but then the to-do list was too long so I didn’t raise this issue again.
+**Project description**
 
-It is easy to design a fancy new module system, but what we should think about is how to design one that is good enough but also allows us to easily migrate from the current state (just requiring some simple tidying up work or even automatic treewide changes).
+A leading-edge control system for quantum information experiments
 
-Also CC @GTrunSec who did a lot of experiment on module system related works.
+**Metadata**
+
+* homepage URL: https://github.com/m-labs/artiq
+* source URL: https://github.com/m-labs/artiq/blob/master/flake.nix
+* license: lgpl, gpl3
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355695

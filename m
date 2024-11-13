@@ -1,46 +1,52 @@
-From: "Patka" <patka@patka.dev>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.php-codesniffer: 3.9.0 -> 3.11.0
-Date: Wed, 13 Nov 2024 15:26:21 +0000
-Message-ID: <355684.patch.483d0dcb3f74@nixpkgs.nixlore.dev>
-In-Reply-To: <355684@nixpkgs.nixlore.dev>
-References: <355684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: document commonly used fetchgit flags
+Date: Wed, 13 Nov 2024 15:29:45 +0000
+Message-ID: <355685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355684/commits/483d0dcb3f74aff1e30a5f2a9ac8b9f15ea9a0f4
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355685
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/php-codesniffer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Some important ones like fetchLFS were missing. See
+https://discourse.nixos.org/t/how-to-use-git-lfs-with-fetchgit/55975 for a
+documented instance where this confused a user.
 
-diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
-index 5ea2977be6f9..d1eba8900ed2 100644
---- a/pkgs/development/php-packages/php-codesniffer/default.nix
-+++ b/pkgs/development/php-packages/php-codesniffer/default.nix
-@@ -4,19 +4,19 @@
-   php,
- }:
- 
--php.buildComposerProject (finalAttrs: {
-+php.buildComposerProject2 (finalAttrs: {
-   pname = "php-codesniffer";
--  version = "3.9.0";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "PHPCSStandards";
-     repo = "PHP_CodeSniffer";
-     rev = "${finalAttrs.version}";
--    hash = "sha256-HyAb0vfruJWch09GVWtKI+NOTpsUkkLRusFSwZlNHjA=";
-+    hash = "sha256-zCAaXKlKIBF7LK+DHkbzOqnSMj+ZaeafZnSOHOq3Z5Q=";
-   };
- 
-   composerLock = ./composer.lock;
--  vendorHash = "sha256-nM0sKdD+fc3saPCvU+0KI7HM+LdSi0vJIoutwuZnx/Y=";
-+  vendorHash = "sha256-r40bINMa9n4Rzlv75QSuz0TiV5qGsdh4mwMqj9BsKTY=";
- 
-   meta = {
-     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
+This still isn't complete but the remaining ones I felt were rather niche and I
+am not familiar enough with the to sufficiently document their purpose or usage.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355685
+base-commit: 360e88231c3137c6aedc60c7f5570ae1722ec83e

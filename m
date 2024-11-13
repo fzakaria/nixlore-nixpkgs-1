@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfie: init at 4.2
-Date: Tue, 12 Nov 2024 17:51:49 +0000
-Message-ID: <321007.merged.1731433909@nixpkgs.nixlore.dev>
-In-Reply-To: <321007@nixpkgs.nixlore.dev>
-References: <321007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra-menu: init at 0-unstable-2024-06-18
+Date: Wed, 13 Nov 2024 11:39:23 +0000
+Message-ID: <320916.rc1840100964@nixpkgs.nixlore.dev>
+In-Reply-To: <320916.patch.27a8d1d5299f@nixpkgs.nixlore.dev>
+References: <320916@nixpkgs.nixlore.dev> <320916.patch.27a8d1d5299f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321007
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320916#discussion_r1840100964
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef9b4bce3e4829beefebc2246d08517732fbffbf.
+> diff --git a/pkgs/by-name/hy/hydra-menu/package.nix b/pkgs/by-name/hy/hydra-menu/package.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, lib, fetchFromGitHub }:
+
+```suggestion
+{
+  stdenv,
+  lib,
+  fetchFromGitHub,
+}:
+```
+new formatter

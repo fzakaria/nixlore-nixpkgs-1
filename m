@@ -1,47 +1,60 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnf5: 5.2.6.2 -> 5.2.7.0
-Date: Wed, 13 Nov 2024 13:08:23 +0000
-Message-ID: <355666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnf5: 5.2.6.2 -> 5.2.7.0
+Date: Wed, 13 Nov 2024 13:08:24 +0000
+Message-ID: <355666.patch.e6d544a46ee0@nixpkgs.nixlore.dev>
+In-Reply-To: <355666@nixpkgs.nixlore.dev>
+References: <355666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355666/commits/e6d544a46ee03cb5c63494869e15fce6135d1906
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rpm-software-management/dnf5/releases/tag/5.2.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/dn/dnf5/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355666
-base-commit: de80afd0e3b07e060d3b6d60402e854edffeb33b
+diff --git a/pkgs/by-name/dn/dnf5/package.nix b/pkgs/by-name/dn/dnf5/package.nix
+index 3d9398e5a58f..f90845a56872 100644
+--- a/pkgs/by-name/dn/dnf5/package.nix
++++ b/pkgs/by-name/dn/dnf5/package.nix
+@@ -32,7 +32,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.2.6.2";
++  version = "5.2.7.0";
+ 
+   outputs = [
+     "out"
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rpm-software-management";
+     repo = "dnf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-V/8vVKgQphWiCfdIlBMPHaJiOSIYUIEeYdt9Rm+8rCY=";
++    hash = "sha256-gKPC8nrEoayOGGrO+pk164w1xRuhrx74JcxJ1JDhOug=";
+   };
+ 
+   nativeBuildInputs =
+@@ -102,13 +102,14 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   prePatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "/usr/lib/systemd/system" "$out/lib/systemd/system"
+     substituteInPlace dnf5daemon-server/dbus/CMakeLists.txt \
+-      --replace '/etc' "$out/etc" \
+-      --replace '/usr' "$out"
++      --replace-fail "/usr" "$out"
+     substituteInPlace dnf5daemon-server/polkit/CMakeLists.txt \
+-      --replace '/usr' "$out"
++      --replace-fail "/usr" "$out"
+     substituteInPlace dnf5/CMakeLists.txt \
+-      --replace '/etc/bash_completion.d' "$out/etc/bash_completion.d"
++      --replace-fail "/etc/bash_completion.d" "$out/etc/bash_completion.d"
+   '';
+ 
+   dontFixCmake = true;

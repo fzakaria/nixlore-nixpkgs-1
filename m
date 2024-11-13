@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_23: 23.1.0 -> 23.2.0
-Date: Wed, 13 Nov 2024 14:36:23 +0000
-Message-ID: <355273.c2473801502@nixpkgs.nixlore.dev>
-In-Reply-To: <355273@nixpkgs.nixlore.dev>
-References: <355273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] demucs-cpp: init at 0.0.4-alpha
+Date: Wed, 13 Nov 2024 14:37:04 +0000
+Message-ID: <355508.rc1840439850@nixpkgs.nixlore.dev>
+In-Reply-To: <355508.patch.475ef358c517@nixpkgs.nixlore.dev>
+References: <355508@nixpkgs.nixlore.dev> <355508.patch.475ef358c517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355273#issuecomment-2473801502
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355508#discussion_r1840439850
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged.
-Please note that the nodejs_23 on staging will require a fixup (i.e. the revert removed you added here) when master gets merged into staging (happens every few hours via some automation).
+> diff --git a/pkgs/by-name/de/demucs-cpp/package.nix b/pkgs/by-name/de/demucs-cpp/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    hash = "sha256-STbD2bJnMhcglkNKzExZbteFbmT1lDnfnhJPuV3TgAk=";
+> +  };
+> +
+> +  buildInputs = [ blas ];
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  installPhase = ''
 
-Would you mind filing a PR to resolve this as well?
-Feel free to cc me to merge.
+I'm not sure on this point, but could the `installPhase` be skipped completely if a prefix were passed as a configuration flag?

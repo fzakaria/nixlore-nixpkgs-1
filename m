@@ -1,27 +1,22 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Sun, 13 Oct 2024 14:02:29 +0000
-Message-ID: <287852.rc1798357491@nixpkgs.nixlore.dev>
-In-Reply-To: <287852.rc1716966996@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev> <287852.rc1716966996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Wed, 13 Nov 2024 04:43:12 +0000
+Message-ID: <287923.rc1839383482@nixpkgs.nixlore.dev>
+In-Reply-To: <287923@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1798357491
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r1839383482
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/mk-factor-application.nix b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +        ''
-> +        + (lib.optionalString finalAttrs.enableUI ''
-> +          # Set Gdk pixbuf loaders file to the one from the build dependencies here
-> +          unset GDK_PIXBUF_MODULE_FILE
-> +          # Defined in gdk-pixbuf setup hook
-> +          findGdkPixbufLoaders "${librsvg}"
-> +          appendToVar wrapperArgs --set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE"
-> +          appendToVar wrapperArgs --prefix LD_LIBRARY_PATH : /run/opengl-driver/lib
+> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+> @@ -93,5 +93,7 @@ stdenv.mkDerivation rec {
+>      license = licenses.gpl2Plus;
+>      platforms = platforms.unix;
+>      maintainers = with maintainers; [ Anton-Latukha kashw2 ];
+> +    mainProgram = "qbittorrent"
 
-I fixed that using `__strcuturedAttrs`. Thanks.
+change no longer needed on master when rebased :)

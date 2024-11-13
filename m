@@ -1,38 +1,46 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noto-fonts: 24.3.1 -> 2024.11.01
-Date: Wed, 13 Nov 2024 19:06:04 +0000
-Message-ID: <355735.patch.a41173303d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <355735@nixpkgs.nixlore.dev>
-References: <355735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.sigstore: 2.1.5 -> 3.5.1; python3Packages.securesystemslib: 0.31.0 -> 1.1.0; python3Packages.tuf: 3.1.1 -> 5.1.0
+Date: Wed, 13 Nov 2024 19:07:17 +0000
+Message-ID: <355640.c2474497051@nixpkgs.nixlore.dev>
+In-Reply-To: <355640@nixpkgs.nixlore.dev>
+References: <355640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355735/commits/a41173303d0da0cfde13b58de6ba096b28923198
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355640#issuecomment-2474497051
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noto-fonts/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/no/noto-fonts/package.nix b/pkgs/by-name/no/noto-fonts/package.nix
-index b47072549b24..480028f02106 100644
---- a/pkgs/by-name/no/noto-fonts/package.nix
-+++ b/pkgs/by-name/no/noto-fonts/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "noto-fonts${suffix}";
--  version = "24.3.1";
-+  version = "2024.11.01";
- 
-   src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notofonts.github.io";
-     rev = "noto-monthly-release-${version}";
--    hash = "sha256-bopBRpIGXtRyAjBuMhJCjwFUlK8WDurxIFbZbRzEE40=";
-+    hash = "sha256-d6xqG+unmFATdwXnRniTtm/ER+NzKi0jPxkgxr+bnhk=";
-   };
- 
-   _variants = map (variant: builtins.replaceStrings [ " " ] [ "" ] variant) variants;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355640`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- home-assistant-component-tests.github
+- home-assistant-component-tests.iron_os
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python312Packages.securesystemslib
+- python312Packages.securesystemslib.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+- python312Packages.tuf
+- python312Packages.tuf.dist

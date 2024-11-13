@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SergioRibera" <SergioRibera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] simplemoji: init at 0.2.0
-Date: Wed, 13 Nov 2024 08:52:29 +0000
-Message-ID: <320146.rc1839769662@nixpkgs.nixlore.dev>
-In-Reply-To: <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
-References: <320146@nixpkgs.nixlore.dev> <320146.patch.6ef5c4af0d4b@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 14:39:11 +0000
+Message-ID: <320146.rc1840445728@nixpkgs.nixlore.dev>
+In-Reply-To: <320146.rc1839769662@nixpkgs.nixlore.dev>
+References: <320146@nixpkgs.nixlore.dev> <320146.rc1839769662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1839769662
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320146#discussion_r1840445728
+X-GitHub-Login: SergioRibera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      darwin.apple_sdk.frameworks.OpenGL
 > +    ]
 
-```suggestion
-```
-
-Not needed anymore
+Oooh, I didn't know it was no longer necessary, thank you!

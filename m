@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.4.30 -> 0.5.1
-Date: Tue, 12 Nov 2024 22:02:50 +0000
-Message-ID: <354450.c2471674649@nixpkgs.nixlore.dev>
-In-Reply-To: <354450@nixpkgs.nixlore.dev>
-References: <354450@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ngtcp2
+Date: Wed, 13 Nov 2024 02:06:08 +0000
+Message-ID: <354435.closed.1731463568@nixpkgs.nixlore.dev>
+In-Reply-To: <354435@nixpkgs.nixlore.dev>
+References: <354435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354450#issuecomment-2471674649
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354435
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah that makes sense !
+Closed.

@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
-Date: Wed, 13 Nov 2024 23:56:23 +0000
-Message-ID: <355668.rc1841338290@nixpkgs.nixlore.dev>
-In-Reply-To: <355668.rc1840356028@nixpkgs.nixlore.dev>
-References: <355668@nixpkgs.nixlore.dev> <355668.rc1840356028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: Add nvidia_egl_fence_wait.patch
+Date: Wed, 13 Nov 2024 23:57:32 +0000
+Message-ID: <355728.c2475064119@nixpkgs.nixlore.dev>
+In-Reply-To: <355728@nixpkgs.nixlore.dev>
+References: <355728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#discussion_r1841338290
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355728#issuecomment-2475064119
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kcl-language-server/package.nix b/pkgs/by-name/kc/kcl-language-server/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  meta = with lib; {
-> +    description = "The kcl language server";
-> +    homepage = "https://github.com/KittyCAD/kcl-lsp";
-> +    license = licenses.mit;
-> +    maintainers = [ ];
+> > I added the patch file and overlayed it onto monado but none of the packages that depend on it (Stardust and WiVRn) seem to actually utilize the patch directly
+> 
+> Stardust doesn't depend directly on monado IIRC. I'll look into WiVRn. Can I confirm you have `nixpkgs.config.cudaSupport = true;`?
 
-Since you are adding the package, you should be the maintainer.
+Yeah I do, declared for my desktop here https://github.com/NovaViper/NixConfig/blob/b00940b471e7da01c712dd7b7b919c48ed9a154c/hosts/ryzennova/configuration.nix#L62

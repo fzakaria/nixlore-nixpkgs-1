@@ -1,30 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyramid-multiauth: fix build
-Date: Wed, 13 Nov 2024 13:41:54 +0000
-Message-ID: <355630.rc1840302577@nixpkgs.nixlore.dev>
-In-Reply-To: <355630.patch.816904329c52@nixpkgs.nixlore.dev>
-References: <355630@nixpkgs.nixlore.dev> <355630.patch.816904329c52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke: 1.6.2 -> 1.7.0
+Date: Wed, 13 Nov 2024 13:42:41 +0000
+Message-ID: <355624.r2433215893@nixpkgs.nixlore.dev>
+In-Reply-To: <355624@nixpkgs.nixlore.dev>
+References: <355624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355630#discussion_r1840302577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355624#pullrequestreview-2433215893
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyramid-multiauth/default.nix b/pkgs/development/python-modules/pyramid-multiauth/default.nix
-> @@ -19,17 +20,20 @@ buildPythonPackage rec {
-> [...]
-> +  build-system = [
-> +    setuptools
-> +    setuptools-scm
-> +  ];
->  
->    propagatedBuildInputs = [ pyramid ];
->  
->    nativeCheckInputs = [ unittestCheckHook ];
+Approved.
 
-```suggestion
-  nativeCheckInputs = [ pytestCheckHook ];
-```
-If possible.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,27 +1,48 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashprog: 1.2 -> 1.3
-Date: Wed, 13 Nov 2024 17:06:45 +0000
-Message-ID: <355415.rc1840846517@nixpkgs.nixlore.dev>
-In-Reply-To: <355415.rc1839804575@nixpkgs.nixlore.dev>
-References: <355415@nixpkgs.nixlore.dev> <355415.rc1839804575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
+Date: Wed, 13 Nov 2024 17:07:00 +0000
+Message-ID: <355484.c2474232612@nixpkgs.nixlore.dev>
+In-Reply-To: <355484@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355415#discussion_r1840846517
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#issuecomment-2474232612
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -14,12 +14,12 @@
-> [...]
-> -  version = "1.2";
-> +  version = "1.3";
->  
->    src = fetchgit {
->      url = "https://review.sourcearcade.org/flashprog";
-> -    rev = "v${finalAttrs.version}";
-> -    hash = "sha256-Z09hZ4a/G3DhWCmSkPyKs7ecSFBUfez7IWWxIhH3LyI=";
-> +    rev = "9fc7d7bffa587b1ef82d313e4a098f5afe0a17da";
+I just added this package and module to my NixOS config. I had to make a modification to the module though:
 
-Sorry for that. I did some tests on my local branch before and changed the revision to a pre-release one. After the release I've just updated it to the release commit without thinking about it. I changed it back now.
+```diff
+diff --git a/modules/nixos/git-worktree-switcher.nix b/modules/nixos/git-worktree-switcher.nix
+index f1462ab..490c3a2 100644
+--- a/modules/nixos/git-worktree-switcher.nix
++++ b/modules/nixos/git-worktree-switcher.nix
+@@ -2,6 +2,7 @@
+   config,
+   pkgs,
+   lib,
++  ...
+ }:
+ 
+ let
+```
+
+or I'd get
+
+```nix
+       error: function 'anonymous lambda' called with unexpected argument 'outputs'
+       at /nix/store/qc8rd1yhqd06yjfcnpigkfpnfgmyz2dy-source/modules/nixos/git-worktree-switcher.nix:1:1:
+            1| {
+             | ^
+            2|   config,
+```
+
+So it seems like the missing `...` creates an issue with flakes.
+
+---
+
+Is the no `...` requirement only for packages or for modules too? (I understood from the docs to avoid it if possible)
+
+I'll be looking through other modules and adding it back if I see `...` being commonly used.

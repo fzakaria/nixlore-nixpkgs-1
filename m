@@ -1,47 +1,76 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: =?utf-8?q?Christian_H=C3=B6ppner?= <chris@mkaito.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: Remove mkaito
-Date: Wed, 13 Nov 2024 11:59:23 +0000
-Message-ID: <355650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkaito: Remove
+Date: Wed, 13 Nov 2024 11:59:24 +0000
+Message-ID: <355650.patch.8feba149a095@nixpkgs.nixlore.dev>
+In-Reply-To: <355650@nixpkgs.nixlore.dev>
+References: <355650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355650/commits/8feba149a095b206e4ed56628cfb0db7aa3a3eee
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm stepping away from Nix and its community.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix       | 6 ------
+ nixos/tests/oci-containers.nix        | 2 +-
+ pkgs/by-name/ac/acme-sh/package.nix   | 2 +-
+ pkgs/by-name/va/vault-bin/package.nix | 1 -
+ 4 files changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355650
-base-commit: 8b4df30ab31fa4103dfc6fb8c30a8beaa0aec395
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eb4de4a1f18b..49aa4ca72b92 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14550,12 +14550,6 @@
+     githubId = 16974598;
+     name = "Mike Playle";
+   };
+-  mkaito = {
+-    email = "chris@mkaito.net";
+-    github = "mkaito";
+-    githubId = 20434;
+-    name = "Christian Höppner";
+-  };
+   mkazulak = {
+     email = "kazulakm@gmail.com";
+     github = "mulderr";
+diff --git a/nixos/tests/oci-containers.nix b/nixos/tests/oci-containers.nix
+index 9adceb11f18c..bc80f2d9b5db 100644
+--- a/nixos/tests/oci-containers.nix
++++ b/nixos/tests/oci-containers.nix
+@@ -12,7 +12,7 @@ let
+     name = "oci-containers-${backend}";
+ 
+     meta.maintainers = lib.teams.serokell.members
+-                       ++ (with lib.maintainers; [ benley mkaito ]);
++                       ++ (with lib.maintainers; [ benley ]);
+ 
+     nodes = {
+       ${backend} = { pkgs, ... }: {
+diff --git a/pkgs/by-name/ac/acme-sh/package.nix b/pkgs/by-name/ac/acme-sh/package.nix
+index c79bcebda086..d0b8eadbbd00 100644
+--- a/pkgs/by-name/ac/acme-sh/package.nix
++++ b/pkgs/by-name/ac/acme-sh/package.nix
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+       - Cron job notifications for renewal or error etc.
+     '';
+     license = licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ mkaito ] ++ teams.serokell.members;
++    maintainers = lib.teams.serokell.members;
+     inherit (coreutils.meta) platforms;
+     mainProgram = "acme.sh";
+   };
+diff --git a/pkgs/by-name/va/vault-bin/package.nix b/pkgs/by-name/va/vault-bin/package.nix
+index c6622a32c884..6e39e73ef48b 100644
+--- a/pkgs/by-name/va/vault-bin/package.nix
++++ b/pkgs/by-name/va/vault-bin/package.nix
+@@ -69,7 +69,6 @@ stdenv.mkDerivation rec {
+         psyanticy
+         Chili-Man
+         techknowlogick
+-        mkaito
+       ];
+     mainProgram = "vault";
+     platforms = [

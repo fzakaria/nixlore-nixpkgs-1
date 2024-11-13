@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drm_info: 2.3.0 -> 2.7.0
-Date: Tue, 12 Nov 2024 18:47:28 +0000
-Message-ID: <344022.c2471307794@nixpkgs.nixlore.dev>
-In-Reply-To: <344022@nixpkgs.nixlore.dev>
-References: <344022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsysmon: remove procps dep and dynamically link spdlog
+Date: Wed, 13 Nov 2024 21:04:13 +0000
+Message-ID: <343608.c2474782020@nixpkgs.nixlore.dev>
+In-Reply-To: <343608@nixpkgs.nixlore.dev>
+References: <343608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344022#issuecomment-2471307794
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343608#issuecomment-2474782020
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase on master
-
-Done
+Can you resolve the merge conflicts? It seems `wsysmon` got moved to `by-name`

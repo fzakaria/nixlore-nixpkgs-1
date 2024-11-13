@@ -1,65 +1,15 @@
-From: "genga" <genga898@gmail.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versitygw: init at 1.0.8
-Date: Wed, 13 Nov 2024 05:27:57 +0000
-Message-ID: <355588.patch.f9d6f6774557@nixpkgs.nixlore.dev>
-In-Reply-To: <355588@nixpkgs.nixlore.dev>
-References: <355588@nixpkgs.nixlore.dev>
+Subject: Re: Node.js can become unkillable even with `kill -9` on Linux 6.1.113 or 6.6.57
+Date: Wed, 13 Nov 2024 05:29:42 +0000
+Message-ID: <355567.c2472428439@nixpkgs.nixlore.dev>
+In-Reply-To: <355567@nixpkgs.nixlore.dev>
+References: <355567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355588/commits/f9d6f6774557503c3ad7ada48505be308185ffd7
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355567#issuecomment-2472428439
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-versitygw: update to correct license
-
-versitygw: update description
-
-versitygw: update
----
- pkgs/by-name/ve/versitygw/package.nix | 35 +++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ve/versitygw/package.nix
-
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-new file mode 100644
-index 000000000000..40c8297ed57f
---- /dev/null
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+}:
-+
-+buildGoModule rec {
-+  pname = "versitygw";
-+  version = "1.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "versity";
-+    repo = "versitygw";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-hrGPHl8vfLsL1JMcaU+RAQj6CaBJKsW+Q2AGCbgYUSA=";
-+  };
-+
-+  vendorHash = "sha256-zZufxxZZ5Lfr0vWcygXdiRK+bhUr/+MFk4ajJGz5TMI=";
-+
-+  doCheck = false; # Require access to online S3 services
-+
-+  ldFlags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "Versity S3 gateway, a high-performance S3 translation service";
-+    homepage = "https://github.com/versity/versitygw";
-+    changelog = "https://github.com/versity/versitygw/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ genga898 ];
-+    mainProgram = "versitygw";
-+  };
-+}
+Could you double check if it's possibly some instance of https://github.com/NixOS/nixpkgs/issues/353709 I understood from that issue that the causing code is from nodes and triggers a bug in the kernel (at least the lts<6.6.60), not sure about older than 6.6, but maybe it's worth a shot if it goes away on most recent 6.6ers to cross check if that is actually the same root cause

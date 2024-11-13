@@ -1,33 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: do not default to sqlite
-Date: Wed, 13 Nov 2024 14:51:25 +0000
-Message-ID: <355606.c2473841202@nixpkgs.nixlore.dev>
-In-Reply-To: <355606@nixpkgs.nixlore.dev>
-References: <355606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anyrun: mark darwin unsupported
+Date: Wed, 13 Nov 2024 14:54:38 +0000
+Message-ID: <355557.rc1840491084@nixpkgs.nixlore.dev>
+In-Reply-To: <355557.patch.e52b835f2535@nixpkgs.nixlore.dev>
+References: <355557@nixpkgs.nixlore.dev> <355557.patch.e52b835f2535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355606#issuecomment-2473841202
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355557#discussion_r1840491084
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed on the sqlite-default situation. We may want to revisit the phpfpm settings as well, they're IIRC pretty conservative here (I increased the worker settings a long while ago on my three-user-instance e.g.).
+> diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
+> @@ -69,5 +69,6 @@ rustPlatform.buildRustPackage rec {
+>        NotAShelf
+>      ];
+>      mainProgram = "anyrun";
+> +    badPlatforms = lib.platforms.darwin;
 
-For me it wasn't such a big deal, but I wasn't aware of the situation about switching DBs makes it clear that we should provide a more reasonable default, thanks for bringing this to my attention @atemu 
-
->  to pgsql?
-
-I'm wondering if this is a case for `system.stateVersion` here: this is a rather intrusive change and we don't have a reasonable way to warn.
-
-> Probably enable postgresql itself?
-
-Only when using a local socket path I'd say. I don't think it's nice having to turn off a postgresql on each node with a service talking to a postgresql instance.
-
-> I'm not 100% certain it should be postgres because upstream's recommendations appear to favour mysql/mariadb.
-
-The reason why the PHP ecosystem generally prefers MySQL/MariaDB/Percona is that establishing connections is far cheaper than on postgresql and in case of PHP this matters where each request bootstraps the framework, the DB connection etc. (there are ways around this with e.g. pgbadger).
-
-OTOH I recall incompatibilities with certain MariaDB versions that didn't get fixed for months whereas I've seen Nextcloud installations with PostgreSQL being fine over years.
-
-I'm not sure yet which I'd prefer, but I agree that we should change the default.
+We should set platforms to linux instead.

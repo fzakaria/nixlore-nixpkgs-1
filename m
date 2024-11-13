@@ -1,47 +1,37 @@
-From: "asamonik" <asamonik@users.noreply.github.com>
+From: "Andreas" <asamonik@student.tugraz.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xlights: 2024.16 -> 2024.18
-Date: Wed, 13 Nov 2024 11:30:29 +0000
-Message-ID: <355646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xlights: 2024.16 -> 2024.17
+Date: Wed, 13 Nov 2024 11:30:30 +0000
+Message-ID: <355646.patch.2528d14a3acd@nixpkgs.nixlore.dev>
+In-Reply-To: <355646@nixpkgs.nixlore.dev>
+References: <355646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355646/commits/2528d14a3acd2f5692a5decf3c9a69cb1e15438e
 X-GitHub-Login: asamonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Xlights update from 2024.16 -> 2024.18. Tested by me, working as intended.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Andreas <asamonik@student.tugraz.at>
 ---
+ pkgs/by-name/xl/xlights/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355646
-base-commit: 61f65fee89858de2a5c8ed65473208322665341c
+diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
+index ed0f3b0f30d3..6c56c72a5971 100644
+--- a/pkgs/by-name/xl/xlights/package.nix
++++ b/pkgs/by-name/xl/xlights/package.nix
+@@ -2,11 +2,11 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "xlights";
+-  version = "2024.16";
++  version = "2024.17";
+ 
+   src = fetchurl {
+     url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
+-    hash = "sha256-r9NtNuPmc8J1y3MxA4oSdRmPKDQeDQENdKbNVlcGwAI=";
++    hash = "sha256-KirclA2BP+iya2/MRHphY2wvhBCgtpz5iMoEOaqX4HE=";
+   };
+ 
+   meta = {

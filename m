@@ -1,162 +1,109 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] gz-fuel-tools: init
-Date: Wed, 13 Nov 2024 09:09:10 +0000
-Message-ID: <355629.patch.4b7f382ba806@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] gz-transport: init
+Date: Wed, 13 Nov 2024 09:09:11 +0000
+Message-ID: <355629.patch.6ba16cd91997@nixpkgs.nixlore.dev>
 In-Reply-To: <355629@nixpkgs.nixlore.dev>
 References: <355629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/4b7f382ba806178bbd632a8b12056668b687bb96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629/commits/6ba16cd9199761f83991608f6e57c74750767854
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gz-fuel-tools/10.nix            | 16 +++++
- .../development/libraries/gz-fuel-tools/4.nix | 16 +++++
- .../development/libraries/gz-fuel-tools/7.nix | 16 +++++
- .../development/libraries/gz-fuel-tools/8.nix | 16 +++++
- .../development/libraries/gz-fuel-tools/9.nix | 16 +++++
- .../libraries/gz-fuel-tools/generic.nix       | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               | 13 +++++
- 7 files changed, 151 insertions(+)
- create mode 100644 pkgs/development/libraries/gz-fuel-tools/10.nix
- create mode 100644 pkgs/development/libraries/gz-fuel-tools/4.nix
- create mode 100644 pkgs/development/libraries/gz-fuel-tools/7.nix
- create mode 100644 pkgs/development/libraries/gz-fuel-tools/8.nix
- create mode 100644 pkgs/development/libraries/gz-fuel-tools/9.nix
- create mode 100644 pkgs/development/libraries/gz-fuel-tools/generic.nix
+ .../development/libraries/gz-transport/11.nix | 18 +++++
+ pkgs/development/libraries/gz-transport/8.nix | 30 +++++++++
+ .../libraries/gz-transport/generic.nix        | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  7 ++
+ 4 files changed, 120 insertions(+)
+ create mode 100644 pkgs/development/libraries/gz-transport/11.nix
+ create mode 100644 pkgs/development/libraries/gz-transport/8.nix
+ create mode 100644 pkgs/development/libraries/gz-transport/generic.nix
 
-diff --git a/pkgs/development/libraries/gz-fuel-tools/10.nix b/pkgs/development/libraries/gz-fuel-tools/10.nix
+diff --git a/pkgs/development/libraries/gz-transport/11.nix b/pkgs/development/libraries/gz-transport/11.nix
 new file mode 100644
-index 000000000000..b027da2df223
+index 000000000000..9d7e3105cc72
 --- /dev/null
-+++ b/pkgs/development/libraries/gz-fuel-tools/10.nix
-@@ -0,0 +1,16 @@
-+{
-+  callPackage,
-+  gz-cmake_4,
-+  gz-common_6,
-+  gz-msgs_11,
-+}:
-+
-+(callPackage ./generic.nix {
-+  gz-cmake = gz-cmake_4;
-+  gz-common = gz-common_6;
-+  gz-msgs = gz-msgs_11;
-+})
-+  {
-+    version = "10.0.0";
-+    hash = "sha256-9WskZnci7D09aW32lzmdtlhRBM+hcmhG6iNgf3OC1js=";
-+  }
-diff --git a/pkgs/development/libraries/gz-fuel-tools/4.nix b/pkgs/development/libraries/gz-fuel-tools/4.nix
-new file mode 100644
-index 000000000000..95a874ba5f07
---- /dev/null
-+++ b/pkgs/development/libraries/gz-fuel-tools/4.nix
-@@ -0,0 +1,16 @@
++++ b/pkgs/development/libraries/gz-transport/11.nix
+@@ -0,0 +1,18 @@
 +{
 +  callPackage,
 +  ignition-cmake_2,
-+  ignition-common_3,
-+  ignition-msgs_5,
-+}:
-+
-+(callPackage ./generic.nix {
-+  gz-cmake = ignition-cmake_2;
-+  gz-common = ignition-common_3;
-+  gz-msgs = ignition-msgs_5;
-+})
-+  {
-+    version = "4.8.3";
-+    hash = "sha256-Fa/xKb5J37OM0p8HB+Iu1cA47BbPBYZkO4z8XhSB5oc=";
-+  }
-diff --git a/pkgs/development/libraries/gz-fuel-tools/7.nix b/pkgs/development/libraries/gz-fuel-tools/7.nix
-new file mode 100644
-index 000000000000..7f6fc03a5c2b
---- /dev/null
-+++ b/pkgs/development/libraries/gz-fuel-tools/7.nix
-@@ -0,0 +1,16 @@
-+{
-+  callPackage,
-+  ignition-cmake_2,
-+  ignition-common_4,
++  ignition-math_6,
 +  ignition-msgs_8,
++  ignition-utils_1,
 +}:
 +
 +(callPackage ./generic.nix {
 +  gz-cmake = ignition-cmake_2;
-+  gz-common = ignition-common_4;
++  gz-math = ignition-math_6;
 +  gz-msgs = ignition-msgs_8;
++  gz-utils = ignition-utils_1;
 +})
 +  {
-+    version = "7.2.2";
-+    hash = "sha256-SgU7OuD6OoSvC2UJyZUFjc6IOMY7tukGGg5Ef5pGCPY=";
++    version = "11.4.1";
++    hash = "sha256-wQ/ugKYopWgSaa6tqPrp8oQexPpnA6fa28L383OGNXM=";
 +  }
-diff --git a/pkgs/development/libraries/gz-fuel-tools/8.nix b/pkgs/development/libraries/gz-fuel-tools/8.nix
+diff --git a/pkgs/development/libraries/gz-transport/8.nix b/pkgs/development/libraries/gz-transport/8.nix
 new file mode 100644
-index 000000000000..60cf43bf11fd
+index 000000000000..23ad705bdf0d
 --- /dev/null
-+++ b/pkgs/development/libraries/gz-fuel-tools/8.nix
-@@ -0,0 +1,16 @@
++++ b/pkgs/development/libraries/gz-transport/8.nix
+@@ -0,0 +1,30 @@
 +{
 +  callPackage,
-+  gz-cmake_3,
-+  gz-common_5,
-+  gz-msgs_9,
++  fetchpatch,
++  ignition-cmake_2,
++  ignition-math_6,
++  ignition-msgs_5,
++  ignition-utils_1,
 +}:
 +
-+# TODO: Incomplete, untested
-+(callPackage ./generic.nix {
-+  gz-cmake = gz-cmake_3;
-+  gz-common = gz-common_5;
-+  gz-msgs = gz-msgs_9;
-+})
++(
++  (callPackage ./generic.nix {
++    gz-cmake = ignition-cmake_2;
++    gz-math = ignition-math_6;
++    gz-msgs = ignition-msgs_5;
++    gz-utils = ignition-utils_1;
++  })
 +  {
-+    version = "8.2.0";
++    version = "8.4.0";
++    hash = "sha256-ca11gJkGzK8AiFQc+0F98968yrnvzS4lHjWYA/JF5g8=";
 +  }
-diff --git a/pkgs/development/libraries/gz-fuel-tools/9.nix b/pkgs/development/libraries/gz-fuel-tools/9.nix
++).overrideAttrs
++  (finalAttrs: {
++    # Fix compatibility with protobuf 22
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/gazebosim/gz-transport/commit/3d68f46329ec6e4efe20c5125caceae83d4f8e45.patch";
++        hash = "sha256-23qSKsMSVL4sXFQrTggyUmxBJm/6RsKsB5EI09GRNKQ=";
++      })
++    ];
++  })
+diff --git a/pkgs/development/libraries/gz-transport/generic.nix b/pkgs/development/libraries/gz-transport/generic.nix
 new file mode 100644
-index 000000000000..412d4bb67e32
+index 000000000000..46f9c9d80227
 --- /dev/null
-+++ b/pkgs/development/libraries/gz-fuel-tools/9.nix
-@@ -0,0 +1,16 @@
-+{
-+  callPackage,
-+  gz-cmake_3,
-+  gz-common_5,
-+  gz-msgs_10,
-+}:
-+
-+# TODO: Incomplete, untested
-+(callPackage ./generic.nix {
-+  gz-cmake = gz-cmake_3;
-+  gz-common = gz-common_5;
-+  gz-msgs = gz-msgs_10;
-+})
-+  {
-+    version = "9.1.0";
-+  }
-diff --git a/pkgs/development/libraries/gz-fuel-tools/generic.nix b/pkgs/development/libraries/gz-fuel-tools/generic.nix
-new file mode 100644
-index 000000000000..eaf1be235d59
---- /dev/null
-+++ b/pkgs/development/libraries/gz-fuel-tools/generic.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/libraries/gz-transport/generic.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  fetchpatch,
 +  cmake,
 +  gz-cmake,
-+  gz-common,
++  gz-math,
 +  gz-msgs,
-+  tinyxml-2,
-+  curl,
-+  jsoncpp,
-+  libyaml,
-+  libzip,
++  gz-utils,
++  protobuf,
++  libuuid,
++  sqlite,
++  libsodium,
++  cppzmq,
++  zeromq,
 +}:
 +
 +{
@@ -165,35 +112,39 @@ index 000000000000..eaf1be235d59
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gz-fuel-tools";
++  pname = "gz-transport";
 +  inherit version;
 +
 +  src = fetchFromGitHub {
 +    owner = "gazebosim";
-+    repo = "gz-fuel-tools";
++    repo = "gz-transport";
 +    tag = "${
-+      if lib.versionAtLeast finalAttrs.version "8.0.0" then "gz-fuel-tools" else "ignition-fuel-tools"
++      if lib.versionAtLeast finalAttrs.version "12.0.0" then "gz-transport" else "ignition-transport"
 +    }${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
 +    inherit hash;
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
++  buildInputs = [
++    gz-math
++    sqlite
++    libsodium
++    gz-utils
++  ];
 +
-+  # TODO: This is a *lot* of propagated inputs. Is this **really** necessary?
++  # TODO: More propagated inputs. How many of these are necessary?
 +  propagatedNativeBuildInputs = [ gz-cmake ];
 +  propagatedBuildInputs = [
-+    gz-common
-+    tinyxml-2
-+    curl
-+    jsoncpp
-+    libyaml
-+    libzip
++    protobuf
++    cppzmq
++    zeromq
++    libuuid
 +    gz-msgs
 +  ];
 +
 +  meta = {
-+    homepage = "https://gazebosim.org/libs/fuel_tools";
-+    description = "Classes and tools for interacting with Gazebo Fuel";
++    homepage = "https://gazebosim.org/libs/transport/";
++    description = "Provides fast and efficient asyncronous message passing, services, and data logging.";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      pandapip1
@@ -203,26 +154,20 @@ index 000000000000..eaf1be235d59
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9d15b77e3c5..a9a59fc9983e 100644
+index a9a59fc9983e..0524e7524937 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3599,6 +3599,19 @@ with pkgs;
-     gz-common_5
-     gz-common_6;
+@@ -3643,6 +3643,13 @@ with pkgs;
+     gz-msgs_10
+     gz-msgs_11;
  
 +  inherit ({
-+    ignition-fuel-tools_4 = callPackage ../development/libraries/gz-fuel-tools/4.nix { };
-+    ignition-fuel-tools_7 = callPackage ../development/libraries/gz-fuel-tools/7.nix { };
-+    gz-fuel-tools_8 = callPackage ../development/libraries/gz-fuel-tools/8.nix { };
-+    gz-fuel-tools_9 = callPackage ../development/libraries/gz-fuel-tools/9.nix { };
-+    gz-fuel-tools_10 = callPackage ../development/libraries/gz-fuel-tools/10.nix { };
++    ignition-transport_8 = callPackage ../development/libraries/gz-transport/8.nix { };
++    ignition-transport_11 = callPackage ../development/libraries/gz-transport/11.nix { };
 +  })
-+    ignition-fuel-tools_4
-+    ignition-fuel-tools_7
-+    gz-fuel-tools_8
-+    gz-fuel-tools_9
-+    gz-fuel-tools_10;
++    ignition-transport_8
++    ignition-transport_11;
 +
-   inherit ({
-     ignition-utils_1 = callPackage ../development/libraries/gz-utils/1.nix { };
-     gz-utils_2 = callPackage ../development/libraries/gz-utils/2.nix { };
+   gzip = callPackage ../tools/compression/gzip { };
+ 
+   pdisk = callPackage ../tools/system/pdisk {

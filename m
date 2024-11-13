@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mypy: 1.11.2 -> 1.13.0
-Date: Wed, 13 Nov 2024 16:46:55 +0000
-Message-ID: <355071.merged.1731516415@nixpkgs.nixlore.dev>
-In-Reply-To: <355071@nixpkgs.nixlore.dev>
-References: <355071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manifold, openscad-unstable: update to latest unstable
+Date: Wed, 13 Nov 2024 17:15:30 +0000
+Message-ID: <355123.c2474253534@nixpkgs.nixlore.dev>
+In-Reply-To: <355123@nixpkgs.nixlore.dev>
+References: <355123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355071
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355123#issuecomment-2474253534
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b2535134b1c65c2b86f1290965050060c651c6e1.
+Is there anyone who can merge this ?

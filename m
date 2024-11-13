@@ -1,45 +1,27 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] trafficserver: remove unneeded substitutes
-Date: Wed, 13 Nov 2024 18:56:37 +0000
-Message-ID: <355733.patch.c3f05c4a15be@nixpkgs.nixlore.dev>
-In-Reply-To: <355733@nixpkgs.nixlore.dev>
-References: <355733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lima`: 0.22.1 -> 1.0.1 (also fixes `vz`)
+Date: Wed, 13 Nov 2024 18:57:12 +0000
+Message-ID: <355729.rc1841008958@nixpkgs.nixlore.dev>
+In-Reply-To: <355729.patch.9254e653c164@nixpkgs.nixlore.dev>
+References: <355729@nixpkgs.nixlore.dev> <355729.patch.9254e653c164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733/commits/c3f05c4a15be9ec353b02381b20ac1a35ebee1c7
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355729#discussion_r1841008958
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/tr/trafficserver/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -7,29 +7,34 @@
+> [...]
+> -  # clean fails with read only vendor dir
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 ];
+> +
+>    postPatch = ''
+>      substituteInPlace Makefile \
+> -      --replace 'binaries: clean' 'binaries:' \
+> -      --replace 'codesign --entitlements vz.entitlements -s -' 'codesign --force --entitlements vz.entitlements -s -'
+> +      --replace-fail 'codesign -f -v --entitlements vz.entitlements -s -' 'codesign -f --entitlements vz.entitlements -s -'
 
-diff --git a/pkgs/by-name/tr/trafficserver/package.nix b/pkgs/by-name/tr/trafficserver/package.nix
-index f5a0fda12af0..56c0d3babbc2 100644
---- a/pkgs/by-name/tr/trafficserver/package.nix
-+++ b/pkgs/by-name/tr/trafficserver/package.nix
-@@ -95,11 +95,11 @@ stdenv.mkDerivation rec {
-       tools/check-unused-dependencies
-   '' + lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace configure.ac \
--      --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
-+      --replace-fail '/usr/include/linux' '${linuxHeaders}/include/linux'
-   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # 'xcrun leaks' probably requires non-free XCode
-     substituteInPlace iocore/net/test_certlookup.cc \
--      --replace 'xcrun leaks' 'true'
-+      --replace-fail 'xcrun leaks' 'true'
-   '';
- 
-   configureFlags = [
-@@ -121,7 +121,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postInstall = ''
--    substituteInPlace rc/trafficserver.service --replace "syslog.target" ""
-     install -Dm644 rc/trafficserver.service $out/lib/systemd/system/trafficserver.service
- 
-     wrapProgram $out/bin/tspush \
+Does this work properly on `aarch64-darwin`? I thought you could only do this ad‐hoc entitlements stuff on the same machine the resulting binary runs on, or something. (Could be totally wrong.)

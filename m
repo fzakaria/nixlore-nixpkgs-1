@@ -1,17 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cynthion: init at 0.1.7
-Date: Wed, 13 Nov 2024 01:18:41 +0000
-Message-ID: <353392.c2472100878@nixpkgs.nixlore.dev>
-In-Reply-To: <353392@nixpkgs.nixlore.dev>
-References: <353392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: run shellcheck and shfmt on shell scripts
+Date: Wed, 13 Nov 2024 06:22:11 +0000
+Message-ID: <353490.rc1839528210@nixpkgs.nixlore.dev>
+In-Reply-To: <353490.rc1837258063@nixpkgs.nixlore.dev>
+References: <353490@nixpkgs.nixlore.dev> <353490.rc1837258063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353392#issuecomment-2472100878
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353490#discussion_r1839528210
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In addition to the question in the line comments, I'm not sure what would be the required way to merge all of these dependency packages. Should they be separate PRs; or separate commits in this single PR; or it's fine to keep this PR single-commit (which was the least effort)
+> diff --git a/pkgs/stdenv/generic/stdenv.sh b/pkgs/stdenv/generic/stdenv.sh
+> @@ -0,0 +1,63 @@
+> [...]
+> +# shellcheck source=../../build-support/setup-hooks/prune-libtool-files.sh
+> +. /dev/null
+> +# shellcheck source=../../build-support/setup-hooks/reproducible-builds.sh
+> +. /dev/null
+> +# shellcheck source=../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
+> +. /dev/null
+> +# shellcheck source=../../build-support/setup-hooks/strip.sh
+> +. /dev/null
 
-Please separate commits in this one PR. Thanks.
+Oops! I didn't notice that `.shellcheckrc`.

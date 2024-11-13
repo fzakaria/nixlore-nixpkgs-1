@@ -1,15 +1,55 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclipses: 2024-06 -> 2024-09
-Date: Wed, 13 Nov 2024 00:28:11 +0000
-Message-ID: <347639.merged.1731457691@nixpkgs.nixlore.dev>
-In-Reply-To: <347639@nixpkgs.nixlore.dev>
-References: <347639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] todoman: 4.4.0 -> 4.5.0
+Date: Wed, 13 Nov 2024 01:34:49 +0000
+Message-ID: <347956.c2472124041@nixpkgs.nixlore.dev>
+In-Reply-To: <347956@nixpkgs.nixlore.dev>
+References: <347956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347639
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347956#issuecomment-2472124041
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62a74f8045b17543bd2cdb6454ee3ce76b5f36f8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 347956`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python311Packages.sphinx-click
+- python312Packages.sphinx-click
+- todoman
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python311Packages.sphinx-click
+- python312Packages.sphinx-click
+- todoman
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python311Packages.sphinx-click
+- python312Packages.sphinx-click
+- todoman
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python311Packages.sphinx-click
+- python312Packages.sphinx-click
+- todoman

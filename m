@@ -1,81 +1,71 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plymouth: Respect plymouth.enable=0 in scripted stage 1
-Date: Wed, 13 Nov 2024 07:00:19 +0000
-Message-ID: <355601.patch.629c936fd226@nixpkgs.nixlore.dev>
-In-Reply-To: <355601@nixpkgs.nixlore.dev>
-References: <355601@nixpkgs.nixlore.dev>
+Subject: qt6ct custom palette not being applied in dolphin
+Date: Wed, 13 Nov 2024 07:02:30 +0000
+Message-ID: <355602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355601/commits/629c936fd22637ec58a37313aadbd47823114cb8
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355602
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing the splash param only causes plymouth to display console
-output by default; it still runs. Systemd stage 1 respects this flag
-due to unit conditions preventing plymouth from even running. So this
-brings parity to scripted stage 1.
----
- nixos/modules/system/boot/plymouth.nix | 41 ++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 6b459fa14085..4c5057a05b25 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -333,26 +333,41 @@ in
- 
-     # We use `mkAfter` to ensure that LUKS password prompt would be shown earlier than the splash screen.
-     boot.initrd.preLVMCommands = mkIf (!config.boot.initrd.systemd.enable) (mkAfter ''
--      mkdir -p /etc/plymouth
--      mkdir -p /run/plymouth
--      ln -s $extraUtils/etc/plymouth/logo.png /etc/plymouth/logo.png
--      ln -s ${configFile} /etc/plymouth/plymouthd.conf
--      ln -s $extraUtils/share/plymouth/plymouthd.defaults /run/plymouth/plymouthd.defaults
--      ln -s $extraUtils/share/plymouth/themes /run/plymouth/themes
--      ln -s $extraUtils/lib/plymouth /run/plymouth/plugins
--      ln -s $extraUtils/etc/fonts /etc/fonts
--
--      plymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session
--      plymouth show-splash
-+      plymouth_enabled=1
-+      for o in $(cat /proc/cmdline); do
-+          case $o in
-+              plymouth.enable=0)
-+                  plymouth_enabled=0
-+                  ;;
-+          esac
-+      done
-+
-+      if [ "$plymouth_enabled" != 0 ]; then
-+        mkdir -p /etc/plymouth
-+        mkdir -p /run/plymouth
-+        ln -s $extraUtils/etc/plymouth/logo.png /etc/plymouth/logo.png
-+        ln -s ${configFile} /etc/plymouth/plymouthd.conf
-+        ln -s $extraUtils/share/plymouth/plymouthd.defaults /run/plymouth/plymouthd.defaults
-+        ln -s $extraUtils/share/plymouth/themes /run/plymouth/themes
-+        ln -s $extraUtils/lib/plymouth /run/plymouth/plugins
-+        ln -s $extraUtils/etc/fonts /etc/fonts
-+
-+        plymouthd --mode=boot --pid-file=/run/plymouth/pid --attach-to-session
-+        plymouth show-splash
-+      fi
-     '');
- 
-     boot.initrd.postMountCommands = mkIf (!config.boot.initrd.systemd.enable) ''
--      plymouth update-root-fs --new-root-dir="$targetRoot"
-+      if [ "$plymouth_enabled" != 0 ]; then
-+        plymouth update-root-fs --new-root-dir="$targetRoot"
-+      fi
-     '';
- 
-     # `mkBefore` to ensure that any custom prompts would be visible.
-     boot.initrd.preFailCommands = mkIf (!config.boot.initrd.systemd.enable) (mkBefore ''
--      plymouth quit --wait
-+      if [ "$plymouth_enabled" != 0 ]; then
-+        plymouth quit --wait
-+      fi
-     '');
- 
-   };
+the qt6ct custom palette is not being applied in dolphin; just the default theme is applied.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. pick `windows` style in qt6ct
+2. select `darker` as the colorscheme
+3. apply
+
+### Expected behavior
+
+the selected color palette should be applied
+
+### Screenshots
+
+![Screenshot_2024-11-12-23-52-28](https://github.com/user-attachments/assets/d444c2c6-a340-4b6c-a12f-db1aa557ce7d)
+
+
+### Additional context
+
+- on qbitorrent qt6 the custom palette works
+- i have tried setting the kde colorscheme in `~/.config/kdeglobals` but that does not work for dolphin
+  - on kdeconnect settings the kdeglobals solution works
+- might be relevant: https://github.com/prasanthrangan/hyprdots/issues/1843
+
+### Notify maintainers
+
+
+@Scrumplex
+@Flakebi 
+
+@K900 
+
+### Metadata
+
+Please insert the output of running `nix-shell -p nix-info --run "nix-info -m"` below this line
+
+```sh
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.20241109.76612b1`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Lix, like Nix) 2.91.1
+- nixpkgs: `/nix/store/0sxsfzswhjck7f4sbsvznz285s4i7y64-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355602

@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matt1432" <matt1432@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intentrace: init at 0.2.4
-Date: Wed, 13 Nov 2024 02:58:42 +0000
-Message-ID: <354843.r2431661223@nixpkgs.nixlore.dev>
-In-Reply-To: <354843@nixpkgs.nixlore.dev>
-References: <354843@nixpkgs.nixlore.dev>
+Subject: Re: `services.spotifyd` generates incorrect/incomplete systemd service
+Date: Wed, 13 Nov 2024 03:23:48 +0000
+Message-ID: <354825.c2472291815@nixpkgs.nixlore.dev>
+In-Reply-To: <354825@nixpkgs.nixlore.dev>
+References: <354825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354843#pullrequestreview-2431661223
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354825#issuecomment-2472291815
+X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+I switched to using the home-manager module for spotifyd and a user that has linger enabled because of problems like this. I'll probably try getting the system module to work but for now I'm satisfied with my setup

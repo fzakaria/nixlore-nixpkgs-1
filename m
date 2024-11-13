@@ -1,8 +1,8 @@
 From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kcl: 0.10.0 -> 0.10.9
-Date: Wed, 13 Nov 2024 10:26:57 +0000
-Message-ID: <355637.closed.1731493617@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 10:27:09 +0000
+Message-ID: <355637.reopened.1731493629@nixpkgs.nixlore.dev>
 In-Reply-To: <355637@nixpkgs.nixlore.dev>
 References: <355637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

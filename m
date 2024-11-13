@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "BlaiZephyr" <BlaiZephyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.postgresql: run tests with JIT as well
-Date: Wed, 13 Nov 2024 15:13:01 +0000
-Message-ID: <355502.merged.1731510781@nixpkgs.nixlore.dev>
-In-Reply-To: <355502@nixpkgs.nixlore.dev>
-References: <355502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: fix x86 darwin
+Date: Wed, 13 Nov 2024 15:13:59 +0000
+Message-ID: <355552.r2433557209@nixpkgs.nixlore.dev>
+In-Reply-To: <355552@nixpkgs.nixlore.dev>
+References: <355552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355502
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355552#pullrequestreview-2433557209
+X-GitHub-Login: BlaiZephyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0524f3b302b7fdc05c24d45ed4889d3db6a2b2aa.
+Approved.
+
+worried about maintainability if something within the SDK decides to be a hiccup for some reason - but i am fine with it.
+
+Reviewed-by: BlaiZephyr <BlaiZephyr@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psutil: use placeholder "out" instead of $out
-Date: Wed, 13 Nov 2024 21:07:17 +0000
-Message-ID: <354785.c2474787521@nixpkgs.nixlore.dev>
-In-Reply-To: <354785@nixpkgs.nixlore.dev>
-References: <354785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prs: 0.5.1 -> 0.5.2
+Date: Wed, 13 Nov 2024 21:08:48 +0000
+Message-ID: <354905.merged.1731532128@nixpkgs.nixlore.dev>
+In-Reply-To: <354905@nixpkgs.nixlore.dev>
+References: <354905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354785#issuecomment-2474787521
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354905
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This won’t make 24.11, by the way, but I assume that the changes that would break this would only land in 25.05 anyway.
+Merged into master as 9914e64a47a123a5ac02592784d8df190893a873.

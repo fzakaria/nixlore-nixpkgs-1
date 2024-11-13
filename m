@@ -1,17 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hifile: 0.9.9.13 -> 0.9.9.15, add update script; maintainers/ymstnt: update name
-Date: Tue, 12 Nov 2024 17:31:18 +0000
-Message-ID: <348540.r2430274725@nixpkgs.nixlore.dev>
-In-Reply-To: <348540@nixpkgs.nixlore.dev>
-References: <348540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: init at 0-unstable-2025-06-14
+Date: Wed, 13 Nov 2024 17:09:29 +0000
+Message-ID: <348358.rc1840850545@nixpkgs.nixlore.dev>
+In-Reply-To: <348358.patch.f4841c2e68ab@nixpkgs.nixlore.dev>
+References: <348358@nixpkgs.nixlore.dev> <348358.patch.f4841c2e68ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348540#pullrequestreview-2430274725
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348358#discussion_r1840850545
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    description = "A community sourced database of game controller mappings to be used with SDL2 and SDL3 Game Controller functionality";
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+    description = "Community sourced database of game controller mappings to be used with SDL2 and SDL3 Game Controller functionality";
+```
+
+Remove indefinite article from description.

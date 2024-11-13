@@ -1,46 +1,68 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/50] c2patool: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:09 +0000
-Message-ID: <355564.patch.586f115fc2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/50] caligula: format rfc style
+Date: Wed, 13 Nov 2024 01:03:10 +0000
+Message-ID: <355564.patch.8f7e4a3a8ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/586f115fc2a639fb6fbc8abf3043cd334ec0f573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/8f7e4a3a8ef2dd96c393d1c052e00613b73e782f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/c2/c2patool/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/ca/caligula/package.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index b86ab21f944d..5227bce3aeb7 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   rustPlatform,
-   libiconv,
--  darwin,
-   openssl,
-   pkg-config,
-   git,
-@@ -29,13 +28,8 @@ rustPlatform.buildRustPackage rec {
-     git
-     pkg-config
-   ];
--  buildInputs =
--    [ openssl ]
--    ++ lib.optional stdenv.hostPlatform.isDarwin [
--      libiconv
--      darwin.apple_sdk.frameworks.CoreServices
--      darwin.apple_sdk.frameworks.Carbon
--    ];
-+
-+  buildInputs = [ openssl ];
+diff --git a/pkgs/by-name/ca/caligula/package.nix b/pkgs/by-name/ca/caligula/package.nix
+index b423fa01beca..7f5d2208e2a6 100644
+--- a/pkgs/by-name/ca/caligula/package.nix
++++ b/pkgs/by-name/ca/caligula/package.nix
+@@ -1,9 +1,10 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, llvmPackages
+-, stdenv
+-, darwin
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  llvmPackages,
++  stdenv,
++  darwin,
+ }:
  
-   checkFlags = [
-     # These tests rely on additional executables to be compiled to "target/debug/".
+ rustPlatform.buildRustPackage rec {
+@@ -20,12 +21,12 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-ma7JVbWSiKfkCXCDwA8DFm2+KPrWR+8nSdgGSqehNg8=";
+ 
+   env = {
+-     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
+-   };
+-
++    LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
++  };
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+-    with darwin.apple_sdk.frameworks; [
++    with darwin.apple_sdk.frameworks;
++    [
+       Cocoa
+       IOKit
+       Foundation
+@@ -39,7 +40,10 @@ rustPlatform.buildRustPackage rec {
+     description = "User-friendly, lightweight TUI for disk imaging";
+     homepage = "https://github.com/ifd3f/caligula/";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ ifd3f sodiboo ];
++    maintainers = with maintainers; [
++      ifd3f
++      sodiboo
++    ];
+     platforms = platforms.linux ++ platforms.darwin;
+     mainProgram = "caligula";
+   };

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-multiversion: init at version 0.2.4
-Date: Tue, 12 Nov 2024 18:13:03 +0000
-Message-ID: <311589.merged.1731435183@nixpkgs.nixlore.dev>
-In-Reply-To: <311589@nixpkgs.nixlore.dev>
-References: <311589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/loki: Start Loki after the network comes online
+Date: Wed, 13 Nov 2024 09:31:04 +0000
+Message-ID: <311991.r2432436175@nixpkgs.nixlore.dev>
+In-Reply-To: <311991@nixpkgs.nixlore.dev>
+References: <311991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311589
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311991#pullrequestreview-2432436175
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e22103a91446baa8a3d63a6173a879edc0f87b.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

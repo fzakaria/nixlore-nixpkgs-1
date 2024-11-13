@@ -1,17 +1,29 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkalias: init at 1.0.0
-Date: Mon, 04 Nov 2024 08:35:24 +0000
-Message-ID: <296325.c2454096560@nixpkgs.nixlore.dev>
-In-Reply-To: <296325@nixpkgs.nixlore.dev>
-References: <296325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legends-of-equestria: init at 2024.05.01
+Date: Wed, 13 Nov 2024 09:15:03 +0000
+Message-ID: <296316.rc1839804365@nixpkgs.nixlore.dev>
+In-Reply-To: <296316.patch.add9b9454827@nixpkgs.nixlore.dev>
+References: <296316@nixpkgs.nixlore.dev> <296316.patch.add9b9454827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296325#issuecomment-2454096560
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296316#discussion_r1839804365
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilytrau sorry for the necrobump, but as you're one of 3 people in the world who have used this, could I trouble you to give the latest version a quick test?
+> diff --git a/pkgs/by-name/le/legends-of-equestria/package.nix b/pkgs/by-name/le/legends-of-equestria/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  meta = {
+> +    license = lib.licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
+> +    maintainers = with lib.maintainers; [ ulysseszhan ];
+> +    mainProgram = "LoE";
+> +    homepage = "https://www.legendsofequestria.com";
+> +    description = "a free-to-play MMORPG";
 
-I'd like to tag a new release, but I'd rather have more than just "it works for me".
+```suggestion
+    description = "Free-to-play MMORPG";
+```

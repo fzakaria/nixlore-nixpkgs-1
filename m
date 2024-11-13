@@ -1,40 +1,92 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/50] cargo-bump: migrate to new apple-sdk pattern
-Date: Wed, 13 Nov 2024 01:03:13 +0000
-Message-ID: <355564.patch.430ce246df01@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/50] cargo-geiger: format rfc style
+Date: Wed, 13 Nov 2024 01:03:14 +0000
+Message-ID: <355564.patch.398a4ed0c7eb@nixpkgs.nixlore.dev>
 In-Reply-To: <355564@nixpkgs.nixlore.dev>
 References: <355564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/430ce246df01153ecbdea3ac4df257d54c8bacd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564/commits/398a4ed0c7eb7cc71dac208f18f8ea976651ed23
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-bump/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/ca/cargo-geiger/package.nix | 51 ++++++++++++++++--------
+ 1 file changed, 34 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-bump/package.nix b/pkgs/by-name/ca/cargo-bump/package.nix
-index 4affd512c04b..c2421802cd39 100644
---- a/pkgs/by-name/ca/cargo-bump/package.nix
-+++ b/pkgs/by-name/ca/cargo-bump/package.nix
-@@ -3,8 +3,6 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
--  stdenv,
--  darwin,
+diff --git a/pkgs/by-name/ca/cargo-geiger/package.nix b/pkgs/by-name/ca/cargo-geiger/package.nix
+index c29825cb86b5..a4949a62e3f0 100644
+--- a/pkgs/by-name/ca/cargo-geiger/package.nix
++++ b/pkgs/by-name/ca/cargo-geiger/package.nix
+@@ -1,13 +1,14 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, rustPlatform
+-, pkg-config
+-, openssl
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  openssl,
+   # darwin dependencies
+-, darwin
+-, libiconv
+-, curl
++  darwin,
++  libiconv,
++  curl,
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -22,8 +20,6 @@ rustPlatform.buildRustPackage rec {
+@@ -28,13 +29,21 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = [ pkg-config ];
+   cargoHash = "sha256-511KeTykHw3xbnsuwIt2QmBK3mG9yK23z0yrS3eIY74=";
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Security ];
--
-   meta = with lib; {
-     description = "Increments the version number of the current project";
-     mainProgram = "cargo-bump";
+-  patches = [
+-    ./allow-warnings.patch
+-  ];
++  patches = [ ./allow-warnings.patch ];
+ 
+-  buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [ CoreFoundation Security libiconv curl ]);
+-  nativeBuildInputs = [ pkg-config ]
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        CoreFoundation
++        Security
++        libiconv
++        curl
++      ]
++    );
++  nativeBuildInputs =
++    [ pkg-config ]
+     # curl-sys wants to run curl-config on darwin
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl.dev ];
+ 
+@@ -70,7 +79,15 @@ rustPlatform.buildRustPackage rec {
+       dependency selection but it can not help you decide when and why unsafe
+       code is appropriate.
+     '';
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ evanjs gepbird jk matthiasbeyer ];
++    license = with licenses; [
++      asl20 # or
++      mit
++    ];
++    maintainers = with maintainers; [
++      evanjs
++      gepbird
++      jk
++      matthiasbeyer
++    ];
+   };
+ }

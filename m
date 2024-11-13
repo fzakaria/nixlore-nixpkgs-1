@@ -1,17 +1,15 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Wed, 13 Nov 2024 18:26:13 +0000
-Message-ID: <355484.c2474411704@nixpkgs.nixlore.dev>
-In-Reply-To: <355484@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: fix x86 darwin
+Date: Wed, 13 Nov 2024 18:30:20 +0000
+Message-ID: <355552.merged.1731522620@nixpkgs.nixlore.dev>
+In-Reply-To: <355552@nixpkgs.nixlore.dev>
+References: <355552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#issuecomment-2474411704
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355552
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please make sure your commit messages follow the guidelines.
-
-Sorry about that. It should be fine now.
+Merged into master as 7e22abae1c7bba87b1c18fa5ed8a20245b5b0276.

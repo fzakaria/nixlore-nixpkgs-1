@@ -1,29 +1,17 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twig-language-server: init at 0.5.1
-Date: Wed, 13 Nov 2024 13:32:23 +0000
-Message-ID: <355056.rc1840287745@nixpkgs.nixlore.dev>
-In-Reply-To: <355056.patch.1b31d43bdca9@nixpkgs.nixlore.dev>
-References: <355056@nixpkgs.nixlore.dev> <355056.patch.1b31d43bdca9@nixpkgs.nixlore.dev>
+Subject: Re: Cannot sign in to proton-pass application
+Date: Wed, 13 Nov 2024 13:58:45 +0000
+Message-ID: <355095.c2473697976@nixpkgs.nixlore.dev>
+In-Reply-To: <355095@nixpkgs.nixlore.dev>
+References: <355095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355056#discussion_r1840287745
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355095#issuecomment-2473697976
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twig-language-server/package.nix b/pkgs/by-name/tw/twig-language-server/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +buildNpmPackage rec {
-> +  pname = "twig-language-server";
-> +  version = "0.5.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "kaermorchen";
-> +    repo = pname;
+`nix run github:massix/nixpkgs/fix/proton-pass-login#proton-pass` (without the package update) works for me, thanks @massix!
 
-```suggestion
-    repo = "twig-language-server";
-```
+It's quite a nice program I can see why you use it over the browser extension.

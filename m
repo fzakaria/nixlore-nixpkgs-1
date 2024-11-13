@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "westrangeloops" <westrangeloops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix remote development server
-Date: Thu, 07 Nov 2024 00:51:40 +0000
-Message-ID: <284857.merged.1730940700@nixpkgs.nixlore.dev>
-In-Reply-To: <284857@nixpkgs.nixlore.dev>
-References: <284857@nixpkgs.nixlore.dev>
+Subject: Re: Tide configure not present in $PATH
+Date: Wed, 13 Nov 2024 05:17:39 +0000
+Message-ID: <284624.c2472414537@nixpkgs.nixlore.dev>
+In-Reply-To: <284624@nixpkgs.nixlore.dev>
+References: <284624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284624#issuecomment-2472414537
+X-GitHub-Login: westrangeloops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1215f82682e6ee34de82e5a88325c9877640162c.
+Well I don't fully understand what I do to make it work, but I was thinking that the functions of tide are .fish, so they need to be available for fish so I just copy all the functions from nix/store/...-fishplugin-tide-6.1.1/share/fish/vendor_functions.d/ to .config/fish/functions, for what I see in the plugin there are copied to tide store not fish, maybe I'm just talking no sense but somehow it works.

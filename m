@@ -1,15 +1,15 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "petertriho" <petertriho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
-Date: Tue, 12 Nov 2024 18:17:33 +0000
-Message-ID: <305426.c2471252020@nixpkgs.nixlore.dev>
-In-Reply-To: <305426@nixpkgs.nixlore.dev>
-References: <305426@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fish lsp
+Date: Wed, 13 Nov 2024 09:07:08 +0000
+Message-ID: <305493.c2472908463@nixpkgs.nixlore.dev>
+In-Reply-To: <305493@nixpkgs.nixlore.dev>
+References: <305493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#issuecomment-2471252020
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305493#issuecomment-2472908463
+X-GitHub-Login: petertriho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:tada:
+@ShalokShalom `fish-lsp` should now be in `unstable`

@@ -1,42 +1,17 @@
-From: "Jean-Luc Jox" <jeanluc.jox@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcl: 0.10.0 -> 0.10.9
-Date: Wed, 13 Nov 2024 10:31:07 +0000
-Message-ID: <355639.patch.68cd7124978d@nixpkgs.nixlore.dev>
-In-Reply-To: <355639@nixpkgs.nixlore.dev>
-References: <355639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aquamarine: 0.4.4 -> 0.4.5
+Date: Wed, 13 Nov 2024 10:34:11 +0000
+Message-ID: <355598.c2473127910@nixpkgs.nixlore.dev>
+In-Reply-To: <355598@nixpkgs.nixlore.dev>
+References: <355598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355639/commits/68cd7124978dba127d191fae8573f47ce862fbcf
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355598#issuecomment-2473127910
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kc/kcl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This appears to be merely this PR which is some sort of experimental thing, explicitly untested: https://github.com/hyprwm/aquamarine/pull/104
 
-diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
-index 890f7bf33c40..e62997bbbadb 100644
---- a/pkgs/by-name/kc/kcl/package.nix
-+++ b/pkgs/by-name/kc/kcl/package.nix
-@@ -11,16 +11,16 @@
- }:
- buildGo123Module rec {
-   pname = "kcl";
--  version = "0.10.0";
-+  version = "0.10.9";
- 
-   src = fetchFromGitHub {
-     owner = "kcl-lang";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-0KxT4t77EDB7Vr/cb+P20ARRR+7g5uZiF5QYOArUhgI=";
-+    hash = "sha256-V9HLUv018gCkzrt1mGNENZVjXCSvqEneQIgIwxawxKM=";
-   };
- 
--  vendorHash = "sha256-9APQDYCBvG38y0ZYuacfyUmjoEV9jGqRg7OZ7mArzIU=";
-+  vendorHash = "sha256-y8KWiy6onZmYdpanXcSQDmYv51pLfo1NTdg+EaR6p0E=";
- 
-   # By default, libs and bins are stripped. KCL will crash on darwin if they are.
-   dontStrip = stdenv.hostPlatform.isDarwin;
+I think we should hold off on that until branch-off.

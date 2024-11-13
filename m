@@ -1,72 +1,77 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python312Packages.pyevermizer: init at 0.48.0
-Date: Wed, 13 Nov 2024 00:59:52 +0000
-Message-ID: <355563.patch.6fef59bf2652@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python312Packages.maseya-z3pr: init at 1.0.0.rc1
+Date: Wed, 13 Nov 2024 00:59:53 +0000
+Message-ID: <355563.patch.d7f6c92654e7@nixpkgs.nixlore.dev>
 In-Reply-To: <355563@nixpkgs.nixlore.dev>
 References: <355563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563/commits/6fef59bf26522b2cd28bb883bd1494962c352d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563/commits/d7f6c92654e7af7c5b8425ee0f2fff76b4b747e7
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyevermizer/default.nix    | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyevermizer/default.nix
+ .../python-modules/maseya-z3pr/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/maseya-z3pr/default.nix
 
-diff --git a/pkgs/development/python-modules/pyevermizer/default.nix b/pkgs/development/python-modules/pyevermizer/default.nix
+diff --git a/pkgs/development/python-modules/maseya-z3pr/default.nix b/pkgs/development/python-modules/maseya-z3pr/default.nix
 new file mode 100644
-index 000000000000..8292f42ab8d1
+index 000000000000..822be6e8d76c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyevermizer/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/maseya-z3pr/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
++  pytestCheckHook,
 +  nix-update-script,
 +}:
 +buildPythonPackage rec {
-+  pname = "pyevermizer";
-+  version = "0.48.0";
++  pname = "maseya-z3pr";
++  version = "1.0.0.rc1";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-9TNqiWzc/0sUN+FC9t9j/LYRyJFptdn/VBek5n3QZVs=";
++  src = fetchFromGitHub {
++    owner = "Maseya";
++    repo = "z3pr-py";
++    rev = "v${version}";
++    hash = "sha256-T/UN/AkVbvIDBynzUcwPzKB/PfvfI3IrGWxppFcfjD4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "pyevermizer" ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "tests/*_test.py" ];
++
++  pythonImportsCheck = [ "maseya.z3pr" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python wrapper for Secret of Evermore Randomizer";
-+    homepage = "https://github.com/black-sliver/pyevermizer";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      lgpl3Only
-+    ];
++    description = "Zelda 3 Palette Randomizer";
++    homepage = "https://github.com/Maseya/z3pr-py";
++    changelog = "https://github.com/Maseya/z3pr-py/blob/master/CHANGELOG.md";
++    license = lib.licenses.lgpl3Only;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 566d84317513..5ac7185637a9 100644
+index 5ac7185637a9..6e89690974aa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11479,6 +11479,8 @@ self: super: with self; {
+@@ -7798,6 +7798,8 @@ self: super: with self; {
  
-   pyerfa = callPackage ../development/python-modules/pyerfa { };
+   marshmallow-sqlalchemy = callPackage ../development/python-modules/marshmallow-sqlalchemy { };
  
-+  pyevermizer = callPackage ../development/python-modules/pyevermizer { };
++  maseya-z3pr = callPackage ../development/python-modules/maseya-z3pr { };
 +
-   pyevmasm = callPackage ../development/python-modules/pyevmasm { };
+   mashumaro = callPackage ../development/python-modules/mashumaro { };
  
-   pyevilgenius = callPackage ../development/python-modules/pyevilgenius { };
+   masky = callPackage ../development/python-modules/masky { };

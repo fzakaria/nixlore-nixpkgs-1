@@ -1,27 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedtest: init at 1.3.0
-Date: Wed, 13 Nov 2024 03:17:16 +0000
-Message-ID: <355387.rc1839330878@nixpkgs.nixlore.dev>
-In-Reply-To: <355387.rc1839293870@nixpkgs.nixlore.dev>
-References: <355387@nixpkgs.nixlore.dev> <355387.rc1839293870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashprog: 1.2 -> 1.3
+Date: Wed, 13 Nov 2024 04:04:18 +0000
+Message-ID: <355415.c2472328550@nixpkgs.nixlore.dev>
+In-Reply-To: <355415@nixpkgs.nixlore.dev>
+References: <355415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355387#discussion_r1839330878
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355415#issuecomment-2472328550
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/speedtest/package.nix b/pkgs/by-name/sp/speedtest/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  pyproject = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Ketok4321";
-> +    repo = "speedtest";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-A4Pc35SdEo7qIWfcq2s2Bdq+cP1IWi/yrLun3w4FlO8=";
-> +    leaveDotGit = true;
-
-TIL. Thanks!
+@NixOS/nixpkgs-merge-bot merge

@@ -1,17 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Wed, 13 Nov 2024 17:10:40 +0000
-Message-ID: <353513.c2474241406@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 51.13 -> 51.15; add Gliczy as maintainer
+Date: Wed, 13 Nov 2024 17:43:03 +0000
+Message-ID: <353501.rc1840908941@nixpkgs.nixlore.dev>
+In-Reply-To: <353501.patch.b1a9ea361136@nixpkgs.nixlore.dev>
+References: <353501@nixpkgs.nixlore.dev> <353501.patch.b1a9ea361136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2474241406
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353501#discussion_r1840908941
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like: `cd doc; nix-build; firefox --new-tab file://$(pwd)/result/index.html#my-anchor` and observe that it redirects
+> diff --git a/pkgs/by-name/bo/bottles-unwrapped/package.nix b/pkgs/by-name/bo/bottles-unwrapped/package.nix
+> @@ -25,17 +24,18 @@
+> [...]
+>    pname = "bottles-unwrapped";
+> -  version = "51.13";
+> +  version = "51.15";
+>  
+>    src = fetchFromGitHub {
+>      owner = "bottlesdevs";
+>      repo = "bottles";
+>      rev = version;
 
-For server-side redirects (once we have them) you'd need to run `netlify-cli` like we do on nix.dev: https://github.com/NixOS/nix.dev/blob/master/CONTRIBUTING.md#local-preview. Or we could generate an nginx config and run a service; or a VM; it's Nix, we can do *anything* :rofl:!
+You can also switch this to `refs/tags/${version}` while you're at it. Not a blocker, but would be nice to get it out of the way.

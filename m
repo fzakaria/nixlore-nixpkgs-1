@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-tui: 2.6.16 -> 2.6.17
-Date: Wed, 13 Nov 2024 13:44:41 +0000
-Message-ID: <355619.merged.1731505481@nixpkgs.nixlore.dev>
-In-Reply-To: <355619@nixpkgs.nixlore.dev>
-References: <355619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyramid-multiauth: fix build
+Date: Wed, 13 Nov 2024 13:46:30 +0000
+Message-ID: <355630.c2473668343@nixpkgs.nixlore.dev>
+In-Reply-To: <355630@nixpkgs.nixlore.dev>
+References: <355630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355619
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355630#issuecomment-2473668343
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe6a9751e6a83b2e4297eea17b89cb294eeb8cd6.
+@NickCao pytest Work.

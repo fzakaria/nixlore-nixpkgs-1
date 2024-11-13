@@ -1,17 +1,32 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waagent: downgrade Python to 3.11
-Date: Wed, 13 Nov 2024 10:04:55 +0000
-Message-ID: <355176.r2432526306@nixpkgs.nixlore.dev>
-In-Reply-To: <355176@nixpkgs.nixlore.dev>
-References: <355176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Wed, 13 Nov 2024 10:28:38 +0000
+Message-ID: <355231.rc1839930029@nixpkgs.nixlore.dev>
+In-Reply-To: <355231.rc1838248458@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev> <355231.rc1838248458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355176#pullrequestreview-2432526306
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#discussion_r1839930029
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+> @@ -125,14 +125,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        prometheus-cpp
+>      ];
+>  
+> -  postPatch =
+> -    ''
+> -      substituteInPlace src/filesys.cpp \
+> -        --replace-fail "/bin/rm" "${coreutils}/bin/rm"
 
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+I'd write
+
+```
+--replace-fail 'argv = {
+			"rm"' 'argv = { "${coreutils}/bin/rm"'
+```
+
+or if that doesn't work I'd use a patch instead

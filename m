@@ -1,23 +1,33 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lockfiles bloat the Nixpkgs tarball
-Date: Wed, 13 Nov 2024 14:14:35 +0000
-Message-ID: <327064.c2473742517@nixpkgs.nixlore.dev>
-In-Reply-To: <327064@nixpkgs.nixlore.dev>
-References: <327064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] visual-hexdiff: init at 0.0.53
+Date: Wed, 13 Nov 2024 15:05:25 +0000
+Message-ID: <327172.rc1840525423@nixpkgs.nixlore.dev>
+In-Reply-To: <327172.patch.aef0614650a9@nixpkgs.nixlore.dev>
+References: <327172@nixpkgs.nixlore.dev> <327172.patch.aef0614650a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327064#issuecomment-2473742517
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327172#discussion_r1840525423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > zstd or other means of compression are not relevant to this discussion.
-> 
-> Well, if nix could decompress and cache files, say `builtins.fromJSON (builtins.decompress ./lock.json.zstd)`
+> diff --git a/pkgs/by-name/vi/visual-hexdiff/package.nix b/pkgs/by-name/vi/visual-hexdiff/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    url = "mirror://ubuntu/pool/universe/h/hexdiff/hexdiff_0.0.53.orig.tar.gz";
+> +    sha256 = "sha256-M1bmkW63pHlfl9zNWEq0EGN1rpVGo+BTUKM9ot4HWqo=";
+> +  };
+> +# Fix compiler error that wants a string literal as format string for `wprintw`
+> +  prePatch = ''
+> +    substituteInPlace sel_file.c \
+> +      --replace 'wprintw(win, txt_aide_fs[foo]);' 'wprintw(win, "%s", txt_aide_fs[foo]);'
+> +  '';
 
-We'd then have the issue that we'd be committing binary files instead of text files.
-
-Git is at its best when working with text, especially when resolving merge conflicts.
-
-Although perhaps some _specific_ lockfiles are already bad at avoiding merge collisions, so in those very specific edge cases we wouldn't be losing much by committing binary data...
+```suggestion
+  postPatch = ''
+  	# Fix compiler error that wants a string literal as format string for `wprintw`
+    substituteInPlace sel_file.c \
+      --replace-fail 'wprintw(win, txt_aide_fs[foo]);' 'wprintw(win, "%s", txt_aide_fs[foo]);'
+  '';
+```

@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: Update grammars
-Date: Wed, 13 Nov 2024 16:29:26 +0000
-Message-ID: <355501.merged.1731515366@nixpkgs.nixlore.dev>
-In-Reply-To: <355501@nixpkgs.nixlore.dev>
-References: <355501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: fix x86 darwin
+Date: Wed, 13 Nov 2024 16:43:42 +0000
+Message-ID: <355552.r2433825552@nixpkgs.nixlore.dev>
+In-Reply-To: <355552@nixpkgs.nixlore.dev>
+References: <355552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355501
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355552#pullrequestreview-2433825552
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4f904c83dd200d166c5749672bff01dc3648d40b.
+Approved.
+
+Reviewed-by: theobori <theobori@users.noreply.github.com>

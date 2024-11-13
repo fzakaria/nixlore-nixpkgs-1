@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytmx: 3.31 -> 3.32
-Date: Wed, 13 Nov 2024 09:00:03 +0000
-Message-ID: <288668.r2432350848@nixpkgs.nixlore.dev>
-In-Reply-To: <288668@nixpkgs.nixlore.dev>
-References: <288668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passbolt: init at 4.9.1
+Date: Wed, 13 Nov 2024 18:58:13 +0000
+Message-ID: <288856.rc1841010136@nixpkgs.nixlore.dev>
+In-Reply-To: <288856.rc1770692456@nixpkgs.nixlore.dev>
+References: <288856@nixpkgs.nixlore.dev> <288856.rc1770692456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288668#pullrequestreview-2432350848
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288856#discussion_r1841010136
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/passbolt/package.nix b/pkgs/by-name/pa/passbolt/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +php,
+> +dataDir ? "/var/lib/passbolt",
+> +runtimeDir ? "/run/passbolt"
+> +}:
+> +
+> +php.buildComposerProject (finalAttrs: {
+> +  pname = "passbolt_api";
+> +  version = "4.5.2";
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Will try it out, sorry it seems I missed your comment

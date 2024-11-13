@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] macmon: init at v0.3.3
-Date: Wed, 13 Nov 2024 08:57:44 +0000
-Message-ID: <354348.c2472887758@nixpkgs.nixlore.dev>
+Date: Wed, 13 Nov 2024 09:27:16 +0000
+Message-ID: <354348.merged.1731490036@nixpkgs.nixlore.dev>
 In-Reply-To: <354348@nixpkgs.nixlore.dev>
 References: <354348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354348#issuecomment-2472887758
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354348
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2112
+Merged into master as dc2fb220b180b6390edd83c0fac44940c16f1205.

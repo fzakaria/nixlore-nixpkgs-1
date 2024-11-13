@@ -1,181 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: 7.7.5 -> 7.9.2
-Date: Wed, 13 Nov 2024 19:32:18 +0000
-Message-ID: <345941.c2474554181@nixpkgs.nixlore.dev>
-In-Reply-To: <345941@nixpkgs.nixlore.dev>
-References: <345941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensc: 0.25.1 -> 0.26.0
+Date: Wed, 13 Nov 2024 21:24:52 +0000
+Message-ID: <345666.r2434469189@nixpkgs.nixlore.dev>
+In-Reply-To: <345666@nixpkgs.nixlore.dev>
+References: <345666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345941#issuecomment-2474554181
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345666#pullrequestreview-2434469189
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 345941`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 8 packages marked as broken and skipped:
-
-- python311Packages.tiledb
-- python311Packages.tiledb.dist
-- python311Packages.worldengine
-- python311Packages.worldengine.dist
-- python312Packages.tiledb
-- python312Packages.tiledb.dist
-- python312Packages.worldengine
-- python312Packages.worldengine.dist
-
-  :x: 6 packages failed to build:
-
-- apacheHttpdPackages.mod_tile
-- python311Packages.python-mapnik
-- python311Packages.python-mapnik.dist
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- t-rex
-
-  :white_check_mark: 136 packages built:
-
-- cloudcompare
-- entwine
-- gdal (python312Packages.gdal)
-- gmt
-- gplates
-- grass
-- hydra
-- libpqxx
-- libpqxx.dev
-- mapcache
-- mapnik
-- mapproxy
-- mapproxy.dist
-- mapserver
-- merkaartor
-- mysql-workbench
-- octavePackages.mapping
-- openorienteering-mapper
-- paraview
-- pdal
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.cartopy
-- python311Packages.cartopy.dist
-- python311Packages.django-bootstrap4
-- python311Packages.django-bootstrap4.dist
-- python311Packages.django-bootstrap5
-- python311Packages.django-bootstrap5.dist
-- python311Packages.drf-extra-fields
-- python311Packages.drf-extra-fields.dist
-- python311Packages.fiona
-- python311Packages.fiona.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.gdal
-- python311Packages.geodatasets
-- python311Packages.geodatasets.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.geoparquet
-- python311Packages.geoparquet.dist
-- python311Packages.inequality
-- python311Packages.inequality.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python311Packages.momepy
-- python311Packages.momepy.dist
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.netbox-documents
-- python311Packages.netbox-documents.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.pygmt
-- python311Packages.pygmt.dist
-- python311Packages.pyogrio
-- python311Packages.pyogrio.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.cartopy
-- python312Packages.cartopy.dist
-- python312Packages.django-bootstrap4
-- python312Packages.django-bootstrap4.dist
-- python312Packages.django-bootstrap5
-- python312Packages.django-bootstrap5.dist
-- python312Packages.drf-extra-fields
-- python312Packages.drf-extra-fields.dist
-- python312Packages.fiona
-- python312Packages.fiona.dist
-- python312Packages.folium
-- python312Packages.folium.dist
-- python312Packages.geodatasets
-- python312Packages.geodatasets.dist
-- python312Packages.geopandas
-- python312Packages.geopandas.dist
-- python312Packages.geoparquet
-- python312Packages.geoparquet.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
-- python312Packages.pygmt
-- python312Packages.pygmt.dist
-- python312Packages.pyogrio
-- python312Packages.pyogrio.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
-- python312Packages.wktutils
-- python312Packages.wktutils.dist
-- pytrainer
-- pytrainer.dist
-- qgis
-- qgis-ltr
-- qmapshack
-- saga
-- sumo
-- survex
-- therion
-- tiledb
-- tunnelx
-- udig
-- vpv
+Darwin build fails
+```
+checking for winscard.h... no
+configure: error: winscard.h is required for pcsc
+```

@@ -1,15 +1,15 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: extra features
-Date: Thu, 14 Nov 2024 15:19:47 +0000
-Message-ID: <355813.c2476684703@nixpkgs.nixlore.dev>
-In-Reply-To: <355813@nixpkgs.nixlore.dev>
-References: <355813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
+Date: Thu, 14 Nov 2024 15:20:07 +0000
+Message-ID: <355669.r2436379968@nixpkgs.nixlore.dev>
+In-Reply-To: <355669@nixpkgs.nixlore.dev>
+References: <355669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355813#issuecomment-2476684703
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#pullrequestreview-2436379968
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking good on a first look. Will test this tomorrow
+Changes requested.

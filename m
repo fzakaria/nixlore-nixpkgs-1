@@ -1,45 +1,225 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/juicefs: init
-Date: Thu, 14 Nov 2024 10:49:10 +0000
-Message-ID: <355879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/juicefs: init
+Date: Thu, 14 Nov 2024 10:49:11 +0000
+Message-ID: <355879.patch.bdeaa25c1744@nixpkgs.nixlore.dev>
+In-Reply-To: <355879@nixpkgs.nixlore.dev>
+References: <355879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355879/commits/bdeaa25c1744b15dafb02fa96b9f64d9297f5f3f
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/network-filesystems/juicefs.nix  | 200 ++++++++++++++++++
+ 1 file changed, 200 insertions(+)
+ create mode 100644 nixos/modules/services/network-filesystems/juicefs.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355879
-base-commit: 1d95cb5fa7a38717172e090d54338ca8daef8a86
+diff --git a/nixos/modules/services/network-filesystems/juicefs.nix b/nixos/modules/services/network-filesystems/juicefs.nix
+new file mode 100644
+index 000000000000..0b668470e340
+--- /dev/null
++++ b/nixos/modules/services/network-filesystems/juicefs.nix
+@@ -0,0 +1,200 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.juicefs;
++
++  volumeOptions = lib.types.submodule {
++    options = {
++      # Basic options
++      name = lib.mkOption {
++        type = lib.types.str;
++        description = "Name of the JuiceFS volume";
++      };
++
++      mountPoint = lib.mkOption {
++        type = lib.types.str;
++        description = "Mount point for the volume";
++      };
++
++      metaUrl = lib.mkOption {
++        type = lib.types.str;
++        description = "Redis URL for metadata (e.g., redis://localhost:6379/1)";
++      };
++
++      # Storage options
++      storage = lib.mkOption {
++        type = lib.types.str;
++        default = "file";
++        description = "Storage type (e.g., s3, gs, oss, cos)";
++      };
++
++      bucket = lib.mkOption {
++        type = lib.types.str;
++        default = "/var/jfs";
++        description = "Bucket URL for object storage";
++      };
++
++      accessKey = lib.mkOption {
++        type = lib.types.str;
++        default = "";
++        description = "Access key for object storage";
++      };
++
++      secretKey = lib.mkOption {
++        type = lib.types.str;
++        default = "";
++        description = "Secret key for object storage";
++      };
++
++      storageOptions = lib.mkOption {
++        type = lib.types.attrsOf lib.types.str;
++        default = { };
++        example = {
++          endpoint = "minio.example.com:9000";
++        };
++        description = "Additional storage options (like endpoint for S3)";
++      };
++
++      # Cache options
++      cacheDir = lib.mkOption {
++        type = lib.types.str;
++        default = "/var/cache/juicefs";
++        description = "Directory for local cache";
++      };
++
++      cacheSize = lib.mkOption {
++        type = lib.types.str;
++        default = "100G";
++        description = "Size of local cache";
++      };
++
++      compress = lib.mkOption {
++        type = lib.types.enum [
++          "none"
++          "lz4"
++          "zstd"
++        ];
++        default = "none";
++        description = "Compression algorithm";
++      };
++
++      writeback = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Enable write back cache for better performance";
++      };
++
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        description = "Additional arguments for mount command";
++        example = [
++          "--no-verify-ssl"
++          "--cache-partial-only"
++        ];
++      };
++    };
++  };
++
++in
++{
++  options.services.juicefs = {
++    enable = lib.mkEnableOption "JuiceFS Service";
++
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = pkgs.juicefs;
++      description = "JuiceFS package to use";
++    };
++
++    volumes = lib.mkOption {
++      type = lib.types.attrsOf volumeOptions;
++      default = { };
++      description = "Set of JuiceFS volumes to mount";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    # Create cache directories
++    systemd.tmpfiles.rules = lib.concatLists (
++      lib.mapAttrsToList (name: volume: [
++        "d ${volume.cacheDir} 0755 root root -"
++      ]) cfg.volumes
++    );
++
++    systemd.services = lib.mapAttrs' (
++      name: volume:
++      lib.nameValuePair "juicefs-${name}" {
++        description = "JuiceFS volume ${name}";
++
++        wantedBy = [ "multi-user.target" ];
++        wants = [ "network-online.target" ];
++        requires = [ "network-online.target" ];
++        after = [ "network-online.target" ];
++
++        serviceConfig = {
++          Type = "forking";
++
++          # Environment variables for credentials and settings
++          Environment =
++            [
++              "JFS_NO_UPDATE_FSTAB=1"
++              "AWS_ENDPOINT=${volume.storageOptions.endpoint or ""}"
++            ]
++            ++ lib.optional (volume.accessKey != "") "ACCESS_KEY=${volume.accessKey}"
++            ++ lib.optional (volume.secretKey != "") "SECRET_KEY=${volume.secretKey}";
++
++          # Initialize the volume if needed
++          ExecStartPre = pkgs.writeShellScript "juicefs-init-${name}" ''
++            set -e
++            export PATH="${pkgs.coreutils}/bin:$PATH"
++
++            # Check if volume needs formatting
++            if ! ${cfg.package}/bin/juicefs status ${volume.metaUrl} >/dev/null 2>&1; then
++              echo "Formatting JuiceFS volume ${volume.name}..."
++              ${cfg.package}/bin/juicefs format \
++                ${volume.metaUrl} \
++                ${volume.name} \
++                --storage ${volume.storage} \
++                --bucket ${volume.bucket} \
++                --compress ${volume.compress}
++            else
++              echo "JuiceFS volume ${volume.name} already formatted."
++            fi
++
++            # Create required directories
++            mkdir -p ${volume.mountPoint}
++            mkdir -p ${volume.cacheDir}
++          '';
++
++          # Mount the volume
++          ExecStart = pkgs.writeShellScript "juicefs-mount-${name}" ''
++            set -e
++            ${cfg.package}/bin/juicefs mount \
++              ${volume.metaUrl} \
++              ${volume.mountPoint} \
++              --background \
++              ${lib.optionalString volume.writeback "--writeback"} \
++              --cache-dir ${volume.cacheDir} \
++              --cache-size ${volume.cacheSize} \
++              ${lib.concatStringsSep " " volume.extraArgs}
++          '';
++
++          # Unmount command
++          ExecStop = "${cfg.package}/bin/juicefs umount ${volume.mountPoint}";
++
++          # Restart settings
++          Restart = "on-failure";
++          RestartSec = "5s";
++        };
++      }
++    ) cfg.volumes;
++  };
++}

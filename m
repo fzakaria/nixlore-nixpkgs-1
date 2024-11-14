@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rime-japanese
-Date: Tue, 05 Nov 2024 11:27:35 +0000
-Message-ID: <295527.closed.1730806055@nixpkgs.nixlore.dev>
-In-Reply-To: <295527@nixpkgs.nixlore.dev>
-References: <295527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realcugan-ncnn-vulkan: init at 20220728
+Date: Thu, 14 Nov 2024 18:01:17 +0000
+Message-ID: <295212.rc1842672364@nixpkgs.nixlore.dev>
+In-Reply-To: <295212.patch.fd821d104c3d@nixpkgs.nixlore.dev>
+References: <295212@nixpkgs.nixlore.dev> <295212.patch.fd821d104c3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295527
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295212#discussion_r1842672364
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/re/realcugan-ncnn-vulkan/package.nix b/pkgs/by-name/re/realcugan-ncnn-vulkan/package.nix
+> @@ -0,0 +1,67 @@
+> +{ lib
+> +, stdenv
+
+Please format with the new formatter.

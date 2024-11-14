@@ -1,21 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: refactor k3s multi node test
-Date: Thu, 14 Nov 2024 18:57:38 +0000
-Message-ID: <355230.r2436965029@nixpkgs.nixlore.dev>
-In-Reply-To: <355230@nixpkgs.nixlore.dev>
-References: <355230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.llvm: Drop dependency on target through libbfd
+Date: Thu, 14 Nov 2024 19:31:14 +0000
+Message-ID: <355532.rc1842786705@nixpkgs.nixlore.dev>
+In-Reply-To: <355532.rc1842597360@nixpkgs.nixlore.dev>
+References: <355532@nixpkgs.nixlore.dev> <355532.rc1842597360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355230#pullrequestreview-2436965029
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355532#discussion_r1842786705
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -375,8 +375,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # than through a build of BFD to break the dependency of clang on the target
+> +    # triple. The result of this is that a single clang build can be used for
+> +    # multiple targets. (Tar will exit with an error if there are no matches).
+> +    "-DLLVM_BINUTILS_INCDIR=${runCommand "libbfd-plugin-api" {} ''
+> +      mkdir -p $out
+> +      tar --directory=$out --extract --file=${libbfd.src} --strip-components=1 \
+> +        --wildcards '*'/include/plugin-api.h
+> +    ''}/include"
 
-@rorosen Sorry about the extra work. I have separated the package fix from the refactor at #355964
-
-#355964 can be reviewed/merged right now.
-
-The refactor here needs more investigation because something weird is going on. And I don't know why yet. My aarch64 building setup (where error shows) is awful, it's RPi4 and it's so slow. I'm out of time to finish testing this for the moment.
+Done.

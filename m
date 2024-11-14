@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
-Date: Thu, 14 Nov 2024 04:10:58 +0000
-Message-ID: <355231.rc1841534187@nixpkgs.nixlore.dev>
-In-Reply-To: <355231.patch.95c217af2622@nixpkgs.nixlore.dev>
-References: <355231@nixpkgs.nixlore.dev> <355231.patch.95c217af2622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] choose-gui: fix build
+Date: Thu, 14 Nov 2024 04:15:11 +0000
+Message-ID: <355550.c2475378701@nixpkgs.nixlore.dev>
+In-Reply-To: <355550@nixpkgs.nixlore.dev>
+References: <355550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#discussion_r1841534187
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355550#issuecomment-2475378701
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -768,9 +768,12 @@ mapAliases {
-> [...]
-> -  minetestclient_5 = minetestclient; # Added 2023-12-11
-> -  minetestserver_5 = minetestserver; # Added 2023-12-11
-> +  minetest = luanti; # Added 2024-11-11
-> +  minetestclient = luanticlient; # Added 2024-11-11
-> +  minetestserver = luantiserver; # Added 2024-11-11
-> +  minetest-touch = luanticlient; # Added 2024-08-12
-> +  minetestclient_5 = luanticlient; # Added 2023-12-11
-> +  minetestserver_5 = luantiserver; # Added 2023-12-11
-
-I think these should be replaced with throws. Take a look at `mod_dnssd` which is a few lines down for an example.
+Doesn’t build for me on `x86_64-darwin`. WIll try to take a look tomorrow, but maybe try adding `buildInputs = [ apple-sdk_11 ];`, as it seems we may need a newer SDK after all :)

@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uglify-js: 3.18.0 -> 3.19.3
-Date: Thu, 14 Nov 2024 00:47:20 +0000
-Message-ID: <339380.merged.1731545240@nixpkgs.nixlore.dev>
-In-Reply-To: <339380@nixpkgs.nixlore.dev>
-References: <339380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cato-client: init at 5.2.1.1, nixos/cato-client: init
+Date: Thu, 14 Nov 2024 16:41:05 +0000
+Message-ID: <339533.rc1842564762@nixpkgs.nixlore.dev>
+In-Reply-To: <339533.patch.b30f23ae5488@nixpkgs.nixlore.dev>
+References: <339533@nixpkgs.nixlore.dev> <339533.patch.b30f23ae5488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339380
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1842564762
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be3bfd191d0081db7283864b6bf88d4f19f5d5cc.
+> diff --git a/nixos/modules/services/networking/cato-client.nix b/nixos/modules/services/networking/cato-client.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      enable = true;
+> +      description = "Cato Networks Linux client - connects tunnel to Cato cloud";
+> +      after = [ "network.target" ];
+> +
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        #User = "cato-client";
+> +        User = "root";
+
+Since the service runs as root, it would be good to add some hardening options to the service. You can look around in other modules for inspiration.

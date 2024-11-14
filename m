@@ -1,84 +1,54 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python312Packages.amulet-core: init at 1.9.27
-Date: Thu, 14 Nov 2024 23:58:05 +0000
-Message-ID: <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] amulet-map-editor: init at 0.10.37
+Date: Thu, 14 Nov 2024 23:58:06 +0000
+Message-ID: <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
 In-Reply-To: <356035@nixpkgs.nixlore.dev>
 References: <356035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035/commits/51915e62c3c6316bd5e0858de6cb07d233df2059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035/commits/be117c4c51c285ba92ae337834144c746df2f283
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amulet-core/default.nix    | 105 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 107 insertions(+)
- create mode 100644 pkgs/development/python-modules/amulet-core/default.nix
+ pkgs/by-name/am/amulet-map-editor/package.nix | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/am/amulet-map-editor/package.nix
 
-diff --git a/pkgs/development/python-modules/amulet-core/default.nix b/pkgs/development/python-modules/amulet-core/default.nix
+diff --git a/pkgs/by-name/am/amulet-map-editor/package.nix b/pkgs/by-name/am/amulet-map-editor/package.nix
 new file mode 100644
-index 000000000000..5f86bc1a1a0f
+index 000000000000..34b7756784bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/amulet-core/default.nix
-@@ -0,0 +1,105 @@
++++ b/pkgs/by-name/am/amulet-map-editor/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
-+  pythonOlder,
-+
-+  # build-system
-+  setuptools,
-+  wheel,
-+  cython,
-+  versioneer,
-+  numpy,
-+
-+  # dependencies
-+  amulet-nbt,
-+  pymctranslate,
-+  portalocker,
-+  amulet-leveldb,
-+  platformdirs,
-+  lz4,
-+  black,
-+  pre-commit,
-+  sphinx,
-+  sphinx-autodoc-typehints,
-+  sphinx-rtd-theme,
-+
-+  pytestCheckHook,
 +  nix-update-script,
++  wrapGAppsHook3,
++  gtk3,
 +}:
 +let
-+  version = "1.9.27";
++  version = "0.10.39";
 +in
-+buildPythonPackage {
-+  pname = "amulet-core";
++python3.pkgs.buildPythonApplication {
++  pname = "amulet-map-editor";
 +  inherit version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Amulet-Team";
-+    repo = "Amulet-Core";
++    repo = "Amulet-Map-Editor";
 +    tag = version;
-+    hash = "sha256-cwk70qg97BIFPTpBnGG5WQElzvS5CYP5HIEIYd0w96I=";
++    hash = "sha256-6HwASoAi4amPTzAFnUTxn2PCzBRKi0wFXcTN1l10O8U=";
 +  };
 +
-+  disabled = pythonOlder "3.9";
++  nativeBuildInputs = [ wrapGAppsHook3 ];
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'versioneer-518' 'versioneer'
-+
-+    substituteInPlace setup.py \
-+      --replace-fail "versioneer.get_version()" "'${version}'"
-+  '';
-+
-+  build-system = [
++  build-system = with python3.pkgs; [
 +    setuptools
 +    wheel
 +    cython
@@ -86,17 +56,22 @@ index 000000000000..5f86bc1a1a0f
 +    numpy
 +  ];
 +
-+  dependencies = [
++  buildInputs = [ gtk3 ];
++
++  dependencies = with python3.pkgs; [
++    pillow
++    wxpython
 +    numpy
++    pyopengl
++    packaging
++    amulet-core
 +    amulet-nbt
 +    pymctranslate
-+    portalocker
-+    amulet-leveldb
++    minecraft-resource-pack
 +    platformdirs
-+    lz4
 +  ];
 +
-+  optional-dependencies = {
++  optional-dependencies = with python3.pkgs; {
 +    dev = [
 +      black
 +      pre-commit
@@ -110,35 +85,23 @@ index 000000000000..5f86bc1a1a0f
 +
 +  pythonRelaxDeps = [ "platformdirs" ];
 +
-+  pythonImportsCheck = [ "amulet" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  preCheck = ''
-+    # Required for tests that want to write to the home directory
++  preBuild = ''
 +    export HOME=$(mktemp -d)
 +  '';
++
++  pythonImportsCheck = [ "amulet_map_editor" ];
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
++
++  dontWrapGApps = true;
++  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python library for reading and writing the Minecraft save formats";
-+    homepage = "https://github.com/Amulet-Team/Amulet-Core";
-+    changelog = "https://github.com/Amulet-Team/Amulet-Core/releases/tag/${version}";
++    description = "Minecraft world editor and converter that supports all versions since Java 1.12 and Bedrock 1.7";
++    homepage = "https://github.com/Amulet-Team/Amulet-Map-Editor";
++    changelog = "https://github.com/Amulet-Team/Amulet-Map-Editor/releases/tag/${version}";
 +    license = with lib.licenses; [ amulet ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 04e346d1534b..7a72aaae46b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -586,6 +586,8 @@ self: super: with self; {
- 
-   amqtt = callPackage ../development/python-modules/amqtt { };
- 
-+  amulet-core = callPackage ../development/python-modules/amulet-core { };
-+
-   amulet-leveldb = callPackage ../development/python-modules/amulet-leveldb { };
- 
-   amulet-nbt = callPackage ../development/python-modules/amulet-nbt { };

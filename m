@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "b2ag" <b2ag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensc: 0.25.1 -> 0.26.0
-Date: Thu, 14 Nov 2024 13:34:24 +0000
-Message-ID: <345666.c2476372023@nixpkgs.nixlore.dev>
-In-Reply-To: <345666@nixpkgs.nixlore.dev>
-References: <345666@nixpkgs.nixlore.dev>
+Subject: Re: Make nixos-firewall-tool dependency configurable
+Date: Thu, 14 Nov 2024 16:07:24 +0000
+Message-ID: <345861.c2476811378@nixpkgs.nixlore.dev>
+In-Reply-To: <345861@nixpkgs.nixlore.dev>
+References: <345861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345666#issuecomment-2476372023
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345861#issuecomment-2476811378
+X-GitHub-Login: b2ag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+I went with the QEMU "my system looks like it speaks ARM even if x86" route. So the whole build process runs through QEMU I guess.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-345666-to-release-24.05 origin/release-24.05
-cd .worktree/backport-345666-to-release-24.05
-git switch --create backport-345666-to-release-24.05
-git cherry-pick -x e6e7bee101691e6bd930e821a5284ca9de3e8f3b 2c2e671e7b1a80a38b69477ea0d984250fe0a215
-```
+https://nixos.wiki/wiki/NixOS_on_ARM#Compiling_through_binfmt_QEMU

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.oras: 0.2.2 -> 0.2.25
-Date: Thu, 14 Nov 2024 13:42:42 +0000
-Message-ID: <355848.merged.1731591762@nixpkgs.nixlore.dev>
-In-Reply-To: <355848@nixpkgs.nixlore.dev>
-References: <355848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.lantern: update license
+Date: Thu, 14 Nov 2024 13:43:32 +0000
+Message-ID: <355841.r2436123525@nixpkgs.nixlore.dev>
+In-Reply-To: <355841@nixpkgs.nixlore.dev>
+References: <355841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355841#pullrequestreview-2436123525
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c610be726fe69da601fc893b4b99845e77855279.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

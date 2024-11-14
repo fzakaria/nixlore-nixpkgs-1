@@ -1,15 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] b2sdk: 2.5.1 -> 2.6.0
-Date: Thu, 14 Nov 2024 19:10:54 +0000
-Message-ID: <355141.merged.1731611454@nixpkgs.nixlore.dev>
-In-Reply-To: <355141@nixpkgs.nixlore.dev>
-References: <355141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph: 4.99.2 -> 4.99.16
+Date: Thu, 14 Nov 2024 21:19:59 +0000
+Message-ID: <355158.c2477430611@nixpkgs.nixlore.dev>
+In-Reply-To: <355158@nixpkgs.nixlore.dev>
+References: <355158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355141
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355158#issuecomment-2477430611
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fef260929414ca9c0f611a4f6a03e947da2594df.
+Result of `nixpkgs-review pr 355158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- geph.cli
+- geph.gui

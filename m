@@ -1,15 +1,15 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "LucasMartinsVieira" <LucasMartinsVieira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appium: init at 2.4.1
-Date: Wed, 13 Nov 2024 13:13:03 +0000
-Message-ID: <286471.c2473586164@nixpkgs.nixlore.dev>
-In-Reply-To: <286471@nixpkgs.nixlore.dev>
-References: <286471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangayomi: init at 0.3.55
+Date: Thu, 14 Nov 2024 20:06:30 +0000
+Message-ID: <286512.c2477309935@nixpkgs.nixlore.dev>
+In-Reply-To: <286512@nixpkgs.nixlore.dev>
+References: <286512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286471#issuecomment-2473586164
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286512#issuecomment-2477309935
+X-GitHub-Login: LucasMartinsVieira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NyCodeGHG can you explain what you did in the lockfile, to create the patch?
+When building the derivation and running the program either as `./result/bin/mangayomi` or `./result/app/mangayomi/mangayomi`, the application launches to a black screen and remains that way.

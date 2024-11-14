@@ -1,26 +1,19 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gradle=5F8_8.10.x_=E2=86=92_8.11?=
-Date: Thu, 14 Nov 2024 17:55:59 +0000
-Message-ID: <355951@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages_latest.nodejs
+Date: Thu, 14 Nov 2024 17:57:12 +0000
+Message-ID: <355919.c2477070455@nixpkgs.nixlore.dev>
+In-Reply-To: <355919@nixpkgs.nixlore.dev>
+References: <355919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355951
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2477070455
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+As it says on the output:
 
-- Package name: gradle_8
-- Latest released version: 8.11
-- Current version on the unstable channel: 8.10.2
-- Current version on the stable/release channel: 8.7
+> For full logs, run 'nix log /nix/store/ahgdyngidcphsmb7zn5b1lny589pyjdc-nodejs-23.2.0.drv'.
 
-
-@lorenzleutgeb @liff @britter 
-
-According to https://docs.gradle.org/8.11/userguide/compatibility.html#kotlin, building Kotlin apps with JDK 23 requires Gradle 8.11 (and Kotlin 2.0.20)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/355951
+From there, you can search for `not ok` (or for the test name, but I find `not ok` easier to remember).

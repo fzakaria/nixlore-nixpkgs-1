@@ -1,12 +1,12 @@
 From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Thu, 14 Nov 2024 20:19:08 +0000
-Message-ID: <355484.rc1842839706@nixpkgs.nixlore.dev>
-In-Reply-To: <355484.rc1842550002@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev> <355484.rc1842550002@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 20:20:37 +0000
+Message-ID: <355484.rc1842841956@nixpkgs.nixlore.dev>
+In-Reply-To: <355484.rc1842550658@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev> <355484.rc1842550658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842839706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842841956
 X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  installShellFiles,
-> +  git,
-> +  jq,
-> +}:
+> +    }
 > +
-> +stdenv.mkDerivation rec {
+> +    installShellCompletion --zsh completions/_wt_completion
+> +    installShellCompletion --bash completions/wt_completion
+> +    installShellCompletion --fish completions/wt.fish
+> +  '';
+> +
+> +  meta = with lib; {
 
-I'll look into this. I've basically modified the `thefuck` package to get this as I am not 100% familiar with all the options.
+What should I use instead then? I haven't found much documentation about this.

@@ -1,240 +1,75 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] froide: init at 0-unstable-2024-11-22
+Subject: [PATCH 1/1] python3Packages.sapi-python-client: fix build
 Date: Thu, 14 Nov 2024 06:58:18 +0000
-Message-ID: <355835.patch.b59765289c39@nixpkgs.nixlore.dev>
-In-Reply-To: <355835@nixpkgs.nixlore.dev>
-References: <355835@nixpkgs.nixlore.dev>
+Message-ID: <355836.patch.f73153d6218c@nixpkgs.nixlore.dev>
+In-Reply-To: <355836@nixpkgs.nixlore.dev>
+References: <355836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355835/commits/b59765289c3993b0a7029cd7407c94c139488220
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355836/commits/f73153d6218cac7deef8c4ab98426062dd699f97
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fr/froide/django_42_storages.patch        |  19 ++
- pkgs/by-name/fr/froide/package.nix            | 174 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 195 insertions(+)
- create mode 100644 pkgs/by-name/fr/froide/django_42_storages.patch
- create mode 100644 pkgs/by-name/fr/froide/package.nix
+ .../python-modules/kbcstorage/default.nix     | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/fr/froide/django_42_storages.patch b/pkgs/by-name/fr/froide/django_42_storages.patch
-new file mode 100644
-index 000000000000..28f7f25793fb
---- /dev/null
-+++ b/pkgs/by-name/fr/froide/django_42_storages.patch
-@@ -0,0 +1,19 @@
-+diff --git a/froide/settings.py b/froide/settings.py
-+index 428349cb..1e1bd7a8 100644
-+--- a/froide/settings.py
-++++ b/froide/settings.py
-+@@ -867,9 +867,11 @@ class Production(Base):
-+ 
-+     ALLOWED_HOSTS = values.TupleValue(("example.com",))
-+     CELERY_TASK_ALWAYS_EAGER = values.BooleanValue(False)
-+-    STATICFILES_STORAGE = (
-+-        "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
-+-    )
-++    STORAGES = {
-++        'staticfiles': {
-++            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
-++        },
-++    }
-+ 
-+ 
-+ class SSLSite(object):
-diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
-new file mode 100644
-index 000000000000..e33a08bfb9da
---- /dev/null
-+++ b/pkgs/by-name/fr/froide/package.nix
-@@ -0,0 +1,174 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  gdal,
-+  geos,
-+  pnpm,
-+  nodejs,
-+  postgresql,
-+  postgresqlTestHook,
-+  playwright-driver,
-+}:
-+let
-+
-+  python = python3Packages.python.override {
-+    packageOverrides = self: super: { django = super.django.override { withGdal = true; }; };
-+  };
-+
-+in
-+python.pkgs.buildPythonApplication rec {
-+  pname = "froide";
-+  version = "0-unstable-2024-11-22";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "okfde";
-+    repo = "froide";
-+    rev = "a90f5c4d40b46a161111eefdc84e5214e85715b0";
-+    hash = "sha256-Q+iNI3yqxqAtDONHY+SaZeMyjY6hqTxwy7YmiiY94+0=";
-+  };
-+
-+  patches = [ ./django_42_storages.patch ];
-+
+diff --git a/pkgs/development/python-modules/kbcstorage/default.nix b/pkgs/development/python-modules/kbcstorage/default.nix
+index eea875bc398c..c7adc7438123 100644
+--- a/pkgs/development/python-modules/kbcstorage/default.nix
++++ b/pkgs/development/python-modules/kbcstorage/default.nix
+@@ -12,6 +12,8 @@
+   setuptools-git-versioning,
+   setuptools-scm,
+   urllib3,
++  google-auth,
++  google-cloud-storage,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -33,19 +35,26 @@ buildPythonPackage rec {
+       --replace-fail "urllib3<2.0.0" "urllib3"
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-git-versioning
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
 +  pythonRelaxDeps = [
-+    "pikepdf"
-+    "channels"
++    "google-cloud-storage"
++    "google-auth"
 +  ];
 +
-+  build-system = [ python.pkgs.setuptools ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    nodejs
-+    pnpm.configHook
-+  ];
-+
-+  dependencies = with python.pkgs; [
-+    bleach
-+    celery
-+    celery-singleton
-+    channels
-+    coreapi
-+    dj-database-url
-+    django
-+    django-celery-beat
-+    django-celery-email
-+    django-configurations
-+    django-contrib-comments
-+    django-crossdomainmedia
-+    django-elasticsearch-dsl
-+    django-filingcabinet
-+    django-filter
-+    # Project discontinued upstream
-+    # https://github.com/okfde/froide/issues/893
-+    django-fsm
-+    django-json-widget
-+    django-leaflet
-+    django-mfa3
-+    django-oauth-toolkit
-+    django-parler
-+    django-storages
-+    django-taggit
-+    django-treebeard
-+    djangorestframework
-+    djangorestframework-csv
-+    djangorestframework-jsonp
-+    drf-spectacular
-+    drf-spectacular-sidecar
-+    easy-thumbnails
-+    elasticsearch
-+    elasticsearch-dsl
-+    geoip2
-+    icalendar
-+    markdown
-+    phonenumbers
-+    pillow
-+    pikepdf
-+    psycopg
-+    pygtail
-+    pyisemail
-+    pypdf
-+    python-magic
-+    python-mimeparse
-+    python-slugify
-+    requests
-+    wand
-+    weasyprint
-+    websockets
-+  ];
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit pname version src;
-+    hash = "sha256-DMoaXNm5S64XBERHFnFM6IKBkzXRGDEYWSTruccK9Hc=";
-+  };
-+
-+  postBuild = ''
-+    pnpm run build
-+  '';
-+
-+  postInstall = ''
-+    cp -r build manage.py $out/${python.sitePackages}/froide/
-+    makeWrapper $out/${python.sitePackages}/froide/manage.py $out/bin/froide \
-+      --prefix PYTHONPATH : "$PYTHONPATH" \
-+      --set GDAL_LIBRARY_PATH "${gdal}/lib/libgdal.so" \
-+      --set GEOS_LIBRARY_PATH "${geos}/lib/libgeos_c.so"
-+  '';
-+
-+  nativeCheckInputs = with python.pkgs; [
-+    (postgresql.withPackages (p: [ p.postgis ]))
-+    postgresqlTestHook
-+    pytest-django
-+    pytest-playwright
-+    pytestCheckHook
-+  ];
-+
-+  checkInputs = with python.pkgs; [
-+    beautifulsoup4
-+    pytest-factoryboy
-+    time-machine
-+  ];
-+
-+  disabledTests = [
-+    # Requires network connection: elastic_transport.ConnectionError
-+    "test_search_similar"
-+    "test_search"
-+    "test_list_requests"
-+    "test_list_jurisdiction_requests"
-+    "test_tagged_requests"
-+    "test_publicbody_requests"
-+    "test_feed"
-+    "test_request_list_filter_pagination"
-+    "test_request_list_path_filter"
-+    "test_web_page"
-+    "test_autocomplete"
-+    "test_list_no_identical"
-+    "test_set_status"
-+    "test_make_not_logged_in_request"
-+    "test_make_logged_in_request"
-+    # TypeError: Pygtail.with_offsets() got an unexpected keyword argument
-+    "test_email_signal"
-+    "test_pygtail_log_append"
-+    "test_bouncing_email"
-+    "test_multiple_partial"
-+    "test_logfile_rotation"
-+  ];
-+
-+  preCheck = ''
-+    export PGUSER="froide"
-+    export postgresqlEnableTCP=1
-+    export postgresqlTestUserOptions="LOGIN SUPERUSER"
-+    export GDAL_LIBRARY_PATH="${gdal}/lib/libgdal.so"
-+    export GEOS_LIBRARY_PATH="${geos}/lib/libgeos_c.so"
-+    export PLAYWRIGHT_BROWSERS_PATH="${playwright-driver.browsers}"
-+  '';
-+
++  dependencies = [
+     azure-storage-blob
+     boto3
+     python-dotenv
+     requests
+     responses
+     urllib3
++    google-auth
++    google-cloud-storage
+   ];
+ 
+   # Requires API token and an active Keboola bucket
+@@ -59,11 +68,11 @@ buildPythonPackage rec {
+     "kbcstorage.tables"
+   ];
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "Freedom of Information Portal";
-+    homepage = "https://github.com/okfde/froide";
+     description = "Keboola Connection Storage API client";
+     homepage = "https://github.com/keboola/sapi-python-client";
+     changelog = "https://github.com/keboola/sapi-python-client/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mrmebelman ];
 +    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.onny ];
-+    mainProgram = "froide";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c4cd60b6fad7..e2def4862c7e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4888,6 +4888,8 @@ self: super: with self; {
- 
-   fritzconnection = callPackage ../development/python-modules/fritzconnection { };
- 
-+  froide = toPythonModule (pkgs.froide.override { python3Packages = self; });
-+
-   frozendict = callPackage ../development/python-modules/frozendict { };
- 
-   frozenlist = callPackage ../development/python-modules/frozenlist { };
++    maintainers = with lib.maintainers; [ mrmebelman ];
+   };
+ }

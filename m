@@ -1,47 +1,240 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sapi-python-client: fix build
-Date: Thu, 14 Nov 2024 06:58:17 +0000
-Message-ID: <355836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] froide: init at 0-unstable-2024-11-22
+Date: Thu, 14 Nov 2024 06:58:18 +0000
+Message-ID: <355835.patch.b59765289c39@nixpkgs.nixlore.dev>
+In-Reply-To: <355835@nixpkgs.nixlore.dev>
+References: <355835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355836
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355835/commits/b59765289c3993b0a7029cd7407c94c139488220
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fr/froide/django_42_storages.patch        |  19 ++
+ pkgs/by-name/fr/froide/package.nix            | 174 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 195 insertions(+)
+ create mode 100644 pkgs/by-name/fr/froide/django_42_storages.patch
+ create mode 100644 pkgs/by-name/fr/froide/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355836
-base-commit: c04b3814706c1f7e5c940737ca632520a5778fca
+diff --git a/pkgs/by-name/fr/froide/django_42_storages.patch b/pkgs/by-name/fr/froide/django_42_storages.patch
+new file mode 100644
+index 000000000000..28f7f25793fb
+--- /dev/null
++++ b/pkgs/by-name/fr/froide/django_42_storages.patch
+@@ -0,0 +1,19 @@
++diff --git a/froide/settings.py b/froide/settings.py
++index 428349cb..1e1bd7a8 100644
++--- a/froide/settings.py
+++++ b/froide/settings.py
++@@ -867,9 +867,11 @@ class Production(Base):
++ 
++     ALLOWED_HOSTS = values.TupleValue(("example.com",))
++     CELERY_TASK_ALWAYS_EAGER = values.BooleanValue(False)
++-    STATICFILES_STORAGE = (
++-        "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
++-    )
+++    STORAGES = {
+++        'staticfiles': {
+++            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+++        },
+++    }
++ 
++ 
++ class SSLSite(object):
+diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
+new file mode 100644
+index 000000000000..e33a08bfb9da
+--- /dev/null
++++ b/pkgs/by-name/fr/froide/package.nix
+@@ -0,0 +1,174 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  makeWrapper,
++  gdal,
++  geos,
++  pnpm,
++  nodejs,
++  postgresql,
++  postgresqlTestHook,
++  playwright-driver,
++}:
++let
++
++  python = python3Packages.python.override {
++    packageOverrides = self: super: { django = super.django.override { withGdal = true; }; };
++  };
++
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "froide";
++  version = "0-unstable-2024-11-22";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "okfde";
++    repo = "froide";
++    rev = "a90f5c4d40b46a161111eefdc84e5214e85715b0";
++    hash = "sha256-Q+iNI3yqxqAtDONHY+SaZeMyjY6hqTxwy7YmiiY94+0=";
++  };
++
++  patches = [ ./django_42_storages.patch ];
++
++  pythonRelaxDeps = [
++    "pikepdf"
++    "channels"
++  ];
++
++  build-system = [ python.pkgs.setuptools ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    nodejs
++    pnpm.configHook
++  ];
++
++  dependencies = with python.pkgs; [
++    bleach
++    celery
++    celery-singleton
++    channels
++    coreapi
++    dj-database-url
++    django
++    django-celery-beat
++    django-celery-email
++    django-configurations
++    django-contrib-comments
++    django-crossdomainmedia
++    django-elasticsearch-dsl
++    django-filingcabinet
++    django-filter
++    # Project discontinued upstream
++    # https://github.com/okfde/froide/issues/893
++    django-fsm
++    django-json-widget
++    django-leaflet
++    django-mfa3
++    django-oauth-toolkit
++    django-parler
++    django-storages
++    django-taggit
++    django-treebeard
++    djangorestframework
++    djangorestframework-csv
++    djangorestframework-jsonp
++    drf-spectacular
++    drf-spectacular-sidecar
++    easy-thumbnails
++    elasticsearch
++    elasticsearch-dsl
++    geoip2
++    icalendar
++    markdown
++    phonenumbers
++    pillow
++    pikepdf
++    psycopg
++    pygtail
++    pyisemail
++    pypdf
++    python-magic
++    python-mimeparse
++    python-slugify
++    requests
++    wand
++    weasyprint
++    websockets
++  ];
++
++  pnpmDeps = pnpm.fetchDeps {
++    inherit pname version src;
++    hash = "sha256-DMoaXNm5S64XBERHFnFM6IKBkzXRGDEYWSTruccK9Hc=";
++  };
++
++  postBuild = ''
++    pnpm run build
++  '';
++
++  postInstall = ''
++    cp -r build manage.py $out/${python.sitePackages}/froide/
++    makeWrapper $out/${python.sitePackages}/froide/manage.py $out/bin/froide \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      --set GDAL_LIBRARY_PATH "${gdal}/lib/libgdal.so" \
++      --set GEOS_LIBRARY_PATH "${geos}/lib/libgeos_c.so"
++  '';
++
++  nativeCheckInputs = with python.pkgs; [
++    (postgresql.withPackages (p: [ p.postgis ]))
++    postgresqlTestHook
++    pytest-django
++    pytest-playwright
++    pytestCheckHook
++  ];
++
++  checkInputs = with python.pkgs; [
++    beautifulsoup4
++    pytest-factoryboy
++    time-machine
++  ];
++
++  disabledTests = [
++    # Requires network connection: elastic_transport.ConnectionError
++    "test_search_similar"
++    "test_search"
++    "test_list_requests"
++    "test_list_jurisdiction_requests"
++    "test_tagged_requests"
++    "test_publicbody_requests"
++    "test_feed"
++    "test_request_list_filter_pagination"
++    "test_request_list_path_filter"
++    "test_web_page"
++    "test_autocomplete"
++    "test_list_no_identical"
++    "test_set_status"
++    "test_make_not_logged_in_request"
++    "test_make_logged_in_request"
++    # TypeError: Pygtail.with_offsets() got an unexpected keyword argument
++    "test_email_signal"
++    "test_pygtail_log_append"
++    "test_bouncing_email"
++    "test_multiple_partial"
++    "test_logfile_rotation"
++  ];
++
++  preCheck = ''
++    export PGUSER="froide"
++    export postgresqlEnableTCP=1
++    export postgresqlTestUserOptions="LOGIN SUPERUSER"
++    export GDAL_LIBRARY_PATH="${gdal}/lib/libgdal.so"
++    export GEOS_LIBRARY_PATH="${geos}/lib/libgeos_c.so"
++    export PLAYWRIGHT_BROWSERS_PATH="${playwright-driver.browsers}"
++  '';
++
++  meta = {
++    description = "Freedom of Information Portal";
++    homepage = "https://github.com/okfde/froide";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.onny ];
++    mainProgram = "froide";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4cd60b6fad7..e2def4862c7e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4888,6 +4888,8 @@ self: super: with self; {
+ 
+   fritzconnection = callPackage ../development/python-modules/fritzconnection { };
+ 
++  froide = toPythonModule (pkgs.froide.override { python3Packages = self; });
++
+   frozendict = callPackage ../development/python-modules/frozendict { };
+ 
+   frozenlist = callPackage ../development/python-modules/frozenlist { };

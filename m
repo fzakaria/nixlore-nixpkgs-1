@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cunicu: init at 0.5.53
-Date: Thu, 14 Nov 2024 07:27:16 +0000
-Message-ID: <354164.rc1841690759@nixpkgs.nixlore.dev>
-In-Reply-To: <354164.rc1841690337@nixpkgs.nixlore.dev>
-References: <354164@nixpkgs.nixlore.dev> <354164.rc1841690337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-11-07
+Date: Thu, 14 Nov 2024 07:33:40 +0000
+Message-ID: <354201.merged.1731569620@nixpkgs.nixlore.dev>
+In-Reply-To: <354201@nixpkgs.nixlore.dev>
+References: <354201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354164#discussion_r1841690759
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354201
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cunicu/package.nix b/pkgs/by-name/cu/cunicu/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +
-> +  preBuild = ''
-> +    go generate ./...
-> +  '';
-> +
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    $out/bin/cunicu docs --with-frontmatter
-> +    installManpage ./docs/usage/man/*.1
-
-Please test locally first
+Merged into master as 7f2d3d2febedabd8f5c9761373c99b9dcfa917e1.

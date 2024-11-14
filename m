@@ -1,20 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "PaulDance" <PaulDance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibm-plex: 6.4.0 -> 1.1.0, add @ryanccn as maintainer
-Date: Thu, 14 Nov 2024 13:47:00 +0000
-Message-ID: <355652.rc1842250170@nixpkgs.nixlore.dev>
-In-Reply-To: <355652.patch.18ad5961d2b8@nixpkgs.nixlore.dev>
-References: <355652@nixpkgs.nixlore.dev> <355652.patch.18ad5961d2b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.28.1 -> 0.30.0
+Date: Thu, 14 Nov 2024 13:47:24 +0000
+Message-ID: <355839.c2476400475@nixpkgs.nixlore.dev>
+In-Reply-To: <355839@nixpkgs.nixlore.dev>
+References: <355839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355652#discussion_r1842250170
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355839#issuecomment-2476400475
+X-GitHub-Login: PaulDance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ib/ibm-plex/hashes.nix b/pkgs/by-name/ib/ibm-plex/hashes.nix
-> @@ -0,0 +1,15 @@
-> +{
-> +  "serif" = "0v3qv83fil23nfvzh7aqpbrj2sa22j36zbk0w090djhawc0ila7k";
+> it might have just been slow
 
-Use SRI hashes
+That seems unlikely to me: the [logs](https://nixpkgs-update-logs.nix-community.org/ast-grep/) show it ran with a rather consistent pace, most of the time every 7~15 days, while the latest run was ~40 days ago with multiple updates since. Could it be that your manual update disabled it somehow for the package? Or some change in the bot itself?

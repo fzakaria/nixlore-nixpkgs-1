@@ -1,17 +1,28 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Command `librewolf` launch tor-browser instead when another `tor-browser --allow-remote` instance exist
-Date: Thu, 14 Nov 2024 01:54:10 +0000
-Message-ID: <354033.c2475196503@nixpkgs.nixlore.dev>
-In-Reply-To: <354033@nixpkgs.nixlore.dev>
-References: <354033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-udp-forwarder: init at 4.1.8
+Date: Thu, 14 Nov 2024 02:45:23 +0000
+Message-ID: <353918.rc1841487976@nixpkgs.nixlore.dev>
+In-Reply-To: <353918.patch.1c6e710aa32a@nixpkgs.nixlore.dev>
+References: <353918@nixpkgs.nixlore.dev> <353918.patch.1c6e710aa32a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354033#issuecomment-2475196503
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353918#discussion_r1841487976
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like an upstream issue. Was supposedly fixed in 13.0, but has a bug report in 14.0 as well.
-https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/42041
-https://gitlab.torproject.org/tpo/applications/tor-browser/-/issues/43242
+> diff --git a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  cargoHash = "sha256-7ugrIVT4SYrqPqF0CrLU+/Ep/p9H7/on3hkZ5JzY9AE=";
+> +
+> +  nativeBuildInputs = [ protobuf ];
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [
+> +    darwin.apple_sdk.frameworks.CoreFoundation
+> +    darwin.apple_sdk.frameworks.Security
+> +  ];
+
+```suggestion
+```

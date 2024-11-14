@@ -1,90 +1,57 @@
 From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] decasify: init at 0.8.0
-Date: Thu, 14 Nov 2024 12:13:46 +0000
-Message-ID: <355894.patch.3111f846e9d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] git-warp-time: remove unnecessary buildInput, normalize source name and hash key
+Date: Thu, 14 Nov 2024 12:13:47 +0000
+Message-ID: <355894.patch.d39e6db4924b@nixpkgs.nixlore.dev>
 In-Reply-To: <355894@nixpkgs.nixlore.dev>
 References: <355894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355894/commits/3111f846e9d170dd041275d806a814ee56999b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355894/commits/d39e6db4924b5d821b258df5d17546d6ace8c36c
 X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/decasify/package.nix | 65 ++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/de/decasify/package.nix
+ pkgs/by-name/gi/git-warp-time/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/de/decasify/package.nix b/pkgs/by-name/de/decasify/package.nix
-new file mode 100644
-index 000000000000..ce832d4d10d9
---- /dev/null
-+++ b/pkgs/by-name/de/decasify/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+
-+  # nativeBuildInputs
-+  zstd,
-+  pkg-config,
-+  jq,
-+  cargo,
-+  rustc,
-+  rustPlatform,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "decasify";
-+  version = "0.8.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/alerque/decasify/releases/download/v${finalAttrs.version}/decasify-${finalAttrs.version}.tar.zst";
-+    hash = "sha256-HTUAb/yL3H4B/n/Ecd/fDpnTYiqwco/E07sa6pFIIU4=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
+diff --git a/pkgs/by-name/gi/git-warp-time/package.nix b/pkgs/by-name/gi/git-warp-time/package.nix
+index 02b58f2cf703..332b462d9e8d 100644
+--- a/pkgs/by-name/gi/git-warp-time/package.nix
++++ b/pkgs/by-name/gi/git-warp-time/package.nix
+@@ -13,7 +13,6 @@
+ 
+   # buildInputs
+   libgit2,
+-  typos,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -22,14 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://github.com/alerque/git-warp-time/releases/download/v${finalAttrs.version}/git-warp-time-${finalAttrs.version}.tar.zst";
+-    sha256 = "sha256-Xh30nA77cJ7+UfKlIslnyD+93AtnQ+8P3sCFsG0DAUk=";
++    hash = "sha256-Xh30nA77cJ7+UfKlIslnyD+93AtnQ+8P3sCFsG0DAUk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit (finalAttrs) src;
 +    inherit (finalAttrs) pname version src;
-+    nativeBuildInputs = [ zstd ];
+     nativeBuildInputs = [ zstd ];
 +    # so the cargo fetcher won't try to run the `./configure` script
-+    dontConfigure = true;
-+    hash = "sha256-bD8MYufI87j//7dIAnCzmp4yoOaT81Zv1i7rjWpjPlc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    zstd
-+    pkg-config
-+    jq
-+    cargo
-+    rustc
-+    rustPlatform.cargoSetupHook
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+    "dev"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "Utility to change the case of prose strings following natural language style guides";
-+    longDescription = ''
-+      A CLI utility to cast strings to title-case (and other cases) according
-+      to locale specific style guides including Turkish support.
-+    '';
-+    homepage = "https://github.com/alerque/decasify";
-+    changelog = "https://github.com/alerque/decasify/raw/v${finalAttrs.version}/CHANGELOG.md";
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      alerque
-+    ];
-+    license = lib.licenses.lgpl3Only;
-+    mainProgram = "decasify";
-+  };
-+})
+     dontConfigure = true;
+-    hash = "sha256-ozy8Mfl5fTJL2Sr22tCSnK30SOKaC9cL+g4lX6ivi9Q=";
++    hash = "sha256-bmClqtH1xU2KOKVbCOrgN14jpLKiA2ZMzWwrOiufwnQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,7 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libgit2
+-    typos
+   ];
+ 
+   env = {

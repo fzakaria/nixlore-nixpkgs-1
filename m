@@ -1,15 +1,47 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-desktopeditors: 8.1.1 -> 8.2.0, cleanup
-Date: Thu, 14 Nov 2024 01:47:55 +0000
-Message-ID: <351906.merged.1731548875@nixpkgs.nixlore.dev>
-In-Reply-To: <351906@nixpkgs.nixlore.dev>
-References: <351906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcs: 5.27.0 -> 5.28.1
+Date: Thu, 14 Nov 2024 01:54:07 +0000
+Message-ID: <351952.c2475195765@nixpkgs.nixlore.dev>
+In-Reply-To: <351952@nixpkgs.nixlore.dev>
+References: <351952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351952#issuecomment-2475195765
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53e00fa0c4b63682c13491eabc58b77d75f6e050.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 351952`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gcs
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gcs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gcs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gcs

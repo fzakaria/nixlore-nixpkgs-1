@@ -1,27 +1,23 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Thu, 14 Nov 2024 12:34:31 +0000
-Message-ID: <347353.rc1842145023@nixpkgs.nixlore.dev>
-In-Reply-To: <347353.rc1841977495@nixpkgs.nixlore.dev>
-References: <347353@nixpkgs.nixlore.dev> <347353.rc1841977495@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 15:29:20 +0000
+Message-ID: <347353.rc1842424899@nixpkgs.nixlore.dev>
+In-Reply-To: <347353.rc1842129324@nixpkgs.nixlore.dev>
+References: <347353@nixpkgs.nixlore.dev> <347353.rc1842129324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r1842145023
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r1842424899
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +    pname = "linkwarden-source";
-> +    inherit version;
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "linkwarden";
-> +      repo = "linkwarden";
-> +      rev = "v${version}";
-> +      hash = "sha256-jAsv69dO9Mi4i2TuGM14rUU4+42UbrM96YXJunYMJWM=";
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -42,7 +42,7 @@
+>    by setting up custom EDID files and forcing kernel/framebuffer modes.
+>  
+>  - [`services.displayManager.ly`](#opt-services.displayManager.ly.enable) is a new module for configuring the display manager [ly](https://github.com/fairyglade/ly),
+> -  a TUI-based replacement for SDDM and LightDM meant for window manager users.
+> +  a TUI-based replacement for SDDM and LightDM meant for window manager users.rl-24
 
-The tag was moved from linkwarden/linkwarden@043589b3015803e195a87a2747540da95dc3f377 to linkwarden/linkwarden@91494b0188434982c5d9ebc201e73a17bdaed33b :unamused:
+done

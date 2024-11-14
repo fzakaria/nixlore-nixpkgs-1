@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.1.0
-Date: Thu, 14 Nov 2024 04:10:49 +0000
-Message-ID: <346277.c2475374643@nixpkgs.nixlore.dev>
-In-Reply-To: <346277@nixpkgs.nixlore.dev>
-References: <346277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.38.3 -> 2.38.7
+Date: Thu, 14 Nov 2024 05:23:27 +0000
+Message-ID: <346360.c2475444316@nixpkgs.nixlore.dev>
+In-Reply-To: <346360@nixpkgs.nixlore.dev>
+References: <346360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346277#issuecomment-2475374643
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346360#issuecomment-2475444316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> an existing build failure of turbo
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/355802
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2113

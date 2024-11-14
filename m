@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autosubst2: init at 0-unstable-2022-07-04
-Date: Thu, 14 Nov 2024 10:03:22 +0000
-Message-ID: <355211.r2435598646@nixpkgs.nixlore.dev>
-In-Reply-To: <355211@nixpkgs.nixlore.dev>
-References: <355211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
+Date: Thu, 14 Nov 2024 10:11:18 +0000
+Message-ID: <355484.c2475935285@nixpkgs.nixlore.dev>
+In-Reply-To: <355484@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355211#pullrequestreview-2435598646
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#issuecomment-2475935285
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Well now I can either `git rebase` and break @mateusauler's commit again or I can `git merge` and have the merge commit there.
+
+Which one you think would be better for this situation?

@@ -1,64 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dbus-next: skip flaky test
-Date: Thu, 14 Nov 2024 12:27:20 +0000
-Message-ID: <355880.c2476229716@nixpkgs.nixlore.dev>
-In-Reply-To: <355880@nixpkgs.nixlore.dev>
-References: <355880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 12:27:22 +0000
+Message-ID: <355785.rc1842136240@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1841997371@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1841997371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355880#issuecomment-2476229716
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842136240
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/po/porn-vault/porn-vault.sh b/pkgs/by-name/po/porn-vault/porn-vault.sh
+> @@ -0,0 +1,7 @@
+> +#!/bin/sh
+> +cd $(mktemp -d)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+If PV requires it, then I think the current approach makes way more sense than trying to link something under `$out` to `/tmp/...` in the derivation itself. So my only doubt is whether this "link farm" should be a `mktemp`-d directory, or something like the unit's `StateDirectory`.
 
-Command: `nixpkgs-review pr 355880`
+I'll defer to someone more experienced on this question. As mentioned, for example Home Assistant uses `/var/lib/hass` to similarly link stuff like configuration YAML-s, although the application itself is not linked in that case methinks.
 
----
-### `x86_64-linux`
-
-  :x: 8 packages failed to build:
-
-- python311Packages.bless
-- python311Packages.bless.dist
-- python311Packages.dbus-next
-- python311Packages.dbus-next.dist
-- python311Packages.qtile
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
-- python311Packages.qtile.dist
-
-  :white_check_mark: 16 packages built:
-
-- joystickwake
-- joystickwake.dist
-- moonraker
-- pass-secret-service
-- pass-secret-service.dist
-- python312Packages.bless
-- python312Packages.bless.dist
-- python312Packages.dbus-next
-- python312Packages.dbus-next.dist
-- python312Packages.qtile
-- python312Packages.qtile-extras
-- python312Packages.qtile-extras.dist
-- python312Packages.qtile.dist
-- sway-assign-cgroups
-- thonny
-- thonny.dist
-
-More flakiness:
-```
-       > =========================== short test summary info ============================
-       > FAILED test/test_request_name.py::test_name_requests - OSError: [Errno 9] Bad file descriptor
-       > ====== 1 failed, 50 passed, 7 skipped, 24 deselected, 6 warnings in 0.68s ======
-       > Task was destroyed but it is pending!
-       > task: <Task pending name='Task-62' coro=<test_name_requests() running at /build/source/test/test_request_name.py:9>>
-       > sys:1: RuntimeWarning: coroutine 'test_name_requests' was never awaited
-       > RuntimeWarning: Enable tracemalloc to get the object allocation traceback
-       For full logs, run 'nix log /nix/store/hn8j4h6vy3i9wl8hjai24akxvy934mzm-python3.11-dbus-next-0.2.3.drv'.
-```
+A persistent directory does require some more careful handling to not leave stale files behind (basically, `rm` old stuff), but again, this has some precedent in the form of Home Assistant and similar modules. With a persistent dir, this could also probably be moved into a `preStart` in the unit.

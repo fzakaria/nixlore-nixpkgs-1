@@ -1,38 +1,110 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
-Date: Thu, 14 Nov 2024 22:50:17 +0000
-Message-ID: <356023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs/top-level/release.nix: Don't include non-Hydra attributes with attrNamesOnly
+Date: Thu, 14 Nov 2024 22:50:18 +0000
+Message-ID: <356023.patch.72f462bdbafa@nixpkgs.nixlore.dev>
+In-Reply-To: <356023@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023/commits/72f462bdbafac035a1633fe064549089c6281ecd
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR primarily introduces a new GitHub Action workflow to effectively do a full Hydra evaluation for every PR, paving the way towards relieving ofborg of its evaluation duty. This is motivated by https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025, see also https://github.com/NixOS/nixpkgs/issues/355847.
+The attrNamesOnly feature is used by
+pkgs/top-level/release-attrpaths-superset.nix to return a superset of
+all attributes that might be built by Hydra.
 
-To make this as efficient as possible, 4 workflow jobs are spawned in parallel (one for each supported system, as originally experimented by @Mic92 in https://github.com/NixOS/nixpkgs/pull/352808), while each job makes full use of its 4 cores and 16GB of memory (based off amjoseph's idea in https://github.com/NixOS/nixpkgs/pull/269403 and initial work in https://github.com/NixOS/nixpkgs/pull/269356).
+Before this change it would include all attribute paths to derivations that could
+be found recursively, ignoring the recurseForDerivations and
+recurseForRelease attributes that control Hydra's recursion.
 
-I've also implemented it in a way that limits maximum memory usage as Nixpkgs grows. CI will only take _longer_ to finish, instead of OOMing. Currently it takes about 5 minutes, check out [this test run](https://github.com/tweag/nixpkgs/actions/runs/11927279742?pr=99).
+This had the effect that it would end up with ~266000 attributes, most of which definitely won't be built by Hydra. We can remove those while staying true to the superset notion to end up with just ~97000, a reduction of ~63.6%! This also comes with an eval time reduction from 31.7s to 18.7s (-41.0%)!
 
-Note that ofborg does more than just evaluate Nixpkgs, but this PR can be used as a base to also implement output path comparisons to assign labels based on changed paths, to request appropriate maintainers, and do evaluation time comparisons.
+As an example, all derivations in pypy310Packages don't get included
+anymore, because it doesn't have a `.recurseForDerivations` set.
 
-Ping @philiptaron @Mic92 @Erethon @balsoft @JohnRTitor @a-kenji
-
-## Things done
-- [x] Tested a successful evaluation: https://github.com/tweag/nixpkgs/actions/runs/11927279742?pr=99
-- [x] Tested a failed evaluation: https://github.com/tweag/nixpkgs/actions/runs/11927816023/job/33243842672?pr=99
-
+As a nice side effect, with `--arg enableWarnings false`, no more
+warnings are printed, because things like
+`checkpointBuildTools.mkCheckpointedBuild` (which is deprecated) isn't
+being recursed to anymore.
 ---
+ pkgs/top-level/release-lib.nix | 23 ++++++++++++++++-------
+ pkgs/top-level/release.nix     |  9 +++++----
+ 2 files changed, 21 insertions(+), 11 deletions(-)
 
-This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356023
-base-commit: f17c1d575af7d0d791dc3adbb29c4c85c5ea916c
+diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+index 41221f8b89f3..c7581c47d341 100644
+--- a/pkgs/top-level/release-lib.nix
++++ b/pkgs/top-level/release-lib.nix
+@@ -163,19 +163,26 @@ let
+     (addMetaAttrs { maintainers = crossMaintainers; });
+ 
+ 
+-  /* Recursively map a (nested) set of derivations to an isomorphic
+-     set of meta.platforms values. */
+-  packagePlatforms = mapAttrs (name: value:
++  /* Recursive for packages and apply a function to them */
++  recursiveMapPackages = f: mapAttrs (name: value:
+       if isDerivation value then
+-        value.meta.hydraPlatforms
+-          or (subtractLists (value.meta.badPlatforms or [])
+-               (value.meta.platforms or supportedSystems))
++        f value
+       else if value.recurseForDerivations or false || value.recurseForRelease or false then
+-        packagePlatforms value
++        recursiveMapPackages f value
+       else
+         []
+     );
+ 
++  /* Gets the list of Hydra platforms for a derivation */
++  getPlatforms = drv:
++    drv.meta.hydraPlatforms
++      or (subtractLists (drv.meta.badPlatforms or [])
++           (drv.meta.platforms or supportedSystems));
++
++  /* Recursively map a (nested) set of derivations to an isomorphic
++     set of meta.platforms values. */
++  packagePlatforms = recursiveMapPackages getPlatforms;
++
+ in {
+   /* Common platform groups on which to test packages. */
+   inherit (platforms) unix linux darwin cygwin all;
+@@ -188,6 +195,8 @@ in {
+     lib
+     mapTestOn
+     mapTestOnCross
++    recursiveMapPackages
++    getPlatforms
+     packagePlatforms
+     pkgs
+     pkgsFor
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 3d9de8660282..a8e65a6a7415 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -321,8 +321,9 @@ let
+   # Conflicts usually cause silent job drops like in
+   #   https://github.com/NixOS/nixpkgs/pull/182058
+   jobs = let
+-    packagePlatforms = if attrNamesOnly then id else release-lib.packagePlatforms;
+-    packageJobs = {
++    packagePlatforms = release-lib.recursiveMapPackages
++      (if attrNamesOnly then id else release-lib.getPlatforms);
++    packageJobs = packagePlatforms pkgs // {
+       haskell.compiler = packagePlatforms pkgs.haskell.compiler;
+       haskellPackages = packagePlatforms pkgs.haskellPackages;
+       # Build selected packages (HLS) for multiple Haskell compilers to rebuild
+@@ -363,8 +364,8 @@ let
+     };
+     mapTestOn-packages =
+       if attrNamesOnly
+-      then pkgs // packageJobs
+-      else mapTestOn ((packagePlatforms pkgs) // packageJobs);
++      then packageJobs
++      else mapTestOn packageJobs;
+   in
+     unionOfDisjoint nonPackageJobs mapTestOn-packages;
+ 

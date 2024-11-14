@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trafficserver: 9.2.5 -> 9.2.6
-Date: Thu, 14 Nov 2024 07:15:35 +0000
-Message-ID: <355733.c2475587255@nixpkgs.nixlore.dev>
-In-Reply-To: <355733@nixpkgs.nixlore.dev>
-References: <355733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncspot: migrate to new darwin SDK pattern
+Date: Thu, 14 Nov 2024 07:18:15 +0000
+Message-ID: <355809.c2475591192@nixpkgs.nixlore.dev>
+In-Reply-To: <355809@nixpkgs.nixlore.dev>
+References: <355809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733#issuecomment-2475587255
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355809#issuecomment-2475591192
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 355733`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- trafficserver
-- trafficserver.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- trafficserver
-- trafficserver.man
+Command: `nixpkgs-review pr 355809`
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- trafficserver
-- trafficserver.man
+- ncspot
 
 ---
 ### `aarch64-darwin`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- trafficserver
-- trafficserver.man
+- ncspot

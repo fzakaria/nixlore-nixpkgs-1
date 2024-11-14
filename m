@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jedit: 5.6.0-unstable-2023-11-19 -> 5.7.0
-Date: Wed, 13 Nov 2024 21:33:04 +0000
-Message-ID: <332195.c2474837914@nixpkgs.nixlore.dev>
-In-Reply-To: <332195@nixpkgs.nixlore.dev>
-References: <332195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] canon-cups-ufr2: fix color printing issues
+Date: Thu, 14 Nov 2024 14:29:59 +0000
+Message-ID: <332213.r2436250856@nixpkgs.nixlore.dev>
+In-Reply-To: <332213@nixpkgs.nixlore.dev>
+References: <332213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332195#issuecomment-2474837914
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332213#pullrequestreview-2436250856
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs rebase to fix merge conflict
+Approved.
+
+Reviewed-by: lluchs <lluchs@users.noreply.github.com>

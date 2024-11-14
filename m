@@ -1,15 +1,20 @@
-From: "peterldowns" <peterldowns@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl: add SecureTransport for darwin
-Date: Wed, 13 Nov 2024 22:55:06 +0000
-Message-ID: <299949.c2474989952@nixpkgs.nixlore.dev>
-In-Reply-To: <299949@nixpkgs.nixlore.dev>
-References: <299949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hydrogram: init at 0.1.4
+Date: Thu, 14 Nov 2024 17:52:35 +0000
+Message-ID: <299966.rc1842661588@nixpkgs.nixlore.dev>
+In-Reply-To: <299966.patch.5bd3eeba769d@nixpkgs.nixlore.dev>
+References: <299966@nixpkgs.nixlore.dev> <299966.patch.5bd3eeba769d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299949#issuecomment-2474989952
-X-GitHub-Login: peterldowns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966#discussion_r1842661588
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this? I am currently going to fall back to the described alternative (stop installing curl from nixpkgs and rely on the system-provided one for now) but I'd appreciate the ability to install a `curl` from nixpkgs that uses the system keychain for certs.
+> diff --git a/pkgs/development/python-modules/hydrogram/default.nix b/pkgs/development/python-modules/hydrogram/default.nix
+> @@ -0,0 +1,53 @@
+> +{ lib
+> +, aiosqlite
+
+Please format with the new formatter.

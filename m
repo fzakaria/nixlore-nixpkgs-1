@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvi: refactor; use new apple sdk pattern
+Subject: [PATCH 0/2] [Backport release-24.11] openvi: refactor; use new apple sdk pattern
 Date: Thu, 14 Nov 2024 19:16:30 +0000
-Message-ID: <355846.c2477221888@nixpkgs.nixlore.dev>
-In-Reply-To: <355846@nixpkgs.nixlore.dev>
-References: <355846@nixpkgs.nixlore.dev>
+Message-ID: <355975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355846#issuecomment-2477221888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355975
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #355975
+Bot-based backport to `release-24.11`, triggered by a label in #355846.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355975
+base-commit: 8b27c1239e5c421a2bbc2c65d52e4a6fbf2ff296

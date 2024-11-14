@@ -1,80 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hyprland: adds programs.hyprland.withUWSM option
-Date: Thu, 14 Nov 2024 18:29:21 +0000
-Message-ID: <355959.patch.04f223946ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <355959@nixpkgs.nixlore.dev>
-References: <355959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpc: darwin build fix
+Date: Thu, 14 Nov 2024 18:30:13 +0000
+Message-ID: <355960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355959/commits/04f223946ce67184dfe8d0a0c66b76f6fb91ab3c
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355960
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bool: controls whether Hyprland is configured with UWSM or not.
+Fixes #355495
 
-Upstream recommends using UWSM for better compatibility with systemd integration.
-https://wiki.hyprland.org/Useful-Utilities/Systemd-start/
+Inspired by: https://github.com/NixOS/nixpkgs/blob/6e88b6175a0cde6a737756c13f89abe00227e4c1/pkgs/top-level/php-packages.nix#L459-L461
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/programs/wayland/hyprland.nix | 33 +++++++++++++++++++--
- 1 file changed, 30 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index 2a1948d52294..d00f2a188d6d 100644
---- a/nixos/modules/programs/wayland/hyprland.nix
-+++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -52,6 +52,20 @@ in
-       default = true;
-     };
- 
-+    withUWSM = lib.mkEnableOption null // {
-+      description = ''
-+        Launch Hyprland with the UWSM (Universal Wayland Session Manager) session manager.
-+        This has improved systemd support and is recommended for most users.
-+        This automatically starts appropiate targets like `graphical-session.target`,
-+        and `wayland-session@Hyprland.target`.
-+
-+        ::: {.note}
-+        Some changes may need to be made to Hyprland configs depending on your setup, see
-+        [Hyprland wiki](https://wiki.hyprland.org/Useful-Utilities/Systemd-start/#uwsm).
-+        :::
-+      '';
-+    };
-+
-     systemd.setPath.enable = lib.mkEnableOption null // {
-       default = lib.versionOlder cfg.package.version "0.41.2";
-       defaultText = lib.literalExpression ''lib.versionOlder cfg.package.version "0.41.2"'';
-@@ -69,9 +83,6 @@ in
-       {
-         environment.systemPackages = [ cfg.package ];
- 
--        # To make a Hyprland session available if a display manager like SDDM is enabled:
--        services.displayManager.sessionPackages = [ cfg.package ];
--
-         xdg.portal = {
-           enable = true;
-           extraPortals = [ cfg.portalPackage ];
-@@ -85,6 +96,22 @@ in
-         };
-       }
- 
-+      (lib.mkIf (cfg.withUWSM) {
-+        programs.uwsm.enable = true;
-+        # Configure UWSM to launch Hyprland from a display manager like SDDM
-+        programs.uwsm.waylandCompositors = {
-+          hyprland = {
-+            prettyName = "Hyprland";
-+            comment = "Hyprland compositor managed by UWSM";
-+            binPath = "/run/current-system/sw/bin/Hyprland";
-+          };
-+        };
-+      })
-+      (lib.mkIf (!cfg.withUWSM) {
-+        # To make a vanilla Hyprland session available in DM
-+        services.displayManager.sessionPackages = [ cfg.package ];
-+      })
-+
-       (import ./wayland-session.nix {
-         inherit lib pkgs;
-         enableXWayland = cfg.xwayland.enable;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355960
+base-commit: 6e88b6175a0cde6a737756c13f89abe00227e4c1

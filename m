@@ -1,36 +1,15 @@
 From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `bubblejail`
-Date: Thu, 14 Nov 2024 22:56:11 +0000
-Message-ID: <356026@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `bubblejail`
+Date: Thu, 14 Nov 2024 22:56:38 +0000
+Message-ID: <356026.c2477573699@nixpkgs.nixlore.dev>
+In-Reply-To: <356026@nixpkgs.nixlore.dev>
+References: <356026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356026#issuecomment-2477573699
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Bubblewrap based sandboxing for desktop applications 
-
-## Metadata
-
-* homepage URL: https://github.com/igo95862/bubblejail
-* source URL: https://github.com/igo95862/bubblejail
-* license: gpl3+
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/356026
+nvm, duplicate of #253256

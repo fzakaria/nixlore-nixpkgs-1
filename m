@@ -1,29 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nano: add option defaultEditor to automatically set $EDITOR
-Date: Thu, 14 Nov 2024 17:09:35 +0000
-Message-ID: <330325.rc1842606584@nixpkgs.nixlore.dev>
-In-Reply-To: <330325.patch.fec4819fd37d@nixpkgs.nixlore.dev>
-References: <330325@nixpkgs.nixlore.dev> <330325.patch.fec4819fd37d@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 18:39:33 +0000
+Message-ID: <330325.r2436926021@nixpkgs.nixlore.dev>
+In-Reply-To: <330325@nixpkgs.nixlore.dev>
+References: <330325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330325#discussion_r1842606584
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330325#pullrequestreview-2436926021
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
-> @@ -32,6 +32,12 @@ in
->          default = true;
->          description = "Whether to enable syntax highlight for various languages.";
->        };
-> +
-> +      defaultEditor = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = false;
+Changes requested.
 
-```suggestion
-        default = true;
-```
+I mean... you can just do `environment.sessionVariables.EDITOR = "nano";` just one line, if you are really worried about piece of mind.
 
-and remove `EDITOR = lib.mkDefault "nano";` in `nixos/modules/programs/environment.nix`
+I am not sure if it's worth adding "extra" and "redundant" code in nixpkgs.

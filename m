@@ -1,39 +1,57 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] libmysqlconnectorcpp: fix strictDeps = true
-Date: Thu, 14 Nov 2024 07:43:11 +0000
-Message-ID: <355844.patch.65edc93a8681@nixpkgs.nixlore.dev>
-In-Reply-To: <355844@nixpkgs.nixlore.dev>
-References: <355844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open62541: 1.4.6 -> 1.4.8
+Date: Thu, 14 Nov 2024 07:44:33 +0000
+Message-ID: <355845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355844/commits/65edc93a868149e65d16c10369b882a98eaa1766
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355845
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmysqlconnectorcpp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/li/libmysqlconnectorcpp/package.nix b/pkgs/by-name/li/libmysqlconnectorcpp/package.nix
-index 6eb9ff06f206..7668c9576f0d 100644
---- a/pkgs/by-name/li/libmysqlconnectorcpp/package.nix
-+++ b/pkgs/by-name/li/libmysqlconnectorcpp/package.nix
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
-+    mysql80
-   ];
- 
-   buildInputs = [
-@@ -25,6 +26,8 @@ stdenv.mkDerivation rec {
-     mysql80
-   ];
- 
-+  strictDeps = true;
-+
-   cmakeFlags = [
-     # libmysqlclient is shared library
-     "-DMYSQLCLIENT_STATIC_LINKING=false"
+https://github.com/open62541/open62541/releases/tag/v1.4.7
+https://github.com/open62541/open62541/releases/tag/v1.4.8
+https://github.com/open62541/open62541/compare/v1.4.6...v1.4.8
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- open62541
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355845
+base-commit: 7422541d0c4cea14d5f63cd746165f6769dfc709

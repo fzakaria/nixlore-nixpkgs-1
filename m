@@ -1,39 +1,20 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.161.1 -> 0.161.2
-Date: Thu, 14 Nov 2024 20:15:47 +0000
-Message-ID: <355955.r2437112442@nixpkgs.nixlore.dev>
-In-Reply-To: <355955@nixpkgs.nixlore.dev>
-References: <355955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] python312Packages.oddsprout: 0.1.0 -> 0.1.1
+Date: Thu, 14 Nov 2024 20:16:10 +0000
+Message-ID: <355991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355955#pullrequestreview-2437112442
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355991
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #354313.
 
-LGTM
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355955`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zed-editor
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/355991
+base-commit: f4a0fbc120cd775346111246b453f8af94afc1d1

@@ -1,46 +1,27 @@
-From: "phaer" <hello@phaer.org>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/hebbot: make hebbot package configurable
-Date: Thu, 14 Nov 2024 19:08:45 +0000
-Message-ID: <355969.patch.5c77f148248d@nixpkgs.nixlore.dev>
-In-Reply-To: <355969@nixpkgs.nixlore.dev>
-References: <355969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 19:09:03 +0000
+Message-ID: <355785.rc1842760752@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1842010558@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1842010558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355969/commits/5c77f148248d1ea86201c96aa6671af7c2216e80
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842760752
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/matrix/hebbot.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-apps/porn-vault.nix b/nixos/modules/services/web-apps/porn-vault.nix
+> @@ -0,0 +1,269 @@
+> [...]
+> +              izzyPort = 8000;
+> +              imagemagick = {
+> +                convertPath = "convert";
+> +                montagePath = "montage";
+> +                identifyPath = "identify";
+> +              };
+> +            };
+> +            import = {
 
-diff --git a/nixos/modules/services/matrix/hebbot.nix b/nixos/modules/services/matrix/hebbot.nix
-index ba676422ca1f..62801b9f72c6 100644
---- a/nixos/modules/services/matrix/hebbot.nix
-+++ b/nixos/modules/services/matrix/hebbot.nix
-@@ -20,6 +20,14 @@ in
-     meta.maintainers = [ lib.maintainers.raitobezarius ];
-     options.services.hebbot = {
-       enable = mkEnableOption "hebbot";
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.hebbot;
-+        defaultText = lib.literalExpression "pkgs.hebbot";
-+        description = ''
-+          hebbot package to use.
-+        '';
-+      };
-       botPasswordFile = mkOption {
-         type = types.path;
-         description = ''
-@@ -61,7 +69,7 @@ in
- 
-         script = ''
-           export BOT_PASSWORD="$(cat $CREDENTIALS_DIRECTORY/bot-password-file)"
--          ${lib.getExe pkgs.hebbot}
-+          ${lib.getExe cfg.package}
-         '';
- 
-         serviceConfig = {
+I see. But wouldn’t that be (even) more convoluted than the current way? 🤔

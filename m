@@ -1,27 +1,15 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Thu, 14 Nov 2024 16:19:04 +0000
-Message-ID: <355647.rc1842526503@nixpkgs.nixlore.dev>
-In-Reply-To: <355647.patch.404329d2c6fb@nixpkgs.nixlore.dev>
-References: <355647@nixpkgs.nixlore.dev> <355647.patch.404329d2c6fb@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 16:19:52 +0000
+Message-ID: <355647.r2436573657@nixpkgs.nixlore.dev>
+In-Reply-To: <355647@nixpkgs.nixlore.dev>
+References: <355647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#discussion_r1842526503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#pullrequestreview-2436573657
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/marin-m/vmlinux-to-elf";
-> +    description = "Converts a vmlinux/vmlinuz/bzImage/zImage kernel image to an ELF file";
-> +    mainProgram = "vmlinux-to-elf";
-> +
-> +    license = lib.licenses.gpl3;
-> +    platforms = lib.platforms.all;
-
-Should be the platforms python supports instead
+Changes requested.

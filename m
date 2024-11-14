@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cato-client: init at 5.2.1.1, nixos/cato-client: init
-Date: Thu, 14 Nov 2024 17:16:11 +0000
-Message-ID: <339533.rc1842615816@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 18:40:54 +0000
+Message-ID: <339533.rc1842729064@nixpkgs.nixlore.dev>
 In-Reply-To: <339533.rc1842564762@nixpkgs.nixlore.dev>
 References: <339533@nixpkgs.nixlore.dev> <339533.rc1842564762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1842615816
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1842729064
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +        #User = "cato-client";
 > +        User = "root";
 
-For example: https://github.com/NixOS/nixpkgs/blob/8d3ac9beb32a874f1be68113e60641c5adb999d6/nixos/modules/services/misc/zoneminder.nix#L352-L359
+        # Cato client seems to do the following:
+        # - Look in each user's ~/.cato/ for configuration and keys
+        # - Write to /var/log/cato-client.log
+        # - Create and use sockets /var/run/cato-sdp.i, /var/run/cato-sdp.o
+        # - Read and Write to /opt/cato/ for runtime settings
+        # - Read /etc/systemd/resolved.conf (but fine if fails)
+        # - Restart systemd-resolved (also fine if doesn't exist)
 
-I'm mostly a module user, so I can't say which one has the highest-quality implementation.
-
-https://www.ctrl.blog/entry/systemd-service-hardening.html is also a good introduction.
+I'm really not sure how best to limit its access, though it concerns me that it has basically unfettered access to my entire system :(
+I'm in the process of trying various options, and see which break functionality. I think the biggest problem is the `~/.cato/` dir

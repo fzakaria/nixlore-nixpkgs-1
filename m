@@ -1,15 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "schmidtnz" <schmidtnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
-Date: Thu, 14 Nov 2024 22:40:10 +0000
-Message-ID: <355989.c2477549555@nixpkgs.nixlore.dev>
-In-Reply-To: <355989@nixpkgs.nixlore.dev>
-References: <355989@nixpkgs.nixlore.dev>
+Subject: Re: Recent QGIS can only be run as root on non-NixOS
+Date: Thu, 14 Nov 2024 22:41:32 +0000
+Message-ID: <356000.c2477551705@nixpkgs.nixlore.dev>
+In-Reply-To: <356000@nixpkgs.nixlore.dev>
+References: <356000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2477549555
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356000#issuecomment-2477551705
+X-GitHub-Login: schmidtnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there is, I'm not aware of it.
+This works. Thank you

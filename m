@@ -1,17 +1,16 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "hummeltech" <hummeltech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-assistant-arknights: 5.7.0 -> 5.9.0
-Date: Thu, 14 Nov 2024 00:53:41 +0000
-Message-ID: <355786.r2434761557@nixpkgs.nixlore.dev>
-In-Reply-To: <355786@nixpkgs.nixlore.dev>
-References: <355786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: mark broken
+Date: Thu, 14 Nov 2024 01:04:00 +0000
+Message-ID: <355713.c2475137063@nixpkgs.nixlore.dev>
+In-Reply-To: <355713@nixpkgs.nixlore.dev>
+References: <355713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355786#pullrequestreview-2434761557
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355713#issuecomment-2475137063
+X-GitHub-Login: hummeltech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+Yeah, marking is broken is fine by me. I don't really use it, so I might not be the best maintainer, but it looks like there might soon be a new release.
+https://github.com/mapnik/python-mapnik/commit/10315a6d898ed341f5df5975395f3dc67814ebf6

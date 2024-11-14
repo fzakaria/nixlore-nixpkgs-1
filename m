@@ -1,47 +1,153 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <m@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bluej: move to `by-name`, `with lib;` cleanup, RFC format
-Date: Thu, 14 Nov 2024 21:58:55 +0000
-Message-ID: <356009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bluej: move to pkgs/by-name
+Date: Thu, 14 Nov 2024 21:58:56 +0000
+Message-ID: <356009.patch.780c0bbdeaed@nixpkgs.nixlore.dev>
+In-Reply-To: <356009@nixpkgs.nixlore.dev>
+References: <356009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356009/commits/780c0bbdeaedec7976ccdd73083f57d174dc3e73
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per title.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/bluej/default.nix | 48 -------------------
+ pkgs/by-name/bl/bluej/package.nix           | 53 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  7 ---
+ 3 files changed, 53 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/editors/bluej/default.nix
+ create mode 100644 pkgs/by-name/bl/bluej/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356009
-base-commit: 6524858010cdaa6ec50f18bc24515db3a39a1a0b
+diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+deleted file mode 100644
+index 802bc15fc583..000000000000
+--- a/pkgs/applications/editors/bluej/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{ lib, stdenv, fetchurl, openjdk, glib, dpkg, wrapGAppsHook3 }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "bluej";
+-  version = "5.2.0";
+-
+-  src = fetchurl {
+-    # We use the deb here. First instinct might be to go for the "generic" JAR
+-    # download, but that is actually a graphical installer that is much harder
+-    # to unpack than the deb.
+-    url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
+-    sha256 = "sha256-sOT86opMa9ytxJlfURIsD06HiP+j+oz3lQ0DqmLV1wE=";
+-  };
+-
+-  nativeBuildInputs = [ dpkg wrapGAppsHook3 ];
+-  buildInputs = [ glib ];
+-
+-  dontWrapGApps = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp -r usr/* $out
+-
+-    rm -r $out/share/bluej/jdk
+-    rm -r $out/share/bluej/javafx
+-    rm -r $out/share/bluej/javafx-*.jar
+-
+-    makeWrapper ${openjdk}/bin/java $out/bin/bluej \
+-      "''${gappsWrapperArgs[@]}" \
+-      --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
+-                   --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
+-                   -cp $out/share/bluej/boot.jar bluej.Boot"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Simple integrated development environment for Java";
+-    homepage = "https://www.bluej.org/";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.gpl2ClasspathPlus;
+-    mainProgram = "bluej";
+-    maintainers = with maintainers; [ chvp ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/bl/bluej/package.nix b/pkgs/by-name/bl/bluej/package.nix
+new file mode 100644
+index 000000000000..0f7d43717e23
+--- /dev/null
++++ b/pkgs/by-name/bl/bluej/package.nix
+@@ -0,0 +1,53 @@
++{ lib, stdenv, fetchurl, openjdk17, openjfx17, glib, dpkg, wrapGAppsHook3 }:
++let
++  openjdk = openjdk17.override {
++      enableJavaFX = true;
++      openjfx_jdk = openjfx17.override { withWebKit = true; };
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "bluej";
++  version = "5.2.0";
++
++  src = fetchurl {
++    # We use the deb here. First instinct might be to go for the "generic" JAR
++    # download, but that is actually a graphical installer that is much harder
++    # to unpack than the deb.
++    url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
++    sha256 = "sha256-sOT86opMa9ytxJlfURIsD06HiP+j+oz3lQ0DqmLV1wE=";
++  };
++
++  nativeBuildInputs = [ dpkg wrapGAppsHook3 ];
++  buildInputs = [ glib ];
++
++  dontWrapGApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r usr/* $out
++
++    rm -r $out/share/bluej/jdk
++    rm -r $out/share/bluej/javafx
++    rm -r $out/share/bluej/javafx-*.jar
++
++    makeWrapper ${openjdk}/bin/java $out/bin/bluej \
++      "''${gappsWrapperArgs[@]}" \
++      --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
++                   --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
++                   -cp $out/share/bluej/boot.jar bluej.Boot"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Simple integrated development environment for Java";
++    homepage = "https://www.bluej.org/";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = licenses.gpl2ClasspathPlus;
++    mainProgram = "bluej";
++    maintainers = with maintainers; [ chvp ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89a2923133ad..db4cc3be9740 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13596,13 +13596,6 @@ with pkgs;
+     gtk = gtk3;
+   };
+ 
+-  bluej = callPackage ../applications/editors/bluej {
+-    openjdk = openjdk17.override {
+-      enableJavaFX = true;
+-      openjfx_jdk = openjfx17.override { withWebKit = true; };
+-    };
+-  };
+-
+   bluejeans-gui = callPackage ../applications/networking/instant-messengers/bluejeans { };
+ 
+   bottles = callPackage ../applications/misc/bottles/fhsenv.nix { };

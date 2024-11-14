@@ -1,88 +1,33 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Snektron" <Snektron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gridplayer
-Date: Thu, 14 Nov 2024 11:49:10 +0000
-Message-ID: <355260.c2476149601@nixpkgs.nixlore.dev>
-In-Reply-To: <355260@nixpkgs.nixlore.dev>
-References: <355260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cudaPackages.nsight_systems: fix autoPatchelf errors (and more)
+Date: Thu, 14 Nov 2024 12:06:46 +0000
+Message-ID: <355470.c2476181650@nixpkgs.nixlore.dev>
+In-Reply-To: <355470@nixpkgs.nixlore.dev>
+References: <355470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355260#issuecomment-2476149601
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355470#issuecomment-2476181650
+X-GitHub-Login: Snektron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream seems abandoned and uses dependencies that I couldn't even coerce into building anymore (e.g. streamlink 6.2.1). Here's a partial attempt: it builds, but it complains about streamlink's mismatching API when ran:
-```nix
-{
-  lib,
-  python3,
-  fetchFromGitHub,
-  qt5,
-  streamlink,
-}:
-let
-  version = "0.5.3";
-in
-python3.pkgs.buildPythonApplication {
-  pname = "gridplayer";
-  inherit version;
-  pyproject = true;
+Seems there is still something missing. I'm getting this error while trying to run nsys-ui:
+```
+$ QT_QPA_PLATFORM=xcb result-bin/bin/nsys-ui
+                                                                                                                                                                   zooi-env 
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-  src = fetchFromGitHub {
-    owner = "vzhd1701";
-    repo = "gridplayer";
-    rev = "refs/tags/v${version}";
-    hash = "sha256-HMPoVxtvvA22sO1JqKDjaP8GGeVF4CQJ8wLiULhs2uU=";
-  };
+################# ERROR: CrashReporter #################
+CrashReporter
 
-  build-system = with python3.pkgs; [ poetry-core ];
+Qt initialization failed
 
-  nativeBuildInputs = [
-    qt5.wrapQtAppsHook
-  ];
-
-  buildInputs = [
-    qt5.qtbase
-  ];
-
-  dependencies = with python3.pkgs; [
-    pyqt5
-    python-vlc
-    yt-dlp
-    pydantic_1
-    streamlink
-  ];
-
-  pythonRemoveDeps = [
-    "PyQt5-Qt5"
-    "pyobjc-framework-Cocoa"
-  ];
-
-  pythonRelaxDeps = [
-    "pyqt5"
-    "python-vlc"
-    "streamlink"
-    "yt-dlp"
-  ];
-
-  pythonImportsCheck = [ "gridplayer" ];
-
-  nativeCheckInputs = with python3.pkgs; [
-    pytestCheckHook
-  ];
-
-  preFixup = ''
-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-  '';
-
-  meta = {
-    description = "Play videos side-by-side";
-    homepage = "https://github.com/vzhd1701/gridplayer";
-    changelog = "https://github.com/vzhd1701/gridplayer/releases/tag/v${version}";
-    license = with lib.licenses; [ gpl3Plus ];
-    maintainers = with lib.maintainers; [ pluiedev ];
-    mainProgram = "gridplayer";
-  };
-}
+Could not find the Qt platform plugin "xcb" in ""
+ - Qt plugin search path: /nix/store/bnvaxw6d2dgj1rxva6pq3g4zxkmyf0f0-nsight_systems-2023.4.4.54-bin/nsight-systems/2023.4.4/host-linux-x64
+ - Qt plugin search path: /nix/store/bnvaxw6d2dgj1rxva6pq3g4zxkmyf0f0-nsight_systems-2023.4.4.54-bin/nsight-systems/2023.4.4/host-linux-x64
+Application is going to abort
+sh: line 1: xmessage: command not found
+/nix/store/bnvaxw6d2dgj1rxva6pq3g4zxkmyf0f0-nsight_systems-2023.4.4.54-bin/nsight-systems/2023.4.4/host-linux-x64/nsys-ui: line 63: 158135 Aborted                 (core dumped) "$NV_AGORA_PATH/CrashReporter" --hide-stack "NVIDIA Nsight Systems" "NsightSystems" "2023.4.4 (Build 2023.4.4.54-234433681190v0)" "$NV_QUADD_PATH" "$@"
 ```

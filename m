@@ -1,127 +1,15 @@
-From: "Dennis" <dennish@wuitz.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.stable-baselines3: init at 2.3.2
-Date: Thu, 14 Nov 2024 18:08:17 +0000
-Message-ID: <355954.patch.af48b9b14a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <355954@nixpkgs.nixlore.dev>
-References: <355954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anyrun: mark darwin unsupported
+Date: Thu, 14 Nov 2024 18:10:52 +0000
+Message-ID: <355557.merged.1731607852@nixpkgs.nixlore.dev>
+In-Reply-To: <355557@nixpkgs.nixlore.dev>
+References: <355557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355954/commits/af48b9b14a9e28741daeba5d1b069708b5729e53
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355557
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../stable-baselines3/default.nix             | 88 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 90 insertions(+)
- create mode 100644 pkgs/development/python-modules/stable-baselines3/default.nix
-
-diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
-new file mode 100644
-index 000000000000..60f36cd6c050
---- /dev/null
-+++ b/pkgs/development/python-modules/stable-baselines3/default.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  ale-py,
-+  buildPythonPackage,
-+  cloudpickle,
-+  fetchFromGitHub,
-+  gymnasium,
-+  matplotlib,
-+  numpy,
-+  opencv4,
-+  pandas,
-+  pillow,
-+  psutil,
-+  pygame,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rich,
-+  setuptools,
-+  tensorboard,
-+  torch,
-+  tqdm,
-+}:
-+buildPythonPackage rec {
-+  pname = "stable-baselines3";
-+  version = "2.3.2-unstable-2024-11-04";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "DLR-RM";
-+    repo = "stable-baselines3";
-+    # commit with updated dependencies since gymnasium is not compatible with the latest release:
-+    # https://github.com/DLR-RM/stable-baselines3/pull/1837
-+    rev = "8f0b488bc5a897f1ac2b95f493bcb6b7e92d311c";
-+    hash = "sha256-zhmNZ86lowFJKes3i/TBBBsO8ZMuUUQsphQ98IsmHd4=";
-+  };
-+
-+  pythonRelaxDeps = true;
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    ale-py
-+    cloudpickle
-+    gymnasium
-+    matplotlib
-+    numpy
-+    opencv4
-+    pandas
-+    pillow
-+    psutil
-+    pygame
-+    rich
-+    tensorboard
-+    torch
-+    tqdm
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    torch
-+  ];
-+
-+  pythonImportsCheck = [ "stable_baselines3" ];
-+
-+  disabledTestPaths = [
-+    # Tests starts training a model, which takes too long
-+    "tests/test_cnn.py"
-+    "tests/test_dict_env.py"
-+    "tests/test_her.py"
-+    "tests/test_save_load.py"
-+  ];
-+
-+  disabledTests = [
-+    # Tests that attempt to access the filesystem
-+    "test_make_atari_env"
-+    "test_vec_env_monitor_kwargs"
-+  ];
-+
-+  meta = {
-+    description = "PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms";
-+    homepage = "https://github.com/DLR-RM/stable-baselines3";
-+    # changelog = "https://github.com/DLR-RM/stable-baselines3/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ derdennisop ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5562b7ea464a..ce8efca1eb76 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15198,6 +15198,8 @@ self: super: with self; {
- 
-   ssort = callPackage ../development/python-modules/ssort { };
- 
-+  stable-baselines3 = callPackage ../development/python-modules/stable-baselines3 { };
-+
-   stack-data = callPackage ../development/python-modules/stack-data { };
- 
-   stamina = callPackage ../development/python-modules/stamina { };
+Merged into master as 6e88b6175a0cde6a737756c13f89abe00227e4c1.

@@ -1,50 +1,29 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.mitmproxy
-Date: Thu, 14 Nov 2024 12:53:52 +0000
-Message-ID: <355902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/g810-led: init
+Date: Thu, 14 Nov 2024 12:56:30 +0000
+Message-ID: <355884.rc1842177489@nixpkgs.nixlore.dev>
+In-Reply-To: <355884.patch.a5f34daeeb61@nixpkgs.nixlore.dev>
+References: <355884@nixpkgs.nixlore.dev> <355884.patch.a5f34daeeb61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355902
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355884#discussion_r1842177489
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+> diff --git a/nixos/modules/services/hardware/g810-led.nix b/nixos/modules/services/hardware/g810-led.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.etc."g810-led/profile" = lib.mkIf (cfg.profile != null) cfg.profile;
+> +
+> +    services.udev.packages = [ config.package ];
 
-Steps to reproduce the behavior:
+I suppose you don't need to add this to `environment.systemPackages`? There are a few binaries there but I am not sure if they are useful (I won't be able to test this)
 
-1. build *python312Packages.mitmproxy*
-
-## Build log
-
-Build Log
-https://gist.github.com/MisileLab/f9a6e15197d229d5a4388642f47fa607
-
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.20241113.bc8f8d1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/yfvhrcz7h68gxk06hfgq78din42454ha-source`
- ```
-## Notify maintainers
-
-@SuperSandro2000
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/355902
+![image](https://github.com/user-attachments/assets/b152b6a7-a0f4-4624-b447-22afba447091)

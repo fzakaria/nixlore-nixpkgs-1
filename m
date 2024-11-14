@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wmii: fix build by not building the python part that was disabled anyways
-Date: Thu, 14 Nov 2024 19:09:29 +0000
-Message-ID: <355752.merged.1731611369@nixpkgs.nixlore.dev>
-In-Reply-To: <355752@nixpkgs.nixlore.dev>
-References: <355752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 19:09:52 +0000
+Message-ID: <355785.rc1842761627@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1842574399@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1842574399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355752
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842761627
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2524156db43c9e9aa02dc418c67cf68c88b98844.
+> diff --git a/pkgs/by-name/po/porn-vault/package.nix b/pkgs/by-name/po/porn-vault/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Porn-Vault is a self hosted organizer for adult videos and imagery.";
+> +    homepage = "https://gitlab.com/porn-vault/porn-vault";
+> +    license = lib.licenses.gpl3;
+> +    maintainers = with lib.maintainers; [ luNeder ];
+> +    platforms = lib.platforms.all;
+
+Okii, will do!! \^-^

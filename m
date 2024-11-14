@@ -1,27 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pr: init at 0.0.2
-Date: Thu, 14 Nov 2024 13:27:57 +0000
-Message-ID: <330063.rc1842221893@nixpkgs.nixlore.dev>
-In-Reply-To: <330063.rc1705233343@nixpkgs.nixlore.dev>
-References: <330063@nixpkgs.nixlore.dev> <330063.rc1705233343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nano: add option defaultEditor to automatically set $EDITOR
+Date: Thu, 14 Nov 2024 17:09:35 +0000
+Message-ID: <330325.rc1842606584@nixpkgs.nixlore.dev>
+In-Reply-To: <330325.patch.fec4819fd37d@nixpkgs.nixlore.dev>
+References: <330325@nixpkgs.nixlore.dev> <330325.patch.fec4819fd37d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330063#discussion_r1842221893
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330325#discussion_r1842606584
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-pr/package.nix b/pkgs/by-name/gi/git-pr/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-7Ka8p5X8nQBXKiT6QsWOWMQJL8rePKrHz/LZU1W+oQ8=";
-> +  };
+> diff --git a/nixos/modules/programs/nano.nix b/nixos/modules/programs/nano.nix
+> @@ -32,6 +32,12 @@ in
+>          default = true;
+>          description = "Whether to enable syntax highlight for various languages.";
+>        };
 > +
-> +  vendorHash = "sha256-tu5C7hz6UTgn/jCCotXzZHlUmGVNERhA7Osxi31Domk=";
-> +
-> +  postInstall = ''
-> +    mv $out/bin/ssh $out/bin/git-pr
+> +      defaultEditor = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = false;
 
-Agreed. @Sigmanificient ping
+```suggestion
+        default = true;
+```
+
+and remove `EDITOR = lib.mkDefault "nano";` in `nixos/modules/programs/environment.nix`

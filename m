@@ -1,27 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cato-client: init at 5.2.1.1, nixos/cato-client: init
-Date: Thu, 14 Nov 2024 16:41:05 +0000
-Message-ID: <339533.rc1842564762@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 16:41:26 +0000
+Message-ID: <339533.rc1842565399@nixpkgs.nixlore.dev>
 In-Reply-To: <339533.patch.b30f23ae5488@nixpkgs.nixlore.dev>
 References: <339533@nixpkgs.nixlore.dev> <339533.patch.b30f23ae5488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1842564762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#discussion_r1842565399
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cato-client.nix b/nixos/modules/services/networking/cato-client.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/ca/cato-client/package.nix b/pkgs/by-name/ca/cato-client/package.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +      enable = true;
-> +      description = "Cato Networks Linux client - connects tunnel to Cato cloud";
-> +      after = [ "network.target" ];
+> +    mv usr/sbin/* $out/bin
+> +    mv usr/bin/* $out/bin
 > +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        #User = "cato-client";
-> +        User = "root";
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Cato Client is a lightweight agent that provides secure zero-trust access to resources everywhere";
 
-Since the service runs as root, it would be good to add some hardening options to the service. You can look around in other modules for inspiration.
+```suggestion
+    description = "Lightweight zero-trust agent";
+```

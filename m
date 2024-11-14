@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_12: remove
-Date: Thu, 14 Nov 2024 19:18:01 +0000
-Message-ID: <353158.c2477224611@nixpkgs.nixlore.dev>
-In-Reply-To: <353158@nixpkgs.nixlore.dev>
-References: <353158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: 2024.9.0 -> 2024.10.2
+Date: Thu, 14 Nov 2024 19:23:41 +0000
+Message-ID: <353215.c2477234619@nixpkgs.nixlore.dev>
+In-Reply-To: <353215@nixpkgs.nixlore.dev>
+References: <353215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353158#issuecomment-2477224611
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353215#issuecomment-2477234619
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, the new minors were released today, a couple of days later than expected. This means we have already branched-off for 24.11. Thus - we should backport this PR, once we have merged and backported #355965 (and have waited a bit for the cache to catch up).
+Opened newer PR https://github.com/NixOS/nixpkgs/pull/355978
+
+@dotlambda Yes, probably. Though it’s also probably a bigger discussion beyond just this package to sanity check licenses of fetched dependencies in NPM (and beyond). I’ve been meaning to look into the OpenSuSE (I think that’s what that maintainer worked on) packaging to see what they’re doing in that regard.

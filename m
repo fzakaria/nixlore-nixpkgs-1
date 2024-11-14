@@ -1,30 +1,19 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isponsorblocktv: relax rich, unbreak
-Date: Thu, 14 Nov 2024 03:15:10 +0000
-Message-ID: <355806.patch.736cd65982c0@nixpkgs.nixlore.dev>
-In-Reply-To: <355806@nixpkgs.nixlore.dev>
-References: <355806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {gpauth,gpclient}: Minor changes + 2.3.7 -> 2.3.9
+Date: Thu, 14 Nov 2024 03:16:49 +0000
+Message-ID: <355768.r2434962590@nixpkgs.nixlore.dev>
+In-Reply-To: <355768@nixpkgs.nixlore.dev>
+References: <355768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355806/commits/736cd65982c09c88229b82996f985a3078517987
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355768#pullrequestreview-2434962590
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isponsorblocktv/pypackage.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/is/isponsorblocktv/pypackage.nix b/pkgs/by-name/is/isponsorblocktv/pypackage.nix
-index 949895763e11..788f52221b63 100644
---- a/pkgs/by-name/is/isponsorblocktv/pypackage.nix
-+++ b/pkgs/by-name/is/isponsorblocktv/pypackage.nix
-@@ -56,6 +56,7 @@ buildPythonApplication rec {
-     "pyytlounge"
-     "textual-slider"
-     "textual"
-+    "rich"
-   ];
- 
-   meta = {
+Looks good to me, thanks!
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>

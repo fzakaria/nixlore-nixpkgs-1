@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firefox: dedupe identically nativeMessageHosts packages
-Date: Wed, 13 Nov 2024 16:04:56 +0000
-Message-ID: <335253.merged.1731513896@nixpkgs.nixlore.dev>
-In-Reply-To: <335253@nixpkgs.nixlore.dev>
-References: <335253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-unstable: b7b64d959f -> 59575c19d8
+Date: Thu, 14 Nov 2024 08:35:31 +0000
+Message-ID: <335314.r2435368194@nixpkgs.nixlore.dev>
+In-Reply-To: <335314@nixpkgs.nixlore.dev>
+References: <335314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335253
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335314#pullrequestreview-2435368194
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9db65e0dd5b279d33fb55af5b8ec4041e3de5f0.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

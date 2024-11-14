@@ -1,30 +1,24 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/alist: init
-Date: Thu, 14 Nov 2024 11:54:18 +0000
-Message-ID: <355716.rc1842095560@nixpkgs.nixlore.dev>
-In-Reply-To: <355716.patch.662685a42111@nixpkgs.nixlore.dev>
-References: <355716@nixpkgs.nixlore.dev> <355716.patch.662685a42111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 0.1.10 -> 0.1.10.1
+Date: Thu, 14 Nov 2024 11:55:52 +0000
+Message-ID: <355868.rc1842097437@nixpkgs.nixlore.dev>
+In-Reply-To: <355868.rc1842040029@nixpkgs.nixlore.dev>
+References: <355868@nixpkgs.nixlore.dev> <355868.rc1842040029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r1842095560
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355868#discussion_r1842097437
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
-> @@ -0,0 +1,297 @@
-> [...]
-> +        type = lib.types.submodule {
-> +          freeformType = settingsFormat.type;
-> +          options = {
-> +            jwt_secret = lib.mkOption {
-> +              type = lib.types.attrsOf lib.types.path;
-> +              example = lib.literalExpression ''
-> +                {
-> +                  _secret = "/run/agenix/alist-jwt";
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -52,8 +43,8 @@ rustPlatform.buildRustPackage rec {
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
+>      outputHashes = {
+> -      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
+>        "libspa-0.8.0" = "sha256-kp5x5QhmgEqCrt7xDRfMFGoTK5IXOuvW2yOW02B8Ftk=";
+> +      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
 
-```suggestion
-                  _secret = /run/agenix/alist-jwt;
-```
-Also, remove `;` in the next line.
+yeah, wasn't looking to discuss this extensively (see: approved before I got any response), just felt out of place. update script outputting it is a perfectly valid justification; I just thought it was odd if this was *manually* reordered.

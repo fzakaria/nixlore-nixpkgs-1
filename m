@@ -1,51 +1,51 @@
-From: "bmanuel" <bmanuel@users.noreply.github.com>
+From: "Benjamin Manuel" <ben@benmanuel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jfrog-cli: 2.71.0 -> 2.71.4
-Date: Thu, 14 Nov 2024 18:00:44 +0000
-Message-ID: <355952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jfrog-cli: 2.71.0 -> 2.71.4
+Date: Thu, 14 Nov 2024 18:00:45 +0000
+Message-ID: <355952.patch.ab95b3badffa@nixpkgs.nixlore.dev>
+In-Reply-To: <355952@nixpkgs.nixlore.dev>
+References: <355952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355952/commits/ab95b3badffa878b88c9d27a3a509e9d706c3110
 X-GitHub-Login: bmanuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jfrog/jfrog-cli/releases/tag/v2.71.4
-https://github.com/jfrog/jfrog-cli/releases/tag/v2.71.3
-https://github.com/jfrog/jfrog-cli/releases/tag/v2.71.2
-https://github.com/jfrog/jfrog-cli/releases/tag/v2.71.1
-diff: https://github.com/jfrog/jfrog-cli/compare/v2.71.0...v2.71.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jf/jfrog-cli/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355952
-base-commit: 936d6a0a32e6e3fd29fe6c5cc760d8589d7e0558
+diff --git a/pkgs/by-name/jf/jfrog-cli/package.nix b/pkgs/by-name/jf/jfrog-cli/package.nix
+index 77cb107fa0c2..83a9def2f5ad 100644
+--- a/pkgs/by-name/jf/jfrog-cli/package.nix
++++ b/pkgs/by-name/jf/jfrog-cli/package.nix
+@@ -1,23 +1,23 @@
+ { lib
+-, buildGo123Module
++, buildGoModule
+ , fetchFromGitHub
+ , nodejs
+ , nix-update-script
+ }:
+ 
+-buildGo123Module rec {
++buildGoModule rec {
+   pname = "jfrog-cli";
+-  version = "2.71.0";
++  version = "2.71.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jfrog";
+     repo = "jfrog-cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hblOe6YMlfWBVvWD5MKEKvAB55jUx98OMeqFDdgVrmM=";
++    hash = "sha256-pC56OlSo05nMH+Adkg1v0Lba7Vd+bXeHRP4+Phvhlu8=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-px+eXSIOe3v4iNBibXAtcFMROrHq6YYJIHbCC7nhNS4=";
++  vendorHash = "sha256-d1VloSjvXAt10MsZwVJ0Fkg9pN+tcOE5vURy7hatg30=";
+ 
+   postPatch = ''
+     # Patch out broken test cleanup.

@@ -1,51 +1,106 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Thu, 14 Nov 2024 19:14:20 +0000
-Message-ID: <355973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchgit{,hub}: add tag argument
+Date: Thu, 14 Nov 2024 19:14:21 +0000
+Message-ID: <355973.patch.cb9f9a1e5a51@nixpkgs.nixlore.dev>
+In-Reply-To: <355973@nixpkgs.nixlore.dev>
+References: <355973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973/commits/cb9f9a1e5a51a87d59b373db7016cee1608debd5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's become a common pattern to use `rev = "refs/tags/${version}"` rather than just `rev = version` to ensure that the tag gets fetched rather than a branch that has the same name. This is done using boilerplate though, so let's add a simple abstraction for fetching tags instead.
-
-~~The first two commits are from https://github.com/NixOS/nixpkgs/pull/355685 which should be merged first. Please review those separately.~~
-
-This should be backported as it's a non-breaking addition and because people will likely want to make use of this in changes which they want to backport.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's become a common pattern to use `rev = "refs/tags/${version}"` rather than
+just `rev = version` to ensure that the tag gets fetched rather than a branch
+that has the same name. This has so far been done using boilerplate though, so
+let's add a simple abstraction to fetch a tag instead.
 ---
+ doc/build-helpers/fetchers.chapter.md      |  5 ++++-
+ pkgs/build-support/fetchgit/default.nix    |  5 ++++-
+ pkgs/build-support/fetchgithub/default.nix | 11 ++++++++---
+ 3 files changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355973
-base-commit: 949cdbb64c1401df633c657d962bc6cd9b289d1b
+diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+index d37a2fecaccd..567d47a1499b 100644
+--- a/doc/build-helpers/fetchers.chapter.md
++++ b/doc/build-helpers/fetchers.chapter.md
+@@ -755,6 +755,9 @@ Used with Subversion. Expects `url` to a Subversion directory, `rev`, and `hash`
+ 
+ Used with Git. Expects `url` to a Git repo, `rev`, and `hash`. `rev` in this case can be full the git commit id (SHA1 hash) or a tag name like `refs/tags/v1.0`.
+ 
++If you want to fetch a tag you should pass the `tag` parameter instead of `rev` which has the same effect as setting `rev = "refs/tags"/${version}"`.
++This is safer than just setting `rev = version` w.r.t. possible branch and tag name conflicts.
++
+ Additionally, the following optional arguments can be given:
+ 
+ *`fetchSubmodules`* (Boolean)
+@@ -833,7 +836,7 @@ A number of fetcher functions wrap part of `fetchurl` and `fetchzip`. They are m
+ 
+ ## `fetchFromGitHub` {#fetchfromgithub}
+ 
+-`fetchFromGitHub` expects four arguments. `owner` is a string corresponding to the GitHub user or organization that controls this repository. `repo` corresponds to the name of the software repository. These are located at the top of every GitHub HTML page as `owner`/`repo`. `rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git. Finally, `hash` corresponds to the hash of the extracted directory. Again, other hash algorithms are also available, but `hash` is currently preferred.
++`fetchFromGitHub` expects four arguments. `owner` is a string corresponding to the GitHub user or organization that controls this repository. `repo` corresponds to the name of the software repository. These are located at the top of every GitHub HTML page as `owner`/`repo`. `rev` corresponds to the Git commit hash or tag (e.g `v1.0`) that will be downloaded from Git. If you need to fetch a tag however, you should prefer to use the `tag` parameter which achieves this in a safer way with less boilerplate. Finally, `hash` corresponds to the hash of the extracted directory. Again, other hash algorithms are also available, but `hash` is currently preferred.
+ 
+ To use a different GitHub instance, use `githubBase` (defaults to `"github.com"`).
+ 
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 4c40cbcef7e1..6f4cbba982a0 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -13,7 +13,10 @@ in
+ lib.makeOverridable (lib.fetchers.withNormalizedHash { } (
+ # NOTE Please document parameter additions or changes in
+ #   doc/build-helpers/fetchers.chapter.md
+-{ url, rev ? "HEAD", leaveDotGit ? deepClone
++{ url
++, tag ? null
++, rev ? if tag != null then "refs/tags/${tag}" else "HEAD" # FIXME fetching HEAD by default is problematic at best
++, leaveDotGit ? deepClone
+ , outputHash ? lib.fakeHash, outputHashAlgo ? null
+ , fetchSubmodules ? true, deepClone ? false
+ , branchName ? null
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index d27a3df7d3df..de9912465a93 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -1,7 +1,10 @@
+ { lib, fetchgit, fetchzip }:
+ 
+ lib.makeOverridable (
+-{ owner, repo, rev, name ? "source"
++{ owner, repo
++, tag ? null
++, rev ? if tag != null then "refs/tags/${tag}" else null
++, name ? "source"
+ , fetchSubmodules ? false, leaveDotGit ? null
+ , deepClone ? false, private ? false, forceFetchGit ? false
+ , fetchLFS ? false
+@@ -11,6 +14,8 @@ lib.makeOverridable (
+ , ... # For hash agility
+ }@args:
+ 
++assert (lib.assertMsg (rev != null) "You must provide `fetchFromGitHub with a `rev` or `tag`.");
++
+ let
+ 
+   position = (if args.meta.description or null != null
+@@ -24,7 +29,7 @@ let
+     # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
+     position = "${position.file}:${toString position.line}";
+   };
+-  passthruAttrs = removeAttrs args [ "owner" "repo" "rev" "fetchSubmodules" "forceFetchGit" "private" "githubBase" "varPrefix" ];
++  passthruAttrs = removeAttrs args [ "owner" "repo" "tag" "rev" "fetchSubmodules" "forceFetchGit" "private" "githubBase" "varPrefix" ];
+   varBase = "NIX${lib.optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
+   useFetchGit = fetchSubmodules || (leaveDotGit == true) || deepClone || forceFetchGit || fetchLFS || (sparseCheckout != []);
+   # We prefer fetchzip in cases we don't need submodules as the hash
+@@ -53,7 +58,7 @@ let
+ 
+   fetcherArgs = (if useFetchGit
+     then {
+-      inherit rev deepClone fetchSubmodules sparseCheckout fetchLFS; url = gitRepoUrl;
++      inherit tag rev deepClone fetchSubmodules sparseCheckout fetchLFS; url = gitRepoUrl;
+     } // lib.optionalAttrs (leaveDotGit != null) { inherit leaveDotGit; }
+     else {
+       url = "${baseUrl}/archive/${rev}.tar.gz";

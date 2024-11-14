@@ -1,12 +1,12 @@
 From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Thu, 14 Nov 2024 23:03:41 +0000
-Message-ID: <355484.rc1842992197@nixpkgs.nixlore.dev>
-In-Reply-To: <355484.rc1842550658@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev> <355484.rc1842550658@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 23:03:48 +0000
+Message-ID: <355484.rc1842992282@nixpkgs.nixlore.dev>
+In-Reply-To: <355484.rc1842550002@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev> <355484.rc1842550002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842992197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842992282
 X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +    }
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  installShellFiles,
+> +  git,
+> +  jq,
+> +}:
 > +
-> +    installShellCompletion --zsh completions/_wt_completion
-> +    installShellCompletion --bash completions/wt_completion
-> +    installShellCompletion --fish completions/wt.fish
-> +  '';
-> +
-> +  meta = with lib; {
+> +stdenv.mkDerivation rec {
 
 Fixed in 7c2dda4abd2b5cef40276badf4f57dd391bc209f

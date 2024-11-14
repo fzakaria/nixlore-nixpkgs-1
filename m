@@ -1,23 +1,27 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/linkwarden: init module, linkwarden: init at 2.13.0
-Date: Thu, 14 Nov 2024 15:29:20 +0000
-Message-ID: <347353.rc1842424899@nixpkgs.nixlore.dev>
-In-Reply-To: <347353.rc1842129324@nixpkgs.nixlore.dev>
-References: <347353@nixpkgs.nixlore.dev> <347353.rc1842129324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
+Date: Thu, 14 Nov 2024 16:02:00 +0000
+Message-ID: <347194.rc1842481602@nixpkgs.nixlore.dev>
+In-Reply-To: <347194.rc1821551348@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev> <347194.rc1821551348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347353#discussion_r1842424899
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1842481602
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -42,7 +42,7 @@
->    by setting up custom EDID files and forcing kernel/framebuffer modes.
->  
->  - [`services.displayManager.ly`](#opt-services.displayManager.ly.enable) is a new module for configuring the display manager [ly](https://github.com/fairyglade/ly),
-> -  a TUI-based replacement for SDDM and LightDM meant for window manager users.
-> +  a TUI-based replacement for SDDM and LightDM meant for window manager users.rl-24
+> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
+> @@ -71,26 +75,20 @@ wrapPythonProgramsIn() {
+> [...]
+> -                        local -a user_args="(${makeWrapperArgs:-})"
+> -                    fi
+> -
+> -                    local -a wrapProgramArgs=("${wrap_args[@]}" "${user_args[@]}")
+> +                    # If makeWrapperArgs is IFS-separated string,
+> +                    # Bash-expand it for compatibility purposes.
+> +                    expandStringAndConcatTo wrapProgramArgs makeWrapperArgs
+> +                    echoCmd 'wrapProgram args' "${wrapProgramArgs[@]}"
 
-done
+I'll drop the commit.

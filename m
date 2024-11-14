@@ -1,36 +1,52 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fx-cast-bridge: nixfmt
-Date: Thu, 14 Nov 2024 19:48:58 +0000
-Message-ID: <355984.patch.a77f9b22ad13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fx-cast-bridge: disable on aarch64-linux
+Date: Thu, 14 Nov 2024 19:48:59 +0000
+Message-ID: <355984.patch.fd16dd7fe002@nixpkgs.nixlore.dev>
 In-Reply-To: <355984@nixpkgs.nixlore.dev>
 References: <355984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355984/commits/a77f9b22ad139d3ddbe07627730353f5bbd1ece6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355984/commits/fd16dd7fe0022bf77e2e2a63b7438694df698649
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5bab48a3a4b9626fa2291c340a15331bfa7dcd6)
+(cherry picked from commit e1e70bdd0bb231cfdcf3536295b1773759ed2fb5)
 ---
- pkgs/by-name/fx/fx-cast-bridge/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/fx/fx-cast-bridge/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fx/fx-cast-bridge/package.nix b/pkgs/by-name/fx/fx-cast-bridge/package.nix
-index 8ea1c785b01b..a915cdd360fe 100644
+index a915cdd360fe..99e7e80a9431 100644
 --- a/pkgs/by-name/fx/fx-cast-bridge/package.nix
 +++ b/pkgs/by-name/fx/fx-cast-bridge/package.nix
-@@ -1,4 +1,11 @@
--{ lib, buildNpmPackage, fetchFromGitHub, avahi-compat, nodejs_18, python3 }:
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  avahi-compat,
-+  nodejs_18,
-+  python3,
-+}:
+@@ -5,6 +5,7 @@
+   avahi-compat,
+   nodejs_18,
+   python3,
++  stdenv,
+ }:
  
  buildNpmPackage rec {
-   pname = "fx-cast-bridge";
+@@ -55,11 +56,17 @@ buildNpmPackage rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Implementation of the Chrome Sender API (Chromecast) within Firefox";
+     homepage = "https://hensm.github.io/fx_cast/";
+-    license = licenses.mit;
+-    maintainers = [ ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-darwin"
++      "x86_64-darwin"
++    ]; # aarch64-linux wasn't support in upstream according to README
++    broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "fx_cast_bridge";
+   };
+ }

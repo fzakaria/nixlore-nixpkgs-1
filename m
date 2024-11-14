@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: use same k3s package in multi-node test
-Date: Thu, 14 Nov 2024 22:36:23 +0000
-Message-ID: <355964.merged.1731623783@nixpkgs.nixlore.dev>
-In-Reply-To: <355964@nixpkgs.nixlore.dev>
-References: <355964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
+Date: Thu, 14 Nov 2024 22:40:10 +0000
+Message-ID: <355989.c2477549555@nixpkgs.nixlore.dev>
+In-Reply-To: <355989@nixpkgs.nixlore.dev>
+References: <355989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355964
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2477549555
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 360e88231c3137c6aedc60c7f5570ae1722ec83e.
+If there is, I'm not aware of it.

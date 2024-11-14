@@ -1,54 +1,87 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioelectricitymaps: refactor
-Date: Thu, 14 Nov 2024 08:55:50 +0000
-Message-ID: <355864.patch.28a76a17bf5f@nixpkgs.nixlore.dev>
-In-Reply-To: <355864@nixpkgs.nixlore.dev>
-References: <355864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 9.12.3 -> 9.14.2
+Date: Thu, 14 Nov 2024 08:57:54 +0000
+Message-ID: <355664.c2475767317@nixpkgs.nixlore.dev>
+In-Reply-To: <355664@nixpkgs.nixlore.dev>
+References: <355664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355864/commits/28a76a17bf5fa1e3369c1cdc2df78d119757169c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355664#issuecomment-2475767317
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioelectricitymaps/default.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-index be03d2de043a..b02c3eed7f0f 100644
---- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
-+++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-@@ -8,6 +8,7 @@
-   orjson,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   syrupy,
-@@ -29,12 +30,12 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-warn "--cov" ""
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-   '';
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     mashumaro
-     orjson
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aioresponses
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-     syrupy
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355664`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- gitbutler
+
+  :white_check_mark: 54 packages built:
+
+- astro-language-server
+- authelia
+- autoprefixer
+- cdxgen
+- clash-verge-rev
+- daed
+- en-croissant
+- equibop
+- equicord
+- follow
+- goofcord
+- gui-for-clash
+- gui-for-singbox
+- heroic
+- heroic-unwrapped
+- homebox
+- legcord
+- lemmy-ui
+- metacubexd
+- misskey
+- modrinth-app
+- modrinth-app-unwrapped
+- n8n
+- overlayed
+- pgrok
+- pgrok.server
+- pnpm (pnpm_9)
+- podman-desktop
+- postcss-cli
+- pot
+- renovate
+- rsshub
+- shadcn
+- siyuan
+- sketchybar-app-font
+- stylelint-lsp
+- surrealist
+- syncyomi
+- tabby-agent
+- taler-challenger
+- taler-merchant
+- taler-sync
+- taler-wallet-core
+- teleport (teleport_16)
+- teleport.client (teleport_16.client)
+- vencord
+- vencord-web-extension
+- vesktop
+- vikunja
+- wealthfolio
+- webcord-vencord
+- wrangler
+- youtube-music
+- zenn-cli
+
+`gitbutler` fails on master too.
+
+I'm not sure why ofborg-eval [falied](https://gist.github.com/GrahamcOfBorg/3923439680a74d759ad5a5934e4bb469), maybe just needs a rebase?

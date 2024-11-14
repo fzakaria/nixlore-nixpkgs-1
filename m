@@ -1,127 +1,206 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos-generate-config: Set linuxPackages_latest when ISO boots latest kernel
-Date: Thu, 14 Nov 2024 12:11:16 +0000
-Message-ID: <355893.patch.674a41e91344@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] iso-image: Combine GNOME and Plasma flavors
+Date: Thu, 14 Nov 2024 12:11:17 +0000
+Message-ID: <355893.patch.a2636dae467e@nixpkgs.nixlore.dev>
 In-Reply-To: <355893@nixpkgs.nixlore.dev>
 References: <355893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/674a41e913441d6010fbf42d290bd590a8fb028e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/a2636dae467e16b48ff7f82a83d739679f9e21f2
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows users to choose between the two during bootup rather than
+at download time.
 ---
- nixos/modules/installer/cd-dvd/latest-kernel.nix |  4 ++++
- .../tools/manpages/nixos-generate-config.8       |  4 ++++
- .../installer/tools/nixos-generate-config.pl     | 16 ++++++++++++++++
- nixos/modules/installer/tools/tools.nix          |  7 ++++++-
- 4 files changed, 30 insertions(+), 1 deletion(-)
+ ...tallation-cd-graphical-calamares-gnome.nix |  4 +-
+ ...llation-cd-graphical-calamares-plasma5.nix |  4 +-
+ ...llation-cd-graphical-calamares-plasma6.nix |  4 +-
+ .../installation-cd-graphical-combined.nix    | 52 +++++++++++++++++++
+ .../installation-cd-graphical-gnome.nix       |  4 +-
+ .../installation-cd-graphical-plasma5.nix     |  4 +-
+ nixos/release.nix                             | 18 ++-----
+ 7 files changed, 65 insertions(+), 25 deletions(-)
+ create mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix
 
-diff --git a/nixos/modules/installer/cd-dvd/latest-kernel.nix b/nixos/modules/installer/cd-dvd/latest-kernel.nix
-index ac2baaf9ff69..53b9af38ba0b 100644
---- a/nixos/modules/installer/cd-dvd/latest-kernel.nix
-+++ b/nixos/modules/installer/cd-dvd/latest-kernel.nix
-@@ -2,4 +2,8 @@
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
+index 81d59f55db7c..eda704381db0 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
+@@ -1,11 +1,11 @@
+ # This module defines a NixOS installation CD that contains GNOME.
+ 
+-{ pkgs, ... }:
++{ lib, pkgs, ... }:
+ 
  {
-   boot.kernelPackages = pkgs.linuxPackages_latest;
-   boot.supportedFilesystems.zfs = false;
-+  environment.etc."nixos-generate-config.conf".text = ''
-+    [Defaults]
-+    Kernel=latest
-+  '';
- }
-diff --git a/nixos/modules/installer/tools/manpages/nixos-generate-config.8 b/nixos/modules/installer/tools/manpages/nixos-generate-config.8
-index 33afcc2d3b02..622a4a2c1180 100644
---- a/nixos/modules/installer/tools/manpages/nixos-generate-config.8
-+++ b/nixos/modules/installer/tools/manpages/nixos-generate-config.8
-@@ -13,6 +13,7 @@
- .Op Fl -root Ar root
- .Op Fl -dir Ar dir
- .Op Fl -flake
-+.Op Fl -kernel Ar <lts|latest>
- .
- .
- .
-@@ -66,6 +67,9 @@ instead of
- .Pa /etc/nixos Ns
- \&.
- .
-+.It Fl -kernel Ar <lts|latest>
-+Set the kernel in the generated configuration file.
-+.
- .It Fl -force
- Overwrite
- .Pa /etc/nixos/configuration.nix
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 1168abafb157..6f1e98a585bc 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -38,11 +38,13 @@ my $force = 0;
- my $noFilesystems = 0;
- my $flake = 0;
- my $showHardwareConfig = 0;
-+my $kernel = "lts";
+   imports = [ ./installation-cd-graphical-calamares.nix ];
  
- if (-e "/etc/nixos-generate-config.conf") {
-     my $cfg = new Config::IniFiles -file => "/etc/nixos-generate-config.conf";
-     $outDir = $cfg->val("Defaults", "Directory") // $outDir;
-     $rootDir = $cfg->val("Defaults", "RootDirectory") // $rootDir;
-+    $kernel = $cfg->val("Defaults", "Kernel") // $kernel;
- }
+-  isoImage.edition = "gnome";
++  isoImage.edition = lib.mkDefault "gnome";
  
- for (my $n = 0; $n < scalar @ARGV; $n++) {
-@@ -73,6 +75,11 @@ for (my $n = 0; $n < scalar @ARGV; $n++) {
-     elsif ($arg eq "--flake") {
-         $flake = 1;
-     }
-+    elsif ($arg eq "--kernel") {
-+        $n++;
-+        $kernel = $ARGV[$n];
-+        die "$0: ‘--kernel’ requires an argument\n" unless defined $kernel;
-+    }
-     else {
-         die "$0: unrecognized argument ‘$arg’\n";
-     }
-@@ -80,6 +87,7 @@ for (my $n = 0; $n < scalar @ARGV; $n++) {
+   services.xserver.desktopManager.gnome = {
+     # Add Firefox and other tools useful for installation to the launcher
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
+index c322efb683d6..a8a30ca42b52 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
+@@ -1,12 +1,12 @@
+ # This module defines a NixOS installation CD that contains X11 and
+ # Plasma 5.
  
- $rootDir =~ s/\/*$//; # remove trailing slashes
- $rootDir = File::Spec->rel2abs($rootDir); # resolve absolute path
-+die "$0: invalid kernel: '$kernel'" unless $kernel eq "lts" || $kernel eq "latest";
+-{ pkgs, ... }:
++{ lib, pkgs, ... }:
  
- my @attrs = ();
- my @kernelModules = ();
-@@ -716,6 +724,14 @@ EOF
- EOF
-         }
+ {
+   imports = [ ./installation-cd-graphical-calamares.nix ];
  
-+        if ($kernel eq "latest") {
-+            $bootLoaderConfig .= <<EOF;
+-  isoImage.edition = "plasma5";
++  isoImage.edition = lib.mkDefault "plasma5";
+ 
+   services.xserver.desktopManager.plasma5 = {
+     enable = true;
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
+index e420300e4166..f71a624156cd 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
+@@ -1,11 +1,11 @@
+ # This module defines a NixOS installation CD that contains Plasma 6.
+ 
+-{ pkgs, ... }:
++{ lib, pkgs, ... }:
+ 
+ {
+   imports = [ ./installation-cd-graphical-calamares.nix ];
+ 
+-  isoImage.edition = "plasma6";
++  isoImage.edition = lib.mkDefault "plasma6";
+ 
+   services.desktopManager.plasma6.enable = true;
+ 
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix
+new file mode 100644
+index 000000000000..832b775ad8bd
+--- /dev/null
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix
+@@ -0,0 +1,52 @@
++# This configuration uses a specialisation for each desired boot
++# configuration, and a common parent configuration for all of them
++# that's hidden. This allows users to import this module alongside
++# their own and get the full array of specialisations inheriting the
++# users' settings.
 +
-+  # Use latest kernel.
-+  boot.kernelPackages = pkgs.linuxPackages_latest;
-+EOF
-+        }
++{ lib, ... }:
++{
++  imports = [ ./installation-cd-base.nix ];
++  isoImage.edition = "graphical";
++  isoImage.showConfiguration = lib.mkDefault false;
 +
-         my $networkingDhcpConfig = generateNetworkingDhcpConfig();
++  specialisation = {
++    gnome.configuration =
++      { config, ... }:
++      {
++        imports = [ ./installation-cd-graphical-calamares-gnome.nix ];
++        isoImage.showConfiguration = true;
++        isoImage.configurationName = "GNOME (Linux LTS)";
++      };
++
++    gnome_latest_kernel.configuration =
++      { config, ... }:
++      {
++        imports = [
++          ./installation-cd-graphical-calamares-gnome.nix
++          ./latest-kernel.nix
++        ];
++        isoImage.showConfiguration = true;
++        isoImage.configurationName = "GNOME (Linux ${config.boot.kernelPackages.kernel.version})";
++      };
++
++    plasma.configuration =
++      { config, ... }:
++      {
++        imports = [ ./installation-cd-graphical-calamares-plasma6.nix ];
++        isoImage.showConfiguration = true;
++        isoImage.configurationName = "Plasma (Linux LTS)";
++      };
++
++    plasma_latest_kernel.configuration =
++      { config, ... }:
++      {
++        imports = [
++          ./installation-cd-graphical-calamares-plasma6.nix
++          ./latest-kernel.nix
++        ];
++        isoImage.showConfiguration = true;
++        isoImage.configurationName = "Plasma (Linux ${config.boot.kernelPackages.kernel.version})";
++      };
++  };
++}
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
+index b3c605e3f94d..7b355b191455 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
+@@ -1,11 +1,11 @@
+ # This module defines a NixOS installation CD that contains GNOME.
  
-         my $xserverConfig = generateXserverConfig();
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 9dbb75452ee6..74a22b1b6b36 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -30,7 +30,12 @@ let
-     name = "nixos-generate-config";
-     src = ./nixos-generate-config.pl;
-     replacements = {
--      perl = "${pkgs.perl.withPackages (p: [ p.FileSlurp ])}/bin/perl";
-+      perl = "${
-+        pkgs.perl.withPackages (p: [
-+          p.FileSlurp
-+          p.ConfigIniFiles
-+        ])
-+      }/bin/perl";
-       hostPlatformSystem = pkgs.stdenv.hostPlatform.system;
-       detectvirt = "${config.systemd.package}/bin/systemd-detect-virt";
-       btrfs = "${pkgs.btrfs-progs}/bin/btrfs";
+-{ ... }:
++{ lib, ... }:
+ 
+ {
+   imports = [ ./installation-cd-graphical-base.nix ];
+ 
+-  isoImage.edition = "gnome";
++  isoImage.edition = lib.mkDefault "gnome";
+ 
+   services.xserver.desktopManager.gnome = {
+     # Add Firefox and other tools useful for installation to the launcher
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
+index 4f7b7d4b2bf9..f41d34c65e79 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
+@@ -1,12 +1,12 @@
+ # This module defines a NixOS installation CD that contains X11 and
+ # Plasma 5.
+ 
+-{ pkgs, ... }:
++{ lib, pkgs, ... }:
+ 
+ {
+   imports = [ ./installation-cd-graphical-base.nix ];
+ 
+-  isoImage.edition = "plasma5";
++  isoImage.edition = lib.mkDefault "plasma5";
+ 
+   services.xserver.desktopManager.plasma5 = {
+     enable = true;
+diff --git a/nixos/release.nix b/nixos/release.nix
+index dabd9cf47ed2..2f916e0ee995 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -169,21 +169,9 @@ in rec {
+     inherit system;
+   });
+ 
+-  iso_plasma5 = forMatchingSystems supportedSystems (system: makeIso {
+-    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix;
+-    type = "plasma5";
+-    inherit system;
+-  });
+-
+-  iso_plasma6 = forMatchingSystems supportedSystems (system: makeIso {
+-    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix;
+-    type = "plasma6";
+-    inherit system;
+-  });
+-
+-  iso_gnome = forMatchingSystems supportedSystems (system: makeIso {
+-    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix;
+-    type = "gnome";
++  iso_graphical = forAllSystems (system: makeIso {
++    module = ./modules/installer/cd-dvd/installation-cd-graphical-combined.nix;
++    type = "graphical";
+     inherit system;
+   });
+ 

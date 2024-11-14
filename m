@@ -1,47 +1,142 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/mopidy: test & cleanup
-Date: Thu, 14 Nov 2024 22:41:32 +0000
-Message-ID: <356021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/mopidy: remove "with" statment
+Date: Thu, 14 Nov 2024 22:41:33 +0000
+Message-ID: <356021.patch.fba9ba64b37a@nixpkgs.nixlore.dev>
+In-Reply-To: <356021@nixpkgs.nixlore.dev>
+References: <356021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356021/commits/fba9ba64b37a27c67268ce1db492c7b4ab423130
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding test and cleanup
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/audio/mopidy.nix | 50 +++++++++++--------------
+ 1 file changed, 21 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356021
-base-commit: 0c585a601a6e505c8277bc6d181993090f67ccb0
+diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
+index 3e0241c10b81..a83c4fbc0006 100644
+--- a/nixos/modules/services/audio/mopidy.nix
++++ b/nixos/modules/services/audio/mopidy.nix
+@@ -1,24 +1,20 @@
+ { config, lib, pkgs, ... }:
+-
+-with pkgs;
+-with lib;
+-
+ let
+   uid = config.ids.uids.mopidy;
+   gid = config.ids.gids.mopidy;
+   cfg = config.services.mopidy;
+ 
+-  mopidyConf = writeText "mopidy.conf" cfg.configuration;
++  mopidyConf = pkgs.writeText "mopidy.conf" cfg.configuration;
+ 
+-  mopidyEnv = buildEnv {
+-    name = "mopidy-with-extensions-${mopidy.version}";
++  mopidyEnv = pkgs.buildEnv {
++    name = "mopidy-with-extensions-${pkgs.mopidy.version}";
+     ignoreCollisions = true;
+-    paths = closePropagation cfg.extensionPackages;
+-    pathsToLink = [ "/${mopidyPackages.python.sitePackages}" ];
+-    nativeBuildInputs = [ makeWrapper ];
++    paths = lib.closePropagation cfg.extensionPackages;
++    pathsToLink = [ "/${pkgs.mopidyPackages.python.sitePackages}" ];
++    nativeBuildInputs = [ pkgs.makeWrapper ];
+     postBuild = ''
+-      makeWrapper ${mopidy}/bin/mopidy $out/bin/mopidy \
+-        --prefix PYTHONPATH : $out/${mopidyPackages.python.sitePackages}
++      makeWrapper ${pkgs.mopidy}/bin/mopidy $out/bin/mopidy \
++        --prefix PYTHONPATH : $out/${pkgs.mopidyPackages.python.sitePackages}
+     '';
+   };
+ in {
+@@ -27,49 +23,47 @@ in {
+ 
+     services.mopidy = {
+ 
+-      enable = mkEnableOption "Mopidy, a music player daemon";
++      enable = lib.mkEnableOption "Mopidy, a music player daemon";
+ 
+-      dataDir = mkOption {
++      dataDir = lib.mkOption {
+         default = "/var/lib/mopidy";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           The directory where Mopidy stores its state.
+         '';
+       };
+ 
+-      extensionPackages = mkOption {
++      extensionPackages = lib.mkOption {
+         default = [];
+-        type = types.listOf types.package;
+-        example = literalExpression "[ pkgs.mopidy-spotify ]";
++        type = lib.types.listOf lib.types.package;
++        example = lib.literalExpression "[ pkgs.mopidy-spotify ]";
+         description = ''
+           Mopidy extensions that should be loaded by the service.
+         '';
+       };
+ 
+-      configuration = mkOption {
++      configuration = lib.mkOption {
+         default = "";
+-        type = types.lines;
++        type = lib.types.lines;
+         description = ''
+           The configuration that Mopidy should use.
+         '';
+       };
+ 
+-      extraConfigFiles = mkOption {
++      extraConfigFiles = lib.mkOption {
+         default = [];
+-        type = types.listOf types.str;
++        type = lib.types.listOf lib.types.str;
+         description = ''
+           Extra config file read by Mopidy when the service starts.
+           Later files in the list overrides earlier configuration.
+         '';
+       };
+-
+     };
+-
+   };
+ 
+   ###### implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+ 
+     systemd.tmpfiles.settings."10-mopidy".${cfg.dataDir}.d = {
+       user = "mopidy";
+@@ -82,7 +76,7 @@ in {
+       wants = [ "network-online.target" ];
+       description = "mopidy music player daemon";
+       serviceConfig = {
+-        ExecStart = "${mopidyEnv}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)}";
++        ExecStart = "${mopidyEnv}/bin/mopidy --config ${lib.concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)}";
+         User = "mopidy";
+       };
+     };
+@@ -90,7 +84,7 @@ in {
+     systemd.services.mopidy-scan = {
+       description = "mopidy local files scanner";
+       serviceConfig = {
+-        ExecStart = "${mopidyEnv}/bin/mopidy --config ${concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)} local scan";
++        ExecStart = "${mopidyEnv}/bin/mopidy --config ${lib.concatStringsSep ":" ([mopidyConf] ++ cfg.extraConfigFiles)} local scan";
+         User = "mopidy";
+         Type = "oneshot";
+       };
+@@ -105,7 +99,5 @@ in {
+     };
+ 
+     users.groups.mopidy.gid = gid;
+-
+   };
+-
+ }

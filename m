@@ -1,26 +1,15 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Thu, 14 Nov 2024 03:43:54 +0000
-Message-ID: <354032.c2475351346@nixpkgs.nixlore.dev>
-In-Reply-To: <354032@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
+Date: Thu, 14 Nov 2024 07:28:44 +0000
+Message-ID: <353724.c2475608717@nixpkgs.nixlore.dev>
+In-Reply-To: <353724@nixpkgs.nixlore.dev>
+References: <353724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-2475351346
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#issuecomment-2475608717
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 354032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  3 packages built:
-
-- netbird
-- netbird-server
-- netbird-ui
+sorry, i should have specified. it seems for me it failed stating some 404 on the archive url. i'm not sure why that is, tho i did try twice. maybe this works better for someone else?

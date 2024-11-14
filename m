@@ -1,49 +1,70 @@
-From: "pi8027" <pi8027@users.noreply.github.com>
+From: "Kazuhiko Sakaguchi" <pi8027@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.lemma-overloading: init at 8.12
-Date: Thu, 14 Nov 2024 13:17:17 +0000
-Message-ID: <355908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.lemma-overloading: init at 8.12
+Date: Thu, 14 Nov 2024 13:17:18 +0000
+Message-ID: <355908.patch.43a720de02aa@nixpkgs.nixlore.dev>
+In-Reply-To: <355908@nixpkgs.nixlore.dev>
+References: <355908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355908/commits/43a720de02aa321da1f57bca38fe8590c0297e46
 X-GitHub-Login: pi8027
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new Coq package [lemma-overloading](https://github.com/coq-community/lemma-overloading)
-
-@CohenCyril
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../coq-modules/lemma-overloading/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/lemma-overloading/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355908
-base-commit: e669d74f8f6f05af4248dedef47bad26faaeb919
+diff --git a/pkgs/development/coq-modules/lemma-overloading/default.nix b/pkgs/development/coq-modules/lemma-overloading/default.nix
+new file mode 100644
+index 000000000000..8f4f12b02ba4
+--- /dev/null
++++ b/pkgs/development/coq-modules/lemma-overloading/default.nix
+@@ -0,0 +1,32 @@
++{ lib, mkCoqDerivation, coq, mathcomp-ssreflect, version ? null }:
++
++mkCoqDerivation rec {
++  pname = "lemma-overloading";
++  inherit version;
++
++  defaultVersion = with lib.versions;
++     lib.switch [ coq.coq-version mathcomp-ssreflect.version ] [
++       { cases = [ (range "8.10" "8.12") (range "1.7" "1.11") ]; out = "8.12.0"; }
++       { cases = [ (range "8.10" "8.11") (range "1.7" "1.11") ]; out = "8.11.0"; }
++       { cases = [ (range "8.8" "8.11") (range "1.7" "1.10") ]; out = "8.10.0"; }
++       { cases = [ (range "8.8" "8.9") (range "1.7" "1.8") ]; out = "8.9.0"; }
++       { cases = [ (isEq "8.8") (range "1.6.2" "1.7") ]; out = "8.8.0"; }
++     ] null;
++
++  release = {
++    "8.12.0".sha256 = "sha256-ul1IhxFwhLTy3+rmo3gvjHI3Z8A8avN0Rzq0YDy2bjs=";
++    "8.11.0".sha256 = "sha256-RI3KdSEYxUbjfZWKO7atGdEqDU8WmLJSFeF6TLlgUFc=";
++    "8.10.0".sha256 = "sha256-qpHh/iz2fFtGwUedjJ6fuOh8uq1mlL4ETxc9zDJ6800=";
++    "8.9.0".sha256 = "sha256-dE9O94DvcF93TUTU7ky9pvGZgTtPZWz6826b6Js/nHc=";
++    "8.8.0".sha256 = "sha256-Iq3KfESMnZF8hhGKuvZHx+hAMEaoCP7MhhQEI6xfoO8=";
++  };
++  releaseRev = v: "v${v}";
++
++  propagatedBuildInputs = [ mathcomp-ssreflect ];
++
++  meta = with lib; {
++    description = "Libraries demonstrating design patterns for programming and proving with canonical structures in Coq";
++    maintainers = with lib.maintainers; [ cohencyril ];
++    license = licenses.gpl3Plus;
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index dbee4637a848..e757116796ab 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -87,6 +87,7 @@ let
+       ITree = callPackage ../development/coq-modules/ITree { };
+       itree-io = callPackage ../development/coq-modules/itree-io { };
+       json = callPackage ../development/coq-modules/json {};
++      lemma-overloading = callPackage ../development/coq-modules/lemma-overloading {};
+       LibHyps = callPackage ../development/coq-modules/LibHyps {};
+       ltac2 = callPackage ../development/coq-modules/ltac2 {};
+       math-classes = callPackage ../development/coq-modules/math-classes { };

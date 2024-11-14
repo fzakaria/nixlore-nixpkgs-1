@@ -1,27 +1,17 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Thu, 14 Nov 2024 12:01:15 +0000
-Message-ID: <355785.rc1842104214@nixpkgs.nixlore.dev>
-In-Reply-To: <355785.rc1842013028@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev> <355785.rc1842013028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.28.1 -> 0.30.0
+Date: Thu, 14 Nov 2024 12:05:35 +0000
+Message-ID: <355839.c2476179384@nixpkgs.nixlore.dev>
+In-Reply-To: <355839@nixpkgs.nixlore.dev>
+References: <355839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842104214
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355839#issuecomment-2476179384
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/porn-vault.nix b/nixos/modules/services/web-apps/porn-vault.nix
-> @@ -0,0 +1,269 @@
-> [...]
-> +
-> +    environment.etc = mkIf cfg.config.enable {
-> +      "porn-vault/config.json".source = configFormat.generate "config.json" cfg.config.settings;
-> +    };
-> +
-> +    networking.firewall = lib.mkIf cfg.openFirewall {
-> +      allowedTCPPorts = [ cfg.port ];
-> +      allowedUDPPorts = [ cfg.port ];
+> Thanks for the super quick response! Just out of curiosity, will this mean the auto-update bot will start running and therefore opening PRs again for this package?
 
-No idea tbh
+I dunno, it might have just been slow tbh

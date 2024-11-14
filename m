@@ -1,27 +1,44 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Thu, 14 Nov 2024 16:17:54 +0000
-Message-ID: <355647.rc1842524698@nixpkgs.nixlore.dev>
-In-Reply-To: <355647.patch.404329d2c6fb@nixpkgs.nixlore.dev>
-References: <355647@nixpkgs.nixlore.dev> <355647.patch.404329d2c6fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vencord: 1.10.6 -> 1.10.7, set VENCORD_HASH to finalAttrs.version
+Date: Thu, 14 Nov 2024 16:18:14 +0000
+Message-ID: <355767.c2476844938@nixpkgs.nixlore.dev>
+In-Reply-To: <355767@nixpkgs.nixlore.dev>
+References: <355767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#discussion_r1842524698
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355767#issuecomment-2476844938
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +python3.pkgs.buildPythonPackage {
-> +  pname = "vmlinux-to-elf";
-> +  version = "unstable-2024-07-20";
-> +
-> +  doCheck = false;
-> +
-> +  dependencies = builtins.attrValues {
-> +    inherit (python3.pkgs) zstandard lz4;
+## `nixpkgs-review` result
 
-Just do `with python3.pkgs; [ ... ]`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355767`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vencord
+- vencord-web-extension
+- webcord-vencord
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vencord
+- vencord-web-extension
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vencord
+- vencord-web-extension

@@ -1,33 +1,25 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module request: net-snmp
-Date: Thu, 14 Nov 2024 20:16:20 +0000
-Message-ID: <355992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rJava: set JAVA_HOME, fixes darwin
+Date: Thu, 14 Nov 2024 20:17:43 +0000
+Message-ID: <355931.rc1842838206@nixpkgs.nixlore.dev>
+In-Reply-To: <355931.patch.9543eeea3a58@nixpkgs.nixlore.dev>
+References: <355931@nixpkgs.nixlore.dev> <355931.patch.9543eeea3a58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355992
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355931#discussion_r1842838206
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> @@ -1286,6 +1286,10 @@ let
+>        preConfigure = ''
+>          export JAVA_CPPFLAGS=-I${pkgs.jdk}/include/
+>          export JAVA_HOME=${pkgs.jdk}
+> +        substituteInPlace R/zzz.R.in \
+> +          --replace-fail ".onLoad <- function(libname, pkgname) {" \
+> +            ".onLoad <- function(libname, pkgname) {
+> +             Sys.setenv(\"JAVA_HOME\" = Sys.getenv(\"JAVA_HOME\", unset = \"${pkgs.jdk}\"))"
 
-A Net-SNMP NixOS module with support for setting up a systemd service, configuring everything, providing an option to open firewall ports, and initializing users for SNMPv3 would be extremely helpful.
-
-## Notify maintainers
-
-There are no maintainers :'(
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/355992
+This belongs to `postPatch`.

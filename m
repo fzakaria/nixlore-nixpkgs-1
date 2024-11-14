@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
-Date: Thu, 14 Nov 2024 20:21:31 +0000
-Message-ID: <355989.c2477337306@nixpkgs.nixlore.dev>
-In-Reply-To: <355989@nixpkgs.nixlore.dev>
-References: <355989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-keepassxc: use new Darwin SDK pattern
+Date: Thu, 14 Nov 2024 20:21:35 +0000
+Message-ID: <355599.r2437124159@nixpkgs.nixlore.dev>
+In-Reply-To: <355599@nixpkgs.nixlore.dev>
+References: <355599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2477337306
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355599#pullrequestreview-2437124159
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we have a tracking issue for this? I learned the other day that Debian is phasing out PCRE because of security concerns, so we should probably follow suit.
+Approved.
+
+Thanks!
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

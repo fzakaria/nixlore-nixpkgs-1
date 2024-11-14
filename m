@@ -1,22 +1,27 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Thu, 14 Nov 2024 16:34:04 +0000
-Message-ID: <355484.rc1842552535@nixpkgs.nixlore.dev>
-In-Reply-To: <355484.patch.e5bd86b7518c@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev> <355484.patch.e5bd86b7518c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conduktor-ctl: init at 0.4.0
+Date: Thu, 14 Nov 2024 16:35:50 +0000
+Message-ID: <355458.rc1842555126@nixpkgs.nixlore.dev>
+In-Reply-To: <355458.patch.b5e8ee3b3abf@nixpkgs.nixlore.dev>
+References: <355458@nixpkgs.nixlore.dev> <355458.patch.b5e8ee3b3abf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842552535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355458#discussion_r1842555126
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10357,6 +10357,18 @@
->      githubId = 1476865;
->      name = "jigglycrumb";
->    };
-> +  jiriks74 = {
+> diff --git a/pkgs/by-name/co/conduktor-ctl/package.nix b/pkgs/by-name/co/conduktor-ctl/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Conduktor CLI to perform operations directly from your command line or a CI/CD pipeline";
+> +    homepage = "https://github.com/conduktor/ctl";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ marnas ];
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> +  };
 
-Oh and this should be a separate commit
+Missing mainProgram

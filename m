@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/duckdns: init module
-Date: Thu, 14 Nov 2024 16:29:11 +0000
-Message-ID: <294489.merged.1731601751@nixpkgs.nixlore.dev>
-In-Reply-To: <294489@nixpkgs.nixlore.dev>
-References: <294489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pathplanner: init at 2024.1.4
+Date: Thu, 14 Nov 2024 16:53:59 +0000
+Message-ID: <294445.rc1842584240@nixpkgs.nixlore.dev>
+In-Reply-To: <294445.patch.9a47b6461b4c@nixpkgs.nixlore.dev>
+References: <294445@nixpkgs.nixlore.dev> <294445.patch.9a47b6461b4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294489
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294445#discussion_r1842584240
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d95cb5fa7a38717172e090d54338ca8daef8a86.
+> diff --git a/pkgs/by-name/pa/pathplanner/package.nix b/pkgs/by-name/pa/pathplanner/package.nix
+> @@ -0,0 +1,41 @@
+> +{ lib, fetchFromGitHub, stdenv, flutter, makeDesktopItem, pkg-config, util-linux }:
+
+Please format with the new formatter

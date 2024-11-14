@@ -1,27 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/alist: init
-Date: Thu, 14 Nov 2024 16:00:20 +0000
-Message-ID: <355716.rc1842478440@nixpkgs.nixlore.dev>
-In-Reply-To: <355716.patch.662685a42111@nixpkgs.nixlore.dev>
-References: <355716@nixpkgs.nixlore.dev> <355716.patch.662685a42111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mptcpd: init at 0.13
+Date: Thu, 14 Nov 2024 16:00:49 +0000
+Message-ID: <355928.rc1842479252@nixpkgs.nixlore.dev>
+In-Reply-To: <355928.patch.d3aff108c8c3@nixpkgs.nixlore.dev>
+References: <355928@nixpkgs.nixlore.dev> <355928.patch.d3aff108c8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r1842478440
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355928#discussion_r1842479252
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
-> @@ -0,0 +1,294 @@
+> diff --git a/pkgs/by-name/mp/mptcpd/package.nix b/pkgs/by-name/mp/mptcpd/package.nix
+> @@ -0,0 +1,78 @@
 > [...]
-> +            ''
-> +              cp /run/alist/new "${cfg.stateDir}/config.json"
-> +              rm -f /run/alist/new
-> +            ''
-> +        );
-> +      script = ''
-> +        ${lib.optionalString (cfg.settings.scheme.cert_file != null) ''
-> +          export ALIST_CERT_FILE="''${CREDENTIALS_DIRECTORY}/tls-cert"
+> +    autoreconfHook
+> +    autoconf-archive
+> +    doxygen
+> +    graphviz
+> +    pandoc
+> +    perl
+> +    pkg-config
+> +  ];
 
-Could these be placed in `environment` instead?
+Would move nativeBuildInputs before configure steps, since they are available this early.

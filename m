@@ -1,43 +1,34 @@
 From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] iosevka: 31.8.0 -> 32.0.1
-Date: Thu, 14 Nov 2024 23:52:23 +0000
-Message-ID: <356032.patch.c39f8dd649ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] iosevka: correctly set build verbosity and suppress progress bar
+Date: Thu, 14 Nov 2024 23:52:24 +0000
+Message-ID: <356032.patch.08ca9ca0ddac@nixpkgs.nixlore.dev>
 In-Reply-To: <356032@nixpkgs.nixlore.dev>
 References: <356032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356032/commits/c39f8dd649ce8ce1416b4301796db9e40694b881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356032/commits/08ca9ca0ddac941317155fb449812be078ca3c67
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/be5invis/iosevka/compare/v31.8.0...v32.0.1
 ---
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/iosevka/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index f06b46c30692..c8c386975af8 100644
+index c8c386975af8..33c45c49acb2 100644
 --- a/pkgs/data/fonts/iosevka/default.nix
 +++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
+@@ -110,7 +110,10 @@ buildNpmPackage rec {
+   buildPhase = ''
+     export HOME=$TMPDIR
+     runHook preBuild
+-    npm run build --no-update-notifier --targets ttf::$pname -- --jCmd=$NIX_BUILD_CORES --verbose=9
++
++    # pipe to cat to disable progress bar
++    npm run build --no-update-notifier --targets ttf::$pname -- --jCmd=$NIX_BUILD_CORES --verbosity=9 | cat
++
+     runHook postBuild
+   '';
  
- buildNpmPackage rec {
-   pname = "Iosevka${toString set}";
--  version = "31.8.0";
-+  version = "32.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-GGtbW4Y/02ubdufTXmywGS4jyMfm8RfOMvmUNoUcLQg=";
-+    hash = "sha256-5+rHHm2wwBw/Ii8hwVaJNV63kAjQ3TkicFzy/X1/zoU=";
-   };
- 
--  npmDepsHash = "sha256-/zLWtIIPNOMrICKaj5SY1Bo3Pdso6a776fIYY/7X0U4=";
-+  npmDepsHash = "sha256-nDFqIS5E7yAMoL3Ag92yL4NBl0CMXAOK9d6fQAiTZpk=";
- 
-   nativeBuildInputs = [
-     remarshal

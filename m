@@ -1,20 +1,17 @@
-From: "SullivanNagler" <SullivanNagler@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
-Date: Thu, 14 Nov 2024 21:55:17 +0000
-Message-ID: <354969.c2477485057@nixpkgs.nixlore.dev>
-In-Reply-To: <354969@nixpkgs.nixlore.dev>
-References: <354969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.9.2244 -> 4.0.10.2544
+Date: Thu, 14 Nov 2024 22:12:11 +0000
+Message-ID: <354995.c2477509761@nixpkgs.nixlore.dev>
+In-Reply-To: <354995@nixpkgs.nixlore.dev>
+References: <354995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2477485057
-X-GitHub-Login: SullivanNagler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354995#issuecomment-2477509761
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Relatively new to nixos, i’ve found that the unstable version has trouble with embeded model api request the actual version dosn’t work with api/embed but seems to work with api/embeding. 
-I am comming from https://github.com/logancyang/obsidian-copilot/issues/805
-
-Thx, (sorry for my english, i’m french : )
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2115

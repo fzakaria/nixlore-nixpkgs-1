@@ -1,27 +1,31 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Thu, 14 Nov 2024 16:43:25 +0000
-Message-ID: <355647.rc1842568285@nixpkgs.nixlore.dev>
-In-Reply-To: <355647.rc1842526503@nixpkgs.nixlore.dev>
-References: <355647@nixpkgs.nixlore.dev> <355647.rc1842526503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos-option: cleanup and linting
+Date: Thu, 14 Nov 2024 16:43:52 +0000
+Message-ID: <355748.rc1842568932@nixpkgs.nixlore.dev>
+In-Reply-To: <355748.patch.b7ea84f90078@nixpkgs.nixlore.dev>
+References: <355748@nixpkgs.nixlore.dev> <355748.patch.b7ea84f90078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#discussion_r1842568285
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355748#discussion_r1842568932
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/nix/nixos-option/src/libnix-copy-paste.cc b/pkgs/tools/nix/nixos-option/src/libnix-copy-paste.cc
+> @@ -2,11 +2,13 @@
 > [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/marin-m/vmlinux-to-elf";
-> +    description = "Converts a vmlinux/vmlinuz/bzImage/zImage kernel image to an ELF file";
-> +    mainProgram = "vmlinux-to-elf";
-> +
-> +    license = lib.licenses.gpl3;
-> +    platforms = lib.platforms.all;
+>  #include "libnix-copy-paste.hh"
+> -#include <nix/print.hh>                           // for Strings
+> +#include <nix/print.hh>
+> 
+> +// NOLINTBEGIN
+>  // From nix/src/nix/repl.cc
+> -bool isVarName(const std::string_view & s)
+> +auto isVarName(const std::string_view & s) -> bool
 
-Just came across https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md and it says meta.platforms doesn't have to be set, so just removed it.
+```suggestion
+auto isVarName(std::string_view s) -> bool
+```
+
+span-like objects are meant to be used by-value. Otherwise it's a double indirection.

@@ -1,15 +1,17 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
-Date: Thu, 14 Nov 2024 03:29:25 +0000
-Message-ID: <325545.c2475339392@nixpkgs.nixlore.dev>
-In-Reply-To: <325545@nixpkgs.nixlore.dev>
-References: <325545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Thu, 14 Nov 2024 16:13:23 +0000
+Message-ID: <325511.r2436566230@nixpkgs.nixlore.dev>
+In-Reply-To: <325511@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#issuecomment-2475339392
-X-GitHub-Login: lavafroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2436566230
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nevermind I'm just stupid. Forgot to refer to python3Packages.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

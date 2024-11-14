@@ -1,241 +1,342 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] nixos/iso-image: Move alternate boot options to submenus
-Date: Thu, 14 Nov 2024 12:11:12 +0000
-Message-ID: <355893.patch.8eb8908837b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] nixos/iso-image: Support specialisations.
+Date: Thu, 14 Nov 2024 12:11:13 +0000
+Message-ID: <355893.patch.f2204986a71a@nixpkgs.nixlore.dev>
 In-Reply-To: <355893@nixpkgs.nixlore.dev>
 References: <355893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/8eb8908837b5286d2307d57dff367ce6f31e26bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/f2204986a71ae35e76d97ddc533d671951e404d4
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make more sense when specialisations are introduced in the
-ISO boot menu
-
-nixos/modules/installer/cd-dvd/iso-image.nix
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 178 +++++++++++--------
- 1 file changed, 101 insertions(+), 77 deletions(-)
+ nixos/modules/installer/cd-dvd/iso-image.nix | 223 ++++++++++++-------
+ 1 file changed, 144 insertions(+), 79 deletions(-)
 
 diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index ae34f90b14c9..e6917e662924 100644
+index e6917e662924..35afdc3a3f76 100644
 --- a/nixos/modules/installer/cd-dvd/iso-image.nix
 +++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -57,18 +57,6 @@ let
-     in
-     menuBuilderGrub2 finalCfg [
-       { class = "installer"; }
--      {
--        class = "nomodeset";
--        params = "nomodeset";
--      }
--      {
--        class = "copytoram";
--        params = "copytoram";
--      }
--      {
--        class = "debug";
--        params = "debug";
--      }
-     ];
- 
-   # Timeout in syslinux is in units of 1/10 of a second.
-@@ -82,6 +70,59 @@ let
-   # 0 means disable timeout
-   grubEfiTimeout = if config.boot.loader.timeout == null then -1 else config.boot.loader.timeout;
- 
-+  optionsSubMenus = [
+@@ -8,56 +8,62 @@
+   ...
+ }:
+ let
+-  /**
+-    Given a list of `options`, concats the result of mapping each options
+-    to a menuentry for use in grub.
+-
+-     * defaults: {name, image, params, initrd}
+-     * options: [ option... ]
+-     * option: {name, params, class}
+-  */
++  # Builds a single menu entry
+   menuBuilderGrub2 =
+-    defaults: options:
+-    lib.concatStrings (
+-      map (option: ''
+-        menuentry '${defaults.name} ${
+-          # Name appended to menuentry defaults to params if no specific name given.
+-          option.name or (lib.optionalString (option ? params) "(${option.params})")
+-        }' ${lib.optionalString (option ? class) " --class ${option.class}"} {
+-          # Fallback to UEFI console for boot, efifb sometimes has difficulties.
+-          terminal_output console
+-
+-          linux ${defaults.image} \''${isoboot} ${defaults.params} ${option.params or ""}
+-          initrd ${defaults.initrd}
+-        }
+-      '') options
+-    );
+-
+-  /**
+-    Builds the default options.
+-  */
+-  buildMenuGrub2 = buildMenuAdditionalParamsGrub2 "";
 +    {
-+      title = "Copy ISO Files to RAM";
-+      class = "copytoram";
-+      params = [ "copytoram" ];
-+    }
-+    {
-+      title = "No modesetting";
-+      class = "nomodeset";
-+      params = [ "nomodeset" ];
-+    }
-+    {
-+      title = "Debug Console Output";
-+      class = "debug";
-+      params = [ "debug" ];
-+    }
-+    # If we boot into a graphical environment where X is autoran
-+    # and always crashes, it makes the media unusable. Allow the user
-+    # to disable this.
-+    {
-+      title = "Disable display-manager";
-+      class = "quirk-disable-displaymanager";
-+      params = [
-+        "systemd.mask=display-manager.service"
-+        "plymouth.enable=0"
-+      ];
-+    }
-+    # Some laptop and convertibles have the panel installed in an
-+    # inconvenient way, rotated away from the keyboard.
-+    # Those entries makes it easier to use the installer.
-+    {
-+      title = "Rotate framebuffer Clockwise";
-+      class = "rotate-90cw";
-+      params = [ "fbcon=rotate:1" ];
-+    }
-+    {
-+      title = "Rotate framebuffer Upside-Down";
-+      class = "rotate-180";
-+      params = [ "fbcon=rotate:2" ];
-+    }
-+    {
-+      title = "Rotate framebuffer Counter-Clockwise";
-+      class = "rotate-90ccw";
-+      params = [ "fbcon=rotate:3" ];
-+    }
-+    # Serial access is a must!
-+    {
-+      title = "Serial console=ttyS0,115200n8";
-+      class = "serial";
-+      params = [ "console=ttyS0,115200n8" ];
-+    }
-+  ];
-+
-   # The configuration file for syslinux.
- 
-   # Notes on syslinux configuration and UNetbootin compatibility:
-@@ -95,6 +136,16 @@ let
-   #   * COM32 entries (chainload, reboot, poweroff) are not recognized. They
-   #     result in incorrect boot entries.
- 
-+  menuBuilderIsolinux =
-+    { label, params }:
++      name,
++      class,
++      image,
++      params,
++      initrd,
++    }:
 +    ''
-+      LABEL ${label}
-+      MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}
-+      LINUX /boot/${config.system.boot.loader.kernelFile}
-+      APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} ${toString params}
-+      INITRD /boot/${config.system.boot.loader.initrdFile}
++      menuentry '${name}' --class ${class} {
++        # Fallback to UEFI console for boot, efifb sometimes has difficulties.
++        terminal_output console
+ 
+-  targetArch = if config.boot.loader.grub.forcei686 then "ia32" else pkgs.stdenv.hostPlatform.efiArch;
++        linux ${image} \''${isoboot} ${params}
++        initrd ${initrd}
++      }
++    '';
+ 
+-  /**
+-    Given params to add to `params`, build a set of default options.
+-    Use this one when creating a variant (e.g. hidpi)
+-  */
+-  buildMenuAdditionalParamsGrub2 =
+-    additional:
++  # Builds all menu entries
++  buildMenuGrub2 =
++    {
++      cfg ? config,
++      params ? [ ],
++    }:
+     let
+-      finalCfg = {
+-        name = "${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}";
+-        params = "init=${config.system.build.toplevel}/init ${additional} ${toString config.boot.kernelParams}";
+-        image = "/boot/${config.system.boot.loader.kernelFile}";
+-        initrd = "/boot/initrd";
++      menuConfig = {
++        name = lib.concatStrings [
++          cfg.isoImage.prependToMenuLabel
++          cfg.system.nixos.distroName
++          " "
++          cfg.system.nixos.label
++          cfg.isoImage.appendToMenuLabel
++          (lib.optionalString (cfg.isoImage.configurationName != null) (" " + cfg.isoImage.configurationName))
++        ];
++        params = "init=${cfg.system.build.toplevel}/init ${toString cfg.boot.kernelParams} ${toString params}";
++        image = "/boot/${cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile}";
++        initrd = "/boot/${cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile}";
++        class = "installer";
+       };
+-
+     in
+-    menuBuilderGrub2 finalCfg [
+-      { class = "installer"; }
+-    ];
++    ''
++      ${lib.optionalString cfg.isoImage.showConfiguration (menuBuilderGrub2 menuConfig)}
++      ${lib.concatStringsSep "\n" (
++        lib.mapAttrsToList (
++          specName:
++          { configuration, ... }:
++          buildMenuGrub2 {
++            cfg = configuration;
++            inherit params;
++          }
++        ) cfg.specialisation
++      )}
 +    '';
 +
++  targetArch = if config.boot.loader.grub.forcei686 then "ia32" else pkgs.stdenv.hostPlatform.efiArch;
+ 
+   # Timeout in syslinux is in units of 1/10 of a second.
+   # null means max timeout (35996, just under 1h in 1/10 seconds)
+@@ -137,13 +143,32 @@ let
+   #     result in incorrect boot entries.
+ 
+   menuBuilderIsolinux =
+-    { label, params }:
++    {
++      cfg ? config,
++      label,
++      params ? [ ],
++    }:
+     ''
+-      LABEL ${label}
+-      MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}
+-      LINUX /boot/${config.system.boot.loader.kernelFile}
+-      APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} ${toString params}
+-      INITRD /boot/${config.system.boot.loader.initrdFile}
++      ${lib.optionalString cfg.isoImage.showConfiguration ''
++        LABEL ${label}
++        MENU LABEL ${cfg.isoImage.prependToMenuLabel}${cfg.system.nixos.distroName} ${cfg.system.nixos.label}${cfg.isoImage.appendToMenuLabel}${
++          lib.optionalString (cfg.isoImage.configurationName != null) (" " + cfg.isoImage.configurationName)
++        }
++        LINUX /boot/${cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile}
++        APPEND init=${cfg.system.build.toplevel}/init ${toString cfg.boot.kernelParams} ${toString params}
++        INITRD /boot/${cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile}
++      ''}
++
++      ${lib.concatStringsSep "\n\n" (
++        lib.mapAttrsToList (
++          name: specCfg:
++          menuBuilderIsolinux {
++            cfg = specCfg.configuration;
++            label = "${label}-${name}";
++            inherit params;
++          }
++        ) cfg.specialisation
++      )}
+     '';
+ 
    baseIsolinuxCfg = ''
-     SERIAL 0 115200
-     TIMEOUT ${builtins.toString syslinuxTimeout}
-@@ -105,39 +156,30 @@ let
+@@ -156,10 +181,7 @@ let
  
      DEFAULT boot
  
--    LABEL boot
--    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel}
--    LINUX /boot/${config.system.boot.loader.kernelFile}
--    APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}
--    INITRD /boot/${config.system.boot.loader.initrdFile}
--
--    # A variant to boot with 'nomodeset'
--    LABEL boot-nomodeset
--    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (nomodeset)
--    LINUX /boot/${config.system.boot.loader.kernelFile}
--    APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} nomodeset
--    INITRD /boot/${config.system.boot.loader.initrdFile}
--
--    # A variant to boot with 'copytoram'
--    LABEL boot-copytoram
--    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (copytoram)
--    LINUX /boot/${config.system.boot.loader.kernelFile}
--    APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} copytoram
--    INITRD /boot/${config.system.boot.loader.initrdFile}
--
--    # A variant to boot with verbose logging to the console
--    LABEL boot-debug
--    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (debug)
--    LINUX /boot/${config.system.boot.loader.kernelFile}
--    APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} loglevel=7
--    INITRD /boot/${config.system.boot.loader.initrdFile}
--
--    # A variant to boot with a serial console enabled
--    LABEL boot-serial
--    MENU LABEL ${config.isoImage.prependToMenuLabel}${config.system.nixos.distroName} ${config.system.nixos.label}${config.isoImage.appendToMenuLabel} (serial console=ttyS0,115200n8)
--    LINUX /boot/${config.system.boot.loader.kernelFile}
--    APPEND init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams} console=ttyS0,115200n8
--    INITRD /boot/${config.system.boot.loader.initrdFile}
-+    ${menuBuilderIsolinux {
-+      label = "boot";
-+      params = [ ];
-+    }}
+-    ${menuBuilderIsolinux {
+-      label = "boot";
+-      params = [ ];
+-    }}
++    ${menuBuilderIsolinux { label = "boot"; }}
+ 
+     MENU BEGIN Options
+ 
+@@ -209,6 +231,8 @@ let
+   grubPkgs = if config.boot.loader.grub.forcei686 then pkgs.pkgsi686Linux else pkgs;
+ 
+   grubMenuCfg = ''
++    set textmode=${lib.boolToString (config.isoImage.forceTextMode)}
 +
-+    MENU BEGIN Options
+     #
+     # Menu configuration
+     #
+@@ -273,6 +297,20 @@ let
+           fi
+         ''
+     }
 +
-+    ${lib.concatMapStringsSep "\n" (
-+      {
-+        title,
-+        class,
-+        params,
-+      }:
-+      ''
-+        MENU BEGIN ${title}
-+        ${menuBuilderIsolinux {
-+          label = "boot-${class}";
-+          inherit params;
-+        }}
-+        MENU END
-+      ''
-+    ) optionsSubMenus}
++    hiddenentry 'Text mode' --hotkey 't' {
++      loadfont (\$root)/EFI/BOOT/unicode.pf2
++      set textmode=true
++      terminal_output console
++    }
 +
-+    MENU END
++    ${lib.optionalString (config.isoImage.grubTheme != null) ''
++      hiddenentry 'GUI mode' --hotkey 'g' {
++        $(find ${config.isoImage.grubTheme} -iname '*.pf2' -printf "loadfont (\$root)/EFI/BOOT/grub-theme/%P\n")
++        set textmode=false
++        terminal_output gfxterm
++      }
++    ''}
    '';
  
-   isolinuxMemtest86Entry = ''
-@@ -364,40 +406,22 @@ let
+   # The EFI boot image.
+@@ -368,7 +406,6 @@ let
+ 
+         cat <<EOF > $out/EFI/BOOT/grub.cfg
+ 
+-        set textmode=${lib.boolToString (config.isoImage.forceTextMode)}
+         set timeout=${toString grubEfiTimeout}
+ 
+         clear
+@@ -381,20 +418,6 @@ let
+ 
+         ${grubMenuCfg}
+ 
+-        hiddenentry 'Text mode' --hotkey 't' {
+-          loadfont (\$root)/EFI/BOOT/unicode.pf2
+-          set textmode=true
+-          terminal_output console
+-        }
+-
+-        ${lib.optionalString (config.isoImage.grubTheme != null) ''
+-          hiddenentry 'GUI mode' --hotkey 'g' {
+-            $(find ${config.isoImage.grubTheme} -iname '*.pf2' -printf "loadfont (\$root)/EFI/BOOT/grub-theme/%P\n")
+-            set textmode=false
+-            terminal_output gfxterm
+-          }
+-        ''}
+-
+         # If the parameter iso_path is set, append the findiso parameter to the kernel
+         # line. We need this to allow the nixos iso to be booted from grub directly.
+         if [ \''${iso_path} ] ; then
+@@ -405,7 +428,7 @@ let
+         # Menu entries
          #
  
-         ${buildMenuGrub2}
--        submenu "HiDPI, Quirks and Accessibility" --class hidpi --class submenu {
-+        submenu "Options" --class submenu --class hidpi {
+-        ${buildMenuGrub2}
++        ${buildMenuGrub2 { }}
+         submenu "Options" --class submenu --class hidpi {
            ${grubMenuCfg}
  
--          # If we boot into a graphical environment where X is autoran
--          # and always crashes, it makes the media unusable. Allow the user
--          # to disable this.
--          submenu "Disable display-manager" --class quirk-disable-displaymanager {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "systemd.mask=display-manager.service plymouth.enable=0"}
--          }
--
--          # Some laptop and convertibles have the panel installed in an
--          # inconvenient way, rotated away from the keyboard.
--          # Those entries makes it easier to use the installer.
--          submenu "" {return}
--          submenu "Rotate framebuffer Clockwise" --class rotate-90cw {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "fbcon=rotate:1"}
--          }
--          submenu "Rotate framebuffer Upside-Down" --class rotate-180 {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "fbcon=rotate:2"}
--          }
--          submenu "Rotate framebuffer Counter-Clockwise" --class rotate-90ccw {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "fbcon=rotate:3"}
--          }
--
--          # Serial access is a must!
--          submenu "" {return}
--          submenu "Serial console=ttyS0,115200n8" --class serial {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "console=ttyS0,115200n8"}
--          }
-+          ${lib.concatMapStringsSep "\n" (
-+            {
-+              title,
-+              class,
-+              params,
-+            }:
-+            ''
-+              submenu "${title}" --class ${class} {
-+                ${grubMenuCfg}
-+                ${buildMenuAdditionalParamsGrub2 (toString params)}
-+              }
-+            ''
-+          ) optionsSubMenus}
-         }
+@@ -418,7 +441,7 @@ let
+             ''
+               submenu "${title}" --class ${class} {
+                 ${grubMenuCfg}
+-                ${buildMenuAdditionalParamsGrub2 (toString params)}
++                ${buildMenuGrub2 { inherit params; }}
+               }
+             ''
+           ) optionsSubMenus}
+@@ -721,6 +744,19 @@ in
+       '';
+     };
  
-         ${lib.optionalString (refindBinary != null) ''
++    isoImage.configurationName = lib.mkOption {
++      default = null;
++      type = lib.types.nullOr lib.types.str;
++      example = "GNOME";
++      description = ''
++        The name of the configuration in the title of the boot entry.
++      '';
++    };
++
++    isoImage.showConfiguration = lib.mkEnableOption "show this configuration in the menu" // {
++      default = true;
++    };
++
+     isoImage.forceTextMode = lib.mkOption {
+       default = false;
+       type = lib.types.bool;
+@@ -806,6 +842,25 @@ in
+           in
+           "isoImage.volumeID ${config.isoImage.volumeID} is ${howmany} characters. That is ${toomany} characters longer than the limit of 32.";
+       }
++      (
++        let
++          badSpecs = lib.filterAttrs (
++            specName: specCfg: specCfg.configuration.isoImage.volumeID != config.isoImage.volumeID
++          ) config.specialisation;
++        in
++        {
++          assertion = badSpecs == { };
++          message = ''
++            All specialisations must use the same 'isoImage.volumeID'.
++
++            Specialisations with different volumeIDs:
++
++            ${lib.concatMapStringsSep "\n" (specName: ''
++              - ${specName}
++            '') (builtins.attrNames badSpecs)}
++          '';
++        }
++      )
+     ];
+ 
+     # Don't build the GRUB menu builder script, since we don't need it
+@@ -853,20 +908,30 @@ in
+     # Individual files to be included on the CD, outside of the Nix
+     # store on the CD.
+     isoImage.contents =
++      let
++        cfgFiles =
++          cfg:
++          lib.optionals cfg.isoImage.showConfiguration ([
++            {
++              source = cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
++              target = "/boot/" + cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
++            }
++            {
++              source = cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
++              target = "/boot/" + cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
++            }
++          ])
++          ++ lib.concatLists (
++            lib.mapAttrsToList (_: { configuration, ... }: cfgFiles configuration) cfg.specialisation
++          );
++      in
+       [
+-        {
+-          source = config.boot.kernelPackages.kernel + "/" + config.system.boot.loader.kernelFile;
+-          target = "/boot/" + config.system.boot.loader.kernelFile;
+-        }
+-        {
+-          source = config.system.build.initialRamdisk + "/" + config.system.boot.loader.initrdFile;
+-          target = "/boot/" + config.system.boot.loader.initrdFile;
+-        }
+         {
+           source = pkgs.writeText "version" config.system.nixos.label;
+           target = "/version.txt";
+         }
+       ]
++      ++ lib.unique (cfgFiles config)
+       ++ lib.optionals (config.isoImage.makeBiosBootable) [
+         {
+           source = config.isoImage.splashImage;

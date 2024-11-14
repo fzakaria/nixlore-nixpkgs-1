@@ -1,58 +1,22 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/juicefs: init
-Date: Thu, 14 Nov 2024 10:52:31 +0000
-Message-ID: <355879.c2476025850@nixpkgs.nixlore.dev>
-In-Reply-To: <355879@nixpkgs.nixlore.dev>
-References: <355879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: mark broken
+Date: Thu, 14 Nov 2024 10:56:39 +0000
+Message-ID: <355713.c2476035336@nixpkgs.nixlore.dev>
+In-Reply-To: <355713@nixpkgs.nixlore.dev>
+References: <355713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355879#issuecomment-2476025850
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355713#issuecomment-2476035336
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How to use : 
+I also think we should mark this as broken:
 
-```
-services.redis.servers."default" = {
-    enable = true;
-    port = 6379;
-    bind = "0.0.0.0";
-    requirePass = "redis-password";
-    settings = {
-      appendonly = "yes";
-      requirepass = "redis-password";
-      user = "admin on >redis-password ~* +@all";
-    };
-  };
+- upstream is currently undergoing a big rewrite, at least in the build process
+- they don't give us a clear release compatible with the current mapnik version in nixpkgs. We are doing guessworks. 
 
-  services.juicefs = {
-    enable = true;
-    volumes.mys3 = {
-      # Basic configuration
-      name = "mys3vol";
-      mountPoint = "/mnt/juicefs";
-      metaUrl = "redis://admin:redis-password@localhost:6379/1";
+I've tried fixing it, but didn't manage to, probably because I don't have the correct commit. As I'm not using it either, I won't be spending more time on this.  For those interested, [here is my wip](https://github.com/autra/nixpkgs/tree/fix_python_mapnik).
 
-      # MinIO/S3 configuration
-      storage = "s3";
-      bucket = "https://url:9000/juicefs";
-      accessKey = builtins.getEnv "MINIO_ACCESS_KEY";
-      secretKey = builtins.getEnv "MINIO_SECRET_KEY";
-
-      # Cache settings
-      cacheDir = "/var/cache/juicefs";
-      cacheSize = "1G";
-      compress = "lz4";
-      writeback = true;
-      extraArgs = [ "--cache-partial-only" ];
-    };
-  };
-  
-systemd.tmpfiles.rules = [
-    "d /var/cache/juicefs 0755 root root -"
-    "d /var/lib/redis 0700 redis redis -"
-  ];
-
-```
+I think we can also add the geospatial team as maintainers. If someone fixes it, they'd have someone to ping for the review.

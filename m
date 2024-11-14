@@ -1,17 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-mapnik: mark broken
+Subject: Re: [PATCH 0/4] nixos/alist: init
 Date: Thu, 14 Nov 2024 01:10:17 +0000
-Message-ID: <355713.c2475143387@nixpkgs.nixlore.dev>
-In-Reply-To: <355713@nixpkgs.nixlore.dev>
-References: <355713@nixpkgs.nixlore.dev>
+Message-ID: <355716.rc1841388078@nixpkgs.nixlore.dev>
+In-Reply-To: <355716.rc1840946227@nixpkgs.nixlore.dev>
+References: <355716@nixpkgs.nixlore.dev> <355716.rc1840946227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355713#issuecomment-2475143387
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r1841388078
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, marking is broken is fine by me. I don't really use it, so I might not be the best maintainer, but it looks like there might soon be a new release. [mapnik/python-mapnik@10315a6](https://github.com/mapnik/python-mapnik/commit/10315a6d898ed341f5df5975395f3dc67814ebf6)
+> diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
+> @@ -0,0 +1,290 @@
+> [...]
+> +                '';
+> +              };
+> +              https_port = lib.mkOption {
+> +                type = lib.types.oneOf [
+> +                  (lib.types.enum [ (-1) ])
+> +                  lib.types.port
+> +                ];
+> +                default = (-1);
 
-the new release doesn't compile (and it doesn't seem they ever lose the `beta` suffix).
+Using `-1` to disable http and https features is the upstream method. Since the config file is  generated directly from the settings, I think it is better to conform the upstream.

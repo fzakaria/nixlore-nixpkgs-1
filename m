@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jdev082" <jdev082@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.sqlite_fdw: init at 2.4.0
-Date: Thu, 14 Nov 2024 20:17:54 +0000
-Message-ID: <350353.r2437116146@nixpkgs.nixlore.dev>
-In-Reply-To: <350353@nixpkgs.nixlore.dev>
-References: <350353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catalyst-browser: init at 3.9.4
+Date: Thu, 14 Nov 2024 21:48:31 +0000
+Message-ID: <350552.c2477475224@nixpkgs.nixlore.dev>
+In-Reply-To: <350552@nixpkgs.nixlore.dev>
+References: <350552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350353#pullrequestreview-2437116146
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350552#issuecomment-2477475224
+X-GitHub-Login: jdev082
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Package rename has been completed.

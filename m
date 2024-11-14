@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkov: 3.2.291 -> 3.2.293
-Date: Thu, 14 Nov 2024 10:42:53 +0000
-Message-ID: <355854.reopened.1731580973@nixpkgs.nixlore.dev>
-In-Reply-To: <355854@nixpkgs.nixlore.dev>
-References: <355854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docmost: init at 0.5.0
+Date: Thu, 14 Nov 2024 10:44:54 +0000
+Message-ID: <355762.c2476010570@nixpkgs.nixlore.dev>
+In-Reply-To: <355762@nixpkgs.nixlore.dev>
+References: <355762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355854
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355762#issuecomment-2476010570
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+builds fine & getting expected results for a nixos module in the future :+1: 
+Thanks a lot! LGTM

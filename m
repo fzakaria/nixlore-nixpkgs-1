@@ -1,42 +1,20 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_Annotator_1.2.1_=E2=86=92_2.0.0?=
-Date: Thu, 14 Nov 2024 22:07:43 +0000
-Message-ID: <356010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rivalcfg: 4.13.0 -> 4.14.0
+Date: Thu, 14 Nov 2024 22:08:49 +0000
+Message-ID: <355689.c2477505335@nixpkgs.nixlore.dev>
+In-Reply-To: <355689@nixpkgs.nixlore.dev>
+References: <355689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356010
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355689#issuecomment-2477505335
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Result of `nixpkgs-review pr 355689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Package name: Annotator
-- Latest released version: 2.0.0
-- Current version on the unstable channel: 1.2.1
-- Current version on the stable/release channel: 1.2.1
+  2 packages built:
 
-## Checklist
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@Aleksanaa
-
-https://github.com/phase1geo/Annotator/releases/tag/2.0.0
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/356010
+- rivalcfg
+- rivalcfg.dist

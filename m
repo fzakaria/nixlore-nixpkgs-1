@@ -1,15 +1,36 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Thu, 14 Nov 2024 22:54:46 +0000
-Message-ID: <355847.c2477571349@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Package request: `bubblejail`
+Date: Thu, 14 Nov 2024 22:56:11 +0000
+Message-ID: <356026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2477571349
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356026
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened a draft PR here for evaluating Nixpkgs using GitHub Actions: https://github.com/NixOS/nixpkgs/pull/356023. For just evaluation (and those only taking 5 minutes on each arch) instead of also building, I don't think we need to do the running-on-forks dance. Building is harder to get, but it's arguably also less important (and very orthogonal to evaluation).
+## Project description
+
+Bubblewrap based sandboxing for desktop applications 
+
+## Metadata
+
+* homepage URL: https://github.com/igo95862/bubblejail
+* source URL: https://github.com/igo95862/bubblejail
+* license: gpl3+
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356026

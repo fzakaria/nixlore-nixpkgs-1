@@ -1,28 +1,21 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord with Vencord not working/ app is damaged
-Date: Thu, 14 Nov 2024 22:04:30 +0000
-Message-ID: <355950.c2477498515@nixpkgs.nixlore.dev>
-In-Reply-To: <355950@nixpkgs.nixlore.dev>
-References: <355950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hikari: fix build
+Date: Thu, 14 Nov 2024 22:04:48 +0000
+Message-ID: <355886.r2437290584@nixpkgs.nixlore.dev>
+In-Reply-To: <355886@nixpkgs.nixlore.dev>
+References: <355886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355950#issuecomment-2477498515
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355886#pullrequestreview-2437290584
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So ive tried it now and it doesnt seem to work for me. The issue is probably that i cant open discord again from the terminal after i hit "open anyway" in settings, i have to open it with the open button and then it will update
+Approved.
 
-In that case, you can first open it via System Settings, and when you are prompted again for the password in Discord to update, just cancel it, close Discord, and then launch it from Terminal.
+Lgtm, though I'm hesitant to make this *the* long-term fix.
 
-It should start with:
+Further investigation at a later date would be appreciated (though I'm fine with this being merged as-is): Do we know why this occurs?
 
-```console
-[Nix] Disabling updates already done
-[Vencord] Starting up...
-[Vencord] Loading original Discord app.asar
-...
-```
-
-I think the crash is related to discord updates, breaking some of Vencord's regex, it should be fix in v1.10.7
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "bean5" <bean5@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make Gitlab's container-registry to own its cert and key files
-Date: Wed, 13 Nov 2024 23:21:22 +0000
-Message-ID: <354468.c2475023533@nixpkgs.nixlore.dev>
-In-Reply-To: <354468@nixpkgs.nixlore.dev>
-References: <354468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2024-09-12 -> nightly-2024-11-07
+Date: Thu, 14 Nov 2024 02:51:59 +0000
+Message-ID: <354516.c2475305656@nixpkgs.nixlore.dev>
+In-Reply-To: <354516@nixpkgs.nixlore.dev>
+References: <354516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354468#issuecomment-2475023533
-X-GitHub-Login: bean5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354516#issuecomment-2475305656
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phozzy I advise renaming this PR to include `gitlab` because this appears to be for gitlab.
+Not a regression https://hydra.nixos.org/build/276796207

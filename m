@@ -1,47 +1,103 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vulkan-loader: format, add option to enable or disable x11 support
-Date: Thu, 14 Nov 2024 17:40:20 +0000
-Message-ID: <355949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vulkan-loader: format
+Date: Thu, 14 Nov 2024 17:40:21 +0000
+Message-ID: <355949.patch.8f8912502310@nixpkgs.nixlore.dev>
+In-Reply-To: <355949@nixpkgs.nixlore.dev>
+References: <355949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355949/commits/8f891250231002e5610e54d01fddf52e65bc7e14
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it possible to disable X11 support for the `vulkan-loader` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vu/vulkan-loader/package.nix | 51 +++++++++++++++++------
+ 1 file changed, 39 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355949
-base-commit: dccfdd1971610e4633c80cc47cd35eae76927e2e
+diff --git a/pkgs/by-name/vu/vulkan-loader/package.nix b/pkgs/by-name/vu/vulkan-loader/package.nix
+index 0b94d331b40f..d15176cd6ef5 100644
+--- a/pkgs/by-name/vu/vulkan-loader/package.nix
++++ b/pkgs/by-name/vu/vulkan-loader/package.nix
+@@ -1,6 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, libX11, libxcb
+-, libXrandr, wayland, moltenvk, vulkan-headers, addDriverRunpath
+-, testers }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  pkg-config,
++  libX11,
++  libxcb,
++  libXrandr,
++  wayland,
++  moltenvk,
++  vulkan-headers,
++  addDriverRunpath,
++  testers,
++}:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vulkan-loader";
+@@ -13,7 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-6GHZUiYL3gDWN61SaLiD/3xXSoQb1rx6U5eu1cl8ZwM=";
+   };
+ 
+-  patches = [ ./fix-pkgconfig.patch ]
++  patches =
++    [ ./fix-pkgconfig.patch ]
+     ++ lib.optionals stdenv.hostPlatform.is32bit [
+       # Backport patch to support 64-bit inodes on 32-bit systems
+       # FIXME: remove in next update
+@@ -23,16 +37,29 @@ stdenv.mkDerivation (finalAttrs: {
+       })
+     ];
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ vulkan-headers ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ libX11 libxcb libXrandr wayland ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs =
++    [ vulkan-headers ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      libX11
++      libxcb
++      libXrandr
++      wayland
++    ];
+ 
+-  cmakeFlags = [ "-DCMAKE_INSTALL_INCLUDEDIR=${vulkan-headers}/include" ]
++  cmakeFlags =
++    [ "-DCMAKE_INSTALL_INCLUDEDIR=${vulkan-headers}/include" ]
+     ++ lib.optional stdenv.hostPlatform.isDarwin "-DSYSCONFDIR=${moltenvk}/share"
+     ++ lib.optional stdenv.hostPlatform.isLinux "-DSYSCONFDIR=${addDriverRunpath.driverLink}/share"
+     ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "-DUSE_GAS=OFF";
+ 
+-  outputs = [ "out" "dev" ];
++  outputs = [
++    "out"
++    "dev"
++  ];
+ 
+   doInstallCheck = true;
+ 
+@@ -51,9 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "LunarG Vulkan loader";
+-    homepage    = "https://www.lunarg.com";
+-    platforms   = platforms.unix ++ platforms.windows;
+-    license     = licenses.asl20;
++    homepage = "https://www.lunarg.com";
++    platforms = platforms.unix ++ platforms.windows;
++    license = licenses.asl20;
+     maintainers = [ maintainers.ralith ];
+     broken = finalAttrs.version != vulkan-headers.version;
+     pkgConfigModules = [ "vulkan" ];

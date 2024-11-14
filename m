@@ -1,15 +1,27 @@
-From: "farcaller" <farcaller@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parsedmarc: correct location of dependency management
-Date: Thu, 14 Nov 2024 09:33:58 +0000
-Message-ID: <337081.c2475844428@nixpkgs.nixlore.dev>
-In-Reply-To: <337081@nixpkgs.nixlore.dev>
-References: <337081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openafsServer: automatic extraction of authentication keys from Kerberos 5 service keytab
+Date: Thu, 14 Nov 2024 12:21:08 +0000
+Message-ID: <337101.rc1842128458@nixpkgs.nixlore.dev>
+In-Reply-To: <337101.patch.b7338be07ab2@nixpkgs.nixlore.dev>
+References: <337101@nixpkgs.nixlore.dev> <337101.patch.b7338be07ab2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337081#issuecomment-2475844428
-X-GitHub-Login: farcaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337101#discussion_r1842128458
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-elasticsearch-dsl is another dependency in this file. It's pulled from nixpkgs at (currently 8.15.3), but parsedmarc has a strict request for `elasticsearch-dsl==7.4.0` and thus is broken.
+> diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
+> @@ -101,6 +167,44 @@ in {
+> [...]
+> +        principal =
+> +           let
+> +             defaultRealmPath = "security.krb5.settings.libdefaults.default_realm";
+> +             defaultRealm = config."${defaultRealmPath}";
+> +           in mkOption {
+> +             default = "afs/${defaultRealm}@${lib.toUpper defaultRealm}";
+> +             defaultText =
+> +               literalExpression "afs/\${config.${defaultRealmPath}}>@\${toUpper config.${defaultRealmPath}}";
+
+The cell name must still come from `cellName` and not assume `defaultRealmPath`. Also, `defaultRealmPath` is already in uppercase letters if it needs to be. Upcasing it unconditionally is wrong, because there might be instances where the Kerberos realm does not consist of all-upcase letters.

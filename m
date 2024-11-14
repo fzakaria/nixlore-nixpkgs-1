@@ -1,13 +1,13 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Thu, 14 Nov 2024 20:20:37 +0000
-Message-ID: <355484.rc1842841956@nixpkgs.nixlore.dev>
-In-Reply-To: <355484.rc1842550658@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev> <355484.rc1842550658@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 20:29:20 +0000
+Message-ID: <355484.rc1842850607@nixpkgs.nixlore.dev>
+In-Reply-To: <355484.patch.17121bf6202f@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev> <355484.patch.17121bf6202f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842841956
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842850607
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,20 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +    }
-> +
-> +    installShellCompletion --zsh completions/_wt_completion
-> +    installShellCompletion --bash completions/wt_completion
-> +    installShellCompletion --fish completions/wt.fish
 > +  '';
 > +
 > +  meta = with lib; {
+> +    homepage = "https://github.com/mateusauler/git-worktree-switcher";
+> +    description = "Switch between git worktrees with speed.";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainers = with maintainers; [ jiriks74 ];
 
-What should I use instead then? I haven't found much documentation about this.
+```suggestion
+  meta = {
+    homepage = "https://github.com/mateusauler/git-worktree-switcher";
+    description = "Switch between git worktrees with speed";
+    license = lib.licenses.mit;
+    platforms = lib.platforms.all;
+    maintainers = with lib.maintainers; [ jiriks74 ];
+```

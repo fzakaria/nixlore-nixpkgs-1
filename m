@@ -1,17 +1,17 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/bitcraze: init, cfclient: init at 2023.6
-Date: Thu, 14 Nov 2024 09:52:41 +0000
-Message-ID: <346413.r2435569801@nixpkgs.nixlore.dev>
-In-Reply-To: <346413@nixpkgs.nixlore.dev>
-References: <346413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cargo-tauri: 1.7.1-unstable-2024-08-16 -> 2.1.0
+Date: Thu, 14 Nov 2024 12:34:23 +0000
+Message-ID: <346277.c2476243316@nixpkgs.nixlore.dev>
+In-Reply-To: <346277@nixpkgs.nixlore.dev>
+References: <346277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346413#pullrequestreview-2435569801
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346277#issuecomment-2476243316
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I would be inclined to merge this as is, but when building some of the aarch64-linux packages touched by this PR it fails for me with ``failed to build app: Target aarch64-unknown-linux-gnu does not exist. Please run `rustup target list` to see the available targets.``.
 
-Reviewed-by: StarGate01 <StarGate01@users.noreply.github.com>
+I don't have an actual arm builder. I use binfmt.emulatedSystems, so that might be the issue here?

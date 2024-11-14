@@ -1,13 +1,13 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ffmpeg: add avs2/3 options
-Date: Thu, 14 Nov 2024 21:36:34 +0000
-Message-ID: <337010.rc1842917497@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 22:14:30 +0000
+Message-ID: <337010.rc1842951361@nixpkgs.nixlore.dev>
 In-Reply-To: <337010.rc1823527533@nixpkgs.nixlore.dev>
 References: <337010@nixpkgs.nixlore.dev> <337010.rc1823527533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1842917497
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1842951361
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export AS=${lib.getExe buildPackages.nasm}
 > +  '';
 
-It should, but it somehow is not and if I set AS over env it gets ignored and gasm gets used instead, which then fails due to not being nasm.
+Okay, that's wild. Please add a comment.

@@ -1,179 +1,80 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/hyprland: format with nixfmt rfc style
-Date: Thu, 14 Nov 2024 18:29:20 +0000
-Message-ID: <355959.patch.48da44a48100@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hyprland: adds programs.hyprland.withUWSM option
+Date: Thu, 14 Nov 2024 18:29:21 +0000
+Message-ID: <355959.patch.04f223946ce6@nixpkgs.nixlore.dev>
 In-Reply-To: <355959@nixpkgs.nixlore.dev>
 References: <355959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355959/commits/48da44a4810038833578630cb10f135a38eefb1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355959/commits/04f223946ce67184dfe8d0a0c66b76f6fb91ab3c
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bool: controls whether Hyprland is configured with UWSM or not.
+
+Upstream recommends using UWSM for better compatibility with systemd integration.
+https://wiki.hyprland.org/Useful-Utilities/Systemd-start/
 ---
- nixos/modules/programs/wayland/hyprland.nix | 129 ++++++++++++--------
- 1 file changed, 75 insertions(+), 54 deletions(-)
+ nixos/modules/programs/wayland/hyprland.nix | 33 +++++++++++++++++++--
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index 6e69c1730e57..2a1948d52294 100644
+index 2a1948d52294..d00f2a188d6d 100644
 --- a/nixos/modules/programs/wayland/hyprland.nix
 +++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -1,4 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+@@ -52,6 +52,20 @@ in
+       default = true;
+     };
  
- let
-   cfg = config.programs.hyprland;
-@@ -13,29 +18,39 @@ in
-       A configuration file will be generated in {file}`~/.config/hypr/hyprland.conf`.
-       See <https://wiki.hyprland.org> for more information'';
- 
--    package = lib.mkPackageOption pkgs "hyprland" {
--      extraDescription = ''
--        If the package is not overridable with `enableXWayland`, then the module option
--        {option}`xwayland` will have no effect.
--      '';
--    } // {
--      apply = p: wayland-lib.genFinalPackage p {
--        enableXWayland = cfg.xwayland.enable;
-+    package =
-+      lib.mkPackageOption pkgs "hyprland" {
-+        extraDescription = ''
-+          If the package is not overridable with `enableXWayland`, then the module option
-+          {option}`xwayland` will have no effect.
-+        '';
-+      }
-+      // {
-+        apply =
-+          p:
-+          wayland-lib.genFinalPackage p {
-+            enableXWayland = cfg.xwayland.enable;
-+          };
-       };
--    };
- 
--    portalPackage = lib.mkPackageOption pkgs "xdg-desktop-portal-hyprland" {
--      extraDescription = ''
--        If the package is not overridable with `hyprland`, then the Hyprland package
--        used by the portal may differ from the one set in the module option {option}`package`.
--      '';
--    } // {
--      apply = p: wayland-lib.genFinalPackage p {
--        hyprland = cfg.package;
-+    portalPackage =
-+      lib.mkPackageOption pkgs "xdg-desktop-portal-hyprland" {
-+        extraDescription = ''
-+          If the package is not overridable with `hyprland`, then the Hyprland package
-+          used by the portal may differ from the one set in the module option {option}`package`.
-+        '';
-+      }
-+      // {
-+        apply =
-+          p:
-+          wayland-lib.genFinalPackage p {
-+            hyprland = cfg.package;
-+          };
-       };
--    };
- 
--    xwayland.enable = lib.mkEnableOption "XWayland" // { default = true; };
-+    xwayland.enable = lib.mkEnableOption "XWayland" // {
-+      default = true;
++    withUWSM = lib.mkEnableOption null // {
++      description = ''
++        Launch Hyprland with the UWSM (Universal Wayland Session Manager) session manager.
++        This has improved systemd support and is recommended for most users.
++        This automatically starts appropiate targets like `graphical-session.target`,
++        and `wayland-session@Hyprland.target`.
++
++        ::: {.note}
++        Some changes may need to be made to Hyprland configs depending on your setup, see
++        [Hyprland wiki](https://wiki.hyprland.org/Useful-Utilities/Systemd-start/#uwsm).
++        :::
++      '';
 +    };
- 
++
      systemd.setPath.enable = lib.mkEnableOption null // {
        default = lib.versionOlder cfg.package.version "0.41.2";
-@@ -49,46 +64,52 @@ in
-     };
-   };
+       defaultText = lib.literalExpression ''lib.versionOlder cfg.package.version "0.41.2"'';
+@@ -69,9 +83,6 @@ in
+       {
+         environment.systemPackages = [ cfg.package ];
  
--  config = lib.mkIf cfg.enable (lib.mkMerge [
--    {
--      environment.systemPackages = [ cfg.package ];
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        environment.systemPackages = [ cfg.package ];
+-        # To make a Hyprland session available if a display manager like SDDM is enabled:
+-        services.displayManager.sessionPackages = [ cfg.package ];
+-
+         xdg.portal = {
+           enable = true;
+           extraPortals = [ cfg.portalPackage ];
+@@ -85,6 +96,22 @@ in
+         };
+       }
  
--      # To make a Hyprland session available if a display manager like SDDM is enabled:
--      services.displayManager.sessionPackages = [ cfg.package ];
-+        # To make a Hyprland session available if a display manager like SDDM is enabled:
-+        services.displayManager.sessionPackages = [ cfg.package ];
- 
--      xdg.portal = {
--        enable = true;
--        extraPortals = [ cfg.portalPackage ];
--        configPackages = lib.mkDefault [ cfg.package ];
--      };
-+        xdg.portal = {
-+          enable = true;
-+          extraPortals = [ cfg.portalPackage ];
-+          configPackages = lib.mkDefault [ cfg.package ];
++      (lib.mkIf (cfg.withUWSM) {
++        programs.uwsm.enable = true;
++        # Configure UWSM to launch Hyprland from a display manager like SDDM
++        programs.uwsm.waylandCompositors = {
++          hyprland = {
++            prettyName = "Hyprland";
++            comment = "Hyprland compositor managed by UWSM";
++            binPath = "/run/current-system/sw/bin/Hyprland";
++          };
 +        };
- 
--      systemd = lib.mkIf cfg.systemd.setPath.enable {
--        user.extraConfig = ''
--          DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH"
--        '';
--      };
--    }
-+        systemd = lib.mkIf cfg.systemd.setPath.enable {
-+          user.extraConfig = ''
-+            DefaultEnvironment="PATH=/run/wrappers/bin:/etc/profiles/per-user/%u/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:$PATH"
-+          '';
-+        };
-+      }
- 
--    (import ./wayland-session.nix {
--      inherit lib pkgs;
--      enableXWayland = cfg.xwayland.enable;
--      enableWlrPortal = lib.mkDefault false; # Hyprland has its own portal, wlr is not needed
--    })
--  ]);
-+      (import ./wayland-session.nix {
-+        inherit lib pkgs;
-+        enableXWayland = cfg.xwayland.enable;
-+        enableWlrPortal = lib.mkDefault false; # Hyprland has its own portal, wlr is not needed
 +      })
-+    ]
-+  );
- 
-   imports = [
--    (lib.mkRemovedOptionModule
--      [ "programs" "hyprland" "xwayland" "hidpi" ]
--      "XWayland patches are deprecated. Refer to https://wiki.hyprland.org/Configuring/XWayland"
--    )
--    (lib.mkRemovedOptionModule
--      [ "programs" "hyprland" "enableNvidiaPatches" ]
--      "Nvidia patches are no longer needed"
--    )
--    (lib.mkRemovedOptionModule
--      [ "programs" "hyprland" "nvidiaPatches" ]
--      "Nvidia patches are no longer needed"
--    )
-+    (lib.mkRemovedOptionModule [
-+      "programs"
-+      "hyprland"
-+      "xwayland"
-+      "hidpi"
-+    ] "XWayland patches are deprecated. Refer to https://wiki.hyprland.org/Configuring/XWayland")
-+    (lib.mkRemovedOptionModule [
-+      "programs"
-+      "hyprland"
-+      "enableNvidiaPatches"
-+    ] "Nvidia patches are no longer needed")
-+    (lib.mkRemovedOptionModule [
-+      "programs"
-+      "hyprland"
-+      "nvidiaPatches"
-+    ] "Nvidia patches are no longer needed")
-   ];
- 
-   meta.maintainers = with lib.maintainers; [ fufexan ];
++      (lib.mkIf (!cfg.withUWSM) {
++        # To make a vanilla Hyprland session available in DM
++        services.displayManager.sessionPackages = [ cfg.package ];
++      })
++
+       (import ./wayland-session.nix {
+         inherit lib pkgs;
+         enableXWayland = cfg.xwayland.enable;

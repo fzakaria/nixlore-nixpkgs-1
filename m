@@ -1,23 +1,33 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.sqlite_fdw: init at 2.4.0
-Date: Thu, 14 Nov 2024 19:55:49 +0000
-Message-ID: <350353.rc1842814666@nixpkgs.nixlore.dev>
-In-Reply-To: <350353.rc1842772919@nixpkgs.nixlore.dev>
-References: <350353@nixpkgs.nixlore.dev> <350353.rc1842772919@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 20:17:23 +0000
+Message-ID: <350353.c2477329189@nixpkgs.nixlore.dev>
+In-Reply-To: <350353@nixpkgs.nixlore.dev>
+References: <350353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350353#discussion_r1842814666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350353#issuecomment-2477329189
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
-> @@ -0,0 +1,35 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  sqlite,
-> +  postgresql,
+Result of `nixpkgs-review pr 350353` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My bad, no need to remove it from the arguments, then. Just removing it from buildInputs would be enough.
+  2 packages marked as broken and skipped:
+
+- postgresql17JitPackages.sqlite_fdw
+- postgresql17Packages.sqlite_fdw
+
+  10 packages built:
+
+- postgresql12JitPackages.sqlite_fdw
+- postgresql12Packages.sqlite_fdw
+- postgresql13JitPackages.sqlite_fdw
+- postgresql13Packages.sqlite_fdw
+- postgresql14JitPackages.sqlite_fdw
+- postgresql14Packages.sqlite_fdw
+- postgresql15JitPackages.sqlite_fdw
+- postgresql15Packages.sqlite_fdw
+- postgresql16JitPackages.sqlite_fdw
+- postgresql16Packages.sqlite_fdw

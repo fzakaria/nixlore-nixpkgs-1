@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pingvin-share: 1.1.3 -> 1.2.4
-Date: Thu, 14 Nov 2024 19:40:09 +0000
-Message-ID: <354105.merged.1731613209@nixpkgs.nixlore.dev>
-In-Reply-To: <354105@nixpkgs.nixlore.dev>
-References: <354105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.oddsprout: 0.1.0 -> 0.1.1
+Date: Thu, 14 Nov 2024 20:15:38 +0000
+Message-ID: <354313.merged.1731615338@nixpkgs.nixlore.dev>
+In-Reply-To: <354313@nixpkgs.nixlore.dev>
+References: <354313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354105
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354313
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57533f358a4af40d9345c5ffc84988d033c1aac8.
+Merged into master as c6fa405b21604960f8e30cdb3a961bcc7f5238ab.

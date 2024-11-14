@@ -1,27 +1,19 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Thu, 14 Nov 2024 16:32:53 +0000
-Message-ID: <355484.rc1842550658@nixpkgs.nixlore.dev>
-In-Reply-To: <355484.patch.17121bf6202f@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev> <355484.patch.17121bf6202f@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 16:33:27 +0000
+Message-ID: <355484.r2436622326@nixpkgs.nixlore.dev>
+In-Reply-To: <355484@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1842550658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#pullrequestreview-2436622326
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    }
-> +
-> +    installShellCompletion --zsh completions/_wt_completion
-> +    installShellCompletion --bash completions/wt_completion
-> +    installShellCompletion --fish completions/wt.fish
-> +  '';
-> +
-> +  meta = with lib; {
+Approved.
 
-Avoid `with lib;`
+Overall LGTM, only some minor nitpicks - thanks for contributing to Nixpkgs!
+
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>

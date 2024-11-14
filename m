@@ -1,22 +1,17 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freecad: make customizable
-Date: Thu, 14 Nov 2024 16:41:09 +0000
-Message-ID: <347776.rc1842564945@nixpkgs.nixlore.dev>
-In-Reply-To: <347776.rc1842116949@nixpkgs.nixlore.dev>
-References: <347776@nixpkgs.nixlore.dev> <347776.rc1842116949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dbus: add package options
+Date: Thu, 14 Nov 2024 17:50:37 +0000
+Message-ID: <347923.r2436814629@nixpkgs.nixlore.dev>
+In-Reply-To: <347923@nixpkgs.nixlore.dev>
+References: <347923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776#discussion_r1842564945
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347923#pullrequestreview-2436814629
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -858,6 +858,8 @@
->  
->  - `qgis` and `qgis-ltr` are now built without `grass` by default. `grass` support can be enabled with `qgis.override { withGrass = true; }`.
->  
-> +- `freecad` is now customizable package, which allows to call `customize` and save its configuration and modules in nix-way.
+Approved.
 
-@BonusPlay thank you!
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

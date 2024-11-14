@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix build on 32 bit platforms
-Date: Thu, 14 Nov 2024 14:31:15 +0000
-Message-ID: <354842.c2476503158@nixpkgs.nixlore.dev>
-In-Reply-To: <354842@nixpkgs.nixlore.dev>
-References: <354842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
+Date: Thu, 14 Nov 2024 15:45:08 +0000
+Message-ID: <355053.rc1842450883@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1837771350@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1837771350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354842#issuecomment-2476503158
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1842450883
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-searched for any open PRs, and this is the first to pop up. But sure #355919
+> diff --git a/pkgs/tools/admin/pgadmin/update.sh b/pkgs/tools/admin/pgadmin/update.sh
+> @@ -52,56 +47,15 @@ wget -c $url
+> [...]
+> -printf "Will now convert the v2 lockfile. This will download the npm packages to get the metadata.\n"
+> -printf "Please note: This will take some time! For details, see the logfile ${TMPDIR}/update.log\n"
+> -yarn-lock-converter -i yarn.lock -o yarn_v1.lock --cache .cache > $TMPDIR/update.log
+> -printf "Conversion done\n"
+> +export YARN_ENABLE_TELEMETRY=0
+> +yarn config set enableGlobalCache false
+> +yarn config set cacheFolder cache
+> +yarn config set supportedArchitectures --json '{ "os": [ "darwin", "linux" ], "cpu": [ "arm", "arm64", "ia32", "x64" ], "libc": [ "glibc", "musl" ] }'
+
+done

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awsume: 4.5.3 -> 4.5.5, add mainProgram, use --replace-fail
-Date: Wed, 13 Nov 2024 22:28:46 +0000
-Message-ID: <354996.c2474952391@nixpkgs.nixlore.dev>
-In-Reply-To: <354996@nixpkgs.nixlore.dev>
-References: <354996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fox: fix darwin builds
+Date: Thu, 14 Nov 2024 01:37:33 +0000
+Message-ID: <355040.merged.1731548253@nixpkgs.nixlore.dev>
+In-Reply-To: <355040@nixpkgs.nixlore.dev>
+References: <355040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354996#issuecomment-2474952391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355040
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4835
+Merged into master as c02332376afb340df312159bb994f752dbe63799.

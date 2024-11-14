@@ -1,66 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] magic-enum: 0.9.6 -> 0.9.7
-Date: Thu, 14 Nov 2024 13:06:33 +0000
-Message-ID: <355892.c2476312095@nixpkgs.nixlore.dev>
-In-Reply-To: <355892@nixpkgs.nixlore.dev>
-References: <355892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.11.1 -> 24.11.2
+Date: Thu, 14 Nov 2024 13:07:00 +0000
+Message-ID: <355849.r2436036140@nixpkgs.nixlore.dev>
+In-Reply-To: <355849@nixpkgs.nixlore.dev>
+References: <355849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355892#issuecomment-2476312095
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355849#pullrequestreview-2436036140
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Looks good to me!
 
-Command: `nixpkgs-review pr 355892`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- kemai
-- shadps4
-
-  :white_check_mark: 2 packages built:
-
-- basalt-monado
-- magic-enum
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- kemai
-
-  :white_check_mark: 2 packages built:
-
-- basalt-monado
-- magic-enum
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- kemai
-
-  :white_check_mark: 1 package built:
-
-- magic-enum
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- kemai
-
-  :white_check_mark: 1 package built:
-
-- magic-enum
+Reviewed-by: pbek <pbek@users.noreply.github.com>

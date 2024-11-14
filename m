@@ -1,15 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Thu, 14 Nov 2024 00:38:28 +0000
-Message-ID: <355785.c2475110925@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age-plugin-yubikey: switch to apple-sdk_11
+Date: Thu, 14 Nov 2024 00:51:05 +0000
+Message-ID: <355583.merged.1731545465@nixpkgs.nixlore.dev>
+In-Reply-To: <355583@nixpkgs.nixlore.dev>
+References: <355583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#issuecomment-2475110925
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355583
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the formatting, sorry!
+Merged into master as 28c0f4eccc126f09cc3a4a90b0dd15287d4ae9b0.

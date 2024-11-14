@@ -2,14 +2,14 @@ From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bite: migrate to new apple-sdk pattern
 Date: Thu, 14 Nov 2024 03:54:21 +0000
-Message-ID: <355556.c2475359692@nixpkgs.nixlore.dev>
+Message-ID: <355556.closed.1731556461@nixpkgs.nixlore.dev>
 In-Reply-To: <355556@nixpkgs.nixlore.dev>
 References: <355556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355556#issuecomment-2475359692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355556
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/355807
+Closed without merging.

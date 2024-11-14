@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.deebot-client: 8.4.0 -> 8.4.1
-Date: Thu, 14 Nov 2024 08:58:33 +0000
-Message-ID: <355865.patch.124de92ab553@nixpkgs.nixlore.dev>
-In-Reply-To: <355865@nixpkgs.nixlore.dev>
-References: <355865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.21.0 -> 1.21.1
+Date: Thu, 14 Nov 2024 09:02:59 +0000
+Message-ID: <355742.merged.1731574979@nixpkgs.nixlore.dev>
+In-Reply-To: <355742@nixpkgs.nixlore.dev>
+References: <355742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355865/commits/124de92ab553cb9556e10ebb754aaad368fe07e8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355742
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeebotUniverse/client.py/compare/refs/tags/8.4.0...8.4.1
-
-Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/8.4.1
----
- pkgs/development/python-modules/deebot-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 59564f4eefc5..931521c97346 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "8.4.0";
-+  version = "8.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VWXJykG9XSrpTjnv5radUAp/OMCH2YVlmkT6L8S+wyI=";
-+    hash = "sha256-lOKih1TzZRP4HIGzjmCkALtaz5s/lR2SjjqCnBK0G6Y=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 14fd9c3c2608681a0913b686afede98ed759cbd6.

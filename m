@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pgraph-python: init at 0.6.2
-Date: Wed, 13 Nov 2024 12:12:24 +0000
-Message-ID: <321909.r2432920692@nixpkgs.nixlore.dev>
-In-Reply-To: <321909@nixpkgs.nixlore.dev>
-References: <321909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] llvm-ez80: init at 0-unstable-2023-12-13
+Date: Thu, 14 Nov 2024 22:13:08 +0000
+Message-ID: <321846.closed.1731622388@nixpkgs.nixlore.dev>
+In-Reply-To: <321846@nixpkgs.nixlore.dev>
+References: <321846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321909#pullrequestreview-2432920692
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321846
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.

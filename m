@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdlib: 1.8.38 -> 1.8.39
-Date: Thu, 14 Nov 2024 14:14:42 +0000
-Message-ID: <354893.merged.1731593682@nixpkgs.nixlore.dev>
-In-Reply-To: <354893@nixpkgs.nixlore.dev>
-References: <354893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix build on 32 bit platforms
+Date: Thu, 14 Nov 2024 14:19:02 +0000
+Message-ID: <354842.c2476473500@nixpkgs.nixlore.dev>
+In-Reply-To: <354842@nixpkgs.nixlore.dev>
+References: <354842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354893
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354842#issuecomment-2476473500
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7afffe7068f8ca1eeeb5c529dca6ed85ed783de.
+> and an issue seperate from this.
+
+If this is an unrelated issue, why do you comment here instead of opening a new issue?

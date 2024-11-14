@@ -1,27 +1,17 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "technobaboo" <technobaboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
+Subject: Re: [PATCH 0/1] monado: Add nvidia_egl_fence_wait.patch
 Date: Thu, 14 Nov 2024 16:38:51 +0000
-Message-ID: <355669.rc1842560807@nixpkgs.nixlore.dev>
-In-Reply-To: <355669.rc1842406546@nixpkgs.nixlore.dev>
-References: <355669@nixpkgs.nixlore.dev> <355669.rc1842406546@nixpkgs.nixlore.dev>
+Message-ID: <355728.c2476902482@nixpkgs.nixlore.dev>
+In-Reply-To: <355728@nixpkgs.nixlore.dev>
+References: <355728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1842560807
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355728#issuecomment-2476902482
+X-GitHub-Login: technobaboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +      vulkan-headers
-> +      vulkan-loader
-> +      glslang
-> +    ]
-> +    ++ lib.optionals withOpenGL [ libGL ]
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +      xorg.libX11
-> +      wayland
+that's very weird and tbh i have no clue why this is happening (i didn't make the patch) so idk what to do here tbh, i guess we just have to ask in lvra :S
 
-probably not...
+edit: i am stupid and you do not need this patch for wivrn (only monado), this issue sounds like some other monado internal issue :/

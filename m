@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] ROS stuff: part 1
-Date: Thu, 14 Nov 2024 02:15:46 +0000
-Message-ID: <355629.c2475225970@nixpkgs.nixlore.dev>
-In-Reply-To: <355629@nixpkgs.nixlore.dev>
-References: <355629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
+Date: Thu, 14 Nov 2024 02:19:17 +0000
+Message-ID: <355668.r2434891772@nixpkgs.nixlore.dev>
+In-Reply-To: <355668@nixpkgs.nixlore.dev>
+References: <355668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629#issuecomment-2475225970
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#pullrequestreview-2434891772
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would suggest not bothering with any dependencies of Gazebo classic or ROS Noetic, since they both go EOL in January.
-
-I'm not sure what version of ROS my roommate needs, so I'll continue packaging everything in the overlay for the time being.
-
-UPDATE: My roommate is using kinetic and jazzy, so we're good. I'm not sure which versions of the gazebo build tools correspond to which versions of gazebo yet though, so I'll err on the side of adding too much, and then shrinking as needed.
+I think I've addressed all review comments. Thanks everyone for the feedback.

@@ -1,15 +1,27 @@
-From: "zevisert" <zevisert@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpt: updated version from 0.39.3 to 1.0.0-beta.49
-Date: Sat, 02 Nov 2024 18:21:34 +0000
-Message-ID: <297753.r2411608296@nixpkgs.nixlore.dev>
-In-Reply-To: <297753@nixpkgs.nixlore.dev>
-References: <297753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koruri: init at 20210720
+Date: Thu, 14 Nov 2024 17:19:33 +0000
+Message-ID: <297950.rc1842620551@nixpkgs.nixlore.dev>
+In-Reply-To: <297950.rc1536273637@nixpkgs.nixlore.dev>
+References: <297950@nixpkgs.nixlore.dev> <297950.rc1536273637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297753#pullrequestreview-2411608296
-X-GitHub-Login: zevisert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297950#discussion_r1842620551
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've built `1.0.0-beta.55` on `x86_64-linux` with `sandbox = true`
+> diff --git a/pkgs/by-name/ko/koruri/package.nix b/pkgs/by-name/ko/koruri/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "Koruri";
+> +    repo = "Koruri";
+> +    rev = "6e173461858616f7b701b8e297b3e408ae224c7f";
+> +    hash = "sha256-zL9UtT15mWvsXgGJqbTs6cOsQaoh/0AIAyQ5z7JpTXk=";
+> +  };
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm644 *.ttf -t $out/share/fonts/${pname}
+
+See #277994 for reasoning.

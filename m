@@ -1,97 +1,48 @@
-From: "apt-install-coffee" <apt-install-coffee@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cargoSetupHook incorrect platform comparison
-Date: Thu, 14 Nov 2024 03:04:12 +0000
-Message-ID: <355803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rabbit: relax deps, unbreak
+Date: Thu, 14 Nov 2024 03:07:15 +0000
+Message-ID: <355804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355803
-X-GitHub-Login: apt-install-coffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355804
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-[cargoSetupHook:70](https://github.com/NixOS/nixpkgs/blob/30d91f8667e84e502c8067fea3009fa93a4f31c9/pkgs/build-support/rust/hooks/default.nix#L70)
-compares stdenv.buildPlatform to stdenv.hostPlatform when writing the desired config.toml, but cargoSetupHook is host tooling, so buildPlatorm and hostPlatform are going to be the same value even when cross compiling; we should be comparing hostPlatform and targetPlatform to see if our target package is being cross compiled.
+fixes https://hydra.nixos.org/build/276597981
+zhf https://github.com/NixOS/nixpkgs/issues/352882
 
-The same goes for line 74: stdenv.hostPlatform.isStatic should be targetPlatform.isStatic.
-## Steps To Reproduce
+## Things done
 
-Steps to reproduce the behavior:
-
-1. cross compile a rust package to a host not already supported in the target's .cargo/config.toml file, and keep the failed result e.g.
-```
-nix build .#nixosConfigurations.<SYSTEM>.pkgs.pkgsCross.aarch64-multiplatform-musl.uutils-coreutils --keep-failed
-```
-2. output the resulting cargo.toml file:
-```
-[root@jordan:/tmp/nix-build-uutils-coreutils-aarch64-unknown-linux-musl-0.0.27.drv-1]# cat .cargo/config.toml
-[source."crates-io"]
-"replace-with" = "vendored-sources"
-
-[source."vendored-sources"]
-"directory" = "/build/uutils-coreutils-0.0.27-vendor.tar.gz"
-
-
-    [target."x86_64-unknown-linux-gnu"]
-"linker" = "/nix/store/n89l3mzh49hgwvd4dmgmd90h59a7j7lq-gcc-wrapper-13.3.0/bin/cc"
-
-"rustflags" = [ "-C", "target-feature=-crt-static" ]
-```
-## Expected behavior
-Target information should also be contained in the cargo.toml file, like so:
-```
-[root@jordan:/tmp]# cat nix-build-uutils-coreutils-aarch64-unknown-linux-musl-0.0.27.drv-2/.cargo/config.toml
-[source."crates-io"]
-"replace-with" = "vendored-sources"
-
-[source."vendored-sources"]
-"directory" = "/build/uutils-coreutils-0.0.27-vendor.tar.gz"
-
-
-    [target."x86_64-unknown-linux-gnu"]
-"linker" = "/nix/store/n89l3mzh49hgwvd4dmgmd90h59a7j7lq-gcc-wrapper-13.3.0/bin/cc"
-[target."aarch64-unknown-linux-musl"]
-"linker" = "/nix/store/0655rcnl111my4fyyrhrkk9hdw6r7yrf-aarch64-unknown-linux-musl-gcc-wrapper-13.3.0/bin/aarch64-unknown-linux-musl-cc"
-
-"rustflags" = [ "-C", "target-feature=-crt-static" ]
-```
-## Additional context
-- an overlay, modifying the cargoSetupHook nativeBuildInput to
-`nativeBuildInputs = [ final.pkgsHostHost.rustPlatform.cargoSetupHook ];` works around the problem.
-- in order to successfully cross-compile packages using cargoSetupHooks, a fix for #355788 is also needed.
-- I am not 100% certain about scenarios where we're using rustPlatform to build rust tooling; where a package's target and host are different, but given cargo is still building the correct target, I'd suggest just changing cargoSetupHook to targetPlatform shouldn't cause any issues.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5, NixOS, 24.11 (Vicuna), 24.11.20241109.76612b1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.1
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/jordan/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/jordan/.nix-profile/etc/xdg/nix/nix.conf:/home/jordan/.local/state/nix/profile/etc/xdg/nix/nix.conf:/home/jordan/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/jordan/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/k1iys4jifr01ql4bzafl6ny71qzw32wz-lix-2.91.1/share`
- - nixpkgs: `/nix/store/0sxsfzswhjck7f4sbsvznz285s4i7y64-source`
-
-## Notify maintainers
-@mmlb @winterqt @figsoda
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/355803
+GitHub: https://github.com/NixOS/nixpkgs/pull/355804
+base-commit: 893e5bd84c21a86c271864e6c26944f228d1ddb1

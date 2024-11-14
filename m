@@ -1,27 +1,40 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
-Date: Thu, 14 Nov 2024 17:29:08 +0000
-Message-ID: <355668.rc1842632488@nixpkgs.nixlore.dev>
-In-Reply-To: <355668.patch.892b1f3a1c74@nixpkgs.nixlore.dev>
-References: <355668@nixpkgs.nixlore.dev> <355668.patch.892b1f3a1c74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 24.8.1-0 -> 24.10.2-0
+Date: Thu, 14 Nov 2024 17:31:41 +0000
+Message-ID: <355840.c2477022249@nixpkgs.nixlore.dev>
+In-Reply-To: <355840@nixpkgs.nixlore.dev>
+References: <355840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#discussion_r1842632488
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355840#issuecomment-2477022249
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kittycad-kcl-lsp/package.nix b/pkgs/by-name/ki/kittycad-kcl-lsp/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-51eFOJnc/GqgXtfVx/omR+KuC7x/oKGGR+s0z6nKXBg=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  meta = {
-> +    description = "KittyCAD Language Server";
+## `nixpkgs-review` result
 
-> description = "KittyCAD KCL language server";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355840`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hoppscotch
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hoppscotch
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hoppscotch

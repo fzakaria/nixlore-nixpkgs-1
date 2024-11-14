@@ -1,26 +1,33 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] dotnet: november 2024 upgrades and infrastructure changes
-Date: Thu, 14 Nov 2024 20:20:26 +0000
-Message-ID: <355753.rc1842841758@nixpkgs.nixlore.dev>
-In-Reply-To: <355753.patch.3d38ecca0cea@nixpkgs.nixlore.dev>
-References: <355753@nixpkgs.nixlore.dev> <355753.patch.3d38ecca0cea@nixpkgs.nixlore.dev>
+Subject: nixos/mopidy: add package option
+Date: Thu, 14 Nov 2024 20:20:34 +0000
+Message-ID: <355993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753#discussion_r1842841758
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355993
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
-> @@ -8,22 +8,24 @@
->  { package ? null
->  , maintainer ? null
->  , predicate ? null
-> +, get-script ? pkg: pkg.updateScript or null
+## Description
 
-@jtojnar would you mind taking a look at the update.nix changes?
+It would be great if it were possible to override the `mopidy` or `mopidyPackages` values in the service, i.e. to use packages from the unstable branch.
 
-I've used it to implement `update-dotnet-lockfiles.nix`, which is quite similar but uses a different attribute.  This way it benefits from parallel execution, log aggregation and all the other good stuff the python script does.
+## Notify maintainers
 
-I was wondering if aliases should just be unconditionally disabled?
+No maintainers at this time apparently.
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355993

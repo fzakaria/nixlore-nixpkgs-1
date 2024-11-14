@@ -1,31 +1,24 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/firefly-iii-data-importer: Changes to clear cache more consistently upon updates
-Date: Thu, 14 Nov 2024 07:23:07 +0000
-Message-ID: <355838.patch.167c90ca01ba@nixpkgs.nixlore.dev>
-In-Reply-To: <355838@nixpkgs.nixlore.dev>
-References: <355838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rygel: include the PipeWire GStreamer plugin
+Date: Thu, 14 Nov 2024 07:25:08 +0000
+Message-ID: <355558.rc1841688744@nixpkgs.nixlore.dev>
+In-Reply-To: <355558.patch.816a7437f985@nixpkgs.nixlore.dev>
+References: <355558@nixpkgs.nixlore.dev> <355558.patch.816a7437f985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355838/commits/167c90ca01bafc3df57011ef099d3779f2ab6478
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355558#discussion_r1841688744
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/firefly-iii-data-importer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
+> @@ -95,6 +96,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      patchShebangs data/xml/process-xml.py
+>    '';
+>  
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${pipewire}/lib/gstreamer-1.0"
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-index 5d1712a506d8..cbf089ce2fb7 100644
---- a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-@@ -29,7 +29,7 @@ let
-     )}
-     set +a
-     ${artisan} package:discover
--    ${artisan} cache:clear
-+    rm ${cfg.dataDir}/cache/*.php
-     ${artisan} config:cache
-   '';
- 
+Why not just add it to `buildInputs` and have the hook pick it up automatically?

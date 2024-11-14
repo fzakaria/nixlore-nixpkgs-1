@@ -1,32 +1,24 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cli-tips: init at 0-unstable-2024-11-14
-Date: Thu, 14 Nov 2024 21:22:14 +0000
-Message-ID: <355870.rc1842903879@nixpkgs.nixlore.dev>
-In-Reply-To: <355870.patch.d75835a5d415@nixpkgs.nixlore.dev>
-References: <355870@nixpkgs.nixlore.dev> <355870.patch.d75835a5d415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
+Date: Thu, 14 Nov 2024 21:22:33 +0000
+Message-ID: <355723.c2477435999@nixpkgs.nixlore.dev>
+In-Reply-To: <355723@nixpkgs.nixlore.dev>
+References: <355723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355870#discussion_r1842903879
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#issuecomment-2477435999
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cli-tips/package.nix b/pkgs/by-name/cl/cli-tips/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  configurePhase = ''
-> +    runHook preConfigure
-> +
-> +    mkdir -p $out/bin $out/share
-> +    cp cli-tips.sh $out/bin/cli-tips
-> +    cp -r translations $out/share
-> +    chmod +x $out/bin/cli-tips
+Result of `nixpkgs-review pr 355723` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Instead of copying and chmod-ing, just `install` it in one step. Also, this should be in `installPhase` and not `configurePhase`
-```suggestion
-    mkdir -p $out/share
-    install -Dm755 cli-tips.sh $out/bin/cli-tips
-    cp -r translations $out/share
-```
+  2 packages failed to build:
+
+- fcitx5-mozc
+- fcitx5-mozc-ut
+
+  1 package built:
+
+- bazel_7

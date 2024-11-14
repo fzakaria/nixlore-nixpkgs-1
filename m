@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.x-transformers: init at 1.32.2
-Date: Wed, 13 Nov 2024 20:08:20 +0000
-Message-ID: <332726.r2434308667@nixpkgs.nixlore.dev>
-In-Reply-To: <332726@nixpkgs.nixlore.dev>
-References: <332726@nixpkgs.nixlore.dev>
+Subject: Re: Bug: ventoy - `ventoy-gui` doesn't run
+Date: Thu, 14 Nov 2024 08:36:47 +0000
+Message-ID: <332703.closed.1731573407@nixpkgs.nixlore.dev>
+In-Reply-To: <332703@nixpkgs.nixlore.dev>
+References: <332703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332726#pullrequestreview-2434308667
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332703
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed.

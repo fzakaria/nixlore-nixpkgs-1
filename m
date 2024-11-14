@@ -1,47 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] postgresql_15: 15.8 -> 15.9
+Subject: [PATCH 0/1] [Backport release-24.11] isponsorblocktv: relax rich, unbreak
 Date: Thu, 14 Nov 2024 19:07:28 +0000
-Message-ID: <355965.patch.9dc673301813@nixpkgs.nixlore.dev>
-In-Reply-To: <355965@nixpkgs.nixlore.dev>
-References: <355965@nixpkgs.nixlore.dev>
+Message-ID: <355966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355965/commits/9dc6733018133e469254ad4f76e76f4360bf56f1
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355966
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://www.postgresql.org/about/news/postgresql-171-165-159-1414-1317-and-1221-released-2955/
----
- pkgs/servers/sql/postgresql/15.nix      | 4 ++--
- pkgs/servers/sql/postgresql/generic.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #355806.
 
-diff --git a/pkgs/servers/sql/postgresql/15.nix b/pkgs/servers/sql/postgresql/15.nix
-index 5ede047dc2b0..85a128fbfb13 100644
---- a/pkgs/servers/sql/postgresql/15.nix
-+++ b/pkgs/servers/sql/postgresql/15.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "15.8";
--  hash = "sha256-RANRX5pp7rPv68mPMLjGlhIr/fiV6Ss7I/W452nty2o=";
-+  version = "15.9";
-+  hash = "sha256-dPLUVlA18M9ynssFmUn6rxECy9k3WbNZgi+Y+CGYx4M=";
-   muslPatches = {
-     dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql15/dont-use-locale-a-on-musl.patch?id=f424e934e6d076c4ae065ce45e734aa283eecb9c";
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 5f1c41f26281..6f53fa9031e0 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -171,7 +171,7 @@ let
-         url = "https://github.com/postgres/postgres/commit/0a883a067bd78f0ff0607afb18c4f783ac764504.patch";
-         hash = "sha256-F3zCaar6w6bwQDno7Tkg7ZbPJ+rhgi8/2NSvFakzQek=";
-       }))
--    ] ++ lib.optionals (olderThan "17" && atLeast "15") [
-+    ] ++ lib.optionals (olderThan "17" && atLeast "16") [
-       # TODO: Remove this with the next set of minor releases
-       (fetchpatch ({
-           url = "https://github.com/postgres/postgres/commit/b27622c90869aab63cfe22159a459c57768b0fa4.patch";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355966
+base-commit: 8b27c1239e5c421a2bbc2c65d52e4a6fbf2ff296

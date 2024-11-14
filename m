@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-yubikey: switch to apple-sdk_11
-Date: Thu, 14 Nov 2024 00:51:05 +0000
-Message-ID: <355583.merged.1731545465@nixpkgs.nixlore.dev>
-In-Reply-To: <355583@nixpkgs.nixlore.dev>
-References: <355583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maa-assistant-arknights: 5.7.0 -> 5.9.0
+Date: Thu, 14 Nov 2024 00:53:41 +0000
+Message-ID: <355786.r2434761557@nixpkgs.nixlore.dev>
+In-Reply-To: <355786@nixpkgs.nixlore.dev>
+References: <355786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355583
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355786#pullrequestreview-2434761557
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c0f4eccc126f09cc3a4a90b0dd15287d4ae9b0.
+Approved.
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

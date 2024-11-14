@@ -1,43 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Vaisakhkm2625" <Vaisakhkm2625@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiowithings: 3.1.1 -> 3.1.3
-Date: Thu, 14 Nov 2024 08:38:24 +0000
-Message-ID: <355855.patch.9fffb9ab665d@nixpkgs.nixlore.dev>
-In-Reply-To: <355855@nixpkgs.nixlore.dev>
-References: <355855@nixpkgs.nixlore.dev>
+Subject: Package request: copykitten python package
+Date: Thu, 14 Nov 2024 08:42:45 +0000
+Message-ID: <355856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355855/commits/9fffb9ab665d0b16ad0e5a9fa5237222c31b6f58
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355856
+X-GitHub-Login: Vaisakhkm2625
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/joostlek/python-withings/compare/refs/tags/v3.1.1...v3.1.3
+## Project description
+Robust, dependency-free way to use the system clipboard in Python. 
 
-Changelog: https://github.com/joostlek/python-withings/releases/tag/v3.1.3
+
+## Metadata
+
+* homepage URL: https://github.com/Klavionik/copykitten
+* source URL: https://github.com/Klavionik/copykitten
+* license: mit
+* platforms: unix, linux, darwin, ...
+
 ---
- pkgs/development/python-modules/aiowithings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowithings/default.nix b/pkgs/development/python-modules/aiowithings/default.nix
-index 2cbebe9352ec..5ac72882a13d 100644
---- a/pkgs/development/python-modules/aiowithings/default.nix
-+++ b/pkgs/development/python-modules/aiowithings/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiowithings";
--  version = "3.1.1";
-+  version = "3.1.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "joostlek";
-     repo = "python-withings";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OCdnHV2g6v5uPjtva9K3AtxEkY3oWSHJbZrhlinQU2Y=";
-+    hash = "sha256-QHf2UOEU4623Htlaekk7AQldlZOYVQzmqDfHhaMzglI=";
-   };
- 
-   postPatch = ''
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/355856

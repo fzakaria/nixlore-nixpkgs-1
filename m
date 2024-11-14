@@ -1,23 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libphidget22: 0-unstable-2024-04-11 -> 1.20.20240909
-Date: Thu, 14 Nov 2024 08:41:11 +0000
-Message-ID: <348834.rc1841779536@nixpkgs.nixlore.dev>
-In-Reply-To: <348834.patch.889493e93065@nixpkgs.nixlore.dev>
-References: <348834@nixpkgs.nixlore.dev> <348834.patch.889493e93065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lzfse: modernize derivation
+Date: Thu, 14 Nov 2024 08:49:02 +0000
+Message-ID: <348766.rc1841795986@nixpkgs.nixlore.dev>
+In-Reply-To: <348766.rc1832148540@nixpkgs.nixlore.dev>
+References: <348766@nixpkgs.nixlore.dev> <348766.rc1832148540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348834#discussion_r1841779536
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348766#discussion_r1841795986
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libphidget22extra/package.nix b/pkgs/by-name/li/libphidget22extra/package.nix
-> @@ -7,13 +7,13 @@
->    libphidget22,
->  }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/lz/lzfse/package.nix b/pkgs/by-name/lz/lzfse/package.nix
+> @@ -1,29 +1,34 @@
+> [...]
+>        It targets similar compression rates at higher compression and decompression speed compared to deflate using zlib.
+>      '';
+> -    platforms = platforms.unix;
+> -    license = licenses.bsd3;
+> -    maintainers = [ ];
+> +    platforms = lib.platforms.unix;
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ KSJ2000 ];
 
-Same here
+Should be good now.
+Gonna continue with rebasing the other pull requests as well.

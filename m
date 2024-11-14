@@ -1,39 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.borb: fix build failure on darwin
-Date: Thu, 14 Nov 2024 07:18:58 +0000
-Message-ID: <355819.c2475592360@nixpkgs.nixlore.dev>
-In-Reply-To: <355819@nixpkgs.nixlore.dev>
-References: <355819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.optax: 0.2.3 -> 0.2.4
+Date: Thu, 14 Nov 2024 07:19:05 +0000
+Message-ID: <355655.merged.1731568745@nixpkgs.nixlore.dev>
+In-Reply-To: <355655@nixpkgs.nixlore.dev>
+References: <355655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355819#issuecomment-2475592360
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355655
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355819`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.borb
-- python311Packages.borb.dist
-- python312Packages.borb
-- python312Packages.borb.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.borb
-- python311Packages.borb.dist
-- python312Packages.borb
-- python312Packages.borb.dist
+Merged into master as a2d3b142abc88705f58b7bde723a8c297b4c6ab6.

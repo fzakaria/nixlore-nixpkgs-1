@@ -1,225 +1,27 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/juicefs: init
-Date: Thu, 14 Nov 2024 10:49:11 +0000
-Message-ID: <355879.patch.bdeaa25c1744@nixpkgs.nixlore.dev>
-In-Reply-To: <355879@nixpkgs.nixlore.dev>
-References: <355879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 10:50:38 +0000
+Message-ID: <355785.rc1842010558@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.r2435713058@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.r2435713058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355879/commits/bdeaa25c1744b15dafb02fa96b9f64d9297f5f3f
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842010558
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/network-filesystems/juicefs.nix  | 200 ++++++++++++++++++
- 1 file changed, 200 insertions(+)
- create mode 100644 nixos/modules/services/network-filesystems/juicefs.nix
+> diff --git a/nixos/modules/services/web-apps/porn-vault.nix b/nixos/modules/services/web-apps/porn-vault.nix
+> @@ -0,0 +1,269 @@
+> [...]
+> +              izzyPort = 8000;
+> +              imagemagick = {
+> +                convertPath = "convert";
+> +                montagePath = "montage";
+> +                identifyPath = "identify";
+> +              };
+> +            };
+> +            import = {
 
-diff --git a/nixos/modules/services/network-filesystems/juicefs.nix b/nixos/modules/services/network-filesystems/juicefs.nix
-new file mode 100644
-index 000000000000..0b668470e340
---- /dev/null
-+++ b/nixos/modules/services/network-filesystems/juicefs.nix
-@@ -0,0 +1,200 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.juicefs;
-+
-+  volumeOptions = lib.types.submodule {
-+    options = {
-+      # Basic options
-+      name = lib.mkOption {
-+        type = lib.types.str;
-+        description = "Name of the JuiceFS volume";
-+      };
-+
-+      mountPoint = lib.mkOption {
-+        type = lib.types.str;
-+        description = "Mount point for the volume";
-+      };
-+
-+      metaUrl = lib.mkOption {
-+        type = lib.types.str;
-+        description = "Redis URL for metadata (e.g., redis://localhost:6379/1)";
-+      };
-+
-+      # Storage options
-+      storage = lib.mkOption {
-+        type = lib.types.str;
-+        default = "file";
-+        description = "Storage type (e.g., s3, gs, oss, cos)";
-+      };
-+
-+      bucket = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/var/jfs";
-+        description = "Bucket URL for object storage";
-+      };
-+
-+      accessKey = lib.mkOption {
-+        type = lib.types.str;
-+        default = "";
-+        description = "Access key for object storage";
-+      };
-+
-+      secretKey = lib.mkOption {
-+        type = lib.types.str;
-+        default = "";
-+        description = "Secret key for object storage";
-+      };
-+
-+      storageOptions = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.str;
-+        default = { };
-+        example = {
-+          endpoint = "minio.example.com:9000";
-+        };
-+        description = "Additional storage options (like endpoint for S3)";
-+      };
-+
-+      # Cache options
-+      cacheDir = lib.mkOption {
-+        type = lib.types.str;
-+        default = "/var/cache/juicefs";
-+        description = "Directory for local cache";
-+      };
-+
-+      cacheSize = lib.mkOption {
-+        type = lib.types.str;
-+        default = "100G";
-+        description = "Size of local cache";
-+      };
-+
-+      compress = lib.mkOption {
-+        type = lib.types.enum [
-+          "none"
-+          "lz4"
-+          "zstd"
-+        ];
-+        default = "none";
-+        description = "Compression algorithm";
-+      };
-+
-+      writeback = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Enable write back cache for better performance";
-+      };
-+
-+      extraArgs = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = [ ];
-+        description = "Additional arguments for mount command";
-+        example = [
-+          "--no-verify-ssl"
-+          "--cache-partial-only"
-+        ];
-+      };
-+    };
-+  };
-+
-+in
-+{
-+  options.services.juicefs = {
-+    enable = lib.mkEnableOption "JuiceFS Service";
-+
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      default = pkgs.juicefs;
-+      description = "JuiceFS package to use";
-+    };
-+
-+    volumes = lib.mkOption {
-+      type = lib.types.attrsOf volumeOptions;
-+      default = { };
-+      description = "Set of JuiceFS volumes to mount";
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    # Create cache directories
-+    systemd.tmpfiles.rules = lib.concatLists (
-+      lib.mapAttrsToList (name: volume: [
-+        "d ${volume.cacheDir} 0755 root root -"
-+      ]) cfg.volumes
-+    );
-+
-+    systemd.services = lib.mapAttrs' (
-+      name: volume:
-+      lib.nameValuePair "juicefs-${name}" {
-+        description = "JuiceFS volume ${name}";
-+
-+        wantedBy = [ "multi-user.target" ];
-+        wants = [ "network-online.target" ];
-+        requires = [ "network-online.target" ];
-+        after = [ "network-online.target" ];
-+
-+        serviceConfig = {
-+          Type = "forking";
-+
-+          # Environment variables for credentials and settings
-+          Environment =
-+            [
-+              "JFS_NO_UPDATE_FSTAB=1"
-+              "AWS_ENDPOINT=${volume.storageOptions.endpoint or ""}"
-+            ]
-+            ++ lib.optional (volume.accessKey != "") "ACCESS_KEY=${volume.accessKey}"
-+            ++ lib.optional (volume.secretKey != "") "SECRET_KEY=${volume.secretKey}";
-+
-+          # Initialize the volume if needed
-+          ExecStartPre = pkgs.writeShellScript "juicefs-init-${name}" ''
-+            set -e
-+            export PATH="${pkgs.coreutils}/bin:$PATH"
-+
-+            # Check if volume needs formatting
-+            if ! ${cfg.package}/bin/juicefs status ${volume.metaUrl} >/dev/null 2>&1; then
-+              echo "Formatting JuiceFS volume ${volume.name}..."
-+              ${cfg.package}/bin/juicefs format \
-+                ${volume.metaUrl} \
-+                ${volume.name} \
-+                --storage ${volume.storage} \
-+                --bucket ${volume.bucket} \
-+                --compress ${volume.compress}
-+            else
-+              echo "JuiceFS volume ${volume.name} already formatted."
-+            fi
-+
-+            # Create required directories
-+            mkdir -p ${volume.mountPoint}
-+            mkdir -p ${volume.cacheDir}
-+          '';
-+
-+          # Mount the volume
-+          ExecStart = pkgs.writeShellScript "juicefs-mount-${name}" ''
-+            set -e
-+            ${cfg.package}/bin/juicefs mount \
-+              ${volume.metaUrl} \
-+              ${volume.mountPoint} \
-+              --background \
-+              ${lib.optionalString volume.writeback "--writeback"} \
-+              --cache-dir ${volume.cacheDir} \
-+              --cache-size ${volume.cacheSize} \
-+              ${lib.concatStringsSep " " volume.extraArgs}
-+          '';
-+
-+          # Unmount command
-+          ExecStop = "${cfg.package}/bin/juicefs umount ${volume.mountPoint}";
-+
-+          # Restart settings
-+          Restart = "on-failure";
-+          RestartSec = "5s";
-+        };
-+      }
-+    ) cfg.volumes;
-+  };
-+}
+As mentioned, this config is quite large and contains many assumptions like directory paths. I guess that the upstream example tries to be exhaustive, i.e. act as documentation for most or all of the config parameters. IMO this should contain only the properties essential for PV to start and have basic functionality successfuly. Things like source paths, metadata matching rules and HW acceleration options should be left to the individual user.

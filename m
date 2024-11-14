@@ -1,39 +1,15 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiliwili: 1.4.1 -> 1.5.0
-Date: Thu, 14 Nov 2024 08:21:17 +0000
-Message-ID: <355850.patch.68fb6d2d23c6@nixpkgs.nixlore.dev>
-In-Reply-To: <355850@nixpkgs.nixlore.dev>
-References: <355850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.a2wsgi: fix build
+Date: Thu, 14 Nov 2024 08:22:32 +0000
+Message-ID: <355656.c2475698719@nixpkgs.nixlore.dev>
+In-Reply-To: <355656@nixpkgs.nixlore.dev>
+References: <355656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355850/commits/68fb6d2d23c649a8733e4874fb776fc47b064056
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355656#issuecomment-2475698719
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiliwili/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wi/wiliwili/package.nix b/pkgs/by-name/wi/wiliwili/package.nix
-index 85cc143f45f6..3bd64a0da20e 100644
---- a/pkgs/by-name/wi/wiliwili/package.nix
-+++ b/pkgs/by-name/wi/wiliwili/package.nix
-@@ -18,14 +18,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wiliwili";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "xfangfang";
-     repo = "wiliwili";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Fl8YV7yBW9dmcpcHCDVvkAzICTopNb4zKziDkR6NEwU=";
-+    hash = "sha256-IHGUNnBSwCi+DU7K2yjRLUFRjeysiMojyGXMVecNyu4=";
-   };
- 
-   nativeBuildInputs = [
+@GaetanLepage Fix build for dependencies. Please review again.

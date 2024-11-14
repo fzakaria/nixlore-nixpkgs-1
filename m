@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] allmark: fix build
-Date: Thu, 14 Nov 2024 07:41:34 +0000
-Message-ID: <352579.r2435264545@nixpkgs.nixlore.dev>
-In-Reply-To: <352579@nixpkgs.nixlore.dev>
-References: <352579@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 07:43:17 +0000
+Message-ID: <352579.rc1841707923@nixpkgs.nixlore.dev>
+In-Reply-To: <352579.rc1836477767@nixpkgs.nixlore.dev>
+References: <352579@nixpkgs.nixlore.dev> <352579.rc1836477767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#pullrequestreview-2435264545
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#discussion_r1841707923
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/al/allmark/package.nix b/pkgs/by-name/al/allmark/package.nix
+> @@ -15,11 +16,26 @@ buildGoModule rec {
+> [...]
+> +  vendorHash = "sha256-32MDPl+8lfUqyhG0rjZhpGMJzgIvb2E0xOTQ6wDKJto=";
+> +
+> +  deleteVendor = true;
+>  
+> -  vendorHash = null;
+> +  patches = [
+> +    # add go module
+> +    (fetchpatch {
 
-LGTM, thanks !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@Aleksanaa Done.

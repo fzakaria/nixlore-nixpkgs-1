@@ -1,67 +1,15 @@
-From: "aleksana" <me@aleksana.moe>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openvi: refactor; use new apple sdk pattern
-Date: Thu, 14 Nov 2024 07:46:30 +0000
-Message-ID: <355846.patch.20627e3d6857@nixpkgs.nixlore.dev>
-In-Reply-To: <355846@nixpkgs.nixlore.dev>
-References: <355846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyramid-multiauth: fix build
+Date: Thu, 14 Nov 2024 07:49:35 +0000
+Message-ID: <355630.merged.1731570575@nixpkgs.nixlore.dev>
+In-Reply-To: <355630@nixpkgs.nixlore.dev>
+References: <355630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355846/commits/20627e3d68570baf528f93979a32540dd832dcde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355630
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvi/package.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/op/openvi/package.nix b/pkgs/by-name/op/openvi/package.nix
-index e361e8b4628c..59592c707546 100644
---- a/pkgs/by-name/op/openvi/package.nix
-+++ b/pkgs/by-name/op/openvi/package.nix
-@@ -1,8 +1,10 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, ncurses
--, perl
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ncurses,
-+  perl,
-+  apple-sdk_11,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -16,7 +18,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-P4w/PM9UmHmTzS9+WDK3x3MyZ7OoY2yO/Rx0vRMJuLI=";
-   };
- 
--  buildInputs = [ ncurses perl ];
-+  buildInputs = [
-+    ncurses
-+    perl
-+  ] ++ lib.optionals stdenv.isDarwin [ apple-sdk_11 ];
- 
-   makeFlags = [
-     "PREFIX=$(out)"
-@@ -28,12 +33,12 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/johnsonjh/OpenVi";
-     description = "Portable OpenBSD vi for UNIX systems";
--    license = licenses.bsd3;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ aleksana ];
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ aleksana ];
-     mainProgram = "ovi";
-   };
- }
+Merged into master as 1c8c37ecd61996988868410bf0fba59241185912.

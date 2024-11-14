@@ -1,41 +1,19 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tensorflow-metadata: update patch, umbreak
-Date: Thu, 14 Nov 2024 03:58:31 +0000
-Message-ID: <355816.patch.a691d6f94445@nixpkgs.nixlore.dev>
-In-Reply-To: <355816@nixpkgs.nixlore.dev>
-References: <355816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bite: 0.2.1 -> 0.3, fix x86_64-darwin build
+Date: Thu, 14 Nov 2024 04:00:25 +0000
+Message-ID: <355807.c2475364562@nixpkgs.nixlore.dev>
+In-Reply-To: <355807@nixpkgs.nixlore.dev>
+References: <355807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355816/commits/a691d6f94445bba9711b8b3e1da4c530b451b1b6
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355807#issuecomment-2475364562
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tensorflow-metadata/build.patch     | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 355807` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/tensorflow-metadata/build.patch b/pkgs/development/python-modules/tensorflow-metadata/build.patch
-index 5b570bf72062..75a774535947 100644
---- a/pkgs/development/python-modules/tensorflow-metadata/build.patch
-+++ b/pkgs/development/python-modules/tensorflow-metadata/build.patch
-@@ -2,14 +2,12 @@ diff --git a/setup.py b/setup.py
- index 7a09b2f..94c5aa6 100644
- --- a/setup.py
- +++ b/setup.py
--@@ -137,8 +137,5 @@ setup(
--     long_description_content_type='text/markdown',
-+@@ -141,8 +141,4 @@ setup(
-      keywords='tensorflow metadata tfx',
-      download_url='https://github.com/tensorflow/metadata/tags',
---    requires=[],
-+     requires=[],
- -    cmdclass={
- -        'build': _BuildCommand,
- -        'bazel_build': _BazelBuildCommand,
---    })
--+    requires=[]
--+    )
-+-    },
-+ )
+  1 package built:
+
+- bite

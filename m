@@ -1,43 +1,47 @@
-From: "Jordan Williams" <jordan@jwillikers.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy: make PipeWire a buildInput to add GStreamer dependency
-Date: Thu, 14 Nov 2024 15:04:32 +0000
-Message-ID: <355922.patch.57f9e0b54d10@nixpkgs.nixlore.dev>
-In-Reply-To: <355922@nixpkgs.nixlore.dev>
-References: <355922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.4.30 -> 0.5.1
+Date: Thu, 14 Nov 2024 15:06:28 +0000
+Message-ID: <355923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355922/commits/57f9e0b54d108654dcb184e6049721a7f23f7cde
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355923
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/mopidy.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/audio/mopidy/mopidy.nix b/pkgs/applications/audio/mopidy/mopidy.nix
-index b82d17d06cd4..579cbbf98dc0 100644
---- a/pkgs/applications/audio/mopidy/mopidy.nix
-+++ b/pkgs/applications/audio/mopidy/mopidy.nix
-@@ -30,6 +30,7 @@ pythonPackages.buildPythonApplication rec {
-     gst-plugins-good
-     gst-plugins-ugly
-     gst-plugins-rs
-+    pipewire
-   ];
- 
-   propagatedBuildInputs =
-@@ -56,12 +57,6 @@ pythonPackages.buildPythonApplication rec {
-   # There are no tests
-   doCheck = false;
- 
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${pipewire}/lib/gstreamer-1.0"
--    )
--  '';
--
-   meta = with lib; {
-     homepage = "https://www.mopidy.com/";
-     description = "Extensible music server that plays music from local disk, Spotify, SoundCloud, and more";
+Changelog: https://github.com/astral-sh/uv/blob/refs/tags/0.5.1/CHANGELOG.md
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355923
+base-commit: 6efe194fbec6d156eedff4210476eb06bb844bc7

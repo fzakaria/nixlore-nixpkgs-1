@@ -1,29 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: 7.7.5 -> 7.9.2
-Date: Thu, 14 Nov 2024 13:05:11 +0000
-Message-ID: <345941.rc1842189269@nixpkgs.nixlore.dev>
-In-Reply-To: <345941.rc1841881481@nixpkgs.nixlore.dev>
-References: <345941@nixpkgs.nixlore.dev> <345941.rc1841881481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensc: 0.25.1 -> 0.26.0
+Date: Thu, 14 Nov 2024 13:34:24 +0000
+Message-ID: <345666.c2476372023@nixpkgs.nixlore.dev>
+In-Reply-To: <345666@nixpkgs.nixlore.dev>
+References: <345666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345941#discussion_r1842189269
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345666#issuecomment-2476372023
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
-> @@ -1,28 +1,51 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    postgresql.dev
-> +    python3
-> +  ];
-> +
-> +  buildInputs = [
-> +    postgresql.lib
-> +  ];
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-I was just thinking out loud here a bit. We have #61580 and are evaluating the possibility to add a `libpq` package. This is just one more data-point in supporting this.
-
-I'm fine with the changes as they are right now here and will take a note for myself to eventually get to the libpq package - and then change this code here to use it, too.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-345666-to-release-24.05 origin/release-24.05
+cd .worktree/backport-345666-to-release-24.05
+git switch --create backport-345666-to-release-24.05
+git cherry-pick -x e6e7bee101691e6bd930e821a5284ca9de3e8f3b 2c2e671e7b1a80a38b69477ea0d984250fe0a215
+```

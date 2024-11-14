@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
-Date: Thu, 14 Nov 2024 07:28:44 +0000
-Message-ID: <353724.c2475608717@nixpkgs.nixlore.dev>
-In-Reply-To: <353724@nixpkgs.nixlore.dev>
-References: <353724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-from-tags: pin to ruby_3_1
+Date: Thu, 14 Nov 2024 07:56:18 +0000
+Message-ID: <354014.merged.1731570978@nixpkgs.nixlore.dev>
+In-Reply-To: <354014@nixpkgs.nixlore.dev>
+References: <354014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#issuecomment-2475608717
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354014
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, i should have specified. it seems for me it failed stating some 404 on the archive url. i'm not sure why that is, tho i did try twice. maybe this works better for someone else?
+Merged into master as 01a5655d5313cc85b3d1777db38169fe0295a93b.

@@ -1,20 +1,19 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] fritz-exporter: 2.5.0 -> 2.5.1
-Date: Thu, 14 Nov 2024 10:36:10 +0000
-Message-ID: <355876.c2475992299@nixpkgs.nixlore.dev>
-In-Reply-To: <355876@nixpkgs.nixlore.dev>
-References: <355876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 10:38:06 +0000
+Message-ID: <355785.c2475996386@nixpkgs.nixlore.dev>
+In-Reply-To: <355785@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355876#issuecomment-2475992299
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#issuecomment-2475996386
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 355876` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I would love to compile Izzy from source instead of pulling a binary, but I can't get the rustPlatform thing to read the Cargo.toml I provide.
 
-  2 packages built:
+Since the upstream does not provide a Cargo.lock, you'd need to generate it and commit it to nixpkgs, supplying it to the derivation via [cargoLock.lockFile](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#importing-a-cargolock-file-importing-a-cargolock-file). `nix-init` seems to be able to generate a Cargo.lock by default.
 
-- fritz-exporter
-- fritz-exporter.dist
+The current situation is quite unfortunate, where PV is available for all platforms, but izzy is limited to x86_64-linux because of the prebuilt binary. Commiting a Cargo.lock would be preferred, I think.

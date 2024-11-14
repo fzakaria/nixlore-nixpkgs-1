@@ -1,24 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 0.1.10 -> 0.1.10.1
-Date: Thu, 14 Nov 2024 11:37:50 +0000
-Message-ID: <355868.rc1842074009@nixpkgs.nixlore.dev>
-In-Reply-To: <355868.rc1842040029@nixpkgs.nixlore.dev>
-References: <355868@nixpkgs.nixlore.dev> <355868.rc1842040029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 11:40:17 +0000
+Message-ID: <355785.rc1842076993@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1841994520@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1841994520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355868#discussion_r1842074009
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842076993
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -52,8 +43,8 @@ rustPlatform.buildRustPackage rec {
->    cargoLock = {
->      lockFile = ./Cargo.lock;
->      outputHashes = {
-> -      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
->        "libspa-0.8.0" = "sha256-kp5x5QhmgEqCrt7xDRfMFGoTK5IXOuvW2yOW02B8Ftk=";
-> +      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
+> diff --git a/pkgs/by-name/po/porn-vault/porn-vault.sh b/pkgs/by-name/po/porn-vault/porn-vault.sh
 
-I think it's best not to open the door for discussions about which dependency is more important than another one, and just use the update script which sorts them in a stable way.
+Even if running standalone, the script still is necessary. Otherwise the user would have to copy it out of the store themselves when running, which would kinda defeat the purpose of using a packaged version

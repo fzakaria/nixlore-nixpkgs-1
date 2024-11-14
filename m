@@ -1,26 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bite: 0.2.1 -> 0.3, fix x86_64-darwin build
-Date: Thu, 14 Nov 2024 04:03:06 +0000
-Message-ID: <355807.c2475367066@nixpkgs.nixlore.dev>
-In-Reply-To: <355807@nixpkgs.nixlore.dev>
-References: <355807@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: x11-fonts gunzip: cannot execute: required file not found
+Date: Thu, 14 Nov 2024 04:03:19 +0000
+Message-ID: <355634.c2475367361@nixpkgs.nixlore.dev>
+In-Reply-To: <355634@nixpkgs.nixlore.dev>
+References: <355634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355807#issuecomment-2475367066
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355634#issuecomment-2475367361
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355807`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bite
+The relevant lines that this comes from are likely [here.](https://github.com/NixOS/nixpkgs/blob/614358b87aaf1c420887c214ced176070f180830/nixos/modules/config/fonts/fontdir.nix#L6-L18) For the moment, you could set `fonts.fontDir.decompressFonts = false` to avoid the gunzip happening in the first place.

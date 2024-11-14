@@ -1,21 +1,23 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slicer3d: init at 5.6.2
-Date: Thu, 14 Nov 2024 03:09:34 +0000
-Message-ID: <355116.c2475321773@nixpkgs.nixlore.dev>
-In-Reply-To: <355116@nixpkgs.nixlore.dev>
-References: <355116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] b2sdk: 2.5.1 -> 2.6.0
+Date: Thu, 14 Nov 2024 03:50:57 +0000
+Message-ID: <355141.rc1841523561@nixpkgs.nixlore.dev>
+In-Reply-To: <355141.patch.98d7b852a55b@nixpkgs.nixlore.dev>
+References: <355141@nixpkgs.nixlore.dev> <355141.patch.98d7b852a55b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#issuecomment-2475321773
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355141#discussion_r1841523561
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcdarwin I can't seem to reply to the last comment about hwloc for whatever reason, so this is a reply to that:
+> diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
+> @@ -81,6 +80,6 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/Backblaze/b2-sdk-python";
+>      changelog = "https://github.com/Backblaze/b2-sdk-python/blob/v${version}/CHANGELOG.md";
+>      license = licenses.mit;
+> -    maintainers = [ ];
+> +    maintainers = with maintainers; [ pmw ];
 
-I have only really used slicer to open and browse images, so I don't think i did anything that would use hwlo(I.e. network stuff?). With that in mind, I haven't had any crashes due to it.
-
-I spent a decent amount of time when i first made this for myself earlier in the year, and couldn't, but if it's something that would block a good amount of features I can give it another shot. 
-
-Edit: apparently i don't know how github works haha
+Can you put this change in a separate commit, please.

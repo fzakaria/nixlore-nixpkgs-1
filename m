@@ -1,45 +1,127 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.stable-baselines3: init at 2.3.2
-Date: Thu, 14 Nov 2024 18:08:16 +0000
-Message-ID: <355954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.stable-baselines3: init at 2.3.2
+Date: Thu, 14 Nov 2024 18:08:17 +0000
+Message-ID: <355954.patch.af48b9b14a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <355954@nixpkgs.nixlore.dev>
+References: <355954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355954/commits/af48b9b14a9e28741daeba5d1b069708b5729e53
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../stable-baselines3/default.nix             | 88 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stable-baselines3/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355954
-base-commit: 6b30f651769dbd466c7bfc4eb0b3af2f593fd142
+diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
+new file mode 100644
+index 000000000000..60f36cd6c050
+--- /dev/null
++++ b/pkgs/development/python-modules/stable-baselines3/default.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  ale-py,
++  buildPythonPackage,
++  cloudpickle,
++  fetchFromGitHub,
++  gymnasium,
++  matplotlib,
++  numpy,
++  opencv4,
++  pandas,
++  pillow,
++  psutil,
++  pygame,
++  pytestCheckHook,
++  pythonOlder,
++  rich,
++  setuptools,
++  tensorboard,
++  torch,
++  tqdm,
++}:
++buildPythonPackage rec {
++  pname = "stable-baselines3";
++  version = "2.3.2-unstable-2024-11-04";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "DLR-RM";
++    repo = "stable-baselines3";
++    # commit with updated dependencies since gymnasium is not compatible with the latest release:
++    # https://github.com/DLR-RM/stable-baselines3/pull/1837
++    rev = "8f0b488bc5a897f1ac2b95f493bcb6b7e92d311c";
++    hash = "sha256-zhmNZ86lowFJKes3i/TBBBsO8ZMuUUQsphQ98IsmHd4=";
++  };
++
++  pythonRelaxDeps = true;
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    ale-py
++    cloudpickle
++    gymnasium
++    matplotlib
++    numpy
++    opencv4
++    pandas
++    pillow
++    psutil
++    pygame
++    rich
++    tensorboard
++    torch
++    tqdm
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    torch
++  ];
++
++  pythonImportsCheck = [ "stable_baselines3" ];
++
++  disabledTestPaths = [
++    # Tests starts training a model, which takes too long
++    "tests/test_cnn.py"
++    "tests/test_dict_env.py"
++    "tests/test_her.py"
++    "tests/test_save_load.py"
++  ];
++
++  disabledTests = [
++    # Tests that attempt to access the filesystem
++    "test_make_atari_env"
++    "test_vec_env_monitor_kwargs"
++  ];
++
++  meta = {
++    description = "PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms";
++    homepage = "https://github.com/DLR-RM/stable-baselines3";
++    # changelog = "https://github.com/DLR-RM/stable-baselines3/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ derdennisop ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5562b7ea464a..ce8efca1eb76 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15198,6 +15198,8 @@ self: super: with self; {
+ 
+   ssort = callPackage ../development/python-modules/ssort { };
+ 
++  stable-baselines3 = callPackage ../development/python-modules/stable-baselines3 { };
++
+   stack-data = callPackage ../development/python-modules/stack-data { };
+ 
+   stamina = callPackage ../development/python-modules/stamina { };

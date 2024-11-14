@@ -1,24 +1,27 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rygel: include the PipeWire GStreamer plugin
-Date: Thu, 14 Nov 2024 12:51:39 +0000
-Message-ID: <355558.rc1842170663@nixpkgs.nixlore.dev>
-In-Reply-To: <355558.rc1841688744@nixpkgs.nixlore.dev>
-References: <355558@nixpkgs.nixlore.dev> <355558.rc1841688744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/g810-led: init
+Date: Thu, 14 Nov 2024 12:51:41 +0000
+Message-ID: <355884.rc1842170706@nixpkgs.nixlore.dev>
+In-Reply-To: <355884.rc1842166749@nixpkgs.nixlore.dev>
+References: <355884@nixpkgs.nixlore.dev> <355884.rc1842166749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355558#discussion_r1842170663
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355884#discussion_r1842170706
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
-> @@ -95,6 +96,12 @@ stdenv.mkDerivation (finalAttrs: {
->      patchShebangs data/xml/process-xml.py
->    '';
->  
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${pipewire}/lib/gstreamer-1.0"
+> diff --git a/nixos/modules/services/hardware/g810-led.nix b/nixos/modules/services/hardware/g810-led.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.services.g810-led;
+> +in
+> +
 
-Perhaps this is something that should be addressed in the PipeWire package and/or WrapGApps function?
+Removed it.

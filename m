@@ -1,73 +1,31 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] firefly-iii-data-importer: 1.5.6 -> 1.5.7
-Date: Thu, 14 Nov 2024 07:23:06 +0000
-Message-ID: <355838.patch.fcc06517a070@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/firefly-iii-data-importer: Changes to clear cache more consistently upon updates
+Date: Thu, 14 Nov 2024 07:23:07 +0000
+Message-ID: <355838.patch.167c90ca01ba@nixpkgs.nixlore.dev>
 In-Reply-To: <355838@nixpkgs.nixlore.dev>
 References: <355838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355838/commits/fcc06517a0702cd0e1404e5f88e85f0ab85ccf15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355838/commits/167c90ca01bafc3df57011ef099d3779f2ab6478
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fi/firefly-iii-data-importer/package.nix  | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ nixos/modules/services/web-apps/firefly-iii-data-importer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-index 106069c1e7ff..8917db34db95 100644
---- a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -11,20 +11,16 @@
-   dataDir ? "/var/lib/firefly-iii-data-importer",
- }:
- 
--let
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "firefly-iii-data-importer";
--  version = "1.5.6";
-+  version = "1.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "firefly-iii";
-     repo = "data-importer";
--    rev = "v${version}";
--    hash = "sha256-IIlcOGulcBJsYz7Yx3YWV/c6yvb8+82AvFghQ05dUcI=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-CKDAPpDTTrBXPhfSQiBl/M42hOQi2KwpWDtEnlDwpuU=";
-   };
--in
--
--stdenvNoCC.mkDerivation (finalAttrs: {
--  inherit pname src version;
- 
-   buildInputs = [ php83 ];
- 
-@@ -42,12 +38,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   composerStrictValidation = true;
-   strictDeps = true;
- 
--  vendorHash = "sha256-j1rCcHt5E1aFwgnOKZZccaGPs5JfpBtN05edeSvId94=";
-+  vendorHash = "sha256-larFTf64oPJi+XLMK6ZuLEN4P/CkGLojUJDE/gvu8UU=";
- 
-   npmDeps = fetchNpmDeps {
--    inherit src;
--    name = "${pname}-npm-deps";
--    hash = "sha256-mdBQubfV5Bgk9NxsWokTS6zA4r3gggWVSwhrfKPUi5s=";
-+    inherit (finalAttrs) src;
-+    name = "${finalAttrs.pname}-npm-deps";
-+    hash = "sha256-0xY9F/Bok2RQ1YWRr5fnENk3zB1WubnpT0Ldy+i618g=";
-   };
- 
-   composerRepository = php83.mkComposerRepository {
-@@ -82,7 +78,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+index 5d1712a506d8..cbf089ce2fb7 100644
+--- a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
++++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+@@ -29,7 +29,7 @@ let
+     )}
+     set +a
+     ${artisan} package:discover
+-    ${artisan} cache:clear
++    rm ${cfg.dataDir}/cache/*.php
+     ${artisan} config:cache
    '';
  
-   meta = {
--    changelog = "https://github.com/firefly-iii/data-importer/releases/tag/v${version}";
-+    changelog = "https://github.com/firefly-iii/data-importer/releases/tag/v${finalAttrs.version}";
-     description = "Firefly III Data Importer can import data into Firefly III.";
-     homepage = "https://github.com/firefly-iii/data-importer";
-     license = lib.licenses.agpl3Only;

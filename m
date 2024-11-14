@@ -1,15 +1,39 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ncspot: migrate to new darwin SDK pattern
-Date: Thu, 14 Nov 2024 07:18:44 +0000
-Message-ID: <355809.merged.1731568724@nixpkgs.nixlore.dev>
-In-Reply-To: <355809@nixpkgs.nixlore.dev>
-References: <355809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.borb: fix build failure on darwin
+Date: Thu, 14 Nov 2024 07:18:58 +0000
+Message-ID: <355819.c2475592360@nixpkgs.nixlore.dev>
+In-Reply-To: <355819@nixpkgs.nixlore.dev>
+References: <355819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355809
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355819#issuecomment-2475592360
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83821eed64d8aceaeee8cee259c66935702e8527.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355819`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.borb
+- python311Packages.borb.dist
+- python312Packages.borb
+- python312Packages.borb.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.borb
+- python311Packages.borb.dist
+- python312Packages.borb
+- python312Packages.borb.dist

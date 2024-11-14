@@ -1,19 +1,27 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Thu, 14 Nov 2024 16:40:35 +0000
-Message-ID: <355785.rc1842563710@nixpkgs.nixlore.dev>
-In-Reply-To: <355785.rc1841994520@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev> <355785.rc1841994520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
+Date: Thu, 14 Nov 2024 16:42:43 +0000
+Message-ID: <355647.rc1842567272@nixpkgs.nixlore.dev>
+In-Reply-To: <355647.rc1842524698@nixpkgs.nixlore.dev>
+References: <355647@nixpkgs.nixlore.dev> <355647.rc1842524698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842563710
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#discussion_r1842567272
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/porn-vault/porn-vault.sh b/pkgs/by-name/po/porn-vault/porn-vault.sh
+> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +python3.pkgs.buildPythonPackage {
+> +  pname = "vmlinux-to-elf";
+> +  version = "unstable-2024-07-20";
+> +
+> +  doCheck = false;
+> +
+> +  dependencies = builtins.attrValues {
+> +    inherit (python3.pkgs) zstandard lz4;
 
-> Unless write access is needed,
-
-It is needed
+Fixed. I vaguely recall there was a push (perhaps unsuccessful) to start using the builtins.attrValues + inherit in nixpkgs instead of with, but happy with whatever.

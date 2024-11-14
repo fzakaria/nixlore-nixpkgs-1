@@ -1,19 +1,29 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Renaming "nix" to "nix language" when it refers to the language
-Date: Tue, 15 Oct 2024 01:13:53 +0000
-Message-ID: <301574.c2412621887@nixpkgs.nixlore.dev>
-In-Reply-To: <301574@nixpkgs.nixlore.dev>
-References: <301574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deb-s3: init at 0.11.8
+Date: Thu, 14 Nov 2024 17:29:36 +0000
+Message-ID: <301593.rc1842633051@nixpkgs.nixlore.dev>
+In-Reply-To: <301593.patch.15308d06f57a@nixpkgs.nixlore.dev>
+References: <301593@nixpkgs.nixlore.dev> <301593.patch.15308d06f57a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301574#issuecomment-2412621887
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301593#discussion_r1842633051
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I crafted a GitHub search query that theoretically matches everything this PR looks for:
+> diff --git a/pkgs/by-name/de/deb-s3/package.nix b/pkgs/by-name/de/deb-s3/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +bundlerApp {
+> +  pname = "deb-s3";
+> +  exes = [ "deb-s3" ];
+> +  gemdir = ./.;
+> +
+> +  meta = with lib; {
+> +    description = "A simple utility to make creating and managing APT repositories on S3";
 
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%2F%5CbNix%5Cb%2F+path%3A*.md+NOT+%2F%60.*nix.*%60%2F+NOT+%2FNix+%28language%7Cderivation%7Cexpression%7Cpackage%7Cstore%29%2F+NOT+%22Nix+store%22+NOT+%22%2Fnix%2Fstore%22+NOT+%22%60%60%60nix%22&type=code
-
-GitHub Search doesn't have facilities for excluding based on multilines, so there are some false positives.
+```suggestion
+    description = "Simple utility to create and manage APT repositories on S3";
+```

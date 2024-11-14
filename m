@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PacificViking" <PacificViking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: init at 2.60.1
-Date: Sat, 19 Oct 2024 01:09:17 +0000
-Message-ID: <314934.merged.1729300157@nixpkgs.nixlore.dev>
+Date: Thu, 14 Nov 2024 21:05:00 +0000
+Message-ID: <314934.c2477407210@nixpkgs.nixlore.dev>
 In-Reply-To: <314934@nixpkgs.nixlore.dev>
 References: <314934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#issuecomment-2477407210
+X-GitHub-Login: PacificViking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30cae82b985d4c387c34c7087beef526bbc44313.
+> Builds fine, starts fine, but then crashes with the following error message after just a few seconds. Looks like a missing dependency at first glance.
+> 
+> `** (pyfa.py:37703): ERROR **: 15:02:36.485: Unable to spawn a new child process: Failed to spawn child process “/usr/lib/x86_64-linux-gnu/webkit2gtk-4.0/WebKitNetworkProcess” (No such file or directory)`
+
+I just saw this and I'm still experiencing the same issue with both this version and the new automatically committed version. Is there a specific version of webkitgtk that makes it work for both of you?

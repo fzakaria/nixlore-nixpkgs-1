@@ -1,27 +1,58 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Thu, 14 Nov 2024 10:52:16 +0000
-Message-ID: <355785.rc1842013028@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/juicefs: init
+Date: Thu, 14 Nov 2024 10:52:31 +0000
+Message-ID: <355879.c2476025850@nixpkgs.nixlore.dev>
+In-Reply-To: <355879@nixpkgs.nixlore.dev>
+References: <355879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842013028
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355879#issuecomment-2476025850
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/porn-vault.nix b/nixos/modules/services/web-apps/porn-vault.nix
-> @@ -0,0 +1,269 @@
-> [...]
-> +
-> +    environment.etc = mkIf cfg.config.enable {
-> +      "porn-vault/config.json".source = configFormat.generate "config.json" cfg.config.settings;
-> +    };
-> +
-> +    networking.firewall = lib.mkIf cfg.openFirewall {
-> +      allowedTCPPorts = [ cfg.port ];
-> +      allowedUDPPorts = [ cfg.port ];
+How to use : 
 
-Is UDP truly necessary for PV?
+```
+services.redis.servers."default" = {
+    enable = true;
+    port = 6379;
+    bind = "0.0.0.0";
+    requirePass = "redis-password";
+    settings = {
+      appendonly = "yes";
+      requirepass = "redis-password";
+      user = "admin on >redis-password ~* +@all";
+    };
+  };
+
+  services.juicefs = {
+    enable = true;
+    volumes.mys3 = {
+      # Basic configuration
+      name = "mys3vol";
+      mountPoint = "/mnt/juicefs";
+      metaUrl = "redis://admin:redis-password@localhost:6379/1";
+
+      # MinIO/S3 configuration
+      storage = "s3";
+      bucket = "https://url:9000/juicefs";
+      accessKey = builtins.getEnv "MINIO_ACCESS_KEY";
+      secretKey = builtins.getEnv "MINIO_SECRET_KEY";
+
+      # Cache settings
+      cacheDir = "/var/cache/juicefs";
+      cacheSize = "1G";
+      compress = "lz4";
+      writeback = true;
+      extraArgs = [ "--cache-partial-only" ];
+    };
+  };
+  
+systemd.tmpfiles.rules = [
+    "d /var/cache/juicefs 0755 root root -"
+    "d /var/lib/redis 0700 redis redis -"
+  ];
+
+```

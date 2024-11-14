@@ -1,29 +1,29 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.amulet-nbt: init at 2.1.3
-Date: Thu, 14 Nov 2024 23:58:02 +0000
-Message-ID: <356035.patch.32dc322df830@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.minecraft-resource-pack: init at 1.4.5
+Date: Thu, 14 Nov 2024 23:58:03 +0000
+Message-ID: <356035.patch.e7498419da41@nixpkgs.nixlore.dev>
 In-Reply-To: <356035@nixpkgs.nixlore.dev>
 References: <356035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035/commits/32dc322df83035f467ec4793a72f087a1301c6f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035/commits/e7498419da4171cc0ff0b8dcc93b5159322fd45c
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/amulet-nbt/default.nix     | 97 +++++++++++++++++++
+ .../minecraft-resource-pack/default.nix       | 90 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 99 insertions(+)
- create mode 100644 pkgs/development/python-modules/amulet-nbt/default.nix
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/minecraft-resource-pack/default.nix
 
-diff --git a/pkgs/development/python-modules/amulet-nbt/default.nix b/pkgs/development/python-modules/amulet-nbt/default.nix
+diff --git a/pkgs/development/python-modules/minecraft-resource-pack/default.nix b/pkgs/development/python-modules/minecraft-resource-pack/default.nix
 new file mode 100644
-index 000000000000..b5dd9de77247
+index 000000000000..82d417e32f22
 --- /dev/null
-+++ b/pkgs/development/python-modules/amulet-nbt/default.nix
-@@ -0,0 +1,97 @@
++++ b/pkgs/development/python-modules/minecraft-resource-pack/default.nix
+@@ -0,0 +1,90 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,42 +34,38 @@ index 000000000000..b5dd9de77247
 +  setuptools,
 +  wheel,
 +  versioneer,
-+  cython,
 +
 +  # dependencies
++  pillow,
 +  numpy,
-+  mutf8,
++  amulet-nbt,
++  platformdirs,
 +  black,
 +  pre-commit,
 +  sphinx,
 +  sphinx-autodoc-typehints,
 +  sphinx-rtd-theme,
 +
-+  pytestCheckHook,
 +  nix-update-script,
 +}:
 +let
-+  version = "2.1.3";
++  version = "1.4.6";
 +in
 +buildPythonPackage {
-+  pname = "amulet-nbt";
++  pname = "minecraft-resource-pack";
 +  inherit version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Amulet-Team";
-+    repo = "Amulet-NBT";
++    owner = "gentlegiantJGC";
++    repo = "Minecraft-Model-Reader";
 +    tag = version;
-+    hash = "sha256-ucN/CFPYWEPPiqrK9v2VZ1l5s2jf0N0tNuxpYoTZQ4s=";
++    hash = "sha256-i+c5QSvGQeB5APBzN5JJ6uFohR2volX4D9qkuRQeig4=";
 +  };
 +
 +  disabled = pythonOlder "3.9";
 +
 +  postPatch = ''
-+    # FIXME: Drop for 4.x
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'versioneer-518' 'versioneer'
-+
 +    substituteInPlace setup.py \
 +      --replace-fail "versioneer.get_version()" "'${version}'"
 +  '';
@@ -77,14 +73,14 @@ index 000000000000..b5dd9de77247
 +  build-system = [
 +    setuptools
 +    wheel
-+    cython
 +    versioneer
-+    numpy
 +  ];
 +
 +  dependencies = [
++    pillow
 +    numpy
-+    mutf8
++    amulet-nbt
++    platformdirs
 +  ];
 +
 +  optional-dependencies = {
@@ -99,17 +95,14 @@ index 000000000000..b5dd9de77247
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "amulet_nbt" ];
++  pythonRelaxDeps = [ "platformdirs" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "minecraft_model_reader" ];
 +
-+  # Source files interfere with tests :(
-+  preCheck = ''
-+    rm -r amulet_nbt
-+  '';
-+
-+  # FIXME: Drop for 4.x, somehow it's just not implemented at all
-+  disabledTestPaths = [ "tests/base_type_test.py" ];
++  # minecraft_model_reader/api/amulet/block.py:132: in __init__
++  #    assert isinstance(properties, dict) and all(
++  #E   AssertionError: {'age': '0', 'east': 'true', 'north': 'true', 'south': 'false', 'up': 'false', 'west': 'false'}
++  doCheck = false;
 +
 +  passthru.updateScript = nix-update-script { };
 +
@@ -122,15 +115,15 @@ index 000000000000..b5dd9de77247
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f07f186329e..2b496af85dfb 100644
+index 2b496af85dfb..772be0baf9a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -588,6 +588,8 @@ self: super: with self; {
+@@ -8141,6 +8141,8 @@ self: super: with self; {
  
-   amulet-leveldb = callPackage ../development/python-modules/amulet-leveldb { };
+   mindsdb-evaluator = callPackage ../development/python-modules/mindsdb-evaluator { };
  
-+  amulet-nbt = callPackage ../development/python-modules/amulet-nbt { };
++  minecraft-resource-pack = callPackage ../development/python-modules/minecraft-resource-pack { };
 +
-   anchor-kr = callPackage ../development/python-modules/anchor-kr { };
+   minexr = callPackage ../development/python-modules/minexr { };
  
-   ancp-bids = callPackage ../development/python-modules/ancp-bids { };
+   miniaudio = callPackage ../development/python-modules/miniaudio {

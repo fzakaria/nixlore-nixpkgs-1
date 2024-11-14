@@ -1,28 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.identify: 2.6.1 -> 2.6.2
-Date: Thu, 14 Nov 2024 13:53:49 +0000
-Message-ID: <355873.rc1842260759@nixpkgs.nixlore.dev>
-In-Reply-To: <355873.patch.b5d0e590f606@nixpkgs.nixlore.dev>
-References: <355873@nixpkgs.nixlore.dev> <355873.patch.b5d0e590f606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibm-plex: 6.4.0 -> 1.1.0, add @ryanccn as maintainer
+Date: Thu, 14 Nov 2024 13:53:51 +0000
+Message-ID: <355652.rc1842260817@nixpkgs.nixlore.dev>
+In-Reply-To: <355652.patch.da4a805906b5@nixpkgs.nixlore.dev>
+References: <355652@nixpkgs.nixlore.dev> <355652.patch.da4a805906b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355873#discussion_r1842260759
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355652#discussion_r1842260817
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-> @@ -11,7 +11,7 @@
->  
->  buildPythonPackage rec {
->    pname = "identify";
-> -  version = "2.6.1";
-> +  version = "2.6.2";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8";
+> diff --git a/pkgs/by-name/ib/ibm-plex/package.nix b/pkgs/by-name/ib/ibm-plex/package.nix
+> @@ -1,28 +1,59 @@
+> [...]
+> +      (builtins.attrNames availableFamilies)
+> +    else
+> +      let
+> +        unknown = lib.subtractLists (builtins.attrNames availableFamilies) families;
+> +      in
+> +      if (unknown != [ ]) then throw "Unknown font(s): ${lib.concatStringsSep " " unknown}" else families;
+> +in
+> +stdenvNoCC.mkDerivation {
 
+it would be better to `assert` this
 ```suggestion
-  disabled = pythonOlder "3.9";
+  availableFamilyNames = builtins.attrNames availableFamilies;
+
+  selectedFamilies =
+    if (families == [ ]) then
+      availableFamilyNames
+    else
+      families;
+      
+  unknownFamilies = lib.substractLists availableFamilynames families;
+in
+assert lib.assertMsg (unknownFamilies == [ ]) "Unknown font(s): ${toString unknownFamilies";
+stdenvNoCC.mkDerivation {
 ```

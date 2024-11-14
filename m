@@ -1,46 +1,107 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] niri: 0.1.10 -> 0.1.10.1
-Date: Thu, 14 Nov 2024 09:43:46 +0000
-Message-ID: <355868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] niri: 0.1.10 -> 0.1.10.1
+Date: Thu, 14 Nov 2024 09:43:47 +0000
+Message-ID: <355868.patch.fade592271ec@nixpkgs.nixlore.dev>
+In-Reply-To: <355868@nixpkgs.nixlore.dev>
+References: <355868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355868/commits/fade592271ec71bdb79d6c7bf8f6297ba6f9714b
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/niri/Cargo.lock  |  8 ++++----
+ pkgs/by-name/ni/niri/package.nix | 15 +++------------
+ 2 files changed, 7 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355868
-base-commit: 14fd9c3c2608681a0913b686afede98ed759cbd6
+diff --git a/pkgs/by-name/ni/niri/Cargo.lock b/pkgs/by-name/ni/niri/Cargo.lock
+index 3534b4e95a06..fd237aeaa6fd 100644
+--- a/pkgs/by-name/ni/niri/Cargo.lock
++++ b/pkgs/by-name/ni/niri/Cargo.lock
+@@ -2390,7 +2390,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "niri"
+-version = "0.1.10"
++version = "0.1.10-1"
+ dependencies = [
+  "anyhow",
+  "approx 0.5.1",
+@@ -2444,7 +2444,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "niri-config"
+-version = "0.1.10"
++version = "0.1.10-1"
+ dependencies = [
+  "bitflags 2.6.0",
+  "csscolorparser",
+@@ -2461,7 +2461,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "niri-ipc"
+-version = "0.1.10"
++version = "0.1.10-1"
+ dependencies = [
+  "clap",
+  "schemars",
+@@ -2471,7 +2471,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "niri-visual-tests"
+-version = "0.1.10"
++version = "0.1.10-1"
+ dependencies = [
+  "anyhow",
+  "gtk4",
+diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+index f60719785801..cf4a7c6b1433 100644
+--- a/pkgs/by-name/ni/niri/package.nix
++++ b/pkgs/by-name/ni/niri/package.nix
+@@ -4,7 +4,6 @@
+   dbus,
+   eudev,
+   fetchFromGitHub,
+-  fetchpatch,
+   libdisplay-info,
+   libglvnd,
+   libinput,
+@@ -26,23 +25,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "niri";
+-  version = "0.1.10";
++  version = "0.1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "YaLTeR";
+     repo = "niri";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ea15x8+AAm90aeU1zNWXzX7ZfenzQRUgORyjOdn4Uoc=";
++    hash = "sha256-Qjf7alRbPPERfiZsM9EMKX+HwjESky1tieh5PJIkLwE=";
+   };
+ 
+-  patches = [
+-    # Fix scrolling not working with missing mouse config
+-    (fetchpatch {
+-      url = "https://github.com/YaLTeR/niri/commit/1951d2a9f262196a706f2645efb18dac3c4d6839.patch";
+-      hash = "sha256-P/0LMYZ4HD0iG264BMnK4sLNNLmtbefF230GyC+t6qg=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs resources/niri-session
+     substituteInPlace resources/niri.service \
+@@ -52,8 +43,8 @@ rustPlatform.buildRustPackage rec {
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+-      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
+       "libspa-0.8.0" = "sha256-kp5x5QhmgEqCrt7xDRfMFGoTK5IXOuvW2yOW02B8Ftk=";
++      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
+     };
+   };
+ 

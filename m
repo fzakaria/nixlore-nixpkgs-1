@@ -1,15 +1,40 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnf-plugins-core: 4.9.0 -> 4.10.0
-Date: Thu, 14 Nov 2024 08:02:12 +0000
-Message-ID: <355641.merged.1731571332@nixpkgs.nixlore.dev>
-In-Reply-To: <355641@nixpkgs.nixlore.dev>
-References: <355641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.a2wsgi: fix build
+Date: Thu, 14 Nov 2024 08:02:14 +0000
+Message-ID: <355656.c2475662091@nixpkgs.nixlore.dev>
+In-Reply-To: <355656@nixpkgs.nixlore.dev>
+References: <355656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355641
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355656#issuecomment-2475662091
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35a60eec5a89e13ce5fbbb6a8012f98bd658c2d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355656`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python311Packages.connexion
+- python311Packages.connexion.dist
+- python312Packages.connexion
+- python312Packages.connexion.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.a2wsgi
+- python311Packages.a2wsgi.dist
+- python311Packages.baize
+- python311Packages.baize.dist
+- python312Packages.a2wsgi
+- python312Packages.a2wsgi.dist
+- python312Packages.baize
+- python312Packages.baize.dist

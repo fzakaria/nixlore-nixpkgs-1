@@ -1,53 +1,35 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixos/iso-image: Remove video= boot entries
-Date: Thu, 14 Nov 2024 12:11:10 +0000
-Message-ID: <355893.patch.bef079a4b93d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] nixos/iso-image: Disable plymouth along with display-manager.service
+Date: Thu, 14 Nov 2024 12:11:11 +0000
+Message-ID: <355893.patch.3a2e8e97c350@nixpkgs.nixlore.dev>
 In-Reply-To: <355893@nixpkgs.nixlore.dev>
 References: <355893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/bef079a4b93df40b6810a4bbc98e6d45b8415ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/3a2e8e97c350d8d6b5482ca071e35bb4f3ac6dc1
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These seem largely redundant with the progress that desktop
-environments have made since they were introduced.
+GNOME in particular just breaks if plymouth isn't disabled, because
+GDM takes on the role of quitting plymouth in a GNOME
+configuration. But if we're disabling the DM, we should disable
+plymouth too anyway.
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index d2996b3b5f59..4fb851651df6 100644
+index 4fb851651df6..ae34f90b14c9 100644
 --- a/nixos/modules/installer/cd-dvd/iso-image.nix
 +++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -366,14 +366,6 @@ let
-         ${buildMenuGrub2}
-         submenu "HiDPI, Quirks and Accessibility" --class hidpi --class submenu {
-           ${grubMenuCfg}
--          submenu "Suggests resolution @720p" --class hidpi-720p {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "video=1280x720@60"}
--          }
--          submenu "Suggests resolution @1080p" --class hidpi-1080p {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "video=1920x1080@60"}
--          }
- 
-           # If we boot into a graphical environment where X is autoran
-           # and always crashes, it makes the media unusable. Allow the user
-@@ -400,13 +392,6 @@ let
-             ${buildMenuAdditionalParamsGrub2 "fbcon=rotate:3"}
+@@ -372,7 +372,7 @@ let
+           # to disable this.
+           submenu "Disable display-manager" --class quirk-disable-displaymanager {
+             ${grubMenuCfg}
+-            ${buildMenuAdditionalParamsGrub2 "systemd.mask=display-manager.service"}
++            ${buildMenuAdditionalParamsGrub2 "systemd.mask=display-manager.service plymouth.enable=0"}
            }
  
--          # As a proof of concept, mainly. (Not sure it has accessibility merits.)
--          submenu "" {return}
--          submenu "Use black on white" --class accessibility-blakconwhite {
--            ${grubMenuCfg}
--            ${buildMenuAdditionalParamsGrub2 "vt.default_red=0xFF,0xBC,0x4F,0xB4,0x56,0xBC,0x4F,0x00,0xA1,0xCF,0x84,0xCA,0x8D,0xB4,0x84,0x68 vt.default_grn=0xFF,0x55,0xBA,0xBA,0x4D,0x4D,0xB3,0x00,0xA0,0x8F,0xB3,0xCA,0x88,0x93,0xA4,0x68 vt.default_blu=0xFF,0x58,0x5F,0x58,0xC5,0xBD,0xC5,0x00,0xA8,0xBB,0xAB,0x97,0xBD,0xC7,0xC5,0x68"}
--          }
--
-           # Serial access is a must!
-           submenu "" {return}
-           submenu "Serial console=ttyS0,115200n8" --class serial {
+           # Some laptop and convertibles have the panel installed in an

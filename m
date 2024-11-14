@@ -1,48 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.environs: 11.0.0 -> 11.1.0
-Date: Thu, 14 Nov 2024 10:42:21 +0000
-Message-ID: <355859.c2476005333@nixpkgs.nixlore.dev>
-In-Reply-To: <355859@nixpkgs.nixlore.dev>
-References: <355859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Thu, 14 Nov 2024 10:42:33 +0000
+Message-ID: <355785.rc1841999207@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.patch.dbfde9db1c4f@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.patch.dbfde9db1c4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355859#issuecomment-2476005333
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1841999207
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/po/porn-vault/package.nix b/pkgs/by-name/po/porn-vault/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapProgram "$out/bin/porn-vault" \
+> +      --prefix PATH : "${izzy}/bin:${ffmpeg}/bin:${imagemagick}/bin"
+> +  '';
+> +
+> +  runScript = writeShellScript "porn-vault.sh" ''
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355859`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  :white_check_mark: 18 packages built:
-
-- ansible-doctor
-- ansible-doctor.dist
-- open-webui
-- open-webui.dist
-- python311Packages.deezer-python
-- python311Packages.deezer-python.dist
-- python311Packages.environs
-- python311Packages.environs.dist
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.pymilvus
-- python311Packages.pymilvus.dist
-- python312Packages.deezer-python
-- python312Packages.deezer-python.dist
-- python312Packages.environs
-- python312Packages.environs.dist
-- python312Packages.pymilvus
-- python312Packages.pymilvus.dist
+I don't think `runScript` is a thing outside of `buildFHSUserEnv`, this probably does nothing?

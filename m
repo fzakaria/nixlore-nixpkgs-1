@@ -1,53 +1,19 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.khanaa: fix build
-Date: Thu, 14 Nov 2024 12:58:57 +0000
-Message-ID: <355904.patch.f6f76f934dac@nixpkgs.nixlore.dev>
-In-Reply-To: <355904@nixpkgs.nixlore.dev>
-References: <355904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect: Reinstate v1
+Date: Thu, 14 Nov 2024 13:01:03 +0000
+Message-ID: <355758.r2436022761@nixpkgs.nixlore.dev>
+In-Reply-To: <355758@nixpkgs.nixlore.dev>
+References: <355758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355904/commits/f6f76f934dac54d8251f3ca13cdf0f598c29a3ca
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355758#pullrequestreview-2436022761
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/khanaa/001-skip-broken-test.patch | 12 ++++++++++++
- pkgs/development/python-modules/khanaa/default.nix   |  4 ++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/khanaa/001-skip-broken-test.patch
+Approved.
 
-diff --git a/pkgs/development/python-modules/khanaa/001-skip-broken-test.patch b/pkgs/development/python-modules/khanaa/001-skip-broken-test.patch
-new file mode 100644
-index 000000000000..37726199d067
---- /dev/null
-+++ b/pkgs/development/python-modules/khanaa/001-skip-broken-test.patch
-@@ -0,0 +1,12 @@
-+diff --git a/tests/test_thai_spelling.py b/tests/test_thai_spelling.py
-+index 88ec07b..fb6cd01 100644
-+--- a/tests/test_thai_spelling.py
-++++ b/tests/test_thai_spelling.py
-+@@ -164,6 +164,7 @@ class TestSpellWord(unittest.TestCase):
-+         for case in GENERAL:
-+             self.assertEqual(spell.spell_out(**case[0]), case[1])
-+ 
-++    @unittest.skip("deprecated spell_out function is broken for test")
-+     def test_onset_tone(self):
-+         spell = SpellWord()
-+         for case in ONSET_TONE:
-diff --git a/pkgs/development/python-modules/khanaa/default.nix b/pkgs/development/python-modules/khanaa/default.nix
-index 5c9cf53dc11c..d129cf291fe1 100644
---- a/pkgs/development/python-modules/khanaa/default.nix
-+++ b/pkgs/development/python-modules/khanaa/default.nix
-@@ -26,6 +26,10 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  patches = [
-+    ./001-skip-broken-test.patch
-+  ];
-+
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   unittestFlagsArray = [
+Approving again, but the code needs to be auto-formatted before the PR check will pass.
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>

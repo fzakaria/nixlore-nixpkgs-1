@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcomet: 2.10.0 -> 2.11.0
-Date: Thu, 14 Nov 2024 01:20:38 +0000
-Message-ID: <355775.c2475153930@nixpkgs.nixlore.dev>
-In-Reply-To: <355775@nixpkgs.nixlore.dev>
-References: <355775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: Add nvidia_egl_fence_wait.patch
+Date: Thu, 14 Nov 2024 01:22:37 +0000
+Message-ID: <355728.c2475155754@nixpkgs.nixlore.dev>
+In-Reply-To: <355728@nixpkgs.nixlore.dev>
+References: <355728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355775#issuecomment-2475153930
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355728#issuecomment-2475155754
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4837
+Was the result cached or not?

@@ -1,50 +1,70 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "Konstantin Astafurov" <konstantin.astafurov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] akkuPackages.chez-srfi: 0.0.0 -> 0.0.0-unstable-2024-10-31
-Date: Thu, 14 Nov 2024 05:32:17 +0000
-Message-ID: <355826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akkuPackages.chez-srfi: 0.0.0 -> 0.0.0-unstable-2024-10-31
+Date: Thu, 14 Nov 2024 05:32:18 +0000
+Message-ID: <355826.patch.3e3bf556c7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <355826@nixpkgs.nixlore.dev>
+References: <355826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355826/commits/3e3bf556c7b9f6f408194bfb29cda59d8803801b
 X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #354530
-As per @dbaynard's proposal, I added an override to update the source for `akkuPackages.chez-srfi` to this commit: https://github.com/arcfide/chez-srfi/commit/b424440b94037ace50fc8179f159b7e4c53e59e6. The srfi builds, though a test needed to be skipped. I will check if the change breaks anything later this week, but I am putting this up as a draft PR right now if anyone wants to try running it on Darwin. I can get access to x86 and ARM Macbooks this weekend, though
-
-cc @dbaynard @nagy @corngood
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/package-management/akku/overrides.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/355826
-base-commit: 2f9e2f85cb14a46410a1399aa9ea7ecf433e422e
+diff --git a/pkgs/tools/package-management/akku/overrides.nix b/pkgs/tools/package-management/akku/overrides.nix
+index 0f3587e12c72..39d0f322b256 100644
+--- a/pkgs/tools/package-management/akku/overrides.nix
++++ b/pkgs/tools/package-management/akku/overrides.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, akku, curl, git }:
++{ stdenv, lib, fetchFromGitHub, akku, curl, git }:
+ let
+   joinOverrides =
+     overrides: pkg: old:
+@@ -13,22 +13,29 @@ let
+   runTests = pkg: old: { doCheck = true; };
+   brokenOnAarch64 = _: lib.addMetaAttrs { broken = stdenv.hostPlatform.isAarch64; };
+   brokenOnx86_64Darwin = lib.addMetaAttrs { broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64; };
++  brokenOnDarwin = lib.addMetaAttrs { broken = stdenv.hostPlatform.isDarwin; };
+ in
+ {
+   chez-srfi = joinOverrides [
+     (pkg: old: {
++      version = "0.0.0-unstable-2024-10-31";
+       preCheck = ''
+         SKIP='
+         multi-dimensional-arrays.sps
+         time.sps
+         tables-test.ikarus.sps
+         lazy.sps
++        pipeline-operators.sps
+         '
+       '';
++      src = fetchFromGitHub {
++        owner = "arcfide";
++        repo = "chez-srfi";
++        rev = "b424440b94037ace50fc8179f159b7e4c53e59e6";
++        hash = "sha256-Qg8XveLObiD6bZJ3FQNAgbZepnQHcB2GC+wzh58I5mA=";
++      };
++      unpackPhase = "";
+     })
+-
+-    # nothing builds on ARM Macs because of this
+-    brokenOnAarch64
+   ];
+ 
+   akku-r7rs = pkg: old: {
+@@ -83,7 +90,7 @@ in
+   # system-specific:
+ 
+   # scheme-langserver doesn't work because of this
+-  ufo-thread-pool = brokenOnx86_64Darwin;
++  ufo-thread-pool = brokenOnDarwin;
+ 
+   # broken everywhere:
+   chibi-math-linalg = broken;

@@ -1,206 +1,49 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] iso-image: Combine GNOME and Plasma flavors
-Date: Thu, 14 Nov 2024 12:11:17 +0000
-Message-ID: <355893.patch.a2636dae467e@nixpkgs.nixlore.dev>
-In-Reply-To: <355893@nixpkgs.nixlore.dev>
-References: <355893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] decasify: init at 0.8.0
+Date: Thu, 14 Nov 2024 12:13:45 +0000
+Message-ID: <355894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893/commits/a2636dae467e16b48ff7f82a83d739679f9e21f2
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355894
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows users to choose between the two during bootup rather than
-at download time.
----
- ...tallation-cd-graphical-calamares-gnome.nix |  4 +-
- ...llation-cd-graphical-calamares-plasma5.nix |  4 +-
- ...llation-cd-graphical-calamares-plasma6.nix |  4 +-
- .../installation-cd-graphical-combined.nix    | 52 +++++++++++++++++++
- .../installation-cd-graphical-gnome.nix       |  4 +-
- .../installation-cd-graphical-plasma5.nix     |  4 +-
- nixos/release.nix                             | 18 ++-----
- 7 files changed, 65 insertions(+), 25 deletions(-)
- create mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix
+New package for [decasify](https://github.com/alerque/decasify). For now this is just packaging the CLI tool. In the future there is a possibility of packaging some of the other iterations of tooling in the same repository. For example the Lua module may become a dependency for sile. Also there is a NeoVIM plugin as well.
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
-index 81d59f55db7c..eda704381db0 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix
-@@ -1,11 +1,11 @@
- # This module defines a NixOS installation CD that contains GNOME.
- 
--{ pkgs, ... }:
-+{ lib, pkgs, ... }:
- 
- {
-   imports = [ ./installation-cd-graphical-calamares.nix ];
- 
--  isoImage.edition = "gnome";
-+  isoImage.edition = lib.mkDefault "gnome";
- 
-   services.xserver.desktopManager.gnome = {
-     # Add Firefox and other tools useful for installation to the launcher
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
-index c322efb683d6..a8a30ca42b52 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix
-@@ -1,12 +1,12 @@
- # This module defines a NixOS installation CD that contains X11 and
- # Plasma 5.
- 
--{ pkgs, ... }:
-+{ lib, pkgs, ... }:
- 
- {
-   imports = [ ./installation-cd-graphical-calamares.nix ];
- 
--  isoImage.edition = "plasma5";
-+  isoImage.edition = lib.mkDefault "plasma5";
- 
-   services.xserver.desktopManager.plasma5 = {
-     enable = true;
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
-index e420300e4166..f71a624156cd 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
-@@ -1,11 +1,11 @@
- # This module defines a NixOS installation CD that contains Plasma 6.
- 
--{ pkgs, ... }:
-+{ lib, pkgs, ... }:
- 
- {
-   imports = [ ./installation-cd-graphical-calamares.nix ];
- 
--  isoImage.edition = "plasma6";
-+  isoImage.edition = lib.mkDefault "plasma6";
- 
-   services.desktopManager.plasma6.enable = true;
- 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix
-new file mode 100644
-index 000000000000..832b775ad8bd
---- /dev/null
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-combined.nix
-@@ -0,0 +1,52 @@
-+# This configuration uses a specialisation for each desired boot
-+# configuration, and a common parent configuration for all of them
-+# that's hidden. This allows users to import this module alongside
-+# their own and get the full array of specialisations inheriting the
-+# users' settings.
-+
-+{ lib, ... }:
-+{
-+  imports = [ ./installation-cd-base.nix ];
-+  isoImage.edition = "graphical";
-+  isoImage.showConfiguration = lib.mkDefault false;
-+
-+  specialisation = {
-+    gnome.configuration =
-+      { config, ... }:
-+      {
-+        imports = [ ./installation-cd-graphical-calamares-gnome.nix ];
-+        isoImage.showConfiguration = true;
-+        isoImage.configurationName = "GNOME (Linux LTS)";
-+      };
-+
-+    gnome_latest_kernel.configuration =
-+      { config, ... }:
-+      {
-+        imports = [
-+          ./installation-cd-graphical-calamares-gnome.nix
-+          ./latest-kernel.nix
-+        ];
-+        isoImage.showConfiguration = true;
-+        isoImage.configurationName = "GNOME (Linux ${config.boot.kernelPackages.kernel.version})";
-+      };
-+
-+    plasma.configuration =
-+      { config, ... }:
-+      {
-+        imports = [ ./installation-cd-graphical-calamares-plasma6.nix ];
-+        isoImage.showConfiguration = true;
-+        isoImage.configurationName = "Plasma (Linux LTS)";
-+      };
-+
-+    plasma_latest_kernel.configuration =
-+      { config, ... }:
-+      {
-+        imports = [
-+          ./installation-cd-graphical-calamares-plasma6.nix
-+          ./latest-kernel.nix
-+        ];
-+        isoImage.showConfiguration = true;
-+        isoImage.configurationName = "Plasma (Linux ${config.boot.kernelPackages.kernel.version})";
-+      };
-+  };
-+}
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-index b3c605e3f94d..7b355b191455 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-@@ -1,11 +1,11 @@
- # This module defines a NixOS installation CD that contains GNOME.
- 
--{ ... }:
-+{ lib, ... }:
- 
- {
-   imports = [ ./installation-cd-graphical-base.nix ];
- 
--  isoImage.edition = "gnome";
-+  isoImage.edition = lib.mkDefault "gnome";
- 
-   services.xserver.desktopManager.gnome = {
-     # Add Firefox and other tools useful for installation to the launcher
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
-index 4f7b7d4b2bf9..f41d34c65e79 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5.nix
-@@ -1,12 +1,12 @@
- # This module defines a NixOS installation CD that contains X11 and
- # Plasma 5.
- 
--{ pkgs, ... }:
-+{ lib, pkgs, ... }:
- 
- {
-   imports = [ ./installation-cd-graphical-base.nix ];
- 
--  isoImage.edition = "plasma5";
-+  isoImage.edition = lib.mkDefault "plasma5";
- 
-   services.xserver.desktopManager.plasma5 = {
-     enable = true;
-diff --git a/nixos/release.nix b/nixos/release.nix
-index dabd9cf47ed2..2f916e0ee995 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -169,21 +169,9 @@ in rec {
-     inherit system;
-   });
- 
--  iso_plasma5 = forMatchingSystems supportedSystems (system: makeIso {
--    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma5.nix;
--    type = "plasma5";
--    inherit system;
--  });
--
--  iso_plasma6 = forMatchingSystems supportedSystems (system: makeIso {
--    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix;
--    type = "plasma6";
--    inherit system;
--  });
--
--  iso_gnome = forMatchingSystems supportedSystems (system: makeIso {
--    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix;
--    type = "gnome";
-+  iso_graphical = forAllSystems (system: makeIso {
-+    module = ./modules/installer/cd-dvd/installation-cd-graphical-combined.nix;
-+    type = "graphical";
-     inherit system;
-   });
- 
+The package derivation is almost identical for the one for [git-warp-time](https://github.com/alerque/git-warp-time) recently merged in #354046.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355894
+base-commit: 33b9d57c656e65a9c88c5f34e4eb00b83e2b0ca9

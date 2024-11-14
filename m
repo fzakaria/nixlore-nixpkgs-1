@@ -1,15 +1,47 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.43.1 -> 0.43.4
-Date: Thu, 14 Nov 2024 01:39:22 +0000
-Message-ID: <352656.merged.1731548362@nixpkgs.nixlore.dev>
-In-Reply-To: <352656@nixpkgs.nixlore.dev>
-References: <352656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmark: fix build
+Date: Thu, 14 Nov 2024 07:27:35 +0000
+Message-ID: <352579.c2475606784@nixpkgs.nixlore.dev>
+In-Reply-To: <352579@nixpkgs.nixlore.dev>
+References: <352579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352656
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352579#issuecomment-2475606784
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e80e84ef83cec212b40eca175f7b69048c414d66.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352579`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- allmark
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- allmark
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- allmark
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- allmark

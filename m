@@ -1,29 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] keila: init at 0.15.1
-Date: Thu, 14 Nov 2024 16:52:41 +0000
-Message-ID: <296181.rc1842582161@nixpkgs.nixlore.dev>
-In-Reply-To: <296181.patch.d7f0f9e21717@nixpkgs.nixlore.dev>
-References: <296181@nixpkgs.nixlore.dev> <296181.patch.d7f0f9e21717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwok/kwokctl: init at
+Date: Thu, 14 Nov 2024 17:37:15 +0000
+Message-ID: <296188.rc1842642781@nixpkgs.nixlore.dev>
+In-Reply-To: <296188.patch.3b3abeba5d97@nixpkgs.nixlore.dev>
+References: <296188@nixpkgs.nixlore.dev> <296188.patch.3b3abeba5d97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296181#discussion_r1842582161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296188#discussion_r1842642781
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/keila/default.nix b/pkgs/servers/keila/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/tools/kwokctl/default.nix b/pkgs/development/tools/kwokctl/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  };
-> +
-> +  mixNixDeps = import ./mix_deps.nix {
-> +    inherit beamPackages lib;
-> +  };
+> +    installShellCompletion --cmd kwokctl \
+> +      --bash <($out/bin/kwokctl completion bash) \
+> +      --fish <($out/bin/kwokctl completion fish) \
+> +      --zsh <($out/bin/kwokctl completion zsh)
+> +  '';
 > +
 > +  meta = with lib; {
-> +    description = "Keila is an Open Source alternative to newsletter tools like Mailchimp or Sendinblue.";
+> +    description = "Kubernetes WithOut Kubelet - Simulates thousands of Nodes and Clusters. ";
 
 ```suggestion
-    description = "Open Source alternative to newsletter tools like Mailchimp or Sendinblue";
+    description = "Kubernetes WithOut Kubelet - Simulates thousands of Nodes and Clusters";
 ```

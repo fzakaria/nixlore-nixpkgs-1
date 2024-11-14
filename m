@@ -1,17 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.llvm: Drop dependency on target through libbfd
-Date: Thu, 14 Nov 2024 19:48:25 +0000
-Message-ID: <355532.r2437061026@nixpkgs.nixlore.dev>
-In-Reply-To: <355532@nixpkgs.nixlore.dev>
-References: <355532@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gridplayer
+Date: Thu, 14 Nov 2024 19:49:05 +0000
+Message-ID: <355260.c2477280900@nixpkgs.nixlore.dev>
+In-Reply-To: <355260@nixpkgs.nixlore.dev>
+References: <355260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355532#pullrequestreview-2437061026
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355260#issuecomment-2477280900
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I had not noticed that…
 
-One required change, and this needs to target `staging`. LGTM otherwise.
+Rather lamentable, as I don't quite know anything that is anywhere near as good for video comparisons. :(
+
+I will close this since there's no updated fork, & even the issue tracker seems abandoned.

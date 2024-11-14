@@ -1,27 +1,38 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Thu, 14 Nov 2024 13:38:04 +0000
-Message-ID: <355053.rc1842236575@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1837776955@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1837776955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdlib: 1.8.38 -> 1.8.39
+Date: Thu, 14 Nov 2024 14:14:33 +0000
+Message-ID: <354893.c2476462299@nixpkgs.nixlore.dev>
+In-Reply-To: <354893@nixpkgs.nixlore.dev>
+References: <354893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1842236575
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354893#issuecomment-2476462299
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5942,7 +5944,17 @@ with pkgs;
-> [...]
-> +    ({
-> +      yarn-berry3 = callPackage ../development/tools/yarn-berry { berryVersion = 3; };
-> +
-> +      yarn-berry4 = callPackage ../development/tools/yarn-berry { };
-> +    })
-> +    yarn-berry3
-> +    yarn-berry4
-> +    ;
+## `nixpkgs-review` result
 
-ok, done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354893`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- pidginPackages.tdlib-purple
+
+  :white_check_mark: 9 packages built:
+
+- emacsPackages.telega
+- python311Packages.python-telegram
+- python311Packages.python-telegram.dist
+- python312Packages.python-telegram
+- python312Packages.python-telegram.dist
+- tdlib
+- tests.pkg-config.defaultPkgConfigPackages.tdjson
+- tg
+- tg.dist

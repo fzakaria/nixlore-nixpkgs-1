@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cpick" <cpick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Thu, 14 Nov 2024 10:31:52 +0000
-Message-ID: <354032.c2475983569@nixpkgs.nixlore.dev>
-In-Reply-To: <354032@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zig
+Date: Thu, 14 Nov 2024 12:02:17 +0000
+Message-ID: <353702.c2476173107@nixpkgs.nixlore.dev>
+In-Reply-To: <353702@nixpkgs.nixlore.dev>
+References: <353702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-2475983569
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353702#issuecomment-2476173107
+X-GitHub-Login: cpick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 354032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 2 packages blacklisted:
-> nixos-install-tools tests.nixos-functions.nixos-test
-> 
-> 3 packages built:
-> netbird netbird-server netbird-ui
-
-Same here, also on x86_64-linux. :)
+It looks like `staging-next` [was merged](https://github.com/NixOS/nixpkgs/pull/354201) a few hours ago, but (if I’m reading hydra correctly) I believe the [resulting evaluation](https://hydra.nixos.org/eval/1809948?filter=zig.aarch64-darwin&compare=1809941&full=) unfortunately still has a [broken zig build](https://hydra.nixos.org/build/276757858) on darwin.

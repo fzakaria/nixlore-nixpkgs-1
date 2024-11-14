@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
-Date: Thu, 14 Nov 2024 19:49:41 +0000
-Message-ID: <355545.merged.1731613781@nixpkgs.nixlore.dev>
-In-Reply-To: <355545@nixpkgs.nixlore.dev>
-References: <355545@nixpkgs.nixlore.dev>
+Subject: Re: Problem with Plasma 6 on stable
+Date: Thu, 14 Nov 2024 20:05:23 +0000
+Message-ID: <355546.c2477307998@nixpkgs.nixlore.dev>
+In-Reply-To: <355546@nixpkgs.nixlore.dev>
+References: <355546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355546#issuecomment-2477307998
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6590d4e627f013936d65193a5682ee1f9fe145.
+@ElvishJerricco we got another one (slightly different case though)
+
+Could you share your system specs? CPU/GPU? Have you ever used Plymouth boot on your own configurations? Do you usually use Wayland or X11? Was it difficult to setup Wayland/X11 or was it OOTB?

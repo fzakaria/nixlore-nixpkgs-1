@@ -1,15 +1,15 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: mark as known vulnerable
-Date: Wed, 13 Nov 2024 09:12:40 +0000
-Message-ID: <346797.closed.1731489160@nixpkgs.nixlore.dev>
-In-Reply-To: <346797@nixpkgs.nixlore.dev>
-References: <346797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyway: 9.22.3 -> 10.20.1
+Date: Thu, 14 Nov 2024 14:59:33 +0000
+Message-ID: <346911.c2476598127@nixpkgs.nixlore.dev>
+In-Reply-To: <346911@nixpkgs.nixlore.dev>
+References: <346911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346797
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346911#issuecomment-2476598127
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry I seemed to have pushed something else that I did not intend to.

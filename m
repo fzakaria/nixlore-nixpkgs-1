@@ -1,21 +1,23 @@
-From: "ojsef39" <ojsef39@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord with Vencord not working/ app is damaged
-Date: Thu, 14 Nov 2024 19:05:39 +0000
-Message-ID: <355950.c2477202652@nixpkgs.nixlore.dev>
-In-Reply-To: <355950@nixpkgs.nixlore.dev>
-References: <355950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/k3s: use same k3s package in multi-node test
+Date: Thu, 14 Nov 2024 19:05:57 +0000
+Message-ID: <355964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355950#issuecomment-2477202652
-X-GitHub-Login: ojsef39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355964
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If that's the case, then you will have to log out of macOS, log in, then sudo nix store delete /nix/store/....-Discord and rebuild your system to download Discord again
+nixos/k3s: use same k3s package in multi-node test
 
-Ahh I see, okay, I will try that :) Just got some issue about the store still being active (even after logout)
+Cherry-picks commit 4dd7c2fe6a8813f2b71ee8d9509baa9f77096f37
 
-> To avoid all of this mess in the future, make sure to run Discord first from the terminal (by just running discord) so it runs the Python script (https://github.com/NixOS/nixpkgs/blob/7421ff3aa29d1a7da7bf0302b9e640cab064fb67/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py) that adds SKIP_HOST_UPDATE to settings.json (in ~/Library/Application\ Support/discord), so you don't get "tricked" into accidentally updating Discord on Nix and breaking your Vencord install
+From #355230
 
-good to know, will do that, thanks for the info :)
+CC @NixOS/k3s
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/355964
+base-commit: 584f5bbfbc1313da3a4f21b27a6e35bc1fbd12ea

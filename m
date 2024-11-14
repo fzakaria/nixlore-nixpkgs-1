@@ -1,57 +1,24 @@
-From: "wxt" <3264117476@qq.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.swspotify: fix build
-Date: Thu, 14 Nov 2024 11:37:12 +0000
-Message-ID: <355889.patch.315faf185e95@nixpkgs.nixlore.dev>
-In-Reply-To: <355889@nixpkgs.nixlore.dev>
-References: <355889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 0.1.10 -> 0.1.10.1
+Date: Thu, 14 Nov 2024 11:37:50 +0000
+Message-ID: <355868.rc1842074009@nixpkgs.nixlore.dev>
+In-Reply-To: <355868.rc1842040029@nixpkgs.nixlore.dev>
+References: <355868@nixpkgs.nixlore.dev> <355868.rc1842040029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355889/commits/315faf185e952a0e528d211dc1c5dce03d32588e
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355868#discussion_r1842074009
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/swspotify/default.nix          | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
+> @@ -52,8 +43,8 @@ rustPlatform.buildRustPackage rec {
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
+>      outputHashes = {
+> -      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
+>        "libspa-0.8.0" = "sha256-kp5x5QhmgEqCrt7xDRfMFGoTK5IXOuvW2yOW02B8Ftk=";
+> +      "smithay-0.3.0" = "sha256-nSM7LukWHO2n2eWz5ipFNkTCYDvx/VvPXnKVngJFU0U=";
 
-diff --git a/pkgs/development/python-modules/swspotify/default.nix b/pkgs/development/python-modules/swspotify/default.nix
-index 21bd1348525c..7ed844e91d6a 100644
---- a/pkgs/development/python-modules/swspotify/default.nix
-+++ b/pkgs/development/python-modules/swspotify/default.nix
-@@ -24,24 +24,29 @@ buildPythonPackage rec {
-     hash = "sha256-xGLvc154xnje45Akf7H1qqQRUc03gGVt8AhGlkcP3kY=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dbus-python
-     flask
-     flask-cors
-     requests
-   ];
- 
-+  pythonRelaxDeps = [
-+    "flask-cors"
-+    "flask"
-+  ];
-+
-   # Tests want to use Dbus
-   doCheck = false;
- 
-   pythonImportsCheck = [ "SwSpotify" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Library to get the currently playing song and artist from Spotify";
-     homepage = "https://github.com/SwagLyrics/SwSpotify";
--    license = licenses.mit;
--    maintainers = with maintainers; [ siraben ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ siraben ];
-   };
- }
+I think it's best not to open the door for discussions about which dependency is more important than another one, and just use the update script which sorts them in a stable way.

@@ -1,21 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Thu, 14 Nov 2024 16:37:03 +0000
-Message-ID: <355785.rc1842557294@nixpkgs.nixlore.dev>
-In-Reply-To: <355785.rc1841994520@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev> <355785.rc1841994520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
+Date: Thu, 14 Nov 2024 16:38:51 +0000
+Message-ID: <355669.rc1842560807@nixpkgs.nixlore.dev>
+In-Reply-To: <355669.rc1842406546@nixpkgs.nixlore.dev>
+References: <355669@nixpkgs.nixlore.dev> <355669.rc1842406546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1842557294
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1842560807
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/porn-vault/porn-vault.sh b/pkgs/by-name/po/porn-vault/porn-vault.sh
+> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +      vulkan-headers
+> +      vulkan-loader
+> +      glslang
+> +    ]
+> +    ++ lib.optionals withOpenGL [ libGL ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      xorg.libX11
+> +      wayland
 
-Unless write access is needed, couldn't we just change the working directory of the application, or even replace these paths in the source code?
-
-Either way, if you want to run preparation tasks before executing the application, you can use `makeWrapper`/`wrapProgram`'s `--run` flag.
-
-I'd recommend making your setup script a derivation using `pkgs.writeShellApplication` and then adding it to the wrapper in `postFixup` using `--run`
+probably not...

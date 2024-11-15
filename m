@@ -1,21 +1,20 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-pcrlock cannot find upstream *.pcrlock files due to hardcoded /usr reference
-Date: Fri, 15 Nov 2024 22:41:13 +0000
-Message-ID: <356178.c2480066348@nixpkgs.nixlore.dev>
-In-Reply-To: <356178@nixpkgs.nixlore.dev>
-References: <356178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.khanaa: fix build
+Date: Fri, 15 Nov 2024 22:42:46 +0000
+Message-ID: <356294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356178#issuecomment-2480066348
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356294
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We may want to file an upstream issue about this. We might not. I don't know whether we should, since this problem only occurs when deviating from FHS
+Bot-based backport to `release-24.11`, triggered by a label in #355904.
 
-We should not. There is nothing they can do here 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-We can just do the same as what we do for all other systemd components. Use environment.etc
-
-I have a WIP here https://github.com/arianvp/nixos-stuff/blob/master/configs/framework/pcrlock.nix
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356294
+base-commit: e0952cc59518ea065a7846923a910c875020a06f

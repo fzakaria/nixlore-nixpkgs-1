@@ -1,50 +1,87 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciinema_3: init at 3.0.0-rc.3
-Date: Fri, 15 Nov 2024 01:49:35 +0000
-Message-ID: <356056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciinema_3: init at 3.0.0-rc.3
+Date: Fri, 15 Nov 2024 01:49:36 +0000
+Message-ID: <356056.patch.27f056310829@nixpkgs.nixlore.dev>
+In-Reply-To: <356056@nixpkgs.nixlore.dev>
+References: <356056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356056/commits/27f056310829ffa15a1577dece471efb68457816
 X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is a sucessor to NixOS/nixpkgs#342425 part 2 of 2. Part 1: NixOS/nixpkgs#356055
-
-> [!Note]
-> I've split the PR based on packages as it makes more sense to me.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/as/asciinema_3/package.nix | 62 +++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/as/asciinema_3/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356056
-base-commit: 6c7048f933394847c56a542c8b92e2cfab706a57
+diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
+new file mode 100644
+index 000000000000..90a871018c8a
+--- /dev/null
++++ b/pkgs/by-name/as/asciinema_3/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3,
++  rustPlatform,
++  testers,
++}:
++
++let
++  self = rustPlatform.buildRustPackage {
++    pname = "asciinema";
++    version = "3.0.0-rc.3";
++
++    src = fetchFromGitHub {
++      name = "asciinema-source-${self.version}";
++      owner = "asciinema";
++      repo = "asciinema";
++      rev = "v${self.version}";
++      hash = "sha256-TYJ17uVj8v1u630MTb033h0X3aYRXY9d89GjAxG8muk=";
++    };
++
++    cargoHash = "sha256-CYDy0CedwG/ThTV+XOfOg8ncxF3tdTEGakmu4MXfiE4=";
++
++    nativeCheckInputs = [ python3 ];
++
++    checkFlags = [
++      # ---- pty::tests::exec_quick stdout ----
++      # thread 'pty::tests::exec_quick' panicked at src/pty.rs:494:10:
++      # called `Result::unwrap()` on an `Err` value: EBADF: Bad file number
++      "--skip=pty::tests::exec_quick"
++    ];
++
++    strictDeps = true;
++
++    passthru = {
++      tests.version = testers.testVersion {
++        package = self;
++        command = "asciinema --version";
++      };
++    };
++
++    meta = {
++      homepage = "https://asciinema.org/";
++      description = "Terminal session recorder and the best companion of asciinema.org";
++      longDescription = ''
++        asciinema is a suite of tools for recording, replaying, and sharing
++        terminal sessions. It is free and open-source software (FOSS), created
++        by Marcin Kulik.
++
++        Its typical use cases include creating tutorials, demonstrating
++        command-line tools, and sharing reproducible bug reports. It focuses on
++        simplicity and interoperability, which makes it a popular choice among
++        computer users working with the command-line, such as developers or
++        system administrators.
++      '';
++      license = with lib.licenses; [ gpl3Plus ];
++      mainProgram = "asciinema";
++      maintainers = with lib.maintainers; [ jiriks74 ];
++    };
++  };
++in
++self

@@ -1,73 +1,169 @@
 From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cc-wrapper: Add nixSupport.cc-cflags-link
-Date: Fri, 15 Nov 2024 14:51:55 +0000
-Message-ID: <356189.patch.16835bf1bfe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages: Use cc-cflags-link for link flags to avoid warnings
+Date: Fri, 15 Nov 2024 14:51:56 +0000
+Message-ID: <356189.patch.349041831551@nixpkgs.nixlore.dev>
 In-Reply-To: <356189@nixpkgs.nixlore.dev>
 References: <356189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356189/commits/16835bf1bfe3c3577ea5e62a1493eba6b7ce39fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356189/commits/34904183155138c6d7a6470cc1a7f2641528f5a8
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this patch, I could not find a way to do `stdenv.cc.override {
-nixSupport.* = ...; }` that would enable passing flags to the linker
-driver.
+Use the newly introduced cc-cflags-link flag to pass link-only flags to
+the compiler's linker driver. This avoids warnings such as:
 
-There is `nixSupport.cc-ldflags`, but those flags go directly to the
-linker via NIX_LDFLAGS which uses `-Wl,$flag`, and some flags need to be
-sent to the driver via NIX_CFLAGS_LINK.
-
-There are some flags which want to only be passed to the linker,
-otherwise they emit compiler driver warnings about unused arguments,
-which can be noisy.
+```
+clang: warning: argument unused during compilation: '-rtlib=compiler-rt' [-Wunused-command-line-argument]
+```
 
 Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- pkgs/build-support/cc-wrapper/add-flags.sh     | 4 ++++
- pkgs/build-support/cc-wrapper/add-hardening.sh | 2 +-
- pkgs/build-support/cc-wrapper/cc-wrapper.sh    | 1 +
- 3 files changed, 6 insertions(+), 1 deletion(-)
+ .../compilers/llvm/common/default.nix         | 69 +++++++++----------
+ 1 file changed, 32 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-index 2c3dc8884023..d6605ebb0be7 100644
---- a/pkgs/build-support/cc-wrapper/add-flags.sh
-+++ b/pkgs/build-support/cc-wrapper/add-flags.sh
-@@ -50,6 +50,10 @@ if [ -e @out@/nix-support/cc-cflags ]; then
-     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
- fi
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index fa1f61bfd5d1..11fc6dcce482 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -773,8 +773,8 @@ let
+           extraBuildCommands =
+             lib.optionalString (lib.versions.major metadata.release_version == "13") (
+               ''
+-                echo "-rtlib=compiler-rt -Wno-unused-command-line-argument" >> $out/nix-support/cc-cflags
+-                echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
++                echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags-link
++                echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags-link
+               ''
+               + lib.optionalString (!stdenv.targetPlatform.isWasm) ''
+                 echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+@@ -793,7 +793,6 @@ let
+           nixSupport.cc-cflags =
+             [
+               "-rtlib=compiler-rt"
+-              "-Wno-unused-command-line-argument"
+               "-B${targetLlvmLibraries.compiler-rt}/lib"
+             ]
+             ++ lib.optional (
+@@ -828,8 +827,8 @@ let
+           extraBuildCommands =
+             lib.optionalString (lib.versions.major metadata.release_version == "13") (
+               ''
+-                echo "-rtlib=compiler-rt -Wno-unused-command-line-argument" >> $out/nix-support/cc-cflags
+-                echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags
++                echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags-link
++                echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags-link
+               ''
+               + lib.optionalString (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isDarwin) ''
+                 echo "--unwindlib=libunwind" >> $out/nix-support/cc-cflags
+@@ -845,10 +844,10 @@ let
+             + mkExtraBuildCommandsBasicRt cc;
+         }
+         // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "14") {
+-          nixSupport.cc-cflags =
++          nixSupport.cc-cflags = lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
++          nixSupport.cc-cflags-link =
+             [
+               "-rtlib=compiler-rt"
+-              "-Wno-unused-command-line-argument"
+               "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
+             ]
+             ++ lib.optional (
+@@ -858,8 +857,7 @@ let
+               !stdenv.targetPlatform.isWasm
+               && !stdenv.targetPlatform.isFreeBSD
+               && stdenv.targetPlatform.useLLVM or false
+-            ) "-lunwind"
+-            ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
++            ) "-lunwind";
+           nixSupport.cc-ldflags = lib.optionals (
+             !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD && !stdenv.targetPlatform.isDarwin
+           ) [ "-L${targetLlvmLibraries.libunwind}/lib" ];
+@@ -874,22 +872,21 @@ let
+           extraPackages = [ targetLlvmLibraries.compiler-rt-no-libc ];
+           extraBuildCommands =
+             lib.optionalString (lib.versions.major metadata.release_version == "13") ''
+-              echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags
+-              echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags
+-              echo "-nostdlib++" >> $out/nix-support/cc-cflags
++              echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags-link
++              echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags-link
++              echo "-nostdlib++" >> $out/nix-support/cc-cflags-link
+             ''
+             + mkExtraBuildCommandsBasicRt cc;
+         }
+         // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "14") {
+-          nixSupport.cc-cflags =
+-            [
+-              "-rtlib=compiler-rt"
+-              "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
+-              "-nostdlib++"
+-            ]
+-            ++ lib.optional (
+-              lib.versionAtLeast metadata.release_version "15" && stdenv.targetPlatform.isWasm
+-            ) "-fno-exceptions";
++          nixSupport.cc-cflags = lib.optional (
++            lib.versionAtLeast metadata.release_version "15" && stdenv.targetPlatform.isWasm
++          ) "-fno-exceptions";
++          nixSupport.cc-cflags-link = [
++            "-rtlib=compiler-rt"
++            "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
++            "-nostdlib++"
++          ];
+         }
+       );
  
-+if [ -e @out@/nix-support/cc-cflags-link ]; then
-+    NIX_CFLAGS_LINK_@suffixSalt@="$(< @out@/nix-support/cc-cflags-link) $NIX_CFLAGS_LINK_@suffixSalt@"
-+fi
-+
- if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags ]; then
-     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
- fi
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 4440d99ccaba..ab9da350e35e 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -97,7 +97,7 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       hardeningCFlagsBefore=('-fPIE' "${hardeningCFlagsBefore[@]}")
-       if [[ ! (" ${params[*]} " =~ " -shared " || " ${params[*]} " =~ " -static ") ]]; then
-         if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
--        hardeningCFlagsBefore=('-pie' "${hardeningCFlagsBefore[@]}")
-+        hardeningCFlagsLinkBefore=('-pie' "${hardeningCFlagsLinkBefore[@]}")
-       fi
-       ;;
-     pic)
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index da1a709684da..9c8dde9e7ee8 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -183,6 +183,7 @@ extraBefore=(${hardeningCFlagsBefore[@]+"${hardeningCFlagsBefore[@]}"} $NIX_CFLA
- if [ "$dontLink" != 1 ]; then
-     linkType=$(checkLinkType $NIX_LDFLAGS_BEFORE_@suffixSalt@ "${params[@]}" ${NIX_CFLAGS_LINK_@suffixSalt@:-} $NIX_LDFLAGS_@suffixSalt@)
+@@ -901,20 +898,19 @@ let
+           extraPackages = [ targetLlvmLibraries.compiler-rt-no-libc ];
+           extraBuildCommands =
+             lib.optionalString (lib.versions.major metadata.release_version == "13") ''
+-              echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags
+-              echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags
++              echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags-link
++              echo "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib" >> $out/nix-support/cc-cflags-link
+             ''
+             + mkExtraBuildCommandsBasicRt cc;
+         }
+         // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "14") {
+-          nixSupport.cc-cflags =
+-            [
+-              "-rtlib=compiler-rt"
+-              "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
+-            ]
+-            ++ lib.optional (
+-              lib.versionAtLeast metadata.release_version "15" && stdenv.targetPlatform.isWasm
+-            ) "-fno-exceptions";
++          nixSupport.cc-cflags-link = [
++            "-rtlib=compiler-rt"
++            "-B${targetLlvmLibraries.compiler-rt-no-libc}/lib"
++          ];
++          nixSupport.cc-cflags = lib.optional (
++            lib.versionAtLeast metadata.release_version "15" && stdenv.targetPlatform.isWasm
++          ) "-fno-exceptions";
+         }
+       );
  
-+    extraBefore+=(${hardeningCFlagsLinkBefore[@]+"${hardeningCFlagsLinkBefore[@]}"})
-     # Add the flags that should only be passed to the compiler when
-     # linking.
-     extraAfter+=($(filterRpathFlags "$linkType" $NIX_CFLAGS_LINK_@suffixSalt@))
+@@ -926,16 +922,15 @@ let
+           extraPackages = [ ];
+           extraBuildCommands =
+             lib.optionalString (lib.versions.major metadata.release_version == "13") ''
+-              echo "-nostartfiles" >> $out/nix-support/cc-cflags
++              echo "-nostartfiles" >> $out/nix-support/cc-cflags-link
+             ''
+             + mkExtraBuildCommands0 cc;
+         }
+         // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "14") {
+-          nixSupport.cc-cflags =
+-            [ "-nostartfiles" ]
+-            ++ lib.optional (
+-              lib.versionAtLeast metadata.release_version "15" && stdenv.targetPlatform.isWasm
+-            ) "-fno-exceptions";
++          nixSupport.cc-cflags = lib.optional (
++            lib.versionAtLeast metadata.release_version "15" && stdenv.targetPlatform.isWasm
++          ) "-fno-exceptions";
++          nixSupport.cc-cflags-link = [ "-nostartfiles" ];
+         }
+       );
+ 

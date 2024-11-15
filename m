@@ -1,17 +1,19 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: 2.71.0 -> 2.71.4
-Date: Fri, 15 Nov 2024 08:38:15 +0000
-Message-ID: <355952.r2437983065@nixpkgs.nixlore.dev>
-In-Reply-To: <355952@nixpkgs.nixlore.dev>
-References: <355952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.11] postgresql: update to new minor versions
+Date: Fri, 15 Nov 2024 08:38:58 +0000
+Message-ID: <356007.r2437984340@nixpkgs.nixlore.dev>
+In-Reply-To: <356007@nixpkgs.nixlore.dev>
+References: <356007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355952#pullrequestreview-2437983065
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356007#pullrequestreview-2437984340
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>
+I'm absolutely not going to wait >10h until CI considers this PR worth for consideration. Merging.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

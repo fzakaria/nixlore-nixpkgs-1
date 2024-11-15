@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] buf-language-server: remove
-Date: Fri, 15 Nov 2024 17:55:28 +0000
-Message-ID: <356235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf-language-server: remove
+Date: Fri, 15 Nov 2024 17:55:29 +0000
+Message-ID: <356199.c2479608142@nixpkgs.nixlore.dev>
+In-Reply-To: <356199@nixpkgs.nixlore.dev>
+References: <356199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356199#issuecomment-2479608142
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356199.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356235
-base-commit: 1912d19cebd1ffa5944ac3057744fb01d3a95ade
+Successfully created backport PR for `release-24.11`:
+- #356235

@@ -1,34 +1,36 @@
-From: "StarkZarn" <67663172+StarkZarn@users.noreply.github.com>
+From: "x-di" <x-di@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ipa: Add default and fallback shell
-Date: Fri, 15 Nov 2024 20:10:26 +0000
-Message-ID: <356269.patch.0bab27fd991b@nixpkgs.nixlore.dev>
-In-Reply-To: <356269@nixpkgs.nixlore.dev>
-References: <356269@nixpkgs.nixlore.dev>
+Subject: Package request: scls
+Date: Fri, 15 Nov 2024 20:12:29 +0000
+Message-ID: <356270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356269/commits/0bab27fd991b591840de20b97c0f5850b5863620
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356270
+X-GitHub-Login: x-di
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows users to login that have the loginShell set in LDAP. Without this, no user can successfully get a login shell on NixOS.
+## Project description
 
-Co-authored-by: Artturin <Artturin@artturin.com>
+Language server to enable word completion and snippets
+
+## Metadata
+
+* homepage URL: https://github.com/d1y/scls
+* source URL: https://github.com/d1y/scls
+* license: mit
+* platforms: unix, linux, darwin, ...
+
 ---
- nixos/modules/security/ipa.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/security/ipa.nix b/nixos/modules/security/ipa.nix
-index e746ca75724a..c4813b4bec9d 100644
---- a/nixos/modules/security/ipa.nix
-+++ b/nixos/modules/security/ipa.nix
-@@ -249,6 +249,8 @@ in {
- 
-       [nss]
-       homedir_substring = /home
-+      default_shell = ${getExe pkgs.bash}
-+      shell_fallback = ${getExe pkgs.bash}
- 
-       [pam]
-       pam_pwd_expiration_warning = 3
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356270

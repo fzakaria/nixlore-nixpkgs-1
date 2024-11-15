@@ -1,15 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisub: update OpenAL build for new Darwin SDK
-Date: Fri, 15 Nov 2024 18:56:31 +0000
-Message-ID: <355749.closed.1731696991@nixpkgs.nixlore.dev>
-In-Reply-To: <355749@nixpkgs.nixlore.dev>
-References: <355749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] pkgs/by-name/[abc].+ Migrate to new Darwin SDK
+Date: Fri, 15 Nov 2024 18:57:04 +0000
+Message-ID: <355564.rc1844327201@nixpkgs.nixlore.dev>
+In-Reply-To: <355564.rc1839770225@nixpkgs.nixlore.dev>
+References: <355564@nixpkgs.nixlore.dev> <355564.rc1839770225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355564#discussion_r1844327201
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
+> @@ -78,43 +68,36 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      pcre
+> +      wxGTK
+> +      zlib
+> +    ]
+> +    ++ lib.optionals alsaSupport [ alsa-lib ]
+> +    ++ lib.optionals openalSupport [
+> +      (if stdenv.hostPlatform.isDarwin then darwin.apple_sdk.frameworks.OpenAL else openal)
+> +    ]
+
+I had to move the patch into here due to conflicts with the new default SDK

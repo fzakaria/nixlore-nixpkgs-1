@@ -1,29 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibm-plex: 6.4.0 -> 1.1.0, add @ryanccn as maintainer
-Date: Fri, 15 Nov 2024 04:42:43 +0000
-Message-ID: <355652.rc1843182078@nixpkgs.nixlore.dev>
-In-Reply-To: <355652.rc1843084325@nixpkgs.nixlore.dev>
-References: <355652@nixpkgs.nixlore.dev> <355652.rc1843084325@nixpkgs.nixlore.dev>
+Subject: Re: Type
+Date: Fri, 15 Nov 2024 04:43:39 +0000
+Message-ID: <355679.closed.1731645819@nixpkgs.nixlore.dev>
+In-Reply-To: <355679@nixpkgs.nixlore.dev>
+References: <355679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355652#discussion_r1843182078
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355679
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ib/ibm-plex/package.nix b/pkgs/by-name/ib/ibm-plex/package.nix
-> @@ -1,28 +1,55 @@
-> [...]
-> -
-> -    install -Dm644 */*.otf IBM-Plex-Sans-JP/unhinted/* -t $out/share/fonts/opentype
-> -
-> +    for src in $srcs; do
-> +      for f in $src/fonts/complete/otf/{hinted/,}*.otf; do
-> +        install -Dm644 $f -t $out/share/fonts/opentype
-> +      done
-> +    done
-
-Kinda forgot about that...
-
-`find $srcs -type f -name '*.otf' -exec install -Dm644 {} -t $out/share/fonts/opentype {} \;` should work as an alternative
+Closed as not planned.

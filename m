@@ -1,17 +1,17 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecracker: 1.9.0 -> 1.9.1, build from source
-Date: Fri, 15 Nov 2024 16:29:32 +0000
-Message-ID: <352329.c2479376006@nixpkgs.nixlore.dev>
-In-Reply-To: <352329@nixpkgs.nixlore.dev>
-References: <352329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules: Add security.pki.caBundle option and make all services use it for CA bundles
+Date: Fri, 15 Nov 2024 20:29:25 +0000
+Message-ID: <352244.c2479865183@nixpkgs.nixlore.dev>
+In-Reply-To: <352244@nixpkgs.nixlore.dev>
+References: <352244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352329#issuecomment-2479376006
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352244#issuecomment-2479865183
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tested `firecracker` with `/dev/kvm`, and it works with the example in [getting-started](https://github.com/firecracker-microvm/firecracker/blob/main/docs/getting-started.md). I will test against `jailer` and others when I have time.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I did some work on `passthru.updateScript` previously on another package so I think I can do that in the future.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4842

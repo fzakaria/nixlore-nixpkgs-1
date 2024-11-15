@@ -1,27 +1,27 @@
 From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Fri, 15 Nov 2024 14:38:31 +0000
-Message-ID: <287236.rc1843926345@nixpkgs.nixlore.dev>
-In-Reply-To: <287236.rc1605622180@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev> <287236.rc1605622180@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 14:38:42 +0000
+Message-ID: <287236.rc1843926610@nixpkgs.nixlore.dev>
+In-Reply-To: <287236.patch.57cad5cb7274@nixpkgs.nixlore.dev>
+References: <287236@nixpkgs.nixlore.dev> <287236.patch.57cad5cb7274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1843926345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1843926610
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-> @@ -1,171 +1,513 @@
+> @@ -1,168 +1,549 @@
 > [...]
-> +                    phases = [ "installPhase" ];
-> +                    installPhase = concatStringsSep "\n" [
-> +                      ''
-> +                        mkdir -p "$out/bin"
-> +                        makeWrapper ${lib.getExe cfg.package} "$out/bin/netbird-${name}" \
-> +                          ${escapeShellArgs makeWrapperArgs}
-> +                      ''
-> +                      (optionalString cfg.ui.enable ''
+> +            ActivationPolicy = "manual";
+> +          };
+> +        }
+> +      ));
+> 
+> -              documentation = [ "https://netbird.io/docs/" ];
+> +      environment.etc = toClientAttrs (client: nameValuePair "netbird-${client.name}/config.d/50-nixos.json" {
+> +        text = builtins.toJSON client.config;
 
-Should the `client.ui.enable` option then be removed as it doesn't do anything?
+Probs would be better to use ` formatType.generate "config.json" cfg.config;` since you're using the json format type already

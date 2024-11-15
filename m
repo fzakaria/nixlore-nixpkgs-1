@@ -1,107 +1,65 @@
-From: "Silvio Ankermann" <silvio.ankermann@cloudandheat.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.kubernetes-validate: init at 1.31.0
-Date: Fri, 15 Nov 2024 13:21:26 +0000
-Message-ID: <356174.patch.720170e06206@nixpkgs.nixlore.dev>
-In-Reply-To: <356174@nixpkgs.nixlore.dev>
-References: <356174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.9.4 -> 0.10.4
+Date: Fri, 15 Nov 2024 13:24:30 +0000
+Message-ID: <356163.c2478808619@nixpkgs.nixlore.dev>
+In-Reply-To: <356163@nixpkgs.nixlore.dev>
+References: <356163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174/commits/720170e062060800c5dce640aeb8af034e8fce2b
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356163#issuecomment-2478808619
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ku/kubernetes-validate/package.nix        |  4 ++
- .../ku/kubernetes-validate/unwrapped.nix      | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubernetes-validate/package.nix
- create mode 100644 pkgs/by-name/ku/kubernetes-validate/unwrapped.nix
+Since the update to support deno 2, the app needs to manage a cache dir for remote deno packages ...
+Sadly, the tests won't pass since network isn't available there.
+Atm I'm not sure how to solve this.
 
-diff --git a/pkgs/by-name/ku/kubernetes-validate/package.nix b/pkgs/by-name/ku/kubernetes-validate/package.nix
-new file mode 100644
-index 000000000000..39a609259a14
---- /dev/null
-+++ b/pkgs/by-name/ku/kubernetes-validate/package.nix
-@@ -0,0 +1,4 @@
-+{
-+  python3Packages,
-+}:
-+python3Packages.toPythonApplication python3Packages.kubernetes-validate
-diff --git a/pkgs/by-name/ku/kubernetes-validate/unwrapped.nix b/pkgs/by-name/ku/kubernetes-validate/unwrapped.nix
-new file mode 100644
-index 000000000000..6f3cd6d0fa44
---- /dev/null
-+++ b/pkgs/by-name/ku/kubernetes-validate/unwrapped.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  importlib-resources,
-+  jsonschema,
-+  packaging,
-+  pyyaml,
-+  referencing,
-+  typing-extensions,
-+  pytestCheckHook,
-+  versionCheckHook,
-+}:
-+buildPythonPackage rec {
-+  pname = "kubernetes-validate";
-+  version = "1.31.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "willthames";
-+    repo = "kubernetes-validate";
-+    tag = "v${version}";
-+    hash = "sha256-vxsftuipw0rHQIngxKlPHwBIW+rYAjfnEEaJDKmPyfQ=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    importlib-resources
-+    jsonschema
-+    packaging
-+    pyyaml
-+    referencing
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+
-+  pythonImportsCheck = [ "kubernetes_validate" ];
-+
-+  meta = {
-+    description = "Module to validate Kubernetes resource definitions against the declared Kubernetes schemas";
-+    homepage = "https://github.com/willthames/kubernetes-validate";
-+    changelog = "https://github.com/willthames/kubernetes-validate/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ lykos153 ];
-+    mainProgram = "kubernetes-validate";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85ac3492daa4..68997b2ec846 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7224,6 +7224,8 @@ self: super: with self; {
- 
-   kubernetes-asyncio = callPackage ../development/python-modules/kubernetes-asyncio { };
- 
-+  kubernetes-validate = callPackage ../by-name/ku/kubernetes-validate/unwrapped.nix { };
-+
-   kurbopy = callPackage ../development/python-modules/kurbopy { };
- 
-   l18n = callPackage ../development/python-modules/l18n { };
+This fixes the service for the default `silverbullet` user:
+
+```diff
+index a6a830e674b4..0d5ab8df1e83 100644
+--- a/nixos/modules/services/web-apps/silverbullet.nix
++++ b/nixos/modules/services/web-apps/silverbullet.nix
+@@ -100,6 +100,8 @@ in
+         User = "${cfg.user}";
+         Group = "${cfg.group}";
+         EnvironmentFile = lib.mkIf (cfg.envFile != null) "${cfg.envFile}";
++        Environment = lib.mkIf (lib.hasPrefix "/var/lib/" cfg.spaceDir) "DENO_DIR=/var/cache/silverbullet/deno";
++        CacheDirectory = "silverbullet";
+         StateDirectory = lib.mkIf (lib.hasPrefix "/var/lib/" cfg.spaceDir) (lib.last (lib.splitString "/" cfg.spaceDir));
+         ExecStart = "${lib.getExe cfg.package} --port ${toString cfg.listenPort} --hostname '${cfg.listenAddress}' '${cfg.spaceDir}' " + lib.concatStringsSep " " cfg.extraArgs;
+         Restart = "on-failure";
+```
+
+Cache dir after startup:
+
+```
+[root@arcadia:~]# ls -lrt /var/cache/silverbullet/deno/
+total 32072
+drwxr-xr-x 2 silverbullet silverbullet     4096 nov 15 14:13 npm
+-rw-r--r-- 1 silverbullet silverbullet     4096 nov 15 14:13 node_analysis_cache_v2
+-rw-r--r-- 1 silverbullet silverbullet     4096 nov 15 14:13 dep_analysis_cache_v2
+-rw-r--r-- 1 silverbullet silverbullet    32768 nov 15 14:13 dep_analysis_cache_v2-shm
+-rw-r--r-- 1 silverbullet silverbullet    32768 nov 15 14:13 v8_code_cache_v2-shm
+-rw-r--r-- 1 silverbullet silverbullet    41232 nov 15 14:13 node_analysis_cache_v2-wal
+-rw-r--r-- 1 silverbullet silverbullet    32768 nov 15 14:13 node_analysis_cache_v2-shm
+drwxr-xr-x 3 silverbullet silverbullet     4096 nov 15 14:13 remote
+drwxr-xr-x 3 silverbullet silverbullet     4096 nov 15 14:14 gen
+-rw-r--r-- 1 silverbullet silverbullet 15278080 nov 15 14:14 v8_code_cache_v2
+-rw-r--r-- 1 silverbullet silverbullet  1998232 nov 15 14:14 dep_analysis_cache_v2-wal
+-rw-r--r-- 1 silverbullet silverbullet 15400592 nov 15 14:14 v8_code_cache_v2-wal
+```
+
+If someone wants to upgrade to this version overriding the package, it will need the cache-dir:
+
+```
+    systemd.services.silverbullet.serviceConfig = {
+      Environment = "DENO_DIR=/var/cache/silverbullet/deno";
+      CacheDirectory = "silverbullet";
+    };
+```
+
+But we'll need to find another way to package this.
+Probably a deno builder like https://github.com/NixOS/nixpkgs/pull/326003

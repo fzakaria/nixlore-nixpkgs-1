@@ -1,29 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xremap: init at 0.8.14
-Date: Thu, 14 Nov 2024 16:35:29 +0000
-Message-ID: <283278.rc1842554523@nixpkgs.nixlore.dev>
-In-Reply-To: <283278.patch.93c0e9cd511e@nixpkgs.nixlore.dev>
-References: <283278@nixpkgs.nixlore.dev> <283278.patch.93c0e9cd511e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gow: init at unstable-2023-10-26
+Date: Fri, 15 Nov 2024 21:34:49 +0000
+Message-ID: <283553.r2439730792@nixpkgs.nixlore.dev>
+In-Reply-To: <283553@nixpkgs.nixlore.dev>
+References: <283553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283278#discussion_r1842554523
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283553#pullrequestreview-2439730792
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "xremap";
-> +  version = "0.8.14";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "k0kubun";
-> +    repo = "xremap";
-> +    rev = "v${version}";
+Approved.
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>

@@ -1,49 +1,57 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] coqPackages_8_16.coq-lsp: fix for recent findlib
-Date: Fri, 15 Nov 2024 09:50:25 +0000
-Message-ID: <356119.patch.a32c89412b34@nixpkgs.nixlore.dev>
-In-Reply-To: <356119@nixpkgs.nixlore.dev>
-References: <356119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages: sed -i 's/--replace /--replace-fail /g'
+Date: Fri, 15 Nov 2024 09:51:24 +0000
+Message-ID: <356120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356119/commits/a32c89412b34dbb97baff7f1748dd47e34ea3fe8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356120
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c459597ac0620939ee9debeea0bfb740168ae958)
----
- pkgs/development/coq-modules/coq-lsp/coq-loader.patch | 11 +++++++++++
- pkgs/development/coq-modules/coq-lsp/default.nix      |  2 ++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/development/coq-modules/coq-lsp/coq-loader.patch
+Rationale: --replace is deprecated and emits warnings. If these
+replacements fail it is probably better to know about it early
+than the alternative of letting them silently fail
+and discover some distal brokenness.
 
-diff --git a/pkgs/development/coq-modules/coq-lsp/coq-loader.patch b/pkgs/development/coq-modules/coq-lsp/coq-loader.patch
-new file mode 100644
-index 000000000000..0bda42043afa
---- /dev/null
-+++ b/pkgs/development/coq-modules/coq-lsp/coq-loader.patch
-@@ -0,0 +1,11 @@
-+--- a/coq/loader.ml	2024-11-14 17:54:36.562137810 +0100
-++++ b/coq/loader.ml	2024-11-14 17:55:01.485154767 +0100
-+@@ -81,7 +81,7 @@
-+     Exninfo.iraise iexn
-+ 
-+ let plugin_handler user_loader =
-+-  let loader = Option.default (Fl_dynload.load_packages ~debug:false) user_loader in
-++  let loader = Option.default (Fl_dynload.load_packages ?loadfile:None ~debug:false) user_loader in
-+   let safe_loader = safe_loader loader in
-+   fun fl_pkg ->
-+     let _, fl_pkg = Mltop.PluginSpec.repr fl_pkg in
-diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
-index c47cb75dda55..8103d28f86bd 100644
---- a/pkgs/development/coq-modules/coq-lsp/default.nix
-+++ b/pkgs/development/coq-modules/coq-lsp/default.nix
-@@ -49,4 +49,6 @@
-     else
-      [ cmdliner ppx_deriving ppx_deriving_yojson ppx_import ppx_sexp_conv
-        ppx_compare ppx_hash sexplib ]);
-+
-+    patches = lib.optional (lib.versions.isEq "0.1.8" o.version) ./coq-loader.patch;
- })
+The following was removed as it has no matches in the output, at least no x86_64-linux.
+```bash
+    substituteInPlace "$dev/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+      --replace "\''${_IMPORT_PREFIX}/lib/lib" "$lib/lib/lib" \
+```
+Signed-off-by: Peter Waller <p@pwaller.net>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356120
+base-commit: ea772f118f0ed66ada6e4ef92dc1e92f64e34358

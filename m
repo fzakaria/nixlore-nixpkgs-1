@@ -1,49 +1,20 @@
-From: "thomasjm" <tom@codedown.io>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.tmux-powerline: init at 3.0.0
-Date: Fri, 15 Nov 2024 12:19:06 +0000
-Message-ID: <356160.patch.b2e4b6b22e36@nixpkgs.nixlore.dev>
-In-Reply-To: <356160@nixpkgs.nixlore.dev>
-References: <356160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] lima: fix build on Linux
+Date: Fri, 15 Nov 2024 12:19:59 +0000
+Message-ID: <356161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356160/commits/b2e4b6b22e3679abf9f19bdae8e0fa5c23a71a38
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356161
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #356050.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 5dd73932e625..e4da6845cdcb 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -772,6 +772,26 @@ in rec {
-     };
-   };
- 
-+  tmux-powerline = mkTmuxPlugin {
-+    pluginName = "powerline";
-+    version = "3.0.0";
-+    src = fetchFromGitHub {
-+      owner = "erikw";
-+      repo = "tmux-powerline";
-+      rev = "2480e5531e0027e49a90eaf540f973e624443937";
-+      hash = "sha256-25uG7OI8OHkdZ3GrTxG1ETNeDtW1K+sHu2DfJtVHVbk=";
-+    };
-+    rtpFilePath = "main.tmux";
-+    meta = {
-+      homepage = "https://github.com/erikw/tmux-powerline";
-+      description = "Empowering your tmux (status bar) experience!";
-+      longDescription = "A tmux plugin giving you a hackable status bar consisting of dynamic & beautiful looking powerline segments, written purely in bash.";
-+      license = lib.licenses.bsd3;
-+      platforms = lib.platforms.unix;
-+      maintainers = with lib.maintainers; [ thomasjm ];
-+    };
-+  };
-+
-   tmux-thumbs = pkgs.callPackage ./tmux-thumbs {
-     inherit mkTmuxPlugin;
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356161
+base-commit: d56e800c3c58240b44afa072878c67589f528f23

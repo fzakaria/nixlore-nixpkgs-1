@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyacaia-async: 0.0.10 -> 0.1.2
-Date: Fri, 15 Nov 2024 10:22:48 +0000
-Message-ID: <356131.c2478495929@nixpkgs.nixlore.dev>
-In-Reply-To: <356131@nixpkgs.nixlore.dev>
-References: <356131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] kubernetes-helm: 3.16.2 -> 3.16.3
+Date: Fri, 15 Nov 2024 10:23:11 +0000
+Message-ID: <356099.merged.1731666191@nixpkgs.nixlore.dev>
+In-Reply-To: <356099@nixpkgs.nixlore.dev>
+References: <356099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356131#issuecomment-2478495929
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356099
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356131`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pyacaia-async
-- python311Packages.pyacaia-async.dist
-- python312Packages.pyacaia-async
-- python312Packages.pyacaia-async.dist
+Merged into release-24.11 as 7bdd6ff0f072db368e7e305336e5fbba56244792.

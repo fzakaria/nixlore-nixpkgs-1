@@ -1,24 +1,29 @@
-From: "patryk-s" <patryk-s@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] package-assistant: init at 0.9.0
+Subject: [PATCH 0/2] grafana-reporter: fix build
 Date: Fri, 15 Nov 2024 17:35:04 +0000
-Message-ID: <356232@nixpkgs.nixlore.dev>
+Message-ID: <356233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356232
-X-GitHub-Login: patryk-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356233
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package Assistant offers a streamlined CLI for managing various package managers across different operating systems.
-https://github.com/patryk-s/package-assistant
+- **grafana-reporter: fix build by creating mod file**
+- **grafana-reporter: format using nixfmt**
+
+I made a pull request upstream to use a `go.mod` file instead of vendored dependencies and imported the patch. This fixed the build, the tests were also fixed so I re-enabled them.
+
+ZHF: #352882
+
 ## Things done
 
 - Built on platform(s)
   - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
@@ -28,7 +33,7 @@ https://github.com/patryk-s/package-assistant
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
@@ -43,5 +48,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356232
-base-commit: f59886c6c94312537bb0f3c34f6d5cab833f554d
+GitHub: https://github.com/NixOS/nixpkgs/pull/356233
+base-commit: cedd087b81c6cb587b3bb75cca3bd793f813f71e

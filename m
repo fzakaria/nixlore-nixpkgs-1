@@ -1,23 +1,27 @@
-From: "dotmobo" <dotmobo@users.noreply.github.com>
+From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.PollywogGames.pico8-ls: init at 0.5.5
-Date: Fri, 15 Nov 2024 08:59:11 +0000
-Message-ID: <350911.c2478273875@nixpkgs.nixlore.dev>
-In-Reply-To: <350911@nixpkgs.nixlore.dev>
-References: <350911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stardrop: init at 1.2.1
+Date: Fri, 15 Nov 2024 15:31:15 +0000
+Message-ID: <350713.rc1844034831@nixpkgs.nixlore.dev>
+In-Reply-To: <350713.rc1829801089@nixpkgs.nixlore.dev>
+References: <350713@nixpkgs.nixlore.dev> <350713.rc1829801089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350911#issuecomment-2478273875
-X-GitHub-Login: dotmobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350713#discussion_r1844034831
+X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi !
-> 
-> Thanks for your contribution, welcome to the Nix community!
-> 
-> I think this PR should contain 2 commits, one for adding you as maintainer, one for the extension.
-> 
-> Ping me when it's done and I'll review/merge.
+> diff --git a/pkgs/by-name/st/stardrop/package.nix b/pkgs/by-name/st/stardrop/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    postInstall = builtins.concatStringsSep "\n" (
+> +      map (theme: "cp ${theme} $out/lib/stardrop/Themes/${builtins.baseNameOf theme}") extraThemes
+> +    );
+> +
+> +    postFixup = ''
+> +      for size in 16 24 32 48 64 128 256; do
+> +        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+> +          magick ${./stardrop.ico} -background none -resize "$size"x"$size" -flatten \
 
-done
+What sizes? 64 and 128?

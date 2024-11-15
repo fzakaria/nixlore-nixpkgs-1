@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "patryk-s" <patryk-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.7.3 -> 0.7.4
-Date: Fri, 15 Nov 2024 21:33:56 +0000
-Message-ID: <356240.r2439728017@nixpkgs.nixlore.dev>
-In-Reply-To: <356240@nixpkgs.nixlore.dev>
-References: <356240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] package-assistant: init at 0.9.0
+Date: Fri, 15 Nov 2024 21:35:24 +0000
+Message-ID: <356232.rc1844535729@nixpkgs.nixlore.dev>
+In-Reply-To: <356232.rc1844287483@nixpkgs.nixlore.dev>
+References: <356232@nixpkgs.nixlore.dev> <356232.rc1844287483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356240#pullrequestreview-2439728017
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356232#discussion_r1844535729
+X-GitHub-Login: patryk-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/package-assistant/package.nix b/pkgs/by-name/pa/package-assistant/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "package-assistant";
+> +  version = "0.9.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "patryk-s";
+> +    repo = pname;
+> +    rev = version;
 
-Thanks !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+sure, makes sense, thanks for the tip.

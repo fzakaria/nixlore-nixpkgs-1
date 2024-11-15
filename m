@@ -1,15 +1,28 @@
-From: "emhamm" <emhamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd leaks file descriptors
-Date: Fri, 15 Nov 2024 12:12:35 +0000
-Message-ID: <355205.c2478682495@nixpkgs.nixlore.dev>
-In-Reply-To: <355205@nixpkgs.nixlore.dev>
-References: <355205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlxtend: 0.23.1 -> 0.23.2
+Date: Fri, 15 Nov 2024 12:33:17 +0000
+Message-ID: <355306.rc1843696417@nixpkgs.nixlore.dev>
+In-Reply-To: <355306.patch.2c60aa206cec@nixpkgs.nixlore.dev>
+References: <355306@nixpkgs.nixlore.dev> <355306.patch.2c60aa206cec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355205#issuecomment-2478682495
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355306#discussion_r1843696417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good question, I don't know where exactly the difference is in other distros, but as https://github.com/NixOS/nixpkgs/issues/355205#issuecomment-2468533947 fixes the issue and shuffles things around regarding bpf_firewall_close() in cgroups, and fedora ships firewalld, maybe they just do not use the feature?
+> diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
+> @@ -24,12 +24,12 @@ buildPythonPackage rec {
+>      owner = "rasbt";
+>      repo = pname;
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-FlP6UqX/Ejk9c3Enm0EJ0xqy7iOhDlFqjWWxd4VIczQ=";
+> +    hash = "sha256-zkHc7jARGQf2YzQb1d2u/wKgqAAXk+WdNnu0cKvIAvQ=";
+>    };
+>  
+>    nativeBuildInputs = [ setuptools ];
+
+```suggestion
+  build-system = [ setuptools ];
+```

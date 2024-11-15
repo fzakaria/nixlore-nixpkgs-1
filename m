@@ -1,27 +1,15 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stardrop: init at 1.2.1
-Date: Fri, 15 Nov 2024 15:32:10 +0000
-Message-ID: <350713.rc1844037807@nixpkgs.nixlore.dev>
-In-Reply-To: <350713.rc1829800693@nixpkgs.nixlore.dev>
-References: <350713@nixpkgs.nixlore.dev> <350713.rc1829800693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
+Date: Fri, 15 Nov 2024 17:28:04 +0000
+Message-ID: <350777.c2479514992@nixpkgs.nixlore.dev>
+In-Reply-To: <350777@nixpkgs.nixlore.dev>
+References: <350777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350713#discussion_r1844037807
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2479514992
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stardrop/package.nix b/pkgs/by-name/st/stardrop/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    ];
-> +  };
-> +
-> +  meta = {
-> +    description = "Open-source, cross-platform mod manager for the game Stardew Valley";
-> +    homepage = "https://github.com/Floogen/Stardrop";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ jh-devv ];
-
-Ah, #350710 has this
+Going to close this PR now that the other two have merged. We can revisit this later on if need be/desired.

@@ -1,52 +1,91 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjpeg: fix eval
-Date: Fri, 15 Nov 2024 09:40:46 +0000
-Message-ID: <356116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjpeg: fix eval
+Date: Fri, 15 Nov 2024 09:40:47 +0000
+Message-ID: <356116.patch.345f505fe126@nixpkgs.nixlore.dev>
+In-Reply-To: <356116@nixpkgs.nixlore.dev>
+References: <356116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356116/commits/345f505fe126a20d59bb9cb7c98568f62666264f
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-python3Packages.pylibjpeg-openjpeg tries to access openjpeg.src which was changed to srcs in 1f9a1d01ba8ad00af4bff49c302f2071d35b1ac9. Change it back.
-
-testing: `nix eval -f . python3Packages.pylibjpeg-openjpeg`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+python3Packages.pylibjpeg-openjpeg tries to access openjpeg.src which
+was changed to srcs in 1f9a1d01ba8ad00af4bff49c302f2071d35b1ac9. Change
+it back.
 ---
+ pkgs/by-name/op/openjpeg/package.nix | 40 +++++++++++++---------------
+ 1 file changed, 18 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@emilazy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356116
-base-commit: 1f9a1d01ba8ad00af4bff49c302f2071d35b1ac9
+diff --git a/pkgs/by-name/op/openjpeg/package.nix b/pkgs/by-name/op/openjpeg/package.nix
+index 618a251ce515..15296d33b85d 100644
+--- a/pkgs/by-name/op/openjpeg/package.nix
++++ b/pkgs/by-name/op/openjpeg/package.nix
+@@ -17,29 +17,26 @@
+ , vips
+ }:
+ 
++let
++  # may need to get updated with package
++  # https://github.com/uclouvain/openjpeg-data
++  test-data = fetchFromGitHub {
++    owner = "uclouvain";
++    repo = "openjpeg-data";
++    rev = "a428429db695fccfc6d698bd13b6937dffd9d005";
++    hash = "sha256-udUi7sPNQJ5uCIAM8SqMGee6vRj1QbF9pLjdpNTQE5k=";
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "openjpeg";
+   version = "2.5.2";
+ 
+-  srcs = [
+-    (fetchFromGitHub {
+-      owner = "uclouvain";
+-      repo = "openjpeg";
+-      rev = "v${version}";
+-      hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
+-    })
+-    # data for tests. may need to get updated with package
+-    # https://github.com/uclouvain/openjpeg-data
+-    (fetchFromGitHub {
+-      name = "data";
+-      owner = "uclouvain";
+-      repo = "openjpeg-data";
+-      rev = "a428429db695fccfc6d698bd13b6937dffd9d005";
+-      hash = "sha256-udUi7sPNQJ5uCIAM8SqMGee6vRj1QbF9pLjdpNTQE5k=";
+-    })
+-  ];
+-
+-  sourceRoot = "source";
++  src = fetchFromGitHub {
++    owner = "uclouvain";
++    repo = "openjpeg";
++    rev = "v${version}";
++    hash = "sha256-mQ9B3MJY2/bg0yY/7jUJrAXM6ozAHT5fmwES5Q1SGxw=";
++  };
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -51,9 +48,8 @@ stdenv.mkDerivation rec {
+     (lib.cmakeBool "BUILD_JPIP_SERVER" jpipServerSupport)
+     "-DBUILD_VIEWER=OFF"
+     "-DBUILD_JAVA=OFF"
+-    "-DOPJ_DATA_ROOT=../../data"
+     (lib.cmakeBool "BUILD_TESTING" doCheck)
+-  ];
++  ] ++ lib.optional doCheck "-DOPJ_DATA_ROOT=${test-data}";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+@@ -61,7 +57,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals jpipServerSupport [ curl fcgi ]
+     ++ lib.optional (jpipLibSupport) jdk;
+ 
+-  # tests fail on aarch64-linux and powerpc64
++  # tests did fail on powerpc64
+   doCheck = !stdenv.hostPlatform.isPower64
+     && stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 

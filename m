@@ -1,27 +1,19 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirpstack-udp-forwarder: init at 4.1.8
-Date: Fri, 15 Nov 2024 13:25:51 +0000
-Message-ID: <353918.rc1843766932@nixpkgs.nixlore.dev>
-In-Reply-To: <353918.rc1841488182@nixpkgs.nixlore.dev>
-References: <353918@nixpkgs.nixlore.dev> <353918.rc1841488182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 1.7.7 -> 2.0.0
+Date: Fri, 15 Nov 2024 14:00:42 +0000
+Message-ID: <354002.rc1843840486@nixpkgs.nixlore.dev>
+In-Reply-To: <354002.patch.1413992f40fd@nixpkgs.nixlore.dev>
+References: <354002@nixpkgs.nixlore.dev> <354002.patch.1413992f40fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353918#discussion_r1843766932
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354002#discussion_r1843840486
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ protobuf ];
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.CoreFoundation
-> +    darwin.apple_sdk.frameworks.Security
-> +  ];
-> +
+> diff --git a/pkgs/by-name/ne/nerdctl/package.nix b/pkgs/by-name/ne/nerdctl/package.nix
+> @@ -1,30 +1,44 @@
+> -{ lib
 
-Fixed in 46d1979f0fa6
+can you move all the formatting changes into a separate commit

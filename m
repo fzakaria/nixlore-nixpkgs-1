@@ -1,69 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pkgs/test/simple: remove unused builder.sh
-Date: Fri, 15 Nov 2024 19:12:08 +0000
-Message-ID: <356254.patch.ec3a49b987d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pkgs/os-specific/darwin/apple-source-releases/libiconv: remove unused static-setup-hook.sh
+Date: Fri, 15 Nov 2024 19:12:09 +0000
+Message-ID: <356254.patch.aed77ec778a4@nixpkgs.nixlore.dev>
 In-Reply-To: <356254@nixpkgs.nixlore.dev>
 References: <356254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356254/commits/ec3a49b987d08a1a39bdaab42d6b68f81c2f43bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356254/commits/aed77ec778a49f5bc060fb27cfd5ed0cca43d6c9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oversight in a133a74c8905c58721a2ae129c02c264bf6b3b09.
+Oversight in ca4dd24306946b5357036b96f2c323b4e2ffcfde.
 ---
- pkgs/test/simple/builder.sh | 43 -------------------------------------
- 1 file changed, 43 deletions(-)
- delete mode 100644 pkgs/test/simple/builder.sh
+ .../apple-source-releases/libiconv/static-setup-hook.sh      | 5 -----
+ 1 file changed, 5 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/libiconv/static-setup-hook.sh
 
-diff --git a/pkgs/test/simple/builder.sh b/pkgs/test/simple/builder.sh
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/libiconv/static-setup-hook.sh b/pkgs/os-specific/darwin/apple-source-releases/libiconv/static-setup-hook.sh
 deleted file mode 100644
-index 0b09a109bead..000000000000
---- a/pkgs/test/simple/builder.sh
+index 2ad108b82f1d..000000000000
+--- a/pkgs/os-specific/darwin/apple-source-releases/libiconv/static-setup-hook.sh
 +++ /dev/null
-@@ -1,43 +0,0 @@
--if [ -e "$NIX_ATTRS_SH_FILE" ]; then . "$NIX_ATTRS_SH_FILE"; elif [ -f .attrs.sh ]; then . .attrs.sh; fi
--set -x
--
--export NIX_DEBUG=1
--
--source $stdenv/setup
--
--export NIX_ENFORCE_PURITY=1
--
--mkdir $out
--mkdir $out/bin
--
--cat > hello.c <<EOF
--#include <stdio.h>
--
--int main(int argc, char * * argv)
--{
--    printf("Hello World!\n");
--    return 0;
--}
--EOF
--
--#gcc -I/nix/store/foo -I /nix/store/foo -I/usr/lib -I /usr/lib hello.c -o $out/bin/hello
--gcc -I`pwd` -L /nix/store/abcd/lib -isystem /usr/lib hello.c -o $out/bin/hello
--
--$out/bin/hello
--
--cat > hello2.cc <<EOF
--#include <iostream>
--
--int main(int argc, char * * argv)
--{
--    std::cout << "Hello World!\n";
--    std::cout << VALUE << std::endl;
--    return 0;
--}
--EOF
--
--g++ hello2.cc -o $out/bin/hello2 -DVALUE="1 + 2 * 3"
--
--$out/bin/hello2
--
--ld -v
+@@ -1,5 +0,0 @@
+-# Darwin’s dynamic libiconv reexports libcharset, so reproduce that in static builds.
+-if [ -z "${dontAddExtraLibs-}" ]; then
+-    getHostRole
+-    export NIX_LDFLAGS${role_post}+=" -lcharset"
+-fi

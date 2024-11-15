@@ -1,33 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
-Date: Fri, 15 Nov 2024 20:00:21 +0000
-Message-ID: <354029.c2479826371@nixpkgs.nixlore.dev>
-In-Reply-To: <354029@nixpkgs.nixlore.dev>
-References: <354029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wine-discord-ipc-bridge: unstable-2023-08-09 -> 0.0.3
+Date: Fri, 15 Nov 2024 20:29:15 +0000
+Message-ID: <353900.c2479864957@nixpkgs.nixlore.dev>
+In-Reply-To: <353900@nixpkgs.nixlore.dev>
+References: <353900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#issuecomment-2479826371
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353900#issuecomment-2479864957
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For fun:
+Is this suppose to build on x86_64 Linux platforms? When I try to install it onto my NixOS install (AMD CPU desktop), I get this error
 ```
-$ hyperfine -i "nixos-rebuild list-generations" "./result/bin/nixos-rebuild-ng list-generations"
-Benchmark 1: nixos-rebuild list-generations
-  Time (mean ± σ):     510.0 ms ±  13.2 ms    [User: 182.7 ms, System: 361.7 ms]
-  Range (min … max):   492.9 ms … 532.5 ms    10 runs
+       error: Package ‘wine-discord-ipc-bridge-0.0.3’ in /nix/store/aj5384f4ax3fg64zkxrw0b7daka0dxfr-source/pkgs/by-name/wi/wine-discord-ipc-bridge/package.nix:31 is not available on the requested hostPlatform:
+         hostPlatform.config = "x86_64-unknown-linux-gnu"
+         package.meta.platforms = [
+           "i686-windows"
+         ]
+         package.meta.badPlatforms = [ ]
+       , refusing to evaluate.
 
-  Warning: Ignoring non-zero exit code.
+       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
+          for a single invocation of the nix tools.
 
-Benchmark 2: ./result/bin/nixos-rebuild-ng list-generations
-  Time (mean ± σ):     108.4 ms ±   5.3 ms    [User: 81.6 ms, System: 26.0 ms]
-  Range (min … max):    98.5 ms … 119.0 ms    27 runs
+            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
 
-Summary
-  ./result/bin/nixos-rebuild-ng list-generations ran
-    4.71 ± 0.26 times faster than nixos-rebuild list-generations
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowUnsupportedSystem = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowUnsupportedSystem = true; }
+       to ~/.config/nixpkgs/config.nix.
 ```
-
-BTW, I either need to run `nixos-rebuild` with `sudo` or ignore the fact that it exists with error (even if it outputs the result), because it fails with `find: ‘/nix/var/nix/profiles/per-container’: Permission denied`. This is fixed in `nixos-rebuild-ng`.

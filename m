@@ -1,17 +1,33 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] bazel 7.1 -> 7.3
-Date: Tue, 12 Nov 2024 15:27:44 +0000
-Message-ID: <338264.c2470838845@nixpkgs.nixlore.dev>
-In-Reply-To: <338264@nixpkgs.nixlore.dev>
-References: <338264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nekoray: refactor source fetching and geodata copying
+Date: Fri, 15 Nov 2024 08:42:34 +0000
+Message-ID: <338390.rc1843390149@nixpkgs.nixlore.dev>
+In-Reply-To: <338390.patch.f7a0d6e2195f@nixpkgs.nixlore.dev>
+References: <338390@nixpkgs.nixlore.dev> <338390.patch.f7a0d6e2195f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338264#issuecomment-2470838845
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338390#discussion_r1843390149
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we maybe also bump it to 7.4? Update of the version seems not to cause problems from a first test.
+> diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
+> @@ -18,72 +18,40 @@
+> [...]
+> +      mv $out nekoray
+> +      mkdir $out
+> +      mv nekoray $out/nekoray
+> +      cd $out/nekoray
+> +
+> +      substituteInPlace libs/get_source.sh --replace-fail \
+> +          './libs/get_source.sh' '. ./libs/get_source.sh'
+> +      . ./libs/get_source.sh
 
-https://github.com/NixOS/nixpkgs/pull/355457 waiting for the build
+```suggestion
+      bash ./libs/get_source.sh
+```
+
+```
+./libs/get_source.sh: line 18: pop_scope: head of shell_variables not a temporary environment scope
+```

@@ -1,33 +1,41 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panda3ds: init at 0.8.0-unstable-2024-11-12
-Date: Fri, 15 Nov 2024 10:50:22 +0000
-Message-ID: <355669.rc1843583826@nixpkgs.nixlore.dev>
-In-Reply-To: <355669.rc1841313078@nixpkgs.nixlore.dev>
-References: <355669@nixpkgs.nixlore.dev> <355669.rc1841313078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: fix build on Linux
+Date: Fri, 15 Nov 2024 10:53:16 +0000
+Message-ID: <356050.c2478551188@nixpkgs.nixlore.dev>
+In-Reply-To: <356050@nixpkgs.nixlore.dev>
+References: <356050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355669#discussion_r1843583826
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356050#issuecomment-2478551188
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/panda3ds/package.nix b/pkgs/by-name/pa/panda3ds/package.nix
-> @@ -0,0 +1,199 @@
-> [...]
-> +    (lib.cmakeBool "ENABLE_OPENGL" withOpenGL)
-> +    (lib.cmakeBool "ENABLE_LUAJIT" withLuaJIT)
-> +    (lib.cmakeBool "ENABLE_DISCORD_RPC" withDiscordRPC)
-> +    (lib.cmakeBool "ENABLE_QT_GUI" withQtGui)
-> +    (lib.cmakeBool "DISABLE_SSE4" (!sse4Support))
-> +    (lib.cmakeBool "ENABLE_LTO" true)
-> +    (lib.cmakeBool "USE_SYSTEM_SDL2" true)
-> +    # "-DENABLE_TESTS=ON"
+## `nixpkgs-review` result
 
-They are broken. Won't even compile
-```
-       > /build/source/tests/shader.cpp: In function 'std::unique_ptr<PICAShader> assembleVertexShader(std::initializer_list<nihstro::InlineAsm>)':
-       > /build/source/tests/shader.cpp:35:20: error: 'class PICAShader' has no member named 'finalize'
-       >    35 |         newShader->finalize();
-       >       |                    ^~~~~~~~
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356050`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- colima
+- lima
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lima
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lima

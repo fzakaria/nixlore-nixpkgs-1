@@ -1,27 +1,35 @@
-From: "jljox" <jljox@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
-Date: Fri, 15 Nov 2024 01:10:03 +0000
-Message-ID: <355668.rc1843067286@nixpkgs.nixlore.dev>
-In-Reply-To: <355668.rc1842632488@nixpkgs.nixlore.dev>
-References: <355668@nixpkgs.nixlore.dev> <355668.rc1842632488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Fri, 15 Nov 2024 01:12:42 +0000
+Message-ID: <355785.rc1843068822@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1842366429@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1842366429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#discussion_r1843067286
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1843068822
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kittycad-kcl-lsp/package.nix b/pkgs/by-name/ki/kittycad-kcl-lsp/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/po/porn-vault/package.nix b/pkgs/by-name/po/porn-vault/package.nix
+> @@ -0,0 +1,112 @@
 > [...]
-> +  };
 > +
-> +  cargoHash = "sha256-51eFOJnc/GqgXtfVx/omR+KuC7x/oKGGR+s0z6nKXBg=";
+> +  buildPhase = ''
+> +    runHook preBuild
 > +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  meta = {
-> +    description = "KittyCAD Language Server";
+> +    pnpm build
+> +    sed s+%out%+$out+ ${./porn-vault.sh} > ./porn-vault.sh
+> +    sed s+%nodejs%+${nodejs_22}+ -i ./porn-vault.sh
+> +    sed s+%izzy%+${izzy}+ -i ./porn-vault.sh
 
-thanks
+I think [substituteAll](https://nixos.org/manual/nixpkgs/unstable/#fun-substituteAll) would be a better choice here, as it's what LuNeder has basically re-implemented. Could be easily adapted to this
+
+```
+nodejs=${nodejs}
+izzy=${izzy}
+substituteAll ${./porn-vault.sh} "$out"/bin/porn-valut
+```
+
+(note: `out` is not set here as it's already an env var)

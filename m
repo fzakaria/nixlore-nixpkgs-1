@@ -1,47 +1,48 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-task: add updateScript
-Date: Fri, 15 Nov 2024 17:19:33 +0000
-Message-ID: <356228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-task: add updateScript
+Date: Fri, 15 Nov 2024 17:19:34 +0000
+Message-ID: <356228.patch.999ba9fd30ed@nixpkgs.nixlore.dev>
+In-Reply-To: <356228@nixpkgs.nixlore.dev>
+References: <356228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356228/commits/999ba9fd30ed607b8df94d8ce8429625893d64c4
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish the [bot](https://github.com/NixOS/nixpkgs/blob/9b0635ee76210f16cedd94a0546943e0ed91d3b0/pkgs/README.md?plain=1#L750) automatically generates updating PRs for go-task
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/go-task/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356228
-base-commit: 9b0635ee76210f16cedd94a0546943e0ed91d3b0
+diff --git a/pkgs/by-name/go/go-task/package.nix b/pkgs/by-name/go/go-task/package.nix
+index 4a122d634874..17f4c91658a4 100644
+--- a/pkgs/by-name/go/go-task/package.nix
++++ b/pkgs/by-name/go/go-task/package.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , installShellFiles
+ , testers
++, nix-update-script
+ , go-task
+ }:
+ 
+@@ -46,10 +47,14 @@ buildGoModule rec {
+       --replace-fail '#compdef task' '#compdef task go-task'
+   '';
+ 
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = go-task;
++  passthru = {
++    tests = {
++      version = testers.testVersion {
++        package = go-task;
++      };
+     };
++
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = with lib; {

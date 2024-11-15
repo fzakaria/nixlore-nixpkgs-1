@@ -1,32 +1,30 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ricardogaspar2" <ricardogaspar2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pkgs/by-name/re/rep-gtk: remove unused setup-hook.sh
-Date: Fri, 15 Nov 2024 19:12:15 +0000
-Message-ID: <356254.patch.db3eb4856cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <356254@nixpkgs.nixlore.dev>
-References: <356254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_glad_1.48.0_=E2=86=92_1.49.0?=
+Date: Fri, 15 Nov 2024 19:12:37 +0000
+Message-ID: <356255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356254/commits/db3eb4856cdbfdc87a857f43ea3502dfd9e89b4f
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356255
+X-GitHub-Login: ricardogaspar2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added in f19ed980a2b037b2c72edc974c5b83ea292e6490 as a
-duplicate and never referenced.
----
- pkgs/by-name/re/rep-gtk/setup-hook.sh | 5 -----
- 1 file changed, 5 deletions(-)
- delete mode 100644 pkgs/by-name/re/rep-gtk/setup-hook.sh
+Package name: glab
+    Latest released version: 1.49.0
+        see: https://gitlab.com/gitlab-org/cli/-/releases
 
-diff --git a/pkgs/by-name/re/rep-gtk/setup-hook.sh b/pkgs/by-name/re/rep-gtk/setup-hook.sh
-deleted file mode 100644
-index 4d875b693304..000000000000
---- a/pkgs/by-name/re/rep-gtk/setup-hook.sh
-+++ /dev/null
-@@ -1,5 +0,0 @@
--addRepDLLoadPath () {
--    addToSearchPath REP_DL_LOAD_PATH $1/lib/rep
--}
--
--addEnvHooks "$hostOffset" addRepDLLoadPath
+    Current version on the unstable channel: 1.48.0
+        see: https://search.nixos.org/packages?channel=unstable&show=glab&from=0&size=50&sort=relevance&type=packages&query=glab
+    Current version on the stable/release channel: 1.40.0
+        see: https://search.nixos.org/packages?channel=24.05&show=glab&from=0&size=50&sort=relevance&type=packages&query=glab
+
+    Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Notify maintainers
+@freezeboy
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356255

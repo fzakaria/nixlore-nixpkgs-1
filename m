@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] composer-require-checker: 4.13.0 -> 4.14.0
-Date: Fri, 15 Nov 2024 13:24:47 +0000
-Message-ID: <356011.r2438564821@nixpkgs.nixlore.dev>
-In-Reply-To: <356011@nixpkgs.nixlore.dev>
-References: <356011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.a2wsgi: fix build
+Date: Fri, 15 Nov 2024 13:24:57 +0000
+Message-ID: <355656.c2478809359@nixpkgs.nixlore.dev>
+In-Reply-To: <355656@nixpkgs.nixlore.dev>
+References: <355656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356011#pullrequestreview-2438564821
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355656#issuecomment-2478809359
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@GaetanLepage Now I disable darwin.

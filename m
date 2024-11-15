@@ -1,35 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.influxdb3-python: set version manually
-Date: Fri, 15 Nov 2024 08:02:20 +0000
-Message-ID: <356094.patch.dc88163abcce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.influxdb3-python: add optional-dependencies
+Date: Fri, 15 Nov 2024 08:08:14 +0000
+Message-ID: <356094.c2478186887@nixpkgs.nixlore.dev>
 In-Reply-To: <356094@nixpkgs.nixlore.dev>
 References: <356094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356094/commits/dc88163abcceee4c1243781fc3f7a96b849cdf7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356094#issuecomment-2478186887
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/influxdb3-python/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/influxdb3-python/default.nix b/pkgs/development/python-modules/influxdb3-python/default.nix
-index 9abc6fb3473a..da12de464ff8 100644
---- a/pkgs/development/python-modules/influxdb3-python/default.nix
-+++ b/pkgs/development/python-modules/influxdb3-python/default.nix
-@@ -27,6 +27,12 @@ buildPythonPackage rec {
-     hash = "sha256-4P+bQEldyBNh4qsIkoZLXnUOrQ5wVGbr55xbS0oQMMM=";
-   };
- 
-+  postPatch = ''
-+    # Upstream falls back to a default version if not in a GitHub Actions
-+    substituteInPlace setup.py \
-+      --replace-fail "version=get_version()," "version = '${version}',"
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356094`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.influxdb3-python
+- python311Packages.influxdb3-python.dist
+- python312Packages.influxdb3-python
+- python312Packages.influxdb3-python.dist

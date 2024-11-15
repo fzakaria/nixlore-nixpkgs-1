@@ -1,30 +1,15 @@
-From: "ricardogaspar2" <ricardogaspar2@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_glad_1.48.0_=E2=86=92_1.49.0?=
-Date: Fri, 15 Nov 2024 19:12:37 +0000
-Message-ID: <356255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/g810-led: add to modules-list.nix
+Date: Fri, 15 Nov 2024 19:17:42 +0000
+Message-ID: <356252.closed.1731698262@nixpkgs.nixlore.dev>
+In-Reply-To: <356252@nixpkgs.nixlore.dev>
+References: <356252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356255
-X-GitHub-Login: ricardogaspar2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356252
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package name: glab
-    Latest released version: 1.49.0
-        see: https://gitlab.com/gitlab-org/cli/-/releases
-
-    Current version on the unstable channel: 1.48.0
-        see: https://search.nixos.org/packages?channel=unstable&show=glab&from=0&size=50&sort=relevance&type=packages&query=glab
-    Current version on the stable/release channel: 1.40.0
-        see: https://search.nixos.org/packages?channel=24.05&show=glab&from=0&size=50&sort=relevance&type=packages&query=glab
-
-    Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-Notify maintainers
-@freezeboy
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/356255
+Closed without merging.

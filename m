@@ -1,34 +1,87 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] fizz: enable more tests
-Date: Fri, 15 Nov 2024 16:38:13 +0000
-Message-ID: <356219.patch.f88b7334eaed@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] fizz: split outputs
+Date: Fri, 15 Nov 2024 16:38:14 +0000
+Message-ID: <356219.patch.dbb5591b5b26@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/f88b7334eaedf837cb81f08bd40e9d80543f7b61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/dbb5591b5b267339ac46448b1096f0d457c237b6
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fizz/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/fi/fizz/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index 19d78dee6ead..a78218ad8d09 100644
+index a78218ad8d09..e5927116c456 100644
 --- a/pkgs/by-name/fi/fizz/package.nix
 +++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -77,11 +77,6 @@ stdenv.mkDerivation (finalAttrs: {
-   preCheck =
-     let
-       disabledTests = [
--        # these don't work with openssl 3.x probably due to
--        # https://github.com/openssl/openssl/issues/13283
--        "DefaultCertificateVerifierTest.TestVerifySuccess"
--        "DefaultCertificateVerifierTest.TestVerifyWithIntermediates"
--
-         # timing-related & flaky
-         "SlidingBloomReplayCacheTest.TestTimeBucketing"
-       ];
+@@ -6,6 +6,7 @@
+ 
+   cmake,
+   ninja,
++  removeReferencesTo,
+ 
+   openssl,
+   glog,
+@@ -27,6 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "fizz";
+   version = "2024.11.18.00";
+ 
++  outputs = [
++    "bin"
++    "out"
++    "dev"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "facebookincubator";
+     repo = "fizz";
+@@ -37,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     ninja
++    removeReferencesTo
+   ];
+ 
+   buildInputs =
+@@ -67,7 +75,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++
+     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++
++    (lib.cmakeFeature "BIN_INSTALL_DIR" "${placeholder "bin"}/bin")
++    (lib.cmakeFeature "INCLUDE_INSTALL_DIR" "${placeholder "dev"}/include")
++    (lib.cmakeFeature "LIB_INSTALL_DIR" "${placeholder "out"}/lib")
++    (lib.cmakeFeature "CMAKE_INSTALL_DIR" "${placeholder "dev"}/lib/cmake/fizz")
++    # Fizz puts test headers into `${CMAKE_INSTALL_PREFIX}/include`
++    # for other projects to consume.
++    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" (placeholder "dev"))
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -85,6 +102,18 @@ stdenv.mkDerivation (finalAttrs: {
+       export GTEST_FILTER="-${lib.concatStringsSep ":" disabledTests}"
+     '';
+ 
++  postFixup = ''
++    # Sanitize header paths to avoid runtime dependencies leaking in
++    # through `__FILE__`.
++    (
++      shopt -s globstar
++      for header in "$dev/include"/**/*.h; do
++        sed -i "1i#line 1 \"$header\"" "$header"
++        remove-references-to -t "$dev" "$header"
++      done
++    )
++  '';
++
+   meta = {
+     description = "C++14 implementation of the TLS-1.3 standard";
+     homepage = "https://github.com/facebookincubator/fizz";

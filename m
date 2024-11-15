@@ -1,296 +1,282 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.7.3 -> 0.7.4
-Date: Fri, 15 Nov 2024 21:13:14 +0000
-Message-ID: <356240.c2479934532@nixpkgs.nixlore.dev>
-In-Reply-To: <356240@nixpkgs.nixlore.dev>
-References: <356240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] postgresqlPackages: enable update scripts and update many packages
+Date: Fri, 15 Nov 2024 21:13:42 +0000
+Message-ID: <356283.c2479935181@nixpkgs.nixlore.dev>
+In-Reply-To: <356283@nixpkgs.nixlore.dev>
+References: <356283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356240#issuecomment-2479934532
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356283#issuecomment-2479935181
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  14 packages marked as broken and skipped:
 
-Command: `nixpkgs-review pr 356240`
+- khoj
+- khoj.dist
+- postgresql13JitPackages.citus
+- postgresql13Packages.citus
+- postgresql14JitPackages.cstore_fdw
+- postgresql14Packages.cstore_fdw
+- postgresql15JitPackages.cstore_fdw
+- postgresql15Packages.cstore_fdw
+- postgresql16JitPackages.cstore_fdw
+- postgresql16Packages.cstore_fdw
+- postgresql17JitPackages.citus
+- postgresql17JitPackages.cstore_fdw
+- postgresql17Packages.citus
+- postgresql17Packages.cstore_fdw
 
----
-### `x86_64-linux`
+  30 packages failed to build:
 
-  :white_check_mark: 64 packages built:
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresql15JitPackages.postgis
+- postgresql15JitPackages.postgis.doc
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- postgresql17JitPackages.postgis
+- postgresql17JitPackages.postgis.doc
+- postgresql17Packages.postgis
+- postgresql17Packages.postgis.doc
+- private-gpt
+- private-gpt.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
 
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- open-webui
-- open-webui.dist
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.ifcopenshell
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.pytest-ruff
-- python311Packages.pytest-ruff.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.ruff
-- python311Packages.ruff.bin
-- python311Packages.ruff.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.ifcopenshell
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- ruff (python312Packages.ruff)
-- ruff.bin (python312Packages.ruff.bin)
-- ruff.dist (python312Packages.ruff.dist)
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff-lsp
-- ruff-lsp.dist
-- skytemple
-- skytemple.dist
-- vunnel
-- vunnel.dist
+  214 packages built:
 
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 62 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.ifcopenshell
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.pytest-ruff
-- python311Packages.pytest-ruff.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.ruff
-- python311Packages.ruff.bin
-- python311Packages.ruff.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.skytemple-ssb-debugger
-- python311Packages.skytemple-ssb-debugger.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.ifcopenshell
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- ruff (python312Packages.ruff)
-- ruff.bin (python312Packages.ruff.bin)
-- ruff.dist (python312Packages.ruff.dist)
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python312Packages.skytemple-ssb-debugger
-- python312Packages.skytemple-ssb-debugger.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff-lsp
-- ruff-lsp.dist
-- skytemple
-- skytemple.dist
-- vunnel
-- vunnel.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 18 packages marked as broken and skipped:
-
-- nbqa
-- nbqa.dist
-- open-webui
-- open-webui.dist
-- python311Packages.ifcopenshell
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.ifcopenshell
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-
-  :white_check_mark: 40 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.pytest-ruff
-- python311Packages.pytest-ruff.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.ruff
-- python311Packages.ruff.bin
-- python311Packages.ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- ruff (python312Packages.ruff)
-- ruff.bin (python312Packages.ruff.bin)
-- ruff.dist (python312Packages.ruff.dist)
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff-lsp
-- ruff-lsp.dist
-- vunnel
-- vunnel.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 18 packages marked as broken and skipped:
-
-- nbqa
-- nbqa.dist
-- open-webui
-- open-webui.dist
-- python311Packages.ifcopenshell
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.skytemple-dtef
-- python311Packages.skytemple-dtef.dist
-- python311Packages.skytemple-files
-- python311Packages.skytemple-files.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.ifcopenshell
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-
-  :white_check_mark: 40 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- openapi-python-client
-- openapi-python-client.dist
-- python311Packages.explorerscript
-- python311Packages.explorerscript.dist
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.pytest-ruff
-- python311Packages.pytest-ruff.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.ruff
-- python311Packages.ruff.bin
-- python311Packages.ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- ruff (python312Packages.ruff)
-- ruff.bin (python312Packages.ruff.bin)
-- ruff.dist (python312Packages.ruff.dist)
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff-lsp
-- ruff-lsp.dist
-- vunnel
-- vunnel.dist
+- postgresql13JitPackages.age
+- postgresql13JitPackages.apache_datasketches
+- postgresql13JitPackages.cstore_fdw
+- postgresql13JitPackages.h3-pg
+- postgresql13JitPackages.jsonb_deep_sum
+- postgresql13JitPackages.lantern
+- postgresql13JitPackages.periods
+- postgresql13JitPackages.pg_bigm
+- postgresql13JitPackages.pg_hint_plan
+- postgresql13JitPackages.pg_net
+- postgresql13JitPackages.pg_repack
+- postgresql13JitPackages.pg_similarity
+- postgresql13JitPackages.pg_uuidv7
+- postgresql13JitPackages.pgaudit
+- postgresql13JitPackages.pgmq
+- postgresql13JitPackages.pgroonga
+- postgresql13JitPackages.pgrouting
+- postgresql13JitPackages.pgsql-http
+- postgresql13JitPackages.pgvector
+- postgresql13JitPackages.plpgsql_check
+- postgresql13JitPackages.repmgr
+- postgresql13Packages.age
+- postgresql13Packages.apache_datasketches
+- postgresql13Packages.cstore_fdw
+- postgresql13Packages.h3-pg
+- postgresql13Packages.jsonb_deep_sum
+- postgresql13Packages.lantern
+- postgresql13Packages.periods
+- postgresql13Packages.pg_bigm
+- postgresql13Packages.pg_hint_plan
+- postgresql13Packages.pg_net
+- postgresql13Packages.pg_repack
+- postgresql13Packages.pg_similarity
+- postgresql13Packages.pg_uuidv7
+- postgresql13Packages.pgaudit
+- postgresql13Packages.pgmq
+- postgresql13Packages.pgroonga
+- postgresql13Packages.pgrouting
+- postgresql13Packages.pgsql-http
+- postgresql13Packages.pgvector
+- postgresql13Packages.plpgsql_check
+- postgresql13Packages.repmgr
+- postgresql14JitPackages.age
+- postgresql14JitPackages.apache_datasketches
+- postgresql14JitPackages.citus
+- postgresql14JitPackages.h3-pg
+- postgresql14JitPackages.jsonb_deep_sum
+- postgresql14JitPackages.lantern
+- postgresql14JitPackages.periods
+- postgresql14JitPackages.pg_bigm
+- postgresql14JitPackages.pg_hint_plan
+- postgresql14JitPackages.pg_net
+- postgresql14JitPackages.pg_repack
+- postgresql14JitPackages.pg_similarity
+- postgresql14JitPackages.pg_uuidv7
+- postgresql14JitPackages.pgaudit
+- postgresql14JitPackages.pgmq
+- postgresql14JitPackages.pgroonga
+- postgresql14JitPackages.pgrouting
+- postgresql14JitPackages.pgsql-http
+- postgresql14JitPackages.pgvector
+- postgresql14JitPackages.plpgsql_check
+- postgresql14JitPackages.repmgr
+- postgresql14Packages.age
+- postgresql14Packages.apache_datasketches
+- postgresql14Packages.citus
+- postgresql14Packages.h3-pg
+- postgresql14Packages.jsonb_deep_sum
+- postgresql14Packages.lantern
+- postgresql14Packages.periods
+- postgresql14Packages.pg_bigm
+- postgresql14Packages.pg_hint_plan
+- postgresql14Packages.pg_net
+- postgresql14Packages.pg_repack
+- postgresql14Packages.pg_similarity
+- postgresql14Packages.pg_uuidv7
+- postgresql14Packages.pgaudit
+- postgresql14Packages.pgmq
+- postgresql14Packages.pgroonga
+- postgresql14Packages.pgrouting
+- postgresql14Packages.pgsql-http
+- postgresql14Packages.pgvector
+- postgresql14Packages.plpgsql_check
+- postgresql14Packages.repmgr
+- postgresql15JitPackages.age
+- postgresql15JitPackages.apache_datasketches
+- postgresql15JitPackages.citus
+- postgresql15JitPackages.h3-pg
+- postgresql15JitPackages.jsonb_deep_sum
+- postgresql15JitPackages.lantern
+- postgresql15JitPackages.periods
+- postgresql15JitPackages.pg_bigm
+- postgresql15JitPackages.pg_hint_plan
+- postgresql15JitPackages.pg_net
+- postgresql15JitPackages.pg_repack
+- postgresql15JitPackages.pg_similarity
+- postgresql15JitPackages.pg_uuidv7
+- postgresql15JitPackages.pgaudit
+- postgresql15JitPackages.pgmq
+- postgresql15JitPackages.pgroonga
+- postgresql15JitPackages.pgrouting
+- postgresql15JitPackages.pgsql-http
+- postgresql15JitPackages.pgvector
+- postgresql15JitPackages.plpgsql_check
+- postgresql15JitPackages.repmgr
+- postgresql15Packages.age
+- postgresql15Packages.apache_datasketches
+- postgresql15Packages.citus
+- postgresql15Packages.h3-pg
+- postgresql15Packages.jsonb_deep_sum
+- postgresql15Packages.lantern
+- postgresql15Packages.periods
+- postgresql15Packages.pg_bigm
+- postgresql15Packages.pg_hint_plan
+- postgresql15Packages.pg_net
+- postgresql15Packages.pg_repack
+- postgresql15Packages.pg_similarity
+- postgresql15Packages.pg_uuidv7
+- postgresql15Packages.pgaudit
+- postgresql15Packages.pgmq
+- postgresql15Packages.pgroonga
+- postgresql15Packages.pgrouting
+- postgresql15Packages.pgsql-http
+- postgresql15Packages.pgvector
+- postgresql15Packages.plpgsql_check
+- postgresql15Packages.repmgr
+- postgresql16JitPackages.age
+- postgresql16JitPackages.apache_datasketches
+- postgresql16JitPackages.citus
+- postgresql16JitPackages.h3-pg
+- postgresql16JitPackages.jsonb_deep_sum
+- postgresql16JitPackages.lantern
+- postgresql16JitPackages.periods
+- postgresql16JitPackages.pg_bigm
+- postgresql16JitPackages.pg_hint_plan
+- postgresql16JitPackages.pg_net
+- postgresql16JitPackages.pg_repack
+- postgresql16JitPackages.pg_similarity
+- postgresql16JitPackages.pg_uuidv7
+- postgresql16JitPackages.pgaudit
+- postgresql16JitPackages.pgmq
+- postgresql16JitPackages.pgroonga
+- postgresql16JitPackages.pgrouting
+- postgresql16JitPackages.pgsql-http
+- postgresql16JitPackages.pgvector
+- postgresql16JitPackages.plpgsql_check
+- postgresql16JitPackages.repmgr
+- postgresql16Packages.age
+- postgresql16Packages.apache_datasketches
+- postgresql16Packages.citus
+- postgresql16Packages.h3-pg
+- postgresql16Packages.jsonb_deep_sum
+- postgresql16Packages.lantern
+- postgresql16Packages.periods
+- postgresql16Packages.pg_bigm
+- postgresql16Packages.pg_hint_plan
+- postgresql16Packages.pg_net
+- postgresql16Packages.pg_repack
+- postgresql16Packages.pg_similarity
+- postgresql16Packages.pg_uuidv7
+- postgresql16Packages.pgaudit
+- postgresql16Packages.pgmq
+- postgresql16Packages.pgroonga
+- postgresql16Packages.pgrouting
+- postgresql16Packages.pgsql-http
+- postgresql16Packages.pgvector
+- postgresql16Packages.plpgsql_check
+- postgresql16Packages.repmgr
+- postgresql17JitPackages.apache_datasketches
+- postgresql17JitPackages.h3-pg
+- postgresql17JitPackages.jsonb_deep_sum
+- postgresql17JitPackages.lantern
+- postgresql17JitPackages.periods
+- postgresql17JitPackages.pg_bigm
+- postgresql17JitPackages.pg_hint_plan
+- postgresql17JitPackages.pg_net
+- postgresql17JitPackages.pg_repack
+- postgresql17JitPackages.pg_similarity
+- postgresql17JitPackages.pg_uuidv7
+- postgresql17JitPackages.pgaudit
+- postgresql17JitPackages.pgmq
+- postgresql17JitPackages.pgroonga
+- postgresql17JitPackages.pgrouting
+- postgresql17JitPackages.pgsql-http
+- postgresql17JitPackages.pgvector
+- postgresql17JitPackages.plpgsql_check
+- postgresql17JitPackages.repmgr
+- postgresql17Packages.apache_datasketches
+- postgresql17Packages.h3-pg
+- postgresql17Packages.jsonb_deep_sum
+- postgresql17Packages.lantern
+- postgresql17Packages.periods
+- postgresql17Packages.pg_bigm
+- postgresql17Packages.pg_hint_plan
+- postgresql17Packages.pg_net
+- postgresql17Packages.pg_repack
+- postgresql17Packages.pg_similarity
+- postgresql17Packages.pg_uuidv7
+- postgresql17Packages.pgaudit
+- postgresql17Packages.pgmq
+- postgresql17Packages.pgroonga
+- postgresql17Packages.pgrouting
+- postgresql17Packages.pgsql-http
+- postgresql17Packages.pgvector
+- postgresql17Packages.plpgsql_check
+- postgresql17Packages.repmgr
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.pgvector
+- python311Packages.pgvector.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.pgvector
+- python312Packages.pgvector.dist

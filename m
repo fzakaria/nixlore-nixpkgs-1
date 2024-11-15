@@ -1,41 +1,33 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ciscoPacketTracer8: remove `with lib;`, order `meta` attrs
-Date: Fri, 15 Nov 2024 21:59:36 +0000
-Message-ID: <356289.patch.b5047459f9cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ciscoPacketTracer8: add maintainer gepbird
+Date: Fri, 15 Nov 2024 21:59:37 +0000
+Message-ID: <356289.patch.aeb72d953458@nixpkgs.nixlore.dev>
 In-Reply-To: <356289@nixpkgs.nixlore.dev>
 References: <356289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289/commits/b5047459f9ccb75c513e2b06014711333f501dd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289/commits/aeb72d953458ca682d8dacf93545bcad4343d0ec
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-index 01ae0ae1f7f1..f6b81b6e69f6 100644
+index f6b81b6e69f6..fef17198f253 100644
 --- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
 +++ b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-@@ -106,13 +106,13 @@ stdenvNoCC.mkDerivation (args: {
-     inherit hashes;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Network simulation tool from Cisco";
+@@ -111,7 +111,9 @@ stdenvNoCC.mkDerivation (args: {
      homepage = "https://www.netacad.com/courses/packet-tracer";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ ];
--    platforms = [ "x86_64-linux" ];
-+    license = lib.licenses.unfree;
+     license = lib.licenses.unfree;
      mainProgram = "packettracer8";
-+    maintainers = with lib.maintainers; [ ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ ];
++    maintainers = with lib.maintainers; [
++      gepbird
++    ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
- })

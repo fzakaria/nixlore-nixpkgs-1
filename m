@@ -1,34 +1,34 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird: 128.4.2 -> 128.4.3
-Date: Fri, 15 Nov 2024 07:35:58 +0000
-Message-ID: <356089.patch.b2e2858135d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thunderbird-latest: 132.0 -> 132.0.1
+Date: Fri, 15 Nov 2024 07:35:59 +0000
+Message-ID: <356089.patch.b8fe9967b53e@nixpkgs.nixlore.dev>
 In-Reply-To: <356089@nixpkgs.nixlore.dev>
 References: <356089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356089/commits/b2e2858135d8c95b04e485a9c8e0cd897b926bd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356089/commits/b8fe9967b53e377f95b7f07c12107d66c3e8cd53
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/128.4.3esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/132.0.1/releasenotes/
 ---
  .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 6a4ef2badb1d..b6bbdfe7c021 100644
+index b6bbdfe7c021..25f78dbd3dcb 100644
 --- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
 +++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -69,8 +69,8 @@ in rec {
-   thunderbird-esr = thunderbird-128;
+@@ -57,8 +57,8 @@ in rec {
+   thunderbird = thunderbird-esr;
  
-   thunderbird-128 = common {
--    version = "128.4.2esr";
--    sha512 = "4e37b77eb4652bc36585656bd3fe5416053f6a1a96ed1ca64c17d8d73031c746cb3832fd275d25f1283d20e18aa3e7b1df6d67864ced21b5f73042a42767cb45";
-+    version = "128.4.3esr";
-+    sha512 = "18691722f6376f3dc0658c01164fcdbf6008fc31eff8c1bd403d34f188db0e7850883315a96fc07289d207c9977d732628d3945736aa191fefd0a01735e3037d";
+   thunderbird-latest = common {
+-    version = "132.0";
+-    sha512 = "71206606d691e3b257b4b163e56604eaff221a43f88015fcbdbbbb3bbd708a7459f61b0470f7534ce9adafd41561e11b3487484fbfe3e95a06674785cae97029";
++    version = "132.0.1";
++    sha512 = "ff2ff1344c3ab6594fba2e03d3f0548221934b94972819cfb6de9cea0bf9bac4ec67d14e7c6b9ae854ecdbc472b814a5f6f7204a9ce71ddac6167ff536a6276a";
  
      updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-128";
+       attrPath = "thunderbirdPackages.thunderbird-latest";

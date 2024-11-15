@@ -1,54 +1,73 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cc-wrapper, llvmPackages.clang*: Introduce nixSupport.cc-cflags-link, use it to silence warnings
-Date: Fri, 15 Nov 2024 14:51:54 +0000
-Message-ID: <356189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: Add nixSupport.cc-cflags-link
+Date: Fri, 15 Nov 2024 14:51:55 +0000
+Message-ID: <356189.patch.16835bf1bfe3@nixpkgs.nixlore.dev>
+In-Reply-To: <356189@nixpkgs.nixlore.dev>
+References: <356189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356189/commits/16835bf1bfe3c3577ea5e62a1493eba6b7ce39fc
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce nixSupport.cc-cflags-link which is used for linker driver flags.
+Prior to this patch, I could not find a way to do `stdenv.cc.override {
+nixSupport.* = ...; }` that would enable passing flags to the linker
+driver.
 
-`nixSupport.cc-cflags` continue to go to both compile and link, but link-only flags ideally want to go into cc-cflags-link.
+There is `nixSupport.cc-ldflags`, but those flags go directly to the
+linker via NIX_LDFLAGS which uses `-Wl,$flag`, and some flags need to be
+sent to the driver via NIX_CFLAGS_LINK.
 
-Use this new wrapper flag for specifying additional linker flags in the clang build.
+There are some flags which want to only be passed to the linker,
+otherwise they emit compiler driver warnings about unused arguments,
+which can be noisy.
 
-- **cc-wrapper: Add nixSupport.cc-cflags-link**
-- **llvmPackages: Use cc-cflags-link for link flags to avoid warnings**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Peter Waller <p@pwaller.net>
 ---
+ pkgs/build-support/cc-wrapper/add-flags.sh     | 4 ++++
+ pkgs/build-support/cc-wrapper/add-hardening.sh | 2 +-
+ pkgs/build-support/cc-wrapper/cc-wrapper.sh    | 1 +
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356189
-base-commit: 597a7ad587d6ae027bace32a6645acf2719725d2
+diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
+index 2c3dc8884023..d6605ebb0be7 100644
+--- a/pkgs/build-support/cc-wrapper/add-flags.sh
++++ b/pkgs/build-support/cc-wrapper/add-flags.sh
+@@ -50,6 +50,10 @@ if [ -e @out@/nix-support/cc-cflags ]; then
+     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/cc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+ fi
+ 
++if [ -e @out@/nix-support/cc-cflags-link ]; then
++    NIX_CFLAGS_LINK_@suffixSalt@="$(< @out@/nix-support/cc-cflags-link) $NIX_CFLAGS_LINK_@suffixSalt@"
++fi
++
+ if [[ "$cInclude" = 1 ]] && [ -e @out@/nix-support/libc-cflags ]; then
+     NIX_CFLAGS_COMPILE_@suffixSalt@="$(< @out@/nix-support/libc-cflags) $NIX_CFLAGS_COMPILE_@suffixSalt@"
+ fi
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index 4440d99ccaba..ab9da350e35e 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -97,7 +97,7 @@ for flag in "${!hardeningEnableMap[@]}"; do
+       hardeningCFlagsBefore=('-fPIE' "${hardeningCFlagsBefore[@]}")
+       if [[ ! (" ${params[*]} " =~ " -shared " || " ${params[*]} " =~ " -static ") ]]; then
+         if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling LDFlags -pie >&2; fi
+-        hardeningCFlagsBefore=('-pie' "${hardeningCFlagsBefore[@]}")
++        hardeningCFlagsLinkBefore=('-pie' "${hardeningCFlagsLinkBefore[@]}")
+       fi
+       ;;
+     pic)
+diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+index da1a709684da..9c8dde9e7ee8 100644
+--- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
++++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+@@ -183,6 +183,7 @@ extraBefore=(${hardeningCFlagsBefore[@]+"${hardeningCFlagsBefore[@]}"} $NIX_CFLA
+ if [ "$dontLink" != 1 ]; then
+     linkType=$(checkLinkType $NIX_LDFLAGS_BEFORE_@suffixSalt@ "${params[@]}" ${NIX_CFLAGS_LINK_@suffixSalt@:-} $NIX_LDFLAGS_@suffixSalt@)
+ 
++    extraBefore+=(${hardeningCFlagsLinkBefore[@]+"${hardeningCFlagsLinkBefore[@]}"})
+     # Add the flags that should only be passed to the compiler when
+     # linking.
+     extraAfter+=($(filterRpathFlags "$linkType" $NIX_CFLAGS_LINK_@suffixSalt@))

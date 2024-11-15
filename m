@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python312Packages.google-nest-sdm: 6.1.4 -> 6.1.5
-Date: Fri, 15 Nov 2024 20:17:27 +0000
-Message-ID: <356272.patch.5df1fa7cf13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python312Packages.python-linkplay: 0.0.17 -> 0.0.20
+Date: Fri, 15 Nov 2024 20:17:28 +0000
+Message-ID: <356272.patch.aea2b6e78b90@nixpkgs.nixlore.dev>
 In-Reply-To: <356272@nixpkgs.nixlore.dev>
 References: <356272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272/commits/5df1fa7cf13b7dca4365ba4dfda8e99f4650f2eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272/commits/aea2b6e78b90aa211a81334f33b93c3546ce4981
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/python-google-nest-sdm/releases/tag/6.1.5
+https://github.com/Velleman/python-linkplay/releases/tag/v0.0.20
 ---
- pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
+ pkgs/development/python-modules/python-linkplay/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index 6bdda8efbc1d..c03a2d944d56 100644
---- a/pkgs/development/python-modules/google-nest-sdm/default.nix
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
+index 37ccb0932569..28dea568850e 100644
+--- a/pkgs/development/python-modules/python-linkplay/default.nix
++++ b/pkgs/development/python-modules/python-linkplay/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "google-nest-sdm";
--  version = "6.1.4";
-+  version = "6.1.5";
+   pname = "python-linkplay";
+-  version = "0.0.17";
++  version = "0.0.20";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
-     rev = "refs/tags/${version}";
--    hash = "sha256-F/vpyg3EYgKCsq/0yL3uP+1azu8bbHOMsf85Yabl0KQ=";
-+    hash = "sha256-fIypWohefKS4X/obiPHNF4QPuGBzitcvf7fXBpUZotY=";
+   src = fetchFromGitHub {
+     owner = "Velleman";
+     repo = "python-linkplay";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-TJ5QWt5bCDy9L4EShf1rW1TDIrF0LfeThEv9PiCPEp8=";
++    hash = "sha256-UIWubFLHtf43co/aYXh3rxkjLJ77E+Sgkx25UFC5vcg=";
    };
  
    build-system = [ setuptools ];

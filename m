@@ -1,40 +1,61 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] fizz: remove `with lib;`
-Date: Fri, 15 Nov 2024 16:38:02 +0000
-Message-ID: <356219.patch.be3861494e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] fizz: reorder attributes
+Date: Fri, 15 Nov 2024 16:38:03 +0000
+Message-ID: <356219.patch.d68470e96bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/be3861494e77b389b2ee98beda99b533f7195f67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/d68470e96bd21abbd8f28c3cba770c19f643ecb5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fizz/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fi/fizz/package.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index 542e09a0e878..2ff4f7ed2de5 100644
+index 2ff4f7ed2de5..05705dfeb234 100644
 --- a/pkgs/by-name/fi/fizz/package.nix
 +++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -78,13 +78,13 @@ stdenv.mkDerivation (finalAttrs: {
-       export GTEST_FILTER="-${lib.concatStringsSep ":" disabledTests}"
-     '';
+@@ -31,15 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
  
--  meta = with lib; {
-+  meta = {
-     description = "C++14 implementation of the TLS-1.3 standard";
-     homepage = "https://github.com/facebookincubator/fizz";
-     changelog = "https://github.com/facebookincubator/fizz/releases/tag/v${finalAttrs.version}";
--    license = licenses.bsd3;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-       pierreis
-       kylesferrazza
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeDir = "../fizz";
+-
+-  cmakeFlags = [
+-    "-Wno-dev"
+-    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+-  ];
+-
+-  NIX_LDFLAGS = "-lz";
+-
+   buildInputs =
+     [
+       double-conversion
+@@ -58,10 +49,21 @@ stdenv.mkDerivation (finalAttrs: {
+       (darwinMinVersionHook "11.0")
      ];
+ 
+-  doCheck = true;
+   checkInputs = [
+     gtest
+   ];
++
++  cmakeDir = "../fizz";
++
++  cmakeFlags = [
++    "-Wno-dev"
++    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++  ];
++
++  NIX_LDFLAGS = "-lz";
++
++  doCheck = true;
++
+   preCheck =
+     let
+       disabledTests = [

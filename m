@@ -1,17 +1,27 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Thunderbird Beta
-Date: Fri, 15 Nov 2024 12:29:20 +0000
-Message-ID: <346604.c2478709231@nixpkgs.nixlore.dev>
-In-Reply-To: <346604@nixpkgs.nixlore.dev>
-References: <346604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: init at 1.22.2
+Date: Fri, 15 Nov 2024 16:11:10 +0000
+Message-ID: <346845.rc1844117211@nixpkgs.nixlore.dev>
+In-Reply-To: <346845.rc1838429780@nixpkgs.nixlore.dev>
+References: <346845@nixpkgs.nixlore.dev> <346845.rc1838429780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346604#issuecomment-2478709231
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346845#discussion_r1844117211
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd hope that we got this well covered by the new `thunderbird-latest` which follows roughly the schedule of Firefox again.
+> diff --git a/pkgs/by-name/co/coroot-node-agent/package.nix b/pkgs/by-name/co/coroot-node-agent/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ ];
+> +  buildInputs = [ systemdLibs ];
+> +
+> +  CGO_CFLAGS = "-I ${systemdLibs}/include";
+> +
+> +  meta = {
+> +    description = "Prometheus exporter based on eBPF";
 
-I would say yes. Definitely nice to see that new package for a more up-to-date experience of thunderbird.
+My understanding, based on https://github.com/NixOS/nixpkgs/tree/master/pkgs#category-hierarchy is that (almost) everything lives under `by-name` these days. Another reason for doing this is that while functionality-wise the developers decided to describe this as a prometheus exporter, it's mainly tied to the `coroot` package instead of prometheus.

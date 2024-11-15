@@ -1,40 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metadata: Update ffmpeg-next dependency
-Date: Fri, 15 Nov 2024 21:10:58 +0000
-Message-ID: <354121.c2479930527@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 21:11:22 +0000
+Message-ID: <354121.r2439670422@nixpkgs.nixlore.dev>
 In-Reply-To: <354121@nixpkgs.nixlore.dev>
 References: <354121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354121#issuecomment-2479930527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354121#pullrequestreview-2439670422
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354121`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- metadata
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- metadata
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- metadata
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

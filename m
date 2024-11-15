@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-settings-daemon: use make install
-Date: Fri, 15 Nov 2024 09:17:24 +0000
-Message-ID: <354025.merged.1731662244@nixpkgs.nixlore.dev>
-In-Reply-To: <354025@nixpkgs.nixlore.dev>
-References: <354025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: init
+Date: Fri, 15 Nov 2024 11:03:37 +0000
+Message-ID: <354029.c2478569842@nixpkgs.nixlore.dev>
+In-Reply-To: <354029@nixpkgs.nixlore.dev>
+References: <354029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354025
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354029#issuecomment-2478569842
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3da03b2881cc396332738702a3b0d35a504518.
+CC @Sigmanificient since you made some good reviews about my Python code.

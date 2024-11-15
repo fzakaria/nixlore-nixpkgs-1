@@ -1,39 +1,15 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima: fix build on Linux
-Date: Fri, 15 Nov 2024 01:05:42 +0000
-Message-ID: <356050.patch.179d274b6e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <356050@nixpkgs.nixlore.dev>
-References: <356050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.20.3 -> 1.21.1
+Date: Fri, 15 Nov 2024 01:08:20 +0000
+Message-ID: <356046.c2477746168@nixpkgs.nixlore.dev>
+In-Reply-To: <356046@nixpkgs.nixlore.dev>
+References: <356046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356050/commits/179d274b6e8a73575871bbe5f13f6dd08013e564
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356046#issuecomment-2477746168
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lima/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index 7cdde587183f..0f9ffb1dbc54 100644
---- a/pkgs/applications/virtualization/lima/default.nix
-+++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -39,10 +39,15 @@ buildGoModule rec {
- 
-   buildPhase = ''
-     runHook preBuild
--    make "VERSION=v${version}" binaries
-+    make "VERSION=v${version}" "CC=${stdenv.cc.targetPrefix}cc" binaries
-     runHook postBuild
-   '';
- 
-+  preCheck = ''
-+    # Workaround for: could not create "/homeless-shelter/.lima/_config" directory: mkdir /homeless-shelter: permission denied
-+    export LIMA_HOME="$(mktemp -d)"
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out
+@NixOS/nixpkgs-merge-bot merge

@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
-Date: Fri, 15 Nov 2024 18:57:11 +0000
-Message-ID: <356023.rc1844327304@nixpkgs.nixlore.dev>
-In-Reply-To: <356023.rc1843244741@nixpkgs.nixlore.dev>
-References: <356023@nixpkgs.nixlore.dev> <356023.rc1843244741@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages_latest.nodejs
+Date: Fri, 15 Nov 2024 18:57:40 +0000
+Message-ID: <355919.c2479725427@nixpkgs.nixlore.dev>
+In-Reply-To: <355919@nixpkgs.nixlore.dev>
+References: <355919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844327304
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2479725427
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -0,0 +1,53 @@
-> +name: Eval
-> +
-> +on: pull_request_target
-
-We can disable approval check in the github settings for our repository if this is the only reason for using. The reason to not use it is the mentioned security issues and that we cannot test changes to the CI scripts this way.
+The hash you should be using is `sha256-5FZfozYWRa1ZI/f+e+xpdn974Jg2DbiHbua13XUQP5E=` for <https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815.patch?full_index=1>

@@ -1,16 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: disable some hanging Darwin Hydra builds
-Date: Fri, 15 Nov 2024 16:25:23 +0000
-Message-ID: <355159.c2479360021@nixpkgs.nixlore.dev>
-In-Reply-To: <355159@nixpkgs.nixlore.dev>
-References: <355159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: 0.2.4 -> 0.2.5
+Date: Fri, 15 Nov 2024 16:28:34 +0000
+Message-ID: <355534.c2479372674@nixpkgs.nixlore.dev>
+In-Reply-To: <355534@nixpkgs.nixlore.dev>
+References: <355534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355159#issuecomment-2479360021
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355534#issuecomment-2479372674
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356213
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355534`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- airlift
+- airlift.dist
+- kind
+- nuv
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- airlift
+- airlift.dist
+- kind
+- nuv
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- airlift
+- airlift.dist
+- kind
+- nuv

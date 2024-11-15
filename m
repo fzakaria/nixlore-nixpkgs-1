@@ -1,27 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stardrop: init at 1.2.1
-Date: Fri, 15 Nov 2024 22:01:42 +0000
-Message-ID: <350713.rc1844574081@nixpkgs.nixlore.dev>
-In-Reply-To: <350713.rc1829801089@nixpkgs.nixlore.dev>
-References: <350713@nixpkgs.nixlore.dev> <350713.rc1829801089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-player: init at unstable-2024-03-13
+Date: Fri, 15 Nov 2024 23:34:35 +0000
+Message-ID: <350710.rc1844663362@nixpkgs.nixlore.dev>
+In-Reply-To: <350710.patch.b7789c5d421d@nixpkgs.nixlore.dev>
+References: <350710@nixpkgs.nixlore.dev> <350710.patch.b7789c5d421d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350713#discussion_r1844574081
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350710#discussion_r1844663362
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stardrop/package.nix b/pkgs/by-name/st/stardrop/package.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10090,6 +10090,12 @@
 > [...]
-> +    postInstall = builtins.concatStringsSep "\n" (
-> +      map (theme: "cp ${theme} $out/lib/stardrop/Themes/${builtins.baseNameOf theme}") extraThemes
-> +    );
-> +
-> +    postFixup = ''
-> +      for size in 16 24 32 48 64 128 256; do
-> +        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-> +          magick ${./stardrop.ico} -background none -resize "$size"x"$size" -flatten \
+>      name = "Joseph Lukasik";
+>    };
+> +  jh-devv = {
+> +    email = "jesper.halenius@jh-devv.com";
+> +    github = "sofiedotcafe";
+> +    githubId = 122896463;
+> +    name = "Sofie";
+> +  };
 
-I suppose the best size would be the size of the original ico file.
+Why are you adding yourself twice?

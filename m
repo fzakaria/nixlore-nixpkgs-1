@@ -1,39 +1,27 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikken: 0.8.0 -> 0.8.1
-Date: Fri, 15 Nov 2024 16:29:51 +0000
-Message-ID: <356212.c2479376849@nixpkgs.nixlore.dev>
-In-Reply-To: <356212@nixpkgs.nixlore.dev>
-References: <356212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-init: init at v1.3.0
+Date: Fri, 15 Nov 2024 16:30:07 +0000
+Message-ID: <356191.rc1844141434@nixpkgs.nixlore.dev>
+In-Reply-To: <356191.rc1844108378@nixpkgs.nixlore.dev>
+References: <356191@nixpkgs.nixlore.dev> <356191.rc1844108378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356212#issuecomment-2479376849
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191#discussion_r1844141434
+X-GitHub-Login: BastianAsmussen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/docker-init/package.nix b/pkgs/by-name/do/docker-init/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Creates Docker-related starter files for your project";
+> +    homepage = "https://docs.docker.com/reference/cli/docker/init";
+> +    downloadPage = "https://docs.docker.com/desktop/release-notes/#4320";
+> +    mainProgram = "docker-init";
+> +    license = licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355791`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jikken
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355791`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jikken
+No problem, thank you for looking at my PR! :)

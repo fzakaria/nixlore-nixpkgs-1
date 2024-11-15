@@ -1,27 +1,17 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gradle: 8.10.2 -> 8.12
-Date: Fri, 15 Nov 2024 09:17:14 +0000
-Message-ID: <356109.rc1843439194@nixpkgs.nixlore.dev>
-In-Reply-To: <356109.rc1843428270@nixpkgs.nixlore.dev>
-References: <356109@nixpkgs.nixlore.dev> <356109.rc1843428270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/soteria: init module
+Date: Fri, 15 Nov 2024 09:17:28 +0000
+Message-ID: <356110.r2438066589@nixpkgs.nixlore.dev>
+In-Reply-To: <356110@nixpkgs.nixlore.dev>
+References: <356110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356109#discussion_r1843439194
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356110#pullrequestreview-2438066589
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -230,7 +230,13 @@ rec {
-> [...]
->            attrPath = updateAttrPath;
-> -          extraArgs = [ "--url=https://github.com/gradle/gradle" ];
-> +          extraArgs = [
-> +            "--url=https://github.com/gradle/gradle"
-> +            # Gradle’s .0 releases are tagged as `vX.Y.0`, but the actual
-> +            # release version omits the `.0`, so we’ll wanto to only capture
-> +            # the version up but not including the the trailing `.0`.
-> +            "--version-regex=^v(\\d+\\.\\d+(?:\\.[1-9]\\d?)?)(\\.0)?$"
+Approved.
 
-Mic92/nix-update#297
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

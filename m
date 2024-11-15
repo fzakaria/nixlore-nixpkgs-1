@@ -1,19 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rustPlatform.fetchCargoVendor: init
-Date: Fri, 15 Nov 2024 04:45:29 +0000
-Message-ID: <349360.r2437645463@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 05:34:26 +0000
+Message-ID: <349360.c2477997506@nixpkgs.nixlore.dev>
 In-Reply-To: <349360@nixpkgs.nixlore.dev>
 References: <349360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#pullrequestreview-2437645463
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349360#issuecomment-2477997506
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM, will merge if no objections
 
-LGTM, will merge if no objections
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+One thing I still forgot to do was pass cargoDepsName and cargoPatches to the fetcher. Will do once I'm near a computer.

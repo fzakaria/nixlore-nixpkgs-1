@@ -1,34 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Fri, 15 Nov 2024 12:40:14 +0000
-Message-ID: <355647.rc1843703765@nixpkgs.nixlore.dev>
-In-Reply-To: <355647.patch.404329d2c6fb@nixpkgs.nixlore.dev>
-References: <355647@nixpkgs.nixlore.dev> <355647.patch.404329d2c6fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Fri, 15 Nov 2024 12:42:51 +0000
+Message-ID: <356023.rc1843706535@nixpkgs.nixlore.dev>
+In-Reply-To: <356023.patch.fbbe972898fc@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev> <356023.patch.fbbe972898fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#discussion_r1843703765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1843706535
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -0,0 +1,53 @@
 > [...]
-> +    owner = "marin-m";
-> +    repo = "vmlinux-to-elf";
-> +    rev = "da14e789596d493f305688e221e9e34ebf63cbb8";
-> +    sha256 = "sha256-GVoUIeJeLWCEFzrwiLX2h627ygQ7lX1qMp3hHT5O8O0=";
-> +  };
 > +
-> +  dependencies = with python3.pkgs; [
-> +    setuptools
+> +      - name: Enable swap
+> +        if: env.mergedSha
+> +        run: |
+> +          sudo fallocate -l 10G /swapfile
+> +          sudo chmod 600 /swapfile
+> +          sudo mkswap /swapfile
+> +          sudo swapon /swapfile
+
+Github Actions nowadays offers a 2nd 75G disk mounted as `/mnt`, and use a 4G `/mnt/swapfile` file as swap by default.
+
+We can make use of `/mnt`, and free up disk space of `/`.
 
 ```suggestion
-
-  build-system = with python3.pkgs; [
-    setuptools
-  ];
-
-  dependencies = with python3.pkgs; [
+          sudo fallocate -l 10G /mnt/swapfile2
+          sudo chmod 600 /mnt/swapfile2
+          sudo mkswap /mnt/swapfile2
+          sudo swapon /mnt/swapfile2
 ```

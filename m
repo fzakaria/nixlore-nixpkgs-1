@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 13.5.9 -> 14.0
-Date: Fri, 15 Nov 2024 21:37:33 +0000
-Message-ID: <356275.r2439736870@nixpkgs.nixlore.dev>
-In-Reply-To: <356275@nixpkgs.nixlore.dev>
-References: <356275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.securityreporter: set version manually
+Date: Fri, 15 Nov 2024 21:41:16 +0000
+Message-ID: <356096.merged.1731706876@nixpkgs.nixlore.dev>
+In-Reply-To: <356096@nixpkgs.nixlore.dev>
+References: <356096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356275#pullrequestreview-2439736870
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356096
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM built and binary works as expected
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Merged into master as e75e5e57481fa2ca02348fc500d097d0d482ba59.

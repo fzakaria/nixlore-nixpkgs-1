@@ -1,40 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python312Packages.aiostreammagic: 2.8.4 -> 2.8.5 (#355394)
-Date: Fri, 15 Nov 2024 20:17:25 +0000
-Message-ID: <356272.patch.c7d2c63edcb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python312Packages.go2rtc-client: 0.1.0 -> 0.1.1
+Date: Fri, 15 Nov 2024 20:17:26 +0000
+Message-ID: <356272.patch.ebcfdd33a881@nixpkgs.nixlore.dev>
 In-Reply-To: <356272@nixpkgs.nixlore.dev>
 References: <356272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272/commits/c7d2c63edcb0e2f10d0ab04c90fa2b3a97fbef25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272/commits/ebcfdd33a881af5e31e27bebee1ce8f40668db92
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant-libs/python-go2rtc-client/releases/tag/0.1.1
 ---
- pkgs/development/python-modules/aiostreammagic/default.nix | 4 ++--
+ pkgs/development/python-modules/go2rtc-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiostreammagic/default.nix b/pkgs/development/python-modules/aiostreammagic/default.nix
-index cc8f71f1a851..ce01f37d6c59 100644
---- a/pkgs/development/python-modules/aiostreammagic/default.nix
-+++ b/pkgs/development/python-modules/aiostreammagic/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/go2rtc-client/default.nix b/pkgs/development/python-modules/go2rtc-client/default.nix
+index 8d110afbbee3..bb332d1cc1b8 100644
+--- a/pkgs/development/python-modules/go2rtc-client/default.nix
++++ b/pkgs/development/python-modules/go2rtc-client/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "aiostreammagic";
--  version = "2.8.4";
-+  version = "2.8.5";
+   pname = "go2rtc-client";
+-  version = "0.1.0";
++  version = "0.1.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "noahhusby";
-     repo = "aiostreammagic";
+   disabled = pythonOlder "3.12";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "python-go2rtc-client";
      rev = "refs/tags/${version}";
--    hash = "sha256-TleCQjx1s8S1YTxh/d1T3oozQAwzPTCurzjLjDCebik=";
-+    hash = "sha256-1/9cpdKRr7O4Ji34OSkbBudSedTAt50oGZBc88XNI18=";
+-    hash = "sha256-oVPZtPRlm3CmTBfxXm66BOOZVQ39DsR+WmkoAdHp4eQ=";
++    hash = "sha256-EVdkSipRAvI4sKOBjLlKnHpi3soMWap/T0O9W4zveco=";
    };
  
-   pythonRelaxDeps = [ "websockets" ];
+   postPatch = ''

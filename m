@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clj-kondo: 2024.09.27 -> 2024.11.14
-Date: Fri, 15 Nov 2024 17:39:13 +0000
-Message-ID: <356059.c2479556986@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 17:39:21 +0000
+Message-ID: <356059.merged.1731692361@nixpkgs.nixlore.dev>
 In-Reply-To: <356059@nixpkgs.nixlore.dev>
 References: <356059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356059#issuecomment-2479556986
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356059
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 32fc989515292c3076e9b2586d9ef7ea0f49b7f8.

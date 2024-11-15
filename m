@@ -1,78 +1,47 @@
-From: "Rahul Rameshbabu" <sergeantsagara@protonmail.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] globalprotect-openconnect: Reformat expressions using RFC style
-Date: Fri, 15 Nov 2024 17:26:34 +0000
-Message-ID: <356229.patch.420c85b7b878@nixpkgs.nixlore.dev>
-In-Reply-To: <356229@nixpkgs.nixlore.dev>
-References: <356229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] incus: 6.6.0 -> 6.7.0
+Date: Fri, 15 Nov 2024 17:28:16 +0000
+Message-ID: <356230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356229/commits/420c85b7b878a41ed061ca6f9f91afa5c09f169c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356230
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original work did not use the new nixfmt style.
+https://github.com/lxc/incus/releases/tag/v6.7.0
 
-Signed-off-by: Rahul Rameshbabu <sergeantsagara@protonmail.com>
-(cherry picked from commit b6bac07973d4599fc86f8abc5c565a8bfc58edc7)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/networking/globalprotect-vpn.nix |  7 +++++-
- .../globalprotect-openconnect/default.nix     | 24 +++++++++++++++----
- 2 files changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/networking/globalprotect-vpn.nix b/nixos/modules/services/networking/globalprotect-vpn.nix
-index 87ce8a5e142f..626a9cd0130d 100644
---- a/nixos/modules/services/networking/globalprotect-vpn.nix
-+++ b/nixos/modules/services/networking/globalprotect-vpn.nix
-@@ -1,4 +1,9 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- let
-   cfg = config.services.globalprotect;
- 
-diff --git a/pkgs/tools/networking/globalprotect-openconnect/default.nix b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-index 5b00de2fda85..a80f06768022 100644
---- a/pkgs/tools/networking/globalprotect-openconnect/default.nix
-+++ b/pkgs/tools/networking/globalprotect-openconnect/default.nix
-@@ -1,5 +1,13 @@
--{ stdenv, lib, fetchurl
--, cmake, qtwebsockets, qtwebengine, qtkeychain, wrapQtAppsHook, openconnect
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  cmake,
-+  qtwebsockets,
-+  qtwebengine,
-+  qtkeychain,
-+  wrapQtAppsHook,
-+  openconnect,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -11,9 +19,17 @@ stdenv.mkDerivation rec {
-     hash = "sha256-vhvVKESLbqHx3XumxbIWOXIreDkW3yONDMXMHxhjsvk=";
-   };
- 
--  nativeBuildInputs = [ cmake wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    cmake
-+    wrapQtAppsHook
-+  ];
- 
--  buildInputs = [ openconnect qtwebsockets qtwebengine qtkeychain ];
-+  buildInputs = [
-+    openconnect
-+    qtwebsockets
-+    qtwebengine
-+    qtkeychain
-+  ];
- 
-   patchPhase = ''
-     substituteInPlace GPService/gpservice.h \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356230
+base-commit: cedd087b81c6cb587b3bb75cca3bd793f813f71e

@@ -1,13 +1,13 @@
-From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docker-init: init at v1.3.0
-Date: Fri, 15 Nov 2024 16:13:31 +0000
-Message-ID: <356191.rc1844120015@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 16:18:20 +0000
+Message-ID: <356191.rc1844126060@nixpkgs.nixlore.dev>
 In-Reply-To: <356191.rc1844103938@nixpkgs.nixlore.dev>
 References: <356191@nixpkgs.nixlore.dev> <356191.rc1844103938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191#discussion_r1844120015
-X-GitHub-Login: BastianAsmussen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191#discussion_r1844126060
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Then, would
-```nix
-meta = let
-  inherit (lib) licenses sourceTypes maintainers;
-in {
-  # ...
-};
+Either removes the potential for ambiguity (e.g. with fields like `version`), but I personally believe the latter, ie
+
 ```
-be a better fit, or should I reference them directly (e.g. `with lib.sourceTypes;`)?
+meta = {
+    ...
+    license = lib.licenses.unfree;
+    ...
+```
+
+is clearest

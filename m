@@ -1,47 +1,122 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
-Date: Fri, 15 Nov 2024 12:49:53 +0000
-Message-ID: <356168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyfa: 2.60.2 -> 2.61.0
+Date: Fri, 15 Nov 2024 12:49:54 +0000
+Message-ID: <356168.patch.e6eee7e53868@nixpkgs.nixlore.dev>
+In-Reply-To: <356168@nixpkgs.nixlore.dev>
+References: <356168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168/commits/e6eee7e5386888258cee66f0b48a586eecbd1dfc
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor to use source files + update to newest version
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/py/pyfa/package.nix | 86 +++++++++++++++++++++++++++++---
+ 1 file changed, 78 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356168
-base-commit: 526e1f65881f46ac90f8ec46221959fc88c3fa77
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index bf9785d49468..e7bb1c0cb11d 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -1,21 +1,91 @@
+ {
+   lib,
+-  appimageTools,
+-  fetchurl,
++  python3Packages,
++  fetchFromGitHub,
++
++  # dependecies
++  webkitgtk_4_1,
++  python312,
+ }:
+ let
+-  version = "2.60.2";
++  version = "2.61.0";
+ in
+-appimageTools.wrapType2 {
++python3Packages.buildPythonApplication rec {
+   inherit version;
+   pname = "pyfa";
++  pyproject = false;
+ 
+-  src = fetchurl {
+-    name = "pyfa-appimage-${version}";
+-    url = "https://github.com/pyfa-org/Pyfa/releases/download/v${version}/pyfa-v${version}-linux.AppImage";
+-    hash = "sha256-6doetQ6E1Occ/SqewfxRqPEX1MnUuFomm+8VmetIz4Y=";
++  src = fetchFromGitHub {
++    owner = "pyfa-org";
++    repo = "Pyfa";
++    rev = "v${version}";
++    hash = "sha256-VSuRQugUODc+LbhKbzsA09pnqPEIAt0pQS2An/p7r9A=";
+   };
+ 
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    wxpython
++    logbook
++    matplotlib
++    dateutil
++    requests
++    sqlalchemy_1_4
++    cryptography
++    markdown2
++    beautifulsoup4
++    pyaml
++    roman
++    numpy
++    python-jose
++    requests-cache
++
++    # non python dependency
++    webkitgtk_4_1
++  ];
++
++  preBuild = ''
++    cat > setup.py << EOF
++    from setuptools import setup
++
++    setup(
++      name='${pname}',
++      version='${version}',
++      scripts=[
++        '${pname}.py',
++      ],
++      package_dir=' ',
++      packages=setuptools.find_packages(),
++    )
++    EOF
++
++    touch __init__.py
++  '';
++
++  installPhase = ''
++    PYTHONDONTWRITEBYTECODE=1 ${python312}/bin/python3 db_update.py
++
++    install -dm755 $out/bin/pyfa
++    install -Dm755 pyfa.py $out/bin/pyfa
++
++    install -Dm644 config.py $out/bin/pyfa
++    install -Dm644 db_update.py $out/bin/pyfa
++    install -Dm644 eve.db $out/bin/pyfa
++    install -Dm644 README.md $out/bin/pyfa
++    install -Dm644 version.yml $out/bin/pyfa
++
++    cp -a eos $out/bin/pyfa
++    cp -a graphs $out/bin/pyfa
++    cp -a gui $out/bin/pyfa
++    cp -a imgs $out/bin/pyfa
++    cp -a service $out/bin/pyfa
++    cp -a utils $out/bin/pyfa
++  '';
++
++  doCheck = false;
++
+   meta = {
+     description = "Python fitting assistant, cross-platform fitting tool for EVE Online";
+     homepage = "https://github.com/pyfa-org/Pyfa";

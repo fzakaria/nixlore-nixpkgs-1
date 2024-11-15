@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python312Packages.llama-index-embeddings-gemini: 0.2.1 -> 0.2.2
-Date: Fri, 15 Nov 2024 10:19:36 +0000
-Message-ID: <356132.patch.6589cebf7d67@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python312Packages.llama-index-readers-file: 0.2.2 -> 0.3.0
+Date: Fri, 15 Nov 2024 10:19:37 +0000
+Message-ID: <356132.patch.99c6245a5896@nixpkgs.nixlore.dev>
 In-Reply-To: <356132@nixpkgs.nixlore.dev>
 References: <356132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356132/commits/6589cebf7d67b4886edc753685357b58c9263931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356132/commits/99c6245a5896b5570c56ee8bcbecae6ed2362151
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-embeddings-gemini/default.nix  | 4 ++--
+ .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix b/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
-index 7bd5e2d40021..e16484b78d7e 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-gemini/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+index 7a12cf4bf4ab..1c040bd03e7b 100644
+--- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-embeddings-gemini";
--  version = "0.2.1";
-+  version = "0.2.2";
+   pname = "llama-index-readers-file";
+-  version = "0.2.2";
++  version = "0.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_embeddings_gemini";
+     pname = "llama_index_readers_file";
      inherit version;
--    hash = "sha256-TA3dm1+NZ0Km9Li9cswzm5fusVYXTRqA9W3U4OgT92I=";
-+    hash = "sha256-lVW12tWDqNQW+mijxcF98aOuNw006xTdv0Cm+yZ4H0o=";
+-    hash = "sha256-SEWfkJYLhjc3FHtm7YOv7JzomE+O2iVhttJQAhQ2XbI=";
++    hash = "sha256-bGdfzS8FmaEx+J4cXtNSHd4xM4qbckp3IfXf1yQ+qNg=";
    };
  
-   pythonRelaxDeps = [ "google-generativeai" ];
+   pythonRelaxDeps = [

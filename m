@@ -1,10 +1,12 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mullvad-browser: 13.5.9 -> 14.0
-Date: Fri, 15 Nov 2024 20:31:54 +0000
-Message-ID: <356275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mullvad-browser: 13.5.9 -> 14.0
+Date: Fri, 15 Nov 2024 20:31:55 +0000
+Message-ID: <356275.patch.841ff222ddc1@nixpkgs.nixlore.dev>
+In-Reply-To: <356275@nixpkgs.nixlore.dev>
+References: <356275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356275/commits/841ff222ddc13768fda78205474df3bf13878c7f
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,76 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/mullvad/mullvad-browser/releases/tag/14.0
 
-Includes same fixes as #347698 did for Tor Browser 14.0:
 Add --no-clobber-old-sections to patchelf to fix segfault.
-Also switches from manual patchelf usage to autoPatchelf to make this fix work for all binaries.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also switches from manual patchelf usage to autoPatchelf to make this fix
+work for all binaries.
 ---
+ pkgs/by-name/mu/mullvad-browser/package.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356275
-base-commit: effe68307bf3d891d069293b88a0d8910276b2bb
+diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
+index 84b63cc542ce..9f46d11f6a43 100644
+--- a/pkgs/by-name/mu/mullvad-browser/package.nix
++++ b/pkgs/by-name/mu/mullvad-browser/package.nix
+@@ -7,6 +7,7 @@
+ , writeText
+ , wrapGAppsHook3
+ , autoPatchelfHook
++, patchelfUnstable # have to use patchelfUnstable to support --no-clobber-old-sections
+ , callPackage
+ 
+ , atk
+@@ -90,7 +91,7 @@ let
+       ++ lib.optionals mediaSupport [ ffmpeg ]
+   );
+ 
+-  version = "13.5.9";
++  version = "14.0";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+@@ -102,7 +103,7 @@ let
+         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-hyFYI42IfFY0vqkqInkLQAWSY8flsmWGN8CaXBwXbGA=";
++      hash = "sha256-D5r1VsbjaswGm5ncgdSIOJFfDMXBZX2JDGcTTRVkoVs=";
+     };
+   };
+ 
+@@ -125,7 +126,13 @@ stdenv.mkDerivation rec {
+ 
+   src = sources.${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook3 autoPatchelfHook ];
++  nativeBuildInputs = [
++    autoPatchelfHook
++    patchelfUnstable
++    copyDesktopItems
++    makeWrapper
++    wrapGAppsHook3
++  ];
+   buildInputs = [
+     gtk3
+     alsa-lib
+@@ -133,6 +140,9 @@ stdenv.mkDerivation rec {
+     libXtst
+   ];
+ 
++  # Firefox uses "relrhack" to manually process relocations from a fixed offset
++  patchelfFlags = [ "--no-clobber-old-sections" ];
++
+   preferLocalBuild = true;
+   allowSubstitutes = false;
+ 
+@@ -165,7 +175,8 @@ stdenv.mkDerivation rec {
+     tar xf "$src" -C "$MB_IN_STORE" --strip-components=2
+     pushd "$MB_IN_STORE"
+ 
+-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "mullvadbrowser.real"
++    # Set ELF interpreter
++    autoPatchelf mullvadbrowser.real
+ 
+     # mullvadbrowser is a wrapper that checks for a more recent libstdc++ & appends it to the ld path
+     mv mullvadbrowser.real mullvadbrowser

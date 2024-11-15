@@ -1,48 +1,47 @@
-From: "tobifroe" <froeltob@pm.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klog-rs: 0.1.0 -> 0.2.0
-Date: Fri, 15 Nov 2024 07:33:36 +0000
-Message-ID: <356088.patch.30d77e7f8960@nixpkgs.nixlore.dev>
-In-Reply-To: <356088@nixpkgs.nixlore.dev>
-References: <356088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird: 128.4.2 -> 128.4.3
+Date: Fri, 15 Nov 2024 07:35:57 +0000
+Message-ID: <356089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356088/commits/30d77e7f89604f76a33c4023a237c136573cad2c
-X-GitHub-Login: tobifroe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356089
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tobifroe/klog/compare/0.1.0...0.2.0
+https://www.thunderbird.net/en-US/thunderbird/128.4.3esr/releasenotes/
+https://www.thunderbird.net/en-US/thunderbird/132.0.1/releasenotes/
+## Things done
 
-Changelog: https://github.com/tobifroe/klog/releases/tag/0.2.0
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/kl/klog-rs/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/kl/klog-rs/package.nix b/pkgs/by-name/kl/klog-rs/package.nix
-index ef9f4605c544..6ee5bef9465e 100644
---- a/pkgs/by-name/kl/klog-rs/package.nix
-+++ b/pkgs/by-name/kl/klog-rs/package.nix
-@@ -7,18 +7,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "klog-rs";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "tobifroe";
-     repo = "klog";
-     rev = version;
--    hash = "sha256-MAHLTNKN0t0rUXd4f238/jcaUlcTdC3IvaviMRu6gKg=";
-+    hash = "sha256-GbYkTCo+MUKBz0AtfDSjOOe8j+v6gxRkbq1Dj1E2jl0=";
-   };
--  cargoHash = "sha256-u+kctG+38Z2xYTA9h0OY4L1zzKyAT2Wlwf08zSqxV0I=";
-+  cargoHash = "sha256-h68NEAPLlgzDTSerL+0DrvSSfB85RHtBvuoUhrxLDWU=";
-   checkFlags = [
-     # this integration test depends on a running kubernetes cluster
-     "--skip=k8s::tests::test_get_pod_list"
-+    "--skip=k8s::tests::test_get_pod_list_for_resource"
-   ];
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356089
+base-commit: 91350eb041833e2f37dccd69ff596a1981ebbd33

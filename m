@@ -1,15 +1,16 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: extra features
-Date: Fri, 15 Nov 2024 11:37:29 +0000
-Message-ID: <355813.c2478626617@nixpkgs.nixlore.dev>
-In-Reply-To: <355813@nixpkgs.nixlore.dev>
-References: <355813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_16: 16.4 -> 16.5
+Date: Fri, 15 Nov 2024 11:40:37 +0000
+Message-ID: <355974.c2478631346@nixpkgs.nixlore.dev>
+In-Reply-To: <355974@nixpkgs.nixlore.dev>
+References: <355974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355813#issuecomment-2478626617
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355974#issuecomment-2478631346
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything works fine, but i suggest you to edit comments. Remove "I", "My" and etc.
+Successfully created backport PR for `staging-24.11`:
+- #356153

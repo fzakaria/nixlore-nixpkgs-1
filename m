@@ -1,49 +1,63 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-examples: 0.0.13 -> 0.0.14
-Date: Fri, 15 Nov 2024 22:47:43 +0000
-Message-ID: <356301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-examples: 0.0.13 -> 0.0.14
+Date: Fri, 15 Nov 2024 22:47:44 +0000
+Message-ID: <356301.patch.30fa43b76eee@nixpkgs.nixlore.dev>
+In-Reply-To: <356301@nixpkgs.nixlore.dev>
+References: <356301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356301/commits/30fa43b76eee92cc9685897b2f88e31c7e98400a
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pytest-examples/releases/tag/v0.0.14
-
-Changelog:  https://github.com/pydantic/pytest-examples/compare/v0.0.13...v0.0.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytest-examples/default.nix               | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356301
-base-commit: cd43d6867192ddfb98ba106065a89790e2722b3f
+diff --git a/pkgs/development/python-modules/pytest-examples/default.nix b/pkgs/development/python-modules/pytest-examples/default.nix
+index fe4489dcf0ec..12fcfd3c08ec 100644
+--- a/pkgs/development/python-modules/pytest-examples/default.nix
++++ b/pkgs/development/python-modules/pytest-examples/default.nix
+@@ -12,33 +12,28 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-examples";
+-  version = "0.0.13";
++  version = "0.0.14";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pytest-examples";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-R0gSWQEGMkJhkeXImyris2wzqjJ0hC3zO0voEdhWLoY=";
++    hash = "sha256-MAiTNz2Ygk+JOiiT5DGhJ15xITbS+4Gk23YCKJm7OKE=";
+   };
+ 
+-  postPatch = ''
+-    # ruff binary is used directly, the ruff Python package is not needed
+-    substituteInPlace pytest_examples/lint.py \
+-      --replace-fail "'ruff'" "'${lib.getExe ruff}'"
+-  '';
+-
+-  pythonRemoveDeps = [ "ruff" ];
+-
+   build-system = [
+     hatchling
+   ];
+ 
+   buildInputs = [ pytest ];
+ 
+-  dependencies = [ black ];
++  dependencies = [
++    black
++    ruff
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 

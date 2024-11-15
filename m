@@ -1,29 +1,17 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: update bundler version
-Date: Fri, 15 Nov 2024 12:04:10 +0000
-Message-ID: <356159.patch.dba59277c214@nixpkgs.nixlore.dev>
-In-Reply-To: <356159@nixpkgs.nixlore.dev>
-References: <356159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] osu-lazer{,-bin}: 2024.1009.1 -> 2024.1115.3
+Date: Fri, 15 Nov 2024 12:09:14 +0000
+Message-ID: <356157.c2478677149@nixpkgs.nixlore.dev>
+In-Reply-To: <356157@nixpkgs.nixlore.dev>
+References: <356157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356159/commits/dba59277c214714bd05305d7e0f3beafb12c07c6
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356157#issuecomment-2478677149
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix broken gitlab-sidekiq with bundler update
----
- .../applications/version-management/gitlab/rubyEnv/Gemfile.lock | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+~~test needed: I cannot start `osu-lazer` (not -bin) on my laptop~~
 
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-index 034a7d66fe5c..15705711ef11 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-@@ -2310,4 +2310,4 @@ DEPENDENCIES
-   yajl-ruby (~> 1.4.3)
- 
- BUNDLED WITH
--   2.5.16
-+   2.5.22
+UPD: it works after I remove environment variable `SDL_VIDEO_DRIVER=wayland`

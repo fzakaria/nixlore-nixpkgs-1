@@ -1,44 +1,86 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] fbthrift: reorder attributes
-Date: Fri, 15 Nov 2024 16:38:59 +0000
-Message-ID: <356219.patch.19f009b3aad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] fbthrift: reorder inputs to match upstream file
+Date: Fri, 15 Nov 2024 16:39:00 +0000
+Message-ID: <356219.patch.26008b4611d7@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/19f009b3aad9b68e968a02acfa30620db367a39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/26008b4611d77bb9e3d3726f758604cfd9975365
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fb/fbthrift/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fb/fbthrift/package.nix | 39 ++++++++++++++++------------
+ 1 file changed, 22 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/fb/fbthrift/package.nix b/pkgs/by-name/fb/fbthrift/package.nix
-index ee0a5cedc979..c1f330335e53 100644
+index c1f330335e53..7a6189585ad4 100644
 --- a/pkgs/by-name/fb/fbthrift/package.nix
 +++ b/pkgs/by-name/fb/fbthrift/package.nix
-@@ -38,10 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
-     flex
-   ];
+@@ -1,22 +1,26 @@
+ {
++  lib,
+   stdenv,
++
+   fetchFromGitHub,
++
+   cmake,
+   bison,
+-  libevent,
+-  double-conversion,
+-  fizz,
+   flex,
+-  folly,
+-  glog,
+-  gflags,
+-  libiberty,
+-  mvfst,
++
+   openssl,
+-  lib,
++  gflags,
++  glog,
++  folly,
++  fizz,
+   wangle,
+   zlib,
+   zstd,
++  mvfst,
++  double-conversion,
++  libevent,
++  libiberty,
++  libsodium,
+   apple-sdk_11,
+   darwinMinVersionHook,
+ }:
+@@ -40,18 +44,19 @@ stdenv.mkDerivation (finalAttrs: {
  
--  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isDarwin then "OFF" else "ON"}"
--  ];
--
    buildInputs =
      [
-       double-conversion
-@@ -62,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
-       (darwinMinVersionHook "11.0")
-     ];
- 
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isDarwin then "OFF" else "ON"}"
-+  ];
-+
-   meta = {
-     description = "Facebook's branch of Apache Thrift";
-     mainProgram = "thrift1";
+-      double-conversion
+-      fizz
+-      folly
+-      glog
+-      gflags
+-      libevent
+-      libiberty
+-      mvfst
+       openssl
++      gflags
++      glog
++      folly
++      fizz
+       wangle
+       zlib
+       zstd
++      mvfst
++      double-conversion
++      libevent
++      libiberty
++      libsodium
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       apple-sdk_11

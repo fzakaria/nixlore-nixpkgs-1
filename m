@@ -1,72 +1,49 @@
-From: "octvs" <octvs@posteo.de>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mpvScripts.autosub: init at 2021-06-29
-Date: Fri, 15 Nov 2024 12:03:29 +0000
-Message-ID: <356158.patch.8a8e34934205@nixpkgs.nixlore.dev>
-In-Reply-To: <356158@nixpkgs.nixlore.dev>
-References: <356158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: update bundler version
+Date: Fri, 15 Nov 2024 12:04:09 +0000
+Message-ID: <356159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356158/commits/8a8e349342057864bd714488f42899b56f9874b7
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356159
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/autosub.nix             | 34 +++++++++++++++++++
- .../video/mpv/scripts/default.nix             |  1 +
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/video/mpv/scripts/autosub.nix
+fix broken gitlab-sidekiq with bundler update
 
-diff --git a/pkgs/applications/video/mpv/scripts/autosub.nix b/pkgs/applications/video/mpv/scripts/autosub.nix
-new file mode 100644
-index 000000000000..9f11ff840c9c
---- /dev/null
-+++ b/pkgs/applications/video/mpv/scripts/autosub.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildLua,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+  python3Packages,
-+}:
-+buildLua {
-+  pname = "mpv-autosub";
-+  version = "0-unstable-2021-06-29";
-+  scriptPath = "autosub.lua";
-+
-+  src = fetchFromGitHub {
-+    owner = "davidde";
-+    repo = "mpv-autosub";
-+    rev = "35115355bd339681f97d067538356c29e5b14afa";
-+    hash = "sha256-BKT/Tzwl5ZA4fbdc/cxz0+CYc1zyY/KOXc58x5GYow0=";
-+  };
-+
-+  preInstall = ''
-+    substituteInPlace autosub.lua --replace-fail \
-+      "local subliminal = '/home/david/.local/bin/subliminal'" \
-+      "local subliminal = '${lib.getExe' python3Packages.subliminal "subliminal"}'"
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    description = "Fully automatic subtitle downloading for the MPV media player";
-+    homepage = "https://github.com/davidde/mpv-autosub";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.octvs ];
-+  };
-+}
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 4947bf7a4dd1..f4bbc934481c 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -98,6 +98,7 @@ let
-         ;
- 
-       buildLua = callPackage ./buildLua.nix { };
-+      autosub = callPackage ./autosub.nix { };
-       autosubsync-mpv = callPackage ./autosubsync-mpv.nix { };
-       chapterskip = callPackage ./chapterskip.nix { };
-       convert = callPackage ./convert.nix { };
+fixes #352963, fixes #353632
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356159
+base-commit: 70548b93f05d02cb6e90750272e3b6531ee26d7d

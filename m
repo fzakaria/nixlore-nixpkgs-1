@@ -1,22 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
-Date: Fri, 15 Nov 2024 15:54:45 +0000
-Message-ID: <349714.rc1844094446@nixpkgs.nixlore.dev>
-In-Reply-To: <349714.patch.250ac961c138@nixpkgs.nixlore.dev>
-References: <349714@nixpkgs.nixlore.dev> <349714.patch.250ac961c138@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 16:23:45 +0000
+Message-ID: <349714.rc1844133111@nixpkgs.nixlore.dev>
+In-Reply-To: <349714.rc1844089016@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev> <349714.rc1844089016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1844094446
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1844133111
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9417,6 +9417,7 @@ with pkgs;
->  
->    nagstamon = callPackage ../tools/misc/nagstamon {
->      pythonPackages = python3Packages;
-> +    qt6 = kdePackages;
+> diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
+> @@ -1,25 +1,58 @@
+> [...]
+> -     beautifulsoup4 keyring requests-kerberos lxml dbus-python python-dateutil pysocks ];
+> +  buildInputs = [
+> +    qt6.qtmultimedia
+> +    qt6.qtbase
+> +    qt6.qtsvg
+> +  ];
+> +
+> +  # Correction : buildSystem -> nativeBuildInputs
 
-Why? You're not using anything specific to that set, use qt6Packages directly
+We are only using build-system when pyproject is set to true

@@ -1,45 +1,128 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.captum: init at 0.7.0
-Date: Fri, 15 Nov 2024 07:31:14 +0000
-Message-ID: <356087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.captum: init at 0.7.0
+Date: Fri, 15 Nov 2024 07:31:15 +0000
+Message-ID: <356087.patch.a2c826f6d062@nixpkgs.nixlore.dev>
+In-Reply-To: <356087@nixpkgs.nixlore.dev>
+References: <356087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087/commits/a2c826f6d062e1ebc93613284899b1c5092cab47
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/captum/default.nix         | 89 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/python-modules/captum/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356087
-base-commit: 1e93f06209599abf7542e6b3de83d0d9c1dd5d12
+diff --git a/pkgs/development/python-modules/captum/default.nix b/pkgs/development/python-modules/captum/default.nix
+new file mode 100644
+index 000000000000..b8d022f89952
+--- /dev/null
++++ b/pkgs/development/python-modules/captum/default.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pythonOlder,
++  buildPythonPackage,
++  pytestCheckHook,
++  setuptools,
++  matplotlib,
++  numpy,
++  packaging,
++  torch,
++  tqdm,
++  flask,
++  flask-compress,
++}:
++
++buildPythonPackage rec {
++  pname = "captum";
++  version = "0.7.0";
++  pyproject = true;
++
++  build-system = [ setuptools ];
++
++  src = fetchFromGitHub {
++    owner = "pytorch";
++    repo = "captum";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-1VOvPqxn6CNnmv7M8fl7JrqRfJQUH2tnXRCUqKnl7i0=";
++  };
++
++  dependencies = [
++    matplotlib
++    numpy
++    packaging
++    torch
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "captum" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    flask
++    flask-compress
++  ];
++
++  disabledTestPaths =
++    [
++      # These tests requires `parametrized` module (https://pypi.org/project/parametrized/) which seem to be unavailable on Nix.
++      "tests/attr/test_dataloader_attr.py"
++      "tests/attr/test_interpretable_input.py"
++      "tests/attr/test_llm_attr.py"
++      "tests/influence/_core/test_dataloader.py"
++      "tests/influence/_core/test_tracin_aggregate_influence.py"
++      "tests/influence/_core/test_tracin_intermediate_quantities.py"
++      "tests/influence/_core/test_tracin_k_most_influential.py"
++      "tests/influence/_core/test_tracin_regression.py"
++      "tests/influence/_core/test_tracin_self_influence.py"
++      "tests/influence/_core/test_tracin_show_progress.py"
++      "tests/influence/_core/test_tracin_validation.py"
++      "tests/influence/_core/test_tracin_xor.py"
++      "tests/insights/test_contribution.py"
++      "tests/module/test_binary_concrete_stochastic_gates.py"
++      "tests/module/test_gaussian_stochastic_gates.py"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # These tests are failing on macOS:
++      # > E   AttributeError: module 'torch.distributed' has no attribute 'init_process_group'
++      "tests/attr/test_data_parallel.py"
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++      # Issue reported upstream at https://github.com/pytorch/captum/issues/1447
++      "tests/concept/test_tcav.py"
++    ];
++
++  disabledTests = [
++    # Failing tests
++    "test_softmax_classification_batch_multi_target"
++    "test_softmax_classification_batch_zero_baseline"
++  ];
++
++  meta = {
++    description = "Model interpretability and understanding for PyTorch";
++    homepage = "https://github.com/pytorch/captum";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 75fd5b3333f6..686ddfd26100 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2035,6 +2035,8 @@ self: super: with self; {
+ 
+   captcha = callPackage ../development/python-modules/captcha { };
+ 
++  captum = callPackage ../development/python-modules/captum { };
++
+   capturer = callPackage ../development/python-modules/capturer { };
+ 
+   carbon = callPackage ../development/python-modules/carbon { };

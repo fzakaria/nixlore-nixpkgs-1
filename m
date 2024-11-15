@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mmkaram" <mmkaram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.securityreporter: set version manually
-Date: Fri, 15 Nov 2024 08:30:39 +0000
-Message-ID: <356096.c2478224735@nixpkgs.nixlore.dev>
-In-Reply-To: <356096@nixpkgs.nixlore.dev>
-References: <356096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] added railsy package
+Date: Fri, 15 Nov 2024 08:31:39 +0000
+Message-ID: <356092.c2478226447@nixpkgs.nixlore.dev>
+In-Reply-To: <356092@nixpkgs.nixlore.dev>
+References: <356092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356096#issuecomment-2478224735
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356092#issuecomment-2478226447
+X-GitHub-Login: mmkaram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Please squash the commits. There should be one commit adding yourself to the maintainers, and one adding the package (with commit message `railsy: add at 0.1.1`)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356096`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.securityreporter
-- python311Packages.securityreporter.dist
-- python312Packages.securityreporter
-- python312Packages.securityreporter.dist
+I think I added one extra commit in the squash, so I'll try my hand at all this a second time

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.81 -> 0.9.82
-Date: Fri, 15 Nov 2024 13:45:47 +0000
-Message-ID: <355986.merged.1731678347@nixpkgs.nixlore.dev>
-In-Reply-To: <355986@nixpkgs.nixlore.dev>
-References: <355986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] descent3: init at 1.5.0-beta-unstable-2024-10-29
+Date: Fri, 15 Nov 2024 13:46:27 +0000
+Message-ID: <355710.r2438609294@nixpkgs.nixlore.dev>
+In-Reply-To: <355710@nixpkgs.nixlore.dev>
+References: <355710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355986
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355710#pullrequestreview-2438609294
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44463884ea95613bfce46de32f21f1a7e5281d0.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

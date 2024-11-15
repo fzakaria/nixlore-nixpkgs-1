@@ -1,15 +1,129 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lianad: 6.0 -> 8.0
-Date: Fri, 15 Nov 2024 19:20:08 +0000
-Message-ID: <355024.merged.1731698408@nixpkgs.nixlore.dev>
-In-Reply-To: <355024@nixpkgs.nixlore.dev>
-References: <355024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ibus:_1.5.30_=E2=86=92_1.5.31?=
+Date: Fri, 15 Nov 2024 20:20:54 +0000
+Message-ID: <354803.c2479854605@nixpkgs.nixlore.dev>
+In-Reply-To: <354803@nixpkgs.nixlore.dev>
+References: <354803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354803#issuecomment-2479854605
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 703972c5d0eb19002755dfcdcbf5d41048ec708f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354803`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- fcitx5-mozc
+- fcitx5-mozc-ut
+
+  :white_check_mark: 99 packages built:
+
+- adapta-gtk-theme
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- emacsPackages.ac-mozc
+- emacsPackages.mozc
+- emacsPackages.mozc-cand-posframe
+- emacsPackages.mozc-im
+- emacsPackages.mozc-popup
+- emacsPackages.mozc-temp
+- enlightenment.econnman
+- enlightenment.ecrire
+- enlightenment.efl
+- enlightenment.enlightenment
+- enlightenment.ephoto
+- enlightenment.evisum
+- enlightenment.rage
+- enlightenment.terminology
+- gnome-browser-connector
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-flashback
+- gnome-panel-with-modules
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- ibus
+- ibus-engines.anthy
+- ibus-engines.cangjie
+- ibus-engines.hangul
+- ibus-engines.kkc
+- ibus-engines.libpinyin
+- ibus-engines.libthai
+- ibus-engines.m17n
+- mozc (ibus-engines.mozc)
+- mozc-ut (ibus-engines.mozc-ut)
+- ibus-engines.openbangla-keyboard
+- ibus-engines.pinyin
+- ibus-engines.rime
+- ibus-engines.table
+- ibus-engines.table-chinese
+- ibus-engines.table-others
+- ibus-engines.typing-booster
+- ibus-engines.typing-booster-unwrapped
+- ibus-engines.uniemoji
+- ibus-with-plugins
+- ibus.dev
+- ibus.installedTests
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- latte-dock
+- libsForQt5.kdeplasma-addons (plasma5Packages.kdeplasma-addons)
+- libsForQt5.plasma-desktop (plasma5Packages.plasma-desktop)
+- matrix-gtk-theme
+- mlterm
+- mlterm-wayland
+- mojave-gtk-theme
+- pantheon.elementary-greeter
+- pantheon.elementary-session-settings
+- pantheon.switchboard-plug-keyboard
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- plasma-panel-colorizer
+- polychromatic
+- python311Packages.pythonefl
+- python311Packages.pythonefl.dist
+- python312Packages.pythonefl
+- python312Packages.pythonefl.dist
+- snippetexpander
+- snippetexpandergui
+- snippetexpanderx
+- snippetpixie
+- tokyonight-gtk-theme
+- vimix-gtk-themes

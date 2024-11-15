@@ -1,42 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.39.2 -> 3.40.0
-Date: Fri, 15 Nov 2024 16:48:27 +0000
-Message-ID: <356214.c2479417363@nixpkgs.nixlore.dev>
-In-Reply-To: <356214@nixpkgs.nixlore.dev>
-References: <356214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyprland: 2.4.1 -> 2.4.3
+Date: Fri, 15 Nov 2024 16:49:27 +0000
+Message-ID: <356193.r2439150303@nixpkgs.nixlore.dev>
+In-Reply-To: <356193@nixpkgs.nixlore.dev>
+References: <356193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356214#issuecomment-2479417363
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356193#pullrequestreview-2439150303
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356214`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- arduino-ci
-- arduino-cli
-- go-task
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- go-task
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- go-task
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

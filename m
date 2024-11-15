@@ -1,44 +1,20 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pytest-examples: fixup flakiness
+Subject: [PATCH 0/1] [Backport release-24.11] python3Packages.sapi-python-client: fix build
 Date: Fri, 15 Nov 2024 22:43:25 +0000
-Message-ID: <356296.patch.f4a6547c3255@nixpkgs.nixlore.dev>
-In-Reply-To: <356296@nixpkgs.nixlore.dev>
-References: <356296@nixpkgs.nixlore.dev>
+Message-ID: <356297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356296/commits/f4a6547c32555ff634174b9b96fbbc58bf56ca72
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356297
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-examples/default.nix            | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #355836.
 
-diff --git a/pkgs/development/python-modules/pytest-examples/default.nix b/pkgs/development/python-modules/pytest-examples/default.nix
-index fe4489dcf0ec..212e730c5cae 100644
---- a/pkgs/development/python-modules/pytest-examples/default.nix
-+++ b/pkgs/development/python-modules/pytest-examples/default.nix
-@@ -3,6 +3,7 @@
-   black,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   hatchling,
-   pytest,
-   pytestCheckHook,
-@@ -32,6 +33,13 @@ buildPythonPackage rec {
- 
-   pythonRemoveDeps = [ "ruff" ];
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/pydantic/pytest-examples/pull/37.patch";
-+      hash = "sha256-SISZl2mTDrazQjlwtS9c/dkfY05VKapkdvCmfB0/cQU=";
-+    })
-+  ];
-+
-   build-system = [
-     hatchling
-   ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356297
+base-commit: e0952cc59518ea065a7846923a910c875020a06f

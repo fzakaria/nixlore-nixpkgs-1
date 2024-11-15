@@ -1,38 +1,57 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] folly: use Ninja
-Date: Fri, 15 Nov 2024 16:37:46 +0000
-Message-ID: <356219.patch.eca60c841c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] folly: 2024.03.11.00 -> 2024.11.18.00
+Date: Fri, 15 Nov 2024 16:37:47 +0000
+Message-ID: <356219.patch.d4c26774d5eb@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/eca60c841c4bd7e33ae89055f81ded06c059d2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/d4c26774d5eb78e3374a8131934ea1f51b533cff
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/facebook/folly/compare/refs/tags/v2024.03.11.00...v2024.11.18.00
 ---
- pkgs/by-name/fo/folly/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/fo/folly/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index a95eebe71317..94fdacf323a4 100644
+index 94fdacf323a4..f4ab18b34a71 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
- 
-   cmake,
-+  ninja,
-   pkg-config,
+@@ -10,6 +10,7 @@
  
    boost,
-@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   double-conversion,
++  fast-float,
+   gflags,
+   glog,
+   libevent,
+@@ -34,7 +35,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "folly";
+-  version = "2024.03.11.00";
++  version = "2024.11.18.00";
+ 
+   # split outputs to reduce downstream closure sizes
+   outputs = [
+@@ -46,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "facebook";
+     repo = "folly";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
++    hash = "sha256-CX4YzNs64yeq/nDDaYfD5y8GKrxBueW4y275edPoS0c=";
+   };
  
    nativeBuildInputs = [
-     cmake
-+    ninja
-     pkg-config
-   ];
- 
+@@ -60,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       boost
+       double-conversion
++      fast-float
+       gflags
+       glog
+       libevent

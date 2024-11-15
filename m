@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sapi-python-client: fix build
-Date: Fri, 15 Nov 2024 22:43:25 +0000
-Message-ID: <355836.c2480069094@nixpkgs.nixlore.dev>
-In-Reply-To: <355836@nixpkgs.nixlore.dev>
-References: <355836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] fx-cast-bridge: disable on aarch64-linux
+Date: Fri, 15 Nov 2024 23:04:08 +0000
+Message-ID: <355984.merged.1731711848@nixpkgs.nixlore.dev>
+In-Reply-To: <355984@nixpkgs.nixlore.dev>
+References: <355984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355836#issuecomment-2480069094
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355984
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356297
+Merged into release-24.11 as 84982ed23f1b4fdb9c9c3c22ef29941fb7647d32.

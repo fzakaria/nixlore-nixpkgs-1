@@ -1,70 +1,48 @@
-From: "Hannes" <33062605+HannesGitH@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] universal-android-debloater: allow darwin
-Date: Fri, 15 Nov 2024 09:41:26 +0000
-Message-ID: <356117.patch.7497575c431b@nixpkgs.nixlore.dev>
-In-Reply-To: <356117@nixpkgs.nixlore.dev>
-References: <356117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.mqtt2influxdb: refactor
+Date: Fri, 15 Nov 2024 09:42:44 +0000
+Message-ID: <356118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356117/commits/7497575c431ba51ca87dbdfd85d24da19f02dbda
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356118
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../universal-android-debloater/package.nix   | 28 +++++++++++--------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+- enable tests
+- set version manually
 
-diff --git a/pkgs/by-name/un/universal-android-debloater/package.nix b/pkgs/by-name/un/universal-android-debloater/package.nix
-index 98d89876bd7c..2f026020ad68 100644
---- a/pkgs/by-name/un/universal-android-debloater/package.nix
-+++ b/pkgs/by-name/un/universal-android-debloater/package.nix
-@@ -6,6 +6,7 @@
-   fontconfig,
-   freetype,
-   lib,
-+  stdenv,
-   libglvnd,
-   libxkbcommon,
-   makeWrapper,
-@@ -53,17 +54,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postInstall = ''
-     wrapProgram $out/bin/uad-ng --prefix LD_LIBRARY_PATH : ${
--      lib.makeLibraryPath [
--        fontconfig
--        freetype
--        libglvnd
--        libxkbcommon
--        wayland
--        libx11
--        libxcursor
--        libxi
--        libxrandr
--      ]
-+      lib.makeLibraryPath (
-+        [
-+          fontconfig
-+          freetype
-+          libglvnd
-+          libxkbcommon
-+          libx11
-+          libxcursor
-+          libxi
-+          libxrandr
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isLinux [ wayland ]
-+      )
-     } --suffix PATH : ${lib.makeBinPath [ android-tools ]}
-   '';
- 
-@@ -76,6 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     mainProgram = "uad-ng";
-     maintainers = with lib.maintainers; [ lavafroth ];
--    platforms = lib.platforms.linux;
-+    broken = with stdenv.hostPlatform; isDarwin && isx86_64;
-+    platforms = with lib.platforms; linux ++ darwin;
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356118
+base-commit: 2143d32367c564f7e301b97d4b495af84cbd2b7e

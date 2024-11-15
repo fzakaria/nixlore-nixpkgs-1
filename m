@@ -1,15 +1,15 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {apache,caddy,nginx}: not "before" ACME certs using DNS validation
-Date: Fri, 15 Nov 2024 03:11:49 +0000
-Message-ID: <336412.c2477867118@nixpkgs.nixlore.dev>
-In-Reply-To: <336412@nixpkgs.nixlore.dev>
-References: <336412@nixpkgs.nixlore.dev>
+Subject: Re: warp-terminal crash after execution
+Date: Fri, 15 Nov 2024 14:22:23 +0000
+Message-ID: <336434.c2479005965@nixpkgs.nixlore.dev>
+In-Reply-To: <336434@nixpkgs.nixlore.dev>
+References: <336434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412#issuecomment-2477867118
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336434#issuecomment-2479005965
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu thanks for the report, fix PR is https://github.com/NixOS/nixpkgs/pull/356064
+Is this still an issue?

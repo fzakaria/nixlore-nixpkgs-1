@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mptcpd: init at 0.13
-Date: Fri, 15 Nov 2024 13:59:42 +0000
-Message-ID: <355928.c2478908472@nixpkgs.nixlore.dev>
-In-Reply-To: <355928@nixpkgs.nixlore.dev>
-References: <355928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.11.1 -> 24.11.2
+Date: Fri, 15 Nov 2024 14:01:15 +0000
+Message-ID: <355849.merged.1731679275@nixpkgs.nixlore.dev>
+In-Reply-To: <355849@nixpkgs.nixlore.dev>
+References: <355849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355928#issuecomment-2478908472
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355849
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm @matttbe's remark. I think we could merge mptcpd and see for the module later. Testing it might need some work (I have never tested mptcpd in a multihomed setting). Ideally we would have a nixosTest for it but this means someone is using it and motivated enough to write and maintain it. @nim65s ar you going to use the module ?
+Merged into master as 697569c971b2fa5009aa4015952afd1bfee4fc20.

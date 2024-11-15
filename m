@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.sigstore: 2.1.5 -> 3.5.1; python3Packages.securesystemslib: 0.31.0 -> 1.1.0; python3Packages.tuf: 3.1.1 -> 5.1.0
-Date: Fri, 15 Nov 2024 08:18:44 +0000
-Message-ID: <355640.merged.1731658724@nixpkgs.nixlore.dev>
-In-Reply-To: <355640@nixpkgs.nixlore.dev>
-References: <355640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
+Date: Fri, 15 Nov 2024 08:20:27 +0000
+Message-ID: <355989.c2478209134@nixpkgs.nixlore.dev>
+In-Reply-To: <355989@nixpkgs.nixlore.dev>
+References: <355989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355640
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2478209134
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8263dfc594adc1f7903807029b400211ac82e4b2.
+Do the lua modules work?

@@ -1,67 +1,20 @@
-From: "Shaw Vrana" <shaw@vranix.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf-language-server: remove
-Date: Fri, 15 Nov 2024 15:37:33 +0000
-Message-ID: <356199.patch.755426d84b88@nixpkgs.nixlore.dev>
-In-Reply-To: <356199@nixpkgs.nixlore.dev>
-References: <356199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/teleport: add required utils to path
+Date: Fri, 15 Nov 2024 15:38:05 +0000
+Message-ID: <356200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356199/commits/755426d84b88fccc0d499594b228700bd68ae775
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356200
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has been archived.
----
- .../bu/buf-language-server/package.nix        | 28 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- 2 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/by-name/bu/buf-language-server/package.nix
+Bot-based backport to `release-24.11`, triggered by a label in #332810.
 
-diff --git a/pkgs/by-name/bu/buf-language-server/package.nix b/pkgs/by-name/bu/buf-language-server/package.nix
-deleted file mode 100644
-index 012041064f21..000000000000
---- a/pkgs/by-name/bu/buf-language-server/package.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
--
--buildGoModule rec {
--  pname = "buf-language-server";
--  version = "unstable-2022-08-19";
--
--  src = fetchFromGitHub {
--    owner = "bufbuild";
--    repo = pname;
--    rev = "6f08a7eed22c5a178cb55613f454319e09be112c";
--    sha256 = "sha256-UHsWrWDOC/f3YS2g533CgUkuUmz4MUQRunClQiY/YPQ=";
--  };
--
--  vendorHash = "sha256-ORzCOmBx6k1GZj6pYLhqPsdneCc7Tt1yHpI5mw5ruFU=";
--
--  ldflags = [
--    "-s"
--    "-w"
--  ];
--
--  meta = with lib; {
--    description = "Language server for protocol buffers";
--    mainProgram = "bufls";
--    homepage = "https://github.com/bufbuild/buf-language-server";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ svrana ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2b156761aa47..063f07ebbb3c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -156,6 +156,7 @@ mapAliases {
-   bpftool = throw "'bpftool' has been renamed to/replaced by 'bpftools'"; # Converted to throw 2024-10-17
-   brasero-original = lib.warn "Use 'brasero-unwrapped' instead of 'brasero-original'" brasero-unwrapped; # Added 2024-09-29
-   bs-platform = throw "'bs-platform' was removed as it was broken, development ended and 'melange' has superseded it"; # Added 2024-07-29
-+  buf-language-server = throw "'buf-language-server' was removed as its development has moved to the 'buf' package"; # Added 2024-11-15
- 
-   budgie = throw "The `budgie` scope has been removed and all packages moved to the top-level"; # Added 2024-07-14
-   budgiePlugins = throw "The `budgiePlugins` scope has been removed and all packages moved to the top-level"; # Added 2024-07-14
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356200
+base-commit: 8874a5ae6f8009a4a37b99e1a3578e5a9ddf35bf

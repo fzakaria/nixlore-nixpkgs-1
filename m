@@ -1,30 +1,27 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spread: remove platforms.linux limitation
-Date: Fri, 15 Nov 2024 16:03:23 +0000
-Message-ID: <356207.patch.665d6f669318@nixpkgs.nixlore.dev>
-In-Reply-To: <356207@nixpkgs.nixlore.dev>
-References: <356207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-init: init at v1.3.0
+Date: Fri, 15 Nov 2024 16:04:01 +0000
+Message-ID: <356191.rc1844108378@nixpkgs.nixlore.dev>
+In-Reply-To: <356191.patch.8acdab9b3579@nixpkgs.nixlore.dev>
+References: <356191@nixpkgs.nixlore.dev> <356191.patch.8acdab9b3579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356207/commits/665d6f669318fb9e8f60faa4b43ba0391d00be28
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191#discussion_r1844108378
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spread/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/do/docker-init/package.nix b/pkgs/by-name/do/docker-init/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Creates Docker-related starter files for your project";
+> +    homepage = "https://docs.docker.com/reference/cli/docker/init";
+> +    downloadPage = "https://docs.docker.com/desktop/release-notes/#4320";
+> +    mainProgram = "docker-init";
+> +    license = licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
 
-diff --git a/pkgs/by-name/sp/spread/package.nix b/pkgs/by-name/sp/spread/package.nix
-index 4fb6a143e051..51fbc76bc708 100644
---- a/pkgs/by-name/sp/spread/package.nix
-+++ b/pkgs/by-name/sp/spread/package.nix
-@@ -61,6 +61,6 @@ buildGoModule {
-     description = "Convenient full-system test (task) distribution";
-     homepage = "https://github.com/snapcore/spread";
-     maintainers = with lib.maintainers; [ jnsgruk ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-   };
- }
+Could this work on arm linux as well? You could check `stdenv.hostPlatform.isAarch64` and set the `src` appropriately

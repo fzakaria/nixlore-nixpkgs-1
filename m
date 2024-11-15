@@ -1,27 +1,27 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golem: init at 1.0.26
-Date: Fri, 15 Nov 2024 14:55:19 +0000
-Message-ID: <344289.rc1843952019@nixpkgs.nixlore.dev>
-In-Reply-To: <344289.rc1829790670@nixpkgs.nixlore.dev>
-References: <344289@nixpkgs.nixlore.dev> <344289.rc1829790670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
+Date: Fri, 15 Nov 2024 15:13:38 +0000
+Message-ID: <344225.rc1843980134@nixpkgs.nixlore.dev>
+In-Reply-To: <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
+References: <344225@nixpkgs.nixlore.dev> <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289#discussion_r1843952019
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1843980134
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/golem/package.nix b/pkgs/by-name/go/golem/package.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
+> @@ -0,0 +1,61 @@
 > [...]
-> +    (lib.getDev openssl)
-> +  ];
+> +      underscoreVersion = lib.concatStringsSep "_" (lib.splitString "." finalAttrs.version);
+> +    in
+> +    fetchurl {
+> +      url = "https://www.dbvis.com/product_download/dbvis-${finalAttrs.version}/media/dbvis_linux_${underscoreVersion}.tar.gz";
+> +      hash = "sha256-/K50c7pqpKQ2/EEk2iPSTT+3IbLRF1cdo8GHzkIXiHQ=";
+> +    };
 > +
-> +  env.VERSION = version;
-> +
-> +  # Required for golem-wasm-rpc's build.rs to find the required protobuf files
-> +  # https://github.com/golemcloud/wasm-rpc/blob/v1.0.6/wasm-rpc/build.rs#L7
-> +  GOLEM_WASM_AST_ROOT = "/build/cargo-vendor-dir/golem-wasm-ast-1.0.1";
+> +  nativeBuildInputs = [ makeWrapper ];
 
-using relative paths now
+miss copyDesktopItem

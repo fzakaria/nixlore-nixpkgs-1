@@ -1,32 +1,47 @@
-From: "JuxGD" <JuxGD@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lilv`: `lilvmm.hpp` not including `lilv.h`
-Date: Fri, 15 Nov 2024 03:28:56 +0000
-Message-ID: <356061.c2477881008@nixpkgs.nixlore.dev>
-In-Reply-To: <356061@nixpkgs.nixlore.dev>
-References: <356061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] backblaze-b2: 4.0.1 -> 4.2.0
+Date: Fri, 15 Nov 2024 03:35:01 +0000
+Message-ID: <356065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356061#issuecomment-2477881008
-X-GitHub-Login: JuxGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356065
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah sorry I forgot how this worked. Thanks for taking the time tho!
+Also run `nixfmt` and add myself as a maintainer.
 
-I did `find` a `.pc` file: `/nix/store/x21b1fmbwqpi94rb2l2p7lvqdh0smxzc-lilv-0.24.24-dev/lib/pkgconfig/lilv-0.pc`:
-```
-prefix=/nix/store/d071awgh0fhr0rz45kl7ngj2hcr1fh2f-lilv-0.24.24
-includedir=/nix/store/x21b1fmbwqpi94rb2l2p7lvqdh0smxzc-lilv-0.24.24-dev/include
-libdir=${prefix}/lib
+## Things done
 
-Name: Lilv
-Description: Library for hosting LV2 plugins
-Version: 0.24.24
-Requires: lv2 >=  1.18.2
-Requires.private: serd-0 >=  0.30.10, sord-0 >=  0.16.15, sratom-0 >=  0.6.10, zix-0 >=  0.4.0
-Libs: -L${libdir} -llilv-0
-Libs.private: -ldl -lm
-Cflags: -I${includedir}/lilv-0
-```
-Unlike the `pkgconfig` directory for other packages, this one's not getting symlinked to `/run/current-system/sw/lib/pkgconfig` for some reason (I think I'm getting this correctly). But it looks like doing an `export PKG_CONFIG_PATH=<the directory>` doesn't really do anything either (but i'm new to this so idrk)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356065
+base-commit: 3af4d5583961833ab0439b64626190951839c0bc

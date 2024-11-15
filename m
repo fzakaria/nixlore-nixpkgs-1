@@ -1,71 +1,47 @@
-From: "cbeauhilton" <cbeauhilton@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cursor: core dump on login attempt
-Date: Fri, 15 Nov 2024 18:04:18 +0000
-Message-ID: <356237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k9s: 0.32.5 -> 0.32.6
+Date: Fri, 15 Nov 2024 18:04:20 +0000
+Message-ID: <356238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356237
-X-GitHub-Login: cbeauhilton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356238
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Changes: https://github.com/derailed/k9s/compare/v0.32.5...v0.32.6
 
-When I attempt to sign in to a fresh install of cursor, it hangs after I click the "Sign in" button, and then core dumps.
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. install code-cursor
-2. open cursor
-3. click Sign in
-
-## Expected behavior
-
-Sign in dialogue opens and I can sign in
-
-## Screenshots
-
-no visible issues, just hangs, journalctl -f shows the core dump (included below)
-
-## Additional context
-
-Running hyprland, with xwayland enabled.
-
-Doesn't seem to matter if I try to run it in Gnome, same issue.
-
-Ditto for Xorg Gnome.
-
-I turned on nix-ld, didn't help.
-
-Happy to provide any parts of my system config you think would be helpful.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11.20241111.dc460ec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/store/4r8s42c9mwfvgdlxv0izb1cmlzrsb5nz-source`
-
-## Notify maintainers
-
-@sarahec
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/356237
+GitHub: https://github.com/NixOS/nixpkgs/pull/356238
+base-commit: 3d8f220f7104f8375731ce53d6401d4e3bb17140

@@ -1,17 +1,27 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.20.3 -> 1.21.1
-Date: Fri, 15 Nov 2024 01:08:35 +0000
-Message-ID: <356046.r2437478909@nixpkgs.nixlore.dev>
-In-Reply-To: <356046@nixpkgs.nixlore.dev>
-References: <356046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kittycad-kcl-lsp: init at 0.1.61
+Date: Fri, 15 Nov 2024 01:10:03 +0000
+Message-ID: <355668.rc1843067286@nixpkgs.nixlore.dev>
+In-Reply-To: <355668.rc1842632488@nixpkgs.nixlore.dev>
+References: <355668@nixpkgs.nixlore.dev> <355668.rc1842632488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356046#pullrequestreview-2437478909
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355668#discussion_r1843067286
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ki/kittycad-kcl-lsp/package.nix b/pkgs/by-name/ki/kittycad-kcl-lsp/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-51eFOJnc/GqgXtfVx/omR+KuC7x/oKGGR+s0z6nKXBg=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  meta = {
+> +    description = "KittyCAD Language Server";
 
-Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
+thanks

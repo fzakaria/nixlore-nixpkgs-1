@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jakecleary" <jakecleary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.arelle: remove obsolete patch
-Date: Fri, 15 Nov 2024 10:04:59 +0000
-Message-ID: <355874.c2478462083@nixpkgs.nixlore.dev>
-In-Reply-To: <355874@nixpkgs.nixlore.dev>
-References: <355874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.85.0 -> 1.85.2
+Date: Fri, 15 Nov 2024 10:11:25 +0000
+Message-ID: <356014.r2438205888@nixpkgs.nixlore.dev>
+In-Reply-To: <356014@nixpkgs.nixlore.dev>
+References: <356014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355874#issuecomment-2478462083
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356014#pullrequestreview-2438205888
+X-GitHub-Login: jakecleary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Reviewed-by: jakecleary <jakecleary@users.noreply.github.com>

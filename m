@@ -1,19 +1,43 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "jech" <jech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 1.12.0 -> 2.2.0
-Date: Fri, 15 Nov 2024 13:08:55 +0000
-Message-ID: <356150.c2478776137@nixpkgs.nixlore.dev>
-In-Reply-To: <356150@nixpkgs.nixlore.dev>
-References: <356150@nixpkgs.nixlore.dev>
+Subject: Galene: pleae don't require a cert
+Date: Fri, 15 Nov 2024 13:10:24 +0000
+Message-ID: <356170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356150#issuecomment-2478776137
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356170
+X-GitHub-Login: jech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the 2.0 release:
+## Describe the bug
 
-> More details can be found on each PR. Most of these will only be breaking changes for people who are doing custom work with our APIs, and shouldn't impact someone who is just using Mealie as is.
+The NixOS packaging of Galene requires the system administator to provide a certificate: https://github.com/NixOS/nixpkgs/blob/7eee17a8a5868ecf596bbb8c8beb527253ea8f4d/nixos/modules/services/web-apps/galene.nix#L120
 
-Nonetheless, until the release branch off, we should hold off from merging breaking changes. This doesn't mean we can't review them in the meantime :-).
+It turns out that Galene does not require a certificate: if no certificate is provided, Galene will generate an in-memory self-signed cert.  While a "real" certificate is obviously better, running Galene with no certificate is convenient for testing.
+
+Please allow running Galene with no certificate and without the `-insecure` flag, just display a warning to the system administrator in that case.
+
+## Steps To Reproduce
+
+I do not run NixOS myself (I'm the upstream author), and hence cannot provide steps to reproduce.
+
+## Expected behavior
+
+If no certificate is provided, Galene prints a warning and generates a self-signed certificate.
+
+## Notify maintainers
+
+@rgrunbla
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356170

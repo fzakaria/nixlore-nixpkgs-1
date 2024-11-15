@@ -1,17 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] postgresql: update to new minor versions
-Date: Fri, 15 Nov 2024 07:51:10 +0000
-Message-ID: <356007.r2437891543@nixpkgs.nixlore.dev>
-In-Reply-To: <356007@nixpkgs.nixlore.dev>
-References: <356007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 3.2.291 -> 3.2.293
+Date: Fri, 15 Nov 2024 07:51:29 +0000
+Message-ID: <355854.c2478161468@nixpkgs.nixlore.dev>
+In-Reply-To: <355854@nixpkgs.nixlore.dev>
+References: <355854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356007#pullrequestreview-2437891543
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355854#issuecomment-2478161468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355854`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

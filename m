@@ -1,15 +1,15 @@
 From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
-Date: Fri, 15 Nov 2024 17:28:04 +0000
-Message-ID: <350777.c2479514992@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 17:28:08 +0000
+Message-ID: <350777.closed.1731691688@nixpkgs.nixlore.dev>
 In-Reply-To: <350777@nixpkgs.nixlore.dev>
 References: <350777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777#issuecomment-2479514992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777
 X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to close this PR now that the other two have merged. We can revisit this later on if need be/desired.
+Closed without merging.

@@ -1,42 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] wangle: use Ninja
-Date: Fri, 15 Nov 2024 16:38:44 +0000
-Message-ID: <356219.patch.2477b3ee0172@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] wangle: set `__darwinAllowLocalNetworking`
+Date: Fri, 15 Nov 2024 16:38:45 +0000
+Message-ID: <356219.patch.ad8aa38bc71e@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/2477b3ee0172b87573f5610e06b6fd4169e34fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/ad8aa38bc71e64df8acfcf17d732e5a72bc2ad42
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/wangle/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/wa/wangle/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/wa/wangle/package.nix b/pkgs/by-name/wa/wangle/package.nix
-index 09ad82e55e56..3f4eeb65dcfe 100644
+index 3f4eeb65dcfe..1c778c65aad1 100644
 --- a/pkgs/by-name/wa/wangle/package.nix
 +++ b/pkgs/by-name/wa/wangle/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
+@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
  
-   cmake,
-+  ninja,
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = true;
  
-   folly,
-   fizz,
-@@ -30,7 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-fDtJ+9bZj+siKlMglYMkLO/+jldUmsS5V3Umk1gNdlo=";
-   };
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
- 
-   buildInputs =
-     [
+   preCheck =

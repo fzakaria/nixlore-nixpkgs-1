@@ -1,56 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mkdocstrings: 0.26.2 -> 0.27.0
-Date: Fri, 15 Nov 2024 17:03:27 +0000
-Message-ID: <356130.c2479447693@nixpkgs.nixlore.dev>
-In-Reply-To: <356130@nixpkgs.nixlore.dev>
-References: <356130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sphinx-multiversion: Fix homepage urls
+Date: Fri, 15 Nov 2024 17:04:05 +0000
+Message-ID: <356225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356130#issuecomment-2479447693
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356225
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The upstream repository has been moved
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 356130`
+Updated the homepage and changelog URLs
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 31 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- copier
-- copier.dist
-- griffe (python312Packages.griffe)
-- griffe.dist (python312Packages.griffe.dist)
-- netbox
-- python311Packages.canals
-- python311Packages.canals.dist
-- python311Packages.griffe
-- python311Packages.griffe.dist
-- python311Packages.mkdocstrings
-- python311Packages.mkdocstrings-python
-- python311Packages.mkdocstrings-python.dist
-- python311Packages.mkdocstrings.dist
-- python311Packages.netbox-bgp
-- python311Packages.netbox-bgp.dist
-- python311Packages.netbox-documents
-- python311Packages.netbox-documents.dist
-- python311Packages.netbox-reorder-rack
-- python311Packages.netbox-reorder-rack.dist
-- python312Packages.canals
-- python312Packages.canals.dist
-- python312Packages.mkdocstrings
-- python312Packages.mkdocstrings-python
-- python312Packages.mkdocstrings-python.dist
-- python312Packages.mkdocstrings.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356225
+base-commit: 9b0635ee76210f16cedd94a0546943e0ed91d3b0

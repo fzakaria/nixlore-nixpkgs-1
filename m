@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl: 8.6.13 -> 8.6.15
-Date: Fri, 15 Nov 2024 00:50:27 +0000
-Message-ID: <350382.c2477726314@nixpkgs.nixlore.dev>
-In-Reply-To: <350382@nixpkgs.nixlore.dev>
-References: <350382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.vscoq-language-server: 2.1.7 -> 2.2.1
+Date: Fri, 15 Nov 2024 07:28:30 +0000
+Message-ID: <350287.r2437858468@nixpkgs.nixlore.dev>
+In-Reply-To: <350287@nixpkgs.nixlore.dev>
+References: <350287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350382#issuecomment-2477726314
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350287#pullrequestreview-2437858468
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #356047
+I am not sure if the original "2.1.2" and "2.0.3+coq8.18" needs updates as well. What's the original intention of this? I guess the upstream claims that `vscoq-language-server` works for coq >= 8.18.

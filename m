@@ -1,45 +1,63 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "alembiq" <alembiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2024.10.29.08.02.stable_02 -> 0.2024.11.12.08.02.stable_02
-Date: Fri, 15 Nov 2024 16:35:29 +0000
-Message-ID: <356217.patch.5dbe407fe8b5@nixpkgs.nixlore.dev>
-In-Reply-To: <356217@nixpkgs.nixlore.dev>
-References: <356217@nixpkgs.nixlore.dev>
+Subject: molly-guard does not intercept reboot/shutdown/halt/....
+Date: Fri, 15 Nov 2024 16:35:30 +0000
+Message-ID: <356218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356217/commits/5dbe407fe8b52e8e03f01e88b85c4f99b9023106
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356218
+X-GitHub-Login: alembiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.11.14-v0.2024.11.12.08.02
-(cherry picked from commit 50b2ec6d7e596ed97ecfb43a1338fd2f76602674)
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 43a4f271aaa5..97a38c3898c4 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-AtKLtEhibD5sHNcjmScxykLd2si5dwGDTFd0NldbHFQ=",
--    "version": "0.2024.10.29.08.02.stable_02"
-+    "hash": "sha256-7lxfxKiZ8VxXLGY7ma+ctJzGhKZZgUvtidJDoSjCEVA=",
-+    "version": "0.2024.11.12.08.02.stable_02"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-jKk80+9XKLzM68a9YQFIddxzRLzVc8vmPmnS3ZJ+9s8=",
--    "version": "0.2024.10.29.08.02.stable_02"
-+    "hash": "sha256-41icbHntPT52Tc8iW7Tgjr4Su2DkI0SI45d2mQF+9hg=",
-+    "version": "0.2024.11.12.08.02.stable_02"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-k1OkiK3reedJQINK8vZYP7G2Mm9KnWV+RuvHZZJYHqI=",
--    "version": "0.2024.10.29.08.02.stable_02"
-+    "hash": "sha256-r4PYBhJXgB7tTxMP/W/ZuxdsrvVs1BOMpBQIJwZv8uI=",
-+    "version": "0.2024.11.12.08.02.stable_02"
-   }
- }
+I have `molly-guard` installed, but it does not intercept reboot/shutdown/halt/... when I enter these commands into terminal, they're executed instead of me being asked for hostname to confirm I'm on the right machine. 
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. terminal: `reboot`
+2. machine reboots
+
+## Expected behavior
+
+1. terminal: `reboot`
+2. user is asked to write hostname
+3a. if correct - machine reboots
+3b. if incorrect - machine does nothing
+
+## Additional context
+```
+which {halt,reboot,shutdown}
+/etc/profiles/per-user/charles/bin/halt
+/etc/profiles/per-user/charles/bin/reboot
+/etc/profiles/per-user/charles/bin/shutdown
+```
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11.20241109.76612b1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/0sxsfzswhjck7f4sbsvznz285s4i7y64-source
+```
+## Notify maintainers
+
+@DerTim1 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356218

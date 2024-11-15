@@ -1,38 +1,66 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] fbthrift: use Ninja
-Date: Fri, 15 Nov 2024 16:39:02 +0000
-Message-ID: <356219.patch.fcf3d5262ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] fbthrift: 2024.03.11.00 -> 2024.11.11.00
+Date: Fri, 15 Nov 2024 16:39:03 +0000
+Message-ID: <356219.patch.dc60c6635953@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/fcf3d5262ce1ae625bf374c6d2f64dfa77ecf087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/dc60c66359534f5f69ab126974b05d8b71f6271d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need to explicitly disable the Python bindings now.
+
+Diff: https://github.com/facebook/fbthrift/compare/refs/tags/v2024.03.18.00...v2024.11.18.00
 ---
- pkgs/by-name/fb/fbthrift/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/fb/fbthrift/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fb/fbthrift/package.nix b/pkgs/by-name/fb/fbthrift/package.nix
-index 084aa87c6659..ea531d7978f6 100644
+index ea531d7978f6..801c1b1dc588 100644
 --- a/pkgs/by-name/fb/fbthrift/package.nix
 +++ b/pkgs/by-name/fb/fbthrift/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
+@@ -15,6 +15,7 @@
+   wangle,
+   zlib,
+   zstd,
++  xxHash,
+   mvfst,
+   apple-sdk_11,
+   darwinMinVersionHook,
+@@ -22,13 +23,13 @@
  
-   cmake,
-+  ninja,
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fbthrift";
+-  version = "2024.03.11.00";
++  version = "2024.11.18.00";
  
-   openssl,
-   gflags,
-@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "fbthrift";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-iCiiKNDlfKm1Y4SGzcSP6o/OdiRRrj9UEawW6qpBpSY=";
++    hash = "sha256-dJf4vaIcat24WiKLFNEqeCnJYiO+c5YkuFu+hrS6cPE=";
+   };
  
    nativeBuildInputs = [
-     cmake
-+    ninja
+@@ -46,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+       wangle
+       zlib
+       zstd
++      xxHash
+       mvfst
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -55,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isDarwin then "OFF" else "ON"}"
++
++    (lib.cmakeBool "thriftpy" false)
    ];
  
-   buildInputs =
+   meta = {

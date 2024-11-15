@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.29.08.02.stable_02 -> 0.2024.11.12.08.02.stable_02
-Date: Fri, 15 Nov 2024 16:35:29 +0000
-Message-ID: <354628.c2479389250@nixpkgs.nixlore.dev>
-In-Reply-To: <354628@nixpkgs.nixlore.dev>
-References: <354628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: 6.11.1 -> 6.12.1
+Date: Fri, 15 Nov 2024 20:15:42 +0000
+Message-ID: <354655.merged.1731701742@nixpkgs.nixlore.dev>
+In-Reply-To: <354655@nixpkgs.nixlore.dev>
+References: <354655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354628#issuecomment-2479389250
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354655
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356217
+Merged into master as b9b682e37e0d52dd98d97cebbacd7904086b3d9a.

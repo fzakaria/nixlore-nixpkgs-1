@@ -1,20 +1,45 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] warp-terminal: 0.2024.10.29.08.02.stable_02 -> 0.2024.11.12.08.02.stable_02
-Date: Fri, 15 Nov 2024 16:35:28 +0000
-Message-ID: <356217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warp-terminal: 0.2024.10.29.08.02.stable_02 -> 0.2024.11.12.08.02.stable_02
+Date: Fri, 15 Nov 2024 16:35:29 +0000
+Message-ID: <356217.patch.5dbe407fe8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <356217@nixpkgs.nixlore.dev>
+References: <356217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356217/commits/5dbe407fe8b52e8e03f01e88b85c4f99b9023106
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #354628.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://docs.warp.dev/getting-started/changelog#id-2024.11.14-v0.2024.11.12.08.02
+(cherry picked from commit 50b2ec6d7e596ed97ecfb43a1338fd2f76602674)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356217
-base-commit: 8874a5ae6f8009a4a37b99e1a3578e5a9ddf35bf
+ pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index 43a4f271aaa5..97a38c3898c4 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,14 +1,14 @@
+ {
+   "darwin": {
+-    "hash": "sha256-AtKLtEhibD5sHNcjmScxykLd2si5dwGDTFd0NldbHFQ=",
+-    "version": "0.2024.10.29.08.02.stable_02"
++    "hash": "sha256-7lxfxKiZ8VxXLGY7ma+ctJzGhKZZgUvtidJDoSjCEVA=",
++    "version": "0.2024.11.12.08.02.stable_02"
+   },
+   "linux_x86_64": {
+-    "hash": "sha256-jKk80+9XKLzM68a9YQFIddxzRLzVc8vmPmnS3ZJ+9s8=",
+-    "version": "0.2024.10.29.08.02.stable_02"
++    "hash": "sha256-41icbHntPT52Tc8iW7Tgjr4Su2DkI0SI45d2mQF+9hg=",
++    "version": "0.2024.11.12.08.02.stable_02"
+   },
+   "linux_aarch64": {
+-    "hash": "sha256-k1OkiK3reedJQINK8vZYP7G2Mm9KnWV+RuvHZZJYHqI=",
+-    "version": "0.2024.10.29.08.02.stable_02"
++    "hash": "sha256-r4PYBhJXgB7tTxMP/W/ZuxdsrvVs1BOMpBQIJwZv8uI=",
++    "version": "0.2024.11.12.08.02.stable_02"
+   }
+ }

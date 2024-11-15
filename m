@@ -1,27 +1,17 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-init: init at v1.3.0
-Date: Fri, 15 Nov 2024 16:24:31 +0000
-Message-ID: <356191.rc1844134013@nixpkgs.nixlore.dev>
-In-Reply-To: <356191.rc1844108378@nixpkgs.nixlore.dev>
-References: <356191@nixpkgs.nixlore.dev> <356191.rc1844108378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: add initrd-network-ssh nixos test to passthru.tests
+Date: Fri, 15 Nov 2024 16:24:47 +0000
+Message-ID: <356190.r2439091229@nixpkgs.nixlore.dev>
+In-Reply-To: <356190@nixpkgs.nixlore.dev>
+References: <356190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191#discussion_r1844134013
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356190#pullrequestreview-2439091229
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-init/package.nix b/pkgs/by-name/do/docker-init/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Creates Docker-related starter files for your project";
-> +    homepage = "https://docs.docker.com/reference/cli/docker/init";
-> +    downloadPage = "https://docs.docker.com/desktop/release-notes/#4320";
-> +    mainProgram = "docker-init";
-> +    license = licenses.unfree;
-> +    platforms = [ "x86_64-linux" ];
+Approved.
 
-Ah that is a shame, thanks for replying!
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

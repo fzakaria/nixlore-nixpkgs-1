@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyside6: fix eval on linux
-Date: Fri, 15 Nov 2024 06:23:06 +0000
-Message-ID: <356081.rc1843243076@nixpkgs.nixlore.dev>
-In-Reply-To: <356081.rc1843242613@nixpkgs.nixlore.dev>
-References: <356081@nixpkgs.nixlore.dev> <356081.rc1843242613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] Kernel updates for 2024-11-14
+Date: Fri, 15 Nov 2024 06:30:01 +0000
+Message-ID: <356082.merged.1731652201@nixpkgs.nixlore.dev>
+In-Reply-To: <356082@nixpkgs.nixlore.dev>
+References: <356082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356081#discussion_r1843243076
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356082
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-> @@ -31,15 +31,18 @@ stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> +      llvmPackages.llvm
-> +      llvmPackages.libclang
-> +      python.pkgs.qt6.qtbase
-> +      python.pkgs.ninja
-> +      python.pkgs.packaging
-> +      python.pkgs.setuptools
-> +    ]
-> +    ++ lib.optional stdenv.hostPlatform.isDarwin [
-
-No longer confident the fix is correct 🫠
+Merged into release-24.05 as c21b77913ea840f8bcf9adf4c41cecc2abffd38d.

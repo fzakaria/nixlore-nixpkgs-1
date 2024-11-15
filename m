@@ -1,34 +1,59 @@
-From: "patryk-s" <patryk.sidzina@gmail.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add patryk-s
+Subject: [PATCH 1/2] grafana-reporter: fix build by creating mod file
 Date: Fri, 15 Nov 2024 17:35:05 +0000
-Message-ID: <356232.patch.a276779d6609@nixpkgs.nixlore.dev>
-In-Reply-To: <356232@nixpkgs.nixlore.dev>
-References: <356232@nixpkgs.nixlore.dev>
+Message-ID: <356233.patch.a802b225640e@nixpkgs.nixlore.dev>
+In-Reply-To: <356233@nixpkgs.nixlore.dev>
+References: <356233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356232/commits/a276779d6609f590167aae5de803971ca4c19ccd
-X-GitHub-Login: patryk-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356233/commits/a802b225640e048361ee4835ad8263715718bcc5
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/gr/grafana-reporter/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5e2792825044..975dff8dfa4c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16746,6 +16746,11 @@
-     githubId = 160646;
-     name = "Patrick Jackson";
-   };
-+  patryk-s = {
-+    github = "patryk-s";
-+    githubId = 4283480;
-+    name = "Patryk Sidzina";
-+  };
-   patryk27 = {
-     email = "pwychowaniec@pm.me";
-     github = "Patryk27";
+diff --git a/pkgs/by-name/gr/grafana-reporter/package.nix b/pkgs/by-name/gr/grafana-reporter/package.nix
+index c7cb567d5722..3001b60b9ade 100644
+--- a/pkgs/by-name/gr/grafana-reporter/package.nix
++++ b/pkgs/by-name/gr/grafana-reporter/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, fetchpatch2
+ , tetex
+ , makeWrapper
+ }:
+@@ -17,20 +18,21 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-QlNOx2jm1LVz066t9khppf//T5c9z3YUrSOr6qzbUzI=";
+ 
+-  postPatch = ''
+-    go mod init github.com/IzakMarais/reporter
+-  '';
++  patches = [
++    (fetchpatch2 {
++      name = "use-go-mod-and-remove-vendor-dirs";
++      url = "https://github.com/IzakMarais/reporter/commit/e844b3f624e0da3a960f98cade427fe54f595504.patch";
++      hash = "sha256-CdI7/mkYG6t6H6ydGu7atwk18DpagdP7uzfrZVKKlhA=";
++    })
++  ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/grafana-reporter \
+       --prefix PATH : ${lib.makeBinPath [ tetex ]}
+   '';
+ 
+-  # Testing library used had a breaking API change and upstream didn't adapt.
+-  doCheck = false;
+-
+   meta = {
+     description = "PDF report generator from a Grafana dashboard";
+     mainProgram = "grafana-reporter";

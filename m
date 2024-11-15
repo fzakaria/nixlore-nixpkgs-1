@@ -1,60 +1,62 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] folly: patch `pkg-config` file instead of CMake files
-Date: Fri, 15 Nov 2024 16:37:48 +0000
-Message-ID: <356219.patch.2fc882c70caf@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] folly: fix split outputs
+Date: Fri, 15 Nov 2024 16:37:49 +0000
+Message-ID: <356219.patch.fbdced9bb35a@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/2fc882c70caf62e96b14996b7feff6f60ee8cbd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/fbdced9bb35a7a9619bfeab7a0244fd603fa6b03
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is closer to fixing the problem at the source.
+Downstream derivations were picking up references to the `dev` output
+through indirect `__FILE__` usage in the headers. I borrowed and
+modified this trick from the Boost package, where I believe vcunat
+originated it. It’s not very pretty and it should be in a hook or
+something, but it works at a pinch.
 ---
- pkgs/by-name/fo/folly/package.nix | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ pkgs/by-name/fo/folly/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index f4ab18b34a71..b5999f17cbd0 100644
+index b5999f17cbd0..050cbf86bcb3 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -90,10 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # see https://github.com/facebook/folly/issues/1880
-     "-DCMAKE_LIBRARY_ARCHITECTURE=${if stdenv.hostPlatform.isx86_64 then "x86_64" else "dummy"}"
+@@ -7,6 +7,7 @@
+   cmake,
+   ninja,
+   pkg-config,
++  removeReferencesTo,
  
--    # ensure correct dirs in $dev/lib/pkgconfig/libfolly.pc
--    # see https://github.com/NixOS/nixpkgs/issues/144170
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    # Folly uses these instead of the standard CMake variables for some reason.
-+    (lib.cmakeFeature "INCLUDE_INSTALL_DIR" "${placeholder "dev"}/include")
-+    (lib.cmakeFeature "LIB_INSTALL_DIR" "${placeholder "out"}/lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_DIR" "${placeholder "dev"}/lib/cmake/folly")
-+    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" (placeholder "dev"))
+   boost,
+   double-conversion,
+@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     ninja
+     pkg-config
++    removeReferencesTo
    ];
  
-   env.NIX_CFLAGS_COMPILE = toString [
-@@ -101,11 +102,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "-fpermissive"
-   ];
- 
--  # patch prefix issues again
--  # see https://github.com/NixOS/nixpkgs/issues/144170
--  postFixup = ''
--    substituteInPlace $dev/lib/cmake/${finalAttrs.pname}/${finalAttrs.pname}-targets-release.cmake  \
--      --replace '$'{_IMPORT_PREFIX}/lib/ $out/lib/
-+  # https://github.com/NixOS/nixpkgs/issues/144170
-+  postPatch = ''
-+    substituteInPlace CMake/libfolly.pc.in \
-+      --replace-fail \
-+        ${lib.escapeShellArg "\${exec_prefix}/@LIB_INSTALL_DIR@"} \
-+        '@CMAKE_INSTALL_FULL_LIBDIR@' \
-+      --replace-fail \
-+        ${lib.escapeShellArg "\${prefix}/@CMAKE_INSTALL_INCLUDEDIR@"} \
-+        '@CMAKE_INSTALL_FULL_INCLUDEDIR@'
+   # See CMake/folly-deps.cmake in the Folly source tree.
+@@ -113,6 +115,18 @@ stdenv.mkDerivation (finalAttrs: {
+         '@CMAKE_INSTALL_FULL_INCLUDEDIR@'
    '';
  
++  postFixup = ''
++    # Sanitize header paths to avoid runtime dependencies leaking in
++    # through `__FILE__`.
++    (
++      shopt -s globstar
++      for header in "$dev/include"/**/*.h; do
++        sed -i "1i#line 1 \"$header\"" "$header"
++        remove-references-to -t "$dev" "$header"
++      done
++    )
++  '';
++
    passthru = {
+     # folly-config.cmake, will `find_package` these, thus there should be
+     # a way to ensure abi compatibility.

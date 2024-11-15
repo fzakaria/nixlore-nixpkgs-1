@@ -1,29 +1,42 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyside6: fix eval on linux
-Date: Fri, 15 Nov 2024 08:41:35 +0000
-Message-ID: <356081.rc1843389029@nixpkgs.nixlore.dev>
-In-Reply-To: <356081.rc1843242613@nixpkgs.nixlore.dev>
-References: <356081@nixpkgs.nixlore.dev> <356081.rc1843242613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rcodesign: 0.27.0 -> 0.28.0
+Date: Fri, 15 Nov 2024 08:43:41 +0000
+Message-ID: <356104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356081#discussion_r1843389029
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356104
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
-> @@ -31,15 +31,18 @@ stdenv'.mkDerivation (finalAttrs: {
-> [...]
-> +      llvmPackages.llvm
-> +      llvmPackages.libclang
-> +      python.pkgs.qt6.qtbase
-> +      python.pkgs.ninja
-> +      python.pkgs.packaging
-> +      python.pkgs.setuptools
-> +    ]
-> +    ++ lib.optional stdenv.hostPlatform.isDarwin [
+Just a straightforward version bump; we get to drop a couple patches that merged upstream!
 
-It’s being worked on ^^ https://github.com/NixOS/nixpkgs/issues/205690
+Upstream release notes [here](https://github.com/indygreg/apple-platform-rs/releases/tag/apple-codesign%2F0.28.0)
 
-Optimistically, we might be able to flip the default for 25.05.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356104
+base-commit: 26cf0447c0b468bcbaff031f090bebdfad0ee364

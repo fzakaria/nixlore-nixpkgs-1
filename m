@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaka-packager: 3.3.0 -> 3.4.0
-Date: Fri, 15 Nov 2024 16:51:57 +0000
-Message-ID: <355268.merged.1731689517@nixpkgs.nixlore.dev>
-In-Reply-To: <355268@nixpkgs.nixlore.dev>
-References: <355268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
+Date: Fri, 15 Nov 2024 17:11:41 +0000
+Message-ID: <355506.rc1844200773@nixpkgs.nixlore.dev>
+In-Reply-To: <355506.rc1839097492@nixpkgs.nixlore.dev>
+References: <355506@nixpkgs.nixlore.dev> <355506.rc1839097492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355268
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1844200773
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b0635ee76210f16cedd94a0546943e0ed91d3b0.
+> diff --git a/pkgs/development/python-modules/kfactory/default.nix b/pkgs/development/python-modules/kfactory/default.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    tomli
+> +    toolz
+> +    typer
+> +  ];
+> +
+> +  postInstall = ''
+> +    ln -s "${klayout}/lib/pymod/klayout" "$out/lib/python$(python -V | sed -E 's/Python ([0-9]+\.[0-9]+).*/\1/')/site-packages/klayout"
+> +  '';
+
+@natsukium I'd appreciate an advise on this.

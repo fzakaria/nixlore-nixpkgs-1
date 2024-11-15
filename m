@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-auth: 0.7.26 -> 0.8.0
-Date: Fri, 15 Nov 2024 22:56:34 +0000
-Message-ID: <356305.patch.325afbbdb395@nixpkgs.nixlore.dev>
-In-Reply-To: <356305@nixpkgs.nixlore.dev>
-References: <356305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.320.0 -> 2.321.0
+Date: Fri, 15 Nov 2024 22:57:50 +0000
+Message-ID: <356300.c2480096413@nixpkgs.nixlore.dev>
+In-Reply-To: <356300@nixpkgs.nixlore.dev>
+References: <356300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356305/commits/325afbbdb395077ab749702ca42b7d557f1d9568
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356300#issuecomment-2480096413
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-c-auth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~@NixOS/nix-formatting Why did nixfmt check [forced](https://github.com/NixOS/nixpkgs/actions/runs/11864577138/job/33068256231) me to make this change: https://github.com/NixOS/nixpkgs/compare/23b17df5a709373bd3cfc297994ea54d06506707..19ab04a20aade9f1ae21726c8f4304dff2cc47d5 even though I didn't touch those lines or anything around them? Did some formatting style change since last change to this file? If it did, why is it considered formatted before my commit?~
 
-diff --git a/pkgs/by-name/aw/aws-c-auth/package.nix b/pkgs/by-name/aw/aws-c-auth/package.nix
-index 70aa863a7ce2..af5d3b284a7e 100644
---- a/pkgs/by-name/aw/aws-c-auth/package.nix
-+++ b/pkgs/by-name/aw/aws-c-auth/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-auth";
--  version = "0.7.26";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-auth";
-     rev = "v${version}";
--    hash = "sha256-02dy2xgMGWkLf+HyBztbkCcazfZNAMwpJPU2gGBPokY=";
-+    hash = "sha256-wVHTfiAejAra8LnytxSJijUXHDmEwAj5D+wXOKq32B4=";
-   };
- 
-   nativeBuildInputs = [
+Sorry for the noise, I was wrong, I removed part of this assignment, that's why it needed to be reformatted. Nevermind.

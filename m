@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] SDL2: 2.30.6 -> 2.30.9
-Date: Fri, 15 Nov 2024 02:28:12 +0000
-Message-ID: <340077.c2477828494@nixpkgs.nixlore.dev>
-In-Reply-To: <340077@nixpkgs.nixlore.dev>
-References: <340077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/licenses: add missing spdxId and remove urls from licenses that have a spdxId
+Date: Fri, 15 Nov 2024 09:33:32 +0000
+Message-ID: <340360.merged.1731663212@nixpkgs.nixlore.dev>
+In-Reply-To: <340360@nixpkgs.nixlore.dev>
+References: <340360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340077#issuecomment-2477828494
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340360
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can see, the bugs are in the other packages. Let's wait.
+Merged into master as 18d463bbd5f9bb61e2efab897765424c13246117.

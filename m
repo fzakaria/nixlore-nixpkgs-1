@@ -1,15 +1,15 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.keep: fix build
-Date: Fri, 15 Nov 2024 17:22:48 +0000
-Message-ID: <355897.c2479495750@nixpkgs.nixlore.dev>
-In-Reply-To: <355897@nixpkgs.nixlore.dev>
-References: <355897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect: Reinstate v1
+Date: Fri, 15 Nov 2024 17:25:58 +0000
+Message-ID: <355758.merged.1731691558@nixpkgs.nixlore.dev>
+In-Reply-To: <355758@nixpkgs.nixlore.dev>
+References: <355758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355897#issuecomment-2479495750
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355758
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was fixed in #354697 already, so this pr would do nothing
+Merged into master as cedd087b81c6cb587b3bb75cca3bd793f813f71e.

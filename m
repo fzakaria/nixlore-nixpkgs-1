@@ -1,49 +1,130 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.rising: remove at 0.3.0
-Date: Fri, 15 Nov 2024 23:43:52 +0000
-Message-ID: <356312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.rising: remove at 0.3.0
+Date: Fri, 15 Nov 2024 23:43:53 +0000
+Message-ID: <356312.patch.53c25a89d5db@nixpkgs.nixlore.dev>
+In-Reply-To: <356312@nixpkgs.nixlore.dev>
+References: <356312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356312/commits/53c25a89d5dbfbe77d7559dbcb03738cd13c9813
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package was [archived upstream](https://github.com/PhoenixDL/rising) with no active forks.
-
-Abandoned since Jan 2024, so would be fine with backporting as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rising/default.nix         | 78 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 80 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/rising/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356312
-base-commit: 426dc46a8c68800e654a448399b24db7058a129f
+diff --git a/pkgs/development/python-modules/rising/default.nix b/pkgs/development/python-modules/rising/default.nix
+deleted file mode 100644
+index 204e71ace948..000000000000
+--- a/pkgs/development/python-modules/rising/default.nix
++++ /dev/null
+@@ -1,78 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-
+-  # build-system
+-  versioneer,
+-
+-  # dependencies
+-  lightning-utilities,
+-  numpy,
+-  torch,
+-  threadpoolctl,
+-  tqdm,
+-
+-  # tests
+-  dill,
+-  pytestCheckHook,
+-
+-  stdenv,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "rising";
+-  version = "0.3.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "PhoenixDL";
+-    repo = "rising";
+-    tag = "v${version}";
+-    hash = "sha256-sBzVTst5Tp2oZZ+Xsg3M7uAMbucL6idlpYwHvib3EaY=";
+-  };
+-
+-  pythonRelaxDeps = [ "lightning-utilities" ];
+-
+-  # Remove vendorized versioneer (incompatible with python 3.12)
+-  postPatch = ''
+-    rm versioneer.py
+-  '';
+-
+-  build-system = [ versioneer ];
+-
+-  dependencies = [
+-    lightning-utilities
+-    numpy
+-    torch
+-    threadpoolctl
+-    tqdm
+-  ];
+-
+-  nativeCheckInputs = [
+-    dill
+-    pytestCheckHook
+-  ];
+-
+-  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+-    # RuntimeError: DataLoader worker (pid(s) <...>) exited unexpectedly:
+-    "test_progressive_resize_integration"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "rising"
+-    "rising.loading"
+-    "rising.ops"
+-    "rising.random"
+-    "rising.transforms"
+-    "rising.transforms.functional"
+-    "rising.utils"
+-  ];
+-
+-  meta = {
+-    description = "High-performance data loading and augmentation library in PyTorch";
+-    homepage = "https://rising.rtfd.io";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ bcdarwin ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index f83c53188c61..63ce8623c688 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -618,6 +618,7 @@ mapAliases ({
+   retry_decorator = retry-decorator; # added 2024-01-07
+   retworkx = rustworkx; # added 2023-05-14
+   rig = throw "rig has been removed because it was pinned to python 2.7 and 3.5, failed to build and is otherwise unmaintained"; # added 2022-11-28
++  rising = throw "rising has been removed because it was abandoned and archived by upstream"; # added 2024-11-15
+   rl-coach = "rl-coach was removed because the project is discontinued and was archived by upstream"; # added 2023-05-03
+   roboschool = throw "roboschool is deprecated in favor of PyBullet and has been removed"; # added 2022-01-15
+   ronin = throw "ronin has been removed because it was unmaintained since 2018"; # added 2024-08-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e547fca55516..2cbbddc67841 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14140,8 +14140,6 @@ self: super: with self; {
+ 
+   riscv-isac = callPackage ../development/python-modules/riscv-isac { };
+ 
+-  rising = callPackage ../development/python-modules/rising { };
+-
+   ritassist = callPackage ../development/python-modules/ritassist { };
+ 
+   rivet = toPythonModule (pkgs.rivet.override {

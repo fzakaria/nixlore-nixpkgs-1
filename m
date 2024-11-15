@@ -1,45 +1,99 @@
-From: "mmkaram" <mmkaram@users.noreply.github.com>
+From: "mmkaram" <mahdykaram@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add railsy at 0.1.1
-Date: Fri, 15 Nov 2024 08:49:36 +0000
-Message-ID: <356107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mmkaram
+Date: Fri, 15 Nov 2024 08:49:37 +0000
+Message-ID: <356107.patch.bd5cbefce445@nixpkgs.nixlore.dev>
+In-Reply-To: <356107@nixpkgs.nixlore.dev>
+References: <356107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356107/commits/bd5cbefce4456bede8f5470945b931d6765cbb6d
 X-GitHub-Login: mmkaram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-added railsy package, [homepage](https://mmkaram.github.io/railsy.html)
-added mmkaram to maintainer-list
-added default.nix to railsy in pkgs/by-name/railsy
-added required top level definitions
-
-This is my first attempt at adding a package to nixpkgs, so please let me know if I did anything wrong
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+railsy: add at 0.1.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356107
-base-commit: 26cf0447c0b468bcbaff031f090bebdfad0ee364
+ maintainers/maintainer-list.nix    |  6 +++++
+ pkgs/by-name/ra/railsy/package.nix | 41 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 3 files changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ra/railsy/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e2792825044..c80e9893c15e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14569,6 +14569,12 @@
+     githubId = 16974598;
+     name = "Mike Playle";
+   };
++  mkaram = {
++    name = "Mahdy Karam";
++    email = "mahdykaram@outlook.com";
++    github = "mmkaram";
++    githubId = 64036912;
++  };
+   mkazulak = {
+     email = "kazulakm@gmail.com";
+     github = "mulderr";
+diff --git a/pkgs/by-name/ra/railsy/package.nix b/pkgs/by-name/ra/railsy/package.nix
+new file mode 100644
+index 000000000000..bed1fa9943ac
+--- /dev/null
++++ b/pkgs/by-name/ra/railsy/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  rustPlatform,
++  pkg-config,
++  openssl,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "railsy";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "mmkaram";
++    repo = "railsy";
++    rev = "ref/tags/v${version}";
++    hash = "sha256-rmU5/j2HpErcv+bSeskBSPb/CXXmPPf7cJq9+zAfnc0=";
++  };
++
++  cargoLock = {
++    lockFile = ./Cargo.lock;
++  };
++
++  buildInputs = [
++    openssl
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  PKG_CONFIG_PATH = "${openssl.dev}/lib/pkgconfig";
++
++  meta = {
++    description = "Temporary email client in Rust";
++    homepage = "https://mmkaram.github.io/railsy.html";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ lib.maintainers.mmkaram ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4034e5937f2..1558c07eafe5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5148,6 +5148,8 @@ with pkgs;
+ 
+   rainbowstream = with python3.pkgs; toPythonApplication rainbowstream;
+ 
++  railsy = callPackage ../by-name/ra/railsy { };
++
+   rapidgzip = with python3Packages; toPythonApplication rapidgzip;
+ 
+   rar = callPackage ../tools/archivers/rar { };

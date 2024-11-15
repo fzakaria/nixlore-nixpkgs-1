@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_openvi_7.5.29_=E2=86=92_7.6.30?=
-Date: Fri, 15 Nov 2024 18:09:01 +0000
-Message-ID: <350693.closed.1731694141@nixpkgs.nixlore.dev>
-In-Reply-To: <350693@nixpkgs.nixlore.dev>
-References: <350693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stardrop: init at 1.2.1
+Date: Fri, 15 Nov 2024 22:01:42 +0000
+Message-ID: <350713.rc1844574081@nixpkgs.nixlore.dev>
+In-Reply-To: <350713.rc1829801089@nixpkgs.nixlore.dev>
+References: <350713@nixpkgs.nixlore.dev> <350713.rc1829801089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350693
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350713#discussion_r1844574081
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/st/stardrop/package.nix b/pkgs/by-name/st/stardrop/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    postInstall = builtins.concatStringsSep "\n" (
+> +      map (theme: "cp ${theme} $out/lib/stardrop/Themes/${builtins.baseNameOf theme}") extraThemes
+> +    );
+> +
+> +    postFixup = ''
+> +      for size in 16 24 32 48 64 128 256; do
+> +        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+> +          magick ${./stardrop.ico} -background none -resize "$size"x"$size" -flatten \
+
+I suppose the best size would be the size of the original ico file.

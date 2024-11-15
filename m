@@ -1,47 +1,60 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanata: 1.7.0-prerelease-1 -> 1.7.0
-Date: Fri, 15 Nov 2024 05:53:04 +0000
-Message-ID: <356078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanata: 1.7.0-prerelease-1 -> 1.7.0
+Date: Fri, 15 Nov 2024 05:53:05 +0000
+Message-ID: <356078.patch.719cc9e74205@nixpkgs.nixlore.dev>
+In-Reply-To: <356078@nixpkgs.nixlore.dev>
+References: <356078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356078/commits/719cc9e74205337af0c0f0dd74e85efb40d909d3
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/jtroo/kanata/compare/v1.7.0-prerelease-1...v1.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 5 ++++-
+ pkgs/by-name/ka/kanata/package.nix                | 6 +++---
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356078
-base-commit: 5193297a6c713b829216784a2954e5462ce5971c
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index e927a3aa07ae..d1ae83c5b52f 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -12,7 +12,10 @@
+ 
+ ## Backward Incompatibilities {#sec-release-25.05-incompatibilities}
+ 
+-- Create the first release note entry in this section!
++- `kanata` was updated to v1.7.0, which introduces several breaking changes.
++  See the release notes of
++  [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
++  for more information.
+ 
+ ## Other Notable Changes {#sec-release-25.05-notable-changes}
+ 
+diff --git a/pkgs/by-name/ka/kanata/package.nix b/pkgs/by-name/ka/kanata/package.nix
+index f4b0cbbb629a..e18019c45cb0 100644
+--- a/pkgs/by-name/ka/kanata/package.nix
++++ b/pkgs/by-name/ka/kanata/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kanata";
+-  version = "1.7.0-prerelease-1";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jtroo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-eDeGVmh1gI/DhiP6gxJyGH9G9LNH1NHW0+DNuOPUnBY=";
++    sha256 = "sha256-cG9so0x0y8CbTxLOxSQwn5vG72KxHJzzTIH4lQA4MvE=";
+   };
+ 
+-  cargoHash = "sha256-Om9Thyr10wc39J6adSWgmXtvjckaEW0z68sWxUqa4wc=";
++  cargoHash = "sha256-QQrFUJ24Qnrx8+7+h9riycXZSQUdH1sXMhpDzU9AXiI=";
+ 
+   # the dependency native-windows-gui contains both README.md and readme.md,
+   # which causes a hash mismatch on systems with a case-insensitive filesystem

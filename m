@@ -1,33 +1,55 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] ciscoPacketTracer8: add maintainer gepbird
-Date: Fri, 15 Nov 2024 21:59:37 +0000
-Message-ID: <356289.patch.aeb72d953458@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ciscoPacketTracer8: add version parameter
+Date: Fri, 15 Nov 2024 21:59:38 +0000
+Message-ID: <356289.patch.46041f4f37a7@nixpkgs.nixlore.dev>
 In-Reply-To: <356289@nixpkgs.nixlore.dev>
 References: <356289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289/commits/aeb72d953458ca682d8dacf93545bcad4343d0ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289/commits/46041f4f37a762e533a70bb897c27f13c24edd59
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-index f6b81b6e69f6..fef17198f253 100644
+index fef17198f253..1c3f5f016a18 100644
 --- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
 +++ b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-@@ -111,7 +111,9 @@ stdenvNoCC.mkDerivation (args: {
-     homepage = "https://www.netacad.com/courses/packet-tracer";
-     license = lib.licenses.unfree;
-     mainProgram = "packettracer8";
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [
-+      gepbird
-+    ];
+@@ -13,6 +13,7 @@
+   makeWrapper,
+   qt5,
+   requireFile,
++  version ? "8.2.2",
+ }:
+ 
+ let
+@@ -28,14 +29,14 @@ let
+   };
+ in
+ 
+-stdenvNoCC.mkDerivation (args: {
++stdenvNoCC.mkDerivation {
+   pname = "ciscoPacketTracer8";
+ 
+-  version = "8.2.2";
++  inherit version;
+ 
+   src = requireFile {
+-    name = names.${args.version};
+-    hash = hashes.${args.version};
++    name = names.${version};
++    hash = hashes.${version};
+     url = "https://www.netacad.com";
+   };
+ 
+@@ -117,4 +118,4 @@ stdenvNoCC.mkDerivation (args: {
      platforms = [ "x86_64-linux" ];
      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
+-})
++}

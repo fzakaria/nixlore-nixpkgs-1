@@ -1,27 +1,22 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Fri, 15 Nov 2024 22:36:27 +0000
-Message-ID: <354555.rc1844615669@nixpkgs.nixlore.dev>
-In-Reply-To: <354555.rc1844603612@nixpkgs.nixlore.dev>
-References: <354555@nixpkgs.nixlore.dev> <354555.rc1844603612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyldavis: init at 3.4.1
+Date: Fri, 15 Nov 2024 22:44:51 +0000
+Message-ID: <354505.c2480070645@nixpkgs.nixlore.dev>
+In-Reply-To: <354505@nixpkgs.nixlore.dev>
+References: <354505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1844615669
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354505#issuecomment-2480070645
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  SDL2_mixer,
-> +  unrar-wrapper,
-> +}:
-> +
-> +let
-> +  assets =
-> +    (fetchzip {
-> +      url = "https://archive.org/download/SpaceCadet_Plus95/Space_Cadet.rar";
+Result of `nixpkgs-review pr 354505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have no idea! But it was already like that so I would assume it's fine?
+  4 packages built:
+
+- python311Packages.pyldavis
+- python311Packages.pyldavis.dist
+- python312Packages.pyldavis
+- python312Packages.pyldavis.dist

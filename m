@@ -1,33 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] python312Packages.mypy-boto3-sts: 1.35.0 -> 1.35.61
-Date: Fri, 15 Nov 2024 10:49:23 +0000
-Message-ID: <356143.patch.75216eff9bee@nixpkgs.nixlore.dev>
-In-Reply-To: <356143@nixpkgs.nixlore.dev>
-References: <356143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mercadopago: fix build
+Date: Fri, 15 Nov 2024 10:51:51 +0000
+Message-ID: <356138.rc1843585651@nixpkgs.nixlore.dev>
+In-Reply-To: <356138.patch.9d271656f5b9@nixpkgs.nixlore.dev>
+References: <356138@nixpkgs.nixlore.dev> <356138.patch.9d271656f5b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356143/commits/75216eff9bee7c63f92b74a20a88956d24387121
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356138#discussion_r1843585651
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mercadopago/default.nix b/pkgs/development/python-modules/mercadopago/default.nix
+> @@ -20,18 +21,24 @@ buildPythonPackage rec {
+> [...]
+> -  propagatedBuildInputs = [ requests ];
+> +  dependencies = [
+> +    requests
+> +  ];
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 6f81ff723283..df1837a8af7e 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1330,8 +1330,8 @@ rec {
-       "sha256-60qxUQtbi+Dl2osn7zkSmpTuXf8DjTKDa3XXVsJynKE=";
- 
-   mypy-boto3-sts =
--    buildMypyBoto3Package "sts" "1.35.0"
--      "sha256-YZWAwLz01/eYCMgyiniUoO6sVvlFQYM8WjKcvHCPdng=";
-+    buildMypyBoto3Package "sts" "1.35.61"
-+      "sha256-N0ZbodMgLNObUIw0aVX5paJZcHEwB5Glacu8KterTdE=";
- 
-   mypy-boto3-support =
-     buildMypyBoto3Package "support" "1.35.0"
+```suggestion
+  build-system = [
+    setuptools
+  ];
+  
+  dependencies = [
+    requests
+  ];
+```

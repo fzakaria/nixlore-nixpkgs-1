@@ -1,15 +1,17 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-powerline: init at 3.0.0
-Date: Fri, 15 Nov 2024 16:55:03 +0000
-Message-ID: <356160.c2479429188@nixpkgs.nixlore.dev>
-In-Reply-To: <356160@nixpkgs.nixlore.dev>
-References: <356160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf-language-server: remove
+Date: Fri, 15 Nov 2024 16:57:50 +0000
+Message-ID: <356199.r2439169542@nixpkgs.nixlore.dev>
+In-Reply-To: <356199@nixpkgs.nixlore.dev>
+References: <356199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356160#issuecomment-2479429188
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356199#pullrequestreview-2439169542
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @thomasjm, thanks for the PR, however I do not use Tmux, so you might want to ask someone else
+Approved.
+
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>

@@ -1,52 +1,164 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovide: fix build on linux
-Date: Fri, 15 Nov 2024 22:13:52 +0000
-Message-ID: <356292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovide: format using nixfmt
+Date: Fri, 15 Nov 2024 22:13:53 +0000
+Message-ID: <356292.patch.eb6e8e80811a@nixpkgs.nixlore.dev>
+In-Reply-To: <356292@nixpkgs.nixlore.dev>
+References: <356292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356292/commits/eb6e8e80811a6bad18d206a1864cb072420f7f2c
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **neovide: format using nixfmt**
-- **neovide: only require libtool on darwin**
-
-Fix the build on linux to fix #356136
-
-Disabled the dependency on `libtool` for linux systems
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/neovide/package.nix | 112 +++++++++++++++-------------
+ 1 file changed, 61 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356292
-base-commit: ef7b69132587d9ccbea768b20c043afce842fa50
+diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
+index d23f77669caa..f2d29044ad4f 100644
+--- a/pkgs/by-name/ne/neovide/package.nix
++++ b/pkgs/by-name/ne/neovide/package.nix
+@@ -1,27 +1,28 @@
+-{ lib
+-, rustPlatform
+-, clangStdenv
+-, fetchFromGitHub
+-, linkFarm
+-, fetchgit
+-, runCommand
+-, gn
+-, neovim
+-, ninja
+-, makeWrapper
+-, pkg-config
+-, python3
+-, removeReferencesTo
+-, apple-sdk_11
+-, cctools
+-, SDL2
+-, fontconfig
+-, xorg
+-, stdenv
+-, libglvnd
+-, libxkbcommon
+-, enableWayland ? stdenv.hostPlatform.isLinux
+-, wayland
++{
++  lib,
++  rustPlatform,
++  clangStdenv,
++  fetchFromGitHub,
++  linkFarm,
++  fetchgit,
++  runCommand,
++  gn,
++  neovim,
++  ninja,
++  makeWrapper,
++  pkg-config,
++  python3,
++  removeReferencesTo,
++  apple-sdk_11,
++  cctools,
++  SDL2,
++  fontconfig,
++  xorg,
++  stdenv,
++  libglvnd,
++  libxkbcommon,
++  enableWayland ? stdenv.hostPlatform.isLinux,
++  wayland,
+ }:
+ 
+ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+@@ -47,16 +48,18 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+         hash = "sha256-4l6ekAJy+pG27hBGT6A6LLRwbsyKinJf6PP6mMHwaAs=";
+       };
+       # The externals for skia are taken from skia/DEPS
+-      externals = linkFarm "skia-externals" (lib.mapAttrsToList
+-        (name: value: { inherit name; path = fetchgit value; })
+-        (lib.importJSON ./skia-externals.json));
++      externals = linkFarm "skia-externals" (
++        lib.mapAttrsToList (name: value: {
++          inherit name;
++          path = fetchgit value;
++        }) (lib.importJSON ./skia-externals.json)
++      );
+     in
+     runCommand "source" { } ''
+       cp -R ${repo} $out
+       chmod -R +w $out
+       ln -s ${externals} $out/third_party/externals
+-    ''
+-  ;
++    '';
+ 
+   SKIA_GN_COMMAND = "${gn}/bin/gn";
+   SKIA_NINJA_COMMAND = "${ninja}/bin/ninja";
+@@ -77,16 +80,21 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+     rustPlatform.bindgenHook
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
+ 
+-  postFixup = let
+-    libPath = lib.makeLibraryPath ([
+-      libglvnd
+-      libxkbcommon
+-      xorg.libXcursor
+-      xorg.libXext
+-      xorg.libXrandr
+-      xorg.libXi
+-    ] ++ lib.optionals enableWayland [ wayland ]);
+-  in ''
++  postFixup =
++    let
++      libPath = lib.makeLibraryPath (
++        [
++          libglvnd
++          libxkbcommon
++          xorg.libXcursor
++          xorg.libXext
++          xorg.libXrandr
++          xorg.libXi
++        ]
++        ++ lib.optionals enableWayland [ wayland ]
++      );
++    in
++    ''
+       # library skia embeds the path to its sources
+       remove-references-to -t "$SKIA_SOURCE_DIR" \
+         $out/bin/neovide
+@@ -95,18 +103,20 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+         --prefix LD_LIBRARY_PATH : ${libPath}
+     '';
+ 
+-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p $out/Applications
+-    cp -r extra/osx/Neovide.app $out/Applications
+-    ln -s $out/bin $out/Applications/Neovide.app/Contents/MacOS
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    for n in 16x16 32x32 48x48 256x256; do
+-      install -m444 -D "assets/neovide-$n.png" \
+-        "$out/share/icons/hicolor/$n/apps/neovide.png"
+-    done
+-    install -m444 -Dt $out/share/icons/hicolor/scalable/apps assets/neovide.svg
+-    install -m444 -Dt $out/share/applications assets/neovide.desktop
+-  '';
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p $out/Applications
++      cp -r extra/osx/Neovide.app $out/Applications
++      ln -s $out/bin $out/Applications/Neovide.app/Contents/MacOS
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      for n in 16x16 32x32 48x48 256x256; do
++        install -m444 -D "assets/neovide-$n.png" \
++          "$out/share/icons/hicolor/$n/apps/neovide.png"
++      done
++      install -m444 -Dt $out/share/icons/hicolor/scalable/apps assets/neovide.svg
++      install -m444 -Dt $out/share/applications assets/neovide.desktop
++    '';
+ 
+   disallowedReferences = [ SKIA_SOURCE_DIR ];
+ 

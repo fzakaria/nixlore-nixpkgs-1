@@ -1,29 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Fri, 15 Nov 2024 01:03:25 +0000
-Message-ID: <355785.rc1843063597@nixpkgs.nixlore.dev>
-In-Reply-To: <355785.patch.dbfde9db1c4f@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev> <355785.patch.dbfde9db1c4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: init at 2.1.2
+Date: Fri, 15 Nov 2024 01:03:35 +0000
+Message-ID: <356043.r2437474908@nixpkgs.nixlore.dev>
+In-Reply-To: <356043@nixpkgs.nixlore.dev>
+References: <356043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1843063597
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356043#pullrequestreview-2437474908
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/porn-vault/package.nix b/pkgs/by-name/po/porn-vault/package.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +  lib,
-> +  pnpm,
-> +  stdenvNoCC,
-> +  nodejs_22,
-> +  ffmpeg,
-> +  imagemagick,
-> +  writeShellScript,
-> +  makeWrapper,
+Sorry about the miscommunication on the earlier PR, and thanks for sending this. Since it’s identical to the previous package with a different JDK version, I’m happy to trust your testing.
 
-```suggestion
-  makeBinaryWrapper,
-```
+However, there is a mismatch between the `pkgs/by-name` path and the attribute. This will result in a `bisq` attribute that uses the default `openjdk`, which is presumably not what you want. I recommend either renaming the directory to `bisq2`, or removing the line from `all-packages.nix` entirely and using `(jdk23.override …)` directly in the package definition. I apologize that the reviewer didn’t catch this on the previous PR.

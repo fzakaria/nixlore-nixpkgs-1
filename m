@@ -1,17 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jikken: 0.8.0 -> 0.8.1-develop
-Date: Fri, 15 Nov 2024 13:38:55 +0000
-Message-ID: <355791.c2478842205@nixpkgs.nixlore.dev>
-In-Reply-To: <355791@nixpkgs.nixlore.dev>
-References: <355791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefly-iii: 6.1.21 -> 6.1.24, firefly-iii-data-importer: 1.5.6 -> 1.5.7
+Date: Fri, 15 Nov 2024 13:41:01 +0000
+Message-ID: <355838.c2478846605@nixpkgs.nixlore.dev>
+In-Reply-To: <355838@nixpkgs.nixlore.dev>
+References: <355838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355791#issuecomment-2478842205
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355838#issuecomment-2478846605
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i can manually update to 0.8.1 if we don't want this one
+## `nixpkgs-review` result
 
-That would be great.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355838`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 2 packages built:
+
+- firefly-iii
+- firefly-iii-data-importer

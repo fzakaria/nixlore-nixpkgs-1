@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyacaia-async: 0.0.10 -> 0.1.2
-Date: Fri, 15 Nov 2024 21:47:53 +0000
-Message-ID: <356131.merged.1731707273@nixpkgs.nixlore.dev>
-In-Reply-To: <356131@nixpkgs.nixlore.dev>
-References: <356131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] texturepacker: 7.4.0 -> 7.5.0, migrate to pkgs/by-name
+Date: Fri, 15 Nov 2024 21:50:46 +0000
+Message-ID: <356284.merged.1731707446@nixpkgs.nixlore.dev>
+In-Reply-To: <356284@nixpkgs.nixlore.dev>
+References: <356284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356131
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356284
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 162b5a0acda69766360dee9f984db394429950f4.
+Merged into release-24.11 as e0952cc59518ea065a7846923a910c875020a06f.

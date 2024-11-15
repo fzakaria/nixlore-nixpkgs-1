@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
-Date: Fri, 15 Nov 2024 06:54:27 +0000
-Message-ID: <355896.c2478085972@nixpkgs.nixlore.dev>
-In-Reply-To: <355896@nixpkgs.nixlore.dev>
-References: <355896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3, gtk4: only include libxkbcommon dependency when Wayland is enabled
+Date: Fri, 15 Nov 2024 06:59:35 +0000
+Message-ID: <355930.c2478092191@nixpkgs.nixlore.dev>
+In-Reply-To: <355930@nixpkgs.nixlore.dev>
+References: <355930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355896#issuecomment-2478085972
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355930#issuecomment-2478092191
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess you could if you use fetchFromGitHub instead ?
+This seems to be for staging not master?

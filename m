@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.4.1.2648 -> 0.4.3.2665
-Date: Fri, 15 Nov 2024 11:43:28 +0000
-Message-ID: <354998.c2478635874@nixpkgs.nixlore.dev>
-In-Reply-To: <354998@nixpkgs.nixlore.dev>
-References: <354998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.6.2 -> 1.8.0
+Date: Fri, 15 Nov 2024 11:49:13 +0000
+Message-ID: <354762.r2438387599@nixpkgs.nixlore.dev>
+In-Reply-To: <354762@nixpkgs.nixlore.dev>
+References: <354762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354998#issuecomment-2478635874
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354762#pullrequestreview-2438387599
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4839
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>

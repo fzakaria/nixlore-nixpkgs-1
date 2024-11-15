@@ -1,47 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] invidious: clean derivation
-Date: Fri, 15 Nov 2024 19:18:13 +0000
-Message-ID: <356256.patch.6e266cd41623@nixpkgs.nixlore.dev>
-In-Reply-To: <356256@nixpkgs.nixlore.dev>
-References: <356256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/g810-led: add to modules-list.nix
+Date: Fri, 15 Nov 2024 19:19:04 +0000
+Message-ID: <356252.c2479760049@nixpkgs.nixlore.dev>
+In-Reply-To: <356252@nixpkgs.nixlore.dev>
+References: <356252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356256/commits/6e266cd41623dc3f72a589c6474fbb652ecca15d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356252#issuecomment-2479760049
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/invidious/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index 4a7d9de5d579..6157e59d01da 100644
---- a/pkgs/by-name/in/invidious/package.nix
-+++ b/pkgs/by-name/in/invidious/package.nix
-@@ -34,7 +34,7 @@ crystal.buildCrystalPackage rec {
-     owner = "iv-org";
-     repo = "invidious";
-     fetchSubmodules = true;
--    rev = versions.invidious.rev or "v${version}";
-+    rev = versions.invidious.rev or "refs/tags/v${version}";
-     inherit (versions.invidious) hash;
-   };
- 
-@@ -128,12 +128,12 @@ crystal.buildCrystalPackage rec {
-     updateScript = ./update.sh;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Open source alternative front-end to YouTube";
-     mainProgram = "invidious";
-     homepage = "https://invidious.io/";
--    license = licenses.agpl3Plus;
--    maintainers = with maintainers; [
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-       _999eagle
-       GaetanLepage
-       sbruder
+Already cherry-picked the changes in https://github.com/NixOS/nixpkgs/pull/356226, to not use another PR. This is why I had asked for a manual backport

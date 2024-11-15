@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 24.11.1 -> 24.11.2
-Date: Fri, 15 Nov 2024 14:01:15 +0000
-Message-ID: <355849.merged.1731679275@nixpkgs.nixlore.dev>
-In-Reply-To: <355849@nixpkgs.nixlore.dev>
-References: <355849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sn-pro: 1.2.0 -> 1.3.0
+Date: Fri, 15 Nov 2024 14:01:53 +0000
+Message-ID: <355830.r2438672331@nixpkgs.nixlore.dev>
+In-Reply-To: <355830@nixpkgs.nixlore.dev>
+References: <355830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355830#pullrequestreview-2438672331
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 697569c971b2fa5009aa4015952afd1bfee4fc20.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

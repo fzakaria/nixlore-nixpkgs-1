@@ -1,31 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FlyingWombat" <FlyingWombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] root: 6.32.06 -> 6.32.08, fix on darwin, move to pkgs/by-name
-Date: Fri, 15 Nov 2024 05:45:59 +0000
-Message-ID: <355981.c2478008717@nixpkgs.nixlore.dev>
-In-Reply-To: <355981@nixpkgs.nixlore.dev>
-References: <355981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
+Date: Fri, 15 Nov 2024 05:52:23 +0000
+Message-ID: <355723.c2478015552@nixpkgs.nixlore.dev>
+In-Reply-To: <355723@nixpkgs.nixlore.dev>
+References: <355723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355981#issuecomment-2478008717
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#issuecomment-2478015552
+X-GitHub-Login: FlyingWombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 355981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Do we still need the patch? fcit5-mozc is the only package explicitly depending on bazel_7, and the build succeeds with this commit that removes the patch and .marker file removal. https://github.com/boltzmannrain/nixpkgs/commit/14d715d10896051c42359923f5e0d930e112dbce
 
-  13 packages built:
-
-- hepmc3
-- herwig
-- ns-3
-- python311Packages.hepmc3
-- python311Packages.rivet
-- python312Packages.hepmc3
-- rivet (python312Packages.rivet)
-- root
-- root.debug
-- sherpa
-- thepeg
-- xfitter
-- yoda-with-root
+We could try migrating other packages to bazel_7 to see if it works, but they might break on bazel_7 regardless.

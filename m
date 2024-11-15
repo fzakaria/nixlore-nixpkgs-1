@@ -1,47 +1,103 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] firefox{,-beta,-devedition,-esr-128}-unwrapped: some prs
-Date: Fri, 15 Nov 2024 00:04:25 +0000
-Message-ID: <356037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildMozillaMach: change tests to an attrset
+Date: Fri, 15 Nov 2024 00:04:26 +0000
+Message-ID: <356037.patch.b4137f3fbbc4@nixpkgs.nixlore.dev>
+In-Reply-To: <356037@nixpkgs.nixlore.dev>
+References: <356037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356037/commits/b4137f3fbbc4e5993d57639578b7b8b777465b4c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #356018 #289404 #349768
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f3a4421f274951117a13c4dc37ab78c2de51bd2c)
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix  | 2 +-
+ .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
+ pkgs/applications/networking/browsers/floorp/default.nix  | 4 +++-
+ .../networking/browsers/librewolf/default.nix             | 2 +-
+ 4 files changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356037
-base-commit: 6bbb777b4386ff7ebc8bd025b52665987719b36a
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index e60877c439c2..9ecc8bbbe783 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -18,7 +18,7 @@
+ , extraBuildInputs ? []
+ , extraMakeFlags ? []
+ , extraPassthru ? {}
+-, tests ? []
++, tests ? {}
+ }:
+ 
+ let
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 6a9650aed349..6bf6181e167a 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -25,7 +25,7 @@
+       license = lib.licenses.mpl20;
+       mainProgram = "firefox";
+     };
+-    tests = [ nixosTests.firefox ];
++    tests = { inherit (nixosTests) firefox; };
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-unwrapped";
+     };
+@@ -53,7 +53,7 @@
+       license = lib.licenses.mpl20;
+       mainProgram = "firefox";
+     };
+-    tests = [ nixosTests.firefox-beta ];
++    tests = { inherit (nixosTests) firefox-beta; };
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-beta-unwrapped";
+       versionSuffix = "b[0-9]*";
+@@ -84,7 +84,7 @@
+       license = lib.licenses.mpl20;
+       mainProgram = "firefox";
+     };
+-    tests = [ nixosTests.firefox-devedition ];
++    tests = { inherit (nixosTests) firefox-devedition; };
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-devedition-unwrapped";
+       versionSuffix = "b[0-9]*";
+@@ -113,7 +113,7 @@
+       license = lib.licenses.mpl20;
+       mainProgram = "firefox";
+     };
+-    tests = [ nixosTests.firefox-esr-128 ];
++    tests = { inherit (nixosTests) firefox-esr-128; };
+     updateScript = callPackage ./update.nix {
+       attrPath = "firefox-esr-128-unwrapped";
+       versionPrefix = "128";
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index c8855270ab81..81a0bbc8efde 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -57,7 +57,9 @@
+     license = lib.licenses.mpl20;
+     mainProgram = "floorp";
+   };
+-  tests = [ nixosTests.floorp ];
++  tests = {
++    inherit (nixosTests) floorp;
++  };
+ }).override {
+   # Upstream build configuration can be found at
+   # .github/workflows/src/linux/shared/mozconfig_linux_base
+diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
+index 6a1d59858d80..f6e2f20f8bc9 100644
+--- a/pkgs/applications/networking/browsers/librewolf/default.nix
++++ b/pkgs/applications/networking/browsers/librewolf/default.nix
+@@ -26,7 +26,7 @@ in
+     license = lib.licenses.mpl20;
+     mainProgram = "librewolf";
+   };
+-  tests = [ nixosTests.librewolf ];
++  tests = { inherit (nixosTests) librewolf; };
+   updateScript = callPackage ./update.nix {
+     attrPath = "librewolf-unwrapped";
+   };

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.mitmproxy
-Date: Fri, 15 Nov 2024 13:50:37 +0000
-Message-ID: <355902.closed.1731678637@nixpkgs.nixlore.dev>
-In-Reply-To: <355902@nixpkgs.nixlore.dev>
-References: <355902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpacks: 1.29.0 -> 1.29.1
+Date: Fri, 15 Nov 2024 13:58:53 +0000
+Message-ID: <355936.r2438658244@nixpkgs.nixlore.dev>
+In-Reply-To: <355936@nixpkgs.nixlore.dev>
+References: <355936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355936#pullrequestreview-2438658244
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

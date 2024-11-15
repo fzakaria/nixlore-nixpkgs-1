@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cirq-google: fix build
-Date: Fri, 15 Nov 2024 06:52:23 +0000
-Message-ID: <355905.c2478083429@nixpkgs.nixlore.dev>
-In-Reply-To: <355905@nixpkgs.nixlore.dev>
-References: <355905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.terminaltables3: init at 4.0.0
+Date: Fri, 15 Nov 2024 06:54:27 +0000
+Message-ID: <355896.c2478085972@nixpkgs.nixlore.dev>
+In-Reply-To: <355896@nixpkgs.nixlore.dev>
+References: <355896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355905#issuecomment-2478083429
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355896#issuecomment-2478085972
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.cirq-google python312Packages.cirq python311Packages.cirq-google python311Packages.cirq
+I guess you could if you use fetchFromGitHub instead ?

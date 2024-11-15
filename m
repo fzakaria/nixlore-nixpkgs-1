@@ -1,27 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimUtils: plugins shouldn't be overrided by dependencies
-Date: Fri, 15 Nov 2024 12:53:34 +0000
-Message-ID: <355680.rc1843717766@nixpkgs.nixlore.dev>
-In-Reply-To: <355680.patch.cc7ff5ea7faa@nixpkgs.nixlore.dev>
-References: <355680@nixpkgs.nixlore.dev> <355680.patch.cc7ff5ea7faa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.20.3 -> 1.21.1
+Date: Fri, 15 Nov 2024 12:53:40 +0000
+Message-ID: <356046.c2478749668@nixpkgs.nixlore.dev>
+In-Reply-To: <356046@nixpkgs.nixlore.dev>
+References: <356046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#discussion_r1843717766
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356046#issuecomment-2478749668
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
-> @@ -149,13 +149,12 @@ let
-> [...]
->      drv // { dependencies = map (pluginToDrv knownPlugins) (drv.dependencies or []); };
->  
-> -  # transitive closure of plugin dependencies (plugin needs to be a derivation)
-> -  transitiveClosure = plugin:
-> -    [ plugin ] ++ (
-> -      lib.unique (builtins.concatLists (map transitiveClosure plugin.dependencies or []))
-> -    );
-> +  reverseUniq = list: lib.reverseList (lib.unique (lib.reverseList list));
-
-Why do we need to reverse list?
+Not sure what I can do here, seems like the action that failed is not related to that PR, I can't force push to retrigger the action, so someone else needs to restart that action.

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: don't depend on setup hooks' bash eval
-Date: Fri, 15 Nov 2024 11:59:21 +0000
-Message-ID: <352976.merged.1731671961@nixpkgs.nixlore.dev>
-In-Reply-To: <352976@nixpkgs.nixlore.dev>
-References: <352976@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixosTests.gitlab
+Date: Fri, 15 Nov 2024 12:20:06 +0000
+Message-ID: <352963.closed.1731673206@nixpkgs.nixlore.dev>
+In-Reply-To: <352963@nixpkgs.nixlore.dev>
+References: <352963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352963
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c092fcf8cb19def79100e558623ede2f2f36af85.
+Closed.

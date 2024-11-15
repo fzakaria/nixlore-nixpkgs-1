@@ -1,15 +1,29 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minidlna: add package option
-Date: Fri, 15 Nov 2024 06:29:43 +0000
-Message-ID: <345770.merged.1731652183@nixpkgs.nixlore.dev>
-In-Reply-To: <345770@nixpkgs.nixlore.dev>
-References: <345770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpqxx: 7.7.5 -> 7.9.2
+Date: Fri, 15 Nov 2024 22:24:44 +0000
+Message-ID: <345941.rc1844601233@nixpkgs.nixlore.dev>
+In-Reply-To: <345941.patch.da563aa66ffd@nixpkgs.nixlore.dev>
+References: <345941@nixpkgs.nixlore.dev> <345941.patch.da563aa66ffd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345770
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345941#discussion_r1844601233
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bd0271b22992d85776a06cd79c8fdec4a97bc37.
+> diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
+> @@ -1,28 +1,51 @@
+> [...]
+> +  fetchFromGitHub,
+> +  lib,
+> +  postgresql,
+> +  python3,
+> +  stdenv,
+> +}:
+>  
+>  stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

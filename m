@@ -1,40 +1,38 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] postgresqlPackages.pgrouting: 3.6.3 -> 3.7.0
-Date: Fri, 15 Nov 2024 21:13:03 +0000
-Message-ID: <356283.patch.34bcb530b12c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] postgresqlPackages.pgsql-http: 1.6.0 -> 1.6.1
+Date: Fri, 15 Nov 2024 21:13:04 +0000
+Message-ID: <356283.patch.2b9fc77f89f0@nixpkgs.nixlore.dev>
 In-Reply-To: <356283@nixpkgs.nixlore.dev>
 References: <356283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356283/commits/34bcb530b12ce4131dc73f2a9682fe7477b5f8cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356283/commits/2b9fc77f89f0c49280c203dd122b3d6d737e96b9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
+ pkgs/servers/sql/postgresql/ext/pgsql-http.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-index 65bc5ee7c8c5..9a1c940b2888 100644
---- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
+index c71e255cdb51..11aa6dfec748 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgsql-http.nix
+@@ -2,13 +2,13 @@
  
  buildPostgresqlExtension rec {
-   pname = "pgrouting";
--  version = "3.6.3";
-+  version = "3.7.0";
+   pname = "pgsql-http";
+-  version = "1.6.0";
++  version = "1.6.1";
  
-   nativeBuildInputs = [ cmake perl ];
-   buildInputs = [ boost ];
-@@ -11,7 +11,7 @@ buildPostgresqlExtension rec {
-     owner  = "pgRouting";
-     repo   = "pgrouting";
-     rev    = "v${version}";
--    hash   = "sha256-VCoapUM7Vh4W1DUE/gWQ9YIRLbw63XlOWsgajJW+XNU=";
-+    hash   = "sha256-IwH8bEdyJyPMFYtCfWLRr+jVmS5sOr5QFOhGykGPYh4=";
+   src = fetchFromGitHub {
+     owner = "pramsey";
+     repo = "pgsql-http";
+     rev = "v${version}";
+-    hash = "sha256-CPHfx7vhWfxkXsoKTzyFuTt47BPMvzi/pi1leGcuD60=";
++    hash = "sha256-C8eqi0q1dnshUAZjIsZFwa5FTYc7vmATF3vv2CReWPM=";
    };
  
-   meta = with lib; {
+   buildInputs = [ curl ];

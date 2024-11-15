@@ -1,48 +1,29 @@
-From: "wxt" <3264117476@qq.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lime: fix build
-Date: Fri, 15 Nov 2024 10:15:52 +0000
-Message-ID: <356129.patch.04d2194ecde6@nixpkgs.nixlore.dev>
-In-Reply-To: <356129@nixpkgs.nixlore.dev>
-References: <356129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyais: 2.8.1 -> 2.8.2
+Date: Fri, 15 Nov 2024 10:16:33 +0000
+Message-ID: <356125.c2478484331@nixpkgs.nixlore.dev>
+In-Reply-To: <356125@nixpkgs.nixlore.dev>
+References: <356125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356129/commits/04d2194ecde6195480ca3e690ad0d38fb32fbe9e
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356125#issuecomment-2478484331
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lime/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lime/default.nix b/pkgs/development/python-modules/lime/default.nix
-index 39055c341f6f..d60ce35878e1 100644
---- a/pkgs/development/python-modules/lime/default.nix
-+++ b/pkgs/development/python-modules/lime/default.nix
-@@ -26,6 +26,11 @@ buildPythonPackage rec {
-     hash = "sha256-dpYOTwVf61Pom1AiODuvyHtj8lusYmWYSwozPRpX94E=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace lime/tests/test_scikit_image.py \
-+      --replace-fail "random_seed" "rng"
-+  '';
-+
-   propagatedBuildInputs = [
-     matplotlib
-     numpy
-@@ -50,11 +55,11 @@ buildPythonPackage rec {
-     "lime.lime_text"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Local Interpretable Model-Agnostic Explanations for machine learning classifiers";
-     homepage = "https://github.com/marcotcr/lime";
-     changelog = "https://github.com/marcotcr/lime/releases/tag/${version}";
--    license = licenses.bsd2;
-+    license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ khaser ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356125`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pyais
+- python311Packages.pyais.dist
+- python312Packages.pyais
+- python312Packages.pyais.dist

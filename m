@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/g810-led: init
-Date: Fri, 15 Nov 2024 12:18:55 +0000
-Message-ID: <355884.c2478692633@nixpkgs.nixlore.dev>
-In-Reply-To: <355884@nixpkgs.nixlore.dev>
-References: <355884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: fix build on Linux
+Date: Fri, 15 Nov 2024 12:19:23 +0000
+Message-ID: <356050.r2438438325@nixpkgs.nixlore.dev>
+In-Reply-To: <356050@nixpkgs.nixlore.dev>
+References: <356050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355884#issuecomment-2478692633
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356050#pullrequestreview-2438438325
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should have been. Sorry for the oversight on my part.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

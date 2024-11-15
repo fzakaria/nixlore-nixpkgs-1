@@ -1,50 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python312Packages.aioruckus: 0.42 -> 0.42
-Date: Fri, 15 Nov 2024 20:17:24 +0000
-Message-ID: <356272.patch.c855128e2c38@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python312Packages.aiostreammagic: 2.8.4 -> 2.8.5 (#355394)
+Date: Fri, 15 Nov 2024 20:17:25 +0000
+Message-ID: <356272.patch.c7d2c63edcb0@nixpkgs.nixlore.dev>
 In-Reply-To: <356272@nixpkgs.nixlore.dev>
 References: <356272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272/commits/c855128e2c38e17671a531ac8db499924ea2fcf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272/commits/c7d2c63edcb0e2f10d0ab04c90fa2b3a97fbef25
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ms264556/aioruckus/compare/refs/tags/v0.42...v0.42
 ---
- pkgs/development/python-modules/aioruckus/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiostreammagic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioruckus/default.nix b/pkgs/development/python-modules/aioruckus/default.nix
-index e38c13e78269..554c38b3f210 100644
---- a/pkgs/development/python-modules/aioruckus/default.nix
-+++ b/pkgs/development/python-modules/aioruckus/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/aiostreammagic/default.nix b/pkgs/development/python-modules/aiostreammagic/default.nix
+index cc8f71f1a851..ce01f37d6c59 100644
+--- a/pkgs/development/python-modules/aiostreammagic/default.nix
++++ b/pkgs/development/python-modules/aiostreammagic/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "aioruckus";
--  version = "0.41";
-+  version = "0.42";
+   pname = "aiostreammagic";
+-  version = "2.8.4";
++  version = "2.8.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "ms264556";
-     repo = "aioruckus";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-acu0EWP/k0qyylPtM8IBxhJhhQhXpbG2NheYpD8RTG8=";
-+    hash = "sha256-UfyB3qGEDOQ39YA1AueCBXeoJhGH+XDCLZSFA+kpT2k=";
+   disabled = pythonOlder "3.11";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "noahhusby";
+     repo = "aiostreammagic";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-TleCQjx1s8S1YTxh/d1T3oozQAwzPTCurzjLjDCebik=";
++    hash = "sha256-1/9cpdKRr7O4Ji34OSkbBudSedTAt50oGZBc88XNI18=";
    };
  
-   build-system = [ setuptools ];
-@@ -50,6 +50,8 @@ buildPythonPackage rec {
-     "test_current_active_clients"
-     "test_mesh_info"
-     "test_system_info"
-+    # Network access to Ruckus Cloud API
-+    "test_r1_connect_no_webserver_error"
-   ];
- 
-   meta = with lib; {
+   pythonRelaxDeps = [ "websockets" ];

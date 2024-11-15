@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.brian2: fix build
-Date: Fri, 15 Nov 2024 06:22:00 +0000
-Message-ID: <355662.c2478045684@nixpkgs.nixlore.dev>
-In-Reply-To: <355662@nixpkgs.nixlore.dev>
-References: <355662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.17.0 -> 1.18.0
+Date: Fri, 15 Nov 2024 06:23:06 +0000
+Message-ID: <356044.merged.1731651786@nixpkgs.nixlore.dev>
+In-Reply-To: <356044@nixpkgs.nixlore.dev>
+References: <356044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355662#issuecomment-2478045684
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356044
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.brian2 python311Packages.brian2
+Merged into master as d9514ab76b8b73f9b30017ea9477190f6dd3d9e8.

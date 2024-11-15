@@ -1,15 +1,16 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] globalprotect-openconnect_2: init at 2.3.9
-Date: Fri, 15 Nov 2024 17:28:08 +0000
-Message-ID: <350777.closed.1731691688@nixpkgs.nixlore.dev>
-In-Reply-To: <350777@nixpkgs.nixlore.dev>
-References: <350777@nixpkgs.nixlore.dev>
+Subject: Re: GraalVM Native Image is broken on Mac
+Date: Fri, 15 Nov 2024 18:07:52 +0000
+Message-ID: <350909.c2479637644@nixpkgs.nixlore.dev>
+In-Reply-To: <350909@nixpkgs.nixlore.dev>
+References: <350909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350777
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350909#issuecomment-2479637644
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Came across this; thank you for the fix. 
+I was on 24-05 -- will try unstable.

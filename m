@@ -1,43 +1,25 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ox: 0.6.10 -> 0.7.1
-Date: Fri, 15 Nov 2024 14:35:43 +0000
-Message-ID: <356179.c2479030791@nixpkgs.nixlore.dev>
-In-Reply-To: <356179@nixpkgs.nixlore.dev>
-References: <356179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] osu-lazer{,-bin}: 2024.1009.1 -> 2024.1115.3
+Date: Fri, 15 Nov 2024 14:42:59 +0000
+Message-ID: <356157.c2479044312@nixpkgs.nixlore.dev>
+In-Reply-To: <356157@nixpkgs.nixlore.dev>
+References: <356157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356179#issuecomment-2479030791
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356157#issuecomment-2479044312
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> osu.AppImage> curl: (22) The requested URL returned error: 404
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I did successfully built `osu-lazer-bin` before opening this PR, perhaps upstream removed the AppImage?
 
-Command: `nixpkgs-review pr 356179`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ox
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- cargo-mutants
-- ox
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- ox
-- vimPlugins.typst-preview-nvim
-- websocat
+```shellsession                                                                                                                                                                                                                                                                 
+$ nix-build -A osu-lazer-bin
+/nix/store/9qpc5n4z9a1m2343f7zzm51w0mc3zdpp-osu-lazer-bin-2024.1115.1
+                                                                                                                                                                                                                                                                       
+$ nix-build -A osu-lazer-bin.src
+/nix/store/m6r12jxf1wppva2jsmns2791yjqrch14-osu.AppImage
+```

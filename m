@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chez: 10.0.0 -> 10.1.0
-Date: Fri, 15 Nov 2024 02:04:57 +0000
-Message-ID: <356057.patch.a969802fdf4d@nixpkgs.nixlore.dev>
-In-Reply-To: <356057@nixpkgs.nixlore.dev>
-References: <356057@nixpkgs.nixlore.dev>
+Subject: python: stop using package parameters to control build options
+Date: Fri, 15 Nov 2024 02:07:04 +0000
+Message-ID: <356058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356057/commits/a969802fdf4d33dafa20189613562180d9ea1454
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356058
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chez/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/by-name/ch/chez/package.nix b/pkgs/by-name/ch/chez/package.nix
-index de998e550b41..52c8821bd2d1 100644
---- a/pkgs/by-name/ch/chez/package.nix
-+++ b/pkgs/by-name/ch/chez/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "chez-scheme";
--  version = "10.0.0";
-+  version = "10.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/cisco/ChezScheme/releases/download/v${finalAttrs.version}/csv${finalAttrs.version}.tar.gz";
--    hash = "sha256-03GZASte0ZhcQGnWqH/xjl4fWi3yfkApkfr0XcTyIyw=";
-+    hash = "sha256-kYGmyMSrXl0y2Hn/FZ0zWlDU+LOIYRriKiY+kyw1OYs=";
-   };
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+The [python package](https://github.com/NixOS/nixpkgs/blob/cea28c811faadb50bee00d433bbf2fea845a43e4/pkgs/development/interpreters/python/cpython/default.nix) currently uses non-standard parameters to control build options. However, a number of these have actually become standard nix environment variables that should be looked up at build time. Specifically:
+
+- https://github.com/NixOS/nixpkgs/blob/cea28c811faadb50bee00d433bbf2fea845a43e4/pkgs/development/interpreters/python/cpython/default.nix#L75-L76 corresponds to the environment variable `NIX_ENFORCE_PURITY`
+- https://github.com/NixOS/nixpkgs/blob/cea28c811faadb50bee00d433bbf2fea845a43e4/pkgs/development/interpreters/python/cpython/default.nix#L65-L67 corresponds to the (inverse of the) environment variable `NIX_ENFORCE_NO_NATIVE`
+
+Additionally:
+
+- https://github.com/NixOS/nixpkgs/blob/cea28c811faadb50bee00d433bbf2fea845a43e4/pkgs/development/interpreters/python/cpython/default.nix#L69-L70 appears to have no more reason to exist, and
+- https://github.com/NixOS/nixpkgs/blob/cea28c811faadb50bee00d433bbf2fea845a43e4/pkgs/development/interpreters/python/cpython/default.nix#L72-L73 should probably be in a `let`, as I can't see a good reason to want to manually disable it.
+- https://github.com/NixOS/nixpkgs/blob/cea28c811faadb50bee00d433bbf2fea845a43e4/pkgs/development/interpreters/python/cpython/default.nix#L60 should be replaced by `finalAttrs.stdenv.hostPlatform.isStatic`
+
+## Notify maintainers
+
+@mweinelt @natsukium
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356058

@@ -1,49 +1,120 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mdp: drop
-Date: Fri, 15 Nov 2024 10:23:37 +0000
-Message-ID: <356134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mdp: drop
+Date: Fri, 15 Nov 2024 10:23:38 +0000
+Message-ID: <356134.patch.4d1d9e9ba090@nixpkgs.nixlore.dev>
+In-Reply-To: <356134@nixpkgs.nixlore.dev>
+References: <356134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356134/commits/4d1d9e9ba090a85d0004beda97b5e321acc6d326
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream's doc https://mdpdocs.readthedocs.io/ in pypi can't be viewed. It fails to build for so long and doesn't update. There's nothing depend on it so we can remove it.
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mdp/default.nix            | 68 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 70 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/mdp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356134
-base-commit: 5e2ac4cf3ecdc1541ec1c884197793f956f1ff57
+diff --git a/pkgs/development/python-modules/mdp/default.nix b/pkgs/development/python-modules/mdp/default.nix
+deleted file mode 100644
+index 69102cddcd3f..000000000000
+--- a/pkgs/development/python-modules/mdp/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  future,
+-  joblib,
+-  numpy,
+-  pytest,
+-  pythonOlder,
+-  scikit-learn,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "mdp";
+-  version = "3.6";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "MDP";
+-    inherit version;
+-    hash = "sha256-rFKmUsy67RhX/xIJhi8Dv5sG0JOxJgb7QQeH2jqmWg4=";
+-  };
+-
+-  postPatch = ''
+-    # https://github.com/mdp-toolkit/mdp-toolkit/issues/92
+-    substituteInPlace mdp/utils/routines.py \
+-      --replace numx.typeDict numx.sctypeDict
+-    substituteInPlace mdp/test/test_NormalizingRecursiveExpansionNode.py \
+-      --replace py.test"" "pytest"
+-    substituteInPlace mdp/test/test_RecursiveExpansionNode.py \
+-      --replace py.test"" "pytest"
+-  '';
+-
+-  propagatedBuildInputs = [
+-    future
+-    numpy
+-  ];
+-
+-  nativeCheckInputs = [
+-    joblib
+-    pytest
+-    scikit-learn
+-  ];
+-
+-  pythonImportsCheck = [
+-    "mdp"
+-    "bimdp"
+-  ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    pytest --seed 7710873 mdp
+-    pytest --seed 7710873 bimdp
+-
+-    runHook postCheck
+-  '';
+-
+-  meta = with lib; {
+-    description = "Library for building complex data processing software by combining widely used machine learning algorithms";
+-    homepage = "https://mdp-toolkit.github.io/";
+-    changelog = "https://github.com/mdp-toolkit/mdp-toolkit/blob/MDP-${version}/CHANGES";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ nico202 ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 98f605fa667b..1ecd2a8fa8f0 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -336,6 +336,7 @@ mapAliases ({
+   mask-rcnn = throw "mask-rcnn has been removed as it is unmaintained and its dependency imgaug no longer builds"; # added 2023-07-10
+   mac_alias = mac-alias; # added 2024-01-07
+   MDP = mdp; # added 2023-02-19
++  mdp = throw "mdp has been removed as it is unmaintained and broken"; # added 2024-11-23
+   MechanicalSoup = mechanicalsoup; # added 2021-06-01
+   memcached = python-memcached; # added 2022-05-06
+   mailman = throw "Please use pkgs.mailman"; # added 2022-04-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 27e56d5cfedb..c4cd60b6fad7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7925,8 +7925,6 @@ self: super: with self; {
+ 
+   mdutils = callPackage ../development/python-modules/mdutils { };
+ 
+-  mdp = callPackage ../development/python-modules/mdp { };
+-
+   mean-average-precision = callPackage ../development/python-modules/mean-average-precision { };
+ 
+   measurement = callPackage ../development/python-modules/measurement { };

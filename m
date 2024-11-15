@@ -1,20 +1,18 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macskk: init at 1.4.1
-Date: Fri, 15 Nov 2024 05:32:56 +0000
-Message-ID: <355636.c2477995895@nixpkgs.nixlore.dev>
-In-Reply-To: <355636@nixpkgs.nixlore.dev>
-References: <355636@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages_latest.nodejs
+Date: Fri, 15 Nov 2024 05:35:45 +0000
+Message-ID: <355919.c2477998815@nixpkgs.nixlore.dev>
+In-Reply-To: <355919@nixpkgs.nixlore.dev>
+References: <355919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355636#issuecomment-2477995895
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2477998815
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I forgot to reply. undmg does not support the .dmg file released by upstream, because the dmg has APFS in it and undmg seems only supports HFS.
 
-```
-nix run nixpkgs#undmg -- macSKK-1.4.1.dmg
-error: only HFS file systems are supported.
-```
+> OK that's definitely interesting! Could you confirm if the test passes if you revert [nodejs/node@a094a81](https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815)?
+
+Well this patch does not apply. https://github.com/JohnRTitor/nixpkgs/commit/24c5cc0adbf278652bdbf5695674f824f7f20c23

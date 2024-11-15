@@ -1,15 +1,17 @@
-From: "mmkaram" <mmkaram@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add railsy at 0.1.1
-Date: Fri, 15 Nov 2024 17:36:27 +0000
-Message-ID: <356107.closed.1731692187@nixpkgs.nixlore.dev>
-In-Reply-To: <356107@nixpkgs.nixlore.dev>
-References: <356107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2024.09.27 -> 2024.11.14
+Date: Fri, 15 Nov 2024 17:38:40 +0000
+Message-ID: <356059.r2439262769@nixpkgs.nixlore.dev>
+In-Reply-To: <356059@nixpkgs.nixlore.dev>
+References: <356059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356107
-X-GitHub-Login: mmkaram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356059#pullrequestreview-2439262769
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>

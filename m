@@ -1,38 +1,15 @@
-From: "zi3m5f" <113244000+zi3m5f@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lunatask: 2.0.12 -> 2.0.13
-Date: Fri, 15 Nov 2024 11:41:11 +0000
-Message-ID: <356154.patch.82912474cbfa@nixpkgs.nixlore.dev>
-In-Reply-To: <356154@nixpkgs.nixlore.dev>
-References: <356154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] postgresql_16: 16.4 -> 16.5
+Date: Fri, 15 Nov 2024 11:41:55 +0000
+Message-ID: <356153.c2478633421@nixpkgs.nixlore.dev>
+In-Reply-To: <356153@nixpkgs.nixlore.dev>
+References: <356153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356154/commits/82912474cbfafce39d84e95f805dd3db1cc79869
-X-GitHub-Login: zi3m5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356153#issuecomment-2478633421
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://lunatask.app/releases/2.0.13
----
- pkgs/by-name/lu/lunatask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lu/lunatask/package.nix b/pkgs/by-name/lu/lunatask/package.nix
-index 92277537961a..fb328d331b2f 100644
---- a/pkgs/by-name/lu/lunatask/package.nix
-+++ b/pkgs/by-name/lu/lunatask/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- let
--  version = "2.0.12";
-+  version = "2.0.13";
-   pname = "lunatask";
- 
-   src = fetchurl {
-     url = "https://lunatask.app/download/Lunatask-${version}.AppImage";
--    hash = "sha256-z1c3ACIRF8+iIy4ihEWqRDzalHyN5AvOdBxQG9sCXVs=";
-+    hash = "sha256-/OIIyl43oItg0XEbhEnB+rPBcY3XuQlurL5Ad+0T3aM=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Duplicates #356152.

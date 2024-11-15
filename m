@@ -1,68 +1,41 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ciscoPacketTracer8: nixfmt
-Date: Fri, 15 Nov 2024 21:59:35 +0000
-Message-ID: <356289.patch.f2b47bffd00b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ciscoPacketTracer8: remove `with lib;`, order `meta` attrs
+Date: Fri, 15 Nov 2024 21:59:36 +0000
+Message-ID: <356289.patch.b5047459f9cc@nixpkgs.nixlore.dev>
 In-Reply-To: <356289@nixpkgs.nixlore.dev>
 References: <356289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289/commits/f2b47bffd00ba103eea3bcc62b3926892d14805d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289/commits/b5047459f9ccb75c513e2b06014711333f501dd0
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ci/ciscoPacketTracer8/package.nix | 35 +++++++++++--------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+ pkgs/by-name/ci/ciscoPacketTracer8/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-index 8c29081bf79e..01ae0ae1f7f1 100644
+index 01ae0ae1f7f1..f6b81b6e69f6 100644
 --- a/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
 +++ b/pkgs/by-name/ci/ciscoPacketTracer8/package.nix
-@@ -1,17 +1,18 @@
--{ stdenvNoCC
--, lib
--, alsa-lib
--, autoPatchelfHook
--, copyDesktopItems
--, dbus
--, dpkg
--, expat
--, fontconfig
--, glib
--, makeDesktopItem
--, makeWrapper
--, qt5
--, requireFile
-+{
-+  stdenvNoCC,
-+  lib,
-+  alsa-lib,
-+  autoPatchelfHook,
-+  copyDesktopItems,
-+  dbus,
-+  dpkg,
-+  expat,
-+  fontconfig,
-+  glib,
-+  makeDesktopItem,
-+  makeWrapper,
-+  qt5,
-+  requireFile,
- }:
+@@ -106,13 +106,13 @@ stdenvNoCC.mkDerivation (args: {
+     inherit hashes;
+   };
  
- let
-@@ -91,7 +92,11 @@ stdenvNoCC.mkDerivation (args: {
-       desktopName = "Cisco Packet Tracer 8";
-       icon = "ciscoPacketTracer8";
-       exec = "packettracer8 %f";
--      mimeTypes = [ "application/x-pkt" "application/x-pka" "application/x-pkz" ];
-+      mimeTypes = [
-+        "application/x-pkt"
-+        "application/x-pka"
-+        "application/x-pkz"
-+      ];
-     })
-   ];
- 
+-  meta = with lib; {
++  meta = {
+     description = "Network simulation tool from Cisco";
+     homepage = "https://www.netacad.com/courses/packet-tracer";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ ];
+-    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.unfree;
+     mainProgram = "packettracer8";
++    maintainers = with lib.maintainers; [ ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ })

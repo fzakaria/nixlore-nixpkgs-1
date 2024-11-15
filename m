@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.5.57 -> 1.6.30
-Date: Thu, 14 Nov 2024 21:33:16 +0000
-Message-ID: <349683.c2477453206@nixpkgs.nixlore.dev>
-In-Reply-To: <349683@nixpkgs.nixlore.dev>
-References: <349683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
+Date: Fri, 15 Nov 2024 15:48:02 +0000
+Message-ID: <349714.rc1844085810@nixpkgs.nixlore.dev>
+In-Reply-To: <349714.patch.250ac961c138@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev> <349714.patch.250ac961c138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2477453206
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1844085810
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think part of the problem is that upstream also don’t care to support any version *newer* than their exact pins. So pinning Pandoc for the entire distro based on one binary package we ship seems unreasonable, though maybe we could get away with just shipping the latest more than we could the current policy. (Still, it doesn’t seem unlikely that it’ll turn out that another mismatching Quarto dependency version will become the next problem.)
+> diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
+> @@ -1,25 +1,58 @@
+> [...]
+> +    qt6.qtbase
+> +    qt6.qtsvg
+> +  ];
+> +
+> +  # Correction : buildSystem -> nativeBuildInputs
+> +  nativeBuildInputs = with pythonPackages; [
+> +    setuptools
+> +    qt6.wrapQtAppsHook # Déplacé ici car c'est un outil de build
+
+English please, the comment is unnecessary.

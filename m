@@ -1,76 +1,45 @@
-From: "pagedmov" <kylerclay@proton.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] breezex-cursor: init at 2.0.1
-Date: Fri, 15 Nov 2024 07:16:40 +0000
-Message-ID: <356086.patch.f2733ff74788@nixpkgs.nixlore.dev>
-In-Reply-To: <356086@nixpkgs.nixlore.dev>
-References: <356086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.captum: init at 0.7.0
+Date: Fri, 15 Nov 2024 07:31:14 +0000
+Message-ID: <356087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356086/commits/f2733ff7478862691e94d88bcaf76040ff04010a
-X-GitHub-Login: km-clay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/breezex-cursor/package.nix | 51 ++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/br/breezex-cursor/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/br/breezex-cursor/package.nix b/pkgs/by-name/br/breezex-cursor/package.nix
-new file mode 100644
-index 000000000000..395618fbad40
---- /dev/null
-+++ b/pkgs/by-name/br/breezex-cursor/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  fetchzip,
-+  clickgen,
-+  nix-update-script,
-+  lib,
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "breezex-cursor";
-+  version = "2.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ful1e5";
-+    repo = "BreezeX_Cursor";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-P9LgQb3msq6YydK5RIk5yykUd9SL2GQbC4aH4F8LUF0=";
-+  };
-+
-+  nativeBuildInputs = [ clickgen ];
-+
-+  bitmaps = fetchzip {
-+    url = "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/bitmaps.zip";
-+    hash = "sha256-JncEE+G4tPgcLgabe/dD7DOVMLOWCI7e+3VdmXuZSo8=";
-+  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    ctgen configs/x.build.toml -p x11 -d "$bitmaps/BreezeX-Dark" -n "BreezeX-Dark" -c "Extended KDE Dark (v2.0.1)"
-+    ctgen configs/x.build.toml -p x11 -d "$bitmaps/BreezeX-Black" -n "BreezeX-Black" -c "Extended KDE Black (v2.0.1)"
-+    ctgen configs/x.build.toml -p x11 -d "$bitmaps/BreezeX-Light" -n "BreezeX-Light" -c "Extended KDE Light (v2.0.1)"
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -dm 0755 $out/share/icons
-+    cp -rf themes/* $out/share/icons/
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Extended KDE cursor theme, inspired by KDE Breeze";
-+    homepage = "https://github.com/ful1e5/BreezeX_Cursor";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ pagedMov ];
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356087
+base-commit: 1e93f06209599abf7542e6b3de83d0d9c1dd5d12

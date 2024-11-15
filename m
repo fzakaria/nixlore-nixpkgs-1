@@ -1,47 +1,36 @@
-From: "BastianAsmussen" <BastianAsmussen@users.noreply.github.com>
+From: "Bastian Asmussen" <bastian@asmussen.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docker-init: init at v1.3.0
-Date: Fri, 15 Nov 2024 14:55:39 +0000
-Message-ID: <356191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add BastianAsmussen
+Date: Fri, 15 Nov 2024 14:55:40 +0000
+Message-ID: <356191.patch.41f5151102c6@nixpkgs.nixlore.dev>
+In-Reply-To: <356191@nixpkgs.nixlore.dev>
+References: <356191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356191/commits/41f5151102c622d8112ed8b803b4f9a614decb3a
 X-GitHub-Login: BastianAsmussen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the [docker-init CLI plugin](https://docs.docker.com/reference/cli/docker/init) found in Docker Desktop as a togglable attribute in the docker package like [other docker CLI plugins](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/docker/sbom.nix).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356191
-base-commit: 6369dcd1327af7e075dd1b3d57eb8d67aecae88f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5e2792825044..6ad35e2bcbac 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2474,6 +2474,13 @@
+     githubId = 6987136;
+     keys = [ { fingerprint = "2C6D 37D4 6AA1 DCDA BE8D  F346 43E2 CF4C 01B9 4940"; } ];
+   };
++  BastianAsmussen = {
++    name = "Bastian Asmussen";
++    email = "bastian@asmussen.tech";
++    github = "BastianAsmussen";
++    githubId = 76102128;
++    keys = [ { fingerprint = "3B11 7469 0893 85E7 16C2  7CD9 0FE5 A355 DBC9 2568"; } ];
++  };
+   basvandijk = {
+     email = "v.dijk.bas@gmail.com";
+     github = "basvandijk";

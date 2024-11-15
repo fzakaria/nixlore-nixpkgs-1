@@ -1,17 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.clang: move add-nostdlibinc-flag.patch to cc-wrapper
-Date: Fri, 15 Nov 2024 12:34:23 +0000
-Message-ID: <356162.c2478717289@nixpkgs.nixlore.dev>
-In-Reply-To: <356162@nixpkgs.nixlore.dev>
-References: <356162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitlab: update bundler version
+Date: Fri, 15 Nov 2024 12:37:00 +0000
+Message-ID: <356165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356162#issuecomment-2478717289
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356165
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that apparently the `libc++` test case used to justify the LLVM patch previously now works without passing the flag at all (per discussion on Matrix), It would be good to verify if we actually need this. e.g., if we’re not passing it to GCC, is GCC currently leaky in the same way Clang would be without this flag? If so, then I don’t think it’s worth it to bother passing it at all, given the pitfalls.
+Bot-based backport to `release-24.11`, triggered by a label in #356159.
 
-cc @NixOS/llvm @NixOS/stdenv
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356165
+base-commit: d56e800c3c58240b44afa072878c67589f528f23

@@ -1,16 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
-Date: Fri, 15 Nov 2024 19:14:21 +0000
-Message-ID: <353513.c2479752585@nixpkgs.nixlore.dev>
-In-Reply-To: <353513@nixpkgs.nixlore.dev>
-References: <353513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexgui: unstable-2023-1-7 -> 0.10-unstable-2024-11-03
+Date: Fri, 15 Nov 2024 19:29:42 +0000
+Message-ID: <353531.merged.1731698982@nixpkgs.nixlore.dev>
+In-Reply-To: <353531@nixpkgs.nixlore.dev>
+References: <353531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2479752585
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353531
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need to backport this PR since branch-off happened yesterday.
-cc @fricklerhandwerk @hsjobeki
+Merged into master as 9eea90d9cf159001554e9899352dfd2f9a474eab.

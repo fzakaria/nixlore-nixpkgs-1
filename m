@@ -1,28 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mlxtend: 0.23.1 -> 0.23.2
-Date: Fri, 15 Nov 2024 12:33:17 +0000
-Message-ID: <355306.rc1843696417@nixpkgs.nixlore.dev>
-In-Reply-To: <355306.patch.2c60aa206cec@nixpkgs.nixlore.dev>
-References: <355306@nixpkgs.nixlore.dev> <355306.patch.2c60aa206cec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] termscp: enable tests, new apple sdk, refactor
+Date: Fri, 15 Nov 2024 13:09:34 +0000
+Message-ID: <355503.c2478777379@nixpkgs.nixlore.dev>
+In-Reply-To: <355503@nixpkgs.nixlore.dev>
+References: <355503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355306#discussion_r1843696417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355503#issuecomment-2478777379
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlxtend/default.nix b/pkgs/development/python-modules/mlxtend/default.nix
-> @@ -24,12 +24,12 @@ buildPythonPackage rec {
->      owner = "rasbt";
->      repo = pname;
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-FlP6UqX/Ejk9c3Enm0EJ0xqy7iOhDlFqjWWxd4VIczQ=";
-> +    hash = "sha256-zkHc7jARGQf2YzQb1d2u/wKgqAAXk+WdNnu0cKvIAvQ=";
->    };
->  
->    nativeBuildInputs = [ setuptools ];
+## `nixpkgs-review` result
 
-```suggestion
-  build-system = [ setuptools ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355503`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- termscp

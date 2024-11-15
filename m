@@ -1,43 +1,27 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 1.7.7 -> 2.0.0
-Date: Fri, 15 Nov 2024 14:07:55 +0000
-Message-ID: <354002.c2478944195@nixpkgs.nixlore.dev>
-In-Reply-To: <354002@nixpkgs.nixlore.dev>
-References: <354002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tesseract: 5.3.4 -> 5.5.0
+Date: Fri, 15 Nov 2024 14:14:49 +0000
+Message-ID: <353902.rc1843889442@nixpkgs.nixlore.dev>
+In-Reply-To: <353902.patch.efad6261977a@nixpkgs.nixlore.dev>
+References: <353902@nixpkgs.nixlore.dev> <353902.patch.efad6261977a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354002#issuecomment-2478944195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353902#discussion_r1843889442
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
+> @@ -21,26 +36,29 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> +  passthru.updateScript = nix-update-script { };
+>    meta = {
+>      description = "OCR engine";
+>      homepage = "https://github.com/tesseract-ocr/tesseract";
+>      license = lib.licenses.asl20;
+> -    maintainers = [ ];
+> +    maintainers = with lib.maintainers; [ patrickdag ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354002`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- nerdctl
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- nerdctl
+Can you make this a separate commit, too.

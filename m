@@ -1,33 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mlncn" <mlncn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ftx-prog: init at 0.4
-Date: Thu, 31 Oct 2024 09:57:22 +0000
-Message-ID: <315229.rc1824181735@nixpkgs.nixlore.dev>
-In-Reply-To: <315229.patch.90069952aca7@nixpkgs.nixlore.dev>
-References: <315229@nixpkgs.nixlore.dev> <315229.patch.90069952aca7@nixpkgs.nixlore.dev>
+Subject: Re: plasma6: black screen with a cursor after login
+Date: Fri, 15 Nov 2024 19:09:00 +0000
+Message-ID: <315246.c2479742595@nixpkgs.nixlore.dev>
+In-Reply-To: <315246@nixpkgs.nixlore.dev>
+References: <315246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315229#discussion_r1824181735
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315246#issuecomment-2479742595
+X-GitHub-Login: mlncn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ft/ftx-prog/package.nix b/pkgs/by-name/ft/ftx-prog/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ libftdi libusb1 ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv ftx_prog $out/bin
-
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/bin
-    mv ftx_prog $out/bin
-    runHook postInstall
-```
+How do you check the package dependency chain for qt5 libraries instead of qt6?  (May have run into this same problem, but don't have any of the same packages mentioned so far.)

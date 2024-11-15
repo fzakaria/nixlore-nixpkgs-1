@@ -1,33 +1,20 @@
-From: "Silvio Ankermann" <silvio.ankermann@cloudandheat.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sphinx-multiversion: Fix homepage urls
-Date: Fri, 15 Nov 2024 17:04:06 +0000
-Message-ID: <356225.patch.18c9dbc34f05@nixpkgs.nixlore.dev>
-In-Reply-To: <356225@nixpkgs.nixlore.dev>
-References: <356225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] nixos/g810-led: init
+Date: Fri, 15 Nov 2024 17:08:30 +0000
+Message-ID: <356226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356225/commits/18c9dbc34f0546e7e6b61eaa6db5c9ac103262b4
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356226
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinx-multiversion/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #355884.
 
-diff --git a/pkgs/development/python-modules/sphinx-multiversion/default.nix b/pkgs/development/python-modules/sphinx-multiversion/default.nix
-index 754f8038cc59..9b6d60c7b139 100644
---- a/pkgs/development/python-modules/sphinx-multiversion/default.nix
-+++ b/pkgs/development/python-modules/sphinx-multiversion/default.nix
-@@ -28,8 +28,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Sphinx extension for building self-hosted versioned docs.";
--    homepage = "https://holzhaus.github.io/sphinx-multiversion";
--    changelog = "https://github.com/Holzhaus/sphinx-multiversion/releases/tag/v${version}";
-+    homepage = "https://sphinx-contrib.github.io/multiversion";
-+    changelog = "https://github.com/sphinx-contrib/multiversion/releases/tag/v${version}";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ cynerd ];
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356226
+base-commit: 8874a5ae6f8009a4a37b99e1a3578e5a9ddf35bf

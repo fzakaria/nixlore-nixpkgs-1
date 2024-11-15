@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] postgresql: update to new minor versions
-Date: Fri, 15 Nov 2024 08:38:58 +0000
-Message-ID: <356007.r2437984340@nixpkgs.nixlore.dev>
-In-Reply-To: <356007@nixpkgs.nixlore.dev>
-References: <356007@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages_latest.nodejs
+Date: Fri, 15 Nov 2024 08:39:03 +0000
+Message-ID: <355919.c2478238504@nixpkgs.nixlore.dev>
+In-Reply-To: <355919@nixpkgs.nixlore.dev>
+References: <355919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356007#pullrequestreview-2437984340
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2478238504
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm absolutely not going to wait >10h until CI considers this PR worth for consideration. Merging.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Well you would need to first apply https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815 and confirm it's still an issue with that patch applies, then cherry-pick my commit on top of it. It should make its way to a future minor or patch release yes.

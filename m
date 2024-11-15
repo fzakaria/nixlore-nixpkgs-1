@@ -1,36 +1,20 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `nihstro`
-Date: Fri, 15 Nov 2024 11:19:15 +0000
-Message-ID: <356148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linux/common-config: enable Intel TDX guest support
+Date: Fri, 15 Nov 2024 11:20:30 +0000
+Message-ID: <356149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356148
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356149
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #344372.
 
-3DS shader assembler and disassembler
-
-## Metadata
-
-* homepage URL: https://github.com/neobrain/nihstro
-* source URL: https://github.com/neobrain/nihstro
-* license: bsd-3-clause
-* platforms: unix, linux, darwin
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/356148
+GitHub: https://github.com/NixOS/nixpkgs/pull/356149
+base-commit: 7bdd6ff0f072db368e7e305336e5fbba56244792

@@ -1,37 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages: don't depend on setup hooks' bash eval
-Date: Fri, 15 Nov 2024 10:25:08 +0000
-Message-ID: <352976.c2478500119@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 11:56:45 +0000
+Message-ID: <352976.c2478657159@nixpkgs.nixlore.dev>
 In-Reply-To: <352976@nixpkgs.nixlore.dev>
 References: <352976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976#issuecomment-2478500119
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976#issuecomment-2478657159
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- 
+> We could also re-target it to the `master` branch if the number of rebuilds are low enough.
 
-LGTM!
+I guess we could, but I think it's not urgent and we can just as well merge it into staging as well. So I'd keep it here.
 
-We could also re-target it to the `master` branch if the number of
-rebuilds are low enough.
-
-On 2024-11-15 04:23, Wolfgang Walther wrote: 
-
-> @ShamrockLee [1] After the other PRs have been merged, shall we continue with this one? I think this should be good to go, do you agree? 
-> 
-> --
-> Reply to this email directly, view it on GitHub [2], or unsubscribe [3].
-> You are receiving this because you were mentioned.Message ID: ***@***.***>
-
- 
-
-Links:
-------
-[1] https://github.com/ShamrockLee
-[2] https://github.com/NixOS/nixpkgs/pull/352976#issuecomment-2477339153
-[3]
-https://github.com/notifications/unsubscribe-auth/AKQF2MZNNKVU7IU33A5ZB3D2AUBCXAVCNFSM6AAAAABRA5CBEGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDINZXGMZTSMJVGM
+@emilazy this should be good to go.

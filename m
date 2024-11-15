@@ -1,31 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.spotifyaio: 0.8.7 -> 0.8.8
-Date: Fri, 15 Nov 2024 07:41:35 +0000
-Message-ID: <355861.c2478148210@nixpkgs.nixlore.dev>
-In-Reply-To: <355861@nixpkgs.nixlore.dev>
-References: <355861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aocd-example-parser: unstable-2023-12-17 -> 2023.12.20
+Date: Fri, 15 Nov 2024 07:42:23 +0000
+Message-ID: <355860.merged.1731656543@nixpkgs.nixlore.dev>
+In-Reply-To: <355860@nixpkgs.nixlore.dev>
+References: <355860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355861#issuecomment-2478148210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355860
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355861`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- home-assistant-component-tests.sonos
-- home-assistant-component-tests.spotify
-- python311Packages.spotifyaio
-- python311Packages.spotifyaio.dist
-- python312Packages.spotifyaio
-- python312Packages.spotifyaio.dist
+Merged into master as 45f00bcce0b1392d51c6f6183ef57d6295108f90.

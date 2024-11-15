@@ -1,34 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodePackages_latest.nodejs
-Date: Fri, 15 Nov 2024 09:28:50 +0000
-Message-ID: <355919.c2478342094@nixpkgs.nixlore.dev>
-In-Reply-To: <355919@nixpkgs.nixlore.dev>
-References: <355919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cli-tips: init at 0-unstable-2024-11-14
+Date: Fri, 15 Nov 2024 09:31:54 +0000
+Message-ID: <355870.rc1843470265@nixpkgs.nixlore.dev>
+In-Reply-To: <355870.rc1842905850@nixpkgs.nixlore.dev>
+References: <355870@nixpkgs.nixlore.dev> <355870.rc1842905850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2478342094
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355870#discussion_r1843470265
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well you would need to first apply [nodejs/node@a094a81](https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815)
+> diff --git a/pkgs/by-name/cl/cli-tips/package.nix b/pkgs/by-name/cl/cli-tips/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "cli-stuff";
+> +    repo = "cli-tips";
+> +    rev = "ebc191a54be7e39accd1948c3de8aded438d0495";
+> +    sha256 = "sha256-KELgatdL+2M5ktuAHEljIEJ9wqP578dp5tYWYPpP3bg=";
+> +  };
+> +
+> +  buildInputs = [ bash ];
 
-I mean this fails to apply. 🥲
-```patch
-diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
-index a34e53375e69..6a5b7626eb54 100644
---- a/pkgs/development/web/nodejs/v23.nix
-+++ b/pkgs/development/web/nodejs/v23.nix
-@@ -53,5 +53,10 @@ buildNodejs {
-       hash = "sha256-gmIyiSyNzC3pClL1SM2YicckWM+/2tsbV1xv2S3d5G0=";
-       revert = true;
-     })
-+    # possible fix for https://github.com/NixOS/nixpkgs/issues/355919
-+    (fetchpatch2 {
-+      url = "https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815.patch?full_index=1";
-+      hash = "sha256-Jwf5D/QvoKNN36IqWKnWYXIpHdkm/o1rmq+G+n05EG0=";
-+    })
-   ];
- }
-```
+I used neofetch as a template, so there is stdenvNoCC instead of just stdenv
+
+EDIT: You're right, it works fine without it

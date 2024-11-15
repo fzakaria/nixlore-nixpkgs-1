@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
-Date: Fri, 15 Nov 2024 11:13:12 +0000
-Message-ID: <354836.r2438298541@nixpkgs.nixlore.dev>
-In-Reply-To: <354836@nixpkgs.nixlore.dev>
-References: <354836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.4.1.2648 -> 0.4.3.2665
+Date: Fri, 15 Nov 2024 11:43:28 +0000
+Message-ID: <354998.c2478635874@nixpkgs.nixlore.dev>
+In-Reply-To: <354998@nixpkgs.nixlore.dev>
+References: <354998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#pullrequestreview-2438298541
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354998#issuecomment-2478635874
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks ok. Left some questions.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4839

@@ -1,18 +1,18 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pg-semver: init at 0.40.0
-Date: Fri, 15 Nov 2024 07:59:13 +0000
-Message-ID: <341014.c2478171684@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 07:59:19 +0000
+Message-ID: <341014.c2478171825@nixpkgs.nixlore.dev>
 In-Reply-To: <341014@nixpkgs.nixlore.dev>
 References: <341014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#issuecomment-2478171684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#issuecomment-2478171825
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 341014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 341014` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   12 packages built:
 

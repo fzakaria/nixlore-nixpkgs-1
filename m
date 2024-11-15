@@ -1,27 +1,17 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sss: init at 0.1.5
-Date: Thu, 14 Nov 2024 19:23:38 +0000
-Message-ID: <303178.rc1842776768@nixpkgs.nixlore.dev>
-In-Reply-To: <303178.rc1842609472@nixpkgs.nixlore.dev>
-References: <303178@nixpkgs.nixlore.dev> <303178.rc1842609472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opnieuw: init at 3.0.0
+Date: Fri, 15 Nov 2024 21:49:32 +0000
+Message-ID: <303324.rc1844554453@nixpkgs.nixlore.dev>
+In-Reply-To: <303324.patch.b570c4dfde69@nixpkgs.nixlore.dev>
+References: <303324@nixpkgs.nixlore.dev> <303324.patch.b570c4dfde69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303178#discussion_r1842776768
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303324#discussion_r1844554453
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sss/package.nix b/pkgs/by-name/ss/sss/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ fontconfig freetype libxcb ];
-> +
-> +  meta = with lib; {
-> +    description = "A CLI/Lib to take amazing screenshot of screen";
+> diff --git a/pkgs/development/python-modules/opnieuw/default.nix b/pkgs/development/python-modules/opnieuw/default.nix
 
-I'll try to apply this suggestion, but I’ll do it after merging it in another PR.
+could you reformat this file using `nixfmt-rfc-style`?

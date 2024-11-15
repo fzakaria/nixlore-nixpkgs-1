@@ -1,54 +1,44 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] folly: use `finalAttrs`
-Date: Fri, 15 Nov 2024 16:37:39 +0000
-Message-ID: <356219.patch.77300534286f@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] folly: remove `with lib;`
+Date: Fri, 15 Nov 2024 16:37:40 +0000
+Message-ID: <356219.patch.fbb9ab5079a9@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/77300534286faf02ec5a6513399e8db928e8028a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/fbb9ab5079a9269684c3d07edb355f992b462d77
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/folly/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fo/folly/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 8ceedfd73ba4..fe8ed68dc2c0 100644
+index fe8ed68dc2c0..0508275b6d3f 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -27,14 +27,14 @@
-   watchman,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "folly";
-   version = "2024.03.11.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
+@@ -112,10 +112,10 @@ stdenv.mkDerivation (finalAttrs: {
+     };
    };
  
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-   # patch prefix issues again
-   # see https://github.com/NixOS/nixpkgs/issues/144170
-   postFixup = ''
--    substituteInPlace $dev/lib/cmake/${pname}/${pname}-targets-release.cmake  \
-+    substituteInPlace $dev/lib/cmake/${finalAttrs.pname}/${finalAttrs.pname}-targets-release.cmake  \
-       --replace '$'{_IMPORT_PREFIX}/lib/ $out/lib/
-   '';
- 
-@@ -128,4 +128,4 @@ stdenv.mkDerivation rec {
+-  meta = with lib; {
++  meta = {
+     description = "Open-source C++ library developed and used at Facebook";
+     homepage = "https://github.com/facebook/folly";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     # 32bit is not supported: https://github.com/facebook/folly/issues/103
+     platforms = [
+       "x86_64-linux"
+@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "aarch64-darwin"
+       "aarch64-linux"
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       abbradar
        pierreis
      ];
-   };
--}
-+})

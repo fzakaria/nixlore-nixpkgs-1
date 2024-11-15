@@ -1,49 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "sim6" <sim6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kind: 0.2.4 -> 0.2.5
-Date: Fri, 15 Nov 2024 16:28:34 +0000
-Message-ID: <355534.c2479372674@nixpkgs.nixlore.dev>
-In-Reply-To: <355534@nixpkgs.nixlore.dev>
-References: <355534@nixpkgs.nixlore.dev>
+Subject: Re: caff crashes
+Date: Fri, 15 Nov 2024 16:35:25 +0000
+Message-ID: <355399.c2479389103@nixpkgs.nixlore.dev>
+In-Reply-To: <355399@nixpkgs.nixlore.dev>
+References: <355399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355534#issuecomment-2479372674
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355399#issuecomment-2479389103
+X-GitHub-Login: sim6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355534`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- airlift
-- airlift.dist
-- kind
-- nuv
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- airlift
-- airlift.dist
-- kind
-- nuv
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- airlift
-- airlift.dist
-- kind
-- nuv
+Can it be ported to 24.05?

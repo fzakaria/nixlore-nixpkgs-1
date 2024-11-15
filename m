@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkov: 3.2.291 -> 3.2.293
-Date: Fri, 15 Nov 2024 07:51:29 +0000
-Message-ID: <355854.c2478161468@nixpkgs.nixlore.dev>
-In-Reply-To: <355854@nixpkgs.nixlore.dev>
-References: <355854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_16: 16.4 -> 16.5
+Date: Fri, 15 Nov 2024 08:02:53 +0000
+Message-ID: <355974.c2478177024@nixpkgs.nixlore.dev>
+In-Reply-To: <355974@nixpkgs.nixlore.dev>
+References: <355974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355854#issuecomment-2478161468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355974#issuecomment-2478177024
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355854`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+Rebased with https://github.com/NixOS/nixpkgs/pull/355965 merged.

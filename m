@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.10.29.08.02.stable_02 -> 0.2024.11.12.08.02.stable_02
-Date: Thu, 14 Nov 2024 22:01:51 +0000
-Message-ID: <354628.c2477494546@nixpkgs.nixlore.dev>
-In-Reply-To: <354628@nixpkgs.nixlore.dev>
-References: <354628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6: expose `darwinVersionInputs`; python312Packages.{shiboken6,pyside6}: use `qt6.darwinVersionInputs`
+Date: Fri, 15 Nov 2024 04:37:39 +0000
+Message-ID: <354599.c2477945684@nixpkgs.nixlore.dev>
+In-Reply-To: <354599@nixpkgs.nixlore.dev>
+References: <354599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354628#issuecomment-2477494546
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354599#issuecomment-2477945684
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, I regularly make PRs for Warp Terminal as well as other macOS software I use, but you and anyone else can feel free to make PRs as well!
+Maybe I'm holding `staging-next` PRs wrong, but I'm pretty sure this PR broke evaluation of pyside6 on non-Darwin platforms. OfBorg skipped building it, as it now depends on `apple-sdk-15.0` on Linux. Naturally, this also broke any package that depends on `pyside6`. (including `kdePackages.falkon`, which is how I got to this issue)

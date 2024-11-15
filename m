@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-auth: 0.7.26 -> 0.8.0
-Date: Fri, 15 Nov 2024 23:40:20 +0000
-Message-ID: <356305.c2480139017@nixpkgs.nixlore.dev>
-In-Reply-To: <356305@nixpkgs.nixlore.dev>
-References: <356305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: Format
+Date: Fri, 15 Nov 2024 23:41:13 +0000
+Message-ID: <356091.merged.1731714073@nixpkgs.nixlore.dev>
+In-Reply-To: <356091@nixpkgs.nixlore.dev>
+References: <356091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356305#issuecomment-2480139017
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356091
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/340368
+Merged into master as 34dd7c3f68489ee44099a1a482566a344055f756.

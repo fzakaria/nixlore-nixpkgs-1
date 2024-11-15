@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "revam" <revam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {shoko-webui,shoko,nixos/shoko}: init
-Date: Thu, 14 Nov 2024 15:08:56 +0000
-Message-ID: <350065.c2476638942@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 16:49:58 +0000
+Message-ID: <350065.c2479419954@nixpkgs.nixlore.dev>
 In-Reply-To: <350065@nixpkgs.nixlore.dev>
 References: <350065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350065#issuecomment-2476638942
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350065#issuecomment-2479419954
+X-GitHub-Login: revam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, that was unclear. I was suggesting that solution to the formatting team you pinged, not to you for this very PR ;)
+Just a note that you will need to provide your own tmdb api key in the setting when building from source outside our CD pipeline, and the version number and release channel are currently not set while building the binary in this patch set. See the dockerfile in the server repo, or the GH action(s) in the server repo for how to include them, if desired.

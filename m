@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
-Date: Fri, 15 Nov 2024 22:09:40 +0000
-Message-ID: <355545.c2480019242@nixpkgs.nixlore.dev>
-In-Reply-To: <355545@nixpkgs.nixlore.dev>
-References: <355545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 10.0.13 -> 10.1.0
+Date: Fri, 15 Nov 2024 22:12:46 +0000
+Message-ID: <355219.c2480026525@nixpkgs.nixlore.dev>
+In-Reply-To: <355219@nixpkgs.nixlore.dev>
+References: <355219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355545#issuecomment-2480019242
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355219#issuecomment-2480026525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356291
+Probably because croc was moved.

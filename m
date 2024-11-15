@@ -1,38 +1,40 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] postgresqlPackages.pgroonga: 3.2.3 -> 3.2.4
-Date: Fri, 15 Nov 2024 21:13:02 +0000
-Message-ID: <356283.patch.1f44f94ad386@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] postgresqlPackages.pgrouting: 3.6.3 -> 3.7.0
+Date: Fri, 15 Nov 2024 21:13:03 +0000
+Message-ID: <356283.patch.34bcb530b12c@nixpkgs.nixlore.dev>
 In-Reply-To: <356283@nixpkgs.nixlore.dev>
 References: <356283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356283/commits/1f44f94ad3864b9e4fc99e3574daa0904e4a3c42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356283/commits/34bcb530b12ce4131dc73f2a9682fe7477b5f8cb
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
+ pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index 6cd900be5f16..ac778ec5d980 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
+index 65bc5ee7c8c5..9a1c940b2888 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
+@@ -2,7 +2,7 @@
  
  buildPostgresqlExtension rec {
-   pname = "pgroonga";
--  version = "3.2.3";
-+  version = "3.2.4";
+   pname = "pgrouting";
+-  version = "3.6.3";
++  version = "3.7.0";
  
-   src = fetchFromGitHub {
-     owner = "pgroonga";
-     repo = "pgroonga";
-     rev = "${version}";
--    hash = "sha256-bDCDfb78r/HUa7LuZZrwrSZEFcevA1pwSy8/tcCh/oE=";
-+    hash = "sha256-ZHACMsQ+hneU68Y2jOpz16Mo0jzgXKaVSCZ/qAqCDdI=";
+   nativeBuildInputs = [ cmake perl ];
+   buildInputs = [ boost ];
+@@ -11,7 +11,7 @@ buildPostgresqlExtension rec {
+     owner  = "pgRouting";
+     repo   = "pgrouting";
+     rev    = "v${version}";
+-    hash   = "sha256-VCoapUM7Vh4W1DUE/gWQ9YIRLbw63XlOWsgajJW+XNU=";
++    hash   = "sha256-IwH8bEdyJyPMFYtCfWLRr+jVmS5sOr5QFOhGykGPYh4=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   meta = with lib; {

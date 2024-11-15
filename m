@@ -1,39 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytorch-pfn-extras: 0.7.7 -> 0.8.0
-Date: Fri, 15 Nov 2024 10:56:54 +0000
-Message-ID: <356145.patch.30124fa0a018@nixpkgs.nixlore.dev>
-In-Reply-To: <356145@nixpkgs.nixlore.dev>
-References: <356145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.mypy-boto3-*: updates
+Date: Fri, 15 Nov 2024 10:59:13 +0000
+Message-ID: <356143.c2478561663@nixpkgs.nixlore.dev>
+In-Reply-To: <356143@nixpkgs.nixlore.dev>
+References: <356143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356145/commits/30124fa0a01848a86dcc3686d3a3f69c3fc2536a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356143#issuecomment-2478561663
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pytorch-pfn-extras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-index 60d03910bcfb..d5cd9cb4f62b 100644
---- a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-+++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytorch-pfn-extras";
--  version = "0.7.7";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pfnet";
-     repo = "pytorch-pfn-extras";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0+ltkm7OH18hlpHYyZCmy1rRleF52IM2BjLoW44tJUY=";
-+    hash = "sha256-9Cr2sMnjZkhP5SQjfvT2o11epBCJDswL4jrXks7zXnE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356143`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python312Packages.dependency-injector
+- python312Packages.dependency-injector.dist
+
+  :white_check_mark: 46 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-accessanalyzer
+- python311Packages.mypy-boto3-accessanalyzer.dist
+- python311Packages.mypy-boto3-cloudcontrol
+- python311Packages.mypy-boto3-cloudcontrol.dist
+- python311Packages.mypy-boto3-iam
+- python311Packages.mypy-boto3-iam.dist
+- python311Packages.mypy-boto3-iotwireless
+- python311Packages.mypy-boto3-iotwireless.dist
+- python311Packages.mypy-boto3-ivs
+- python311Packages.mypy-boto3-ivs.dist
+- python311Packages.mypy-boto3-license-manager-user-subscriptions
+- python311Packages.mypy-boto3-license-manager-user-subscriptions.dist
+- python311Packages.mypy-boto3-quicksight
+- python311Packages.mypy-boto3-quicksight.dist
+- python311Packages.mypy-boto3-redshift
+- python311Packages.mypy-boto3-redshift.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- python311Packages.mypy-boto3-sagemaker
+- python311Packages.mypy-boto3-sagemaker.dist
+- python311Packages.mypy-boto3-sts
+- python311Packages.mypy-boto3-sts.dist
+- python312Packages.mypy-boto3-accessanalyzer
+- python312Packages.mypy-boto3-accessanalyzer.dist
+- python312Packages.mypy-boto3-cloudcontrol
+- python312Packages.mypy-boto3-cloudcontrol.dist
+- python312Packages.mypy-boto3-iam
+- python312Packages.mypy-boto3-iam.dist
+- python312Packages.mypy-boto3-iotwireless
+- python312Packages.mypy-boto3-iotwireless.dist
+- python312Packages.mypy-boto3-ivs
+- python312Packages.mypy-boto3-ivs.dist
+- python312Packages.mypy-boto3-license-manager-user-subscriptions
+- python312Packages.mypy-boto3-license-manager-user-subscriptions.dist
+- python312Packages.mypy-boto3-quicksight
+- python312Packages.mypy-boto3-quicksight.dist
+- python312Packages.mypy-boto3-redshift
+- python312Packages.mypy-boto3-redshift.dist
+- python312Packages.mypy-boto3-s3
+- python312Packages.mypy-boto3-s3.dist
+- python312Packages.mypy-boto3-sagemaker
+- python312Packages.mypy-boto3-sagemaker.dist
+- python312Packages.mypy-boto3-sts
+- python312Packages.mypy-boto3-sts.dist

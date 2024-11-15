@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] folly: use `refs/tags/`
-Date: Fri, 15 Nov 2024 16:37:41 +0000
-Message-ID: <356219.patch.0d5cd2a39d8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] folly: use `hash`
+Date: Fri, 15 Nov 2024 16:37:42 +0000
+Message-ID: <356219.patch.b67cce1449a3@nixpkgs.nixlore.dev>
 In-Reply-To: <356219@nixpkgs.nixlore.dev>
 References: <356219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/0d5cd2a39d8ab7368a3fa03a7d08d32ea0dad4bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219/commits/b67cce1449a32fa94bf31e06218b0bbb23f2ba95
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 0508275b6d3f..0aa50ab1bbc2 100644
+index 0aa50ab1bbc2..edcea827a46d 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
+@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "facebook";
      repo = "folly";
--    rev = "v${finalAttrs.version}";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     sha256 = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    sha256 = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
++    hash = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
    };
  
+   nativeBuildInputs = [

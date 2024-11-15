@@ -1,15 +1,17 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.20.3 -> 1.21.1
-Date: Fri, 15 Nov 2024 12:53:40 +0000
-Message-ID: <356046.c2478749668@nixpkgs.nixlore.dev>
-In-Reply-To: <356046@nixpkgs.nixlore.dev>
-References: <356046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk3, gtk4: only include libxkbcommon dependency when Wayland is enabled
+Date: Fri, 15 Nov 2024 12:54:13 +0000
+Message-ID: <355930.c2478750655@nixpkgs.nixlore.dev>
+In-Reply-To: <355930@nixpkgs.nixlore.dev>
+References: <355930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356046#issuecomment-2478749668
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355930#issuecomment-2478750655
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what I can do here, seems like the action that failed is not related to that PR, I can't force push to retrigger the action, so someone else needs to restart that action.
+> This seems to be for staging not master?
+
+You'd definitely be right. Still learning, thanks!

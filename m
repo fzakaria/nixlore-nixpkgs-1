@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] metadata: Update ffmpeg-next dependency
-Date: Fri, 15 Nov 2024 21:12:00 +0000
-Message-ID: <354121.c2479932578@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 21:12:02 +0000
+Message-ID: <354121.c2479932629@nixpkgs.nixlore.dev>
 In-Reply-To: <354121@nixpkgs.nixlore.dev>
 References: <354121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354121#issuecomment-2479932578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354121#issuecomment-2479932629
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

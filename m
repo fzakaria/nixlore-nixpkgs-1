@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalene: 1.5.46 -> 1.5.47
-Date: Fri, 15 Nov 2024 13:23:05 +0000
-Message-ID: <356017.merged.1731676985@nixpkgs.nixlore.dev>
-In-Reply-To: <356017@nixpkgs.nixlore.dev>
-References: <356017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.67.0-55463 -> 1.69.0-55816
+Date: Fri, 15 Nov 2024 13:23:22 +0000
+Message-ID: <356015.r2438562200@nixpkgs.nixlore.dev>
+In-Reply-To: <356015@nixpkgs.nixlore.dev>
+References: <356015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356015#pullrequestreview-2438562200
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe68a5fd8871befbc843b78bbc5bebc43bff34f3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

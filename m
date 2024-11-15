@@ -1,19 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: substitute absolute path in arc_summary to modinfo
-Date: Fri, 15 Nov 2024 14:45:59 +0000
-Message-ID: <356006.r2438806649@nixpkgs.nixlore.dev>
-In-Reply-To: <356006@nixpkgs.nixlore.dev>
-References: <356006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sapi-python-client: fix build
+Date: Fri, 15 Nov 2024 15:24:26 +0000
+Message-ID: <355836.c2479151819@nixpkgs.nixlore.dev>
+In-Reply-To: <355836@nixpkgs.nixlore.dev>
+References: <355836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356006#pullrequestreview-2438806649
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355836#issuecomment-2479151819
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good. Built 2.1, 2.2, unstable. Tested running `arc_summary -d` on 2.2 (as that matches my kmod).
-
-Reviewed-by: amarshall <amarshall@users.noreply.github.com>
+@ofborg build python3Packages.sapi-python-client python311Packages.sapi-python-client

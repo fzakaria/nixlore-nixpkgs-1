@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.mitmproxy: relax passlib
-Date: Fri, 15 Nov 2024 13:20:08 +0000
-Message-ID: <356144.r2438554538@nixpkgs.nixlore.dev>
+Date: Fri, 15 Nov 2024 13:20:19 +0000
+Message-ID: <356144.c2478801123@nixpkgs.nixlore.dev>
 In-Reply-To: <356144@nixpkgs.nixlore.dev>
 References: <356144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356144#pullrequestreview-2438554538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356144#issuecomment-2478801123
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@ofborg build python312Packages.mitmproxy

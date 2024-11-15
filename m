@@ -1,27 +1,27 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Fri, 15 Nov 2024 01:46:46 +0000
-Message-ID: <355785.rc1843088838@nixpkgs.nixlore.dev>
-In-Reply-To: <355785.rc1843064084@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev> <355785.rc1843064084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: fix build on Linux
+Date: Fri, 15 Nov 2024 01:47:57 +0000
+Message-ID: <356050.rc1843089405@nixpkgs.nixlore.dev>
+In-Reply-To: <356050.patch.179d274b6e8a@nixpkgs.nixlore.dev>
+References: <356050@nixpkgs.nixlore.dev> <356050.patch.179d274b6e8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1843088838
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356050#discussion_r1843089405
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/porn-vault/package.nix b/pkgs/by-name/po/porn-vault/package.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+> @@ -39,10 +39,19 @@ buildGoModule rec {
 > [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm755 porn-vault.sh "$out/bin/porn-vault"
-> +    install -Dm644 package.json config.example.json remix.config.js -t $out/share/porn-vault
-> +    cp -R public dist build node_modules graphql locale -t $out/share/porn-vault
-> +    install -Dm111 ${izzy}/bin/izzy "$out/share/porn-vault/izzy"
+> +  preCheck =
+> +    if stdenv.hostPlatform.isLinux then
+> +      ''
+> +        # Workaround for: could not create "/homeless-shelter/.lima/_config" directory: mkdir /homeless-shelter: permission denied
+> +        export LIMA_HOME="$(mktemp --directory)"
+> +      ''
+> +    else
+> +      null;
 
-As I mentioned in a different comment above, izzy does need to be copied and to have a 111 chmod.
+Let’s perhaps just do this unconditionally, if it doesn’t harm anything on macOS?

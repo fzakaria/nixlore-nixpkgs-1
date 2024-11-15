@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/licenses: add missing spdxId and remove urls from licenses that have a spdxId
-Date: Fri, 15 Nov 2024 09:33:32 +0000
-Message-ID: <340360.merged.1731663212@nixpkgs.nixlore.dev>
-In-Reply-To: <340360@nixpkgs.nixlore.dev>
-References: <340360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Aws updates
+Date: Fri, 15 Nov 2024 17:54:35 +0000
+Message-ID: <340368.c2479605512@nixpkgs.nixlore.dev>
+In-Reply-To: <340368@nixpkgs.nixlore.dev>
+References: <340368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340360
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340368#issuecomment-2479605512
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18d463bbd5f9bb61e2efab897765424c13246117.
+cherry-pick the s2n-tls update if you want to checkout this branch locally and build because the merge-base is staging master
+`git cherry-pick e65ff18e52b093cda46d922521778d1aea9e97c0`

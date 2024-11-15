@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.104 -> 0.105
-Date: Fri, 15 Nov 2024 20:22:59 +0000
-Message-ID: <356024.c2479857306@nixpkgs.nixlore.dev>
-In-Reply-To: <356024@nixpkgs.nixlore.dev>
-References: <356024@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages_latest.nodejs
+Date: Fri, 15 Nov 2024 20:29:44 +0000
+Message-ID: <355919.c2479865566@nixpkgs.nixlore.dev>
+In-Reply-To: <355919@nixpkgs.nixlore.dev>
+References: <355919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356024#issuecomment-2479857306
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2479865566
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging, @kirillrdy, much appreciated 👍
+Can you clarify what's the behavior without https://github.com/nodejs/node/commit/f60cc5871b3950a078356dbd30cb16ba64890916? Same error as without https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815?

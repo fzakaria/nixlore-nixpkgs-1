@@ -1,17 +1,56 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joincap: 0.10.2 -> 0.11.0
-Date: Fri, 15 Nov 2024 13:29:04 +0000
-Message-ID: <356060.r2438573164@nixpkgs.nixlore.dev>
-In-Reply-To: <356060@nixpkgs.nixlore.dev>
-References: <356060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyme: 1.8.4 -> 2.1.0
+Date: Fri, 15 Nov 2024 13:30:46 +0000
+Message-ID: <356166.c2478820238@nixpkgs.nixlore.dev>
+In-Reply-To: <356166@nixpkgs.nixlore.dev>
+References: <356166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356060#pullrequestreview-2438573164
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356166#issuecomment-2478820238
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356166`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cyme
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356166`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 1 package built:
+
+- cyme
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356166`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cyme

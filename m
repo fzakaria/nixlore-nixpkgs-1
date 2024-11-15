@@ -1,12 +1,12 @@
 From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema_3: init at 3.0.0-rc.3
-Date: Fri, 15 Nov 2024 15:32:00 +0000
-Message-ID: <356056.c2479179790@nixpkgs.nixlore.dev>
-In-Reply-To: <356056@nixpkgs.nixlore.dev>
-References: <356056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.68.1 -> 1.68.2
+Date: Fri, 15 Nov 2024 15:34:03 +0000
+Message-ID: <356184.c2479190134@nixpkgs.nixlore.dev>
+In-Reply-To: <356184@nixpkgs.nixlore.dev>
+References: <356184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356056#issuecomment-2479179790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356184#issuecomment-2479190134
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 356056`
+Command: `nixpkgs-review pr 356184`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 11 packages built:
 
-- asciinema_3
+- backrest
+- celeste
+- deja-dup
+- git-annex-remote-rclone
+- librclone
+- prometheus-restic-exporter
+- rclone
+- rclone.man
+- restic
+- resticprofile
+- restique

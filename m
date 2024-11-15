@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deny: 0.16.1 -> 0.16.2
-Date: Fri, 15 Nov 2024 14:16:01 +0000
-Message-ID: <356180.patch.2ddc74b5a3de@nixpkgs.nixlore.dev>
-In-Reply-To: <356180@nixpkgs.nixlore.dev>
-References: <356180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] osu-lazer{,-bin}: 2024.1009.1 -> 2024.1115.3
+Date: Fri, 15 Nov 2024 14:18:24 +0000
+Message-ID: <356157.c2478998536@nixpkgs.nixlore.dev>
+In-Reply-To: <356157@nixpkgs.nixlore.dev>
+References: <356157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356180/commits/2ddc74b5a3de75ceca3ee06ca27e2e95a6e67c21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356157#issuecomment-2478998536
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-deny/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`osu-lazer-bin` fails:
 
-diff --git a/pkgs/by-name/ca/cargo-deny/package.nix b/pkgs/by-name/ca/cargo-deny/package.nix
-index 71ff14557fec..9d9b8c1e093b 100644
---- a/pkgs/by-name/ca/cargo-deny/package.nix
-+++ b/pkgs/by-name/ca/cargo-deny/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-deny";
-     rev = version;
--    hash = "sha256-RfXKTACAVmQffOFHpQHDi/BgiMNRVuS8j4aLslMYL1Q=";
-+    hash = "sha256-xZ88TaodLVZ4p0PU2ocwt8isj/WTVxcmwBUrKCQG5GE=";
-   };
- 
--  cargoHash = "sha256-ywDjdlPhqqs740zGcwA8Ee9/TQ/sEiulSgGSejY41oY=";
-+  cargoHash = "sha256-cU9idGvbn2KcvI7G7Az3CYFGlIxPXrs5Bq0su4FTOvg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+> osu.AppImage> trying https://github.com/ppy/osu/releases/download/2024.1115.1/osu.AppImage
+osu.AppImage>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+osu.AppImage>                                  Dload  Upload   Total   Spent    Left  Speed
+osu.AppImage>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+osu.AppImage> curl: (22) The requested URL returned error: 404
+osu.AppImage> error: cannot download osu.AppImage from any mirror
+
+
+There's no AppImage in the release, maybe after the last release they got fed up with it and are no longer distributing it?
+
+Also I'm curious how is `osu-lazer` running with `SDL3` already. From the logs I see "SDL3 Initialized" and we have `ppy.SDL3-CS` nuget package, but there's only an `SDL2` package in `package.nix`.

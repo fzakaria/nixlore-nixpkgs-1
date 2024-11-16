@@ -1,49 +1,67 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {firefox{,-beta,-devedition,-esr-128},floorp,librewolf}-unwrapped: make override work
-Date: Sat, 16 Nov 2024 21:34:39 +0000
-Message-ID: <356575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {firefox{,-beta,-devedition,-esr-128},floorp,librewolf}-unwrapped: make override work
+Date: Sat, 16 Nov 2024 21:34:40 +0000
+Message-ID: <356575.patch.cfaf8f462768@nixpkgs.nixlore.dev>
+In-Reply-To: <356575@nixpkgs.nixlore.dev>
+References: <356575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356575/commits/cfaf8f462768b7f3facc3ea18eb90060a4d1613d
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol this should fix the issues you had with overriding, also made it work floorp and librewolf where it never worked.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/289404#issuecomment-2480804309_
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356575
-base-commit: f38cc637fd571a56d4601f5f6dcd962df198fe03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89a2923133ad..525b4c976e8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14135,10 +14135,18 @@ with pkgs;
+ 
+   buildMozillaMach = opts: callPackage (import ../applications/networking/browsers/firefox/common.nix opts) { };
+ 
+-  firefox-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox.nix { };
+-  firefox-beta-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox-beta.nix { };
+-  firefox-devedition-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox-devedition.nix { };
+-  firefox-esr-128-unwrapped = callPackage ../applications/networking/browsers/firefox/packages/firefox-esr-128.nix { };
++  firefox-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox.nix {
++    inherit stdenv lib callPackage fetchurl nixosTests buildMozillaMach;
++  };
++  firefox-beta-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox-beta.nix {
++    inherit stdenv lib callPackage fetchurl nixosTests buildMozillaMach;
++  };
++  firefox-devedition-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox-devedition.nix {
++    inherit stdenv lib callPackage fetchurl nixosTests buildMozillaMach;
++  };
++  firefox-esr-128-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox-esr-128.nix {
++    inherit stdenv lib callPackage fetchurl nixosTests buildMozillaMach;
++  };
+   firefox-esr-unwrapped = firefox-esr-128-unwrapped;
+ 
+   firefox = wrapFirefox firefox-unwrapped { };
+@@ -14195,7 +14203,9 @@ with pkgs;
+     wmClass = "firefox-aurora";
+   };
+ 
+-  librewolf-unwrapped = callPackage ../applications/networking/browsers/librewolf { };
++  librewolf-unwrapped = import ../applications/networking/browsers/librewolf {
++    inherit stdenv lib callPackage buildMozillaMach nixosTests;
++  };
+ 
+   librewolf = wrapFirefox librewolf-unwrapped {
+     inherit (librewolf-unwrapped) extraPrefsFiles extraPoliciesFiles;
+@@ -14204,7 +14214,9 @@ with pkgs;
+ 
+   firefox_decrypt = python3Packages.callPackage ../tools/security/firefox_decrypt { };
+ 
+-  floorp-unwrapped = callPackage ../applications/networking/browsers/floorp { };
++  floorp-unwrapped = import ../applications/networking/browsers/floorp {
++    inherit stdenv lib fetchFromGitHub buildMozillaMach nixosTests;
++  };
+ 
+   floorp = wrapFirefox floorp-unwrapped { };
+ 

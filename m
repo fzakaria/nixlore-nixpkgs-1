@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] flashprog: 1.2 -> 1.3
-Date: Sat, 16 Nov 2024 19:28:14 +0000
-Message-ID: <356203.c2480749604@nixpkgs.nixlore.dev>
-In-Reply-To: <356203@nixpkgs.nixlore.dev>
-References: <356203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Take over the role of maintainer luc65r
+Date: Sat, 16 Nov 2024 19:29:27 +0000
+Message-ID: <356536.c2480750140@nixpkgs.nixlore.dev>
+In-Reply-To: <356536@nixpkgs.nixlore.dev>
+References: <356536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356203#issuecomment-2480749604
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356536#issuecomment-2480750140
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger merge not permitted (#305350): 
-pr is not targeted to any of the allowed branches: staging, staging-next, master
+The only worry I have is the number of packages I would have to maintain. Given the fact that some of these are calculator-related, it shouldn't be that bad.

@@ -1,17 +1,15 @@
-From: "sun617" <sun617@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/clash-verge: add serviceMode; delete tunMode
-Date: Sat, 16 Nov 2024 08:49:06 +0000
-Message-ID: <344659.r2440332595@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 08:54:52 +0000
+Message-ID: <344659.c2480484054@nixpkgs.nixlore.dev>
 In-Reply-To: <344659@nixpkgs.nixlore.dev>
 References: <344659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344659#pullrequestreview-2440332595
-X-GitHub-Login: sun617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344659#issuecomment-2480484054
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Restart should under serviceConfig
+@sun617 Done.

@@ -1,34 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] snallygaster: update license
-Date: Sat, 16 Nov 2024 09:00:02 +0000
-Message-ID: <356411.patch.475a161ca47d@nixpkgs.nixlore.dev>
-In-Reply-To: <356411@nixpkgs.nixlore.dev>
-References: <356411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] flashprog: 1.2 -> 1.3
+Date: Sat, 16 Nov 2024 09:01:41 +0000
+Message-ID: <356203.r2440334019@nixpkgs.nixlore.dev>
+In-Reply-To: <356203@nixpkgs.nixlore.dev>
+References: <356203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356411/commits/475a161ca47d96e78236ea054e653997ce81409e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356203#pullrequestreview-2440334019
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer CCO
+Approved.
 
-https://github.com/hannob/snallygaster/blob/main/LICENSE
----
- pkgs/by-name/sn/snallygaster/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sn/snallygaster/package.nix b/pkgs/by-name/sn/snallygaster/package.nix
-index d018eb745ed2..c99b11bab86d 100644
---- a/pkgs/by-name/sn/snallygaster/package.nix
-+++ b/pkgs/by-name/sn/snallygaster/package.nix
-@@ -34,7 +34,7 @@ python3Packages.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Tool to scan for secret files on HTTP servers";
-     homepage = "https://github.com/hannob/snallygaster";
--    license = licenses.cc0;
-+    license = licenses.bsd0;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "snallygaster";
-   };
+Reviewed-by: funkeleinhorn <funkeleinhorn@users.noreply.github.com>

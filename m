@@ -1,116 +1,120 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pdfium-binaries: init at 6721
-Date: Sat, 16 Nov 2024 02:46:56 +0000
-Message-ID: <356332.patch.79bd24f57edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] dart.printing: init
+Date: Sat, 16 Nov 2024 02:46:57 +0000
+Message-ID: <356332.patch.d0998070ea29@nixpkgs.nixlore.dev>
 In-Reply-To: <356332@nixpkgs.nixlore.dev>
 References: <356332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356332/commits/79bd24f57edb8c4991eda5b1f00a6190328728b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356332/commits/d0998070ea29421f479b9ad526d5d72cba5cbd6f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1b169c7edf40d3dd28869dd642521e8f489e8c69)
+(cherry picked from commit cdfe470238689eea36d726ac56e2a2472976a88c)
 ---
- pkgs/by-name/pd/pdfium-binaries/package.nix | 59 +++++++++++++++++++++
- pkgs/by-name/pd/pdfium-binaries/update.sh   | 23 ++++++++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/pd/pdfium-binaries/package.nix
- create mode 100755 pkgs/by-name/pd/pdfium-binaries/update.sh
+ .../dart/package-source-builders/default.nix  |  1 +
+ .../printing/default.nix                      | 28 ++++++++++++
+ .../printing/printing.patch                   | 45 +++++++++++++++++++
+ 3 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/printing/default.nix
+ create mode 100644 pkgs/development/compilers/dart/package-source-builders/printing/printing.patch
 
-diff --git a/pkgs/by-name/pd/pdfium-binaries/package.nix b/pkgs/by-name/pd/pdfium-binaries/package.nix
+diff --git a/pkgs/development/compilers/dart/package-source-builders/default.nix b/pkgs/development/compilers/dart/package-source-builders/default.nix
+index 58c560e2259b..b9acb0c908ac 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/default.nix
+@@ -8,6 +8,7 @@
+   matrix = callPackage ./matrix { };
+   media_kit_libs_linux = callPackage ./media_kit_libs_linux { };
+   olm = callPackage ./olm { };
++  printing = callPackage ./printing { };
+   rhttp = callPackage ./rhttp { };
+   sqlcipher_flutter_libs = callPackage ./sqlcipher_flutter_libs { };
+   sqlite3 = callPackage ./sqlite3 { };
+diff --git a/pkgs/development/compilers/dart/package-source-builders/printing/default.nix b/pkgs/development/compilers/dart/package-source-builders/printing/default.nix
 new file mode 100644
-index 000000000000..71ccbc8d27a1
+index 000000000000..45f64c73016c
 --- /dev/null
-+++ b/pkgs/by-name/pd/pdfium-binaries/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/compilers/dart/package-source-builders/printing/default.nix
+@@ -0,0 +1,28 @@
 +{
-+  lib,
-+  fetchzip,
 +  stdenv,
++  pdfium-binaries,
++  replaceVars,
 +}:
-+let
-+  version = "6721";
-+  src =
-+    let
-+      inherit (stdenv.hostPlatform) system;
-+      selectSystem = attrs: attrs.${system};
-+      suffix = selectSystem {
-+        x86_64-linux = "linux-x64";
-+        aarch64-linux = "linux-arm64";
-+        x86_64-darwin = "mac-x64";
-+        aarch64-darwin = "mac-arm64";
-+      };
-+      hash = selectSystem {
-+        x86_64-linux = "sha256-SHCYdw3X8Uy9CgT8SN90FKdPKIk6VZFjIb6NYfOgoCo=";
-+        aarch64-linux = "sha256-RqyzxQ2RnBuoFBAxJVC8x/XDpJJWdJ45dJXV/Yzh7pM=";
-+        x86_64-darwin = "sha256-7XuBlG2pUtSN5kdcTTLbijEHHX5IU5kTj1aW8ZHHS2M=";
-+        aarch64-darwin = "sha256-ZNsQkay8ZF2RQ6dKJ24GawIthjFgB5TUa08LNKpZv1A=";
-+      };
-+    in
-+    fetchzip {
-+      url = "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F${version}/pdfium-${suffix}.tgz";
-+      inherit hash;
-+      stripRoot = false;
-+    };
-+in
-+stdenv.mkDerivation {
-+  pname = "pdfium-binaries";
++
++{ version, src, ... }:
++
++stdenv.mkDerivation rec {
++  pname = "printing";
 +  inherit version src;
++  inherit (src) passthru;
++
++  patches = [
++    (replaceVars ./printing.patch {
++      inherit pdfium-binaries;
++    })
++  ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
 +    mkdir $out
-+    cp -r ./ $out/
++    cp -a ./* $out/
 +
 +    runHook postInstall
 +  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "Binary distribution of PDFium";
-+    homepage = "https://github.com/bblanchon/pdfium-binaries";
-+    license = with lib.licenses; [ asl20 ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    maintainers = with lib.maintainers; [ aucub ];
-+    platforms = [
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+    ];
-+  };
 +}
-diff --git a/pkgs/by-name/pd/pdfium-binaries/update.sh b/pkgs/by-name/pd/pdfium-binaries/update.sh
-new file mode 100755
-index 000000000000..c32ef7fab65d
+diff --git a/pkgs/development/compilers/dart/package-source-builders/printing/printing.patch b/pkgs/development/compilers/dart/package-source-builders/printing/printing.patch
+new file mode 100644
+index 000000000000..91f12993bcb2
 --- /dev/null
-+++ b/pkgs/by-name/pd/pdfium-binaries/update.sh
-@@ -0,0 +1,23 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p bash nixVersions.latest curl coreutils jq common-updater-scripts
++++ b/pkgs/development/compilers/dart/package-source-builders/printing/printing.patch
+@@ -0,0 +1,45 @@
++--- old/linux/CMakeLists.txt	2024-07-16 18:45:19.000000000 +0800
+++++ new/linux/CMakeLists.txt	2024-10-01 01:49:05.544910894 +0800
++@@ -16,6 +16,7 @@
++ set(PROJECT_NAME "printing")
++ project(${PROJECT_NAME} LANGUAGES CXX)
 +
-+latestVersion=$(curl -s ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} https://api.github.com/repos/bblanchon/pdfium-binaries/releases/latest | jq -r '.tag_name | ltrimstr("chromium/")')
-+currentVersion=$(nix-instantiate --eval -E "with import ./. {}; pdfium-binaries.version" | tr -d '"')
+++set(PDFIUM_DIR @pdfium-binaries@)
++ set(PDFIUM_VERSION "5200" CACHE STRING "Version of pdfium used")
++ string(REPLACE "linux-" "" TARGET_ARCH ${FLUTTER_TARGET_PLATFORM})
++ set(PDFIUM_ARCH ${TARGET_ARCH} CACHE STRING "Architecture of pdfium used")
++@@ -32,18 +33,11 @@
++     )
++ endif()
 +
-+echo "latest  version: $latestVersion"
-+echo "current version: $currentVersion"
++-# Download pdfium
++-include(../windows/DownloadProject.cmake)
++-download_project(PROJ
++-                 pdfium
++-                 URL
++-                 ${PDFIUM_URL})
++-
++ # This value is used when generating builds using this plugin, so it must not be
++ # changed
++ set(PLUGIN_NAME "printing_plugin")
 +
-+if [[ "$latestVersion" == "$currentVersion" ]]; then
-+    echo "package is up-to-date"
-+    exit 0
-+fi
-+for i in \
-+    "x86_64-linux linux-x64" \
-+    "aarch64-linux linux-arm64" \
-+    "x86_64-darwin mac-x64" \
-+    "aarch64-darwin mac-arm64"; do
-+    set -- $i
-+    prefetch=$(nix-prefetch-url --unpack "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F$latestVersion/pdfium-$2.tgz")
-+    hash=$(nix hash convert --hash-algo sha256 --to sri $prefetch)
-+    update-source-version pdfium-binaries $latestVersion $hash --system=$1 --ignore-same-version
-+done
++-include(${pdfium_SOURCE_DIR}/PDFiumConfig.cmake)
+++include(${PDFIUM_DIR}/PDFiumConfig.cmake)
++
++ # System-level dependencies.
++ find_package(PkgConfig REQUIRED)
++@@ -67,7 +61,7 @@
++ target_link_libraries(${PLUGIN_NAME}
++                       PRIVATE PkgConfig::GTK PkgConfig::GTKUnixPrint)
++ target_link_libraries(${PLUGIN_NAME} PRIVATE pdfium)
++-get_filename_component(PDFium_lib_path "${PDFium_LIBRARY}" DIRECTORY)
+++set(PDFium_lib_path "${PDFIUM_DIR}/lib")
++ set_target_properties(${PLUGIN_NAME}
++                       PROPERTIES SKIP_BUILD_RPATH
++                                  FALSE
++@@ -77,4 +71,4 @@
++                                  "$ORIGIN:${PDFium_lib_path}")
++
++ # List of absolute paths to libraries that should be bundled with the plugin
++-set(printing_bundled_libraries "${PDFium_LIBRARY}" PARENT_SCOPE)
+++set(printing_bundled_libraries "${PDFIUM_DIR}/lib/libpdfium.so" PARENT_SCOPE)

@@ -1,278 +1,321 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] writableDirWrapper: init
-Date: Sat, 16 Nov 2024 21:45:39 +0000
-Message-ID: <356578.patch.8d94be204ee2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] the-dark-mod{,-assets}: init at 2.12
+Date: Sat, 16 Nov 2024 21:45:40 +0000
+Message-ID: <356578.patch.559cab0e33d4@nixpkgs.nixlore.dev>
 In-Reply-To: <356578@nixpkgs.nixlore.dev>
 References: <356578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578/commits/8d94be204ee2d6470e352b754a6e17354ebc4a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578/commits/559cab0e33d4c4c2305eaa5d5ca185c0ddcedd17
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/wr/writableDirWrapper/package.nix | 116 ++++++++++++++++
- pkgs/by-name/wr/writableDirWrapper/wrapper.sh | 129 ++++++++++++++++++
- 2 files changed, 245 insertions(+)
- create mode 100644 pkgs/by-name/wr/writableDirWrapper/package.nix
- create mode 100644 pkgs/by-name/wr/writableDirWrapper/wrapper.sh
+ fms/consolehistory.dat                        |   0
+ fms/training_mission/consolehistory.dat       |   0
+ .../th/the-dark-mod-assets/package.nix        |  73 ++++++++
+ pkgs/by-name/th/the-dark-mod/package.nix      | 159 ++++++++++++++++++
+ pkgs/by-name/th/the-dark-mod/update.sh        |  33 ++++
+ savegames/Quicksave.save                      |   0
+ 6 files changed, 265 insertions(+)
+ create mode 100644 fms/consolehistory.dat
+ create mode 100644 fms/training_mission/consolehistory.dat
+ create mode 100644 pkgs/by-name/th/the-dark-mod-assets/package.nix
+ create mode 100644 pkgs/by-name/th/the-dark-mod/package.nix
+ create mode 100644 pkgs/by-name/th/the-dark-mod/update.sh
+ create mode 100644 savegames/Quicksave.save
 
-diff --git a/pkgs/by-name/wr/writableDirWrapper/package.nix b/pkgs/by-name/wr/writableDirWrapper/package.nix
+diff --git a/fms/consolehistory.dat b/fms/consolehistory.dat
 new file mode 100644
-index 000000000000..73fab8edd30c
+index 000000000000..e69de29bb2d1
+diff --git a/fms/training_mission/consolehistory.dat b/fms/training_mission/consolehistory.dat
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/by-name/th/the-dark-mod-assets/package.nix b/pkgs/by-name/th/the-dark-mod-assets/package.nix
+new file mode 100644
+index 000000000000..1f294edc1390
 --- /dev/null
-+++ b/pkgs/by-name/wr/writableDirWrapper/package.nix
-@@ -0,0 +1,116 @@
++++ b/pkgs/by-name/th/the-dark-mod-assets/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
-+  writeShellApplication,
-+  xorg,
-+  makeSetupHook,
-+
-+  makeWrapper,
++  stdenv,
++  curl,
++  xvfb-run,
++  the-dark-mod,
 +}:
-+makeSetupHook {
-+  name = "writable-dir-wrapper";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "the-dark-mod-assets";
++  inherit (the-dark-mod) version;
 +
-+  propagatedBuildInputs = [
-+    makeWrapper
++  nativeBuildInputs = [
++    curl
++    xvfb-run # The installer needs an X11 environment even when unattended
 +  ];
 +
-+  substitutions = {
-+    lndir = lib.getExe xorg.lndir;
++  dontUnpack = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir build
++    cd build
++
++    # The installer *really* wants to live in a writable directory to dump its files in
++    cp ${lib.getExe the-dark-mod.installer} ./installer
++
++    while true; do
++        code=0
++        xvfb-run ./installer \
++          --unattended \
++          --version "release${builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version}" \
++          || code=$?
++
++        case $code in
++            0) break ;;
++            18) echo "spurious network error; retrying"; continue ;;
++            *) echo "error: failed to install game assets"; exit $code ;;
++        esac
++    done
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # Filter out files:
++    # * That aren't decidedly reproducible (logs, tmpfiles, any installer manifests),
++    # * That we want to build ourselves (executables)
++    # * That we want to replace with our own (darkmod.ini)
++    find . \
++        ! -name "*.log" \
++        ! -path "./.zipsync/*" \
++        ! -name "*.iniz" \
++        ! \( -name "*.exe" -o -executable \) \
++        ! -name "darkmod.ini" \
++        -exec install -Dm644 {} $out/{} \;
++
++    runHook postInstall
++  '';
++
++  outputHashMode = "recursive";
++  outputHashAlgo = "sha256";
++  outputHash = "sha256-W2BzvKCqoIQYCT/U2Jks1ZtewVSo/ucevR67pnqZTvA=";
++
++  meta = {
++    inherit (the-dark-mod.meta) homepage changelog maintainers;
++    description = "Assets for the Dark Mod";
++    license = with lib.licenses; [ cc-by-nc-sa-30 ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/by-name/th/the-dark-mod/package.nix b/pkgs/by-name/th/the-dark-mod/package.nix
+new file mode 100644
+index 000000000000..e24853c2cc29
+--- /dev/null
++++ b/pkgs/by-name/th/the-dark-mod/package.nix
+@@ -0,0 +1,159 @@
++{
++  lib,
++  stdenv,
++  fetchsvn,
++
++  cmake,
++  ninja,
++  xorg,
++  iconConvTools,
++  makeDesktopItem,
++  copyDesktopItems,
++  writableDirWrapper,
++
++  addDriverRunpath,
++  libGL,
++  alsa-lib,
++  makeBinaryWrapper,
++  the-dark-mod-assets,
++}:
++let
++  libPath = lib.makeLibraryPath [
++    # GLFW
++    addDriverRunpath.driverLink
++    libGL
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXext
++    xorg.libXrandr
++    xorg.libXxf86vm
++
++    # OpenAL
++    alsa-lib
++  ];
++
++  gameDir = "\${XDG_DATA_HOME:-$HOME/.local/share}/darkmod";
++
++  description = "Dark and moody stealth game inspired by the Thief series by Looking Glass Studios";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "the-dark-mod";
++  version = "2.12";
++
++  # We use the SVN repo as it contains built static binaries that are not
++  # present in the Git mirror. Currently Nixpkgs only supports a limited set
++  # of packages that can be statically linked (notably excluding ffmpeg, pulseaudio
++  # and pipewire), so we couldn't build everything from scratch even if we want to :(
++  src = fetchsvn {
++    url = "https://svn.thedarkmod.com/publicsvn/darkmod_src/tags/${finalAttrs.version}";
++    rev = "10652";
++    hash = "sha256-jPQWoLlsUQqpBB1BECR9m/p+HwD0jJlpqwUaIqygwP0=";
 +  };
 +
-+} ./wrapper.sh
++  outputs = [
++    "out"
++    "debug"
++  ];
 +
-+/**
-+  A wrapper for programs that require a writable directory to function, typically
-+  games or proprietary software that expect read-only resources to be placed alongside
-+  config files and state files (e.g. logs).
++  nativeBuildInputs = [
++    cmake
++    ninja
++    makeBinaryWrapper
++    iconConvTools
++    copyDesktopItems
++    writableDirWrapper
++  ];
 +
-+  # Inputs
++  buildInputs = [
++    xorg.xorgproto
++    xorg.libX11
++    xorg.libXxf86vm
++    xorg.libXext
++  ];
 +
-+  *`options`* (Attribute set)
++  cmakeFlags = [
++    (lib.cmakeFeature "GAME_DIR" "${placeholder "out"}/bin")
++  ];
 +
-+  : Set of options for the wrapper.
++  # O_O it installs stuff in buildPhase...
++  preBuild = ''
++    mkdir -p $out/bin
++  '';
 +
-+    `name` (String)
++  dontUseNinjaInstall = true;
 +
-+    : File name of the wrapper.
++  desktopItems = [
++    (makeDesktopItem {
++      name = "the-dark-mod";
++      desktopName = "The Dark Mod";
++      comment = description;
++      icon = "the-dark-mod";
++      exec = "the-dark-mod";
++      categories = [
++        "Game"
++        "ActionGame"
++        "AdventureGame"
++        "RolePlaying"
++      ];
++      keywords = [
++        "Stealth"
++        "Steampunk"
++        "Thief"
++      ];
++      prefersNonDefaultGPU = true;
++    })
++  ];
 +
-+   `version` (String, _optional_)
++  postInstall = ''
++    icoFileToHiColorTheme ${the-dark-mod-assets}/darkmod.ico the-dark-mod $out
++  '';
 +
-+    : Version of the underlying program. When set, version checks will be enabled and existing links will be recreated if they belong to a different version.
++  postFixup = ''
++    moveToOutput bin/thedarkmod.x64.debug $debug
++    mv $out/bin/thedarkmod.x64 $out/bin/the-dark-mod
 +
-+    `path` (String)
++    wrapProgramInWritableDir $out/bin/the-dark-mod '${gameDir}' \
++      --prefix LD_LIBRARY_PATH : ${libPath} \
++      --set ALSOFT_CONF ${the-dark-mod-assets}/alsoft.ini \
++      --add-flags '+set fs_basepath "${the-dark-mod-assets}"' \
++      --add-flags '+set fs_savepath "${gameDir}"' \
++      --add-flags '+set fs_modSavePath "${gameDir}/fms"'
++  '';
 +
-+    : Path of the directory that would hold the linked data.
++  passthru.installer = stdenv.mkDerivation {
++    pname = "the-dark-mod-installer";
++    inherit (finalAttrs) version src;
++    sourceRoot = "${finalAttrs.src.name}/tdm_installer";
 +
-+    `links` (List of attrsets, _optional_)
-+
-+    : List of links from a source directory to a directory relative to the output path.
-+
-+      `src` (String)
-+
-+      : Source directory of the link, usually from the Nix store.
-+
-+      `dst` (String, _optional_)
-+
-+      : Destination directory of the link.
-+
-+      : _Default:_ the output path.
-+
-+    `postLink` (String, _optional_)
-+
-+    : Command to run after (re-)linking. Since links are first created in a temporary directory, `postLink` can be used to remove or add files that will be copied to the output path (for example, when some files need to be excluded from the linked result).
-+
-+    `exec` (String)
-+
-+    : Command to run.
-+
-+    `flags` (List of strings, _optional_)
-+
-+    : The list of flags given to the command. ***Unescaped and can refer to Bash variables and perform shell substitutions.***
-+
-+  # Type
-+
-+  ```
-+  writableDirWrapper ::
-+    {
-+      name :: String;
-+      version? :: String;
-+      path :: String;
-+      links? :: [{ src :: String; dst? :: String }];
-+      postLink? :: String;
-+      exec :: String
-+    } -> Derivation
-+  ```
-+
-+  # Examples
-+  :::{.example}
-+  ## `pkgs.writableDirWrapper` usage example
-+
-+  ```nix
-+  {
-+    writableDirWrapper,
-+    hello,
-+  }:
-+  writableDirWrapper {
-+    name = "writable-hello";
-+    links = [
-+      {
-+        src = hello;
-+        dst = "hello";
-+      }
++    nativeBuildInputs = [
++      cmake
++      ninja
 +    ];
-+    postLink = ''
-+      echo "Hello world!" | base64 > hello.txt
-+    '';
-+    exec = ''
-+      ./hello/bin/hello --greeting=$(<"hello.txt")
-+    '';
-+  }
-+  ```
++    buildInputs = [
++      xorg.libX11
++      xorg.libXext
++    ];
 +
-+  When built and run, this should output:
-+  ```console
-+  SGVsbG8gd29ybGQhCg==
-+  ```
-+  :::
-+*/
-diff --git a/pkgs/by-name/wr/writableDirWrapper/wrapper.sh b/pkgs/by-name/wr/writableDirWrapper/wrapper.sh
++    installPhase = ''
++      runHook preInstall
++      install -Dm755 tdm_installer.linux64 -t $out/bin
++      runHook postInstall
++    '';
++
++    meta.mainProgram = "tdm_installer.linux64";
++  };
++
++  meta = {
++    inherit description;
++    homepage = "https://www.thedarkmod.com/";
++    changelog = "https://wiki.thedarkmod.com/index.php?title=What%27s_new_in_TDM_${finalAttrs.version}";
++    license = with lib.licenses; [
++      gpl3Plus # Portions based on Doom 3
++      bsd3 # Original code
++    ];
++    # Other Linux platforms may work (including i686-linux) but are not officially supported
++    platforms = [ "x86_64-linux" ];
++    maintainers = with lib.maintainers; [ pluiedev ];
++    mainProgram = "the-dark-mod";
++  };
++})
+diff --git a/pkgs/by-name/th/the-dark-mod/update.sh b/pkgs/by-name/th/the-dark-mod/update.sh
 new file mode 100644
-index 000000000000..57147a0a2210
+index 000000000000..aa56780f7ed3
 --- /dev/null
-+++ b/pkgs/by-name/wr/writableDirWrapper/wrapper.sh
-@@ -0,0 +1,129 @@
-+# makeWritableDirWrapper EXECUTABLE OUT_PATH DIR ARGS
++++ b/pkgs/by-name/th/the-dark-mod/update.sh
+@@ -0,0 +1,33 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p subversion common-updater-scripts
 +
-+# ARGS:
-+# --dont-track-version               : don't relink when version mismatches
-+#
-+# --post-link-run      COMMAND       : run command after linking
-+#
-+# --link               SRC DST       : link SRC to DST
++attr=the-dark-mod
++svnUrl=https://svn.thedarkmod.com/publicsvn/darkmod_src/tags
 +
-+makeWritableDirWrapper() {
-+  local original="$1"; shift
-+  local wrapper="$1"; shift
-+  local dir="$1"; shift
-+  local postLinkRun dontTrackVersion
-+  local -A links
++versions=$(svn list $svnUrl | rg "^\d+.\d+/\$" | tr -d '/')
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; $attr.version" | tr -d '"')
 +
-+  local makeWrapperParams=("$original" "$wrapper")
-+  while [[ "$#" -gt 0 ]]; do
-+    case "$1" in
-+      --post-link-run)
-+        postLinkRun="$2"; shift
-+        ;;
-+      --dont-track-version)
-+        dontTrackVersion=true
-+        ;;
-+      --link)
-+        src="$2"; shift
-+        dst="$2"; shift
-+        links["$src"]="$dst"
-+        ;;
-+      *) makeWrapperParams+=("$1") ;;
-+    esac
-+    shift
-+  done
++echo "Current TDM version: $currentVersion"
++for version in $versions; do
++  [ "$version" = "$(printf '%s\n%s' "$version" "$currentVersion" | sort -V | head -n1)" ] && continue
 +
-+  local fragment=$(mktemp)
++  echo "New version found: $version";
++  rev=$(svn info $svnUrl/$version --show-item last-changed-revision)
 +
-+  local unlinkCommands=()
-+  local linkCommands=()
-+  for src in "${!links[@]}"; do
-+    dst=${links[$src]}
-+    unlinkCommands+=("[[ -d \"$dir/$dst\" ]] && find \"$dir/$dst\" -type l -lname '$src' -delete;")
-+    linkCommands+=(
-+      "mkdir -p './$dst';"
-+      "@lndir@ -silent '$src' './$dst';"
-+    )
-+  done
++  echo "Updating engine";
++  update-source-version "$attr-unwrapped" "$version" --rev="$rev"
 +
++  echo "Updating assets";
++  oldAssetsHash=$(nix-instantiate --eval --strict -A "the-dark-mod-assets.drvAttrs.outputHash" | tr -d '"')
++  nix-build --no-out-link -A "the-dark-mod-assets" 2>&1 | tee assets.log
++  newAssetsHash=$(grep -P --only-matching  "got: +.+[:-]\K.+" assets.log)
 +
-+  {
-+    cat <<EOF
-+unlink() {
-+  echo 'Removing existing file links'
-+  ${unlinkCommands[@]}
-+}
++  sed -i.cmp 's,$oldAssetsHash,$newAssetsHash,' pkgs/by-name/th/the-dark-mod-assets/package.nix
 +
-+link() {
-+  echo 'Linking files'
-+  mkdir -p "$dir"
-+EOF
++  echo "Update complete!";
 +
-+    if [[ -z "$dontTrackVersion" ]]; then
-+      echo "  echo '$version' > \"$dir/.$pname.version\""
-+    fi
-+
-+    # In case that postLink needs to remove some links to avoid conflict,
-+    # we first link everything into a temporary directory then move over
-+    cat <<EOF
-+  (
-+    cd \$(mktemp -d)
-+    ${linkCommands[@]}
-+    $postLinkRun
-+    cp -a ./. -t "$dir"
-+  )
-+}
-+
-+relink() {
-+  [[ -d "$dir" ]] && unlink
-+  link
-+}
-+
-+declare manuallyRelink
-+for arg in "\$@"; do
-+  case "\$arg" in
-+    --relink-files) manuallyRelink=true ;;
-+    *) args+=("\$arg") ;; # Passthrough all other args
-+  esac
++  exit 0
 +done
-+set -- "\${args[@]}"
 +
-+if [[ -n "\$manuallyRelink" ]]; then
-+  echo "Manually relinking files"; relink
-+elif [[ ! -d "$dir" ]]; then
-+  echo "Directory $dir not found. Linking files..."; relink
-+EOF
++echo "Already at latest version"
 +
-+    if [[ -z "$dontTrackVersion" ]]; then
-+      cat <<EOF
-+elif [[ ! -e "$dir/.$name.version" ]]; then
-+  echo "Version file not found. Relinking files just to be safe..."; relink
-+elif [[ '$version' != "\$(<"$dir/.$pname.version")" ]]; then
-+  echo "Current version is not the same as the newest version ($version). Relinking files"; relink
-+EOF
-+    fi
-+
-+    echo "fi"
-+  } >> "$fragment"
-+
-+  makeWrapper "${makeWrapperParams[@]}"
-+
-+  # Inject after the shebang
-+  sed -i "1r $fragment" "$wrapper"
-+}
-+
-+# Syntax: wrapProgramInWritableDir <PROGRAM> <DIRECTORY> <MAKE-WRAPPER FLAGS...>
-+wrapProgramInWritableDir() {
-+    local prog="$1"
-+    local dir="$2"
-+    local hidden
-+
-+    assertExecutable "$prog"
-+
-+    hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-+    while [ -e "$hidden" ]; do
-+      hidden="${hidden}_"
-+    done
-+    mv "$prog" "$hidden"
-+    makeWritableDirWrapper "$hidden" "$prog" "$dir" --inherit-argv0 "${@:3}"
-+}
+diff --git a/savegames/Quicksave.save b/savegames/Quicksave.save
+new file mode 100644
+index 000000000000..e69de29bb2d1

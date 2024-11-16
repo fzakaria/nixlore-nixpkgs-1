@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python311Packages.wandb: fix building on x86_64-darwin
-Date: Sat, 16 Nov 2024 21:07:17 +0000
-Message-ID: <356567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.wandb: fix building on x86_64-darwin
+Date: Sat, 16 Nov 2024 21:07:18 +0000
+Message-ID: <356567.patch.535362735ba9@nixpkgs.nixlore.dev>
+In-Reply-To: <356567@nixpkgs.nixlore.dev>
+References: <356567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356567/commits/535362735ba918dab2277dcf96f6df2db3e75cd2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356355.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://hydra.nixos.org/build/278208837
+(cherry picked from commit 4b49bf8d3e0d1951a4528031737ff47614a4c950)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356567
-base-commit: 279f76252865acb0981d3028b01d5b1fea6bf56f
+ pkgs/development/python-modules/wandb/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index 6967bfca9bc8..321b42e7abfb 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  apple-sdk_11,
+   fetchFromGitHub,
+ 
+   ## wandb-core
+@@ -178,6 +179,8 @@ buildPythonPackage rec {
+     hatchling
+   ];
+ 
++  buildInputs = lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11;
++
+   dependencies =
+     [
+       click

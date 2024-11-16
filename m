@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_rustdesk_1.2.3_=E2=86=92_1.2.6?=
-Date: Fri, 15 Nov 2024 17:44:36 +0000
-Message-ID: <322866.closed.1731692676@nixpkgs.nixlore.dev>
-In-Reply-To: <322866@nixpkgs.nixlore.dev>
-References: <322866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
+Date: Sat, 16 Nov 2024 22:12:46 +0000
+Message-ID: <322957.rc1845249814@nixpkgs.nixlore.dev>
+In-Reply-To: <322957.patch.786876dc1e45@nixpkgs.nixlore.dev>
+References: <322957@nixpkgs.nixlore.dev> <322957.patch.786876dc1e45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322866
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#discussion_r1845249814
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/fr/friction-graphics/package.nix b/pkgs/by-name/fr/friction-graphics/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  xorg,
+> +  zlib,
+> +}:
+> +
+> +clangStdenv.mkDerivation rec {
+> +  pname = "friction.graphics";
+> +  version = "0.9.6.1";
+> +  src = fetchgit {
+
+Please use fetchFromGitHub, with tag = "v${version}"

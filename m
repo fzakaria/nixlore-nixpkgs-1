@@ -1,33 +1,59 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] rust-analyzer-unwrapped: 2024-09-02 -> 2024-11-11
-Date: Sat, 16 Nov 2024 22:34:49 +0000
-Message-ID: <354304.rc1845252386@nixpkgs.nixlore.dev>
-In-Reply-To: <354304.rc1845235105@nixpkgs.nixlore.dev>
-References: <354304@nixpkgs.nixlore.dev> <354304.rc1845235105@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 23:36:17 +0000
+Message-ID: <354304.c2480851246@nixpkgs.nixlore.dev>
+In-Reply-To: <354304@nixpkgs.nixlore.dev>
+References: <354304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354304#discussion_r1845252386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354304#issuecomment-2480851246
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix b/pkgs/development/tools/rust/rust-analyzer/test-neovim-lsp.nix
-> @@ -1,62 +1,77 @@
-> [...]
-> -  testRustSrc = /* rust */ ''
-> -    fn main() {
-> -      let mut var = vec![None];
-> -      var.push(Some("hello".to_owned()));
-> -    }
-> -  '';
-> +    testRustSrc = # Rust
-> +      ''
+## `nixpkgs-review` result
 
-With hinting
-https://github.com/user-attachments/assets/8f51f3a4-9c1a-46bc-b0ae-0b3d0de69d1d
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
- vs
+Command: `nixpkgs-review pr 354304`
 
-Without hinting
-https://github.com/user-attachments/assets/81123e04-051c-4649-b55a-ecbc8359c379
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer

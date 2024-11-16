@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "d4rk" <d4rk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: 7.7.5 -> 7.9.2
-Date: Fri, 15 Nov 2024 23:03:46 +0000
-Message-ID: <345941.c2480104368@nixpkgs.nixlore.dev>
-In-Reply-To: <345941@nixpkgs.nixlore.dev>
-References: <345941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulkan-hdr-layer-kwin6: init at 0-unstable-2024-10-19
+Date: Sat, 16 Nov 2024 06:21:15 +0000
+Message-ID: <345805.c2480447150@nixpkgs.nixlore.dev>
+In-Reply-To: <345805@nixpkgs.nixlore.dev>
+References: <345805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345941#issuecomment-2480104368
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345805#issuecomment-2480447150
+X-GitHub-Login: d4rk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to reviewers: I get how constant nixfmt can be annoying but in this change what we were dealing with was like 4 lines of excess diffs. I think the review criteria can be relaxed a little bit as this change was a net improvement for nixpkgs.
+Thanks for the review @FliegendeWurst! Just wondering if this is ready to be merged and if so, when that might happen.

@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] annotator: 1.2.1 -> 2.0.0
-Date: Sat, 16 Nov 2024 09:48:12 +0000
-Message-ID: <356293.rc1844947214@nixpkgs.nixlore.dev>
-In-Reply-To: <356293.rc1844845643@nixpkgs.nixlore.dev>
-References: <356293@nixpkgs.nixlore.dev> <356293.rc1844845643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libpqxx: 7.7.5 -> 7.9.2
+Date: Sat, 16 Nov 2024 09:48:30 +0000
+Message-ID: <356414.r2440339648@nixpkgs.nixlore.dev>
+In-Reply-To: <356414@nixpkgs.nixlore.dev>
+References: <356414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356293#discussion_r1844947214
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356414#pullrequestreview-2440339648
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/annotator/package.nix b/pkgs/by-name/an/annotator/package.nix
-> @@ -1,27 +1,29 @@
-> [...]
->      owner = "phase1geo";
->      repo = "annotator";
->      rev = version;
-> -    hash = "sha256-VHvznkGvrE8o9qq+ijrIStSavq46dS8BqclWEWZ8mG8=";
-> +    hash = "sha256-mv3fMlYB4XcAWI6O6wN8ujNRDLZlX3ef/gKdOMYEHq0=";
->    };
->  
->    nativeBuildInputs = [
+Approved.
 
-Add `gtk3` to `buildInputs`
+Thanks! LGTM built on aarch64-darwin with llvm-19
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

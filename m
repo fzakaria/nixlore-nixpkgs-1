@@ -1,22 +1,29 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim-node-client: init at 5.3.0
-Date: Sat, 16 Nov 2024 07:21:06 +0000
-Message-ID: <317333.rc1844927751@nixpkgs.nixlore.dev>
-In-Reply-To: <317333.rc1841829709@nixpkgs.nixlore.dev>
-References: <317333@nixpkgs.nixlore.dev> <317333.rc1841829709@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 13:30:14 +0000
+Message-ID: <317333.rc1844977995@nixpkgs.nixlore.dev>
+In-Reply-To: <317333.patch.159c8401016a@nixpkgs.nixlore.dev>
+References: <317333@nixpkgs.nixlore.dev> <317333.patch.159c8401016a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#discussion_r1844927751
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#discussion_r1844977995
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-> @@ -36,7 +36,6 @@
->    less = "lessc";
->    localtunnel = "lt";
->    lua-fmt = "luafmt";
-> -  neovim = "neovim-node-host";
+> diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+> @@ -136,12 +133,17 @@ mapAliases {
+> [...]
+>    inherit (pkgs) node-red; # added 2024-10-06
+>    inherit (pkgs) nodemon; # added 2024-06-28
+> -  npm = pkgs.nodejs.overrideAttrs (old: { meta = old.meta // { mainProgram = "npm"; }; }); # added 2024-10-04
+> +  npm = pkgs.nodejs.overrideAttrs (old: {
+> +    meta = old.meta // {
+> +      mainProgram = "npm";
+> +    };
+> +  }); # added 2024-10-04
 
-Gotcha, there was indeed still a neovim entry in there. Thanks for catching that. Removed.
+~~Isn't that just formatting ?~~
+
+Edit: yes, which is the point of one of the two commits. I read to fast.

@@ -1,15 +1,15 @@
-From: "webframp" <webframp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodePackages_latest.cdktf-cli
-Date: Sat, 16 Nov 2024 18:02:15 +0000
-Message-ID: <354841.c2480690878@nixpkgs.nixlore.dev>
-In-Reply-To: <354841@nixpkgs.nixlore.dev>
-References: <354841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage: refactor to support finalAttrs pattern
+Date: Sat, 16 Nov 2024 18:19:36 +0000
+Message-ID: <354999.r2440783536@nixpkgs.nixlore.dev>
+In-Reply-To: <354999@nixpkgs.nixlore.dev>
+References: <354999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354841#issuecomment-2480690878
-X-GitHub-Login: webframp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354999#pullrequestreview-2440783536
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new release is available: https://github.com/hashicorp/terraform-cdk/releases
+For easier review, could you format the file with nixfmt-rfc-style first and then make the appropriate changes for finalAttrs?

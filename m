@@ -1,35 +1,17 @@
-From: "Irek7" <Irek7@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_sonarr_4.0.9.2244_=E2=86=92_4.0.10.2544?=
-Date: Sat, 16 Nov 2024 10:14:13 +0000
-Message-ID: <356433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: stdenv.is -> stdenv.hostPlatform.is
+Date: Sat, 16 Nov 2024 10:18:27 +0000
+Message-ID: <356363.c2480504910@nixpkgs.nixlore.dev>
+In-Reply-To: <356363@nixpkgs.nixlore.dev>
+References: <356363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356433
-X-GitHub-Login: Irek7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356363#issuecomment-2480504910
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Yeah, it seems like nixfmt will throw errors if line char limits have been exceeded and use an alternate style.
 
-- **Package name**: sonarr
-- **Latest released version**: 4.0.10.2544
-- **Current version on the unstable channel**: 4.0.9.2244
-- **Current version on the stable/release channel**: 4.0.9.2244
-
-## Checklist
-
-- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/356433
+Done, this should make the CI happy, I have still decided to make the commit seperately though, for easier skimming through the diff. The PR can be squash merged if needed.

@@ -1,15 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_the-foundation:_1.9.0_=E2=86=92_1.9.1?=
-Date: Sat, 16 Nov 2024 13:03:34 +0000
-Message-ID: <354960.merged.1731762214@nixpkgs.nixlore.dev>
-In-Reply-To: <354960@nixpkgs.nixlore.dev>
-References: <354960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
+Date: Sat, 16 Nov 2024 15:42:04 +0000
+Message-ID: <354823.rc1845002775@nixpkgs.nixlore.dev>
+In-Reply-To: <354823.patch.89281cba811d@nixpkgs.nixlore.dev>
+References: <354823@nixpkgs.nixlore.dev> <354823.patch.89281cba811d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354960
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823#discussion_r1845002775
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 912c14b6b885f5fe304ffef848370158d7cc22cc.
+> diff --git a/pkgs/development/python-modules/arxiv/default.nix b/pkgs/development/python-modules/arxiv/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pytestCheckHook,
+> +  requests,
+> +  setuptools,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "arxiv";
+> +  version = "2.1.0";
+> +
+
+```suggestion
+  version = "2.1.0";
+  pyproject = true;
+
+```

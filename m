@@ -1,28 +1,48 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] forgejo: 9.0.1 -> 9.0.2, forgejo-lts: 7.0.10 -> 7.0.11
-Date: Sat, 16 Nov 2024 13:00:43 +0000
-Message-ID: <356354.r2440362684@nixpkgs.nixlore.dev>
-In-Reply-To: <356354@nixpkgs.nixlore.dev>
-References: <356354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: downgrade nodejs
+Date: Sat, 16 Nov 2024 13:00:52 +0000
+Message-ID: <356459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356354#pullrequestreview-2440362684
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356459
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See #356257 and #355919.
+Downgrades nodejs from latest to 22, as 23 (latest) currently fails to build.
 
-vm tests pass on x86_64-linux
-```
-nix-build -A forgejo.tests -A forgejo-lts.tests
-/nix/store/n7ldaspsjyz1bj9sps3zz0lz20s97xkg-vm-test-run-forgejo-mysql
-/nix/store/9s3i7s3flsim2390anfp27ryh8z59z4y-vm-test-run-forgejo-postgres
-/nix/store/863x53jcinn7wvg6hn1dxw545yqnxxhc-vm-test-run-forgejo-sqlite3
-/nix/store/w112f0n8mjc9kfamyx0ird865p3b9rvj-vm-test-run-forgejo-mysql
-/nix/store/xqiiphzp3k7ms75c36n88f45szz6gqj9-vm-test-run-forgejo-postgres
-/nix/store/m90n33fzy9mqpa7c5hzmxm3zmxmhsh0k-vm-test-run-forgejo-sqlite3
-```
+## Things done
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356459
+base-commit: 5fb07b558c55df1efaf0635769d69d501d40be3b

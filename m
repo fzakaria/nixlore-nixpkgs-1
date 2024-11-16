@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.weaviate-client: 4.8.0 -> 4.9.3
-Date: Sat, 16 Nov 2024 23:22:51 +0000
-Message-ID: <356410.c2480847139@nixpkgs.nixlore.dev>
-In-Reply-To: <356410@nixpkgs.nixlore.dev>
-References: <356410@nixpkgs.nixlore.dev>
+Subject: Re: meilisearch no-analytic options changed
+Date: Sat, 16 Nov 2024 23:24:27 +0000
+Message-ID: <356522.c2480847585@nixpkgs.nixlore.dev>
+In-Reply-To: <356522@nixpkgs.nixlore.dev>
+References: <356522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356410#issuecomment-2480847139
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356522#issuecomment-2480847585
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356598
+That appears to be a breaking change on their end. Do you have time to submit a PR for the module by any chance ?

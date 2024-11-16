@@ -1,65 +1,64 @@
 From: "Golbinex" <2061409-Golbinex@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.py-mini-racer: init at 0.6.0
-Date: Sat, 16 Nov 2024 14:43:15 +0000
-Message-ID: <356473.patch.6673bc0dd1d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.dreame-vacuum: init at 1.0.4
+Date: Sat, 16 Nov 2024 14:43:16 +0000
+Message-ID: <356473.patch.e251436f3637@nixpkgs.nixlore.dev>
 In-Reply-To: <356473@nixpkgs.nixlore.dev>
 References: <356473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356473/commits/6673bc0dd1d334f5e135f8129d3c4f1a1c0c112d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356473/commits/e251436f3637a7a65aa518bd4674603e60cb4fe2
 X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-mini-racer/default.nix  | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100755 pkgs/development/python-modules/py-mini-racer/default.nix
+ .../dreame-vacuum/package.nix                 | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100755 pkgs/servers/home-assistant/custom-components/dreame-vacuum/package.nix
 
-diff --git a/pkgs/development/python-modules/py-mini-racer/default.nix b/pkgs/development/python-modules/py-mini-racer/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/dreame-vacuum/package.nix b/pkgs/servers/home-assistant/custom-components/dreame-vacuum/package.nix
 new file mode 100755
-index 000000000000..8ec750a8d389
+index 000000000000..0731ec2e0b52
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-mini-racer/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/servers/home-assistant/custom-components/dreame-vacuum/package.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
++  python312Packages,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "py-mini-racer";
-+  version = "0.6.0";
++buildHomeAssistantComponent rec {
++  owner = "Tasshack";
++  domain = "dreame_vacuum";
++  version = "1.0.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "sqreen";
-+    repo = "PyMiniRacer";
++    inherit owner;
++    repo = "dreame-vacuum";
 +    rev = "v${version}";
-+    sha256 = "sha256-r6ghH1uPbnM4cruxgcOkHv3HsC29p3fILtH3Mzpy8yQ=";
++    hash = "sha256-LeKD2dIeC/TsOl3Q2TLFQy7RjzbRwYmvKUUm3JVsz8E=";
 +  };
 +
-+  doCheck = false;
++  propagatedBuildInputs = with python312Packages; [
++    pillow
++    numpy
++    pybase64
++    requests
++    pycryptodome
++    python-miio
++    py-mini-racer
++    tzlocal
++    paho-mqtt
++  ];
 +
 +  meta = with lib; {
-+    description = "PyMiniRacer is a V8 bridge in Python";
-+    homepage = "https://github.com/sqreen/PyMiniRacer";
-+    license = licenses.isc;
++    description = "Home Assistant integration for Dreame robot vacuums with map support";
++    homepage = "https://github.com/Tasshack/dreame-vacuum";
++    changelog = "https://github.com/Tasshack/dreame-vacuum/releases/tag/${version}";
 +    maintainers = with maintainers; [ baksa ];
++    license = licenses.mit;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bae65926011a..343cf7c9af3e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11895,6 +11895,8 @@ self: super: with self; {
- 
-   pymilter = callPackage ../development/python-modules/pymilter { };
- 
-+  py-mini-racer = callPackage ../development/python-modules/py-mini-racer { };
-+
-   pymilvus = callPackage ../development/python-modules/pymilvus { };
- 
-   pymitv = callPackage ../development/python-modules/pymitv { };

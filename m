@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gitlab: 17.3.6 -> 17.3.7
-Date: Sat, 16 Nov 2024 12:45:56 +0000
-Message-ID: <356455.c2480548668@nixpkgs.nixlore.dev>
-In-Reply-To: <356455@nixpkgs.nixlore.dev>
-References: <356455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.khanaa: fix build
+Date: Sat, 16 Nov 2024 12:50:00 +0000
+Message-ID: <356294.r2440361339@nixpkgs.nixlore.dev>
+In-Reply-To: <356294@nixpkgs.nixlore.dev>
+References: <356294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356455#issuecomment-2480548668
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356294#pullrequestreview-2440361339
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should check here whether this works with the bundler version change :unamused:
+Approved.
+
+Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>

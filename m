@@ -1,52 +1,34 @@
 From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/i18n: warn when the user has a badly-configured supportedLocales
-Date: Sat, 16 Nov 2024 15:03:47 +0000
-Message-ID: <356477.patch.0f13f78d026a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/i18n: document the change in the release notes
+Date: Sat, 16 Nov 2024 15:03:48 +0000
+Message-ID: <356477.patch.e19d0c2f38a0@nixpkgs.nixlore.dev>
 In-Reply-To: <356477@nixpkgs.nixlore.dev>
 References: <356477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477/commits/0f13f78d026a556b894cdcc66d0dae276e305da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477/commits/e19d0c2f38a0e481cb56acdee1c084bf5614b62e
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/i18n.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ doc/release-notes/rl-2505.section.md | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 8aba9e9f9c92..0a46c193b473 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -103,6 +103,29 @@
-   ###### implementation
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 639a89d883b5..a257ca8cdffe 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -344,6 +344,11 @@
  
-   config = {
-+    warnings =
-+      lib.optional
-+        (
-+          (lib.subtractLists config.i18n.supportedLocales (
-+            builtins.map
-+              (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8")
-+              (
-+                [ config.i18n.defaultLocale ]
-+                ++ config.i18n.extraLocales
-+                ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
-+              )
-+          )) != [ ]
-+        )
-+        ''
-+          `i18n.supportedLocales` is deprecated in favor of `i18n.extraLocales`,
-+          and it seems you are using `i18n.supportedLocales` and forgot to
-+          include some locales specified in `i18n.defaultLocale`,
-+          `i18n.extraLocales` or `i18n.extraLocaleSettings`.
+ ## Other Notable Changes {#sec-nixpkgs-release-25.05-notable-changes}
+ 
++- `i18n` module improvements:
++  - `i18n.extraLocales` should now be the preferred way to install additional locales.
++  - `i18n.supportedLocales` is now considered an implementation detail and will be hidden from the documentation. But the option will still continue to work.
++  - `i18n.supportedLocales` will now trigger a warning when it omits any locale set in `i18n.defaultLocale`, `i18n.extraLocales` or `i18n.extraLocaleSettings`.
 +
-+          If you're trying to install additional locales not specified in
-+          `i18n.defaultLocale` or `i18n.extraLocaleSettings`, consider adding
-+          only those locales to `i18n.extraLocales`.
-+        '';
+ - `titaniumenv`, `titanium`, and `titanium-alloy` have been removed due to lack of maintenance in Nixpkgs []{#sec-nixpkgs-release-25.05-incompatibilities-titanium-removed}.
  
-     environment.systemPackages =
-       # We increase the priority a little, so that plain glibc in systemPackages can't win.
+ - androidenv has been improved:

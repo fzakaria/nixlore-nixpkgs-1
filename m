@@ -1,40 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.slack-sdk: 3.33.2 -> 3.33.3, python312Packages.slack-bolt: 1.20.1 -> 1.21.2
-Date: Sat, 16 Nov 2024 08:02:20 +0000
-Message-ID: <356128.c2480471226@nixpkgs.nixlore.dev>
-In-Reply-To: <356128@nixpkgs.nixlore.dev>
-References: <356128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovide: fix build on linux
+Date: Sat, 16 Nov 2024 08:03:23 +0000
+Message-ID: <356292.r2440327402@nixpkgs.nixlore.dev>
+In-Reply-To: <356292@nixpkgs.nixlore.dev>
+References: <356292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356128#issuecomment-2480471226
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356292#pullrequestreview-2440327402
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 356128`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- krr
-- krr.dist
-
-  :white_check_mark: 10 packages built:
-
-- prowler
-- prowler.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python311Packages.slack-sdk
-- python311Packages.slack-sdk.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.slack-sdk
-- python312Packages.slack-sdk.dist
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>

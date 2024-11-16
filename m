@@ -1,22 +1,24 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.beam-postgres: fix build
-Date: Sat, 16 Nov 2024 06:02:34 +0000
-Message-ID: <356378.rc1844917720@nixpkgs.nixlore.dev>
-In-Reply-To: <356378.patch.a9e49671459c@nixpkgs.nixlore.dev>
-References: <356378@nixpkgs.nixlore.dev> <356378.patch.a9e49671459c@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 06:03:03 +0000
+Message-ID: <356378.rc1844917762@nixpkgs.nixlore.dev>
+In-Reply-To: <356378.patch.ec31910fe727@nixpkgs.nixlore.dev>
+References: <356378@nixpkgs.nixlore.dev> <356378.patch.ec31910fe727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356378#discussion_r1844917720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356378#discussion_r1844917762
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-> @@ -6016,7 +6016,6 @@ broken-packages:
->    - terntup # failure in job https://hydra.nixos.org/build/233203746 at 2023-09-02
->    - tersmu # failure in job https://hydra.nixos.org/build/233253842 at 2023-09-02
->    - testCom # failure in job https://hydra.nixos.org/build/233210118 at 2023-09-02
-> -  - testcontainers # failure in job https://hydra.nixos.org/build/233226596 at 2023-09-02
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -3062,4 +3062,9 @@ self: super: {
+>       '';
+>    }) super.quickcheck-state-machine;
+>  
+> +  testcontainers = lib.pipe super.testcontainers [
+> +    dontCheck   # Tests require docker
+> +    doJailbreak # https://github.com/testcontainers/testcontainers-hs/pull/58
 
-`regenerate-hackage-packages.sh`  is giving me errors when building python stuff.
+Got the line endings error when trying to apply the patch

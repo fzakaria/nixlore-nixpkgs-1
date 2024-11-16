@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs_23: add patches to fix parallel-os test
-Date: Sat, 16 Nov 2024 10:09:54 +0000
-Message-ID: <356257.rc1844949913@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 10:11:33 +0000
+Message-ID: <356257.rc1844950182@nixpkgs.nixlore.dev>
 In-Reply-To: <356257.rc1844426175@nixpkgs.nixlore.dev>
 References: <356257@nixpkgs.nixlore.dev> <356257.rc1844426175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356257#discussion_r1844949913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356257#discussion_r1844950182
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch2 {
 > +      url = "https://github.com/nodejs/node/pull/55863/commits/f60cc5871b3950a078356dbd30cb16ba64890916.patch?full_index=1";
 
-We do prefer in‐tree vendoring for unmerged patches, though.
-
-Anyway, @aduh95 is an upstream Node developer and sent the PR you’re vendoring here, so I expect that it shouldn’t take too long to land (if it’s even the right thing to do, per the comment on it), and it doesn’t seem very high‐priority as basically nothing uses this version.
+It seems like Zed is almost the only thing using this. Do they really require a non‐LTS Node? It seems better to pin it to Node 22 if possible.

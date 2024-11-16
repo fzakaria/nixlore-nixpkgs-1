@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] k3s_1_31: 1.31.1+k3s1 -> 1.31.2+k3s1
-Date: Sat, 16 Nov 2024 08:42:43 +0000
-Message-ID: <352182.merged.1731746563@nixpkgs.nixlore.dev>
-In-Reply-To: <352182@nixpkgs.nixlore.dev>
-References: <352182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
+Date: Sat, 16 Nov 2024 16:42:29 +0000
+Message-ID: <352277.c2480651937@nixpkgs.nixlore.dev>
+In-Reply-To: <352277@nixpkgs.nixlore.dev>
+References: <352277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352182
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#issuecomment-2480651937
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aa644e317b76f5470d59b25ae7a499271585140.
+I wanted to go through and cleanup the dependencies, but I think I'll do that in a different PR to avoid polluting the diff with other changes. The goal of this was to be backwards compatible and just increase testing scope to catch obvious missing dependencies, first. I would like it to be more iterative so I didn't push my change of refactoring the overrides.nix.

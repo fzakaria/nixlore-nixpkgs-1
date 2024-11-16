@@ -1,45 +1,37 @@
-From: "danielrolls" <danielrolls@users.noreply.github.com>
+From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/67] aws-spend-summary: add shell completions
-Date: Sat, 16 Nov 2024 08:51:19 +0000
-Message-ID: <356406@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/67] tcl: 8.6.13 -> 8.6.15
+Date: Sat, 16 Nov 2024 08:51:20 +0000
+Message-ID: <356406.patch.b8d86f5728a8@nixpkgs.nixlore.dev>
+In-Reply-To: <356406@nixpkgs.nixlore.dev>
+References: <356406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356406/commits/b8d86f5728a8a4fdc832a88e78eba4aab29ef992
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/tcl/8.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356406
-base-commit: 7b16c1362333191eac7ad5d03ead2eb283f779e3
+diff --git a/pkgs/development/interpreters/tcl/8.6.nix b/pkgs/development/interpreters/tcl/8.6.nix
+index 0edd47e83d6c..9da653b2f761 100644
+--- a/pkgs/development/interpreters/tcl/8.6.nix
++++ b/pkgs/development/interpreters/tcl/8.6.nix
+@@ -2,12 +2,12 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   release = "8.6";
+-  version = "${release}.13";
++  version = "${release}.15";
+ 
+   # Note: when updating, the hash in pkgs/development/libraries/tk/8.6.nix must also be updated!
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
+-    sha256 = "sha256-Q6H650EvYf8R3iz9BdKM/Dpzdi81SkF8YjcKVOLK8GY=";
++    sha256 = "sha256-hh4Vl1Py4vvW7BSEEDcVsL5WvjNXUiuFjTy7X4k//vE=";
+   };
+ })

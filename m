@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-network-connectivity: 2.5.0 -> 2.5.1
-Date: Sat, 16 Nov 2024 16:08:58 +0000
-Message-ID: <356493.c2480633670@nixpkgs.nixlore.dev>
-In-Reply-To: <356493@nixpkgs.nixlore.dev>
-References: <356493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scooter: init at 0.1.1
+Date: Sat, 16 Nov 2024 16:09:15 +0000
+Message-ID: <356310.merged.1731773355@nixpkgs.nixlore.dev>
+In-Reply-To: <356310@nixpkgs.nixlore.dev>
+References: <356310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356493#issuecomment-2480633670
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356310
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356493`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.google-cloud-network-connectivity
-- python311Packages.google-cloud-network-connectivity.dist
-- python312Packages.google-cloud-network-connectivity
-- python312Packages.google-cloud-network-connectivity.dist
+Merged into master as 8e98f74f75cfe8fd7ed8a06a90c9d159afb8ca96.

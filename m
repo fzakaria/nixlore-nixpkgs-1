@@ -1,53 +1,69 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nodejs_{18,20}: fix build with clang 18 on Darwin
-Date: Sat, 16 Nov 2024 08:53:10 +0000
-Message-ID: <356408.patch.94d28175ff76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nodejs_{18,20}: apply V8 patches for LLVM 19
+Date: Sat, 16 Nov 2024 08:53:11 +0000
+Message-ID: <356408.patch.5cb1de1b5da8@nixpkgs.nixlore.dev>
 In-Reply-To: <356408@nixpkgs.nixlore.dev>
 References: <356408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356408/commits/94d28175ff761adc44d6f680b0070d36ba89b628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356408/commits/5cb1de1b5da8c47ca67ee3f0bebff4276f22e39a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/nodejs/v18.nix | 7 +++++++
- pkgs/development/web/nodejs/v20.nix | 7 +++++++
- 2 files changed, 14 insertions(+)
+ pkgs/development/web/nodejs/v18.nix | 15 +++++++++++++++
+ pkgs/development/web/nodejs/v20.nix | 15 +++++++++++++++
+ 2 files changed, 30 insertions(+)
 
 diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 6099d100675a..1ab63eac7951 100644
+index 1ab63eac7951..b9a50c718cb2 100644
 --- a/pkgs/development/web/nodejs/v18.nix
 +++ b/pkgs/development/web/nodejs/v18.nix
-@@ -47,5 +47,12 @@ buildNodejs {
-       url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
-       hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+@@ -54,5 +54,20 @@ buildNodejs {
+       stripLen = 1;
+       hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
      })
-+    # Remove unused `fdopen` in vendored zlib, which causes compilation failures with clang 18 on Darwin.
++    # Backport V8 fixes for LLVM 19.
 +    (fetchpatch2 {
-+      url = "https://github.com/madler/zlib/commit/4bd9a71f3539b5ce47f0c67ab5e01f3196dc8ef9.patch?full_index=1";
-+      extraPrefix = "deps/v8/third_party/zlib/";
++      url = "https://chromium.googlesource.com/v8/v8/+/182d9c05e78b1ddb1cb8242cd3628a7855a0336f%5E%21/?format=TEXT";
++      decode = "base64 -d";
++      extraPrefix = "deps/v8/";
 +      stripLen = 1;
-+      hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
++      hash = "sha256-bDTwFbATPn5W4VifWz/SqaiigXYDWHq785C64VezuUE=";
++    })
++    (fetchpatch2 {
++      url = "https://chromium.googlesource.com/v8/v8/+/1a3ecc2483b2dba6ab9f7e9f8f4b60dbfef504b7%5E%21/?format=TEXT";
++      decode = "base64 -d";
++      extraPrefix = "deps/v8/";
++      stripLen = 1;
++      hash = "sha256-6y3aEqxNC4iTQEv1oewodJrhOHxjp5xZMq1P1QL94Rg=";
 +    })
    ] ++ gypPatches;
  }
 diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 4b0be19dad77..9f0e1cc38b88 100644
+index 9f0e1cc38b88..b147771e6660 100644
 --- a/pkgs/development/web/nodejs/v20.nix
 +++ b/pkgs/development/web/nodejs/v20.nix
-@@ -48,5 +48,12 @@ buildNodejs {
-       url = "https://github.com/nodejs/node/commit/0f7bdcc17fbc7098b89f238f4bd8ecad9367887b.patch?full_index=1";
-       hash = "sha256-lXx6QyD2anlY9qAwjNMFM2VcHckBshghUF1NaMoaNl4=";
+@@ -55,5 +55,20 @@ buildNodejs {
+       stripLen = 1;
+       hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
      })
-+    # Remove unused `fdopen` in vendored zlib, which causes compilation failures with clang 18 on Darwin.
++    # Backport V8 fixes for LLVM 19.
 +    (fetchpatch2 {
-+      url = "https://github.com/madler/zlib/commit/4bd9a71f3539b5ce47f0c67ab5e01f3196dc8ef9.patch?full_index=1";
-+      extraPrefix = "deps/v8/third_party/zlib/";
++      url = "https://chromium.googlesource.com/v8/v8/+/182d9c05e78b1ddb1cb8242cd3628a7855a0336f%5E%21/?format=TEXT";
++      decode = "base64 -d";
++      extraPrefix = "deps/v8/";
 +      stripLen = 1;
-+      hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
++      hash = "sha256-bDTwFbATPn5W4VifWz/SqaiigXYDWHq785C64VezuUE=";
++    })
++    (fetchpatch2 {
++      url = "https://chromium.googlesource.com/v8/v8/+/1a3ecc2483b2dba6ab9f7e9f8f4b60dbfef504b7%5E%21/?format=TEXT";
++      decode = "base64 -d";
++      extraPrefix = "deps/v8/";
++      stripLen = 1;
++      hash = "sha256-6y3aEqxNC4iTQEv1oewodJrhOHxjp5xZMq1P1QL94Rg=";
 +    })
    ] ++ gypPatches;
  }

@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Sat, 16 Nov 2024 02:04:34 +0000
-Message-ID: <355785.r2440187746@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shairport-sync: add package option
+Date: Sat, 16 Nov 2024 02:12:03 +0000
+Message-ID: <355985.merged.1731723123@nixpkgs.nixlore.dev>
+In-Reply-To: <355985@nixpkgs.nixlore.dev>
+References: <355985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#pullrequestreview-2440187746
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355985
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 95b30da13353d2908077057c1b7c9289b16a92ce.

@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.torchvision: fix building on darwin
-Date: Sat, 16 Nov 2024 05:03:42 +0000
-Message-ID: <356364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.torchvision: fix building on darwin
+Date: Sat, 16 Nov 2024 05:03:43 +0000
+Message-ID: <356364.patch.9cdf6041631a@nixpkgs.nixlore.dev>
+In-Reply-To: <356364@nixpkgs.nixlore.dev>
+References: <356364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356364/commits/9cdf6041631a8f2b35487870e8161b3c64c26801
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 https://hydra.nixos.org/build/278183972
 https://hydra.nixos.org/build/278157714
-ZHF https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/torchvision/default.nix    | 22 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356364
-base-commit: 7ea9ba60d8d957b0e9c88b717baec75b93b0174c
+diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
+index 7ec3e7858b56..2c81797f2e91 100644
+--- a/pkgs/development/python-modules/torchvision/default.nix
++++ b/pkgs/development/python-modules/torchvision/default.nix
+@@ -1,7 +1,10 @@
+ {
+   lib,
++  stdenv,
+   torch,
++  apple-sdk_13,
+   buildPythonPackage,
++  darwinMinVersionHook,
+   fetchFromGitHub,
+ 
+   # nativeBuildInputs
+@@ -44,11 +47,20 @@ buildPythonPackage {
+     which
+   ] ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
+ 
+-  buildInputs = [
+-    libjpeg_turbo
+-    libpng
+-    torch.cxxdev
+-  ];
++  buildInputs =
++    [
++      libjpeg_turbo
++      libpng
++      torch.cxxdev
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # This should match the SDK used by `torch` above
++      apple-sdk_13
++
++      # error: unknown type name 'MPSGraphCompilationDescriptor'; did you mean 'MPSGraphExecutionDescriptor'?
++      # https://developer.apple.com/documentation/metalperformanceshadersgraph/mpsgraphcompilationdescriptor/
++      (darwinMinVersionHook "12.0")
++    ];
+ 
+   dependencies = [
+     numpy

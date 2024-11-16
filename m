@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/rl-2411: fix version Grafana has been updated to
-Date: Sat, 16 Nov 2024 20:26:42 +0000
-Message-ID: <356550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rl-2411: fix version Grafana has been updated to
+Date: Sat, 16 Nov 2024 20:26:43 +0000
+Message-ID: <356528.c2480798865@nixpkgs.nixlore.dev>
+In-Reply-To: <356528@nixpkgs.nixlore.dev>
+References: <356528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356528#issuecomment-2480798865
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356528.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356550
-base-commit: b719c3081664e0810a35fd88773c69f00087cbf1
+Successfully created backport PR for `release-24.11`:
+- #356550

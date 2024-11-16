@@ -1,21 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "purpole" <purpole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bottles: 51.13 -> 51.15; add Gliczy as maintainer
-Date: Sat, 16 Nov 2024 18:43:18 +0000
-Message-ID: <353501.r2440786904@nixpkgs.nixlore.dev>
-In-Reply-To: <353501@nixpkgs.nixlore.dev>
-References: <353501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sccmhunter: Init at 1.0.6-unstable-2024-10-30
+Date: Sat, 16 Nov 2024 20:20:34 +0000
+Message-ID: <353121.c2480787469@nixpkgs.nixlore.dev>
+In-Reply-To: <353121@nixpkgs.nixlore.dev>
+References: <353121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353501#pullrequestreview-2440786904
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353121#issuecomment-2480787469
+X-GitHub-Login: purpole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Looks good to me, thanks!
 
-LGTM. Only difference from the Flatpak version is this core tab, which doesn't do anything. Don't think it hurts anything being there, just strange.
-
-![image](https://github.com/user-attachments/assets/8f85ad56-f255-409d-a136-bc9226e15932)
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Anything I need/can do to get the PR merged? Or what are the next steps? :slightly_smiling_face:

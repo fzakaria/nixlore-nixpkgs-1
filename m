@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: 1.7.0-prerelease-1 -> 1.7.0
-Date: Sat, 16 Nov 2024 00:07:44 +0000
-Message-ID: <356078.c2480184721@nixpkgs.nixlore.dev>
-In-Reply-To: <356078@nixpkgs.nixlore.dev>
-References: <356078@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] Custom tree-sitter grammars broken
+Date: Sat, 16 Nov 2024 00:08:26 +0000
+Message-ID: <356274.c2480187717@nixpkgs.nixlore.dev>
+In-Reply-To: <356274@nixpkgs.nixlore.dev>
+References: <356274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356078#issuecomment-2480184721
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356274#issuecomment-2480187717
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bmanuel for review
+An actual MRE would be nice. I'm not able to recreate the issue with my own config or nixvim test suite.

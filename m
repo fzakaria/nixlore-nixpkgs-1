@@ -1,49 +1,49 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "tu-maurice" <madmaurice@zom.bi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lektor: fix build
-Date: Sat, 16 Nov 2024 21:51:58 +0000
-Message-ID: <356581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lektor: fix build
+Date: Sat, 16 Nov 2024 21:51:59 +0000
+Message-ID: <356581.patch.d55690cba427@nixpkgs.nixlore.dev>
+In-Reply-To: <356581@nixpkgs.nixlore.dev>
+References: <356581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356581/commits/d55690cba427f5a31ef281257e5274e2a5559e00
 X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A test failed with the upgrade of a newer Pillow version. This patch from upstream fixes it.
-
-ZHF #352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A test failed with the upgrade of a newer Pillow version.
+This patch from upstream fixes this.
 ---
+ pkgs/by-name/le/lektor/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356581
-base-commit: 66d813d97866063f3e50bb1a48c99834bb8161d5
+diff --git a/pkgs/by-name/le/lektor/package.nix b/pkgs/by-name/le/lektor/package.nix
+index 09942bac6ca8..cd3d639c9e2d 100644
+--- a/pkgs/by-name/le/lektor/package.nix
++++ b/pkgs/by-name/le/lektor/package.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , fetchNpmDeps
+ , fetchPypi
++, fetchpatch
+ , nodejs
+ , npmHooks
+ , python3
+@@ -38,6 +39,16 @@ python.pkgs.buildPythonApplication rec {
+     hash = "sha256-y0/fYuiIB/O5tsYKjzOPnCafOIZCn4Z5OITPMcnHd/M=";
+   };
+ 
++  patches = [
++    # Fixes test_thumbnail.py with Pillow 11.0
++    # see lektor/lektor #1202
++    (fetchpatch {
++      name = "lektor-pillow-11.patch";
++      url = "https://github.com/lektor/lektor/commit/af99ea4265e05227d7452977949475196a58edfa.patch";
++      hash = "sha256-PmSmX9Ku5rAzN2FzLwvXYeUqN683opLRt9J35w56cfg=";
++    })
++  ];
++
+   npmDeps = fetchNpmDeps {
+     src = "${src}/${npmRoot}";
+     hash = "sha256-LXe5/u4nAGig8RSu6r8Qsr3p3Od8eoMxukW8Z4HkJ44=";

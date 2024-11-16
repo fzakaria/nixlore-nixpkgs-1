@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimUtils: plugins shouldn't be overrided by dependencies
-Date: Sat, 16 Nov 2024 16:56:11 +0000
-Message-ID: <355680.rc1845083683@nixpkgs.nixlore.dev>
-In-Reply-To: <355680.patch.cc7ff5ea7faa@nixpkgs.nixlore.dev>
-References: <355680@nixpkgs.nixlore.dev> <355680.patch.cc7ff5ea7faa@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 17:02:44 +0000
+Message-ID: <355680.rc1845091285@nixpkgs.nixlore.dev>
+In-Reply-To: <355680.rc1845083683@nixpkgs.nixlore.dev>
+References: <355680@nixpkgs.nixlore.dev> <355680.rc1845083683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#discussion_r1845083683
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#discussion_r1845091285
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      let
 > +        # reverse so lib.unique prefers the last duplicate plugin instead of the first one
 
-why is it better to select the last rather than the first ?
+It seems linkFarm only keeps the last entry with the same path.

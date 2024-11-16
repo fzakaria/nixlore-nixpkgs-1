@@ -1,15 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "duijf" <duijf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/security/ca: add support for hashed certificates
-Date: Fri, 15 Nov 2024 22:38:44 +0000
-Message-ID: <303265.closed.1731710324@nixpkgs.nixlore.dev>
-In-Reply-To: <303265@nixpkgs.nixlore.dev>
-References: <303265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opnieuw: init at 3.0.0
+Date: Sat, 16 Nov 2024 11:50:48 +0000
+Message-ID: <303324.rc1844963508@nixpkgs.nixlore.dev>
+In-Reply-To: <303324.rc1844554453@nixpkgs.nixlore.dev>
+References: <303324@nixpkgs.nixlore.dev> <303324.rc1844554453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303265
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303324#discussion_r1844963508
+X-GitHub-Login: duijf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/opnieuw/default.nix b/pkgs/development/python-modules/opnieuw/default.nix
+
+Done!

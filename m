@@ -1,25 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix installCheck on aarch64-darwin
-Date: Sat, 16 Nov 2024 07:21:09 +0000
-Message-ID: <355853.rc1844927755@nixpkgs.nixlore.dev>
-In-Reply-To: <355853.patch.229a8f75f509@nixpkgs.nixlore.dev>
-References: <355853@nixpkgs.nixlore.dev> <355853.patch.229a8f75f509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Sat, 16 Nov 2024 07:26:39 +0000
+Message-ID: <356023.rc1844928549@nixpkgs.nixlore.dev>
+In-Reply-To: <356023.rc1844925984@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev> <356023.rc1844925984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355853#discussion_r1844927755
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844928549
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-> @@ -149,6 +149,10 @@ stdenv.mkDerivation rec {
->  
->    # validate dynamic linkage
->    doInstallCheck = true;
-> +  preInstallCheck = if stdenv.hostPlatform.isDarwin then ''
-> +    DYLD_LIBRARY_PATH=$out/lib
-> +    export DYLD_LIBRARY_PATH
-> +  '' else null;
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +      - name: Enable swap
+> +        if: env.mergedSha
+> +        run: |
+> +          sudo fallocate -l 10G /swapfile
+> +          sudo chmod 600 /swapfile
+> +          sudo mkswap /swapfile
+> +          sudo swapon /swapfile
 
-I believe this will still cause rebuilds (unless it defaults to `null`?). You generally need `${if stdenv.hostPlatform.isDarwin then "preInstallCheck" else null} = …`.
+If allocating swap is not slowing down the gh action, I would recommend keeping it as a backup. You never know what happens.

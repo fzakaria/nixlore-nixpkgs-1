@@ -1,69 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nodejs_{18,20}: apply V8 patches for LLVM 19
-Date: Sat, 16 Nov 2024 08:53:11 +0000
-Message-ID: <356408.patch.5cb1de1b5da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "nodejs_18: fix build with clang 16 mk2"
+Date: Sat, 16 Nov 2024 08:53:12 +0000
+Message-ID: <356408.patch.42ef3589e685@nixpkgs.nixlore.dev>
 In-Reply-To: <356408@nixpkgs.nixlore.dev>
 References: <356408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356408/commits/5cb1de1b5da8c47ca67ee3f0bebff4276f22e39a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356408/commits/42ef3589e685ba2ba10a67928341e5a40e225038
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+libc++ 19 no longer supports Clang < 17.
+
+This reverts commit b034e4cbf12f7c0d749674c102e31e6a47fa2d7f.
 ---
- pkgs/development/web/nodejs/v18.nix | 15 +++++++++++++++
- pkgs/development/web/nodejs/v20.nix | 15 +++++++++++++++
- 2 files changed, 30 insertions(+)
+ pkgs/development/web/nodejs/v18.nix | 13 +------------
+ 1 file changed, 1 insertion(+), 12 deletions(-)
 
 diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 1ab63eac7951..b9a50c718cb2 100644
+index b9a50c718cb2..e8783fc314cd 100644
 --- a/pkgs/development/web/nodejs/v18.nix
 +++ b/pkgs/development/web/nodejs/v18.nix
-@@ -54,5 +54,20 @@ buildNodejs {
-       stripLen = 1;
-       hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
-     })
-+    # Backport V8 fixes for LLVM 19.
-+    (fetchpatch2 {
-+      url = "https://chromium.googlesource.com/v8/v8/+/182d9c05e78b1ddb1cb8242cd3628a7855a0336f%5E%21/?format=TEXT";
-+      decode = "base64 -d";
-+      extraPrefix = "deps/v8/";
-+      stripLen = 1;
-+      hash = "sha256-bDTwFbATPn5W4VifWz/SqaiigXYDWHq785C64VezuUE=";
-+    })
-+    (fetchpatch2 {
-+      url = "https://chromium.googlesource.com/v8/v8/+/1a3ecc2483b2dba6ab9f7e9f8f4b60dbfef504b7%5E%21/?format=TEXT";
-+      decode = "base64 -d";
-+      extraPrefix = "deps/v8/";
-+      stripLen = 1;
-+      hash = "sha256-6y3aEqxNC4iTQEv1oewodJrhOHxjp5xZMq1P1QL94Rg=";
-+    })
-   ] ++ gypPatches;
- }
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 9f0e1cc38b88..b147771e6660 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -55,5 +55,20 @@ buildNodejs {
-       stripLen = 1;
-       hash = "sha256-WVxsoEcJu0WBTyelNrVQFTZxJhnekQb1GrueeRBRdnY=";
-     })
-+    # Backport V8 fixes for LLVM 19.
-+    (fetchpatch2 {
-+      url = "https://chromium.googlesource.com/v8/v8/+/182d9c05e78b1ddb1cb8242cd3628a7855a0336f%5E%21/?format=TEXT";
-+      decode = "base64 -d";
-+      extraPrefix = "deps/v8/";
-+      stripLen = 1;
-+      hash = "sha256-bDTwFbATPn5W4VifWz/SqaiigXYDWHq785C64VezuUE=";
-+    })
-+    (fetchpatch2 {
-+      url = "https://chromium.googlesource.com/v8/v8/+/1a3ecc2483b2dba6ab9f7e9f8f4b60dbfef504b7%5E%21/?format=TEXT";
-+      decode = "base64 -d";
-+      extraPrefix = "deps/v8/";
-+      stripLen = 1;
-+      hash = "sha256-6y3aEqxNC4iTQEv1oewodJrhOHxjp5xZMq1P1QL94Rg=";
-+    })
-   ] ++ gypPatches;
- }
+@@ -1,19 +1,8 @@
+-{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python311, fetchpatch2, enableNpm ? true }:
++{ callPackage, lib, openssl, python311, fetchpatch2, enableNpm ? true }:
+ 
+ let
+-  # Clang 16+ cannot build Node v18 due to -Wenum-constexpr-conversion errors.
+-  # Use an older version of clang with the current libc++ for compatibility (e.g., with icu).
+-  ensureCompatibleCC = packages:
+-    if packages.stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion packages.stdenv.cc.cc) "16"
+-      then overrideCC packages.llvmPackages_15.stdenv (packages.llvmPackages_15.stdenv.cc.override {
+-        inherit (packages.llvmPackages) libcxx;
+-      })
+-      else packages.stdenv;
+-
+   buildNodejs = callPackage ./nodejs.nix {
+     inherit openssl;
+-    stdenv = ensureCompatibleCC pkgs;
+-    buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
+     python = python311;
+   };
+ 

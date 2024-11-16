@@ -1,27 +1,30 @@
-From: "Simon-Laux" <Simon-Laux@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltachat-desktop: 1.46.8 -> 1.48.0
-Date: Sat, 16 Nov 2024 07:02:43 +0000
-Message-ID: <355575.rc1844925567@nixpkgs.nixlore.dev>
-In-Reply-To: <355575.rc1844914024@nixpkgs.nixlore.dev>
-References: <355575@nixpkgs.nixlore.dev> <355575.rc1844914024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Sat, 16 Nov 2024 07:06:31 +0000
+Message-ID: <356023.rc1844925984@nixpkgs.nixlore.dev>
+In-Reply-To: <356023.patch.fbbe972898fc@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev> <356023.patch.fbbe972898fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355575#discussion_r1844925567
-X-GitHub-Login: Simon-Laux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1844925984
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
-> @@ -65,55 +55,50 @@ buildNpmPackage rec {
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -0,0 +1,53 @@
 > [...]
-> +      -c.electronDist=${electron.dist} \
-> +      -c.electronVersion=${electron.version}
 > +
-> +    pushd packages/target-electron/dist/linux-unpacked/resources/app.asar.unpacked
->      rm node_modules/@deltachat/stdio-rpc-server-*/deltachat-rpc-server
-> -    ln -s ${lib.getExe deltachat-rpc-server} node_modules/@deltachat/stdio-rpc-server-linux-*
-> -  '';
-> +    ln -s ${lib.getExe deltachat-rpc-server} node_modules/@deltachat/stdio-rpc-server-*
+> +      - name: Enable swap
+> +        if: env.mergedSha
+> +        run: |
+> +          sudo fallocate -l 10G /swapfile
+> +          sudo chmod 600 /swapfile
+> +          sudo mkswap /swapfile
+> +          sudo swapon /swapfile
 
-yes. _I first thought generating a `@deltachat/stdio-rpc-server-<os>-<arch>/package.json` might be necessary for detection_, but looks like it already finds it just fine.
+If it is unused, we can just drop it for now. Especially given that we have another swap already enabled that can act as a canary:
+
+```suggestion
+```

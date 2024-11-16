@@ -1,15 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.a2wsgi: fix build
-Date: Sat, 16 Nov 2024 13:42:40 +0000
-Message-ID: <355656.c2480564828@nixpkgs.nixlore.dev>
-In-Reply-To: <355656@nixpkgs.nixlore.dev>
-References: <355656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mopidy: test & cleanup
+Date: Sat, 16 Nov 2024 13:43:37 +0000
+Message-ID: <356021.rc1844980276@nixpkgs.nixlore.dev>
+In-Reply-To: <356021.rc1844143285@nixpkgs.nixlore.dev>
+References: <356021@nixpkgs.nixlore.dev> <356021.rc1844143285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355656#issuecomment-2480564828
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356021#discussion_r1844980276
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Only because I don't know why it fails and I expect other people to fix it.
+> diff --git a/nixos/modules/services/audio/mopidy.nix b/nixos/modules/services/audio/mopidy.nix
+> @@ -1,23 +1,19 @@
+> [...]
+> +  mopidyConf = pkgs.writeText "mopidy.conf" cfg.configuration;
+>  
+> -  mopidyEnv = buildEnv {
+> -    name = "mopidy-with-extensions-${mopidy.version}";
+> -    paths = closePropagation cfg.extensionPackages;
+> -    pathsToLink = [ "/${mopidyPackages.python.sitePackages}" ];
+> -    nativeBuildInputs = [ makeWrapper ];
+> +  mopidyEnv = pkgs.buildEnv {
+
+Thanks!

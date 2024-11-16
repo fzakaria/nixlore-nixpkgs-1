@@ -1,15 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Sat, 16 Nov 2024 02:59:28 +0000
-Message-ID: <355785.c2480358061@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Sat, 16 Nov 2024 03:05:51 +0000
+Message-ID: <355813.closed.1731726351@nixpkgs.nixlore.dev>
+In-Reply-To: <355813@nixpkgs.nixlore.dev>
+References: <355813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#issuecomment-2480358061
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355813
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meh, not sure how useful that would be tbh? Maybe I should just remove that...
+Closed without merging.

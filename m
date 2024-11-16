@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "dileep-kishore" <dileep-kishore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
-Date: Fri, 15 Nov 2024 01:33:41 +0000
-Message-ID: <350601.c2477772547@nixpkgs.nixlore.dev>
-In-Reply-To: <350601@nixpkgs.nixlore.dev>
-References: <350601@nixpkgs.nixlore.dev>
+Subject: Re: julia_bin: version 1.11 pkg mode not working
+Date: Sat, 16 Nov 2024 13:05:51 +0000
+Message-ID: <350590.c2480554532@nixpkgs.nixlore.dev>
+In-Reply-To: <350590@nixpkgs.nixlore.dev>
+References: <350590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601#issuecomment-2477772547
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350590#issuecomment-2480554532
+X-GitHub-Login: dileep-kishore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Licensing issue is resolved in v2024.11.0+
+I encountered the same error and had to revert to the LTS version, which appears to temporarily resolve the issue

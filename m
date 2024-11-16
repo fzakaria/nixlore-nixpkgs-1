@@ -1,176 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: nixfmt due to ci error
-Date: Sat, 16 Nov 2024 05:03:22 +0000
-Message-ID: <356363.patch.dc4edb3027d6@nixpkgs.nixlore.dev>
-In-Reply-To: <356363@nixpkgs.nixlore.dev>
-References: <356363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.torchvision: fix building on darwin
+Date: Sat, 16 Nov 2024 05:03:42 +0000
+Message-ID: <356364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356363/commits/dc4edb3027d6779e6ff9429c415099a988d69f45
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356364
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/sdrangel/default.nix  | 86 ++++++++++---------
- .../er/erlang-language-platform/package.nix   |  5 +-
- pkgs/by-name/im/imhex/package.nix             | 32 ++++---
- 3 files changed, 66 insertions(+), 57 deletions(-)
+https://hydra.nixos.org/build/278183972
+https://hydra.nixos.org/build/278157714
+ZHF https://github.com/NixOS/nixpkgs/issues/352882
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index 34b82235928f..170173c3bc39 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -69,48 +69,50 @@ stdenv.mkDerivation (finalAttrs: {
-     wrapQtAppsHook
-   ];
- 
--  buildInputs = [
--    airspy
--    airspyhf
--    aptdec
--    boost
--    cm256cc
--    codec2
--    dab_lib
--    dsdcc
--    faad2
--    ffmpeg
--    fftwFloat
--    flac
--    glew
--    hackrf
--    hidapi
--    libbladeRF
--    libiio
--    libopus
--    libpulseaudio
--    libusb1
--    limesuite
--    mbelib
--    opencv4
--    qt5compat
--    qtcharts
--    qtdeclarative
--    qtlocation
--    qtmultimedia
--    qtscxml
--    qtserialport
--    qtspeech
--    qttools
--    qtwebsockets
--    qtwebengine
--    rtl-sdr
--    serialdv
--    sgp4
--    soapysdr-with-plugins
--    uhd
--    zlib
--  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ] ++ lib.optionals withSDRplay [ sdrplay ];
-+  buildInputs =
-+    [
-+      airspy
-+      airspyhf
-+      aptdec
-+      boost
-+      cm256cc
-+      codec2
-+      dab_lib
-+      dsdcc
-+      faad2
-+      ffmpeg
-+      fftwFloat
-+      flac
-+      glew
-+      hackrf
-+      hidapi
-+      libbladeRF
-+      libiio
-+      libopus
-+      libpulseaudio
-+      libusb1
-+      limesuite
-+      mbelib
-+      opencv4
-+      qt5compat
-+      qtcharts
-+      qtdeclarative
-+      qtlocation
-+      qtmultimedia
-+      qtscxml
-+      qtserialport
-+      qtspeech
-+      qttools
-+      qtwebsockets
-+      qtwebengine
-+      rtl-sdr
-+      serialdv
-+      sgp4
-+      soapysdr-with-plugins
-+      uhd
-+      zlib
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ] ++ lib.optionals withSDRplay [ sdrplay ];
- 
-   cmakeFlags = [
-     "-DAPT_DIR=${aptdec}"
-diff --git a/pkgs/by-name/er/erlang-language-platform/package.nix b/pkgs/by-name/er/erlang-language-platform/package.nix
-index 0c8cd8c7cdeb..d03d858b1e8e 100644
---- a/pkgs/by-name/er/erlang-language-platform/package.nix
-+++ b/pkgs/by-name/er/erlang-language-platform/package.nix
-@@ -7,7 +7,10 @@
- let
-   arch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x86_64";
-   release =
--    if stdenv.hostPlatform.isDarwin then "macos-${arch}-apple-darwin" else "linux-${arch}-unknown-linux-gnu";
-+    if stdenv.hostPlatform.isDarwin then
-+      "macos-${arch}-apple-darwin"
-+    else
-+      "linux-${arch}-unknown-linux-gnu";
- 
-   hashes = {
-     linux-aarch64-unknown-linux-gnu = "sha256-vWMrq/uFU/uyuDnsxZK0ZyvtraVCZwvGjzO1a5QjR8g=";
-diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-index 14c32790b935..fb43a5a6b667 100644
---- a/pkgs/by-name/im/imhex/package.nix
-+++ b/pkgs/by-name/im/imhex/package.nix
-@@ -92,20 +92,24 @@ stdenv'.mkDerivation (finalAttrs: {
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
- 
--  buildInputs = [
--    capstone
--    curl
--    dbus
--    file
--    fmt
--    glfw3
--    gtk3
--    jansson
--    libGLU
--    mbedtls
--    nlohmann_json
--    yara
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk_11_0.frameworks.UniformTypeIdentifiers ];
-+  buildInputs =
-+    [
-+      capstone
-+      curl
-+      dbus
-+      file
-+      fmt
-+      glfw3
-+      gtk3
-+      jansson
-+      libGLU
-+      mbedtls
-+      nlohmann_json
-+      yara
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      darwin.apple_sdk_11_0.frameworks.UniformTypeIdentifiers
-+    ];
- 
-   # autoPatchelfHook only searches for *.so and *.so.*, and won't find *.hexpluglib
-   # however, we will append to RUNPATH ourselves
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356364
+base-commit: 7ea9ba60d8d957b0e9c88b717baec75b93b0174c

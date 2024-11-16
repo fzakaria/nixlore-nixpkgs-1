@@ -1,27 +1,15 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
-Date: Sat, 16 Nov 2024 07:16:03 +0000
-Message-ID: <355647.rc1844927084@nixpkgs.nixlore.dev>
-In-Reply-To: <355647.rc1843703765@nixpkgs.nixlore.dev>
-References: <355647@nixpkgs.nixlore.dev> <355647.rc1843703765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
+Date: Sat, 16 Nov 2024 07:19:06 +0000
+Message-ID: <355989.c2480461160@nixpkgs.nixlore.dev>
+In-Reply-To: <355989@nixpkgs.nixlore.dev>
+References: <355989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#discussion_r1844927084
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2480461160
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    owner = "marin-m";
-> +    repo = "vmlinux-to-elf";
-> +    rev = "da14e789596d493f305688e221e9e34ebf63cbb8";
-> +    sha256 = "sha256-GVoUIeJeLWCEFzrwiLX2h627ygQ7lX1qMp3hHT5O8O0=";
-> +  };
-> +
-> +  dependencies = with python3.pkgs; [
-> +    setuptools
-
-Thanks
+@Izorkin Debian already started working on removing PCRE in 2021 and the library is EOL. The latest Debian stable release doesn’t ship it at all. I doubt anything significant is broken by this (and anything that is broken by it is probably in a dire maintenance state).

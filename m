@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: 5.12.2 -> 5.13.1
-Date: Thu, 14 Nov 2024 00:22:01 +0000
-Message-ID: <342807.merged.1731543721@nixpkgs.nixlore.dev>
-In-Reply-To: <342807@nixpkgs.nixlore.dev>
-References: <342807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfs-utils: add musl compatibility patches
+Date: Sat, 16 Nov 2024 21:53:32 +0000
+Message-ID: <342711.c2480821579@nixpkgs.nixlore.dev>
+In-Reply-To: <342711@nixpkgs.nixlore.dev>
+References: <342711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342807
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342711#issuecomment-2480821579
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d25bee5a21425bd821d29e03cb8f3a15022573f.
+The NixOS test fails, but it does not look related
+```
+server # [    8.603278] krb5kdc[697]: Cannot open DB2 database '/var/lib/krb5kdc/principal': No such file or directory - while initializing database for realm NFS.TEST
+server # [    8.772657] dhcpcd[698]: eth0: carrier acquired
+server # [    8.775485] systemd[1]: Started Getty on tty1.
+server # [    8.777683] systemd[1]: Reached target Login Prompts.
+server # [    8.611163] kadmind[696]: Cannot open DB2 database '/var/lib/krb5kdc/principal': No such file or directory while initializing, aborting
+server # [    8.613681] krb5kdc[697]: krb5kdc: cannot initialize realm NFS.TEST - see log file for details
+server # [    8.617181] kadmind[696]: kadmind: Cannot open DB2 database '/var/lib/krb5kdc/principal': No such file or directory while initializing, aborting
+```

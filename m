@@ -1,15 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.generators.toPlist: escape XML syntax in strings & keys
-Date: Sat, 16 Nov 2024 16:44:13 +0000
-Message-ID: <356502.c2480659293@nixpkgs.nixlore.dev>
-In-Reply-To: <356502@nixpkgs.nixlore.dev>
-References: <356502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sphinx: add graphviz to the check inputs make checks pass
+Date: Sat, 16 Nov 2024 16:44:31 +0000
+Message-ID: <356511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356502#issuecomment-2480659293
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356511
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In an ideal world we’d do that, but `lib` specifically is rather conservative :) My suggestion is to change the first argument to `{ escape ? false }`, and then we can use that in nix-darwin and Home Manager, and we can add a warning when `!escape` saying that it will be removed. Then after a release cycle we could toggle it on by default, and remove the flag entirely after branch‐off, say. But that’s a long period of work so I can understand not wanting to take it up :( Still, adding the option with a TODO at least means that someone else can complete the transition if they find it.
+Many other packages depend on sphinx and are currently broken/not cached.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356511
+base-commit: de3d45294124aacef51004752e6906b107e13828

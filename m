@@ -1,29 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {firefox{,-beta,-devedition,-esr-128},floorp,librewolf}-unwrapped: make override work
-Date: Sat, 16 Nov 2024 22:09:08 +0000
-Message-ID: <356575.rc1845249306@nixpkgs.nixlore.dev>
-In-Reply-To: <356575.patch.cfaf8f462768@nixpkgs.nixlore.dev>
-References: <356575@nixpkgs.nixlore.dev> <356575.patch.cfaf8f462768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python311Packages.wandb: fix building on x86_64-darwin
+Date: Sat, 16 Nov 2024 22:10:26 +0000
+Message-ID: <356567.merged.1731795026@nixpkgs.nixlore.dev>
+In-Reply-To: <356567@nixpkgs.nixlore.dev>
+References: <356567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356575#discussion_r1845249306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356567
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14135,10 +14135,18 @@ with pkgs;
-> [...]
-> +  firefox-beta-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox-beta.nix {
-> +    inherit stdenv  lib callPackage fetchurl nixosTests buildMozillaMach;
-> +  };
-> +  firefox-devedition-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox-devedition.nix {
-> +    inherit stdenv  lib callPackage fetchurl nixosTests buildMozillaMach;
-> +  };
-> +  firefox-esr-128-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox-esr-128.nix {
-> +    inherit stdenv  lib callPackage fetchurl nixosTests buildMozillaMach;
-
-```suggestion
-    inherit stdenv lib callPackage fetchurl nixosTests buildMozillaMach;
-```
+Merged into release-24.11 as cc103aca32e1f7054592e1a09fdb2769a5515e9e.

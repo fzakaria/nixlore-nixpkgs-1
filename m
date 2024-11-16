@@ -1,15 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: remove some unused shell scripts / hooks
-Date: Sat, 16 Nov 2024 03:07:14 +0000
-Message-ID: <356254.merged.1731726434@nixpkgs.nixlore.dev>
-In-Reply-To: <356254@nixpkgs.nixlore.dev>
-References: <356254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-24.11] treewide: remove some unused shell scripts / hooks
+Date: Sat, 16 Nov 2024 03:07:45 +0000
+Message-ID: <356338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356254
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356338
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10c03061fc3ef165684fe80827ff1a4326ea69a8.
+Bot-based backport to `release-24.11`, triggered by a label in #356254.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356338
+base-commit: c58af3b25d523deb86689315b6822e93834d9f85

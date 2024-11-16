@@ -1,15 +1,26 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] archipelago: build from source
-Date: Sat, 16 Nov 2024 14:46:42 +0000
-Message-ID: <355563.c2480601459@nixpkgs.nixlore.dev>
-In-Reply-To: <355563@nixpkgs.nixlore.dev>
-References: <355563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expect-failure.sh: fix variabl existence check
+Date: Sat, 16 Nov 2024 15:22:15 +0000
+Message-ID: <355953.rc1844997031@nixpkgs.nixlore.dev>
+In-Reply-To: <355953.patch.879895bfe4d3@nixpkgs.nixlore.dev>
+References: <355953@nixpkgs.nixlore.dev> <355953.patch.879895bfe4d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563#issuecomment-2480601459
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355953#discussion_r1844997031
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-related-but-not-at-all, do you have any plans for packaging the Archipelago-specific builds of programs? Things like [Archipelago Crispy Doom](https://archipelago.gg/tutorial/DOOM%20II/setup/en), [V6AP](https://archipelago.gg/tutorial/VVVVVV/setup/en), etc. I'm willing to test for all this stuff, but it almost seems like playing Archipelago in wine is more suited 'cause of all the prep work here.
+> diff --git a/pkgs/build-support/testers/expect-failure.sh b/pkgs/build-support/testers/expect-failure.sh
+> @@ -37,7 +37,7 @@ echo "testBuildFailure: Original builder produced exit code: $r"
+>  #
+>  # # from stdenv setup.sh
+>  getAllOutputNames() {
+> -    if [ -n "$__structuredAttrs" ]; then
+> +    if [ -v "__structuredAttrs" ]; then
+>          echo "${!outputs[*]}"
+>      else
+>          echo "$outputs"
+
+Hm, as the comment says this is copied as-is from `pkgs/stdenv/generic/setup.sh`. Why is it a problem here, but not there?

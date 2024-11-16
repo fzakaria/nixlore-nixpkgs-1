@@ -1,15 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {firefox{,-beta,-devedition,-esr-128},floorp,librewolf}-unwrapped: make override work
-Date: Sat, 16 Nov 2024 22:17:39 +0000
-Message-ID: <356575.merged.1731795459@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 22:18:15 +0000
+Message-ID: <356575.c2480829313@nixpkgs.nixlore.dev>
 In-Reply-To: <356575@nixpkgs.nixlore.dev>
 References: <356575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356575
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356575#issuecomment-2480829313
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9aa61044158e1b476d1b8baae3e7dd56e1d97e9.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-356575-to-release-24.05 origin/release-24.05
+cd .worktree/backport-356575-to-release-24.05
+git switch --create backport-356575-to-release-24.05
+git cherry-pick -x cfaf8f462768b7f3facc3ea18eb90060a4d1613d
+```

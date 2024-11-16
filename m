@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.wandb: fix building on x86_64-darwin
-Date: Sat, 16 Nov 2024 09:34:41 +0000
-Message-ID: <356355.c2480494191@nixpkgs.nixlore.dev>
-In-Reply-To: <356355@nixpkgs.nixlore.dev>
-References: <356355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hclfmt: 2.22.0 -> 2.23.0
+Date: Sat, 16 Nov 2024 09:38:35 +0000
+Message-ID: <356381.merged.1731749915@nixpkgs.nixlore.dev>
+In-Reply-To: <356381@nixpkgs.nixlore.dev>
+References: <356381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356355#issuecomment-2480494191
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356381
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does! Thanks
+Merged into master as 1cf59f051c5f7b30d6b97eec8c671fd8c255d2ed.

@@ -1,54 +1,58 @@
-From: "sebaszv" <sebaszv@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Zavala_Villag=C3=B3mez?= <sebaszv@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hypridle: make systemd user service only run under Hyprland
-Date: Sat, 16 Nov 2024 08:47:17 +0000
-Message-ID: <356404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hypridle: make systemd user service only run under Hyprland
+Date: Sat, 16 Nov 2024 08:47:18 +0000
+Message-ID: <356404.patch.665cda441d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <356404@nixpkgs.nixlore.dev>
+References: <356404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356404/commits/665cda441d6e6452742c71c84f53b9863ba56c5c
 X-GitHub-Login: sebaszv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have both KDE Plasma 6 and Hyprland enabled on my system, and since the service doesn't have any sort of condition to check the environment, the service also starts under KDE Plasma 6.
-
-The change simply checks that `XDG_CURRENT_DESKTOP`, which is part of the freedesktop desktop entry specification, is set to `Hyprland`, which is done by Hyprland.
-
-- <https://github.com/hyprwm/Hyprland/blob/7affc34ab43c5d5cbf670759b839a9e990d8bbea/src/config/ConfigManager.cpp#L1450>
-- <https://github.com/hyprwm/Hyprland/blob/7affc34ab43c5d5cbf670759b839a9e990d8bbea/src/Compositor.cpp#L330>
-
-> If there is a better way to implement some check to have the service only run under Hyprland, or if there is a reason as to why this wouldn't be a good idea or isn't needed, please do say.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md |  2 ++
+ nixos/modules/services/wayland/hypridle.nix       | 15 +++++++++------
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356404
-base-commit: 7b16c1362333191eac7ad5d03ead2eb283f779e3
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index d36173177251..5c7e7ef1be56 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -870,6 +870,8 @@
+ - `services.localtimed.enable = true` will now set `time.timeZone = null`.
+   This is to avoid silently shadowing a user's explicitly defined timezone without recognition on the user's part.
+ 
++- `services.hypridle` will only start if `XDG_CURRENT_DESKTOP=Hyprland` is detected.
++
+ - `qgis` and `qgis-ltr` are now built without `grass` by default. `grass` support can be enabled with `qgis.override { withGrass = true; }`.
+ 
+ - `virtualisation.incus` module gained new `incus-user.service` and `incus-user.socket` systemd units. It is now possible to add a user to `incus` group instead of `incus-admin` for increased security.
+diff --git a/nixos/modules/services/wayland/hypridle.nix b/nixos/modules/services/wayland/hypridle.nix
+index 83a081aa6741..60838e4a8d41 100644
+--- a/nixos/modules/services/wayland/hypridle.nix
++++ b/nixos/modules/services/wayland/hypridle.nix
+@@ -19,12 +19,15 @@ in
+ 
+     systemd = {
+       packages = [ cfg.package ];
+-      user.services.hypridle.wantedBy = [ "graphical-session.target" ];
+-      user.services.hypridle.path = [
+-        config.programs.hyprland.package
+-        config.programs.hyprlock.package
+-        pkgs.procps
+-      ];
++      user.services.hypridle = {
++        wantedBy = [ "graphical-session.target" ];
++        path = [
++          config.programs.hyprland.package
++          config.programs.hyprlock.package
++          pkgs.procps
++        ];
++        unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=Hyprland";
++      };
+     };
+   };
+ 

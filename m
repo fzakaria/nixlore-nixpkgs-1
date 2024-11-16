@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cfn-lint: 1.18.1 -> 1.19.0
-Date: Sat, 16 Nov 2024 11:12:16 +0000
-Message-ID: <356442.patch.ac293ed7a733@nixpkgs.nixlore.dev>
-In-Reply-To: <356442@nixpkgs.nixlore.dev>
-References: <356442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: fetch git submodules
+Date: Sat, 16 Nov 2024 11:13:31 +0000
+Message-ID: <356415.c2480526305@nixpkgs.nixlore.dev>
+In-Reply-To: <356415@nixpkgs.nixlore.dev>
+References: <356415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356442/commits/ac293ed7a733635b0e8228df9f769f0dbd3f8ce5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356415#issuecomment-2480526305
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws-cloudformation/cfn-lint/compare/refs/tags/v1.18.1...v1.19.0
 
-Changelog: https://github.com/aws-cloudformation/cfn-lint/blob/v1.19.0/CHANGELOG.md
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356415`
+
 ---
- pkgs/development/python-modules/cfn-lint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index dad77f086a45..e91befa5691f 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "cfn-lint";
--  version = "1.18.1";
-+  version = "1.19.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "aws-cloudformation";
-     repo = "cfn-lint";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-e06ytX1scIsmw/SezIVVnGn0day1l6kQ/wb05E8O7h0=";
-+    hash = "sha256-7l797uJUSoLYXQT/RfV5xkI0q9QvtGhw5olYLfG5k1A=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 12 packages built:
+
+- cargo-shuttle
+- hieroglyphic
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- python311Packages.json-stream
+- python311Packages.json-stream-rs-tokenizer
+- python311Packages.json-stream-rs-tokenizer.dist
+- python311Packages.json-stream.dist
+- python312Packages.json-stream
+- python312Packages.json-stream-rs-tokenizer
+- python312Packages.json-stream-rs-tokenizer.dist
+- python312Packages.json-stream.dist

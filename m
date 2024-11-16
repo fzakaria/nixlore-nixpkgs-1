@@ -1,22 +1,31 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "Daniel Rolls" <daniel.rolls.27@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] aws-spend-summary: add shell completions
+Subject: [PATCH 67/67] aws-spend-summary: add shell completions
 Date: Sat, 16 Nov 2024 08:52:26 +0000
-Message-ID: <356406.c2480483476@nixpkgs.nixlore.dev>
+Message-ID: <356406.patch.d06a8a8bcc19@nixpkgs.nixlore.dev>
 In-Reply-To: <356406@nixpkgs.nixlore.dev>
 References: <356406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356406#issuecomment-2480483476
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356406/commits/d06a8a8bcc199efe3f695b224c12664073a94e1a
+X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 66 commits from the haskell-updates branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the haskell-updates branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to haskell-updates
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/haskell-updates HEAD)
-  git rebase --onto 5b27ef3c5495bff7f4e659ac5c84372a20204757 729d583b0c3062e792b82ab67538fe1d3b40eb90
-  git push --force-with-lease
-  ```
+---
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index cee1e089cf60..82f54f7e1a52 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -465,7 +465,7 @@ self: super: builtins.intersectAttrs super {
+ 
+   shellify = enableSeparateBinOutput super.shellify;
+   specup = enableSeparateBinOutput super.specup;
+-  aws-spend-summary = enableSeparateBinOutput super.aws-spend-summary;
++  aws-spend-summary = self.generateOptparseApplicativeCompletions [ "aws-spend-summary" ] (enableSeparateBinOutput super.aws-spend-summary);
+ 
+   # Test suite wants to connect to $DISPLAY.
+   bindings-GLFW = dontCheck super.bindings-GLFW;

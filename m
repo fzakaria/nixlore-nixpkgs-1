@@ -1,128 +1,49 @@
-From: "Zitrone" <general@dev.quantenzitrone.eu>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/rss-bridge: add package option and option for caddy as virtualhost
-Date: Sat, 16 Nov 2024 17:12:13 +0000
-Message-ID: <356516.patch.ea5d3f44eee7@nixpkgs.nixlore.dev>
-In-Reply-To: <356516@nixpkgs.nixlore.dev>
-References: <356516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luaPackages.tree-sitter-orgmode: init at 1.3.2-1, luaPackages.orgmode: init at 0.3.61-1
+Date: Sat, 16 Nov 2024 17:12:17 +0000
+Message-ID: <356517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356516/commits/ea5d3f44eee74d040ec5517b1c60b336281f1f84
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356517
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also includes a 25.05 release note entry for that
----
- .../manual/release-notes/rl-2505.section.md   |  2 +
- .../modules/services/web-apps/rss-bridge.nix  | 41 ++++++++++++++++---
- 2 files changed, 38 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 5c5b2470e2d3..644b4ddca95c 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -146,6 +146,8 @@
- 
- - `networking.wireguard` now has an optional networkd backend. It is enabled by default when `networking.useNetworkd` is enabled, and it can be enabled alongside scripted networking with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
- 
-+- `services.rss-bridge` now has a `package` option as well as support for `caddy` as reverse proxy.
-+
- - `services.avahi.ipv6` now defaults to true.
- 
- - `bind.cacheNetworks` now only controls access for recursive queries, where it previously controlled access for all queries.
-diff --git a/nixos/modules/services/web-apps/rss-bridge.nix b/nixos/modules/services/web-apps/rss-bridge.nix
-index 1912fee7e1db..0df50e3de53b 100644
---- a/nixos/modules/services/web-apps/rss-bridge.nix
-+++ b/nixos/modules/services/web-apps/rss-bridge.nix
-@@ -11,6 +11,7 @@ let
-     mkEnableOption
-     mkIf
-     mkOption
-+    mkPackageOption
-     mkRenamedOptionModule
-     types
-     ;
-@@ -61,7 +62,8 @@ in
- 
-       user = mkOption {
-         type = types.str;
--        default = "nginx";
-+        default = if cfg.virtualHostType == null then "rss-bridge" else cfg.virtualHostType;
-+        defaultText = "{option}`config.services.rss-bridge.virtualHostType` or \"rss-bridge\"";
-         description = ''
-           User account under which both the service and the web-application run.
-         '';
-@@ -69,12 +71,15 @@ in
- 
-       group = mkOption {
-         type = types.str;
--        default = "nginx";
-+        default = if cfg.virtualHostType == null then "rss-bridge" else cfg.virtualHostType;
-+        defaultText = "{option}`config.services.rss-bridge.virtualHostType` or \"rss-bridge\"";
-         description = ''
-           Group under which the web-application run.
-         '';
-       };
- 
-+      package = mkPackageOption pkgs "rss-bridge" { };
-+
-       pool = mkOption {
-         type = types.str;
-         default = poolName;
-@@ -98,7 +103,20 @@ in
-         type = types.nullOr types.str;
-         default = "rss-bridge";
-         description = ''
--          Name of the nginx virtualhost to use and setup. If null, do not setup any virtualhost.
-+          Name of the nginx or caddy virtualhost to use and setup. If null, do not setup any virtualhost.
-+        '';
-+      };
-+
-+      virtualHostType = mkOption {
-+        type = types.nullOr (
-+          types.enum [
-+            "nginx"
-+            "caddy"
-+          ]
-+        );
-+        default = "nginx";
-+        description = ''
-+          Type of virtualhost to use and setup. If null, do not setup any virtualhost.
-         '';
-       };
- 
-@@ -171,11 +189,11 @@ in
-       };
-     };
- 
--    services.nginx = mkIf (cfg.virtualHost != null) {
-+    services.nginx = mkIf (cfg.virtualHost != null && cfg.virtualHostType == "nginx") {
-       enable = true;
-       virtualHosts = {
-         ${cfg.virtualHost} = {
--          root = "${pkgs.rss-bridge}";
-+          root = "${cfg.package}";
- 
-           locations."/" = {
-             tryFiles = "$uri /index.php$is_args$args";
-@@ -193,6 +211,19 @@ in
-         };
-       };
-     };
-+
-+    services.caddy = mkIf (cfg.virtualHost != null && cfg.virtualHostType == "caddy") {
-+      enable = true;
-+      virtualHosts.${cfg.virtualHost} = {
-+        extraConfig = ''
-+          root * ${cfg.package}
-+          file_server
-+          php_fastcgi unix/${config.services.phpfpm.pools.${cfg.pool}.socket} {
-+          ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "  env ${n} \"${v}\"") cfgEnv)}
-+          }
-+        '';
-+      };
-+    };
-   };
- 
-   meta.maintainers = with lib.maintainers; [ quantenzitrone ];
+## Things done
+Follow up to https://github.com/NixOS/nixpkgs/pull/355680#issuecomment-2480663864
+
+Initializing rockspecs for tree-sitter-orgmode and orgmode. Migrating vimPlugins.orgmode to use the luaPackage.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356517
+base-commit: 66aa98b29099c636622a9d9c18370f13701716f6

@@ -1,45 +1,40 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] swayimg: add nix-update-script
-Date: Sat, 16 Nov 2024 15:51:49 +0000
-Message-ID: <356503.patch.6936e23b05cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] swayimg: avoid `with lib;`
+Date: Sat, 16 Nov 2024 15:51:50 +0000
+Message-ID: <356503.patch.585f64a15b52@nixpkgs.nixlore.dev>
 In-Reply-To: <356503@nixpkgs.nixlore.dev>
 References: <356503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356503/commits/6936e23b05cd015e9661ed0930cbf2fb18987409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356503/commits/585f64a15b5222a458b2e10e06baee64eb8417f6
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swayimg/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/sw/swayimg/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/sw/swayimg/package.nix b/pkgs/by-name/sw/swayimg/package.nix
-index d11917e3c84c..3002deea0e31 100644
+index 3002deea0e31..8b654cd56a09 100644
 --- a/pkgs/by-name/sw/swayimg/package.nix
 +++ b/pkgs/by-name/sw/swayimg/package.nix
-@@ -24,6 +24,7 @@
-   openexr_3,
-   bash-completion,
-   testers,
-+  nix-update-script,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swayimg";
-@@ -73,8 +74,12 @@ stdenv.mkDerivation (finalAttrs: {
-     openexr_3
-   ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    };
-+
-+    updateScript = nix-update-script { };
+@@ -82,13 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = nix-update-script { };
    };
  
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/artemsen/swayimg";
+     description = "Image viewer for Sway/Wayland";
+     changelog = "https://github.com/artemsen/swayimg/releases/tag/v${finalAttrs.version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ matthewcroughan ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ matthewcroughan ];
++    platforms = lib.platforms.linux;
+     mainProgram = "swayimg";
+   };
+ })

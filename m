@@ -1,52 +1,96 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update TT-RSS, add simple test and updater flag customization
-Date: Sat, 16 Nov 2024 22:50:51 +0000
-Message-ID: <356592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tt-rss: Add simple test
+Date: Sat, 16 Nov 2024 22:50:52 +0000
+Message-ID: <356592.patch.cc2afaa16f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <356592@nixpkgs.nixlore.dev>
+References: <356592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356592/commits/cc2afaa16f4b57809ad6c2519223175f116942ab
 X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-* Updated to [a recent commit](https://git.tt-rss.org/fox/tt-rss.git/commit/?id=42ebdb027ec249fb8e693c41d7ee80ecdc68d6ec) ([there are no releases, the `master` branch is considered stable](https://tt-rss.org/wiki/InstallationNotesHost/#host-installation-overview))
-* Added an updateScript
-* Added a simple curl test
-* Added an option to allow customising updateDaemon flags.
-* Document that default configuration do hide errors such as DB permission issues.
-* Suggest me as a additional maintainer, as I daily use the package.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix       |  1 +
+ nixos/tests/web-apps/tt-rss.nix | 22 ++++++++++++++++++++++
+ pkgs/servers/tt-rss/default.nix | 16 ++++++++++++++--
+ 3 files changed, 37 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/web-apps/tt-rss.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356592
-base-commit: d903a3ee64fb1d188695098694797869ab3a7551
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 042010fe6972..0c4c70488616 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1060,6 +1060,7 @@ in {
+   trilium-server = handleTestOn ["x86_64-linux"] ./trilium-server.nix {};
+   tsm-client-gui = handleTest ./tsm-client-gui.nix {};
+   ttyd = handleTest ./web-servers/ttyd.nix {};
++  tt-rss = handleTest ./web-apps/tt-rss.nix {};
+   txredisapi = handleTest ./txredisapi.nix {};
+   tuptime = handleTest ./tuptime.nix {};
+   turbovnc-headless-server = handleTest ./turbovnc-headless-server.nix {};
+diff --git a/nixos/tests/web-apps/tt-rss.nix b/nixos/tests/web-apps/tt-rss.nix
+new file mode 100644
+index 000000000000..7bd4413d7286
+--- /dev/null
++++ b/nixos/tests/web-apps/tt-rss.nix
+@@ -0,0 +1,22 @@
++import ../make-test-python.nix (
++  { ... }:
++  {
++    name = "tt-rss-nixos";
++
++    nodes.machine =
++      { pkgs, ... }:
++      {
++        services.tt-rss = {
++          enable = true;
++          virtualHost = "localhost";
++          selfUrlPath = "http://localhost/";
++          singleUserMode = true;
++        };
++      };
++
++    testScript = ''
++      machine.wait_for_unit("tt-rss.service")
++      machine.succeed("curl -sSfL http://localhost/ | grep 'Tiny Tiny RSS'")
++    '';
++  }
++)
+diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
+index 842fbb7015b4..1eb46a3a4b99 100644
+--- a/pkgs/servers/tt-rss/default.nix
++++ b/pkgs/servers/tt-rss/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchgit }:
++{
++  lib,
++  stdenv,
++  fetchgit,
++  nixosTests,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tt-rss";
+@@ -23,11 +28,18 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru = {
++    inherit (nixosTests) tt-rss;
++  };
++
+   meta = with lib; {
+     description = "Web-based news feed (RSS/Atom) aggregator";
+     license = licenses.gpl2Plus;
+     homepage = "https://tt-rss.org";
+-    maintainers = with maintainers; [ globin zohl ];
++    maintainers = with maintainers; [
++      globin
++      zohl
++    ];
+     platforms = platforms.all;
+   };
+ }

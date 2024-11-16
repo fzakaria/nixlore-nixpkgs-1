@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsrecon: 1.3.0 -> 1.3.1
-Date: Sat, 16 Nov 2024 13:46:16 +0000
-Message-ID: <356428.merged.1731764776@nixpkgs.nixlore.dev>
-In-Reply-To: <356428@nixpkgs.nixlore.dev>
-References: <356428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.52.0 -> 0.54.0
+Date: Sat, 16 Nov 2024 13:47:20 +0000
+Message-ID: <356309.c2480566676@nixpkgs.nixlore.dev>
+In-Reply-To: <356309@nixpkgs.nixlore.dev>
+References: <356309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356428
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356309#issuecomment-2480566676
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ef6e22f3f689d4b31acc64bd991091e8d44393c.
+Result of `nixpkgs-review pr 356309` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tflint

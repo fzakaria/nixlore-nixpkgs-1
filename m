@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equicord: 1.10.4 -> 1.10.6; equibop: 2.0.9 -> 2.1.1
-Date: Fri, 15 Nov 2024 20:33:49 +0000
-Message-ID: <355096.merged.1731702829@nixpkgs.nixlore.dev>
-In-Reply-To: <355096@nixpkgs.nixlore.dev>
-References: <355096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unifi: 8.5.6 -> 8.6.9
+Date: Sat, 16 Nov 2024 00:35:21 +0000
+Message-ID: <355103.c2480227926@nixpkgs.nixlore.dev>
+In-Reply-To: <355103@nixpkgs.nixlore.dev>
+References: <355103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355096
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355103#issuecomment-2480227926
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28edb9d0d76caa222f9593be7aa53e9ac9f6fe06.
+> Could you please split moving to pkgs/by-name into a separate commit?
+
+I can but why?

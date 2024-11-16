@@ -1,15 +1,27 @@
-From: "phozzy" <phozzy@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make Gitlab's container-registry to own its cert and key files
-Date: Sat, 16 Nov 2024 08:52:03 +0000
-Message-ID: <354468.closed.1731747123@nixpkgs.nixlore.dev>
-In-Reply-To: <354468@nixpkgs.nixlore.dev>
-References: <354468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
+Date: Sat, 16 Nov 2024 09:50:25 +0000
+Message-ID: <354555.rc1844947563@nixpkgs.nixlore.dev>
+In-Reply-To: <354555.rc1844719677@nixpkgs.nixlore.dev>
+References: <354555@nixpkgs.nixlore.dev> <354555.rc1844719677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354468
-X-GitHub-Login: phozzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1844947563
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
+> @@ -6,71 +6,77 @@
+> [...]
+> +    url = "https://archive.org/download/SpaceCadet_Plus95/Space_Cadet.rar";
+> +    hash = "sha256-fC+zsR8BY6vXpUkVd6i1jF0IZZxVKVvNi6VWCKT+pA4=";
+> +    stripRoot = false;
+> +    nativeBuildInputs = [ unrar ];
+> +  };
+> +  darwinApp = "$out/Applications/SpaceCadetPinball.app/Contents";
+> +  assetsDest =
+> +    if stdenv.hostPlatform.isDarwin then darwinApp + "/Resources" else "$out/share/SpaceCadetPinball";
+
+Ah no I just didn't see that.

@@ -1,18 +1,39 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.autosub: init at 2021-06-29
-Date: Sat, 16 Nov 2024 15:40:36 +0000
-Message-ID: <356158.c2480621156@nixpkgs.nixlore.dev>
-In-Reply-To: <356158@nixpkgs.nixlore.dev>
-References: <356158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: downgrade nodejs
+Date: Sat, 16 Nov 2024 15:40:55 +0000
+Message-ID: <356459.c2480621835@nixpkgs.nixlore.dev>
+In-Reply-To: <356459@nixpkgs.nixlore.dev>
+References: <356459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356158#issuecomment-2480621156
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356459#issuecomment-2480621835
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently failing test is due to my entry from `lib.maintainers` missing, which
-I expected to be present before this one with [this PR] already merging.
+## `nixpkgs-review` result
 
-[this PR]: https://github.com/NixOS/nixpkgs/pull/354823
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356459`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

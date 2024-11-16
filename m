@@ -1,36 +1,20 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zigbee2mqtt: only add port to DeviceAllow if it is a path
-Date: Sat, 16 Nov 2024 21:27:35 +0000
-Message-ID: <356573.patch.577e162073db@nixpkgs.nixlore.dev>
-In-Reply-To: <356573@nixpkgs.nixlore.dev>
-References: <356573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] nixos/postgresql: extension based hardening relaxation
+Date: Sat, 16 Nov 2024 21:30:06 +0000
+Message-ID: <356574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356573/commits/577e162073db726c827d567141f0e214d8cfd913
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356574
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zigbee2mqtt supports having non-device ports (e.g. `tcp://`); those
-should not be set in DeviceAllow. No URI will start with `/`, so use
-that as the filter that it is a “real” device that needs to be allowed.
----
- nixos/modules/services/home-automation/zigbee2mqtt.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #355010.
 
-diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
-index 5a9fb0eaebc1..a3d5c868fb38 100644
---- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
-+++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
-@@ -76,9 +76,7 @@ in
- 
-         # Hardening
-         CapabilityBoundingSet = "";
--        DeviceAllow = [
--          config.services.zigbee2mqtt.settings.serial.port
--        ];
-+        DeviceAllow = lib.optionals (lib.hasPrefix "/" cfg.settings.serial.port) [ cfg.settings.serial.port ];
-         DevicePolicy = "closed";
-         LockPersonality = true;
-         MemoryDenyWriteExecute = false;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356574
+base-commit: ee202b2125eb6cfd953509fc7bb336a7658de960

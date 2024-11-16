@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenmask: 0.2.0 -> 0.2.3
-Date: Sat, 16 Nov 2024 11:28:07 +0000
-Message-ID: <356427.c2480529666@nixpkgs.nixlore.dev>
-In-Reply-To: <356427@nixpkgs.nixlore.dev>
-References: <356427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-11-17
+Date: Sat, 16 Nov 2024 11:29:51 +0000
+Message-ID: <356262.r2440351664@nixpkgs.nixlore.dev>
+In-Reply-To: <356262@nixpkgs.nixlore.dev>
+References: <356262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356427#issuecomment-2480529666
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356262#pullrequestreview-2440351664
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356427`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- greenmask
+Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>

@@ -1,21 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnote: unbreak darwin
-Date: Sat, 16 Nov 2024 20:34:42 +0000
-Message-ID: <356389.r2440801608@nixpkgs.nixlore.dev>
-In-Reply-To: <356389@nixpkgs.nixlore.dev>
-References: <356389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] systemd: 256.7 -> 256.8
+Date: Sat, 16 Nov 2024 20:34:57 +0000
+Message-ID: <356555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356389#pullrequestreview-2440801608
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356555
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-24.11`, triggered by a label in #356365.
 
-Thanks! Changes LGTM, but I don't have a darwin machine to test it.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Related: https://github.com/NixOS/nixpkgs/issues/354146
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356555
+base-commit: 6d359b741ccc1699f25244396a5a63cb804de356

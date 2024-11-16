@@ -1,49 +1,36 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zigbee2mqtt: only add port to DeviceAllow if it is a device
-Date: Sat, 16 Nov 2024 21:27:34 +0000
-Message-ID: <356573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zigbee2mqtt: only add port to DeviceAllow if it is a path
+Date: Sat, 16 Nov 2024 21:27:35 +0000
+Message-ID: <356573.patch.577e162073db@nixpkgs.nixlore.dev>
+In-Reply-To: <356573@nixpkgs.nixlore.dev>
+References: <356573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356573/commits/577e162073db726c827d567141f0e214d8cfd913
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zigbee2mqtt supports having non-device ports (e.g. `tcp://`); those should not be set in DeviceAllow. In theory any "real" device should be `/dev/*`, so use that to filter.
-
-## Things done
-
-Tested this on live systems using both `/dev/*` as well as `tcp://` for the serial "port" config.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+zigbee2mqtt supports having non-device ports (e.g. `tcp://`); those
+should not be set in DeviceAllow. No URI will start with `/`, so use
+that as the filter that it is a “real” device that needs to be allowed.
 ---
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356573
-base-commit: 66d813d97866063f3e50bb1a48c99834bb8161d5
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index 5a9fb0eaebc1..a3d5c868fb38 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -76,9 +76,7 @@ in
+ 
+         # Hardening
+         CapabilityBoundingSet = "";
+-        DeviceAllow = [
+-          config.services.zigbee2mqtt.settings.serial.port
+-        ];
++        DeviceAllow = lib.optionals (lib.hasPrefix "/" cfg.settings.serial.port) [ cfg.settings.serial.port ];
+         DevicePolicy = "closed";
+         LockPersonality = true;
+         MemoryDenyWriteExecute = false;

@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.7.132 -> 0.7.133
-Date: Sat, 16 Nov 2024 03:43:20 +0000
-Message-ID: <356242.c2480375023@nixpkgs.nixlore.dev>
-In-Reply-To: <356242@nixpkgs.nixlore.dev>
-References: <356242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema_3: init at 3.0.0-rc.3
+Date: Sat, 16 Nov 2024 03:44:21 +0000
+Message-ID: <356056.rc1844897624@nixpkgs.nixlore.dev>
+In-Reply-To: <356056.patch.27f056310829@nixpkgs.nixlore.dev>
+References: <356056@nixpkgs.nixlore.dev> <356056.patch.27f056310829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356242#issuecomment-2480375023
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356056#discussion_r1844897624
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+> diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +        command-line tools, and sharing reproducible bug reports. It focuses on
+> +        simplicity and interoperability, which makes it a popular choice among
+> +        computer users working with the command-line, such as developers or
+> +        system administrators.
+> +      '';
+> +      license = with lib.licenses; [ gpl3Plus ];
+> +      mainProgram = "asciinema";
+> +      maintainers = with lib.maintainers; [ AndersonTorres ];
+
+Remove my tag.

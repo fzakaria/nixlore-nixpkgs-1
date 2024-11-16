@@ -1,61 +1,40 @@
-From: "seth" <getchoo@tuta.io>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.torchvision: fix building on darwin
-Date: Sat, 16 Nov 2024 05:03:43 +0000
-Message-ID: <356364.patch.9cdf6041631a@nixpkgs.nixlore.dev>
-In-Reply-To: <356364@nixpkgs.nixlore.dev>
-References: <356364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.5.1 -> 0.5.2
+Date: Sat, 16 Nov 2024 05:06:04 +0000
+Message-ID: <356353.c2480406577@nixpkgs.nixlore.dev>
+In-Reply-To: <356353@nixpkgs.nixlore.dev>
+References: <356353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356364/commits/9cdf6041631a8f2b35487870e8161b3c64c26801
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356353#issuecomment-2480406577
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/278183972
-https://hydra.nixos.org/build/278157714
----
- .../python-modules/torchvision/default.nix    | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torchvision/default.nix b/pkgs/development/python-modules/torchvision/default.nix
-index 7ec3e7858b56..2c81797f2e91 100644
---- a/pkgs/development/python-modules/torchvision/default.nix
-+++ b/pkgs/development/python-modules/torchvision/default.nix
-@@ -1,7 +1,10 @@
- {
-   lib,
-+  stdenv,
-   torch,
-+  apple-sdk_13,
-   buildPythonPackage,
-+  darwinMinVersionHook,
-   fetchFromGitHub,
- 
-   # nativeBuildInputs
-@@ -44,11 +47,20 @@ buildPythonPackage {
-     which
-   ] ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ];
- 
--  buildInputs = [
--    libjpeg_turbo
--    libpng
--    torch.cxxdev
--  ];
-+  buildInputs =
-+    [
-+      libjpeg_turbo
-+      libpng
-+      torch.cxxdev
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # This should match the SDK used by `torch` above
-+      apple-sdk_13
-+
-+      # error: unknown type name 'MPSGraphCompilationDescriptor'; did you mean 'MPSGraphExecutionDescriptor'?
-+      # https://developer.apple.com/documentation/metalperformanceshadersgraph/mpsgraphcompilationdescriptor/
-+      (darwinMinVersionHook "12.0")
-+    ];
- 
-   dependencies = [
-     numpy
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356353`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gurk-rs

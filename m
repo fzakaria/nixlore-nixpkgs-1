@@ -1,29 +1,34 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Sat, 16 Nov 2024 12:16:42 +0000
-Message-ID: <354555.rc1844967213@nixpkgs.nixlore.dev>
-In-Reply-To: <354555.rc1844720201@nixpkgs.nixlore.dev>
-References: <354555@nixpkgs.nixlore.dev> <354555.rc1844720201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runInLinuxVM: fix for structured attrs
+Date: Sat, 16 Nov 2024 15:53:42 +0000
+Message-ID: <354535.rc1845011266@nixpkgs.nixlore.dev>
+In-Reply-To: <354535.patch.97ed6b4565e7@nixpkgs.nixlore.dev>
+References: <354535@nixpkgs.nixlore.dev> <354535.patch.97ed6b4565e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1844967213
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#discussion_r1845011266
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    description = "Reverse engineering of 3D Pinball for Windows – Space Cadet, a game bundled with Windows";
-> +    homepage = "https://github.com/k4zmu2a/SpaceCadetPinball";
-> +    # The assets are unfree while the code is labeled as MIT
-> +    license = with lib.licenses; [
-> +      unfree
-> +      mit
-> +    ];
-> +    maintainers = [ lib.maintainers.hqurve ];
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -203,8 +207,10 @@ rec {
+>      if test -n "$origBuilder" -a ! -e /.debug; then
+>        exec < /dev/null
+>        ${coreutils}/bin/touch /.debug
+> -      $origBuilder $origArgs
+> -      echo $? > /tmp/xchg/in-vm-exit
+> +      declare -a argsArray=()
+> +      concatTo argsArray origArgs
+> +      $origBuilder "''${argsArray[@]}"
 
-Sure, I can do that.
+AFAICT, this is only of theoretical relevance, it will take "a while" until we support nix/store paths with spaces, for args/origArgs to need to support them. Still a good change to have, I guess.
 
-I'm not yet in the maintainers file. If I want to add myself should I submit that as a commit here or in a different PR?
+nit:
+
+```suggestion
+      local -a argsArray=()
+      concatTo argsArray origArgs
+      $origBuilder "''${argsArray[@]}"
+```

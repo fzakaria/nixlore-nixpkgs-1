@@ -1,28 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "kmath313" <kmath313@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unifi: 8.5.6 -> 8.6.9
-Date: Sat, 16 Nov 2024 04:59:50 +0000
-Message-ID: <355103.rc1844909259@nixpkgs.nixlore.dev>
-In-Reply-To: <355103.patch.0fcf5c1a61eb@nixpkgs.nixlore.dev>
-References: <355103@nixpkgs.nixlore.dev> <355103.patch.0fcf5c1a61eb@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: matugen
+Date: Sat, 16 Nov 2024 07:42:23 +0000
+Message-ID: <355078.c2480466579@nixpkgs.nixlore.dev>
+In-Reply-To: <355078@nixpkgs.nixlore.dev>
+References: <355078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355103#discussion_r1844909259
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355078#issuecomment-2480466579
+X-GitHub-Login: kmath313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unifi/package.nix b/pkgs/by-name/un/unifi/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-> +    license = licenses.unfree;
-> +    platforms = platforms.unix;
-> +    maintainers = with maintainers; [
-> +      globin
-> +      patryk27
-> +    ];
-> +    knownVulnerabilities = [ ];
-
-```suggestion
-```
+@NobbZ  are you able to merge this fix to unstable as well?

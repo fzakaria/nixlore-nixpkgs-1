@@ -1,29 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.ovirt-engine-sdk: set meta.broken
-Date: Sat, 16 Nov 2024 19:26:02 +0000
-Message-ID: <356544.rc1845208435@nixpkgs.nixlore.dev>
-In-Reply-To: <356544.patch.66d20ec16fc6@nixpkgs.nixlore.dev>
-References: <356544@nixpkgs.nixlore.dev> <356544.patch.66d20ec16fc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] flashprog: 1.2 -> 1.3
+Date: Sat, 16 Nov 2024 19:28:11 +0000
+Message-ID: <356203.c2480749581@nixpkgs.nixlore.dev>
+In-Reply-To: <356203@nixpkgs.nixlore.dev>
+References: <356203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356544#discussion_r1845208435
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356203#issuecomment-2480749581
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -626,6 +626,10 @@ in
->    ovirt-engine-sdk = attrs: {
->      buildInputs = [ curl libxml2 ];
->      dontBuild = false;
-> +    meta.badPlatforms = [
-> +      "aarch64-darwin"
-> +      "x86_64-darwin"
-> +    ];
-
-```suggestion
-    meta.broken = stdenv.isDarwin; # At least until releasing https://github.com/oVirt/ovirt-engine-sdk-ruby/pull/17
-```
-
-Is this better method?
+@NixOS/nixpkgs-merge-bot merge

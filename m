@@ -1,162 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/postgresql: create infrastructure for relaxing systemd hardening
-Date: Sat, 16 Nov 2024 21:30:08 +0000
-Message-ID: <356574.patch.210f9b154650@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixosTests.postgresql: test hardening gets relaxed
+Date: Sat, 16 Nov 2024 21:30:09 +0000
+Message-ID: <356574.patch.830116313f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <356574@nixpkgs.nixlore.dev>
 References: <356574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356574/commits/210f9b1546504961b8fe6c3c04bcf6cbe23d3013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356574/commits/830116313f2b2c1c0442b421524d3f78c194fa3b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By matching on the package names of the plugins passed into the package
-we can relax the systemd unit hardening as needed.
+The plv8 plugin requires access to pkey syscalls. The execution will
+crash hard when it is not allowed by the syscall filter.
 
-(cherry picked from commit d370af0785e6f71bc79b3a9037046c6579a7dc32)
+Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
+(cherry picked from commit e198536d265ad4d2822293315fc6eb47c8fe69cb)
 ---
- .../modules/services/databases/postgresql.nix | 43 +++++++++++--------
- pkgs/servers/sql/postgresql/generic.nix       | 32 ++++++++------
- 2 files changed, 45 insertions(+), 30 deletions(-)
+ nixos/tests/postgresql/postgresql.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 7511c5245b64..b4df05d2fe62 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -2,6 +2,7 @@
- 
- let
-   inherit (lib)
-+    any
-     attrValues
-     concatMapStrings
-     concatStringsSep
-@@ -9,6 +10,7 @@ let
-     elem
-     escapeShellArgs
-     filterAttrs
-+    getName
-     isString
-     literalExpression
-     mapAttrs
-@@ -31,19 +33,19 @@ let
- 
-   cfg = config.services.postgresql;
- 
--  postgresql =
--    let
--      # ensure that
--      #   services.postgresql = {
--      #     enableJIT = true;
--      #     package = pkgs.postgresql_<major>;
--      #   };
--      # works.
--      base = if cfg.enableJIT then cfg.package.withJIT else cfg.package.withoutJIT;
--    in
--    if cfg.extensions == []
--      then base
--      else base.withPackages cfg.extensions;
-+  # ensure that
-+  #   services.postgresql = {
-+  #     enableJIT = true;
-+  #     package = pkgs.postgresql_<major>;
-+  #   };
-+  # works.
-+  basePackage = if cfg.enableJIT
-+    then cfg.package.withJIT
-+    else cfg.package.withoutJIT;
-+
-+  postgresql = if cfg.extensions == []
-+    then basePackage
-+    else basePackage.withPackages cfg.extensions;
- 
-   toStr = value:
-     if true == value then "yes"
-@@ -60,6 +62,9 @@ let
+diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+index 55f61cc97227..bc782b7158f9 100644
+--- a/nixos/tests/postgresql/postgresql.nix
++++ b/nixos/tests/postgresql/postgresql.nix
+@@ -26,6 +26,16 @@ let
+     INSERT INTO sth (id) VALUES (1);
+     CREATE TABLE xmltest ( doc xml );
+     INSERT INTO xmltest (doc) VALUES ('<test>ok</test>'); -- check if libxml2 enabled
++    -- check if hardening gets relaxed
++    CREATE EXTENSION plv8;
++    -- try to trigger the V8 JIT, which requires MemoryDenyWriteExecute
++    DO $$
++      let xs = [];
++      for (let i = 0, n = 400000; i < n; i++) {
++          xs.push(Math.round(Math.random() * n))
++      }
++      console.log(xs.reduce((acc, x) => acc + x, 0));
++    $$ LANGUAGE plv8;
    '';
  
-   groupAccessAvailable = versionAtLeast postgresql.version "11.0";
-+
-+  extensionNames = map getName postgresql.installedExtensions;
-+  extensionInstalled = extension: elem extension extensionNames;
- in
+   makeTestForWithBackupAll =
+@@ -43,6 +53,7 @@ let
+             inherit package;
+             enable = true;
+             enableJIT = lib.hasInfix "-jit-" package.name;
++            extensions = ps: with ps; [ plv8 ];
+           };
  
- {
-@@ -639,7 +644,7 @@ in
-             PrivateTmp = true;
-             ProtectHome = true;
-             ProtectSystem = "strict";
--            MemoryDenyWriteExecute = lib.mkDefault (cfg.settings.jit == "off");
-+            MemoryDenyWriteExecute = lib.mkDefault (cfg.settings.jit == "off" && (!any extensionInstalled [ "plv8" ]));
-             NoNewPrivileges = true;
-             LockPersonality = true;
-             PrivateDevices = true;
-@@ -663,10 +668,12 @@ in
-             RestrictRealtime = true;
-             RestrictSUIDSGID = true;
-             SystemCallArchitectures = "native";
--            SystemCallFilter = [
--              "@system-service"
--              "~@privileged @resources"
--            ];
-+            SystemCallFilter =
-+              [
-+                "@system-service"
-+                "~@privileged @resources"
-+              ]
-+              ++ lib.optionals (any extensionInstalled [ "plv8" ]) [ "@pkey" ];
-             UMask = if groupAccessAvailable then "0027" else "0077";
-           }
-           (mkIf (cfg.dataDir != "/var/lib/postgresql") {
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 6ed9b843cf5a..f93a0c56cb85 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -315,25 +315,33 @@ let
-     };
-   });
- 
--  postgresqlWithPackages = { postgresql, buildEnv }: f: buildEnv {
-+  postgresqlWithPackages = { postgresql, buildEnv }: f: let
-+    installedExtensions = f postgresql.pkgs;
-+  in buildEnv {
-     name = "${postgresql.pname}-and-plugins-${postgresql.version}";
--    paths = f postgresql.pkgs ++ [
-+    paths = installedExtensions ++ [
-         postgresql
-         postgresql.man   # in case user installs this into environment
-     ];
- 
-     pathsToLink = ["/"];
- 
--    passthru.version = postgresql.version;
--    passthru.psqlSchema = postgresql.psqlSchema;
--    passthru.withJIT = postgresqlWithPackages {
--      inherit buildEnv;
--      postgresql = postgresql.withJIT;
--    } f;
--    passthru.withoutJIT = postgresqlWithPackages {
--      inherit buildEnv;
--      postgresql = postgresql.withoutJIT;
--    } f;
-+    passthru = {
-+      inherit installedExtensions;
-+      inherit (postgresql)
-+        psqlSchema
-+        version
-+      ;
-+
-+      withJIT = postgresqlWithPackages {
-+        inherit buildEnv;
-+        postgresql = postgresql.withJIT;
-+      } f;
-+      withoutJIT = postgresqlWithPackages {
-+        inherit buildEnv;
-+        postgresql = postgresql.withoutJIT;
-+      } f;
-+    };
-   };
- 
- in
+           services.postgresqlBackup = {

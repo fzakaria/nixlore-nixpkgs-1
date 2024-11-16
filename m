@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.google-cloud-spanner: 3.49.1 -> 3.50.1
-Date: Sat, 16 Nov 2024 15:36:31 +0000
-Message-ID: <356491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.google-cloud-spanner: 3.49.1 -> 3.50.1
+Date: Sat, 16 Nov 2024 15:36:32 +0000
+Message-ID: <356491.patch.5cf33dab3331@nixpkgs.nixlore.dev>
+In-Reply-To: <356491@nixpkgs.nixlore.dev>
+References: <356491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356491/commits/5cf33dab3331241ce86a0cc73ec9141253c798cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/googleapis/python-spanner/compare/refs/tags/v3.49.1...v3.50.1
 
 Changelog: https://github.com/googleapis/python-spanner/blob/v3.50.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/google-cloud-spanner/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356491
-base-commit: 5da3849f3d86be445a27a1e0977f6e022ca0ae2a
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index da4dbf120eb1..1260c41a1690 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-spanner";
+-  version = "3.49.1";
++  version = "3.50.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "googleapis";
+     repo = "python-spanner";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-KwANiuzVyqsz+KKTqNPM1WftuoMtUXRI8xbIdAzZF+s=";
++    hash = "sha256-eRCu+CwzJmhixN7VkLZkvlBEe9PMiSDtAIoyktdgN3M=";
+   };
+ 
+   build-system = [ setuptools ];

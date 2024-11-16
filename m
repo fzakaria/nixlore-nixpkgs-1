@@ -1,119 +1,136 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.cement: 3.0.10 -> 3.0.12
-Date: Sat, 16 Nov 2024 11:02:07 +0000
-Message-ID: <356440.patch.e1eb67dc9312@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] awsebcli: update override for cement
+Date: Sat, 16 Nov 2024 11:02:08 +0000
+Message-ID: <356440.patch.508a791f9ef7@nixpkgs.nixlore.dev>
 In-Reply-To: <356440@nixpkgs.nixlore.dev>
 References: <356440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356440/commits/e1eb67dc93120577a80d2bab0fbebe885cb9b140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356440/commits/508a791f9ef7583531ad8145e448047b9f2c52d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: datafolklabs/cement@refs/tags/3.0.10...3.0.12
-
-Changelog: https://github.com/datafolklabs/cement/blob/3.0.12/CHANGELOG.md
 ---
- .../python-modules/cement/default.nix         | 71 ++++++++++++++++---
- 1 file changed, 60 insertions(+), 11 deletions(-)
+ pkgs/by-name/aw/awsebcli/package.nix | 67 ++++++++++++++--------------
+ 1 file changed, 33 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cement/default.nix b/pkgs/development/python-modules/cement/default.nix
-index a3a131c8b8af..c16e9490b42e 100644
---- a/pkgs/development/python-modules/cement/default.nix
-+++ b/pkgs/development/python-modules/cement/default.nix
-@@ -1,33 +1,82 @@
- {
+diff --git a/pkgs/by-name/aw/awsebcli/package.nix b/pkgs/by-name/aw/awsebcli/package.nix
+index 21a20ad7dd16..c03f97d07d00 100644
+--- a/pkgs/by-name/aw/awsebcli/package.nix
++++ b/pkgs/by-name/aw/awsebcli/package.nix
+@@ -2,34 +2,31 @@
    lib,
-   buildPythonPackage,
--  fetchPypi,
-+  colorlog,
-+  fetchFromGitHub,
-+  jinja2,
-+  mock,
-+  pdm-backend,
-+  pylibmc,
-+  pystache,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-   pythonOlder,
-+  pyyaml,
-+  redis,
-+  requests,
-+  tabulate,
-+  watchdog,
+   python3,
+   fetchFromGitHub,
++  fetchPypi,
+   git,
  }:
  
- buildPythonPackage rec {
-   pname = "cement";
--  version = "3.0.10";
+ let
+-  changeVersion =
+-    overrideFunc: version: hash:
+-    overrideFunc (oldAttrs: rec {
+-      inherit version;
+-      src = oldAttrs.src.override {
+-        inherit version hash;
+-      };
+-    });
+-
+-  localPython = python3.override {
+-    self = localPython;
++  python = python3.override {
+     packageOverrides = self: super: {
+-      cement =
+-        changeVersion super.cement.overridePythonAttrs "2.10.14"
+-          "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
++      cement = super.cement.overridePythonAttrs (old: rec {
++        pname = "cement";
++        version = "2.10.14";
++        src = fetchPypi {
++          inherit pname version;
++          hash = "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
++        };
++        build-system = old.build-system or [ ] ++ (with python.pkgs; [ setuptools ]);
++        doCheck = false;
++      });
+     };
+   };
+-
+ in
+ 
+-localPython.pkgs.buildPythonApplication rec {
++python.pkgs.buildPythonApplication rec {
+   pname = "awsebcli";
+   version = "3.21";
 -  format = "setuptools";
-+  version = "3.0.12";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.5";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-c9EBXr+bjfE+a8mH7fDUvj8ci0Q4kh7qjWbLtVBK7hU=";
-+  src = fetchFromGitHub {
-+    owner = "datafolklabs";
-+    repo = "cement";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-weBqmNEjeSh5YQfHK48VVFW3UbZQmV4MiIQ3UPQKTTI=";
+   src = fetchFromGitHub {
+     owner = "aws";
+@@ -38,12 +35,23 @@ localPython.pkgs.buildPythonApplication rec {
+     hash = "sha256-VU8bXvS4m4eIamjlgGmHE2qwDXWAXvWTa0QHomXR5ZE=";
    };
  
--  # Disable test tests since they depend on a memcached server running on
--  # 127.0.0.1:11211.
--  doCheck = false;
-+  build-system = [ pdm-backend ];
++  pythonRelaxDeps = [
++    "botocore"
++    "colorama"
++    "pathspec"
++    "PyYAML"
++    "six"
++    "termcolor"
++    "urllib3"
++  ];
 +
-+  optional-dependencies = {
-+    colorlog = [ colorlog ];
-+    jinja2 = [ jinja2 ];
-+    mustache = [ pystache ];
-+    generate = [ pyyaml ];
-+    redis = [ redis ];
-+    memcached = [ pylibmc ];
-+    tabulate = [ tabulate ];
-+    watchdog = [ watchdog ];
-+    yaml = [ pyyaml ];
-+    cli = [
-+      jinja2
-+      pyyaml
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
+   postPatch = ''
+     # https://github.com/aws/aws-elastic-beanstalk-cli/pull/469
+-    substituteInPlace setup.py --replace-fail "scripts=['bin/eb']," ""
++    substituteInPlace setup.py \
++      --replace-fail "scripts=['bin/eb']," ""
+   '';
+ 
+-  propagatedBuildInputs = with localPython.pkgs; [
++  dependencies = with python.pkgs; [
+     blessed
+     botocore
+     cement
+@@ -59,20 +67,11 @@ localPython.pkgs.buildPythonApplication rec {
+     websocket-client
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "botocore"
+-    "colorama"
+-    "pathspec"
+-    "PyYAML"
+-    "six"
+-    "termcolor"
+-  ];
+-
+-  nativeCheckInputs = with localPython.pkgs; [
+-    pytestCheckHook
+-    pytest-socket
+-    mock
++  nativeCheckInputs = with python.pkgs; [
+     git
 +    mock
-+    pytest-cov-stub
++    pytest-socket
 +    pytestCheckHook
-+    requests
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+   ];
  
-   pythonImportsCheck = [ "cement" ];
+   pytestFlagsArray = [
+@@ -92,11 +91,11 @@ localPython.pkgs.buildPythonApplication rec {
+   ];
  
-+  disabledTests = [
-+    # Test only works with the source from PyPI
-+    "test_get_version"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/ext/test_ext_memcached.py"
-+    "tests/ext/test_ext_redis.py"
-+    "tests/ext/test_ext_smtp.py"
-+  ];
-+
    meta = with lib; {
-     description = "CLI Application Framework for Python";
--    mainProgram = "cement";
-     homepage = "https://builtoncement.com/";
-+    changelog = "https://github.com/datafolklabs/cement/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ eqyiel ];
-+    mainProgram = "cement";
+-    homepage = "https://aws.amazon.com/elasticbeanstalk/";
+     description = "Command line interface for Elastic Beanstalk";
++    homepage = "https://aws.amazon.com/elasticbeanstalk/";
+     changelog = "https://github.com/aws/aws-elastic-beanstalk-cli/blob/${version}/CHANGES.rst";
+-    maintainers = with maintainers; [ kirillrdy ];
+     license = licenses.asl20;
++    maintainers = with maintainers; [ kirillrdy ];
+     mainProgram = "eb";
    };
  }

@@ -1,24 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ad: 0.1.3 -> 0.2.0
-Date: Sat, 16 Nov 2024 14:57:59 +0000
-Message-ID: <356324.c2480604771@nixpkgs.nixlore.dev>
-In-Reply-To: <356324@nixpkgs.nixlore.dev>
-References: <356324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytelegrambotapi: 4.23.0 -> 4.24.0
+Date: Sat, 16 Nov 2024 14:58:35 +0000
+Message-ID: <356419.rc1844992795@nixpkgs.nixlore.dev>
+In-Reply-To: <356419.patch.a610bfb8a2da@nixpkgs.nixlore.dev>
+References: <356419@nixpkgs.nixlore.dev> <356419.patch.a610bfb8a2da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356324#issuecomment-2480604771
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356419#discussion_r1844992795
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/pyTelegramBotAPI/default.nix b/pkgs/development/python-modules/pyTelegramBotAPI/default.nix
+> @@ -20,7 +20,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pytelegrambotapi";
+> -  version = "4.23.0";
+> +  version = "4.24.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-356324-to-release-24.11 origin/release-24.11
-cd .worktree/backport-356324-to-release-24.11
-git switch --create backport-356324-to-release-24.11
-git cherry-pick -x eb0346f33286e8230aef563f99b3bc74ba21f9a5
+```suggestion
+  disabled = pythonOlder "3.9";
 ```

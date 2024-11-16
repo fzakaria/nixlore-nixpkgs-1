@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "damccull" <damccull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-examples: 0.0.13 -> 0.0.14
-Date: Sat, 16 Nov 2024 08:38:43 +0000
-Message-ID: <356301.rc1844937864@nixpkgs.nixlore.dev>
-In-Reply-To: <356301.patch.30fa43b76eee@nixpkgs.nixlore.dev>
-References: <356301@nixpkgs.nixlore.dev> <356301.patch.30fa43b76eee@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Surrealist_2.1.6_=E2=86=92_3.0.8?=
+Date: Sat, 16 Nov 2024 08:39:42 +0000
+Message-ID: <356316.c2480480493@nixpkgs.nixlore.dev>
+In-Reply-To: <356316@nixpkgs.nixlore.dev>
+References: <356316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356301#discussion_r1844937864
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356316#issuecomment-2480480493
+X-GitHub-Login: damccull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-examples/default.nix b/pkgs/development/python-modules/pytest-examples/default.nix
-> @@ -21,22 +21,17 @@ buildPythonPackage rec {
-> [...]
->    build-system = [
->      hatchling
->    ];
->  
-> -  buildInputs = [ pytest ];
-> +  buildInputs = [
-> +    pytest
-> +    ruff
-
-Should go to `dependencies`.
+No, I'll admit I am intimidated by the package.nix file and the patch. I'm still trying to learn most of nix. I have an understanding of installing and figuring NixOS and building basic flakes for programming projects, but I'm still unsure about most of it. I will try to do it myself next week when I have time again though and send a PR if I can figure it out.

@@ -1,30 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-smarttub: 0.0.37 -> 0.0.38
-Date: Sat, 16 Nov 2024 11:05:54 +0000
-Message-ID: <356436.c2480524700@nixpkgs.nixlore.dev>
-In-Reply-To: <356436@nixpkgs.nixlore.dev>
-References: <356436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] python312Packages.pyside6: fix eval on linux
+Date: Sat, 16 Nov 2024 11:08:26 +0000
+Message-ID: <356438.merged.1731755306@nixpkgs.nixlore.dev>
+In-Reply-To: <356438@nixpkgs.nixlore.dev>
+References: <356438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356436#issuecomment-2480524700
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356438
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356436`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.smarttub
-- python311Packages.python-smarttub
-- python311Packages.python-smarttub.dist
-- python312Packages.python-smarttub
-- python312Packages.python-smarttub.dist
+Merged into release-24.11 as 057f63b6dc1a2c67301286152eb5af20747a9cb4.

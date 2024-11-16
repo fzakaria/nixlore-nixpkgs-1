@@ -1,15 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug] Containers/toolbox seems broken
-Date: Wed, 13 Nov 2024 18:50:49 +0000
-Message-ID: <324804.c2474467262@nixpkgs.nixlore.dev>
-In-Reply-To: <324804@nixpkgs.nixlore.dev>
-References: <324804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use pbkdf2 in luksFormat example in manual
+Date: Sat, 16 Nov 2024 20:58:19 +0000
+Message-ID: <324753.c2480808212@nixpkgs.nixlore.dev>
+In-Reply-To: <324753@nixpkgs.nixlore.dev>
+References: <324753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324804#issuecomment-2474467262
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324753#issuecomment-2480808212
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, should toolbox depends on podman? https://archlinux.org/packages/extra-testing/x86_64/toolbox/ archlinux's toolbox depends on podman, however, nixos not https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/virtualization/toolbox/default.nix
+This is only relevant if you intend to store `/boot` on LUKS, which is not a recommended configuration. We do this in the graphical installer because calamares makes it difficult to do it the way we actually want to. Expect this to change in the future. Given that Argon2 is the better KDF, I'm strongly opposed to this change in the manual.

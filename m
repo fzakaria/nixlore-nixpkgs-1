@@ -1,19 +1,19 @@
-From: "cbeauhilton" <cbeauhilton@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cursor: core dump on login attempt
-Date: Sat, 16 Nov 2024 21:16:08 +0000
-Message-ID: <356237.c2480812166@nixpkgs.nixlore.dev>
-In-Reply-To: <356237@nixpkgs.nixlore.dev>
-References: <356237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
+Date: Sat, 16 Nov 2024 21:25:01 +0000
+Message-ID: <356168.c2480814147@nixpkgs.nixlore.dev>
+In-Reply-To: <356168@nixpkgs.nixlore.dev>
+References: <356168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356237#issuecomment-2480812166
-X-GitHub-Login: cbeauhilton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168#issuecomment-2480814147
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the issue, adding this comment in case anybody else runs into it - since I built the system initially with the default gnome DE and later switched to hyprland, the mime types for x-scheme-handler/http[s] were set to `org.gnome.Epiphany.desktop`. I had to reset these to Firefox and it worked without a hitch. Not a problem with either the `code-cursor` package nor electron. I didn't realize until I had been at this for (embarrassingly too long) that the gnome browser was also called Epiphany, so I went down the wrong rabbit hole.
+> hey, I managed to get a nice packaged stable version running with the following [eve/default.nix](https://github.com/paschoal/dotfiles/blob/master/games/eve/default.nix) with the gsettings error and the pixbuf warning solved, still need to spruce it up a bit on the installPhase tho.
+> 
+> feel free to copy whatever or let me know and I can add the comments here as suggestions.
 
-Not sure why Epiphany core dumps on hyprland, and also don't care enough to find out since I have no plans on using it.
-
-Thanks again, great work here.
+That looks really good, should i just close my pr and you open one with these changes? Im going on vacation very soon and will not be able to react to suggestions and the likes, so if someone opens a pr and can get it merged that would be amazing

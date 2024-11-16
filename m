@@ -1,40 +1,15 @@
-From: "Jaakko Paju" <36770267+JPaju@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 1.4.0 -> 1.4.1
-Date: Sat, 16 Nov 2024 08:32:21 +0000
-Message-ID: <356402.patch.6f4b5b0228f7@nixpkgs.nixlore.dev>
-In-Reply-To: <356402@nixpkgs.nixlore.dev>
-References: <356402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: fix eval on Linux
+Date: Sat, 16 Nov 2024 08:32:53 +0000
+Message-ID: <356401.c2480478907@nixpkgs.nixlore.dev>
+In-Reply-To: <356401@nixpkgs.nixlore.dev>
+References: <356401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356402/commits/6f4b5b0228f7d0772f4b0ebc4ee65bba4385342b
-X-GitHub-Login: jpaju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356401#issuecomment-2480478907
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metals/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/me/metals/package.nix b/pkgs/by-name/me/metals/package.nix
-index 3247018038cc..7a84f3b8c1d5 100644
---- a/pkgs/by-name/me/metals/package.nix
-+++ b/pkgs/by-name/me/metals/package.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-mmsCdv3zSwsaA00I5sQVy0V4fl1GytdgjVjs2r6x32Q=";
-+    outputHash = "sha256-CVAPjeTYuv0w57EK/IldJcGz8mTQnyCGAjaUf6La2rU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper setJavaClassPath ];
+Duplicate of https://github.com/NixOS/nixpkgs/pull/356292?

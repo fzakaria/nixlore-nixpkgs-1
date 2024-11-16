@@ -1,26 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.77 -> 1.78
-Date: Sat, 16 Nov 2024 16:53:41 +0000
-Message-ID: <356508.c2480663488@nixpkgs.nixlore.dev>
-In-Reply-To: <356508@nixpkgs.nixlore.dev>
-References: <356508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter-nerdfont: 4.0 -> 4.1
+Date: Sat, 16 Nov 2024 17:01:00 +0000
+Message-ID: <356335.c2480665982@nixpkgs.nixlore.dev>
+In-Reply-To: <356335@nixpkgs.nixlore.dev>
+References: <356335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356508#issuecomment-2480663488
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356335#issuecomment-2480665982
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356508 --extra-nixpkgs-config '{ allowAliases = false; allowBroken = false; allowUnfree = true; checkMeta = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; }'`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- koboldcpp
+Mmm, I should update the link considering this is the old link. I've now moved the repo to codeberg. Not that the gitlab repo is deleted, but I'm probably only going to continue making changes as needed on the codeberg repository. I'll send in a PR soon.

@@ -1,19 +1,26 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
-Date: Sat, 16 Nov 2024 21:25:01 +0000
-Message-ID: <356168.c2480814147@nixpkgs.nixlore.dev>
-In-Reply-To: <356168@nixpkgs.nixlore.dev>
-References: <356168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.4.0 -> 1.4.1
+Date: Sat, 16 Nov 2024 21:28:25 +0000
+Message-ID: <356402.c2480814905@nixpkgs.nixlore.dev>
+In-Reply-To: <356402@nixpkgs.nixlore.dev>
+References: <356402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168#issuecomment-2480814147
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356402#issuecomment-2480814905
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hey, I managed to get a nice packaged stable version running with the following [eve/default.nix](https://github.com/paschoal/dotfiles/blob/master/games/eve/default.nix) with the gsettings error and the pixbuf warning solved, still need to spruce it up a bit on the installPhase tho.
-> 
-> feel free to copy whatever or let me know and I can add the comments here as suggestions.
+## `nixpkgs-review` result
 
-That looks really good, should i just close my pr and you open one with these changes? Im going on vacation very soon and will not be able to react to suggestions and the likes, so if someone opens a pr and can get it merged that would be amazing
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356402`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- metals

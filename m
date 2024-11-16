@@ -1,12 +1,12 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libpqxx: add and order `meta` attrs
-Date: Sat, 16 Nov 2024 09:15:58 +0000
-Message-ID: <356414.patch.34b8fc2f5327@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] libpqxx: 7.7.5 -> 7.9.2
+Date: Sat, 16 Nov 2024 09:15:59 +0000
+Message-ID: <356414.patch.ec6a62b74c05@nixpkgs.nixlore.dev>
 In-Reply-To: <356414@nixpkgs.nixlore.dev>
 References: <356414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356414/commits/34b8fc2f53272d4d4fcaecd49635f86d7fb5e223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356414/commits/ec6a62b74c0578cead6f89af59183e6f1a50ba64
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
 ---
- pkgs/by-name/li/libpqxx/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libpqxx/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
-index 4d1678799efb..eedc835c8ea6 100644
+index eedc835c8ea6..73c7a2819aed 100644
 --- a/pkgs/by-name/li/libpqxx/package.nix
 +++ b/pkgs/by-name/li/libpqxx/package.nix
-@@ -37,10 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -8,16 +8,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpqxx";
+-  version = "7.7.5";
++  version = "7.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jtv";
+     repo = "libpqxx";
+     rev = finalAttrs.version;
+-    hash = "sha256-mvGPMbk4b8NmPvzy5hS+Au69NtDGha8ONTEQf6I3VZE=";
++    hash = "sha256-I5e0iqXlZqDOMa1PlnrxpcKt1c2mbnSbVQrpi1Gh25o=";
+   };
+ 
+   nativeBuildInputs = [
++    postgresql
+     python3
    ];
  
-   meta = {
-+    changelog = "https://github.com/jtv/libpqxx/releases/tag/${finalAttrs.version}";
-     description = "C++ library to access PostgreSQL databases";
-+    downloadPage = "https://github.com/jtv/libpqxx";
-     homepage = "https://pqxx.org/development/libpqxx/";
-     license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
-     maintainers = [ ];
-+    platforms = lib.platforms.unix;
-   };
- })
+@@ -25,8 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
+     postgresql
+   ];
+ 
+-  preConfigure = ''
+-    patchShebangs ./tools/splitconfig
++  postPatch = ''
++    patchShebangs ./tools/splitconfig.py
+   '';
+ 
+   configureFlags = [

@@ -1,31 +1,20 @@
-From: "Nico D'Cotta" <45274424+cottand@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update email for cottand
-Date: Sat, 16 Nov 2024 21:21:18 +0000
-Message-ID: <356569.patch.263946b5707c@nixpkgs.nixlore.dev>
-In-Reply-To: <356569@nixpkgs.nixlore.dev>
-References: <356569@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_openafs:_1.8.12_=E2=86=92_?= =?utf-8?q?1.8.13?=
+Date: Sat, 16 Nov 2024 21:24:30 +0000
+Message-ID: <356570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356569/commits/263946b5707c8697a85cbf0e7d43ddec593b7101
-X-GitHub-Login: cottand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356570
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #354660.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0b6cde9d55e1..30b6e40d3c19 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4507,7 +4507,7 @@
-     name = "Chris Ostrouchov";
-   };
-   cottand = {
--    email = "nico@dcotta.eu";
-+    email = "nico@dcotta.com";
-     github = "cottand";
-     githubId = 45274424;
-     name = "Nico D'Cotta";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356570
+base-commit: 44811d8cb9b3b2a3dcbe43f9b58fe674018081d0

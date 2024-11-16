@@ -1,27 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Sat, 16 Nov 2024 09:50:25 +0000
-Message-ID: <354555.rc1844947563@nixpkgs.nixlore.dev>
-In-Reply-To: <354555.rc1844719677@nixpkgs.nixlore.dev>
-References: <354555@nixpkgs.nixlore.dev> <354555.rc1844719677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apftool-rs: init at 0-unstable-2024-01-05
+Date: Sat, 16 Nov 2024 10:46:34 +0000
+Message-ID: <354398.r2440346592@nixpkgs.nixlore.dev>
+In-Reply-To: <354398@nixpkgs.nixlore.dev>
+References: <354398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1844947563
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354398#pullrequestreview-2440346592
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-> @@ -6,71 +6,77 @@
-> [...]
-> +    url = "https://archive.org/download/SpaceCadet_Plus95/Space_Cadet.rar";
-> +    hash = "sha256-fC+zsR8BY6vXpUkVd6i1jF0IZZxVKVvNi6VWCKT+pA4=";
-> +    stripRoot = false;
-> +    nativeBuildInputs = [ unrar ];
-> +  };
-> +  darwinApp = "$out/Applications/SpaceCadetPinball.app/Contents";
-> +  assetsDest =
-> +    if stdenv.hostPlatform.isDarwin then darwinApp + "/Resources" else "$out/share/SpaceCadetPinball";
+Approved.
 
-Ah no I just didn't see that.
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>

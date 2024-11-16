@@ -1,34 +1,82 @@
 From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/i18n: document the change in the release notes
-Date: Sat, 16 Nov 2024 15:03:48 +0000
-Message-ID: <356477.patch.e19d0c2f38a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/i18n: refactor aggregated locales into a variable
+Date: Sat, 16 Nov 2024 15:03:49 +0000
+Message-ID: <356477.patch.07dde5f4c468@nixpkgs.nixlore.dev>
 In-Reply-To: <356477@nixpkgs.nixlore.dev>
 References: <356477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477/commits/e19d0c2f38a0e481cb56acdee1c084bf5614b62e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477/commits/07dde5f4c4682fe96b645724f6f46277c964871e
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2505.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/config/i18n.nix | 39 ++++++++++++++---------------------
+ 1 file changed, 16 insertions(+), 23 deletions(-)
 
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index 639a89d883b5..a257ca8cdffe 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -344,6 +344,11 @@
+diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
+index 0a46c193b473..782d645cab07 100644
+--- a/nixos/modules/config/i18n.nix
++++ b/nixos/modules/config/i18n.nix
+@@ -4,6 +4,16 @@
+   pkgs,
+   ...
+ }:
++let
++  aggregatedLocales =
++    builtins.map
++      (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8")
++      (
++        [ config.i18n.defaultLocale ]
++        ++ config.i18n.extraLocales
++        ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
++      );
++in
+ {
+   ###### interface
  
- ## Other Notable Changes {#sec-nixpkgs-release-25.05-notable-changes}
+@@ -71,17 +81,11 @@
+         type = lib.types.listOf lib.types.str;
+         visible = false;
+         default = lib.unique (
+-          builtins.map
+-            (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8")
+-            (
+-              [
+-                "C.UTF-8"
+-                "en_US.UTF-8"
+-                config.i18n.defaultLocale
+-              ]
+-              ++ config.i18n.extraLocales
+-              ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
+-            )
++          [
++            "C.UTF-8/UTF-8"
++            "en_US.UTF-8/UTF-8"
++          ]
++          ++ aggregatedLocales
+         );
+         example = [
+           "en_US.UTF-8/UTF-8"
+@@ -104,18 +108,7 @@
  
-+- `i18n` module improvements:
-+  - `i18n.extraLocales` should now be the preferred way to install additional locales.
-+  - `i18n.supportedLocales` is now considered an implementation detail and will be hidden from the documentation. But the option will still continue to work.
-+  - `i18n.supportedLocales` will now trigger a warning when it omits any locale set in `i18n.defaultLocale`, `i18n.extraLocales` or `i18n.extraLocaleSettings`.
-+
- - `titaniumenv`, `titanium`, and `titanium-alloy` have been removed due to lack of maintenance in Nixpkgs []{#sec-nixpkgs-release-25.05-incompatibilities-titanium-removed}.
- 
- - androidenv has been improved:
+   config = {
+     warnings =
+-      lib.optional
+-        (
+-          (lib.subtractLists config.i18n.supportedLocales (
+-            builtins.map
+-              (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8")
+-              (
+-                [ config.i18n.defaultLocale ]
+-                ++ config.i18n.extraLocales
+-                ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
+-              )
+-          )) != [ ]
+-        )
++      lib.optional ((lib.subtractLists config.i18n.supportedLocales aggregatedLocales) != [ ])
+         ''
+           `i18n.supportedLocales` is deprecated in favor of `i18n.extraLocales`,
+           and it seems you are using `i18n.supportedLocales` and forgot to

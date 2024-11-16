@@ -1,13 +1,13 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
-Date: Sat, 16 Nov 2024 23:40:17 +0000
-Message-ID: <352277.rc1845259619@nixpkgs.nixlore.dev>
-In-Reply-To: <352277.patch.1f3f8e2cce4b@nixpkgs.nixlore.dev>
-References: <352277@nixpkgs.nixlore.dev> <352277.patch.1f3f8e2cce4b@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 23:44:58 +0000
+Message-ID: <352277.rc1845260086@nixpkgs.nixlore.dev>
+In-Reply-To: <352277.rc1845259619@nixpkgs.nixlore.dev>
+References: <352277@nixpkgs.nixlore.dev> <352277.rc1845259619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#discussion_r1845259619
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#discussion_r1845260086
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    #...ugin-compe-tabnine-2021-09-14/lua/compe_tabnine/init.lua:110: in function <...ugin-compe-tabnine-2021-09-14/lua/compe_tabnine/init.lua:107>
 > +    nvimRequireCheck = "false";
 
-question: Doesn't this mean the plugin might be broken and we should mark it as such?
-(ditto for the other errors)
+That's what I was hoping someone could double check if they use any of these ones with real looking errors.

@@ -1,25 +1,29 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix installCheck on aarch64-darwin
-Date: Sat, 16 Nov 2024 21:53:27 +0000
-Message-ID: <355853.rc1845247464@nixpkgs.nixlore.dev>
-In-Reply-To: <355853.rc1844927755@nixpkgs.nixlore.dev>
-References: <355853@nixpkgs.nixlore.dev> <355853.rc1844927755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ndppd: 0.2.5 -> 0.2.6
+Date: Sat, 16 Nov 2024 21:58:16 +0000
+Message-ID: <355605.rc1845248104@nixpkgs.nixlore.dev>
+In-Reply-To: <355605.patch.735020422d66@nixpkgs.nixlore.dev>
+References: <355605@nixpkgs.nixlore.dev> <355605.patch.735020422d66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355853#discussion_r1845247464
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355605#discussion_r1845248104
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-> @@ -149,6 +149,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/nd/ndppd/package.nix b/pkgs/by-name/nd/ndppd/package.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "0.2.6";
 >  
->    # validate dynamic linkage
->    doInstallCheck = true;
-> +  preInstallCheck = if stdenv.hostPlatform.isDarwin then ''
-> +    DYLD_LIBRARY_PATH=$out/lib
-> +    export DYLD_LIBRARY_PATH
-> +  '' else null;
+>    src = fetchFromGitHub {
+>      owner = "DanielAdolfsson";
+>      repo = "ndppd";
+>      rev = version;
+> -    sha256 = "0niri5q9qyyyw5lmjpxk19pv3v4srjvmvyd5k6ks99mvqczjx9c0";
+> +    sha256 = "FqOoN7MxewmOxd4SKnOx4W/c3X4Jso/kFdiTzIRqHaw=";
 
-ofborg thinks it's fine.
+```suggestion
+    hash = "sha256-FqOoN7MxewmOxd4SKnOx4W/c3X4Jso/kFdiTzIRqHaw=";
+```

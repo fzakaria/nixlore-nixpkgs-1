@@ -1,46 +1,32 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pkgs/development/interpreters/octave/hooks: remove unused hook file
-Date: Sat, 16 Nov 2024 03:07:51 +0000
-Message-ID: <356338.patch.63f26920c7fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pkgs/development/interpreters/lua-5/hooks: remove unused setup-hook.sh
+Date: Sat, 16 Nov 2024 03:07:52 +0000
+Message-ID: <356338.patch.eef615f8ad19@nixpkgs.nixlore.dev>
 In-Reply-To: <356338@nixpkgs.nixlore.dev>
 References: <356338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356338/commits/63f26920c7fad7a7b8458bf64f77f6629fa564cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356338/commits/eef615f8ad19e9928cf550d27f605e1f2c9a7130
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added as a duplicate in
-481e1d3a77e1933d82fc66b78f7b2b42fdce91d7 but never referenced.
+Oversight in 6427d04c2364b79e07d59c0853f86be65e4b7fd0.
 
-(cherry picked from commit c9d880432a0d932d9f57149f26c50dfeb977d22e)
+(cherry picked from commit e236ed17198817396e25a4c471fa4f9e35c9a218)
 ---
- ...ctave-write-required-octave-packages-hook.sh | 17 -----------------
- 1 file changed, 17 deletions(-)
- delete mode 100644 pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh
+ pkgs/development/interpreters/lua-5/hooks/setup-hook.sh | 4 ----
+ 1 file changed, 4 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
 
-diff --git a/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh b/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh
+diff --git a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
 deleted file mode 100644
-index fb808485a36a..000000000000
---- a/pkgs/development/interpreters/octave/hooks/octave-write-required-octave-packages-hook.sh
+index 0e9aa689706e..000000000000
+--- a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
 +++ /dev/null
-@@ -1,17 +0,0 @@
--# Setup hook for writing octave packages that are run-time dependencies for
--# another package to a nix-support file.
--# `echo`s the full path name to the package derivation that is required.
--echo "Sourcing octave-write-required-octave-packages-hook.sh"
+@@ -1,4 +0,0 @@
+-# set -e
 -
--octaveWriteRequiredOctavePackagesPhase() {
--    echo "Executing octaveWriteRequiredOctavePackagesPhase"
--
--    mkdir -p $out/nix-support
--    echo ${requiredOctavePackages} > $out/nix-support/required-octave-packages
--}
--
--# Yes its a bit long...
--if [ -z "${dontWriteRequiredOctavePackagesPhase-}" ]; then
--    echo "Using octaveWriteRequiredOctavePackagesPhase"
--    appendToVar preDistPhases octaveWriteRequiredOctavePackagesPhase
--fi
+-source ./utils.sh
+-addEnvHooks "$hostOffset" addToLuaPath

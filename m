@@ -1,41 +1,86 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cargo-tauri: migrate test app to new darwin SDK pattern
-Date: Sat, 16 Nov 2024 02:31:41 +0000
-Message-ID: <356330.patch.b93ac6fea92a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cargo-tauri: use mkDerivation in test app
+Date: Sat, 16 Nov 2024 02:31:42 +0000
+Message-ID: <356330.patch.40e17ad7fbcf@nixpkgs.nixlore.dev>
 In-Reply-To: <356330@nixpkgs.nixlore.dev>
 References: <356330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356330/commits/b93ac6fea92aba94d25e8c630aaa4a3797e75d54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356330/commits/40e17ad7fbcf77e3aa7e7bab2530dad4a732bd5f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #354146
+This lets us easily re-use our `cargoDeps` from the main derivation
 ---
- pkgs/by-name/ca/cargo-tauri/test-app.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/ca/cargo-tauri/test-app.nix | 26 ++++++++++++------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-index 0536ed1912a6..fa051a0246ca 100644
+index fa051a0246ca..d387b2fb6aa6 100644
 --- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
 +++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
-@@ -3,7 +3,6 @@
+@@ -1,7 +1,6 @@
+ {
+   lib,
    stdenv,
-   rustPlatform,
+-  rustPlatform,
    cargo-tauri,
--  darwin,
    glib-networking,
    libayatana-appindicator,
-   nodejs,
-@@ -55,9 +54,6 @@ rustPlatform.buildRustPackage rec {
-       glib-networking
-       libayatana-appindicator
-       webkitgtk_4_1
--    ]
--    ++ lib.optionals stdenv.isDarwin [
--      darwin.apple_sdk.frameworks.WebKit
-     ];
+@@ -9,28 +8,27 @@
+   openssl,
+   pkg-config,
+   pnpm_9,
++  rustPlatform,
+   webkitgtk_4_1,
+   wrapGAppsHook4,
+ }:
  
-   buildAndTestSubdir = "examples/api/src-tauri";
+-rustPlatform.buildRustPackage rec {
++let
++  pnpm = pnpm_9;
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "test-app";
+   inherit (cargo-tauri) version src;
+ 
+-  cargoLock = {
+-    inherit (cargo-tauri.cargoDeps) lockFile;
+-    outputHashes = {
+-      "schemars_derive-0.8.21" = "sha256-AmxBKZXm2Eb+w8/hLQWTol5f22uP8UqaIh+LVLbS20g=";
+-    };
+-  };
+-
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+       --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+   '';
+ 
+-  pnpmDeps = pnpm_9.fetchDeps {
+-    inherit
++  inherit (cargo-tauri) cargoDeps;
++
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs)
+       pname
+       version
+       src
+@@ -44,7 +42,9 @@ rustPlatform.buildRustPackage rec {
+ 
+     nodejs
+     pkg-config
+-    pnpm_9.configHook
++    pnpm.configHook
++    rustPlatform.cargoCheckHook
++    rustPlatform.cargoSetupHook
+     wrapGAppsHook4
+   ];
+ 
+@@ -70,4 +70,4 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     inherit (cargo-tauri.hook.meta) platforms;
+   };
+-}
++})

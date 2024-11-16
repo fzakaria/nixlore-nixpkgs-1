@@ -1,38 +1,38 @@
 From: "tri-ler" <tylerh689@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] octoprint.python.pkgs.OctoPrint-FileCheck: 2024.3.27 -> 2024.11.12
-Date: Sat, 16 Nov 2024 19:58:53 +0000
-Message-ID: <356546.patch.8b8d1fca01dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] octoprint.plugins.prusaslicerthumbnails: 1.0.7 -> 1.0.8
+Date: Sat, 16 Nov 2024 19:58:54 +0000
+Message-ID: <356546.patch.a8ab49c7e73e@nixpkgs.nixlore.dev>
 In-Reply-To: <356546@nixpkgs.nixlore.dev>
 References: <356546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356546/commits/8b8d1fca01dd77babb4bb9ba22b37fb7ef1bdb0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356546/commits/a8ab49c7e73e4aacac907cc651ea4ac611ecfac9
 X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/oc/octoprint/package.nix | 4 ++--
+ pkgs/by-name/oc/octoprint/plugins.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index a4b437ac6d1c..4d2ab61ecf85 100644
---- a/pkgs/by-name/oc/octoprint/package.nix
-+++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -67,13 +67,13 @@ let
-       (self: super: {
-         octoprint-filecheck = self.buildPythonPackage rec {
-           pname = "OctoPrint-FileCheck";
--          version = "2024.3.27";
-+          version = "2024.11.12";
+diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
+index 626ed3438a88..6d61c34f9e5e 100644
+--- a/pkgs/by-name/oc/octoprint/plugins.nix
++++ b/pkgs/by-name/oc/octoprint/plugins.nix
+@@ -390,13 +390,13 @@ in
  
-           src = fetchFromGitHub {
-             owner = "OctoPrint";
-             repo = "OctoPrint-FileCheck";
-             rev = version;
--            sha256 = "sha256-2MK9whPpgwQC+WPbPf628Ocjz6t8HKozblP7dmjD7RQ=";
-+            sha256 = "sha256-Y7yvImnYahmrf5GC4c8Ki8IsOZ8r9I4uk8mYBhEQZ28=";
-           };
-           doCheck = false;
-         };
+   prusaslicerthumbnails = buildPlugin rec {
+     pname = "prusaslicerthumbnails";
+-    version = "1.0.7";
++    version = "1.0.8";
+ 
+     src = fetchFromGitHub {
+       owner = "jneilliii";
+       repo = "OctoPrint-PrusaSlicerThumbnails";
+       rev = version;
+-      sha256 = "sha256-waNCTjAZwdBfhHyJCG2La7KTnJ8MDVuX1JLetFB5bS4=";
++      sha256 = "sha256-5TUx64i3VIUXtpIf4mo3hP//kXE+LuuLaZEJYgv4hVs=";
+     };
+ 
+     propagatedBuildInputs = with super; [ psutil  ];

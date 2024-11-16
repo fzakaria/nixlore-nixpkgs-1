@@ -1,30 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] z3: 4.8.17 -> 4.13.4; z3_4_12: 4.12.5 -> 4.12.6
-Date: Sat, 16 Nov 2024 20:17:34 +0000
-Message-ID: <327052.c2480781810@nixpkgs.nixlore.dev>
-In-Reply-To: <327052@nixpkgs.nixlore.dev>
-References: <327052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
+Date: Sat, 16 Nov 2024 20:48:51 +0000
+Message-ID: <326699.rc1845236973@nixpkgs.nixlore.dev>
+In-Reply-To: <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
+References: <326699@nixpkgs.nixlore.dev> <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327052#issuecomment-2480781810
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#discussion_r1845236973
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm.. for some reason the compiler error no longer occurs.
+> diff --git a/nixos/tests/sdl3.nix b/nixos/tests/sdl3.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +    testScript = ''
+> +      machine.wait_for_x()
+> +
+> +      machine.execute("snake >&2 &")
+> +
+> +      machine.wait_for_window("examples/game/snake")
+> +      machine.wait_for_text("examples/game/snake")
 
-Of the failures below, `isabelle` seems signifcant.
-
-  10 packages failed to build:
-
-- acl2
-- haskellPackages.hz3
-- haskellPackages.hz3.doc
-- haskellPackages.z3
-- haskellPackages.z3.doc
-- isabelle
-- isabelle-components.isabelle-linter
-- pony-corral
-- ponyc
-- tlaps
+I think this is redundant since it reads the window title which is already checked by the line above.

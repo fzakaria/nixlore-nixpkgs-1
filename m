@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mapproxy:_3.0.1_=E2=86=92_3.1.0?=
-Date: Sat, 16 Nov 2024 17:08:20 +0000
-Message-ID: <354957.merged.1731776900@nixpkgs.nixlore.dev>
-In-Reply-To: <354957@nixpkgs.nixlore.dev>
-References: <354957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/postgresql: extension based hardening relaxation
+Date: Sat, 16 Nov 2024 17:27:53 +0000
+Message-ID: <355010.rc1845120387@nixpkgs.nixlore.dev>
+In-Reply-To: <355010.rc1845051756@nixpkgs.nixlore.dev>
+References: <355010@nixpkgs.nixlore.dev> <355010.rc1845051756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354957
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355010#discussion_r1845120387
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d5ff9eb36fab6bad434e197c33e3181522f6099.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -630,7 +634,7 @@ in
+>              PrivateTmp = true;
+>              ProtectHome = true;
+>              ProtectSystem = "strict";
+> -            MemoryDenyWriteExecute = lib.mkDefault (cfg.settings.jit == "off");
+> +            MemoryDenyWriteExecute = lib.mkDefault (cfg.settings.jit == "off" && (!any extensionInstalled [ "plv8" ]));
+
+I found my mistake... I am writing too much SQL along the lines of `x = ANY (...)`. There, I need to write `x <> ALL(...)` to reverse.
+
+The equivalent here would be, pseudo: `(all (!extensionInstalled) [ "plv8" ])`.
+
+!any here is good.

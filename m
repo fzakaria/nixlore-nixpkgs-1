@@ -1,31 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] root: 6.32.06 -> 6.32.08, fix on darwin, move to pkgs/by-name
-Date: Sat, 16 Nov 2024 18:45:21 +0000
-Message-ID: <355981.c2480733144@nixpkgs.nixlore.dev>
-In-Reply-To: <355981@nixpkgs.nixlore.dev>
-References: <355981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimUtils: plugins shouldn't be overrided by dependencies
+Date: Sat, 16 Nov 2024 18:47:55 +0000
+Message-ID: <355680.c2480734010@nixpkgs.nixlore.dev>
+In-Reply-To: <355680@nixpkgs.nixlore.dev>
+References: <355680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355981#issuecomment-2480733144
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#issuecomment-2480734010
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 355981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages failed to build:
-
-- hepmc3
-- herwig
-- ns-3
-- python311Packages.hepmc3
-- python311Packages.rivet
-- python312Packages.hepmc3
-- rivet (python312Packages.rivet)
-- root
-- root.debug
-- sherpa
-- thepeg
-- xfitter
-- yoda-with-root
+Another workaround might be to symlink only the grammars into a plugin, and loading both nvim-treesitter and the grammars plugin

@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.uring: disable tests
-Date: Sat, 16 Nov 2024 15:25:14 +0000
-Message-ID: <355069.merged.1731770714@nixpkgs.nixlore.dev>
-In-Reply-To: <355069@nixpkgs.nixlore.dev>
-References: <355069@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: matugen
+Date: Sat, 16 Nov 2024 16:22:49 +0000
+Message-ID: <355078.c2480641012@nixpkgs.nixlore.dev>
+In-Reply-To: <355078@nixpkgs.nixlore.dev>
+References: <355078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355069
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355078#issuecomment-2480641012
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da3849f3d86be445a27a1e0977f6e022ca0ae2a.
+> @NobbZ are you able to merge this fix to unstable as well?
+
+You just need to wait for it to make its way through the build system there's not a way to force it. It's in nixpkgs-unstable, not yet in nixos-unstable: 
+https://nixpk.gs/pr-tracker.html?pr=355091

@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.awscrt: 0.22.0 -> 0.23.0
-Date: Sat, 16 Nov 2024 05:25:28 +0000
-Message-ID: <356369.patch.655d7913fe05@nixpkgs.nixlore.dev>
-In-Reply-To: <356369@nixpkgs.nixlore.dev>
-References: <356369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: stdenv.is -> stdenv.hostPlatform.is
+Date: Sat, 16 Nov 2024 05:27:05 +0000
+Message-ID: <356363.c2480413627@nixpkgs.nixlore.dev>
+In-Reply-To: <356363@nixpkgs.nixlore.dev>
+References: <356363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356369/commits/655d7913fe05e2d08c4e99bc8f4115db552b37fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356363#issuecomment-2480413627
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I am unsure about the second commit here. Is it going to work with cross? Don’t we want a `canExecute` thing instead?
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index 02cc8115386f..ef55f5eebefc 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.22.0";
-+  version = "0.23.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TKKwtJMo8D9aPd4tVlEy34rXTLonNSYS7Nn+JQXh13A=";
-+    hash = "sha256-/fV2FX2CMt3jjpnJ4XjhfWVa1yWmWna7eYO/6npPxig=";
-   };
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+https://github.com/NixOS/nixpkgs/blob/cac8a72e28e533916f63e529133f6efd3ed6a4d6/pkgs/stdenv/generic/make-derivation.nix#L249 canExecute is added by stdenv on top
+
+However not sure if it's added when doing overrideAttrs  like done in lua-modules

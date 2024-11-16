@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-monitoring: 2.22.2 -> 2.23.1
-Date: Sat, 16 Nov 2024 16:16:22 +0000
-Message-ID: <356495.c2480636450@nixpkgs.nixlore.dev>
-In-Reply-To: <356495@nixpkgs.nixlore.dev>
-References: <356495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libpqxx: 7.7.5 -> 7.9.2
+Date: Sat, 16 Nov 2024 16:16:35 +0000
+Message-ID: <356414.rc1845034020@nixpkgs.nixlore.dev>
+In-Reply-To: <356414.rc1844995470@nixpkgs.nixlore.dev>
+References: <356414@nixpkgs.nixlore.dev> <356414.rc1844995470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356495#issuecomment-2480636450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356414#discussion_r1845034020
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
+> @@ -1,31 +1,54 @@
+> [...]
+>    };
+>  
+> -  nativeBuildInputs = [ python3 ];
+> -  buildInputs = [ postgresql ];
+> +  outputs = [
+> +    "dev"
+> +    "out"
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356495`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.google-cloud-monitoring
-- python311Packages.google-cloud-monitoring.dist
-- python312Packages.google-cloud-monitoring
-- python312Packages.google-cloud-monitoring.dist
+Thanks, I learned something new today :)

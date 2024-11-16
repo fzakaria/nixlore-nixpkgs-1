@@ -1,17 +1,33 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] globalprotect-openconnect: Reinstate v1
-Date: Sat, 16 Nov 2024 20:07:10 +0000
-Message-ID: <356229.r2440798785@nixpkgs.nixlore.dev>
-In-Reply-To: <356229@nixpkgs.nixlore.dev>
-References: <356229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-os-config: 1.18.0 -> 1.18.1
+Date: Sat, 16 Nov 2024 20:09:00 +0000
+Message-ID: <356492.c2480766196@nixpkgs.nixlore.dev>
+In-Reply-To: <356492@nixpkgs.nixlore.dev>
+References: <356492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356229#pullrequestreview-2440798785
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356492#issuecomment-2480766196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356492`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.google-cloud-asset
+- python311Packages.google-cloud-asset.dist
+- python311Packages.google-cloud-os-config
+- python311Packages.google-cloud-os-config.dist
+- python312Packages.google-cloud-asset
+- python312Packages.google-cloud-asset.dist
+- python312Packages.google-cloud-os-config
+- python312Packages.google-cloud-os-config.dist

@@ -1,47 +1,121 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.weaviate-client: 4.8.0 -> 4.9.3
-Date: Sat, 16 Nov 2024 08:55:48 +0000
-Message-ID: <356410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.weaviate-client: 4.8.0 -> 4.9.3
+Date: Sat, 16 Nov 2024 08:55:49 +0000
+Message-ID: <356410.patch.8b36f4d41d83@nixpkgs.nixlore.dev>
+In-Reply-To: <356410@nixpkgs.nixlore.dev>
+References: <356410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356410/commits/8b36f4d41d83e38a1a4aded497d7dfc228d2113b
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../weaviate-client/default.nix               | 56 ++++++++++++++++---
+ 1 file changed, 49 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356410
-base-commit: 7b16c1362333191eac7ad5d03ead2eb283f779e3
+diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
+index e059e5bcabb7..46e350bc7e25 100644
+--- a/pkgs/development/python-modules/weaviate-client/default.nix
++++ b/pkgs/development/python-modules/weaviate-client/default.nix
+@@ -12,11 +12,21 @@
+   requests,
+   setuptools-scm,
+   validators,
++  pytestCheckHook,
++  numpy,
++  pytest-httpserver,
++  pandas,
++  polars,
++  h5py,
++  litestar,
++  pytest-asyncio,
++  flask,
++  fastapi,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "weaviate-client";
+-  version = "4.8.1";
++  version = "4.9.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -25,37 +35,69 @@ buildPythonPackage rec {
+     owner = "weaviate";
+     repo = "weaviate-python-client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HSLU9OQMEOCwgxtLj20yJ0Xo9c6SVfMhfVT/F5du17A=";
++    hash = "sha256-F5vU5JKAOztoJwTe+OL3QKHbuhbbXL5WMia2AYrkRS0=";
+   };
+ 
+   pythonRelaxDeps = [
+     "httpx"
+     "validators"
++    "authlib"
+   ];
+ 
+   build-system = [ setuptools-scm ];
+ 
+-
+   dependencies = [
+     authlib
+     grpcio
++    flask
+     grpcio-health-checking
+     grpcio-tools
++    h5py
+     httpx
+     pydantic
++    numpy
++    litestar
++    fastapi
++    polars
+     requests
++    pandas
+     validators
+   ];
+ 
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-httpserver
++    pytest-asyncio
++    pytestCheckHook # pytestCheckHook won't work
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    sed -i '/raw.githubusercontent.com/,+1d' test/test_util.py
++    substituteInPlace pytest.ini \
++      --replace-fail "--benchmark-skip" ""
++    rm -rf test/test_embedded.py # Need network
++  '';
++
++  disabledTests = [
++    # Need network
++    "test_bearer_token"
++    "test_token_refresh_timeout"
++    "test_with_simple_auth_no_oidc_via_api_key"
++    "test_client_with_extra_options"
++  ];
++
++  pytestFlagsArray = [
++    "test"
++    "mock_tests"
++  ];
+ 
+   pythonImportsCheck = [ "weaviate" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python native client for easy interaction with a Weaviate instance";
+     homepage = "https://github.com/weaviate/weaviate-python-client";
+     changelog = "https://github.com/weaviate/weaviate-python-client/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ happysalada ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ happysalada ];
+   };
+ }

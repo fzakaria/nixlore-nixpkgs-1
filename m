@@ -1,31 +1,27 @@
-From: "moni" <lythe1107@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nvtopPackages: set platform accordingly
-Date: Sat, 16 Nov 2024 01:50:02 +0000
-Message-ID: <356326.patch.088ac6b39eae@nixpkgs.nixlore.dev>
-In-Reply-To: <356326@nixpkgs.nixlore.dev>
-References: <356326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] annotator: 1.2.1 -> 2.0.0
+Date: Sat, 16 Nov 2024 02:04:40 +0000
+Message-ID: <356293.rc1844845643@nixpkgs.nixlore.dev>
+In-Reply-To: <356293.patch.6579af3f36c8@nixpkgs.nixlore.dev>
+References: <356293@nixpkgs.nixlore.dev> <356293.patch.6579af3f36c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356326/commits/088ac6b39eae37775b5b6c34516017949ec8e756
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356293#discussion_r1844845643
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/nvtop/build-nvtop.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/an/annotator/package.nix b/pkgs/by-name/an/annotator/package.nix
+> @@ -1,27 +1,29 @@
+> [...]
+>      owner = "phase1geo";
+>      repo = "annotator";
+>      rev = version;
+> -    hash = "sha256-VHvznkGvrE8o9qq+ijrIStSavq46dS8BqclWEWZ8mG8=";
+> +    hash = "sha256-mv3fMlYB4XcAWI6O6wN8ujNRDLZlX3ef/gKdOMYEHq0=";
+>    };
+>  
+>    nativeBuildInputs = [
 
-diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
-index 7d5e2cd79949..953565150765 100644
---- a/pkgs/tools/system/nvtop/build-nvtop.nix
-+++ b/pkgs/tools/system/nvtop/build-nvtop.nix
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/Syllo/nvtop";
-     changelog = "https://github.com/Syllo/nvtop/releases/tag/${finalAttrs.version}";
-     license = licenses.gpl3Only;
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = lib.optional (!apple) platforms.linux ++ lib.optional apple platforms.darwin;
-     maintainers = with maintainers; [
-       willibutz
-       gbtb
+`wrapGAppsHook4` instead of 3, since we are using gtk4 now

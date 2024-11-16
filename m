@@ -1,17 +1,59 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/73] llvmPackages: llvmPackages_{16,18} -> llvmPackages_19
-Date: Sat, 16 Nov 2024 04:42:05 +0000
-Message-ID: <354107.r2440298381@nixpkgs.nixlore.dev>
-In-Reply-To: <354107@nixpkgs.nixlore.dev>
-References: <354107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] rust-analyzer-unwrapped: 2024-09-02 -> 2024-11-11
+Date: Sat, 16 Nov 2024 06:40:56 +0000
+Message-ID: <354304.c2480451707@nixpkgs.nixlore.dev>
+In-Reply-To: <354304@nixpkgs.nixlore.dev>
+References: <354304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354107#pullrequestreview-2440298381
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354304#issuecomment-2480451707
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354304`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer

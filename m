@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: fetch git submodules
-Date: Sat, 16 Nov 2024 17:46:27 +0000
-Message-ID: <356415.merged.1731779187@nixpkgs.nixlore.dev>
-In-Reply-To: <356415@nixpkgs.nixlore.dev>
-References: <356415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.tree-sitter-orgmode: init at 1.3.2-1, luaPackages.orgmode: init at 0.3.61-1
+Date: Sat, 16 Nov 2024 17:48:22 +0000
+Message-ID: <356517.c2480684436@nixpkgs.nixlore.dev>
+In-Reply-To: <356517@nixpkgs.nixlore.dev>
+References: <356517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356415
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356517#issuecomment-2480684436
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69b30194c471fac02f9a427d16fac027b390d579.
+> Did you already test removing the dependency? Sorry, was just going off the release notes from upstream.
+
+Yes, it failed when building the grammar.

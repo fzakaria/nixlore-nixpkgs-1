@@ -1,15 +1,30 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.zfec: 1.5.7.4 -> 1.6.0.0
-Date: Sat, 16 Nov 2024 11:05:11 +0000
-Message-ID: <356393.merged.1731755111@nixpkgs.nixlore.dev>
-In-Reply-To: <356393@nixpkgs.nixlore.dev>
-References: <356393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-smarttub: 0.0.37 -> 0.0.38
+Date: Sat, 16 Nov 2024 11:05:54 +0000
+Message-ID: <356436.c2480524700@nixpkgs.nixlore.dev>
+In-Reply-To: <356436@nixpkgs.nixlore.dev>
+References: <356436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356393
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356436#issuecomment-2480524700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1e5a3c7b6f0c52f742cb353d0bebb7d83990e18.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356436`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.smarttub
+- python311Packages.python-smarttub
+- python311Packages.python-smarttub.dist
+- python312Packages.python-smarttub
+- python312Packages.python-smarttub.dist

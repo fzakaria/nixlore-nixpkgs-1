@@ -1,21 +1,29 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.5 -> 3.3.6
-Date: Sat, 16 Nov 2024 12:01:25 +0000
-Message-ID: <356447.c2480537350@nixpkgs.nixlore.dev>
-In-Reply-To: <356447@nixpkgs.nixlore.dev>
-References: <356447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.eve: 2.1.0 -> 2.2.0
+Date: Sat, 16 Nov 2024 12:05:28 +0000
+Message-ID: <356443.c2480538585@nixpkgs.nixlore.dev>
+In-Reply-To: <356443@nixpkgs.nixlore.dev>
+References: <356443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356447#issuecomment-2480537350
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356443#issuecomment-2480538585
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
---------- Impacted packages on 'x86_64-linux' ---------
-2006 packages updated:
-these 5782 derivations will be built:
-```
+## `nixpkgs-review` result
 
-=> Using up too many resources. Unable to complete tasks on my devices and GitHub actions, especially due to excessive disk space usage.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356443`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.eve
+- python311Packages.eve.dist
+- python312Packages.eve
+- python312Packages.eve.dist

@@ -1,59 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima: fix cross
-Date: Sat, 16 Nov 2024 20:18:01 +0000
-Message-ID: <356548.patch.711b9bd4c830@nixpkgs.nixlore.dev>
-In-Reply-To: <356548@nixpkgs.nixlore.dev>
-References: <356548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rl-2411: fix version Grafana has been updated to
+Date: Sat, 16 Nov 2024 20:21:28 +0000
+Message-ID: <356528.merged.1731788488@nixpkgs.nixlore.dev>
+In-Reply-To: <356528@nixpkgs.nixlore.dev>
+References: <356528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356548/commits/711b9bd4c8307f67a32898cd788e58740acbcf1a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356528
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only try to generate shell completions if the executables can be run
----
- pkgs/applications/virtualization/lima/bin.nix     | 4 ++--
- pkgs/applications/virtualization/lima/default.nix | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/lima/bin.nix b/pkgs/applications/virtualization/lima/bin.nix
-index ca45c58ff219..b0a90987d1d2 100644
---- a/pkgs/applications/virtualization/lima/bin.nix
-+++ b/pkgs/applications/virtualization/lima/bin.nix
-@@ -57,7 +57,7 @@ stdenvNoCC.mkDerivation {
-     chmod +x $out/bin/limactl
-     wrapProgram $out/bin/limactl \
-       --prefix PATH : ${lib.makeBinPath [ qemu ]}
--
-+  '' + lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-     # the shell completion only works with a patched $out/bin/limactl and so
-     # needs to run after the autoPatchelfHook is executed in postFixup.
-     doShellCompletion() {
-@@ -67,7 +67,7 @@ stdenvNoCC.mkDerivation {
-         --zsh <($out/bin/limactl completion zsh)
-     }
-     postFixupHooks+=(doShellCompletion)
--
-+  '' + ''
-     runHook postInstall
-   '';
- 
-diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index 0f9ffb1dbc54..9878b425329b 100644
---- a/pkgs/applications/virtualization/lima/default.nix
-+++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -54,10 +54,12 @@ buildGoModule rec {
-     cp -r _output/* $out
-     wrapProgram $out/bin/limactl \
-       --prefix PATH : ${lib.makeBinPath [ qemu ]}
-+  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd limactl \
-       --bash <($out/bin/limactl completion bash) \
-       --fish <($out/bin/limactl completion fish) \
-       --zsh <($out/bin/limactl completion zsh)
-+  '' + ''
-     runHook postInstall
-   '';
- 
+Merged into master as 6306bb79b8fa53789e704745b772adade910c4a7.

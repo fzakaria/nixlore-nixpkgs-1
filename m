@@ -1,15 +1,45 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
-Date: Sat, 16 Nov 2024 21:47:48 +0000
-Message-ID: <356168.c2480819751@nixpkgs.nixlore.dev>
-In-Reply-To: <356168@nixpkgs.nixlore.dev>
-References: <356168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-packages: move to new cargo fetcher
+Date: Sat, 16 Nov 2024 21:53:28 +0000
+Message-ID: <356539.c2480821562@nixpkgs.nixlore.dev>
+In-Reply-To: <356539@nixpkgs.nixlore.dev>
+References: <356539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168#issuecomment-2480819751
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356539#issuecomment-2480821562
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im also busy on all ends sadly. So feel free to make a PR for your changes, I will be around to review, but I don't have time do the PR myself.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356539`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-files
+- cosmic-greeter
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-randr
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug

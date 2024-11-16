@@ -1,17 +1,15 @@
-From: "Trial97" <Trial97@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc_filesystem: pin apple-sdk to v11; modernize; adopt
-Date: Sat, 16 Nov 2024 07:00:55 +0000
-Message-ID: <356345.r2440319852@nixpkgs.nixlore.dev>
-In-Reply-To: <356345@nixpkgs.nixlore.dev>
-References: <356345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Surrealist_2.1.6_=E2=86=92_3.0.8?=
+Date: Sat, 16 Nov 2024 07:01:36 +0000
+Message-ID: <356316.c2480456636@nixpkgs.nixlore.dev>
+In-Reply-To: <356316@nixpkgs.nixlore.dev>
+References: <356316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356345#pullrequestreview-2440319852
-X-GitHub-Login: Trial97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356316#issuecomment-2480456636
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Trial97 <Trial97@users.noreply.github.com>
+@damccull have you tried updating the package yourself?

@@ -1,40 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimUtils: plugins shouldn't be overrided by dependencies
-Date: Sat, 16 Nov 2024 17:10:31 +0000
-Message-ID: <355680.c2480669729@nixpkgs.nixlore.dev>
-In-Reply-To: <355680@nixpkgs.nixlore.dev>
-References: <355680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.20.0 -> 7.21.0
+Date: Sat, 16 Nov 2024 17:10:47 +0000
+Message-ID: <355885.c2480669793@nixpkgs.nixlore.dev>
+In-Reply-To: <355885@nixpkgs.nixlore.dev>
+References: <355885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#issuecomment-2480669729
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355885#issuecomment-2480669793
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't use flake but you can use this package
-> 
-> ```nix
-> {
->   symlinkJoin,
->   vimPlugins,
->   vimUtils,
-> }:
-> 
-> let
->   nvim-treesitter-with-grammars = symlinkJoin {
->     name = "nvim-treesitter";
->     paths = [
->       vimPlugins.nvim-treesitter
->     ] ++ vimPlugins.nvim-treesitter.withAllGrammars.dependencies;
->   };
-> 
->   lazyPkgs.all.start = with vimPlugins; [
->     nvim-treesitter-with-grammars
->     orgmode
->   ];
-> in
-> vimUtils.packDir lazyPkgs
-> ```
+## `nixpkgs-review` result
 
-Try using `vimPlugins.nvim-treesitter.withAllGrammars` directly instead, that should put all the dependencies in a `passthru` and wouldn't collide with the original `nvim-treesitter`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355885`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook

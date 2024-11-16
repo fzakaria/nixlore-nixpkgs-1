@@ -1,17 +1,26 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2024.03.11.00 -> 2024.11.18.00, refactor
-Date: Sat, 16 Nov 2024 18:38:01 +0000
-Message-ID: <356219.c2480730794@nixpkgs.nixlore.dev>
-In-Reply-To: <356219@nixpkgs.nixlore.dev>
-References: <356219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tippecanoe: 2.64.0 -> 2.70.0
+Date: Sat, 16 Nov 2024 18:40:49 +0000
+Message-ID: <356523.c2480731727@nixpkgs.nixlore.dev>
+In-Reply-To: <356523@nixpkgs.nixlore.dev>
+References: <356523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219#issuecomment-2480730794
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356523#issuecomment-2480731727
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great! Added you as a maintainer here, no other changes :)
+## `nixpkgs-review` result
 
-Thanks!! Took a sec to build, but looks like everything is passing. Think this is good to merge in now :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356523`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tippecanoe

@@ -1,83 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 9.12.3 -> 9.14.2
-Date: Sat, 16 Nov 2024 08:31:26 +0000
-Message-ID: <355664.c2480478558@nixpkgs.nixlore.dev>
-In-Reply-To: <355664@nixpkgs.nixlore.dev>
-References: <355664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimUtils: plugins shouldn't be overrided by dependencies
+Date: Sat, 16 Nov 2024 08:40:16 +0000
+Message-ID: <355680.c2480480596@nixpkgs.nixlore.dev>
+In-Reply-To: <355680@nixpkgs.nixlore.dev>
+References: <355680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355664#issuecomment-2480478558
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355680#issuecomment-2480480596
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355664`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- gitbutler
-
-  :white_check_mark: 54 packages built:
-
-- astro-language-server
-- authelia
-- autoprefixer
-- cdxgen
-- clash-verge-rev
-- daed
-- en-croissant
-- equibop
-- equicord
-- follow
-- goofcord
-- gui-for-clash
-- gui-for-singbox
-- heroic
-- heroic-unwrapped
-- homebox
-- legcord
-- lemmy-ui
-- metacubexd
-- misskey
-- modrinth-app
-- modrinth-app-unwrapped
-- n8n
-- overlayed
-- pgrok
-- pgrok.server
-- pnpm (pnpm_9)
-- podman-desktop
-- postcss-cli
-- pot
-- renovate
-- rsshub
-- shadcn
-- siyuan
-- sketchybar-app-font
-- stylelint-lsp
-- surrealist
-- syncyomi
-- tabby-agent
-- taler-challenger
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- vencord
-- vencord-web-extension
-- vesktop
-- vikunja
-- wealthfolio
-- webcord-vencord
-- wrangler
-- youtube-music
-- zenn-cli
+It works for me. :)

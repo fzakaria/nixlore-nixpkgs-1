@@ -1,26 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.4.0 -> 1.4.1
-Date: Sat, 16 Nov 2024 21:28:25 +0000
-Message-ID: <356402.c2480814905@nixpkgs.nixlore.dev>
-In-Reply-To: <356402@nixpkgs.nixlore.dev>
-References: <356402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] cinny-{unwrapped,desktop}: 4.2.2 -> 4.2.3
+Date: Sat, 16 Nov 2024 21:29:23 +0000
+Message-ID: <356291.r2440807092@nixpkgs.nixlore.dev>
+In-Reply-To: <356291@nixpkgs.nixlore.dev>
+References: <356291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356402#issuecomment-2480814905
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356291#pullrequestreview-2440807092
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356402`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- metals
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

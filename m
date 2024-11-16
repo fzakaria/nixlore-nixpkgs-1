@@ -1,16 +1,15 @@
-From: "beshad" <beshad@users.noreply.github.com>
+From: "Zaalaanko" <Zaalaanko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
-Date: Fri, 15 Nov 2024 22:46:14 +0000
-Message-ID: <345125.c2480072237@nixpkgs.nixlore.dev>
-In-Reply-To: <345125@nixpkgs.nixlore.dev>
-References: <345125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mihomo-party: init at 1.4.5
+Date: Sat, 16 Nov 2024 06:46:24 +0000
+Message-ID: <345189.r2440318143@nixpkgs.nixlore.dev>
+In-Reply-To: <345189@nixpkgs.nixlore.dev>
+References: <345189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2480072237
-X-GitHub-Login: beshad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345189#pullrequestreview-2440318143
+X-GitHub-Login: Zaalaanko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-thank you @fmiqbal  so much for this, your solution worked and solved my problem :)
+Parake mesirbe pueden tomar mis datos pribados

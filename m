@@ -1,47 +1,77 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-postfix-exporter: add package option and format
-Date: Sat, 16 Nov 2024 20:55:50 +0000
-Message-ID: <356564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-postfix-exporter: add package option and format
+Date: Sat, 16 Nov 2024 20:55:51 +0000
+Message-ID: <356564.patch.7df67599ea83@nixpkgs.nixlore.dev>
+In-Reply-To: <356564@nixpkgs.nixlore.dev>
+References: <356564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356564/commits/7df67599ea839982978a4c2c53a9fd34d69c53d0
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version of `postfix_exporter` has not been maintained [upstream](https://github.com/kumina/postfix_exporter) for two years, add this option to the service module to allow users to easily swap to a maintained fork. I may follow this PR with a swap to a [fork](https://github.com/Hsn723/postfix_exporter) that is being maintained, but this will do for now.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../prometheus/exporters/postfix.nix          | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356564
-base-commit: b34206cb7ccafeafeffa4c2d284f88595b2c05d2
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+index 7aa3622f16d6..fdd7a0453603 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, pkgs, options, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
+ 
+ let
+   cfg = config.services.prometheus.exporters.postfix;
+@@ -14,6 +19,7 @@ in
+ {
+   port = 9154;
+   extraOpts = {
++    package = lib.mkPackageOption pkgs "prometheus-postfix-exporter" { };
+     group = mkOption {
+       type = types.str;
+       description = ''
+@@ -88,18 +94,26 @@ in
+       RestrictAddressFamilies = [ "AF_UNIX" ];
+       SupplementaryGroups = mkIf cfg.systemd.enable [ "systemd-journal" ];
+       ExecStart = ''
+-        ${pkgs.prometheus-postfix-exporter}/bin/postfix_exporter \
++        ${lib.getExe cfg.package} \
+           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
+           --web.telemetry-path ${cfg.telemetryPath} \
+           --postfix.showq_path ${escapeShellArg cfg.showqPath} \
+-          ${concatStringsSep " \\\n  " (cfg.extraFlags
+-          ++ optional cfg.systemd.enable "--systemd.enable"
+-          ++ optional cfg.systemd.enable (if cfg.systemd.slice != null
+-                                          then "--systemd.slice ${cfg.systemd.slice}"
+-                                          else "--systemd.unit ${cfg.systemd.unit}")
+-          ++ optional (cfg.systemd.enable && (cfg.systemd.journalPath != null))
+-                       "--systemd.journal_path ${escapeShellArg cfg.systemd.journalPath}"
+-          ++ optional (!cfg.systemd.enable) "--postfix.logfile_path ${escapeShellArg cfg.logfilePath}")}
++          ${
++            concatStringsSep " \\\n  " (
++              cfg.extraFlags
++              ++ optional cfg.systemd.enable "--systemd.enable"
++              ++ optional cfg.systemd.enable (
++                if cfg.systemd.slice != null then
++                  "--systemd.slice ${cfg.systemd.slice}"
++                else
++                  "--systemd.unit ${cfg.systemd.unit}"
++              )
++              ++ optional (
++                cfg.systemd.enable && (cfg.systemd.journalPath != null)
++              ) "--systemd.journal_path ${escapeShellArg cfg.systemd.journalPath}"
++              ++ optional (!cfg.systemd.enable) "--postfix.logfile_path ${escapeShellArg cfg.logfilePath}"
++            )
++          }
+       '';
+     };
+   };

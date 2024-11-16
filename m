@@ -1,54 +1,31 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cargo-tauri: 2.1.0 -> 2.1.1
-Date: Sat, 16 Nov 2024 02:31:39 +0000
-Message-ID: <356330.patch.0a6475c1ffd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cargo-tauri: fix test app eval on darwin
+Date: Sat, 16 Nov 2024 02:31:40 +0000
+Message-ID: <356330.patch.d56fd79f0c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <356330@nixpkgs.nixlore.dev>
 References: <356330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356330/commits/0a6475c1ffd837dd45fd3c4e689580216d6aa6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356330/commits/d56fd79f0c7cb2aaaa786a143538ec54555b73c4
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tauri-apps/tauri/releases/tag/tauri-v2.1.1
-Diff: https://github.com/tauri-apps/tauri/compare/tauri-v2.1.0...tauri-v2.1.1
 ---
- pkgs/by-name/ca/cargo-tauri/Cargo.lock  | 2 +-
- pkgs/by-name/ca/cargo-tauri/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-tauri/test-app.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ca/cargo-tauri/Cargo.lock b/pkgs/by-name/ca/cargo-tauri/Cargo.lock
-index 41d86e07fb6f..b97cf5f91a61 100644
---- a/pkgs/by-name/ca/cargo-tauri/Cargo.lock
-+++ b/pkgs/by-name/ca/cargo-tauri/Cargo.lock
-@@ -8994,7 +8994,7 @@ checksum = "61c41af27dd6d1e27b1b16b489db798443478cef1f06a660c96db617ba5de3b1"
- 
- [[package]]
- name = "tauri"
--version = "2.1.0"
-+version = "2.1.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-diff --git a/pkgs/by-name/ca/cargo-tauri/package.nix b/pkgs/by-name/ca/cargo-tauri/package.nix
-index f6aba1adf8af..351d760509c4 100644
---- a/pkgs/by-name/ca/cargo-tauri/package.nix
-+++ b/pkgs/by-name/ca/cargo-tauri/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tauri";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "tauri-apps";
-     repo = "tauri";
-     rev = "refs/tags/tauri-v${version}";
--    hash = "sha256-n1rSffVef9G9qtLyheuK5k6anAHsZANSu0C73QDdg2o=";
-+    hash = "sha256-HPmViOowP1xAjDJ89YS0BTjNnKI1P0L777ywkqAhhc4=";
+diff --git a/pkgs/by-name/ca/cargo-tauri/test-app.nix b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+index 6d9b3f7e1fa0..0536ed1912a6 100644
+--- a/pkgs/by-name/ca/cargo-tauri/test-app.nix
++++ b/pkgs/by-name/ca/cargo-tauri/test-app.nix
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+     };
    };
  
-   cargoLock = {
+-  postPatch = ''
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+       --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+   '';

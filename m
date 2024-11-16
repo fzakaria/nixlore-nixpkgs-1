@@ -1,17 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-cli: 3.1.2 -> 3.1.3
-Date: Sat, 16 Nov 2024 14:40:42 +0000
-Message-ID: <356311.r2440432653@nixpkgs.nixlore.dev>
-In-Reply-To: <356311@nixpkgs.nixlore.dev>
-References: <356311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ad: 0.1.3 -> 0.2.0
+Date: Sat, 16 Nov 2024 14:40:51 +0000
+Message-ID: <356324.c2480599631@nixpkgs.nixlore.dev>
+In-Reply-To: <356324@nixpkgs.nixlore.dev>
+References: <356324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356311#pullrequestreview-2440432653
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356324#issuecomment-2480599631
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>
+Git push to origin failed for release-24.11 with exitcode 1

@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] runInLinuxVM: fix for structured attrs
-Date: Sat, 16 Nov 2024 16:49:49 +0000
-Message-ID: <354535.rc1845076267@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 16:56:36 +0000
+Message-ID: <354535.rc1845084148@nixpkgs.nixlore.dev>
 In-Reply-To: <354535.rc1845011266@nixpkgs.nixlore.dev>
 References: <354535@nixpkgs.nixlore.dev> <354535.rc1845011266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#discussion_r1845076267
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#discussion_r1845084148
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,13 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +      concatTo argsArray origArgs
 > +      $origBuilder "''${argsArray[@]}"
 
-> ```bash
->       local -a argsArray=()
-> ```
+Uhm... I even tested this, and it built fine. But you are right - this throws the warning you mention, but then doesn't break execution...
 
-Since this line is not inside a Bash function, `declare` is the correct syntax, while `local` isn't.
+... which indicates a different problem in the scripts here: They don't set something along the lines of `set -euo pipefail`.
 
-```console
-❯ local FOO
-bash: local: can only be used in a function
-```
+Once I add that, it also breaks with `local`.

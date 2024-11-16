@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-resource-manager: 1.13.0 -> 1.13.1
-Date: Sat, 16 Nov 2024 15:54:54 +0000
-Message-ID: <356499.c2480627675@nixpkgs.nixlore.dev>
-In-Reply-To: <356499@nixpkgs.nixlore.dev>
-References: <356499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
+Date: Sat, 16 Nov 2024 15:54:55 +0000
+Message-ID: <356497.c2480627680@nixpkgs.nixlore.dev>
+In-Reply-To: <356497@nixpkgs.nixlore.dev>
+References: <356497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356499#issuecomment-2480627675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#issuecomment-2480627680
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356499`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.google-cloud-resource-manager
-- python311Packages.google-cloud-resource-manager.dist
-- python312Packages.google-cloud-resource-manager
-- python312Packages.google-cloud-resource-manager.dist
+Hello, I have opened https://github.com/NixOS/nixpkgs/pull/327919 before, but it's certainly better if you can do it.

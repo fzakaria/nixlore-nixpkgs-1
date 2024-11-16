@@ -1,55 +1,52 @@
-From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Onionshare 2.6.2 won't connect to tor
-Date: Sat, 16 Nov 2024 22:49:05 +0000
-Message-ID: <356591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Update TT-RSS, add simple test and updater flag customization
+Date: Sat, 16 Nov 2024 22:50:51 +0000
+Message-ID: <356592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356591
-X-GitHub-Login: ForgottenBeast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356592
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-When onionshare tries to connect to a Tor daemon using the control socket, the progress gets stuck at 0% Connecting to the Tor network.
+* Updated to [a recent commit](https://git.tt-rss.org/fox/tt-rss.git/commit/?id=42ebdb027ec249fb8e693c41d7ee80ecdc68d6ec) ([there are no releases, the `master` branch is considered stable](https://tt-rss.org/wiki/InstallationNotesHost/#host-installation-overview))
+* Added an updateScript
+* Added a simple curl test
+* Added an option to allow customising updateDaemon flags.
+* Document that default configuration do hide errors such as DB permission issues.
+* Suggest me as a additional maintainer, as I daily use the package.
 
-## Steps To Reproduce
-
-
-To Reproduce
-
--    Set these settings:
--    Connect using socket file
--    Socket file = /var/run/tor/control
--    SOCKS port = 127.0.0.1, 9050
--   Try to connect (or test connection).
-
-### Debug logs
-Output of the GUI with --verbose
-
-When onionshare initially tries to connect, the Tor daemon logs Aug 11 23:25:51.000 [notice] New control connection opened., indicating that it assumes a successful connection.
-
-## Expected behavior
-
-Onionshare connects to tor.
-
-## Metadata
-
-onionshare issue [1913](https://github.com/onionshare/onionshare/issues/1913) opened by @LordMZTE 
-
-## Notify maintainers
-
-@bbjubjub2494 
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/356591
+GitHub: https://github.com/NixOS/nixpkgs/pull/356592
+base-commit: d903a3ee64fb1d188695098694797869ab3a7551

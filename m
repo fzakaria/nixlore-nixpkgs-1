@@ -1,27 +1,21 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Sat, 16 Nov 2024 00:15:28 +0000
-Message-ID: <354555.rc1844719677@nixpkgs.nixlore.dev>
-In-Reply-To: <354555.patch.5ebcfc742d00@nixpkgs.nixlore.dev>
-References: <354555@nixpkgs.nixlore.dev> <354555.patch.5ebcfc742d00@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 00:15:54 +0000
+Message-ID: <354555.r2439995811@nixpkgs.nixlore.dev>
+In-Reply-To: <354555@nixpkgs.nixlore.dev>
+References: <354555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1844719677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#pullrequestreview-2439995811
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-> @@ -6,71 +6,77 @@
-> [...]
-> +    url = "https://archive.org/download/SpaceCadet_Plus95/Space_Cadet.rar";
-> +    hash = "sha256-fC+zsR8BY6vXpUkVd6i1jF0IZZxVKVvNi6VWCKT+pA4=";
-> +    stripRoot = false;
-> +    nativeBuildInputs = [ unrar ];
-> +  };
-> +  darwinApp = "$out/Applications/SpaceCadetPinball.app/Contents";
-> +  assetsDest =
-> +    if stdenv.hostPlatform.isDarwin then darwinApp + "/Resources" else "$out/share/SpaceCadetPinball";
+Approved.
 
-Could you declare these two where they're actually referenced? They're each only used in one phase AFAICT.
+Minor nits, otherwise LGTM.
+
+I trust you tested this thoroughly.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

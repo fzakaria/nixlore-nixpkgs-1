@@ -1,27 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.tree-sitter-orgmode: init at 1.3.2-1, luaPackages.orgmode: init at 0.3.61-1
-Date: Sat, 16 Nov 2024 22:22:15 +0000
-Message-ID: <356517.rc1845250820@nixpkgs.nixlore.dev>
-In-Reply-To: <356517.rc1845206035@nixpkgs.nixlore.dev>
-References: <356517@nixpkgs.nixlore.dev> <356517.rc1845206035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: 2024-11-07
+Date: Sat, 16 Nov 2024 22:22:22 +0000
+Message-ID: <356250.c2480830575@nixpkgs.nixlore.dev>
+In-Reply-To: <356250@nixpkgs.nixlore.dev>
+References: <356250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356517#discussion_r1845250820
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356250#issuecomment-2480830575
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1804,8 +1805,20 @@ in
-> [...]
-> +      nvim-treesitter-parsers.org
-> +      # tree-sitter-grammars.tree-sitter-org-nvim
-> +      plenary-nvim
-> +    ];
->      nvimRequireCheck = "orgmode";
-> +    postInstall = ''
-> +      mkdir -p tests/.deps/plugins
-> +      cp -r ${self.plenary-nvim} tests/.deps/plugins/plenary
-
-Yeah, I didn't like it either. I was just trying to get around their hardcoded check for finding a plugin folder in that location. Just wanted to see the test suite run.
+how do we feel in general about backporting non breaking (?) bumps of stalwart to stable channels? As we have a brand new release branch, we could cleanly start with that if we like to do so.
+I am mainly asking as i am thinking about switching my machine that hosts the mail server back to stable channels again and that might make my maintenance easier.

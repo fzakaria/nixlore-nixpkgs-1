@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: meilisearch no-analytic options changed
-Date: Sat, 16 Nov 2024 23:24:27 +0000
-Message-ID: <356522.c2480847585@nixpkgs.nixlore.dev>
-In-Reply-To: <356522@nixpkgs.nixlore.dev>
-References: <356522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-vec: 0.1.3 -> 0.1.5
+Date: Sat, 16 Nov 2024 23:26:08 +0000
+Message-ID: <356434.r2440823382@nixpkgs.nixlore.dev>
+In-Reply-To: <356434@nixpkgs.nixlore.dev>
+References: <356434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356522#issuecomment-2480847585
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356434#pullrequestreview-2440823382
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That appears to be a breaking change on their end. Do you have time to submit a PR for the module by any chance ?
+Approved.
+
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>

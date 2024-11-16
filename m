@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php82Extensions.maxminddb: 1.11.1 -> 1.12.0
-Date: Sat, 16 Nov 2024 07:57:46 +0000
-Message-ID: <356075.closed.1731743866@nixpkgs.nixlore.dev>
-In-Reply-To: <356075@nixpkgs.nixlore.dev>
-References: <356075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.3.6 -> 9.3.7
+Date: Sat, 16 Nov 2024 07:58:24 +0000
+Message-ID: <356126.merged.1731743904@nixpkgs.nixlore.dev>
+In-Reply-To: <356126@nixpkgs.nixlore.dev>
+References: <356126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356075
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 44abf616212dae7d178e0200c8ae70ff598eb9dc.

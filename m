@@ -1,49 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Reapply "postgresql_15: 15.8 -> 15.9"
-Date: Sat, 16 Nov 2024 13:38:46 +0000
-Message-ID: <356466.patch.ba7ccafdbcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <356466@nixpkgs.nixlore.dev>
-References: <356466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] postgresql_16: 16.4 -> 16.5, revert postgresql_15 upgrade (and retarget to staging)
+Date: Sat, 16 Nov 2024 13:40:34 +0000
+Message-ID: <356464.c2480564288@nixpkgs.nixlore.dev>
+In-Reply-To: <356464@nixpkgs.nixlore.dev>
+References: <356464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356466/commits/ba7ccafdbcd182d4d63fa54487cafd8b937c3665
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356464#issuecomment-2480564288
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit e13094a6f5a13eaf47d853c8d579d7cc3850ae90.
----
- pkgs/servers/sql/postgresql/15.nix      | 4 ++--
- pkgs/servers/sql/postgresql/generic.nix | 7 -------
- 2 files changed, 2 insertions(+), 9 deletions(-)
+> `postgresql_15` is the default on 24.05, so this shouldn't be in the release branch since it's a mass-rebuild.
 
-diff --git a/pkgs/servers/sql/postgresql/15.nix b/pkgs/servers/sql/postgresql/15.nix
-index 63f4928401ac..8d484a97ec1c 100644
---- a/pkgs/servers/sql/postgresql/15.nix
-+++ b/pkgs/servers/sql/postgresql/15.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "15.8";
--  hash = "sha256-RANRX5pp7rPv68mPMLjGlhIr/fiV6Ss7I/W452nty2o=";
-+  version = "15.9";
-+  hash = "sha256-dPLUVlA18M9ynssFmUn6rxECy9k3WbNZgi+Y+CGYx4M=";
- }
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index e2cfda935a7f..3ecf3e505728 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -119,13 +119,6 @@ let
-         src = ./patches/locale-binary-path.patch;
-         locale = "${if stdenv.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
-       })
--    ] ++ lib.optionals (atLeast "15" && olderThan "16") [
--      # TODO: Remove this with the next set of minor releases
--      (fetchpatch ({
--          url = "https://github.com/postgres/postgres/commit/b27622c90869aab63cfe22159a459c57768b0fa4.patch";
--          hash = "sha256-7G+BkJULhyx6nlMEjClcr2PJg6awgymZHr2JgGhXanA=";
--          excludes = [ "doc/*" ];
--        }))
-     ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
-       # Using fetchurl instead of fetchpatch on purpose: https://github.com/NixOS/nixpkgs/issues/240141
-       map fetchurl (lib.attrValues muslPatches)
+Ah, right :see_no_evil:. This should be better / less likely to happen next year, if we keep to moving the default `postgresql` tag quicker.

@@ -1,15 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.3.6 -> 9.3.7
-Date: Sat, 16 Nov 2024 07:58:24 +0000
-Message-ID: <356126.merged.1731743904@nixpkgs.nixlore.dev>
-In-Reply-To: <356126@nixpkgs.nixlore.dev>
-References: <356126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.slack-sdk: 3.33.2 -> 3.33.3, python312Packages.slack-bolt: 1.20.1 -> 1.21.2
+Date: Sat, 16 Nov 2024 08:02:20 +0000
+Message-ID: <356128.c2480471226@nixpkgs.nixlore.dev>
+In-Reply-To: <356128@nixpkgs.nixlore.dev>
+References: <356128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356128#issuecomment-2480471226
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44abf616212dae7d178e0200c8ae70ff598eb9dc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356128`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- krr
+- krr.dist
+
+  :white_check_mark: 10 packages built:
+
+- prowler
+- prowler.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.slack-sdk
+- python311Packages.slack-sdk.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
+- python312Packages.slack-sdk
+- python312Packages.slack-sdk.dist

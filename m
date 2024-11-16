@@ -1,17 +1,25 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-loader: format, add option to enable or disable x11 support
-Date: Sat, 16 Nov 2024 21:39:49 +0000
-Message-ID: <355949.r2440808078@nixpkgs.nixlore.dev>
-In-Reply-To: <355949@nixpkgs.nixlore.dev>
-References: <355949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix installCheck on aarch64-darwin
+Date: Sat, 16 Nov 2024 21:53:27 +0000
+Message-ID: <355853.rc1845247464@nixpkgs.nixlore.dev>
+In-Reply-To: <355853.rc1844927755@nixpkgs.nixlore.dev>
+References: <355853@nixpkgs.nixlore.dev> <355853.rc1844927755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355949#pullrequestreview-2440808078
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355853#discussion_r1845247464
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+> @@ -149,6 +149,10 @@ stdenv.mkDerivation rec {
+>  
+>    # validate dynamic linkage
+>    doInstallCheck = true;
+> +  preInstallCheck = if stdenv.hostPlatform.isDarwin then ''
+> +    DYLD_LIBRARY_PATH=$out/lib
+> +    export DYLD_LIBRARY_PATH
+> +  '' else null;
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+ofborg thinks it's fine.

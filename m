@@ -1,43 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 7.20.0 -> 7.21.0
-Date: Sat, 16 Nov 2024 05:29:32 +0000
-Message-ID: <355885.c2480414174@nixpkgs.nixlore.dev>
-In-Reply-To: <355885@nixpkgs.nixlore.dev>
-References: <355885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: 1.46.8 -> 1.48.0
+Date: Sat, 16 Nov 2024 05:33:01 +0000
+Message-ID: <355575.rc1844914024@nixpkgs.nixlore.dev>
+In-Reply-To: <355575.patch.d783bfad2b67@nixpkgs.nixlore.dev>
+References: <355575@nixpkgs.nixlore.dev> <355575.patch.d783bfad2b67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355885#issuecomment-2480414174
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355575#discussion_r1844914024
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+> @@ -65,55 +55,50 @@ buildNpmPackage rec {
+> [...]
+> +      -c.electronDist=${electron.dist} \
+> +      -c.electronVersion=${electron.version}
+> +
+> +    pushd packages/target-electron/dist/linux-unpacked/resources/app.asar.unpacked
+>      rm node_modules/@deltachat/stdio-rpc-server-*/deltachat-rpc-server
+> -    ln -s ${lib.getExe deltachat-rpc-server} node_modules/@deltachat/stdio-rpc-server-linux-*
+> -  '';
+> +    ln -s ${lib.getExe deltachat-rpc-server} node_modules/@deltachat/stdio-rpc-server-*
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355885`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- calibre
-- unbook
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- calibre
-- unbook
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- calibre
-- unbook
+@Simon-Laux Does this look like the correct alternative to `DELTA_CHAT_RPC_SERVER`?

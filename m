@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joincap: 0.10.2 -> 0.11.0
-Date: Sat, 16 Nov 2024 08:27:20 +0000
-Message-ID: <356060.merged.1731745640@nixpkgs.nixlore.dev>
-In-Reply-To: <356060@nixpkgs.nixlore.dev>
-References: <356060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kind2: fix build
+Date: Sat, 16 Nov 2024 08:28:30 +0000
+Message-ID: <356245.merged.1731745710@nixpkgs.nixlore.dev>
+In-Reply-To: <356245@nixpkgs.nixlore.dev>
+References: <356245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356060
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356245
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ece372327205c9b0939c2038a0ed363ef6d33ff4.
+Merged into master as dfaa4cb76c2d450d8f396bb6b9f43cede3ade129.

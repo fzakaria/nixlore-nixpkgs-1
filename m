@@ -1,18 +1,20 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: migrate to the new rust fetcher
-Date: Sat, 16 Nov 2024 20:26:10 +0000
-Message-ID: <356385.c2480797954@nixpkgs.nixlore.dev>
-In-Reply-To: <356385@nixpkgs.nixlore.dev>
-References: <356385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/rl-2411: fix version Grafana has been updated to
+Date: Sat, 16 Nov 2024 20:26:42 +0000
+Message-ID: <356550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2480797954
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356550
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I somehow reproduced the other hash locally, will do some testing to see what triggered it.
+Bot-based backport to `release-24.11`, triggered by a label in #356528.
 
-And yes, it seems like it is because of submodules.
-The earlier hash did not fetch them, while the later one did.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356550
+base-commit: b719c3081664e0810a35fd88773c69f00087cbf1

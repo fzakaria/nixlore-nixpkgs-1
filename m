@@ -1,30 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Sat, 16 Nov 2024 00:11:28 +0000
-Message-ID: <354555.r2439995042@nixpkgs.nixlore.dev>
-In-Reply-To: <354555@nixpkgs.nixlore.dev>
-References: <354555@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 00:13:16 +0000
+Message-ID: <354555.rc1844718858@nixpkgs.nixlore.dev>
+In-Reply-To: <354555.patch.5ebcfc742d00@nixpkgs.nixlore.dev>
+References: <354555@nixpkgs.nixlore.dev> <354555.patch.5ebcfc742d00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#pullrequestreview-2439995042
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1844718858
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
+> @@ -6,71 +6,77 @@
+> [...]
+> +    # Disable building a universal binary on Darwin, otherwise the cc wrapper passing -arch breaks the build
+> +    substituteInPlace CMakeLists.txt \
+> +      --replace-fail "arm64;x86_64" ""
+> +  '';
+> +
+> +  # Darwin needs a custom installPhase since it is excluded from the cmake install
+>    # https://github.com/k4zmu2a/SpaceCadetPinball/blob/0f88e43ba261bc21fa5c3ef9d44969a2a079d0de/CMakeLists.txt#L221
+> +  # This builds a bundle similar to what upstream's build script produces
 
-## `nixpkgs-review` result
+Could you link the upstream build script that I assume you have taken the steps out of?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354555`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- space-cadet-pinball
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+That's useful in case it changes in the future.

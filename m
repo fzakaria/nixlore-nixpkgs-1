@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite-vec: 0.1.3 -> 0.1.5
-Date: Sat, 16 Nov 2024 10:28:59 +0000
-Message-ID: <356434.patch.bc42a379edc4@nixpkgs.nixlore.dev>
-In-Reply-To: <356434@nixpkgs.nixlore.dev>
-References: <356434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: add patches to fix parallel-os test
+Date: Sat, 16 Nov 2024 10:29:07 +0000
+Message-ID: <356257.rc1844952477@nixpkgs.nixlore.dev>
+In-Reply-To: <356257.rc1844426175@nixpkgs.nixlore.dev>
+References: <356257@nixpkgs.nixlore.dev> <356257.rc1844426175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356434/commits/bc42a379edc4022d0cca9ab2613c2a0f2d2e1e8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356257#discussion_r1844952477
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sqlite-vec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
+> @@ -53,5 +53,15 @@ buildNodejs {
+> [...]
+> +    # Fix for https://github.com/NixOS/nixpkgs/issues/355919
+> +    # FIXME: remove after a minor point release
+> +    (fetchpatch2 {
+> +      url = "https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815.patch?full_index=1";
+> +      hash = "sha256-5FZfozYWRa1ZI/f+e+xpdn974Jg2DbiHbua13XUQP5E=";
+> +    })
+> +    (fetchpatch2 {
+> +      url = "https://github.com/nodejs/node/pull/55863/commits/f60cc5871b3950a078356dbd30cb16ba64890916.patch?full_index=1";
 
-diff --git a/pkgs/by-name/sq/sqlite-vec/package.nix b/pkgs/by-name/sq/sqlite-vec/package.nix
-index 0eff5c9a6d1d..86014a201a3a 100644
---- a/pkgs/by-name/sq/sqlite-vec/package.nix
-+++ b/pkgs/by-name/sq/sqlite-vec/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlite-vec";
--  version = "0.1.3";
-+  version = "0.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "asg017";
-     repo = "sqlite-vec";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-aMU4Spom1b0M5FQA0SconMuuBtEdOL8WNnUxzvAZ0VQ=";
-+    hash = "sha256-Zg1ADAN7XjlK2Oa+vN1i0Dkapu1DMEgDde3FxFTTdmo=";
-   };
- 
-   nativeBuildInputs = [ gettext ];
+I am not sure the `.netrc` thing is quite release‐delaying either. That PR cannot go to `staging-next` because there is no `staging-next`; the last cycle before release has already finished.

@@ -1,18 +1,18 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: migrate to the new rust fetcher
-Date: Sat, 16 Nov 2024 20:53:33 +0000
-Message-ID: <356385.c2480807298@nixpkgs.nixlore.dev>
-In-Reply-To: <356385@nixpkgs.nixlore.dev>
-References: <356385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
+Date: Sat, 16 Nov 2024 20:57:07 +0000
+Message-ID: <356168.c2480808005@nixpkgs.nixlore.dev>
+In-Reply-To: <356168@nixpkgs.nixlore.dev>
+References: <356168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2480807298
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168#issuecomment-2480808005
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, did some searching and it looks like cargo's own git fetcher respects a setting that would make certain git deps not fetch their submodules:
-https://github.com/rust-lang/cargo/pull/10717
+hey, I managed to get a nice packaged stable version running with the following [eve/default.nix](https://github.com/paschoal/dotfiles/blob/master/games/eve/default.nix)
+with the gsettings error and the pixbuf warning solved, still need to spruce it up a bit on the installPhase tho.
 
-I don't think we should bother to respect that. The more files we fetch, the less likely it is that the current implementation can't handle some edge case.
+feel free to copy whatever or let me know and I can add the comments here as suggestions.

@@ -1,61 +1,171 @@
 From: "moni" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nvtopPackages.full: mutually exclude gpus for darwin and linux
-Date: Sat, 16 Nov 2024 01:50:00 +0000
-Message-ID: <356326.patch.84e9fd9db5a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nvtopPackages: format
+Date: Sat, 16 Nov 2024 01:50:01 +0000
+Message-ID: <356326.patch.37cf6e3ee61d@nixpkgs.nixlore.dev>
 In-Reply-To: <356326@nixpkgs.nixlore.dev>
 References: <356326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356326/commits/84e9fd9db5a9da04bde71b08e4553e96ea5c067d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356326/commits/37cf6e3ee61db025a21da52aa9121a1249b3153c
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/nvtop/default.nix | 11 ++++++-----
- pkgs/top-level/all-packages.nix     |  2 +-
- 2 files changed, 7 insertions(+), 6 deletions(-)
+ pkgs/tools/system/nvtop/build-nvtop.nix | 71 +++++++++++++++----------
+ pkgs/tools/system/nvtop/default.nix     | 25 +++++++--
+ 2 files changed, 65 insertions(+), 31 deletions(-)
 
+diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
+index 55927ae56b35..7d5e2cd79949 100644
+--- a/pkgs/tools/system/nvtop/build-nvtop.nix
++++ b/pkgs/tools/system/nvtop/build-nvtop.nix
+@@ -1,30 +1,37 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, gtest
+-, cudatoolkit
+-, libdrm
+-, ncurses
+-, testers
+-, udev
+-, apple-sdk_12
+-, addDriverRunpath
+-, amd ? false
+-, intel ? false
+-, msm ? false
+-, nvidia ? false
+-, apple ? false
+-, panfrost ? false
+-, panthor ? false
+-, ascend ? false
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  gtest,
++  cudatoolkit,
++  libdrm,
++  ncurses,
++  testers,
++  udev,
++  apple-sdk_12,
++  addDriverRunpath,
++  amd ? false,
++  intel ? false,
++  msm ? false,
++  nvidia ? false,
++  apple ? false,
++  panfrost ? false,
++  panthor ? false,
++  ascend ? false,
+ }:
+ 
+ let
+   drm-postFixup = ''
+     patchelf \
+       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "${lib.makeLibraryPath [ libdrm ncurses udev ]}" \
++      --set-rpath "${
++        lib.makeLibraryPath [
++          libdrm
++          ncurses
++          udev
++        ]
++      }" \
+       $out/bin/nvtop
+   '';
+   needDrm = (amd || msm || panfrost || panthor);
+@@ -52,20 +59,25 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "PANTHOR_SUPPORT" panthor)
+     (cmakeBool "ASCEND_SUPPORT" ascend)
+   ];
+-  nativeBuildInputs = [ cmake gtest ] ++ lib.optional nvidia addDriverRunpath;
++  nativeBuildInputs = [
++    cmake
++    gtest
++  ] ++ lib.optional nvidia addDriverRunpath;
+ 
+-  buildInputs = [ ncurses ]
++  buildInputs =
++    [ ncurses ]
+     ++ lib.optional stdenv.isLinux udev
+     ++ lib.optional stdenv.isDarwin apple-sdk_12
+     ++ lib.optional nvidia cudatoolkit
+-    ++ lib.optional needDrm libdrm
+-  ;
++    ++ lib.optional needDrm libdrm;
+ 
+   # this helps cmake to find <drm.h>
+   env.NIX_CFLAGS_COMPILE = lib.optionalString needDrm "-isystem ${lib.getDev libdrm}/include/libdrm";
+ 
+   # ordering of fixups is important
+-  postFixup = (lib.optionalString needDrm drm-postFixup) + (lib.optionalString nvidia "addDriverRunpath $out/bin/nvtop");
++  postFixup =
++    (lib.optionalString needDrm drm-postFixup)
++    + (lib.optionalString nvidia "addDriverRunpath $out/bin/nvtop");
+ 
+   doCheck = true;
+ 
+@@ -87,7 +99,12 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/Syllo/nvtop/releases/tag/${finalAttrs.version}";
+     license = licenses.gpl3Only;
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ willibutz gbtb anthonyroussel moni ];
++    maintainers = with maintainers; [
++      willibutz
++      gbtb
++      anthonyroussel
++      moni
++    ];
+     mainProgram = "nvtop";
+   };
+ })
 diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
-index 02cb9b7531a1..648f0f25482b 100644
+index 648f0f25482b..7e9653102bef 100644
 --- a/pkgs/tools/system/nvtop/default.nix
 +++ b/pkgs/tools/system/nvtop/default.nix
-@@ -1,4 +1,4 @@
--{ callPackage }:
-+{ callPackage, stdenv }:
+@@ -2,18 +2,35 @@
  let
    # this GPU families are supported "by-default" upstream (see https://github.com/Syllo/nvtop/blob/3a69c2d060298cd6f92cb09db944eded98be1c23/CMakeLists.txt#L81)
    # coincidentally, these families are also easy to build in nixpkgs at the moment
-@@ -6,13 +6,14 @@ let
+-  defaultGPUFamilies = [ "amd" "apple" "intel" "msm" "nvidia" "panfrost" "panthor" ];
++  defaultGPUFamilies = [
++    "amd"
++    "apple"
++    "intel"
++    "msm"
++    "nvidia"
++    "panfrost"
++    "panthor"
++  ];
    # these GPU families are partially supported upstream, they are also tricky to build in nixpkgs
    # volunteers with specific hardware needed to build and test these package variants
    additionalGPUFamilies = [ "ascend" ];
--  defaultSupport = builtins.listToAttrs (builtins.map (gpu: { name = gpu; value = true; }) defaultGPUFamilies);
-+  defaultSupport = builtins.listToAttrs (
-+    # apple can only build on darwin, and it can't build everything else, and vice versa
-+      builtins.map (gpu: { name = gpu; value = (gpu == "apple" && stdenv.buildPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform) || (gpu != "apple" && stdenv.buildPlatform.isLinux);
-+    }) defaultGPUFamilies
-+  );
+   defaultSupport = builtins.listToAttrs (
+     # apple can only build on darwin, and it can't build everything else, and vice versa
+-      builtins.map (gpu: { name = gpu; value = (gpu == "apple" && stdenv.buildPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform) || (gpu != "apple" && stdenv.buildPlatform.isLinux);
++    builtins.map (gpu: {
++      name = gpu;
++      value =
++        (gpu == "apple" && stdenv.buildPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform)
++        || (gpu != "apple" && stdenv.buildPlatform.isLinux);
+     }) defaultGPUFamilies
+   );
  in
  {
-   full = callPackage ./build-nvtop.nix defaultSupport; #this package supports all default GPU families
+-  full = callPackage ./build-nvtop.nix defaultSupport; #this package supports all default GPU families
++  full = callPackage ./build-nvtop.nix defaultSupport; # this package supports all default GPU families
  }
  # additional packages with only one specific GPU family support
- // builtins.listToAttrs (builtins.map (gpu: { name = gpu; value = (callPackage ./build-nvtop.nix { "${gpu}" = true; }); }) defaultGPUFamilies)
--
--
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index beb25b36d18a..9771864e750e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10541,7 +10541,7 @@ with pkgs;
- 
-   nvidia-system-monitor-qt = libsForQt5.callPackage ../tools/system/nvidia-system-monitor-qt { };
- 
--  nvtopPackages = recurseIntoAttrs (import ../tools/system/nvtop { inherit callPackage; });
-+  nvtopPackages = recurseIntoAttrs (import ../tools/system/nvtop { inherit callPackage stdenv; });
- 
-   inherit (callPackages ../development/libraries/ogre { })
-     ogre_13 ogre_14;
+-// builtins.listToAttrs (builtins.map (gpu: { name = gpu; value = (callPackage ./build-nvtop.nix { "${gpu}" = true; }); }) defaultGPUFamilies)
++// builtins.listToAttrs (
++  builtins.map (gpu: {
++    name = gpu;
++    value = (callPackage ./build-nvtop.nix { "${gpu}" = true; });
++  }) defaultGPUFamilies
++)

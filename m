@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] widevine-cdm: add aarch64 support
-Date: Thu, 14 Nov 2024 03:50:10 +0000
-Message-ID: <343393.c2475356209@nixpkgs.nixlore.dev>
-In-Reply-To: <343393@nixpkgs.nixlore.dev>
-References: <343393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logisim-evolution: 3.8.0 -> 3.9.0
+Date: Sat, 16 Nov 2024 21:56:12 +0000
+Message-ID: <343534.r2440814613@nixpkgs.nixlore.dev>
+In-Reply-To: <343534@nixpkgs.nixlore.dev>
+References: <343534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343393#issuecomment-2475356209
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343534#pullrequestreview-2440814613
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I've split it up to two files.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

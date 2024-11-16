@@ -1,15 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libtransmission_4 on x86_64-darwin
-Date: Sun, 10 Nov 2024 02:37:26 +0000
-Message-ID: <323464.closed.1731206246@nixpkgs.nixlore.dev>
-In-Reply-To: <323464@nixpkgs.nixlore.dev>
-References: <323464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
+Date: Sat, 16 Nov 2024 02:04:15 +0000
+Message-ID: <323231.c2480315229@nixpkgs.nixlore.dev>
+In-Reply-To: <323231@nixpkgs.nixlore.dev>
+References: <323231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323464
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#issuecomment-2480315229
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+has newer version 0.27.2

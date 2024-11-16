@@ -1,15 +1,17 @@
-From: "IceDBorn" <IceDBorn@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] walker: 0.7.7 -> 0.8.11
-Date: Sat, 16 Nov 2024 10:15:18 +0000
-Message-ID: <355093.c2480503982@nixpkgs.nixlore.dev>
-In-Reply-To: <355093@nixpkgs.nixlore.dev>
-References: <355093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] octoprint: 1.10.2 -> 1.10.3
+Date: Sat, 16 Nov 2024 14:04:40 +0000
+Message-ID: <355142.r2440374253@nixpkgs.nixlore.dev>
+In-Reply-To: <355142@nixpkgs.nixlore.dev>
+References: <355142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355093#issuecomment-2480503982
-X-GitHub-Login: IceDBorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355142#pullrequestreview-2440374253
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.8.11 is out. It contains a fix for copying images from browsers as images instead of HTML elements.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

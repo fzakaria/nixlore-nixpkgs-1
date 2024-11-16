@@ -1,30 +1,20 @@
-From: "Atemu" <git@atemu.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrbk: add mainProgram
-Date: Sat, 16 Nov 2024 04:25:42 +0000
-Message-ID: <356351.patch.7a20b18b470d@nixpkgs.nixlore.dev>
-In-Reply-To: <356351@nixpkgs.nixlore.dev>
-References: <356351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] btrbk: add mainProgram
+Date: Sat, 16 Nov 2024 04:25:55 +0000
+Message-ID: <356352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356351/commits/7a20b18b470d67e3d5e5baa629376ce02d00a4b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356352
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 846ac99b901913827ace726d479e21388648dda2)
----
- pkgs/tools/backup/btrbk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #356350.
 
-diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
-index 36bd2065de7e..ed98074f2e65 100644
---- a/pkgs/tools/backup/btrbk/default.nix
-+++ b/pkgs/tools/backup/btrbk/default.nix
-@@ -69,5 +69,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ asymmetric ];
-+    mainProgram = "btrbk";
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356352
+base-commit: c58af3b25d523deb86689315b6822e93834d9f85

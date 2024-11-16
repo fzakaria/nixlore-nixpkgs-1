@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: stdenv.is -> stdenv.hostPlatform.is
-Date: Sat, 16 Nov 2024 05:27:05 +0000
-Message-ID: <356363.c2480413627@nixpkgs.nixlore.dev>
-In-Reply-To: <356363@nixpkgs.nixlore.dev>
-References: <356363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] incus: 6.6.0 -> 6.7.0
+Date: Sat, 16 Nov 2024 05:27:28 +0000
+Message-ID: <356230.c2480413711@nixpkgs.nixlore.dev>
+In-Reply-To: <356230@nixpkgs.nixlore.dev>
+References: <356230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356363#issuecomment-2480413627
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356230#issuecomment-2480413711
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am unsure about the second commit here. Is it going to work with cross? Don’t we want a `canExecute` thing instead?
+I'm moving this to draft just so nobody else merges it. The virtual-machine test is working on master so this upgrade may in fact be problematic. 
 
-https://github.com/NixOS/nixpkgs/blob/cac8a72e28e533916f63e529133f6efd3ed6a4d6/pkgs/stdenv/generic/make-derivation.nix#L249 canExecute is added by stdenv on top
-
-However not sure if it's added when doing overrideAttrs  like done in lua-modules
+There is at least one change in the TPM support in the release notes. If you could do some troubleshooting it'd be appreciated, as I'm short on capacity right now. If not, please be patient.

@@ -1,34 +1,31 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] runInLinuxVM: fix for structured attrs
-Date: Sat, 16 Nov 2024 15:53:42 +0000
-Message-ID: <354535.rc1845011266@nixpkgs.nixlore.dev>
+Date: Sat, 16 Nov 2024 16:35:20 +0000
+Message-ID: <354535.rc1845059202@nixpkgs.nixlore.dev>
 In-Reply-To: <354535.patch.97ed6b4565e7@nixpkgs.nixlore.dev>
 References: <354535@nixpkgs.nixlore.dev> <354535.patch.97ed6b4565e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#discussion_r1845011266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#discussion_r1845059202
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-> @@ -203,8 +207,10 @@ rec {
->      if test -n "$origBuilder" -a ! -e /.debug; then
->        exec < /dev/null
->        ${coreutils}/bin/touch /.debug
-> -      $origBuilder $origArgs
-> -      echo $? > /tmp/xchg/in-vm-exit
-> +      declare -a argsArray=()
-> +      concatTo argsArray origArgs
-> +      $origBuilder "''${argsArray[@]}"
+> @@ -169,7 +169,11 @@ rec {
+> [...]
+>    stage2Init = writeScript "vm-run-stage2" ''
+>      #! ${bash}/bin/sh
+> -    source /tmp/xchg/saved-env
+> +    source /build/xchg/saved-env
+> +    if [ -f "''${NIX_ATTRS_SH_FILE-}" ]; then
+> +      source "$NIX_ATTRS_SH_FILE"
+> +    fi
+> +    source $stdenv/setup
 
-AFAICT, this is only of theoretical relevance, it will take "a while" until we support nix/store paths with spaces, for args/origArgs to need to support them. Still a good change to have, I guess.
+Can't comment on unchanged lines...
 
-nit:
+... there is a `out="$1"` line further down below. I think this is redundant, possibly even wrong, with the addition above.
 
-```suggestion
-      local -a argsArray=()
-      concatTo argsArray origArgs
-      $origBuilder "''${argsArray[@]}"
-```
+Could also just be unused overall...

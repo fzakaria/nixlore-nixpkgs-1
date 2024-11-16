@@ -1,39 +1,20 @@
-From: "NovaViper" <coder.nova99@mailbox.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] digikam: add conditional cmake flag for cudaSupport
-Date: Sat, 16 Nov 2024 23:16:50 +0000
-Message-ID: <356596.patch.5fbc2731f410@nixpkgs.nixlore.dev>
-In-Reply-To: <356596@nixpkgs.nixlore.dev>
-References: <356596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.11] cargo-tauri: 2.1.0 -> 2.1.1
+Date: Sat, 16 Nov 2024 23:21:20 +0000
+Message-ID: <356597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356596/commits/5fbc2731f4107f75bcd5bc5842dc16280d7ee5b3
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356597
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/digikam/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #356330.
 
-diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
-index 39a61d7e0eb5..39f2443a2734 100644
---- a/pkgs/by-name/di/digikam/package.nix
-+++ b/pkgs/by-name/di/digikam/package.nix
-@@ -37,6 +37,8 @@
-   x265,
-   libGLX,
-   libGLU,
-+  cudaPackages,
-+  enableCuda ? config.cudaSupport,
- 
-   kdePackages,
- 
-@@ -178,6 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
-     #(lib.cmakeBool "ENABLE_AKONADICONTACTSUPPORT" true)
-     (lib.cmakeBool "ENABLE_MEDIAPLAYER" true)
-     (lib.cmakeBool "ENABLE_APPSTYLES" true)
-+    (lib.optionals enableCuda "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}")
-   ];
- 
-   # Tests segfault for some reason…
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356597
+base-commit: a5e324a39ac790db1e3cbf44a76a999cdeea3f28

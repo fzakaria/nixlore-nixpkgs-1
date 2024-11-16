@@ -1,49 +1,180 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: =?utf-8?q?Tim_H=C3=A4ring?= <tim.haering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] technium-dns-server: 13.0.2 -> 13.2
-Date: Sat, 16 Nov 2024 17:33:20 +0000
-Message-ID: <356520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] technium-dns-server: 13.0.2 -> 13.2
+Date: Sat, 16 Nov 2024 17:33:21 +0000
+Message-ID: <356520.patch.7550580e19ad@nixpkgs.nixlore.dev>
+In-Reply-To: <356520@nixpkgs.nixlore.dev>
+References: <356520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356520/commits/7550580e19adfa3d4a93774bc9d039b9e2326b7a
 X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* update from 13.0.2 to 13.2
-* added api test
-* put the library in a separate package so we can utilize the automatic update scripts
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/technitium-dns-server.nix         |  6 +++
+ .../nuget-deps.nix                            |  5 +++
+ .../technitium-dns-server-library/package.nix | 40 +++++++++++++++++++
+ .../library-nuget-deps.nix                    |  5 ---
+ .../te/technitium-dns-server/package.nix      | 33 ++++-----------
+ 5 files changed, 58 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix
+ create mode 100644 pkgs/by-name/te/technitium-dns-server-library/package.nix
+ delete mode 100644 pkgs/by-name/te/technitium-dns-server/library-nuget-deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356520
-base-commit: 29626b8fb403031808e7b1dabe8db543c3717e49
+diff --git a/nixos/tests/technitium-dns-server.nix b/nixos/tests/technitium-dns-server.nix
+index 016c9d4ecead..12ee57ed52d2 100644
+--- a/nixos/tests/technitium-dns-server.nix
++++ b/nixos/tests/technitium-dns-server.nix
+@@ -12,9 +12,15 @@ import ./make-test-python.nix ({pkgs, lib, ...}:
+   };
+ 
+   testScript = ''
++    import json
++
+     start_all()
+     machine.wait_for_unit("technitium-dns-server.service")
+     machine.wait_for_open_port(53)
++    curl_cmd = 'curl --fail-with-body -X GET "http://localhost:5380/api/user/login?user=admin&pass=admin"'
++    output = json.loads(machine.wait_until_succeeds(curl_cmd, timeout=10))
++    print(output)
++    assert "ok" == output['status'], "status not ok"
+   '';
+ 
+   meta.maintainers = with lib.maintainers; [ fabianrig ];
+diff --git a/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix b/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix
+new file mode 100644
+index 000000000000..f3a17967e25c
+--- /dev/null
++++ b/pkgs/by-name/te/technitium-dns-server-library/nuget-deps.nix
+@@ -0,0 +1,5 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++]
+diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+new file mode 100644
+index 000000000000..1abde74faa6e
+--- /dev/null
++++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildDotnetModule,
++  fetchFromGitHub,
++  dotnetCorePackages,
++  nix-update-script,
++}:
++buildDotnetModule rec {
++  pname = "technitium-dns-server-library";
++  version = "dns-server-v13.2";
++
++  src = fetchFromGitHub {
++    owner = "TechnitiumSoftware";
++    repo = "TechnitiumLibrary";
++    rev = "refs/tags/${version}";
++    hash = "sha256-stfxYe0flE1daPuXw/GAgY52ZD7pkqnBIBvmSVPWWjI=";
++    name = "${pname}-${version}";
++  };
++
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++
++  nugetDeps = ./nuget-deps.nix;
++
++  projectFile = [
++    "TechnitiumLibrary.ByteTree/TechnitiumLibrary.ByteTree.csproj"
++    "TechnitiumLibrary.Net/TechnitiumLibrary.Net.csproj"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md";
++    description = "Library for Authorative and Recursive DNS server for Privacy and Security";
++    homepage = "https://github.com/TechnitiumSoftware/DnsServer";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "technitium-dns-server-library";
++    maintainers = with lib.maintainers; [ fabianrig ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/te/technitium-dns-server/library-nuget-deps.nix b/pkgs/by-name/te/technitium-dns-server/library-nuget-deps.nix
+deleted file mode 100644
+index f3a17967e25c..000000000000
+--- a/pkgs/by-name/te/technitium-dns-server/library-nuget-deps.nix
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# This file was automatically generated by passthru.fetch-deps.
+-# Please dont edit it manually, your changes might get overwritten!
+-
+-{ fetchNuGet }: [
+-]
+diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+index ae5cccf2902e..283791658a1c 100644
+--- a/pkgs/by-name/te/technitium-dns-server/package.nix
++++ b/pkgs/by-name/te/technitium-dns-server/package.nix
+@@ -3,40 +3,19 @@
+   buildDotnetModule,
+   fetchFromGitHub,
+   dotnetCorePackages,
++  technitium-dns-server-library,
+   nixosTests,
++  nix-update-script,
+ }:
+-let
+-  technitium-library = buildDotnetModule rec {
+-    pname = "TechnitiumLibrary";
+-    version = "13.0.2";
+-
+-    src = fetchFromGitHub {
+-      owner = "TechnitiumSoftware";
+-      repo = "TechnitiumLibrary";
+-      rev = "refs/tags/dns-server-v${version}";
+-      hash = "sha256-mMNZZvM/UvQTiyeOgPHXXFxmsiGPe4Jal1aSEMEM5Xc=";
+-      name = "${pname}-${version}";
+-    };
+-
+-    dotnet-sdk = dotnetCorePackages.sdk_8_0;
+-
+-    nugetDeps = ./library-nuget-deps.nix;
+-
+-    projectFile = [
+-      "TechnitiumLibrary.ByteTree/TechnitiumLibrary.ByteTree.csproj"
+-      "TechnitiumLibrary.Net/TechnitiumLibrary.Net.csproj"
+-    ];
+-  };
+-in
+ buildDotnetModule rec {
+   pname = "technitium-dns-server";
+-  version = "13.0.2";
++  version = "13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "TechnitiumSoftware";
+     repo = "DnsServer";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2dFjr3f4ZlLBJzuObSYIkSdtcyZ8dC6M7/S1p7WoG0c=";
++    hash = "sha256-oxLMBs+XkzvlfSst6ZD56ZIgiXwm0Px8Tn3Trdd/6H8=";
+     name = "${pname}-${version}";
+   };
+ 
+@@ -50,7 +29,7 @@ buildDotnetModule rec {
+   # move dependencies from TechnitiumLibrary to the expected directory
+   preBuild = ''
+     mkdir -p ../TechnitiumLibrary/bin
+-    cp -r ${technitium-library}/lib/TechnitiumLibrary/* ../TechnitiumLibrary/bin/
++    cp -r ${technitium-dns-server-library}/lib/${technitium-dns-server-library.pname}/* ../TechnitiumLibrary/bin/
+   '';
+ 
+   postFixup = ''
+@@ -61,6 +40,8 @@ buildDotnetModule rec {
+     inherit (nixosTests) technitium-dns-server;
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     changelog = "https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md";
+     description = "Authorative and Recursive DNS server for Privacy and Security";

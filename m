@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vermin: init a 1.6.0
-Date: Sat, 16 Nov 2024 08:45:33 +0000
-Message-ID: <356403.c2480481888@nixpkgs.nixlore.dev>
-In-Reply-To: <356403@nixpkgs.nixlore.dev>
-References: <356403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volatility3: 2.7.0 -> 2.8.0
+Date: Sat, 16 Nov 2024 08:46:02 +0000
+Message-ID: <356359.r2440332272@nixpkgs.nixlore.dev>
+In-Reply-To: <356359@nixpkgs.nixlore.dev>
+References: <356359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356403#issuecomment-2480481888
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356359#pullrequestreview-2440332272
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4844
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

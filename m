@@ -1,48 +1,45 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: fix test suites on multiple stream libraries
-Date: Sat, 16 Nov 2024 00:05:30 +0000
-Message-ID: <356314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: fix test suites on multiple stream libraries
+Date: Sat, 16 Nov 2024 00:05:31 +0000
+Message-ID: <356314.patch.a3775eb57d53@nixpkgs.nixlore.dev>
+In-Reply-To: <356314@nixpkgs.nixlore.dev>
+References: <356314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356314/commits/a3775eb57d53a3113d226e5266b6f9df4971cfa3
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://github.com/NixOS/nixpkgs/pull/352778.
-Ran into these while doing uncached builds on darwin with sandbox enabled
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-darwin.nix     | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356314
-base-commit: ec3ec6038a01c6e22637565976ed82e1625fa006
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 1c432ce3c937..bf420a10ab95 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -331,6 +331,22 @@ self: super: ({
+   # Tests fail on macOS https://github.com/mrkkrp/zip/issues/112
+   zip = dontCheck super.zip;
+ 
++  http-streams = super.http-streams.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
++  io-streams = super.io-streams.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
++  io-streams-haproxy = super.io-streams-haproxy.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
++  openssl-streams = super.openssl-streams.overrideAttrs (drv: {
++    __darwinAllowLocalNetworking = true;
++  });
++
+   snap = super.snap.overrideAttrs (drv: {
+     __darwinAllowLocalNetworking = true;
+   });

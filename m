@@ -1,27 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_23: add patches to fix parallel-os test
-Date: Sat, 16 Nov 2024 12:54:46 +0000
-Message-ID: <356257.rc1844972690@nixpkgs.nixlore.dev>
-In-Reply-To: <356257.rc1844426175@nixpkgs.nixlore.dev>
-References: <356257@nixpkgs.nixlore.dev> <356257.rc1844426175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] rclone: 1.68.1 -> 1.68.2
+Date: Sat, 16 Nov 2024 12:54:50 +0000
+Message-ID: <356457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356257#discussion_r1844972690
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356457
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v23.nix b/pkgs/development/web/nodejs/v23.nix
-> @@ -53,5 +53,15 @@ buildNodejs {
-> [...]
-> +    # Fix for https://github.com/NixOS/nixpkgs/issues/355919
-> +    # FIXME: remove after a minor point release
-> +    (fetchpatch2 {
-> +      url = "https://github.com/nodejs/node/commit/a094a8166cd772f89e92b5deef168e5e599fa815.patch?full_index=1";
-> +      hash = "sha256-5FZfozYWRa1ZI/f+e+xpdn974Jg2DbiHbua13XUQP5E=";
-> +    })
-> +    (fetchpatch2 {
-> +      url = "https://github.com/nodejs/node/pull/55863/commits/f60cc5871b3950a078356dbd30cb16ba64890916.patch?full_index=1";
+Bot-based backport to `release-24.11`, triggered by a label in #356184.
 
-Thanks. Then I think we should fix Zed and not worry too much about this.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356457
+base-commit: 540c2bab539a08f430f2974baa54033d52776005

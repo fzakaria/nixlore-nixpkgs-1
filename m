@@ -1,15 +1,15 @@
-From: "phozzy" <phozzy@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: For Gitlab's registry's cert and key files belong to Gitlab, but the docker-registry runs from another user
-Date: Sat, 16 Nov 2024 08:52:17 +0000
-Message-ID: <354275.closed.1731747137@nixpkgs.nixlore.dev>
-In-Reply-To: <354275@nixpkgs.nixlore.dev>
-References: <354275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbao: init at 2.0.3
+Date: Sat, 16 Nov 2024 09:09:05 +0000
+Message-ID: <354366.c2480487910@nixpkgs.nixlore.dev>
+In-Reply-To: <354366@nixpkgs.nixlore.dev>
+References: <354366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354275
-X-GitHub-Login: phozzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366#issuecomment-2480487910
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hopefully will update to 2.0.3 tomorrow.

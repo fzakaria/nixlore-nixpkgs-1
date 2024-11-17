@@ -1,16 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ojsef39" <ojsef39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] snapper: 0.11.2 -> 0.12.0
-Date: Sun, 17 Nov 2024 17:07:29 +0000
-Message-ID: <355943.c2481386003@nixpkgs.nixlore.dev>
-In-Reply-To: <355943@nixpkgs.nixlore.dev>
-References: <355943@nixpkgs.nixlore.dev>
+Subject: Re: Discord with Vencord not working/ app is damaged
+Date: Sun, 17 Nov 2024 17:25:31 +0000
+Message-ID: <355950.c2481392321@nixpkgs.nixlore.dev>
+In-Reply-To: <355950@nixpkgs.nixlore.dev>
+References: <355950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355943#issuecomment-2481386003
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355950#issuecomment-2481392321
+X-GitHub-Login: ojsef39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356767
+@DontEatOreo GREAT NEWS :) I fixed it.
+
+So the issue was i have to follow nixpkgs like this…
+```
+    nixcord = {
+      url = "github:kaylorben/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+```
+
+Apparently, my home manager version and nixpkgs version are mismatched, and i didn't get an error for that until i added the follow.

@@ -1,31 +1,49 @@
-From: "Ian Kerins" <git@isk.haus>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresql: fix warning typo
-Date: Sun, 17 Nov 2024 02:01:28 +0000
-Message-ID: <356619.patch.307090125f11@nixpkgs.nixlore.dev>
-In-Reply-To: <356619@nixpkgs.nixlore.dev>
-References: <356619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] f2: 1.9.1 -> 2.0.1
+Date: Sun, 17 Nov 2024 02:07:50 +0000
+Message-ID: <356620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356619/commits/307090125f11e30c44a3572e53ac7c10613e8550
-X-GitHub-Login: isker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356620
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/postgresql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/ayoisaiah/f2/releases
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index b4df05d2fe62..004e8130ad6e 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -492,7 +492,7 @@ in
-         mkThrow = ver: throw "postgresql_${ver} was removed, please upgrade your postgresql version.";
-         mkWarn = ver: warn ''
-           The postgresql package is not pinned and selected automatically by
--          `systemd.stateVersion`. Right now this is `pkgs.postgresql_${ver}`, the
-+          `system.stateVersion`. Right now this is `pkgs.postgresql_${ver}`, the
-           oldest postgresql version available and thus the next that will be
-           removed when EOL on the next stable cycle.
- 
+close: https://github.com/NixOS/nixpkgs/pull/353266
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356620
+base-commit: cd43d6867192ddfb98ba106065a89790e2722b3f

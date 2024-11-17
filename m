@@ -1,15 +1,20 @@
-From: "jake-arkinstall" <jake-arkinstall@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wfview: init at latest
-Date: Sat, 26 Oct 2024 15:47:58 +0000
-Message-ID: <269686.closed.1729957678@nixpkgs.nixlore.dev>
-In-Reply-To: <269686@nixpkgs.nixlore.dev>
-References: <269686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP hanko: init at 0.9.0
+Date: Sun, 17 Nov 2024 16:13:08 +0000
+Message-ID: <269840.rc1845512034@nixpkgs.nixlore.dev>
+In-Reply-To: <269840.patch.9067b8994e64@nixpkgs.nixlore.dev>
+References: <269840@nixpkgs.nixlore.dev> <269840.patch.9067b8994e64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269686
-X-GitHub-Login: jake-arkinstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269840#discussion_r1845512034
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
+> @@ -0,0 +1,44 @@
+> +{ lib
+> +, buildGoModule
+
+Please format with the new formatter.

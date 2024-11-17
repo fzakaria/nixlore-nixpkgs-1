@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos: remove boot.loader.raspberryPi
-Date: Sun, 17 Nov 2024 11:50:13 +0000
-Message-ID: <356698.merged.1731844213@nixpkgs.nixlore.dev>
-In-Reply-To: <356698@nixpkgs.nixlore.dev>
-References: <356698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: remove old NixOS version references
+Date: Sun, 17 Nov 2024 11:52:03 +0000
+Message-ID: <356684.c2481213152@nixpkgs.nixlore.dev>
+In-Reply-To: <356684@nixpkgs.nixlore.dev>
+References: <356684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356698
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356684#issuecomment-2481213152
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0e6ae0a75747dc132ae608eecf30d8346486662b.
+Found 3 more in markdown files in `nixos/..`. @leona-ya can you have another look?

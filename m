@@ -1,15 +1,20 @@
-From: "Demine0" <Demine0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kew: 1.5.2 -> 1.8.1
-Date: Sun, 10 Nov 2024 08:01:58 +0000
-Message-ID: <269001.closed.1731225718@nixpkgs.nixlore.dev>
-In-Reply-To: <269001@nixpkgs.nixlore.dev>
-References: <269001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csmash: init at 0.6.6
+Date: Sun, 17 Nov 2024 16:12:05 +0000
+Message-ID: <268627.rc1845511754@nixpkgs.nixlore.dev>
+In-Reply-To: <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
+References: <268627@nixpkgs.nixlore.dev> <268627.patch.248de7d44d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269001
-X-GitHub-Login: Demine0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268627#discussion_r1845511754
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/cs/csmash/package.nix b/pkgs/by-name/cs/csmash/package.nix
+> @@ -0,0 +1,55 @@
+> +{ lib
+> +, stdenv
+
+Please format with the new formatter.

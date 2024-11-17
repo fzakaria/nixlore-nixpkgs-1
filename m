@@ -1,27 +1,21 @@
-From: "Triton171" <Triton171@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
-Date: Sun, 17 Nov 2024 11:16:44 +0000
-Message-ID: <278704.rc1845412354@nixpkgs.nixlore.dev>
-In-Reply-To: <278704.rc1823436212@nixpkgs.nixlore.dev>
-References: <278704@nixpkgs.nixlore.dev> <278704.rc1823436212@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 14:03:22 +0000
+Message-ID: <278704.rc1845472150@nixpkgs.nixlore.dev>
+In-Reply-To: <278704.patch.b698aa94a3bd@nixpkgs.nixlore.dev>
+References: <278704@nixpkgs.nixlore.dev> <278704.patch.b698aa94a3bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#discussion_r1845412354
-X-GitHub-Login: Triton171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#discussion_r1845472150
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud-backup.nix b/nixos/modules/services/web-apps/nextcloud-backup.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +in
-> +{
-> +  options.services.nextcloudBackup = {
-> +    backupScript = lib.mkOption {
-> +      type = lib.types.package;
-> +      default = backupScript;
-> +      defaultText = lib.literalMD "generated script";
-> +      internal = true;
+> diff --git a/nixos/modules/services/web-apps/nextcloud-backup/backup.sh b/nixos/modules/services/web-apps/nextcloud-backup/backup.sh
+> @@ -0,0 +1,72 @@
+> +# Nextcloud backup script, based on https://docs.nextcloud.com/server/latest/admin_manual/maintenance/backup.html.
+> +set -Eeuo pipefail
 
-I set them to `internal` because their not really meant to be set by the user. These options only exist to expose the scripts to the NixOS config (e.g. to run them in  `services.restic.backups.<name>.backupPrepareCommand`). I removed the `internal` flag and instead explained this in the description.
+`writeShellApplication` sets `-e` `-u` and `pipefail`.
+You can set `-E` by adding `errtrace` to the `bashOptions` for `writeShellApplication`

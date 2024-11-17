@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] pkgs/top-level/release-outpaths-parallel.nix 5x faster eval checks
-Date: Sun, 17 Nov 2024 08:19:54 +0000
-Message-ID: <269403.c2481023875@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 08:52:26 +0000
+Message-ID: <269403.c2481049462@nixpkgs.nixlore.dev>
 In-Reply-To: <269403@nixpkgs.nixlore.dev>
 References: <269403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403#issuecomment-2481023875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403#issuecomment-2481049462
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025/37
+https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025/39

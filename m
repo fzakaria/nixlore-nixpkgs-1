@@ -1,19 +1,27 @@
-From: "aksiksi" <aksiksi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-network-connectivity: 2.5.0 -> 2.5.1
-Date: Sun, 17 Nov 2024 04:53:05 +0000
-Message-ID: <356493.r2440850033@nixpkgs.nixlore.dev>
-In-Reply-To: <356493@nixpkgs.nixlore.dev>
-References: <356493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
+Date: Sun, 17 Nov 2024 05:11:09 +0000
+Message-ID: <356497.rc1845292262@nixpkgs.nixlore.dev>
+In-Reply-To: <356497.rc1845281490@nixpkgs.nixlore.dev>
+References: <356497@nixpkgs.nixlore.dev> <356497.rc1845281490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356493#pullrequestreview-2440850033
-X-GitHub-Login: aksiksi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845292262
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  meta = {
+> +    description = "Upscale and enhance images";
+> +    homepage = "https://tesk.page/upscaler";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ grimmauld ];
 
-LGTM
-
-Reviewed-by: aksiksi <aksiksi@users.noreply.github.com>
+(add me as well)

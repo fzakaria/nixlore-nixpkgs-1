@@ -1,62 +1,47 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] containerd: use best practices
-Date: Sun, 17 Nov 2024 01:59:17 +0000
-Message-ID: <356618.patch.7d3a899c1054@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] containerd: add updateScript
+Date: Sun, 17 Nov 2024 01:59:18 +0000
+Message-ID: <356618.patch.429c01fff2ab@nixpkgs.nixlore.dev>
 In-Reply-To: <356618@nixpkgs.nixlore.dev>
 References: <356618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618/commits/7d3a899c10541faeb495d201f0e25dd99c8d5fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618/commits/429c01fff2abe089924fa8ea24ef166e8d0ef873
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/containerd/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/containerd/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index 25f067e14d23..61e7ecd407e8 100644
+index 61e7ecd407e8..e508cdedaecc 100644
 --- a/pkgs/by-name/co/containerd/package.nix
 +++ b/pkgs/by-name/co/containerd/package.nix
-@@ -16,7 +16,7 @@ buildGoModule rec {
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-DFAP+zjBYP2SpyD8KXGvI3i/PUZ6d4jdzGyFfr1lzj4=";
-   };
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   go-md2man,
+   kubernetes,
++  nix-update-script,
+   nixosTests,
+   util-linux,
+ }:
+@@ -61,9 +62,13 @@ buildGoModule rec {
+     runHook postInstall
+   '';
  
-@@ -24,6 +24,8 @@ buildGoModule rec {
- 
-   vendorHash = null;
- 
-+  strictDeps = true;
+-  passthru.tests = {
+-    inherit (nixosTests) docker;
+-  } // kubernetes.tests;
++  passthru = {
++    tests = {
++      inherit (nixosTests) docker;
++    } // kubernetes.tests;
 +
-   nativeBuildInputs = [
-     go-md2man
-     util-linux
-@@ -63,15 +65,15 @@ buildGoModule rec {
-     inherit (nixosTests) docker;
-   } // kubernetes.tests;
++    updateScript = nix-update-script { };
++  };
  
--  meta = with lib; {
--    changelog = "https://github.com/containerd/containerd/releases/tag/${src.rev}";
--    homepage = "https://containerd.io/";
-+  meta = {
+   meta = {
      description = "Daemon to control runC";
--    license = licenses.asl20;
--    maintainers = with maintainers; [
-+    homepage = "https://containerd.io/";
-+    changelog = "https://github.com/containerd/containerd/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-       offline
-       vdemeester
-     ];
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
- }

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] pkgs/top-level/release-outpaths-parallel.nix 5x faster eval checks
-Date: Sun, 17 Nov 2024 08:52:26 +0000
-Message-ID: <269403.c2481049462@nixpkgs.nixlore.dev>
-In-Reply-To: <269403@nixpkgs.nixlore.dev>
-References: <269403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rvz: init at 1.0.3
+Date: Sun, 17 Nov 2024 17:57:35 +0000
+Message-ID: <269541.r2441114958@nixpkgs.nixlore.dev>
+In-Reply-To: <269541@nixpkgs.nixlore.dev>
+References: <269541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403#issuecomment-2481049462
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269541#pullrequestreview-2441114958
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025/39
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

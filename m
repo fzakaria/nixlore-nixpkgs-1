@@ -1,54 +1,49 @@
-From: "Moraxyc" <i@qaq.li>
+From: "erikeah" <erikeah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alist: 3.38.0 -> 3.39.2
-Date: Sun, 17 Nov 2024 18:09:38 +0000
-Message-ID: <356776.patch.8d286f8b476a@nixpkgs.nixlore.dev>
-In-Reply-To: <356776@nixpkgs.nixlore.dev>
-References: <356776@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_dart:_fix_nativeBuildInputs,_buildInputs_and_env_ar?= =?utf-8?q?e_not_accesible_in=E2=80=A6?=
+Date: Sun, 17 Nov 2024 18:14:17 +0000
+Message-ID: <356777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356776/commits/8d286f8b476aa4943e7709d933fc4d098d7047c9
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356777
+X-GitHub-Login: erikeah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/AlistGo/alist/releases/tag/v3.39.2
-https://github.com/AlistGo/alist-web/releases/tag/3.39.2
----
- pkgs/by-name/al/alist/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+`nativeBuildInputs`, `buildInputs` and `env` attributes has been added to dart package generator. The lack of this attributes cause that if a `configure` script is found in the repository may will fail because of the lack of dependencies or correct environment variable setup.
 
-diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
-index b89eb1387968..4e92f00123e4 100644
---- a/pkgs/by-name/al/alist/package.nix
-+++ b/pkgs/by-name/al/alist/package.nix
-@@ -10,13 +10,13 @@
- }:
- buildGoModule rec {
-   pname = "alist";
--  version = "3.38.0";
-+  version = "3.39.2";
- 
-   src = fetchFromGitHub {
-     owner = "AlistGo";
-     repo = "alist";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HF5T/TZXiyT186qZyzz+m0K9ajF1wk8YAZljcq5ccWM=";
-+    hash = "sha256-ayIbmoemaDKZu+jYJ33GXq5XORNn6rJ3yOpDgFeXA/4=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -30,11 +30,11 @@ buildGoModule rec {
-   };
-   web = fetchurl {
-     url = "https://github.com/AlistGo/alist-web/releases/download/${version}/dist.tar.gz";
--    hash = "sha256-jHbWhjvHfgtdocuuELbOwrMzL8tOQfBVdH9MxasEwGo=";
-+    hash = "sha256-2ZgxWv9VROfXJIIU0Co7BKkjZr8KxQ+0eRsjgz6LVDo=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-Q5E86bNedXOqMKS3WrXicWg27vnjyGao0nE34Ws2l9E=";
-+  vendorHash = "sha256-S8TPu+pOljrA8GAeCzxgv09pb5rauSYvRm8gt8oMPTs=";
- 
-   buildInputs = [ fuse ];
- 
+**This change will trigger several applications rebuild.**
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356777
+base-commit: 3c1f2e78d0b9b5caced1a4335654fd13b2dfe9ff

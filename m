@@ -1,49 +1,45 @@
-From: "seth" <getchoo@tuta.io>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.nanobind: fix building on x86_64-darwin
-Date: Sun, 17 Nov 2024 19:41:09 +0000
-Message-ID: <356791.patch.ff69f9830ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <356791@nixpkgs.nixlore.dev>
-References: <356791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] c-for-go: unstable-2023-09-06 -> 1.3.0
+Date: Sun, 17 Nov 2024 19:41:40 +0000
+Message-ID: <356792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356791/commits/ff69f9830ecdcf8225c35747b822883d7003bb42
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356792
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/278210451
-(cherry picked from commit 8ad4f734c801c78c62286dd9ca5b5599cda2f58a)
----
- pkgs/development/python-modules/nanobind/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
-index 63070760c9b4..76f2e9a58d76 100644
---- a/pkgs/development/python-modules/nanobind/default.nix
-+++ b/pkgs/development/python-modules/nanobind/default.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-   stdenv,
-+  apple-sdk_11,
-   buildPythonPackage,
-+  darwinMinVersionHook,
-   fetchFromGitHub,
-   pythonOlder,
- 
-@@ -46,6 +48,14 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [ eigen ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # error: aligned deallocation function of type 'void (void *, std::align_val_t) noexcept' is only available on macOS 10.13 or newer
-+    (darwinMinVersionHook "10.13")
-+
-+    apple-sdk_11
-+  ];
-+
-   dontUseCmakeBuildDir = true;
- 
-   preCheck = ''
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356792
+base-commit: 8ed49aafd4f3833ee86dae2da968392cd2845386

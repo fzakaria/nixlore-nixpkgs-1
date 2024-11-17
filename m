@@ -1,19 +1,33 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zen: init at 1.0.1-a.19, zen-specific: init at 1.0.1-a.19, maintainers: add kmdtaufik
-Date: Sun, 17 Nov 2024 20:39:50 +0000
-Message-ID: <356646.c2481543151@nixpkgs.nixlore.dev>
-In-Reply-To: <356646@nixpkgs.nixlore.dev>
-References: <356646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-whois: 0.9.4 -> 0.9.5
+Date: Sun, 17 Nov 2024 20:40:38 +0000
+Message-ID: <356801.c2481543514@nixpkgs.nixlore.dev>
+In-Reply-To: <356801@nixpkgs.nixlore.dev>
+References: <356801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356646#issuecomment-2481543151
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356801#issuecomment-2481543514
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't have enough resources to build it from source
+## `nixpkgs-review` result
 
-Once it's merged, you won't need to as binaries will be built and cached by Hydra
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'd recommend continuing to use this in the meantime, but I'm not sure it's a good fit here with that PR nearing completion
+Command: `nixpkgs-review pr 356801`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- baddns
+- baddns.dist
+- offensive-azure
+- offensive-azure.dist
+- python311Packages.python-whois
+- python311Packages.python-whois.dist
+- python312Packages.python-whois
+- python312Packages.python-whois.dist

@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20241013063848 -> 20241112092643
-Date: Sun, 17 Nov 2024 17:50:23 +0000
-Message-ID: <356726.merged.1731865823@nixpkgs.nixlore.dev>
-In-Reply-To: <356726@nixpkgs.nixlore.dev>
-References: <356726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
+Date: Sun, 17 Nov 2024 17:51:54 +0000
+Message-ID: <356771.c2481400557@nixpkgs.nixlore.dev>
+In-Reply-To: <356771@nixpkgs.nixlore.dev>
+References: <356771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356726
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#issuecomment-2481400557
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e37a9ddc0b131a5dfd4d426ac188db238d2e2478.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356771`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- juce
+- ysfx

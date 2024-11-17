@@ -1,21 +1,15 @@
-From: "uxodb" <uxodb@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hyprland: Default Invalid Session Entry
-Date: Sun, 17 Nov 2024 04:41:15 +0000
-Message-ID: <355912.c2480923686@nixpkgs.nixlore.dev>
-In-Reply-To: <355912@nixpkgs.nixlore.dev>
-References: <355912@nixpkgs.nixlore.dev>
+Subject: Re: Internal compiler error (Segmentation fault) in GCC when building z3, qtwebengine
+Date: Sun, 17 Nov 2024 04:56:24 +0000
+Message-ID: <355935.c2480926233@nixpkgs.nixlore.dev>
+In-Reply-To: <355935@nixpkgs.nixlore.dev>
+References: <355935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355912#issuecomment-2480923686
-X-GitHub-Login: uxodb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355935#issuecomment-2480926233
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same issue, had to fix the default entry by enabling
- ```
-services.displayManager.sddm.settings = { 
-  General = {
-    DefaultSession = "hyprland.desktop";
-  };
-};
+This seems like a race condition in GCC. We were unable to reproduce it in https://github.com/NixOS/nixpkgs/pull/327052 eventually.

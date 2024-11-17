@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] talosctl: 1.8.2 -> 1.8.3
-Date: Sun, 17 Nov 2024 10:36:55 +0000
-Message-ID: <356461.merged.1731839815@nixpkgs.nixlore.dev>
-In-Reply-To: <356461@nixpkgs.nixlore.dev>
-References: <356461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: stdenv.is -> stdenv.hostPlatform.is
+Date: Sun, 17 Nov 2024 10:37:05 +0000
+Message-ID: <356363.r2440963350@nixpkgs.nixlore.dev>
+In-Reply-To: <356363@nixpkgs.nixlore.dev>
+References: <356363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356461
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356363#pullrequestreview-2440963350
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 19c8994e0c8d21e458885e51df495c25dab3e4f8.
+Eval successfully passed but a merge conflict is shown. Intend to merge after rebasing, as while we race for the eval to complete again likely another conflict will arise

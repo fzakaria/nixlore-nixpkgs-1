@@ -1,15 +1,20 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.warc3-wet: init at 0.2.3
-Date: Sun, 17 Nov 2024 22:02:25 +0000
-Message-ID: <273333.r2441236682@nixpkgs.nixlore.dev>
-In-Reply-To: <273333@nixpkgs.nixlore.dev>
-References: <273333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.pyautocorpus: init at 0.1.12
+Date: Sun, 17 Nov 2024 22:02:43 +0000
+Message-ID: <273104.rc1845663717@nixpkgs.nixlore.dev>
+In-Reply-To: <273104.patch.c77512a11b08@nixpkgs.nixlore.dev>
+References: <273104@nixpkgs.nixlore.dev> <273104.patch.c77512a11b08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273333#pullrequestreview-2441236682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273104#discussion_r1845663717
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pyautocorpus/default.nix b/pkgs/development/python-modules/pyautocorpus/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, fetchPypi
+
+Please format with the new formatter.

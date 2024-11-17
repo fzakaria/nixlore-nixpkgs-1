@@ -1,35 +1,52 @@
-From: "Atemu" <git@atemu.net>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fetchgit: nudge to update the manual when modifying parameters
-Date: Sun, 17 Nov 2024 16:40:01 +0000
-Message-ID: <356759.patch.f5f791079726@nixpkgs.nixlore.dev>
-In-Reply-To: <356759@nixpkgs.nixlore.dev>
-References: <356759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freebsd stdenv: be more principled about portioning out bootstrap libraries
+Date: Sun, 17 Nov 2024 16:42:26 +0000
+Message-ID: <356760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356759/commits/f5f7910797265ab5f7ae62f6aad0ad5b5ef648ff
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356760
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many parameters added over the past many years were not documented in the
-manual. People likely simple didn't think to do that, so let's nudge them.
+FreeBSD stdenv is broken. This fixes it.
 
-(cherry picked from commit ee97de3be97fe96c32489c60fa58c164eae2d0c9)
+The problem is that the bootstrapLibs derivation was too big, leading to it sometimes superseding native-built derivations in terms of linking priority. This used to be fine, but when e.g. libssh2 upgraded and packages started trying to link against new symbols, the bootstrap-tools version would fail to link.
+
+This PR makes bootstrapLibs much smaller, only containing the minimal number of files.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/fetchgit/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 1b000fb49a99..4c40cbcef7e1 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -11,6 +11,8 @@
-   in "${if matched == null then base else builtins.head matched}${appendShort}";
- in
- lib.makeOverridable (lib.fetchers.withNormalizedHash { } (
-+# NOTE Please document parameter additions or changes in
-+#   doc/build-helpers/fetchers.chapter.md
- { url, rev ? "HEAD", leaveDotGit ? deepClone
- , outputHash ? lib.fakeHash, outputHashAlgo ? null
- , fetchSubmodules ? true, deepClone ? false
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356760
+base-commit: c5d3db74215050c4231b35bece2c3f28a213e602

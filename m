@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
-Date: Sun, 17 Nov 2024 11:33:08 +0000
-Message-ID: <356688.rc1845415494@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 11:34:17 +0000
+Message-ID: <356688.rc1845415688@nixpkgs.nixlore.dev>
 In-Reply-To: <356688.rc1845414716@nixpkgs.nixlore.dev>
 References: <356688@nixpkgs.nixlore.dev> <356688.rc1845414716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#discussion_r1845415494
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#discussion_r1845415688
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      # Completely removed modules
 > +    (mkRemovedOptionModule [ "boot" "loader" "raspberryPi" ] "The raspberryPi boot loader has been removed. See https://github.com/NixOS/nixpkgs/pull/241534 what to use instead.")
 
-I’d go with “for”, but yeah :)
+For it is!

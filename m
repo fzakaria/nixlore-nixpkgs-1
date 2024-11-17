@@ -1,42 +1,31 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lact: add libvulkan.so as NEEDED too
-Date: Sun, 17 Nov 2024 03:07:53 +0000
-Message-ID: <356625.patch.6e1ec4b79b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lact: add atemu to maintainers
+Date: Sun, 17 Nov 2024 03:07:54 +0000
+Message-ID: <356625.patch.bc2ad7fd696c@nixpkgs.nixlore.dev>
 In-Reply-To: <356625@nixpkgs.nixlore.dev>
 References: <356625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356625/commits/6e1ec4b79b541beb26bfdadb9192e07e9b840e05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356625/commits/bc2ad7fd696cd6876fea4642b237cda6d8c52770
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't strictly necessary but does make sense to do for transparency.
 ---
- pkgs/by-name/la/lact/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/la/lact/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-index e9b60d743e1c..0ead394440d4 100644
+index 0ead394440d4..9181dec17b73 100644
 --- a/pkgs/by-name/la/lact/package.nix
 +++ b/pkgs/by-name/la/lact/package.nix
-@@ -1,5 +1,6 @@
- { lib
- , rustPlatform
-+, stdenv
- , fetchFromGitHub
- , blueprint-compiler
- , pkg-config
-@@ -60,9 +61,8 @@ rustPlatform.buildRustPackage rec {
-     install -Dm444 res/io.github.lact-linux.png -t $out/share/pixmaps
-   '';
- 
--  postFixup = ''
--    patchelf $out/bin/.lact-wrapped \
--      --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
-+  postFixup = lib.optionalString stdenv.targetPlatform.isElf ''
-+    patchelf $out/bin/.lact-wrapped --add-needed libvulkan.so --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
-   '';
- 
-   meta = {
+@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Linux AMDGPU Controller";
+     homepage = "https://github.com/ilya-zlobintsev/LACT";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ figsoda ];
++    maintainers = with lib.maintainers; [ figsoda atemu ];
+     platforms = lib.platforms.linux;
+     mainProgram = "lact";
+   };

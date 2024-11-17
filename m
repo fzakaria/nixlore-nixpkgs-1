@@ -1,33 +1,35 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] nixos/pipewire: remove version reference from warning message
-Date: Sun, 17 Nov 2024 15:20:44 +0000
-Message-ID: <356732.patch.e1e2193dff27@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] nixos/archisteamfarm: remove dataDir fallback
+Date: Sun, 17 Nov 2024 15:20:45 +0000
+Message-ID: <356732.patch.4255d7a658c0@nixpkgs.nixlore.dev>
 In-Reply-To: <356732@nixpkgs.nixlore.dev>
 References: <356732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356732/commits/e1e2193dff2750fb33b8c115a21498e322879a71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356732/commits/4255d7a658c0b247588f38a64b96eaa7b74f8357
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also true in 24.11 and up, so no need to state the version
-number explicitly.
----
- nixos/modules/services/desktops/pipewire/pipewire.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Scheduled for 24.11.
 
-diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-index 9431a09b9936..50d9d71d14ce 100644
---- a/nixos/modules/services/desktops/pipewire/pipewire.nix
-+++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
-@@ -344,7 +344,7 @@ in {
-                 )
-                 config.environment.etc
-             )) == 1;
--        message = "Using `environment.etc.\"pipewire<...>\"` directly is no longer supported in 24.05. Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` instead.";
-+        message = "Using `environment.etc.\"pipewire<...>\"` directly is no longer supported. Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` instead.";
-       }
-     ];
+Added in #272147.
+---
+ nixos/modules/services/games/archisteamfarm.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/nixos/modules/services/games/archisteamfarm.nix b/nixos/modules/services/games/archisteamfarm.nix
+index 630329175968..77a64a4b426d 100644
+--- a/nixos/modules/services/games/archisteamfarm.nix
++++ b/nixos/modules/services/games/archisteamfarm.nix
+@@ -164,9 +164,6 @@ in
+   };
  
+   config = lib.mkIf cfg.enable {
+-    # TODO: drop with 24.11
+-    services.archisteamfarm.dataDir = lib.mkIf (lib.versionAtLeast config.system.stateVersion "24.05") (lib.mkDefault "/var/lib/asf");
+-
+     users = {
+       users.archisteamfarm = {
+         home = cfg.dataDir;

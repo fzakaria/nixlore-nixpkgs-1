@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modrinth-app: 0.8.2 -> 0.8.9
-Date: Sun, 17 Nov 2024 16:28:11 +0000
-Message-ID: <356062.c2481353596@nixpkgs.nixlore.dev>
-In-Reply-To: <356062@nixpkgs.nixlore.dev>
-References: <356062@nixpkgs.nixlore.dev>
+Subject: Re: Immich login fails after update
+Date: Sun, 17 Nov 2024 16:37:53 +0000
+Message-ID: <356463.c2481361159@nixpkgs.nixlore.dev>
+In-Reply-To: <356463@nixpkgs.nixlore.dev>
+References: <356463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356062#issuecomment-2481353596
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356463#issuecomment-2481361159
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356755
+The fix is in unstable now

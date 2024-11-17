@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
-Date: Sun, 17 Nov 2024 11:29:12 +0000
-Message-ID: <356688.r2440974421@nixpkgs.nixlore.dev>
-In-Reply-To: <356688@nixpkgs.nixlore.dev>
-References: <356688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio: fix build
+Date: Sun, 17 Nov 2024 11:30:03 +0000
+Message-ID: <356645.r2440974577@nixpkgs.nixlore.dev>
+In-Reply-To: <356645@nixpkgs.nixlore.dev>
+References: <356645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#pullrequestreview-2440974421
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356645#pullrequestreview-2440974577
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

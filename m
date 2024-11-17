@@ -1,15 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-plus: split tpsecore into seperate package
-Date: Sun, 17 Nov 2024 15:25:06 +0000
-Message-ID: <353557.merged.1731857106@nixpkgs.nixlore.dev>
-In-Reply-To: <353557@nixpkgs.nixlore.dev>
-References: <353557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbird: rework server and include new component
+Date: Sun, 17 Nov 2024 17:59:49 +0000
+Message-ID: <354032.c2481408627@nixpkgs.nixlore.dev>
+In-Reply-To: <354032@nixpkgs.nixlore.dev>
+References: <354032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353557
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-2481408627
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d0c987cea2abfb0fa487f23be4f38c2a29daf00.
+> Might be a good idea to put the `extraOption` in separate PR so they get merged sooner. I feel like this one still has quite the journey ahead.
+> You wanna do it? Else I can make one in a few days.
+
+Yeah, can do - I was thinking add an extraOption to signal, and potentially even adding my snippet above as the default for one of them so it works out of the box again?
+Or would adding a dedicated metrics option be better?

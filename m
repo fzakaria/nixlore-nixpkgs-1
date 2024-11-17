@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.slack-sdk: 3.33.2 -> 3.33.3, python312Packages.slack-bolt: 1.20.1 -> 1.21.2
-Date: Sun, 17 Nov 2024 08:20:34 +0000
-Message-ID: <356128.merged.1731831634@nixpkgs.nixlore.dev>
-In-Reply-To: <356128@nixpkgs.nixlore.dev>
-References: <356128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snallygaster: 0.0.12 -> 0.0.13
+Date: Sun, 17 Nov 2024 08:24:41 +0000
+Message-ID: <356411.c2481026207@nixpkgs.nixlore.dev>
+In-Reply-To: <356411@nixpkgs.nixlore.dev>
+References: <356411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356411#issuecomment-2481026207
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a28f84c1dc8676190e84a950e91b9573e8333f4c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356411`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- snallygaster
+- snallygaster.dist

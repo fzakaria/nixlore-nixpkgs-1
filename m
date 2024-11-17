@@ -1,15 +1,31 @@
-From: "paschoal" <paschoal@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
-Date: Sun, 17 Nov 2024 02:57:49 +0000
-Message-ID: <356168.c2480902386@nixpkgs.nixlore.dev>
-In-Reply-To: <356168@nixpkgs.nixlore.dev>
-References: <356168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
+Date: Sun, 17 Nov 2024 03:09:41 +0000
+Message-ID: <356497.rc1845279429@nixpkgs.nixlore.dev>
+In-Reply-To: <356497.patch.3431d2041aeb@nixpkgs.nixlore.dev>
+References: <356497@nixpkgs.nixlore.dev> <356497.patch.3431d2041aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168#issuecomment-2480902386
-X-GitHub-Login: paschoal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845279429
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added the changes at PR [#356622](https://github.com/NixOS/nixpkgs/pull/356622)
+> diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  appstream,
+> +  blueprint-compiler,
+> +  python3Packages,
+> +  pkg-config,
+> +  libadwaita,
+> +  wrapGAppsHook4,
+> +  upscayl-ncnn,
+> +}:
+
+```suggestion
+}:
+
+```
+Nit

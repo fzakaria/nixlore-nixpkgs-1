@@ -1,69 +1,44 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: fix commit output of update script
-Date: Sun, 17 Nov 2024 19:24:29 +0000
-Message-ID: <356786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: fix commit output of update script
+Date: Sun, 17 Nov 2024 19:24:30 +0000
+Message-ID: <356786.patch.85900bc270cb@nixpkgs.nixlore.dev>
+In-Reply-To: <356786@nixpkgs.nixlore.dev>
+References: <356786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356786/commits/85900bc270cbbbf9f580aa4e7f0ae46291b93d8d
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two things in the commit output of the update script weren't right:
-- The k3s alias, which always points to the newest k3s package, was used to get the old version for all packages
-- The `images-versions.json` file was not included in the files list
-
-Previous output:
-```
-[{                                                                                                                                                                                                                                                                                                  
-    "attrPath": "k3s_1_28",
-    "oldVersion": "1.31.2+k3s1",
-    "newVersion": "1.28.15+k3s1",
-    "files": ["/home/rob/misc/nixpkgs/pkgs/applications/networking/cluster/k3s/1_28/versions.nix","/home/rob/misc/nixpkgs/pkgs/applications/networking/cluster/k3s/1_28/chart-versions.nix"]
-}]
-```
-Fixed output:
-```
-[{
-    "attrPath": "k3s_1_28",
-    "oldVersion": "1.28.14+k3s1",
-    "newVersion": "1.28.15+k3s1",
-    "files": ["/home/rob/misc/nixpkgs/pkgs/applications/networking/cluster/k3s/1_28/versions.nix","/home/rob/misc/nixpkgs/pkgs/applications/networking/cluster/k3s/1_28/chart-versions.nix","/home/rob/misc/nixpkgs/pkgs/applications/networking/cluster/k3s/1_28/images-versions.json"]
-}]
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@NixOS/k3s
-
 ---
+ pkgs/applications/networking/cluster/k3s/update-script.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356786
-base-commit: 6f99d3e652939bd1eb137853bf15d7f18a10404f
+diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
+index ac451806ff66..a0087e5debca 100755
+--- a/pkgs/applications/networking/cluster/k3s/update-script.sh
++++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
+@@ -10,6 +10,7 @@ trap "rm -rf ${WORKDIR}" EXIT
+ 
+ NIXPKGS_ROOT="$(git rev-parse --show-toplevel)"/
+ NIXPKGS_K3S_PATH=$(cd $(dirname ${BASH_SOURCE[0]}); pwd -P)/
++OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_ROOT. {}; k3s_1_${MINOR_VERSION}.version or (builtins.parseDrvName k3s_1_${MINOR_VERSION}.name).version" | tr -d '"')"
+ cd ${NIXPKGS_K3S_PATH}
+ 
+ cd 1_${MINOR_VERSION}
+@@ -153,12 +154,11 @@ fi
+ 
+ # Implement commit
+ # See https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript-commit
+-OLD_VERSION="$(nix-instantiate --eval -E "with import $NIXPKGS_ROOT. {}; k3s.version or (builtins.parseDrvName k3s.name).version" | tr -d '"')"
+ cat <<EOF
+ [{
+     "attrPath": "k3s_1_${MINOR_VERSION}",
+     "oldVersion": "$OLD_VERSION",
+     "newVersion": "$K3S_VERSION",
+-    "files": ["$PWD/versions.nix","$PWD/chart-versions.nix"]
++    "files": ["$PWD/versions.nix","$PWD/chart-versions.nix","$PWD/images-versions.json"]
+ }]
+ EOF

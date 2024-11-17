@@ -1,32 +1,37 @@
-From: "sg-qwt" <115715554+sg-qwt@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writers: fix babashka docs format
-Date: Sun, 17 Nov 2024 06:14:00 +0000
-Message-ID: <356643.patch.4cadc5e868bf@nixpkgs.nixlore.dev>
-In-Reply-To: <356643@nixpkgs.nixlore.dev>
-References: <356643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.luv: fix clang build
+Date: Sun, 17 Nov 2024 06:16:14 +0000
+Message-ID: <356635.c2480942585@nixpkgs.nixlore.dev>
+In-Reply-To: <356635@nixpkgs.nixlore.dev>
+References: <356635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356643/commits/4cadc5e868bfd13c16b61914e8c333ddf05f5790
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356635#issuecomment-2480942585
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/scripts.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index aa28241bcaa2..95f23fda2af3 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -587,8 +587,8 @@ rec {
-     ''
-       (println "hello world")
-     ''
--    :::
-     ```
-+    :::
-   */
-   writeBabashka =
-     name:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356635`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- haxe
+- haxePackages.format
+- haxePackages.heaps
+- haxePackages.hlopenal
+- haxePackages.hlsdl
+- haxePackages.hxcpp
+- haxePackages.hxcs
+- haxePackages.hxjava
+- haxePackages.hxnodejs_4
+- haxe_4_0
+- haxe_4_1
+- ocamlPackages.luv

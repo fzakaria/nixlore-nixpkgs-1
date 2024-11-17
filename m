@@ -1,37 +1,47 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenv: elaborate on nature of mass rebuilds
-Date: Sun, 17 Nov 2024 07:23:09 +0000
-Message-ID: <356648.patch.7ad36a552348@nixpkgs.nixlore.dev>
-In-Reply-To: <356648@nixpkgs.nixlore.dev>
-References: <356648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openh264: 2.4.1 -> 2.5.0
+Date: Sun, 17 Nov 2024 07:23:57 +0000
+Message-ID: <356649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356648/commits/7ad36a5523482864431135715ba35cce2c6d46ae
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356649
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 719c731df3f1b48570fc1e89d83e27d78ee26b23)
----
- pkgs/stdenv/generic/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Changes: https://github.com/cisco/openh264/releases/tag/v2.5.0
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 2cda43d5632f..9952a6ae0623 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -115,8 +115,11 @@ let
-       '' + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
-         export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
-       ''
--      # TODO this should be uncommented, but it causes stupid mass rebuilds. I
--      # think the best solution would just be to fixup linux RPATHs so we don't
-+      # TODO this should be uncommented, but it causes stupid mass rebuilds due to
-+      # `pkgsCross.*.buildPackages` not being the same, resulting in cross-compiling
-+      # for a target rebuilding all of `nativeBuildInputs` for that target.
-+      #
-+      # I think the best solution would just be to fixup linux RPATHs so we don't
-       # need to set `-rpath` anywhere.
-       # + lib.optionalString targetPlatform.isDarwin ''
-       #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356649
+base-commit: fe7cd608c156e7411d0009b5af7692edf08689c8

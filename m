@@ -1,33 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] objfw: fetch from the original fossil instance; 1.2 -> 1.2.1
-Date: Sun, 17 Nov 2024 19:33:09 +0000
-Message-ID: <355278.c2481465560@nixpkgs.nixlore.dev>
-In-Reply-To: <355278@nixpkgs.nixlore.dev>
-References: <355278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
+Date: Sun, 17 Nov 2024 19:33:18 +0000
+Message-ID: <355416.c2481465849@nixpkgs.nixlore.dev>
+In-Reply-To: <355416@nixpkgs.nixlore.dev>
+References: <355416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355278#issuecomment-2481465560
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#issuecomment-2481465849
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> resulting specifier will indeed be `hyprland\x2duwsm.desktop`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355278`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- objfw
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- objfw
+perhaps, in case of Hyprland or Sway, autodetection could be done and the service will always be: `wayland-session@Hyprland.target` or `wayland-session@Sway.target`, regardless of how it is launched?

@@ -1,41 +1,33 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] nixos/lib/make-options-doc: remove optionsDocBook
-Date: Sun, 17 Nov 2024 15:20:40 +0000
-Message-ID: <356732.patch.de69ff528bb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] nixos/zigbee2mqtt: remove renamed-option warning
+Date: Sun, 17 Nov 2024 15:20:41 +0000
+Message-ID: <356732.patch.749a6fe1adb3@nixpkgs.nixlore.dev>
 In-Reply-To: <356732@nixpkgs.nixlore.dev>
 References: <356732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356732/commits/de69ff528bb5f3028f4c8f303b170c5fb83f9f8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356732/commits/749a6fe1adb3a8bd9e9013d524e4fbae5ca6e901
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow through on #296384.
+This was planned for 21.11, so let's follow through.
 ---
- nixos/lib/make-options-doc/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-index 84b965b149e3..f19847e706d5 100644
---- a/nixos/lib/make-options-doc/default.nix
-+++ b/nixos/lib/make-options-doc/default.nix
-@@ -39,10 +39,6 @@
-   }
-   ```
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index a3d5c868fb38..b8be0acfda56 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -10,8 +10,7 @@ in
+   meta.maintainers = with lib.maintainers; [ sweber hexa ];
  
--  ## optionsDocBook
--
--  deprecated since 23.11 and will be removed in 24.05.
--
-   ## optionsAsciiDoc
+   imports = [
+-    # Remove warning before the 21.11 release
+-    (lib.mkRenamedOptionModule [ "services" "zigbee2mqtt" "config" ] [ "services" "zigbee2mqtt" "settings" ])
++    (lib.mkRemovedOptionModule [ "services" "zigbee2mqtt" "config" ] "The option services.zigbee2mqtt.config was renamed to services.zigbee2mqtt.settings.")
+   ];
  
-   Documentation rendered as AsciiDoc. This is useful for e.g. man pages.
-@@ -219,6 +215,4 @@ in rec {
-       echo "file json $dst/options.json" >> $out/nix-support/hydra-build-products
-       echo "file json-br $dst/options.json.br" >> $out/nix-support/hydra-build-products
-     '';
--
--  optionsDocBook = throw "optionsDocBook has been removed in 24.05";
- }
+   options.services.zigbee2mqtt = {

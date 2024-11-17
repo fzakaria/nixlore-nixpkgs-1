@@ -1,27 +1,38 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luaPackages: refactor custom busted nlua checkPhases; {busted, nlua}: add meta.mainProgram
-Date: Sun, 17 Nov 2024 17:04:45 +0000
-Message-ID: <356736.rc1845534771@nixpkgs.nixlore.dev>
-In-Reply-To: <356736.rc1845534483@nixpkgs.nixlore.dev>
-References: <356736@nixpkgs.nixlore.dev> <356736.rc1845534483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: drop use of `sed -i`
+Date: Sun, 17 Nov 2024 17:05:08 +0000
+Message-ID: <356585.rc1845535783@nixpkgs.nixlore.dev>
+In-Reply-To: <356585.patch.6daf697f8f5f@nixpkgs.nixlore.dev>
+References: <356585@nixpkgs.nixlore.dev> <356585.patch.6daf697f8f5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356736#discussion_r1845534771
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356585#discussion_r1845535783
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-> @@ -534,22 +535,20 @@ in
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -126,7 +126,13 @@ patchShebangs() {
 > [...]
->    lz-n  = prev.lz-n.overrideAttrs(oa: {
->      doCheck = lua.luaversion == "5.1";
-> -    nativeCheckInputs = [ final.nlua final.busted ];
->      checkPhase = ''
->        runHook preCheck
->        export HOME=$(mktemp -d)
-> -      busted --lua=nlua
-> +      ${lib.getExe final.busted} --lua=${lib.getExe final.nlua}
+> -                sed -i -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
+> +                # Don't use sed -i to avoid creating temp files directly under
+> +                # /nix/store, which results in sandbox failures on Darwin
+> +                # (see: https://github.com/NixOS/nixpkgs/issues/343576).
+> +                tmpPath=$(mktemp)
+> +                sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpPath"
+> +                chmod --reference="$f" "$tmpPath"
+> +                mv "$tmpPath" "$f"
 
-ha because you removed nativeCheckInputs
+If I understand gnu-sed's man page correctly, you should be able to do something like this:
+
+```suggestion
+                # Make sed place temporary file in TMPDIR instead of potentially in
+                # /nix/store, which results in sandbox failures on Darwin
+                # (see: https://github.com/NixOS/nixpkgs/issues/343576).
+                sed --in-place="$TMPDIR/*.sed" -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
+```
+
+i.e. you can redirect sed's temporary file to a different folder.
+
+(I did not test this myself, yet)

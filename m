@@ -1,40 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jl1990" <jl1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.readchar: 4.2.0 -> 4.2.1
-Date: Sun, 17 Nov 2024 22:33:21 +0000
-Message-ID: <356823.patch.acae8e9cc9bd@nixpkgs.nixlore.dev>
-In-Reply-To: <356823@nixpkgs.nixlore.dev>
-References: <356823@nixpkgs.nixlore.dev>
+Subject: Katago not building with tensorrt backend
+Date: Sun, 17 Nov 2024 22:37:38 +0000
+Message-ID: <356824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356823/commits/acae8e9cc9bd65e99a4796c8ec4d4061235fe98d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356824
+X-GitHub-Login: jl1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/readchar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/development/python-modules/readchar/default.nix b/pkgs/development/python-modules/readchar/default.nix
-index 29c4f5d0bd2d..ada2890edd82 100644
---- a/pkgs/development/python-modules/readchar/default.nix
-+++ b/pkgs/development/python-modules/readchar/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "readchar";
--  version = "4.2.0";
-+  version = "4.2.1";
-   pyproject = true;
- 
-   # Don't use wheels on PyPI
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "magmax";
-     repo = "python-${pname}";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xha3bGuDYt4gLcK3x62ym+zCAQVyZjlV1HyKh8kHe64=";
-+    hash = "sha256-r+dKGv0a7AU+Ef94AGCCJLQolLqTTxaNmqRQYkxk15s=";
-   };
- 
-   postPatch = ''
+Trying to use KataGo with tensorrt backend (following these instructions https://nixos.wiki/wiki/Katago) fails with nixos unstable.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Do the override as specified in the wiki. In my case:
+
+```
+katago = super.katago.override {
+              backend = "tensorrt";
+              enableTrtPlanCache = true;
+              enableAVX2 = true;
+            };
+```
+
+2. Do a nixos-rebuild switch to apply your config changes
+
+## Expected behavior
+
+It should successfully install KataGo with TensorRT backend.
+
+## Additional context
+
+The error it throws is:
+
+```
+CMake Error at CMakeLists.txt:320 (target_link_libraries):
+  Target "katago" links to:
+
+    CUDA::cudart_static
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+```
+
+It also seems to be failing with cuda backend (error is also related with cuda_cudart)
+
+## Metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.11.8, NixOS, 25.05 (Warbler), 25.05.20241115.5e4fbfb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/store/hfz1qqd0z8amlgn8qwich1dvkmldik36-source`
+
+## Notify maintainers
+
+@OmnipotentEntity 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356824

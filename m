@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ox: add test, update script and nixfmt-rfc-style
-Date: Sun, 17 Nov 2024 07:44:54 +0000
-Message-ID: <354285.merged.1731829494@nixpkgs.nixlore.dev>
-In-Reply-To: <354285@nixpkgs.nixlore.dev>
-References: <354285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymunk: 6.5.2-> 6.9.0, convert to pyproject, fix cross
+Date: Sun, 17 Nov 2024 12:58:38 +0000
+Message-ID: <354101.c2481257291@nixpkgs.nixlore.dev>
+In-Reply-To: <354101@nixpkgs.nixlore.dev>
+References: <354101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354285
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354101#issuecomment-2481257291
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 324b80610227b2f4f948f02e2d8d0d4f5bf1413d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4847

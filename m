@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ibus:_1.5.30_=E2=86=92_1.5.31?=
-Date: Sun, 17 Nov 2024 17:11:19 +0000
-Message-ID: <354803.merged.1731863479@nixpkgs.nixlore.dev>
-In-Reply-To: <354803@nixpkgs.nixlore.dev>
-References: <354803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-pinyin-moegirl: 20241009 -> 20241109
+Date: Sun, 17 Nov 2024 17:52:11 +0000
+Message-ID: <354759.merged.1731865931@nixpkgs.nixlore.dev>
+In-Reply-To: <354759@nixpkgs.nixlore.dev>
+References: <354759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354803
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354759
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 799661e93525c7fa2c9acf645cafe82bab3ee261.
+Merged into master as ebada934ba4fd393f8dd89e8fc3a32a95e83c098.

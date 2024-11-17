@@ -1,27 +1,15 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cfv: init at 3.1.0
-Date: Sun, 17 Nov 2024 22:14:13 +0000
-Message-ID: <356778.rc1845672715@nixpkgs.nixlore.dev>
-In-Reply-To: <356778.r2441245077@nixpkgs.nixlore.dev>
-References: <356778@nixpkgs.nixlore.dev> <356778.r2441245077@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Sun, 17 Nov 2024 22:14:23 +0000
+Message-ID: <356803.c2481627489@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356778#discussion_r1845672715
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2481627489
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cfv/default.nix b/pkgs/development/python-modules/cfv/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "cfv-project";
-> +    repo = "cfv";
-> +    rev = "v${version}";
-> +    sha256 = "1wxf30gsijsdvhv5scgkq0bqi8qi4dgs9dwppdrca5wxgy7a8sn5";
-> +  };
-> +
-> +  meta = with lib; {
-
-`with lib` is deprecated #208242
+ok, so its definitely the same `nixpkgs` revision we both tried. My guess is, it has something to do with nix/darwin internals on the system. I'll update my mac tonight and see whether it has something to do with the mac version. If it then fails for me, we know a bit more.

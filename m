@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.daqp: 0.5.1 -> 0.6.0
-Date: Sun, 17 Nov 2024 20:31:28 +0000
-Message-ID: <356631.merged.1731875488@nixpkgs.nixlore.dev>
-In-Reply-To: <356631@nixpkgs.nixlore.dev>
-References: <356631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Sun, 17 Nov 2024 20:32:44 +0000
+Message-ID: <356661.merged.1731875564@nixpkgs.nixlore.dev>
+In-Reply-To: <356661@nixpkgs.nixlore.dev>
+References: <356661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356631
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99a77cafdb6addc605315027a0b23df7f32e12c5.
+Merged into master as 38061131ba9df2d23a42c99b9d937b429daac901.

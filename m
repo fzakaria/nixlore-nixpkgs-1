@@ -1,15 +1,31 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_jellyfin{,-web}_10.10.1_=E2=86=92_10.10.2?=
-Date: Sun, 17 Nov 2024 17:16:44 +0000
-Message-ID: <356716.c2481389505@nixpkgs.nixlore.dev>
-In-Reply-To: <356716@nixpkgs.nixlore.dev>
-References: <356716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: drop use of `sed -i`
+Date: Sun, 17 Nov 2024 17:20:39 +0000
+Message-ID: <356585.rc1845543285@nixpkgs.nixlore.dev>
+In-Reply-To: <356585.rc1845535783@nixpkgs.nixlore.dev>
+References: <356585@nixpkgs.nixlore.dev> <356585.rc1845535783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356716#issuecomment-2481389505
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356585#discussion_r1845543285
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @ryantm, I've seen a few update requests recently for packages like and Sonarr recently — in the past, we'd normally receive update PRs automatically from the @r-ryantm bot: are we doing something wrong such that this has stopped?
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -126,7 +126,13 @@ patchShebangs() {
+> [...]
+> -                sed -i -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
+> +                # Don't use sed -i to avoid creating temp files directly under
+> +                # /nix/store, which results in sandbox failures on Darwin
+> +                # (see: https://github.com/NixOS/nixpkgs/issues/343576).
+> +                tmpPath=$(mktemp)
+> +                sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpPath"
+> +                chmod --reference="$f" "$tmpPath"
+> +                mv "$tmpPath" "$f"
+
+> If I understand gnu-sed's man page correctly
+
+Hm. Reading it again, I don't think I understood correctly. It seems to create the temporary file in the same place, but creates a backup copy of it before replacing the original file.
+
+So probably not helpful.

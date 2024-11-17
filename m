@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] opensc: 0.25.1 -> 0.26.0
-Date: Sun, 17 Nov 2024 06:32:20 +0000
-Message-ID: <345666.c2480947361@nixpkgs.nixlore.dev>
-In-Reply-To: <345666@nixpkgs.nixlore.dev>
-References: <345666@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 06:38:55 +0000
+Message-ID: <345666.rc1845305969@nixpkgs.nixlore.dev>
+In-Reply-To: <345666.patch.2c2e671e7b1a@nixpkgs.nixlore.dev>
+References: <345666@nixpkgs.nixlore.dev> <345666.patch.2c2e671e7b1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345666#issuecomment-2480947361
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345666#discussion_r1845305969
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +        "${lib.getLib pcsclite}/lib/libpcsclite${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    }"
+> +    (lib.optionalString (
+> +      stdenv.hostPlatform != stdenv.buildPlatform
+> +    ) "XSLTPROC=${buildPackages.libxslt}/bin/xsltproc")
+> +  ];
+> +
+> +  PCSC_CFLAGS = lib.optionalString withApplePCSC "-I${darwin.apple_sdk.frameworks.PCSC}/Library/Frameworks/PCSC.framework/Headers";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-345666-to-release-24.11 origin/release-24.11
-cd .worktree/backport-345666-to-release-24.11
-git switch --create backport-345666-to-release-24.11
-git cherry-pick -x e6e7bee101691e6bd930e821a5284ca9de3e8f3b 2c2e671e7b1a80a38b69477ea0d984250fe0a215
-```
+I think we still need to add `"${pcsclite}/include"` here

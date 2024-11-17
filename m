@@ -1,51 +1,34 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamcontroller: fix 1.5.0-beta.7 hash
-Date: Sun, 17 Nov 2024 01:08:37 +0000
-Message-ID: <356610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamcontroller: fix 1.5.0-beta.7 hash
+Date: Sun, 17 Nov 2024 01:08:38 +0000
+Message-ID: <356610.patch.e003a0502da9@nixpkgs.nixlore.dev>
+In-Reply-To: <356610@nixpkgs.nixlore.dev>
+References: <356610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356610/commits/e003a0502da93a2dcd12857551efdfcb350540d6
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/StreamController/StreamController/releases/tag/1.5.0-beta.7
-
-Context: https://github.com/StreamController/StreamController/issues/279
-
-Basically the `1.5.0-beta.7` tag was force pushed to GitHub and now it points to a different commit. The GitHub release announcements previously made for `1.5.0-beta.7` was a "prerelease", and we packaged it prematurely.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously we packaged 1.5.0-beta.7 prematurely when it's still in
+"prerelease" state. Upstream later updated the git tag to point to
+a different commit.
 ---
+ pkgs/by-name/st/streamcontroller/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356610
-base-commit: cd43d6867192ddfb98ba106065a89790e2722b3f
+diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
+index 71e2a2ee65d1..619e270e7d49 100644
+--- a/pkgs/by-name/st/streamcontroller/package.nix
++++ b/pkgs/by-name/st/streamcontroller/package.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     repo = "StreamController";
+     owner = "StreamController";
+     rev = version;
+-    hash = "sha256-UBcsA9pAo7fONhk4vYXQU4EgSVKm1D7/7nvL9BaNIgo=";
++    hash = "sha256-w2ElVus0dgA375lv58q3H8ZmQ+8iBxC4vxtJSlKssoM=";
+   };
+ 
+   # The installation method documented upstream

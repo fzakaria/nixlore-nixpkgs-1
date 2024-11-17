@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
-Date: Sun, 17 Nov 2024 16:37:43 +0000
-Message-ID: <355723.r2441087016@nixpkgs.nixlore.dev>
-In-Reply-To: <355723@nixpkgs.nixlore.dev>
-References: <355723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: document commonly used fetchgit flags
+Date: Sun, 17 Nov 2024 16:39:21 +0000
+Message-ID: <355685.merged.1731861561@nixpkgs.nixlore.dev>
+In-Reply-To: <355685@nixpkgs.nixlore.dev>
+References: <355685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#pullrequestreview-2441087016
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355685
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as c5d3db74215050c4231b35bece2c3f28a213e602.

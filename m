@@ -1,15 +1,15 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "Continous" <Continous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: immich
-Date: Tue, 24 Sep 2024 12:51:32 +0000
-Message-ID: <267869.closed.1727182292@nixpkgs.nixlore.dev>
-In-Reply-To: <267869@nixpkgs.nixlore.dev>
-References: <267869@nixpkgs.nixlore.dev>
+Subject: Re: OpenRGB crashes
+Date: Sun, 17 Nov 2024 02:44:19 +0000
+Message-ID: <267915.c2480899377@nixpkgs.nixlore.dev>
+In-Reply-To: <267915@nixpkgs.nixlore.dev>
+References: <267915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267869
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267915#issuecomment-2480899377
+X-GitHub-Login: Continous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I was able to resolve crashing by not detecting my GPU. Is it possible that this is an upstream issue? Or maybe a NixOS-unique permissions issue?

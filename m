@@ -1,47 +1,203 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.gradio: fix build
-Date: Sun, 17 Nov 2024 07:02:17 +0000
-Message-ID: <356645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.gradio: nixfmt
+Date: Sun, 17 Nov 2024 07:02:18 +0000
+Message-ID: <356645.patch.7e606adbde76@nixpkgs.nixlore.dev>
+In-Reply-To: <356645@nixpkgs.nixlore.dev>
+References: <356645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356645/commits/7e606adbde76d19c5438e7568addb12ccce4f3b8
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gradio/client.nix          |   5 +-
+ .../python-modules/gradio/default.nix         | 150 +++++++++---------
+ 2 files changed, 80 insertions(+), 75 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356645
-base-commit: 0a14706530dcb90acecb81ce0da219d88baaae75
+diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+index aa869e445c54..5809fc684420 100644
+--- a/pkgs/development/python-modules/gradio/client.nix
++++ b/pkgs/development/python-modules/gradio/client.nix
+@@ -105,7 +105,10 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version-regex" "gradio_client@(.*)" ];
++    extraArgs = [
++      "--version-regex"
++      "gradio_client@(.*)"
++    ];
+   };
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/gradio/default.nix b/pkgs/development/python-modules/gradio/default.nix
+index 1b9e20496f6d..01b02bdc32f7 100644
+--- a/pkgs/development/python-modules/gradio/default.nix
++++ b/pkgs/development/python-modules/gradio/default.nix
+@@ -169,87 +169,89 @@ buildPythonPackage rec {
+       ulimit -n 4096
+     '';
+ 
+-  disabledTests = [
+-    # Actually broken
+-    "test_mount_gradio_app"
+-    "test_processing_utils_backwards_compatibility" # type error
++  disabledTests =
++    [
++      # Actually broken
++      "test_mount_gradio_app"
++      "test_processing_utils_backwards_compatibility" # type error
+ 
+-    # requires network, it caught our xfail exception
+-    "test_error_analytics_successful"
++      # requires network, it caught our xfail exception
++      "test_error_analytics_successful"
+ 
+-    # Flaky, tries to pin dependency behaviour. Sensitive to dep versions
+-    # These error only affect downstream use of the check dependencies.
+-    "test_no_color"
+-    "test_in_interface_as_output"
+-    "test_should_warn_url_not_having_version"
++      # Flaky, tries to pin dependency behaviour. Sensitive to dep versions
++      # These error only affect downstream use of the check dependencies.
++      "test_no_color"
++      "test_in_interface_as_output"
++      "test_should_warn_url_not_having_version"
+ 
+-    # Flaky, unknown reason
+-    "test_in_interface"
++      # Flaky, unknown reason
++      "test_in_interface"
+ 
+-    # shap is too often broken in nixpkgs
+-    "test_shapley_text"
++      # shap is too often broken in nixpkgs
++      "test_shapley_text"
+ 
+-    # fails without network
+-    "test_download_if_url_correct_parse"
++      # fails without network
++      "test_download_if_url_correct_parse"
+ 
+-    # flaky: OSError: Cannot find empty port in range: 7860-7959
+-    "test_docs_url"
+-    "test_orjson_serialization"
+-    "test_dataset_is_updated"
+-    "test_multimodal_api"
++      # flaky: OSError: Cannot find empty port in range: 7860-7959
++      "test_docs_url"
++      "test_orjson_serialization"
++      "test_dataset_is_updated"
++      "test_multimodal_api"
+ 
+-    # tests if pip and other tools are installed
+-    "test_get_executable_path"
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # flaky on darwin (depend on port availability)
+-    "test_all_status_messages"
+-    "test_async_generators"
+-    "test_async_generators_interface"
+-    "test_async_iterator_update_with_new_component"
+-    "test_concurrency_limits"
+-    "test_default_concurrency_limits"
+-    "test_default_flagging_callback"
+-    "test_end_to_end"
+-    "test_end_to_end_cache_examples"
+-    "test_event_data"
+-    "test_every_does_not_block_queue"
+-    "test_example_caching_relaunch"
+-    "test_example_caching_relaunch"
+-    "test_exit_called_at_launch"
+-    "test_file_component_uploads"
+-    "test_files_saved_as_file_paths"
+-    "test_flagging_does_not_create_unnecessary_directories"
+-    "test_flagging_no_permission_error_with_flagging_disabled"
+-    "test_info_and_warning_alerts"
+-    "test_info_isolation"
+-    "test_launch_analytics_does_not_error_with_invalid_blocks"
+-    "test_no_empty_audio_files"
+-    "test_no_empty_image_files"
+-    "test_no_empty_video_files"
+-    "test_non_streaming_api"
+-    "test_non_streaming_api_async"
+-    "test_pil_images_hashed"
+-    "test_progress_bar"
+-    "test_progress_bar_track_tqdm"
+-    "test_queue_when_using_auth"
+-    "test_restart_after_close"
+-    "test_set_share_in_colab"
+-    "test_show_error"
+-    "test_simple_csv_flagging_callback"
+-    "test_single_request"
+-    "test_socket_reuse"
+-    "test_start_server"
+-    "test_state_holder_is_used_in_postprocess"
+-    "test_state_stored_up_to_capacity"
+-    "test_static_files_single_app"
+-    "test_streaming_api"
+-    "test_streaming_api_async"
+-    "test_streaming_api_with_additional_inputs"
+-    "test_sync_generators"
+-    "test_time_to_live_and_delete_callback_for_state"
+-    "test_updates_stored_up_to_capacity"
+-    "test_varying_output_forms_with_generators"
+-  ];
++      # tests if pip and other tools are installed
++      "test_get_executable_path"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # flaky on darwin (depend on port availability)
++      "test_all_status_messages"
++      "test_async_generators"
++      "test_async_generators_interface"
++      "test_async_iterator_update_with_new_component"
++      "test_concurrency_limits"
++      "test_default_concurrency_limits"
++      "test_default_flagging_callback"
++      "test_end_to_end"
++      "test_end_to_end_cache_examples"
++      "test_event_data"
++      "test_every_does_not_block_queue"
++      "test_example_caching_relaunch"
++      "test_example_caching_relaunch"
++      "test_exit_called_at_launch"
++      "test_file_component_uploads"
++      "test_files_saved_as_file_paths"
++      "test_flagging_does_not_create_unnecessary_directories"
++      "test_flagging_no_permission_error_with_flagging_disabled"
++      "test_info_and_warning_alerts"
++      "test_info_isolation"
++      "test_launch_analytics_does_not_error_with_invalid_blocks"
++      "test_no_empty_audio_files"
++      "test_no_empty_image_files"
++      "test_no_empty_video_files"
++      "test_non_streaming_api"
++      "test_non_streaming_api_async"
++      "test_pil_images_hashed"
++      "test_progress_bar"
++      "test_progress_bar_track_tqdm"
++      "test_queue_when_using_auth"
++      "test_restart_after_close"
++      "test_set_share_in_colab"
++      "test_show_error"
++      "test_simple_csv_flagging_callback"
++      "test_single_request"
++      "test_socket_reuse"
++      "test_start_server"
++      "test_state_holder_is_used_in_postprocess"
++      "test_state_stored_up_to_capacity"
++      "test_static_files_single_app"
++      "test_streaming_api"
++      "test_streaming_api_async"
++      "test_streaming_api_with_additional_inputs"
++      "test_sync_generators"
++      "test_time_to_live_and_delete_callback_for_state"
++      "test_updates_stored_up_to_capacity"
++      "test_varying_output_forms_with_generators"
++    ];
+   disabledTestPaths = [
+     # 100% touches network
+     "test/test_networking.py"

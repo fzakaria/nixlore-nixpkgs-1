@@ -1,59 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ForgottenBeast" <ForgottenBeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pylsp-rope: 0.1.16 -> 0.1.17
-Date: Sun, 17 Nov 2024 23:01:28 +0000
-Message-ID: <356790.c2481661748@nixpkgs.nixlore.dev>
-In-Reply-To: <356790@nixpkgs.nixlore.dev>
-References: <356790@nixpkgs.nixlore.dev>
+Subject: Re: Onionshare 2.6.2 won't connect to tor
+Date: Sun, 17 Nov 2024 23:03:40 +0000
+Message-ID: <356591.c2481662497@nixpkgs.nixlore.dev>
+In-Reply-To: <356591@nixpkgs.nixlore.dev>
+References: <356591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356790#issuecomment-2481661748
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356591#issuecomment-2481662497
+X-GitHub-Login: ForgottenBeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356790`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python312Packages.pylsp-rope
-- python312Packages.pylsp-rope.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python312Packages.pylsp-rope
-- python312Packages.pylsp-rope.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python312Packages.pylsp-rope
-- python312Packages.pylsp-rope.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python312Packages.pylsp-rope
-- python312Packages.pylsp-rope.dist
+after testing previous versions:
+2.5 crashes after connecting to tor
+2.4 works

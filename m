@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.stim: fix build
-Date: Sun, 17 Nov 2024 16:14:24 +0000
-Message-ID: <355887.merged.1731860064@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 16:14:54 +0000
+Message-ID: <355887.c2481339122@nixpkgs.nixlore.dev>
 In-Reply-To: <355887@nixpkgs.nixlore.dev>
 References: <355887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355887
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355887#issuecomment-2481339122
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af00542e207d36dd81f088b33d14ca1613a725ad.
+Successfully created backport PR for `release-24.11`:
+- #356744

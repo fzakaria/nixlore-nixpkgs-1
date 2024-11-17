@@ -1,12 +1,12 @@
 From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Lack of reliable feedback channel for PRs
-Date: Sun, 17 Nov 2024 15:00:57 +0000
-Message-ID: <356607.c2481307190@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 15:01:32 +0000
+Message-ID: <356607.c2481307461@nixpkgs.nixlore.dev>
 In-Reply-To: <356607@nixpkgs.nixlore.dev>
 References: <356607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-2481307190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-2481307461
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

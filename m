@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kallisto: Add updateScript
-Date: Fri, 15 Nov 2024 08:36:29 +0000
-Message-ID: <333998.merged.1731659789@nixpkgs.nixlore.dev>
-In-Reply-To: <333998@nixpkgs.nixlore.dev>
-References: <333998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-lc: init at 1.37.0
+Date: Sun, 17 Nov 2024 03:28:19 +0000
+Message-ID: <333578.c2480909350@nixpkgs.nixlore.dev>
+In-Reply-To: <333578@nixpkgs.nixlore.dev>
+References: <333578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333998
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333578#issuecomment-2480909350
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26cf0447c0b468bcbaff031f090bebdfad0ee364.
+Sorry I messed up, new PR is here #356628

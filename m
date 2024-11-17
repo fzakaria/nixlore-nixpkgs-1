@@ -1,37 +1,69 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] e2fsprogs: remove compat patch
-Date: Sun, 17 Nov 2024 15:25:33 +0000
-Message-ID: <356735.patch.894fb0748dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/lib/test-driver: remove legacy args handling
+Date: Sun, 17 Nov 2024 15:25:34 +0000
+Message-ID: <356735.patch.71306e6b3665@nixpkgs.nixlore.dev>
 In-Reply-To: <356735@nixpkgs.nixlore.dev>
 References: <356735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356735/commits/894fb0748dc16bac3d6fee704715e726759481eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356735/commits/71306e6b36657f3987214611ec863a891334bf5a
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-23.05 is not supported anymore.
----
- pkgs/by-name/e2/e2fsprogs/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+Scheduled for removal in 24.11, so let's follow through.
 
-diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
-index 4d0849b896d0..43549c233b82 100644
---- a/pkgs/by-name/e2/e2fsprogs/package.nix
-+++ b/pkgs/by-name/e2/e2fsprogs/package.nix
-@@ -23,13 +23,6 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withFuse [ fuse3 ];
+Added in #291544.
+---
+ nixos/lib/test-driver/test_driver/driver.py | 37 ---------------------
+ 1 file changed, 37 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
+index 0f01bd6d0ab4..50d299788eda 100644
+--- a/nixos/lib/test-driver/test_driver/driver.py
++++ b/nixos/lib/test-driver/test_driver/driver.py
+@@ -210,43 +210,6 @@ class Driver:
+         name: Optional[str] = None,
+         keep_vm_state: bool = False,
+     ) -> Machine:
+-        # Legacy args handling
+-        # FIXME: remove after 24.05
+-        if isinstance(start_command, dict):
+-            if name is not None or keep_vm_state:
+-                raise TypeError(
+-                    "Dictionary passed to create_machine must be the only argument"
+-                )
+-
+-            args = start_command
+-            start_command = args.pop("startCommand", SENTINEL)
+-
+-            if start_command is SENTINEL:
+-                raise TypeError(
+-                    "Dictionary passed to create_machine must contain startCommand"
+-                )
+-
+-            if not isinstance(start_command, str):
+-                raise TypeError(
+-                    f"startCommand must be a string, got: {repr(start_command)}"
+-                )
+-
+-            name = args.pop("name", None)
+-            keep_vm_state = args.pop("keep_vm_state", False)
+-
+-            if args:
+-                raise TypeError(
+-                    f"Unsupported arguments passed to create_machine: {args}"
+-                )
+-
+-            self.logger.warning(
+-                Fore.YELLOW
+-                + Style.BRIGHT
+-                + "WARNING: Using create_machine with a single dictionary argument is deprecated and will be removed in NixOS 24.11"
+-                + Style.RESET_ALL
+-            )
+-        # End legacy args handling
+-
+         tmp_dir = get_tmp_dir()
  
-   patches = [
--    # Avoid trouble with older systems like NixOS 23.05.
--    # TODO: most likely drop this at some point, e.g. when 23.05 loses support.
--    (fetchurl {
--      name = "mke2fs-avoid-incompatible-features.patch";
--      url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/plain/debian/patches/disable-metadata_csum_seed-and-orphan_file-by-default?h=debian/master&id=3fb3d18baba90e5d48d94f4c0b79b2d271b0c913";
--      hash = "sha256-YD11K4s2bqv0rvzrxtaiodzLp3ztULlOlPUf1XcpxRY=";
--    })
-     (fetchurl {
-       name = "SIZEOF_SIZE_T.patch";
-       url = "https://lore.kernel.org/linux-ext4/20240527074121.2767083-1-hi@alyssa.is/raw";
+         cmd = NixStartScript(start_command)

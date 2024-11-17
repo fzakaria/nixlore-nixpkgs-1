@@ -1,24 +1,31 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Sun, 17 Nov 2024 04:54:34 +0000
-Message-ID: <354032.c2480925927@nixpkgs.nixlore.dev>
-In-Reply-To: <354032@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nebula: add CAP_NET_BIND_SERVICE when lighthouse node serves DNS
+Date: Sun, 17 Nov 2024 06:50:02 +0000
+Message-ID: <353665.rc1845309329@nixpkgs.nixlore.dev>
+In-Reply-To: <353665.patch.40567b6b8ddc@nixpkgs.nixlore.dev>
+References: <353665@nixpkgs.nixlore.dev> <353665.patch.40567b6b8ddc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#issuecomment-2480925927
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353665#discussion_r1845309329
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fellow user of Kanidm/Netbird here. Can confirm that the server is non functional at the moment, again due to clashing ports. ~~For now I'm going to have to override the signal/mgmt metrics port manually (by editing the systemd service), since there's currently no extraArgs setting or the like for the netbird components~~.
-Edit: Turns out there's an `extraOptions` for the management server, but not the signal server. I fixed the port clash by adding
-```nix
-services.netbird.server.management.extraOptions = [ "--metrics-port=9091" ];
+> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+> @@ -210,6 +210,11 @@ in
+>              ''
+>              settings
+>            );
+> +        capabilities = concatStringsSep " " ([
+> +          "CAP_NET_ADMIN"
+> +        ] ++ (optionals (settings.lighthouse.serve_dns or false) [
+
+This condition should probably be:
 ```
-to my configuration.
-
-...Is it worth creating a separate PR to fix ~~that~~ the port clash in the meantime?
-
-Also please let me know if I can help with testing in any way.
+let
+  nebulaPort = settings.listen.port;
+  dnsPort = if (settings.lighthouse.serve_dns or false) then settings.lighthouse.dns.port or -1 else -1;
+in nebulaPort > 0 && nebulaPort < 1024 || dnsPort > 0 && dnsPort < 1024;
+```
+Do you mind adding `services.nebula.networks.<name>.dns.{enable,port,host}` as well? The port should likely default to 5353 so we don't need the extra capability.

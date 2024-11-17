@@ -1,31 +1,40 @@
 From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] atlauncher: mark as broken on darwin
-Date: Sun, 17 Nov 2024 16:19:35 +0000
-Message-ID: <356747.patch.21b61fd667c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] atlauncher: 3.4.37.4 -> 3.4.38.0
+Date: Sun, 17 Nov 2024 16:19:36 +0000
+Message-ID: <356747.patch.6c17ac3b2814@nixpkgs.nixlore.dev>
 In-Reply-To: <356747@nixpkgs.nixlore.dev>
 References: <356747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356747/commits/21b61fd667c670341b4a00e3d434607c870e2780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356747/commits/6c17ac3b2814a666a1db92fbb7d69b35de407907
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff988de25ee3c96db03392c056cd4bea745058fc)
+Changelog: https://github.com/ATLauncher/ATLauncher/blob/v3.4.38.0/CHANGELOG.md
+(cherry picked from commit 6ea17aeff0c19b7d14e6be815f5a924e25c399fd)
 ---
- pkgs/by-name/at/atlauncher/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/at/atlauncher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-index 46bb07d4131d..a1ba1b709f56 100644
+index a1ba1b709f56..60da698cd721 100644
 --- a/pkgs/by-name/at/atlauncher/package.nix
 +++ b/pkgs/by-name/at/atlauncher/package.nix
-@@ -96,6 +96,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     '';
+@@ -21,13 +21,13 @@
  
-   meta = {
-+    broken = stdenvNoCC.hostPlatform.isDarwin; # https://github.com/NixOS/nixpkgs/issues/356259
-     changelog = "https://github.com/ATLauncher/ATLauncher/blob/v${finalAttrs.version}/CHANGELOG.md";
-     description = "Simple and easy to use Minecraft launcher which contains many different modpacks for you to choose from and play";
-     downloadPage = "https://atlauncher.com/downloads";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "atlauncher";
+-  version = "3.4.37.4";
++  version = "3.4.38.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ATLauncher";
+     repo = "ATLauncher";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-3Rs6XtqhD9PKz8ekF0STaANvPQ73KSUS8GIPvn9DmbQ=";
++    hash = "sha256-0cn4qTdNH8VHRuypdRInrmU7gh792NSYL7P2rkz/4xc=";
+   };
+ 
+   postPatch = ''

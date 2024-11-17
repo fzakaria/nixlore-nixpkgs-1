@@ -1,39 +1,27 @@
-From: "Andrew Kvalheim" <andrew@kvalhe.im>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchsvn: add system certificate authorities bundle
-Date: Sun, 17 Nov 2024 22:57:39 +0000
-Message-ID: <356829.patch.934079c635cd@nixpkgs.nixlore.dev>
-In-Reply-To: <356829@nixpkgs.nixlore.dev>
-References: <356829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.importmagic: fix build
+Date: Sun, 17 Nov 2024 22:57:48 +0000
+Message-ID: <356666.rc1845688253@nixpkgs.nixlore.dev>
+In-Reply-To: <356666.rc1845639457@nixpkgs.nixlore.dev>
+References: <356666@nixpkgs.nixlore.dev> <356666.rc1845639457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356829/commits/934079c635cd130b556dc2af7e8176f29681f6db
-X-GitHub-Login: AndrewKvalheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356666#discussion_r1845688253
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #356541
----
- pkgs/build-support/fetchsvn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/importmagic/default.nix b/pkgs/development/python-modules/importmagic/default.nix
+> @@ -13,19 +13,24 @@ buildPythonPackage rec {
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "3f7757a5b74c9a291e20e12023bb3bf71bc2fa3adfb15a08570648ab83eaf8d8";
+> +    hash = "sha256-P3dXpbdMmikeIOEgI7s79xvC+jrfsVoIVwZIq4Pq+Ng=";
+>    };
+>  
+> +  patches = [
+> +    # https://github.com/alecthomas/importmagic/issues/67
 
-diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
-index 203a145b6434..c180ec899696 100644
---- a/pkgs/build-support/fetchsvn/default.nix
-+++ b/pkgs/build-support/fetchsvn/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenvNoCC, buildPackages
--, subversion, glibcLocales, sshSupport ? true, openssh ? null
-+, cacert, subversion, glibcLocales, sshSupport ? true, openssh ? null
- }:
- 
- { url, rev ? "HEAD", sha256 ? "", hash ? ""
-@@ -38,7 +38,7 @@ else
- stdenvNoCC.mkDerivation {
-   name = name_;
-   builder = ./builder.sh;
--  nativeBuildInputs = [ subversion glibcLocales ]
-+  nativeBuildInputs = [ cacert subversion glibcLocales ]
-     ++ lib.optional sshSupport openssh;
- 
-   SVN_SSH = if sshSupport then "${buildPackages.openssh}/bin/ssh" else null;
+@onny It is clear and actually it was from this issue.

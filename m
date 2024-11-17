@@ -1,15 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mopidy-with-extensions has a package collision
-Date: Fri, 15 Nov 2024 23:59:31 +0000
-Message-ID: <297539.closed.1731715171@nixpkgs.nixlore.dev>
-In-Reply-To: <297539@nixpkgs.nixlore.dev>
-References: <297539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
+Date: Sun, 17 Nov 2024 17:47:39 +0000
+Message-ID: <297096.rc1845548147@nixpkgs.nixlore.dev>
+In-Reply-To: <297096.patch.19ddaceb6068@nixpkgs.nixlore.dev>
+References: <297096@nixpkgs.nixlore.dev> <297096.patch.19ddaceb6068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297539
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#discussion_r1845548147
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gd/gdlauncher-carbon/package.nix b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
+> @@ -0,0 +1,119 @@
+> +{ lib
+> +, stdenv
+
+Please format with the new formatter.

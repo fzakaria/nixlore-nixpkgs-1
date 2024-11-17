@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hostapd: allow octothorpe characters in SAE password
-Date: Sun, 17 Nov 2024 22:57:27 +0000
-Message-ID: <356079.r2441259977@nixpkgs.nixlore.dev>
-In-Reply-To: <356079@nixpkgs.nixlore.dev>
-References: <356079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pay-respects: actually import the module
+Date: Sun, 17 Nov 2024 23:08:03 +0000
+Message-ID: <356231.c2481664031@nixpkgs.nixlore.dev>
+In-Reply-To: <356231@nixpkgs.nixlore.dev>
+References: <356231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356079#pullrequestreview-2441259977
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356231#issuecomment-2481664031
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Well, TIL you cannot re-eval through email comments.
 
-I'm not very familiar with this module, but the change makes sense: the regex was definitely incorrect.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+@ofborg eval

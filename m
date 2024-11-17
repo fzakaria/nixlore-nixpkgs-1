@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awk-language-server: init at 0.10.6
-Date: Mon, 11 Nov 2024 02:46:03 +0000
-Message-ID: <269164.r2426019054@nixpkgs.nixlore.dev>
-In-Reply-To: <269164@nixpkgs.nixlore.dev>
-References: <269164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] pkgs/top-level/release-outpaths-parallel.nix 5x faster eval checks
+Date: Sun, 17 Nov 2024 08:19:54 +0000
+Message-ID: <269403.c2481023875@nixpkgs.nixlore.dev>
+In-Reply-To: <269403@nixpkgs.nixlore.dev>
+References: <269403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269164#pullrequestreview-2426019054
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269403#issuecomment-2481023875
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+https://discourse.nixos.org/t/infrastructure-announcement-the-future-of-ofborg-your-help-needed/56025/37

@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyslurm: 23.11.0 -> 24.5.0
-Date: Sun, 17 Nov 2024 04:21:11 +0000
-Message-ID: <356630.patch.6ff532d19d61@nixpkgs.nixlore.dev>
-In-Reply-To: <356630@nixpkgs.nixlore.dev>
-References: <356630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
+Date: Sun, 17 Nov 2024 04:26:46 +0000
+Message-ID: <356622.c2480920845@nixpkgs.nixlore.dev>
+In-Reply-To: <356622@nixpkgs.nixlore.dev>
+References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356630/commits/6ff532d19d61e8e2d168e5d495180c471214cc6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2480920845
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyslurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I just switched to version 4, but I wonder if would be better to validate the local version available and decide which to use - what is your take?.
 
-diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
-index 8a8b69f52fb2..0bc7753ce6a0 100644
---- a/pkgs/development/python-modules/pyslurm/default.nix
-+++ b/pkgs/development/python-modules/pyslurm/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyslurm";
--  version = "23.11.0";
-+  version = "24.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     repo = "pyslurm";
-     owner = "PySlurm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Qi0XftneKj7hdDiLY2hoRONRrPv49mfQlvlNkudH54Y=";
-+    hash = "sha256-EJTzaoHBidnaHxFLw8FrjJITUxioRGEhl1yvm/QDpXc=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+made the wrong choice I think, pyfa is gtk3 -- switched to it.

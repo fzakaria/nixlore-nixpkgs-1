@@ -1,47 +1,90 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phylophlan: init at 3.1.1
-Date: Sun, 17 Nov 2024 19:28:03 +0000
-Message-ID: <356788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.phylophlan: init at 3.1.1
+Date: Sun, 17 Nov 2024 19:28:04 +0000
+Message-ID: <356788.patch.d7c2ac6b16e0@nixpkgs.nixlore.dev>
+In-Reply-To: <356788@nixpkgs.nixlore.dev>
+References: <356788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356788/commits/d7c2ac6b16e0f215d1ed53bc013ced8b63a79280
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #343368
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ph/phylophlan/package.nix | 65 ++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ph/phylophlan/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356788
-base-commit: 45533e4b16bcdafbd28eec81cc959028e8e9982c
+diff --git a/pkgs/by-name/ph/phylophlan/package.nix b/pkgs/by-name/ph/phylophlan/package.nix
+new file mode 100644
+index 000000000000..3cb804a29227
+--- /dev/null
++++ b/pkgs/by-name/ph/phylophlan/package.nix
+@@ -0,0 +1,65 @@
++{
++  lib,
++  fetchFromGitHub,
++  raxml,
++  mafft,
++  trimal,
++  blast,
++  diamond,
++  python3Packages,
++}:
++let
++  finalAttrs = {
++    pname = "phylophlan";
++    version = "3.1.1";
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "biobakery";
++      repo = "phylophlan";
++      rev = "refs/tags/${finalAttrs.version}";
++      hash = "sha256-KlWKt2tH2lQBh/eQ2Hbcu2gXHEFfmFEc6LrybluxINc=";
++    };
++
++    build-system = with python3Packages; [ setuptools ];
++
++    # It has no tests
++    doCheck = false;
++
++    dependencies = with python3Packages; [
++      biopython
++      dendropy
++      matplotlib
++      numpy
++      pandas
++      seaborn
++      distutils
++      requests
++    ];
++
++    # Minimum needed external tools
++    # See https://github.com/biobakery/phylophlan/wiki#dependencies
++    propagatedBuildInputs = [
++      raxml
++      mafft
++      trimal
++      blast
++      diamond
++    ];
++
++    postInstall = ''
++      # Not revelant in this context
++      rm -f $out/bin/phylophlan_write_default_configs.sh
++    '';
++
++    meta = {
++      homepage = "https://github.com/biobakery/phylophlan";
++      description = "Precise phylogenetic analysis of microbial isolates and genomes from metagenomes";
++      changelog = "https://github.com/biobakery/phylophlan/releases";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ theobori ];
++      mainProgram = "phylophlan";
++    };
++  };
++in
++python3Packages.buildPythonApplication finalAttrs

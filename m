@@ -1,27 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
-Date: Sun, 17 Nov 2024 13:39:55 +0000
-Message-ID: <355723.rc1845467422@nixpkgs.nixlore.dev>
-In-Reply-To: <355723.rc1845447201@nixpkgs.nixlore.dev>
-References: <355723@nixpkgs.nixlore.dev> <355723.rc1845447201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] skypeforlinux: 8.131.0.202 -> 8.132.0.201
+Date: Sun, 17 Nov 2024 13:52:04 +0000
+Message-ID: <355611.merged.1731851524@nixpkgs.nixlore.dev>
+In-Reply-To: <355611@nixpkgs.nixlore.dev>
+References: <355611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#discussion_r1845467422
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355611
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/nix-build-bazel-package-hacks.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/nix-build-bazel-package-hacks.patch
-> @@ -1,46 +1,37 @@
-> [...]
-> - 
-> -       /* At this point: This is a force fetch, a local repository, OR The repository cache is old or
-> -@@ -610,11 +600,12 @@ public final class RepositoryDelegatorFunction implements SkyFunction {
-> -         builder.append(escape(key)).append(" ").append(escape(value)).append("\n");
-> +-              .setExcludeFromVendoring(excludeRepoFromVendoring)
-> ++              .setDigest(digestWriter.writeMarkerFile(Collections.emptyMap()))
-> +               .build();
-> +         }
-
-Extra nested block creates a nested lexical scope but `return` still refers to the enclosing function as there's no block-level returns. Added it to reduce formatting indentation diff against bazel upstream
+Merged into release-24.05 as 35fe4820084cd3f3cc2f3ed174e5ad71f9a6a382.

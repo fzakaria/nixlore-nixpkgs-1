@@ -1,37 +1,24 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "HPRIOR" <HPRIOR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_12.compiler-rt: fix build race aarch64-darwin
-Date: Sun, 17 Nov 2024 21:39:30 +0000
-Message-ID: <356814.patch.47a4caf48395@nixpkgs.nixlore.dev>
-In-Reply-To: <356814@nixpkgs.nixlore.dev>
-References: <356814@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Sun, 17 Nov 2024 21:39:45 +0000
+Message-ID: <356803.c2481606384@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356814/commits/47a4caf4839500e93fed4ada995ee40586038e9e
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2481606384
+X-GitHub-Login: HPRIOR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/llvm/llvm-project/commit/b31080c596246bc26d2493cfd5e07f053cf9541c
----
- pkgs/development/compilers/llvm/common/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index fa1f61bfd5d1..b53f76e96c11 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -1006,6 +1006,13 @@ let
-         ++ [
-           (metadata.getVersionFile "compiler-rt/X86-support-extension.patch") # Add support for i486 i586 i686 by reusing i386 config
-         ]
-+        ++ lib.optional (lib.versions.major metadata.release_version == "12") (fetchpatch {
-+          # fixes the parallel build on aarch64 darwin
-+          name = "fix-symlink-race-aarch64-darwin.patch";
-+          url = "https://github.com/llvm/llvm-project/commit/b31080c596246bc26d2493cfd5e07f053cf9541c.patch";
-+          relative = "compiler-rt";
-+          hash = "sha256-Cv2NC8402yU7QaTR6TzdH+qyWRy+tTote7KKWtKRWFQ=";
-+        })
-         ++ lib.optional (
-           lib.versions.major metadata.release_version == "12"
-           || (
+Output of `nix-shell -p nix-info --run "nix-info -m"` when on a working commit in my system:
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/dxdcvjnvz3b91gvsrhpb7gp156nnj8bf-source`
+```

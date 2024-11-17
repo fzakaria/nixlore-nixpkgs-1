@@ -1,15 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 8.0.5 -> 8.0.6
-Date: Sun, 17 Nov 2024 20:33:12 +0000
-Message-ID: <356616.merged.1731875592@nixpkgs.nixlore.dev>
-In-Reply-To: <356616@nixpkgs.nixlore.dev>
-References: <356616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzel: support building with librsvg backend
+Date: Sun, 17 Nov 2024 20:34:08 +0000
+Message-ID: <356621.rc1845638048@nixpkgs.nixlore.dev>
+In-Reply-To: <356621.patch.b5c19b4cb003@nixpkgs.nixlore.dev>
+References: <356621@nixpkgs.nixlore.dev> <356621.patch.b5c19b4cb003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356616
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356621#discussion_r1845638048
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6342c114348e445b5c6027cfbcf87de145268f99.
+> diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
+> @@ -54,14 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    mesonBuildType = "release";
+>  
+> -  mesonFlags = [
+> -    "-Denable-cairo=${if enableCairo then "enabled" else "disabled"}"
+> -    "-Dpng-backend=${if pngSupport then "libpng" else "none"}"
+> -    "-Dsvg-backend=${if svgSupport then "nanosvg" else "none"}"
+> +  mesonFlags = with lib; [
+
+```suggestion
+  mesonFlags =  [
+```
+
+Nitpick: `with lib;` is generally [not recommended](https://nix.dev/guides/best-practices#with-scopes) when dealing with multiple namespaces like this

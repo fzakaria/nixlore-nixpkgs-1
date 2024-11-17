@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: stdenv.is -> stdenv.hostPlatform.is
-Date: Sun, 17 Nov 2024 10:41:55 +0000
-Message-ID: <356363.merged.1731840115@nixpkgs.nixlore.dev>
-In-Reply-To: <356363@nixpkgs.nixlore.dev>
-References: <356363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipaste: add desktop entries
+Date: Sun, 17 Nov 2024 10:42:04 +0000
+Message-ID: <356553.r2440964711@nixpkgs.nixlore.dev>
+In-Reply-To: <356553@nixpkgs.nixlore.dev>
+References: <356553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356363
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356553#pullrequestreview-2440964711
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e13831335ff7f0e85f16e8354b2da0edd99af4e6.
+Approved.
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>

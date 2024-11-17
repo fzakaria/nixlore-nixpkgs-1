@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
+Subject: [PATCH 0/1] [Backport release-24.11] nixos: remove boot.loader.raspberryPi
 Date: Sun, 17 Nov 2024 11:50:03 +0000
-Message-ID: <356688.c2481212100@nixpkgs.nixlore.dev>
-In-Reply-To: <356688@nixpkgs.nixlore.dev>
-References: <356688@nixpkgs.nixlore.dev>
+Message-ID: <356698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#issuecomment-2481212100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356698
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356698
+Bot-based backport to `release-24.11`, triggered by a label in #356688.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356698
+base-commit: de06be465899ce21e82fb3234add49c42fb85190

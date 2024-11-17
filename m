@@ -1,89 +1,50 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jami: 20240823 -> 20241031.0
-Date: Sun, 17 Nov 2024 13:57:20 +0000
-Message-ID: <356712.patch.13a26c516c2a@nixpkgs.nixlore.dev>
-In-Reply-To: <356712@nixpkgs.nixlore.dev>
-References: <356712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waf: 2.1.3 -> 2.1.4
+Date: Sun, 17 Nov 2024 13:58:42 +0000
+Message-ID: <356713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356712/commits/13a26c516c2aa8535c88919ea80de1f99306c4cb
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356713
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/jami/default.nix   | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index b9f02397e3b5..ba1c6d69c01c 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -24,7 +24,6 @@
-   libnatpmp,
-   libpulseaudio,
-   libupnp,
--  yaml-cpp,
-   msgpack-cxx,
-   openssl,
-   restinio,
-@@ -32,6 +31,7 @@
-   speex,
-   udev,
-   webrtc-audio-processing,
-+  yaml-cpp,
-   zlib,
- 
-   # for dhtnet
-@@ -68,14 +68,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jami";
--  version = "20240823.0";
-+  version = "20241031.0";
- 
-   src = fetchFromGitLab {
-     domain = "git.jami.net";
-     owner = "savoirfairelinux";
-     repo = "jami-client-qt";
-     rev = "stable/${version}";
--    hash = "sha256-7jGH54sFiS6qrdEiKSS64lJyJXL1FOJVbesxo/FFmyA=";
-+    hash = "sha256-LKezdzM+ltUSgW4GmTXICyufx9mI1AVbdEcwSp6tmao=";
-     fetchSubmodules = true;
-   };
- 
-@@ -137,7 +137,7 @@ stdenv.mkDerivation rec {
-       domain = "git.jami.net";
-       owner = "savoirfairelinux";
-       repo = "dhtnet";
--      rev = "cfe512b0632eea046f683b22e42d01eeb943d751";
-+      rev = "8cd00200669fa5b7632faa447ba206c3847e2879";
-       hash = "sha256-SGidaCi5z7hO0ePJIZIkcWAkb+cKsZTdksVS7ldpjME=";
-     };
- 
-@@ -173,6 +173,8 @@ stdenv.mkDerivation rec {
-       "-DBUILD_BENCHMARKS=Off"
-       "-DBUILD_TOOLS=Off"
-       "-DBUILD_TESTING=Off"
-+      "-DBUILD_DEPENDENCIES=Off"
-+      "-DBUILD_EXAMPLE=Off"
-     ];
- 
-     meta = with lib; {
-@@ -218,7 +220,6 @@ stdenv.mkDerivation rec {
-       libnatpmp
-       libpulseaudio
-       libupnp
--      yaml-cpp
-       msgpack-cxx
-       opendht-jami
-       openssl
-@@ -228,6 +229,7 @@ stdenv.mkDerivation rec {
-       speex
-       udev
-       webrtc-audio-processing
-+      yaml-cpp
-       zlib
-     ];
- 
+https://gitlab.com/ita1024/waf/blob/waf-2.1.4/ChangeLog
+
+> * Prevent subprocesses from disrupting the main build process through inherited stdin
+> * Fix a regression that prevents displaying help from custom commands
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356713
+base-commit: 9550374a8a0de7c558a3ccc9f8811a657cc25ba8

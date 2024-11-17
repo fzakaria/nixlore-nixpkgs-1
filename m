@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.5.1 -> 0.5.2
-Date: Sun, 17 Nov 2024 20:42:10 +0000
-Message-ID: <356205.r2441215083@nixpkgs.nixlore.dev>
-In-Reply-To: <356205@nixpkgs.nixlore.dev>
-References: <356205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
+Date: Sun, 17 Nov 2024 20:42:25 +0000
+Message-ID: <356497.rc1845639739@nixpkgs.nixlore.dev>
+In-Reply-To: <356497.rc1845281490@nixpkgs.nixlore.dev>
+References: <356497@nixpkgs.nixlore.dev> <356497.rc1845281490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356205#pullrequestreview-2441215083
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845639739
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  meta = {
+> +    description = "Upscale and enhance images";
+> +    homepage = "https://tesk.page/upscaler";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ grimmauld ];
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I'd be fine with the deps too

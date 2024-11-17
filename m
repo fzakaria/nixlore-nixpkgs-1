@@ -1,51 +1,31 @@
-From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
+From: "PapayaJackal" <145766029+PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/meilisearch: fix disabling analytics
-Date: Sun, 17 Nov 2024 01:40:57 +0000
-Message-ID: <356614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/meilisearch: fix disabling analytics
+Date: Sun, 17 Nov 2024 01:40:58 +0000
+Message-ID: <356614.patch.4a42682ff80e@nixpkgs.nixlore.dev>
+In-Reply-To: <356614@nixpkgs.nixlore.dev>
+References: <356614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356614/commits/4a42682ff80ec666e6b0757d9d792dc51202d0ca
 X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses the upstream breaking change related to the `--no-analytics` argument that affected the Meilisearch NixOS module.
-
-The issue has been verified as resolved by executing `nix-build ./nixos/tests/meilisearch.nix`.
-
-Closes #356522.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/search/meilisearch.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356614
-base-commit: cd43d6867192ddfb98ba106065a89790e2722b3f
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+index 39197c5e69e1..07c6a507074f 100644
+--- a/nixos/modules/services/search/meilisearch.nix
++++ b/nixos/modules/services/search/meilisearch.nix
+@@ -112,7 +112,7 @@ in
+       environment = {
+         MEILI_DB_PATH = "/var/lib/meilisearch";
+         MEILI_HTTP_ADDR = "${cfg.listenAddress}:${toString cfg.listenPort}";
+-        MEILI_NO_ANALYTICS = toString cfg.noAnalytics;
++        MEILI_NO_ANALYTICS = boolToString cfg.noAnalytics;
+         MEILI_ENV = cfg.environment;
+         MEILI_DUMP_DIR = "/var/lib/meilisearch/dumps";
+         MEILI_LOG_LEVEL = cfg.logLevel;

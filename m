@@ -1,45 +1,75 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alexandria: 0.12.0 -> 0.13.1
-Date: Sun, 17 Nov 2024 20:28:19 +0000
-Message-ID: <356800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alexandria: 0.12.0 -> 0.13.1
+Date: Sun, 17 Nov 2024 20:28:20 +0000
+Message-ID: <356800.patch.263fcff3e9f7@nixpkgs.nixlore.dev>
+In-Reply-To: <356800@nixpkgs.nixlore.dev>
+References: <356800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356800/commits/263fcff3e9f7fec036ac9c7d20e8510f1d4cf250
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alexandria/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356800
-base-commit: ff1db5bef5cd469e1a24263a2363d1ce42c7d41f
+diff --git a/pkgs/by-name/al/alexandria/package.nix b/pkgs/by-name/al/alexandria/package.nix
+index 41707c2e58f6..7acc0ca83b85 100644
+--- a/pkgs/by-name/al/alexandria/package.nix
++++ b/pkgs/by-name/al/alexandria/package.nix
+@@ -2,7 +2,6 @@
+   rustPlatform,
+   lib,
+   fetchFromGitHub,
+-  libsoup,
+   pkg-config,
+   webkitgtk_4_0,
+   openssl,
+@@ -12,17 +11,19 @@
+   gtk3,
+   wrapGAppsHook3,
+   cargo-tauri_1,
++  librsvg,
++  libappindicator-gtk3,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "alexandria";
+-  version = "0.12";
++  version = "0.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "btpf";
+     repo = "Alexandria";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-NX89Sg639dSwUcUGrpgmdcO4tXl2iszctiRDcBVLbUA=";
++    hash = "sha256-18i3/HLTfhBSa9/c55dCOfFal+V40wcHcLoYt1dU+d0=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -33,10 +34,10 @@ rustPlatform.buildRustPackage rec {
+   npmDeps = fetchNpmDeps {
+     inherit src;
+     sourceRoot = "${src.name}";
+-    hash = "sha256-/RGaZMCJftjzvFLp8J/d9+MsxQwe7P0WfISz0JE3fn4=";
++    hash = "sha256-6r9bEY7e1Eef/0/CJ26ITpFJcCVUEKLrFx+TNEomLPE=";
+   };
+ 
+-  cargoHash = "sha256-W8HCpGuDkq8XfdrSvYfAHyX+oh30/bX29qdclN4P5yo=";
++  cargoHash = "sha256-AsR2BJuz4RdPX1lmORwn6nK+8cm2Xmm1EOsxYkWx3hc=";
+ 
+   env = {
+     OPENSSL_NO_VENDOR = 1;
+@@ -55,7 +56,8 @@ rustPlatform.buildRustPackage rec {
+     openssl
+     webkitgtk_4_0
+     gtk3
+-    libsoup
++    librsvg
++    libappindicator-gtk3
+   ];
+ 
+   npmRoot = "..";

@@ -1,42 +1,42 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] telegram-desktop: 5.8.0 -> 5.8.1
-Date: Sun, 17 Nov 2024 15:01:59 +0000
-Message-ID: <356727.patch.5c7471db6805@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] telegram-desktop: 5.8.1 -> 5.8.2
+Date: Sun, 17 Nov 2024 15:02:00 +0000
+Message-ID: <356727.patch.7c1f286645fc@nixpkgs.nixlore.dev>
 In-Reply-To: <356727@nixpkgs.nixlore.dev>
 References: <356727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356727/commits/5c7471db68057f695f7891a96fc915d99540deda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356727/commits/7c1f286645fc8908037a3c9da85175798e8b0878
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.8.0...v5.8.1
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v5.8.1...v5.8.2
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.8.1
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v5.8.2
 ---
  .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index 3cf6b2e70343..3dadbd542739 100644
+index 3dadbd542739..6921753297f0 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
 @@ -46,14 +46,14 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "telegram-desktop-unwrapped";
--  version = "5.8.0";
-+  version = "5.8.1";
+-  version = "5.8.1";
++  version = "5.8.2";
  
    src = fetchFromGitHub {
      owner = "telegramdesktop";
      repo = "tdesktop";
      rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
--    hash = "sha256-qx1IG9uQfonWrY+/UIFQ6t96FoS3v51E8ry1IKLqaRQ=";
-+    hash = "sha256-9042n0fU+phXAll5o5uyoHLXbIyrGkNGrqTUTf9LWDc=";
+-    hash = "sha256-9042n0fU+phXAll5o5uyoHLXbIyrGkNGrqTUTf9LWDc=";
++    hash = "sha256-zgvyxhQDF1JcGe/fpputvPrAFh1Z+EGaynSXHDk9k/8=";
    };
  
    postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

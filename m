@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241102 -> 1.0.2.20241108
-Date: Sun, 17 Nov 2024 08:43:31 +0000
-Message-ID: <354610.merged.1731833011@nixpkgs.nixlore.dev>
-In-Reply-To: <354610@nixpkgs.nixlore.dev>
-References: <354610@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ibus_1.5.30_=E2=86=92_1.5.31?=
+Date: Sun, 17 Nov 2024 17:11:20 +0000
+Message-ID: <354605.closed.1731863480@nixpkgs.nixlore.dev>
+In-Reply-To: <354605@nixpkgs.nixlore.dev>
+References: <354605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354610
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354605
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b5b90584ee6f8033634990f07072a92e1cdeaf0.
+Closed.

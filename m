@@ -1,40 +1,39 @@
 From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.proton-vpn-api-core: 0.36.4 -> 0.36.6
-Date: Sun, 17 Nov 2024 14:40:36 +0000
-Message-ID: <356720.patch.fcea615a3b9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.proton-vpn-network-manager: 0.9.4 -> 0.9.7
+Date: Sun, 17 Nov 2024 14:40:37 +0000
+Message-ID: <356720.patch.be2aece13da4@nixpkgs.nixlore.dev>
 In-Reply-To: <356720@nixpkgs.nixlore.dev>
 References: <356720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356720/commits/fcea615a3b9dea50ea149c93a0dff01e8b30b8fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356720/commits/be2aece13da4dec961ef25f91cdb4a0114a42915
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the latest commit version.
 ---
- .../python-modules/proton-vpn-api-core/default.nix            | 4 ++--
+ .../python-modules/proton-vpn-network-manager/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proton-vpn-api-core/default.nix b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-index 135c147c13dd..a15bf540f4cc 100644
---- a/pkgs/development/python-modules/proton-vpn-api-core/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-api-core/default.nix
+diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+index 8575a37f7816..fc6e1c28151b 100644
+--- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
 @@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "proton-vpn-api-core";
--  version = "0.36.4";
-+  version = "0.36.6";
+   pname = "proton-vpn-network-manager";
+-  version = "0.9.4";
++  version = "0.9.7";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ProtonVPN";
-     repo = "python-proton-vpn-api-core";
-     rev = "v${version}";
--    hash = "sha256-K2uti5QPSK+er8pLiSTrdxRZeKtAaGPj/N3zoIpJhHw=";
-+    hash = "sha256-LzABTSIa7guoAYv9scSm2edxeiSS7yMfJdZnAqXHtF0=";
+     repo = "python-proton-vpn-network-manager";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-9VoJyQfT9rUXK1vkQrUPvWogVYTbDLhSq3JDu3gJwg8=";
++    hash = "sha256-d5OJ5p+f1YLcJNlQ8AHSBkuDWVJnFkdzW5/iWcXkMYQ=";
    };
  
-   build-system = [
+   nativeBuildInputs = [

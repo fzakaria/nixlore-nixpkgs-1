@@ -1,27 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
-Date: Sun, 17 Nov 2024 20:41:00 +0000
-Message-ID: <356497.rc1845639383@nixpkgs.nixlore.dev>
-In-Reply-To: <356497.rc1845280695@nixpkgs.nixlore.dev>
-References: <356497@nixpkgs.nixlore.dev> <356497.rc1845280695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: add updateScript
+Date: Sun, 17 Nov 2024 20:41:38 +0000
+Message-ID: <356228.merged.1731876098@nixpkgs.nixlore.dev>
+In-Reply-To: <356228@nixpkgs.nixlore.dev>
+References: <356228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845639383
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356228
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upscayl-ncnn/package.nix b/pkgs/by-name/up/upscayl-ncnn/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/share
-> +
-> +    cp upscayl-bin $out/bin/
-> +    cp -r ${finalAttrs.models}/models $out/share
-
-Yes
+Merged into master as c354284080a614dd2ecb4e3ec93be83ceb7164b8.

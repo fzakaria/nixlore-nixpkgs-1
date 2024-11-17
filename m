@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.bin.dvisvgm: compile with ttfautohint
-Date: Sun, 17 Nov 2024 09:55:01 +0000
-Message-ID: <355525.merged.1731837301@nixpkgs.nixlore.dev>
-In-Reply-To: <355525@nixpkgs.nixlore.dev>
-References: <355525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] element-web: passthru conf to allow extending it via modules without discarding already set config
+Date: Sun, 17 Nov 2024 13:52:50 +0000
+Message-ID: <355410.merged.1731851570@nixpkgs.nixlore.dev>
+In-Reply-To: <355410@nixpkgs.nixlore.dev>
+References: <355410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355525
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355410
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46e0588bfc4c90bc65cd7e9a8fb79ed9d8a691fb.
+Merged into release-24.05 as a00794f847c139575d21ce7d8f9719aa627cce1a.

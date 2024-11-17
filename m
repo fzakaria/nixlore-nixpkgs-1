@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] evcc: 0.131.5 -> 0.131.6
-Date: Sun, 17 Nov 2024 23:00:05 +0000
-Message-ID: <356830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.131.5 -> 0.131.6
+Date: Sun, 17 Nov 2024 23:00:06 +0000
+Message-ID: <356828.c2481661183@nixpkgs.nixlore.dev>
+In-Reply-To: <356828@nixpkgs.nixlore.dev>
+References: <356828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356828#issuecomment-2481661183
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356828.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356830
-base-commit: fa595ad6fe4f92b9b0d68af0820bcfd473a6e0a3
+Successfully created backport PR for `release-24.11`:
+- #356830

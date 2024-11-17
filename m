@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox: enable darwin builds; also some of its derivatives (thunderbird, librewolf, floorp)
-Date: Sun, 17 Nov 2024 06:44:58 +0000
-Message-ID: <350384.r2440864493@nixpkgs.nixlore.dev>
-In-Reply-To: <350384@nixpkgs.nixlore.dev>
-References: <350384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.sqlite_fdw: init at 2.4.0
+Date: Sun, 17 Nov 2024 13:52:10 +0000
+Message-ID: <350353.r2441036745@nixpkgs.nixlore.dev>
+In-Reply-To: <350353@nixpkgs.nixlore.dev>
+References: <350353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350384#pullrequestreview-2440864493
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350353#pullrequestreview-2441036745
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me. Will leave it to @mweinelt for final sign‐off.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

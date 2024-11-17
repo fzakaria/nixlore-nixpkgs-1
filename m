@@ -1,275 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] luaPackages: refactor custom busted nlua checkPhases; {busted, nlua}: add meta.mainProgram
-Date: Sun, 17 Nov 2024 15:53:40 +0000
-Message-ID: <356736.c2481325287@nixpkgs.nixlore.dev>
-In-Reply-To: <356736@nixpkgs.nixlore.dev>
-References: <356736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbird-dashboard: 2.5.0 -> 2.7.0
+Date: Sun, 17 Nov 2024 15:53:41 +0000
+Message-ID: <356738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356736#issuecomment-2481325287
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356738
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+There have been some updates for this package:
+  - https://github.com/netbirdio/dashboard/releases/tag/v2.6.0
+  - https://github.com/netbirdio/dashboard/releases/tag/v2.6.1
+  - https://github.com/netbirdio/dashboard/releases/tag/v2.6.2
+  - https://github.com/netbirdio/dashboard/releases/tag/v2.7.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 356736`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 58 packages built:
-
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rtp-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.haskell-tools-nvim
-- lua52Packages.lz-n
-- lua52Packages.lze
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-config-nvim
-- lua52Packages.rocks-dev-nvim
-- lua52Packages.rocks-git-nvim
-- lua52Packages.rocks-nvim
-- lua52Packages.rtp-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.haskell-tools-nvim
-- lua53Packages.lz-n
-- lua53Packages.lze
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-config-nvim
-- lua53Packages.rocks-dev-nvim
-- lua53Packages.rocks-git-nvim
-- lua53Packages.rocks-nvim
-- lua53Packages.rtp-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.haskell-tools-nvim
-- lua54Packages.lz-n
-- lua54Packages.lze
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-config-nvim
-- lua54Packages.rocks-dev-nvim
-- lua54Packages.rocks-git-nvim
-- lua54Packages.rocks-nvim
-- lua54Packages.rtp-nvim
-- lua54Packages.rustaceanvim
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rtp-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rtp-nvim
-- vimPlugins.rustaceanvim
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 58 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rtp-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.haskell-tools-nvim
-- lua52Packages.lz-n
-- lua52Packages.lze
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-config-nvim
-- lua52Packages.rocks-dev-nvim
-- lua52Packages.rocks-git-nvim
-- lua52Packages.rocks-nvim
-- lua52Packages.rtp-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.haskell-tools-nvim
-- lua53Packages.lz-n
-- lua53Packages.lze
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-config-nvim
-- lua53Packages.rocks-dev-nvim
-- lua53Packages.rocks-git-nvim
-- lua53Packages.rocks-nvim
-- lua53Packages.rtp-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.haskell-tools-nvim
-- lua54Packages.lz-n
-- lua54Packages.lze
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-config-nvim
-- lua54Packages.rocks-dev-nvim
-- lua54Packages.rocks-git-nvim
-- lua54Packages.rocks-nvim
-- lua54Packages.rtp-nvim
-- lua54Packages.rustaceanvim
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rtp-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rtp-nvim
-- vimPlugins.rustaceanvim
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 58 packages built:
-
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rtp-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.haskell-tools-nvim
-- lua52Packages.lz-n
-- lua52Packages.lze
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-config-nvim
-- lua52Packages.rocks-dev-nvim
-- lua52Packages.rocks-git-nvim
-- lua52Packages.rocks-nvim
-- lua52Packages.rtp-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.haskell-tools-nvim
-- lua53Packages.lz-n
-- lua53Packages.lze
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-config-nvim
-- lua53Packages.rocks-dev-nvim
-- lua53Packages.rocks-git-nvim
-- lua53Packages.rocks-nvim
-- lua53Packages.rtp-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.haskell-tools-nvim
-- lua54Packages.lz-n
-- lua54Packages.lze
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-config-nvim
-- lua54Packages.rocks-dev-nvim
-- lua54Packages.rocks-git-nvim
-- lua54Packages.rocks-nvim
-- lua54Packages.rtp-nvim
-- lua54Packages.rustaceanvim
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rtp-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rtp-nvim
-- vimPlugins.rustaceanvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 58 packages built:
-
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzn-auto-require
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rtp-nvim
-- lua51Packages.rustaceanvim
-- lua52Packages.haskell-tools-nvim
-- lua52Packages.lz-n
-- lua52Packages.lze
-- lua52Packages.lzn-auto-require
-- lua52Packages.rocks-config-nvim
-- lua52Packages.rocks-dev-nvim
-- lua52Packages.rocks-git-nvim
-- lua52Packages.rocks-nvim
-- lua52Packages.rtp-nvim
-- lua52Packages.rustaceanvim
-- lua53Packages.haskell-tools-nvim
-- lua53Packages.lz-n
-- lua53Packages.lze
-- lua53Packages.lzn-auto-require
-- lua53Packages.rocks-config-nvim
-- lua53Packages.rocks-dev-nvim
-- lua53Packages.rocks-git-nvim
-- lua53Packages.rocks-nvim
-- lua53Packages.rtp-nvim
-- lua53Packages.rustaceanvim
-- lua54Packages.haskell-tools-nvim
-- lua54Packages.lz-n
-- lua54Packages.lze
-- lua54Packages.lzn-auto-require
-- lua54Packages.rocks-config-nvim
-- lua54Packages.rocks-dev-nvim
-- lua54Packages.rocks-git-nvim
-- lua54Packages.rocks-nvim
-- lua54Packages.rtp-nvim
-- lua54Packages.rustaceanvim
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzn-auto-require
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rtp-nvim
-- luajitPackages.rustaceanvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lz-n
-- vimPlugins.lze
-- vimPlugins.lzn-auto-require
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rtp-nvim
-- vimPlugins.rustaceanvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/356738
+base-commit: 0ba2d75d7d64eb81cb31fda32157ac5eeffd26ba

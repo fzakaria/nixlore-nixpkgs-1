@@ -1,83 +1,93 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.spacy-curated-transformers: init at 0.3.0
-Date: Sun, 17 Nov 2024 13:05:10 +0000
-Message-ID: <356705.patch.a1accfb8f504@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.spacy-models: fix model builds
+Date: Sun, 17 Nov 2024 13:05:11 +0000
+Message-ID: <356705.patch.95b84e949e50@nixpkgs.nixlore.dev>
 In-Reply-To: <356705@nixpkgs.nixlore.dev>
 References: <356705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705/commits/a1accfb8f5040bd28cd0a36d05ee61e219f10175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705/commits/95b84e949e50f484d5c1a569909ea09a29c13f41
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../spacy-curated-transformers/default.nix    | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/spacy-curated-transformers/default.nix
+Fix various issues with building spaCy models:
 
-diff --git a/pkgs/development/python-modules/spacy-curated-transformers/default.nix b/pkgs/development/python-modules/spacy-curated-transformers/default.nix
-new file mode 100644
-index 000000000000..1a2cea820e5c
---- /dev/null
-+++ b/pkgs/development/python-modules/spacy-curated-transformers/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  curated-tokenizers,
-+  curated-transformers,
-+  spacy,
-+  torch,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "spacy-curated-transformers";
-+  version = "0.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "explosion";
-+    repo = "spacy-curated-transformers";
-+    tag = "release-v${version}";
-+    hash = "sha256-3LL0ofVsyacMzLJtttg0Tl9SlkPex7TwWL/HVF4WkfI=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    curated-tokenizers
-+    curated-transformers
-+    spacy
-+    torch
-+  ];
-+
-+  # Unit tests are hard to use, since most tests rely on downloading
-+  # models from Hugging Face Hub.
-+  pythonImportCheck = [ "spacy_curated_transformers" ];
-+
-+  meta = with lib; {
-+    description = "spaCy entry points for Curated Transformers";
-+    homepage = "https://github.com/explosion/spacy-curated-transformers";
-+    changelog = "https://github.com/explosion/spacy-curated-transformers/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ danieldk ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6af7b60b7a02..c91cf17d463b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15055,6 +15055,8 @@ self: super: with self; {
+- Transformer models now use `spacy-curated-transformers`.
+- `sl_core_news_trf` requires `protobuf` and `sentencepiece`.
+- `ja` models require `sudachipy` and `sudachidict-core`
+- Loosen the `pkuseg` requirement for `zh` models (0.3 -> 1.0 does not
+  have API changes).
+---
+ .../python-modules/spacy/models.nix           | 36 ++++++++++++++-----
+ 1 file changed, 28 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/models.nix b/pkgs/development/python-modules/spacy/models.nix
+index a8e99669b448..9a78392fb5eb 100644
+--- a/pkgs/development/python-modules/spacy/models.nix
++++ b/pkgs/development/python-modules/spacy/models.nix
+@@ -9,7 +9,10 @@
+   setuptools,
+   spacy,
+   spacy-pkuseg,
+-  spacy-transformers,
++  spacy-curated-transformers,
++  sudachipy,
++  sudachidict-core,
++  transformers,
+   writeScript,
+   stdenv,
+   jq,
+@@ -27,7 +30,10 @@ let
  
-   spacy-alignments = callPackage ../development/python-modules/spacy-alignments { };
+     let
+       lang = builtins.substring 0 2 pname;
+-      requires-protobuf = pname == "fr_dep_news_trf" || pname == "uk_core_news_trf";
++      requires-protobuf =
++        pname == "fr_dep_news_trf" || pname == "sl_core_news_trf" || pname == "uk_core_news_trf";
++      requires-sentencepiece = pname == "fr_dep_news_trf" || pname == "sl_core_news_trf";
++      requires-transformers = pname == "uk_core_news_trf";
+     in
+     buildPythonPackage {
+       inherit pname version;
+@@ -40,19 +46,33 @@ let
  
-+  spacy-curated-transformers = callPackage ../development/python-modules/spacy-curated-transformers { };
-+
-   spacy-legacy = callPackage ../development/python-modules/spacy/legacy.nix { };
+       propagatedBuildInputs =
+         [ spacy ]
+-        ++ lib.optionals (lib.hasSuffix "_trf" pname) [ spacy-transformers ]
++        ++ lib.optionals (lib.hasSuffix "_trf" pname) [ spacy-curated-transformers ]
++        ++ lib.optionals requires-transformers [ transformers ]
++        ++ lib.optionals (lang == "ja") [
++          sudachidict-core
++          sudachipy
++        ]
+         ++ lib.optionals (lang == "ru") [ pymorphy3 ]
+         ++ lib.optionals (lang == "uk") [
+           pymorphy3
+           pymorphy3-dicts-uk
+         ]
+         ++ lib.optionals (lang == "zh") [ spacy-pkuseg ]
+-        ++ lib.optionals (pname == "fr_dep_news_trf") [ sentencepiece ];
++        ++ lib.optionals requires-sentencepiece [ sentencepiece ];
  
-   spacy-loggers = callPackage ../development/python-modules/spacy-loggers { };
+-      postPatch = lib.optionalString requires-protobuf ''
+-        substituteInPlace meta.json \
+-          --replace "protobuf<3.21.0" "protobuf"
+-      '';
++      postPatch =
++        lib.optionalString requires-protobuf ''
++          substituteInPlace meta.json \
++            --replace-fail "protobuf<3.21.0" "protobuf"
++        ''
++        + lib.optionalString (lang == "zh") ''
++          # Uses numpy 2.x, while the rest of the dependencies still uses
++          # numpy 1.x. Remove once all spaCy packages are updated for
++          # numpy 2.x.
++          cat meta.json
++          substituteInPlace meta.json \
++          --replace-fail "spacy-pkuseg>=1.0.0,<2.0.0" "spacy-pkuseg"
++        '';
+ 
+       nativeBuildInputs = [ setuptools ] ++ lib.optionals requires-protobuf [ protobuf ];
+ 

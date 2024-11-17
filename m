@@ -1,88 +1,68 @@
 From: "barsoosayque" <shtoshich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tl: 0.15.3-1 -> 0.24.1-1
-Date: Sun, 17 Nov 2024 09:56:08 +0000
-Message-ID: <356677.patch.0967e2f2c518@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] teal-language-server: dev-1 -> 0.0.5.1
+Date: Sun, 17 Nov 2024 09:56:09 +0000
+Message-ID: <356677.patch.e6c6a56f6456@nixpkgs.nixlore.dev>
 In-Reply-To: <356677@nixpkgs.nixlore.dev>
 References: <356677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677/commits/0967e2f2c518fccc7f0fd1618a4cc4f361bb1cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677/commits/e6c6a56f64562cf01de3a8522f36466a67777246
 X-GitHub-Login: barsoosayque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/teal-language/tl/blob/v0.24.1/CHANGELOG.md#0241
-
-This update introduced a lock file in tl, which
-needs to be removed in order to build the package
+teal-language-server is now out of dev channel
+in luarocks
 ---
  maintainers/scripts/luarocks-packages.csv          |  2 +-
  .../development/lua-modules/generated-packages.nix | 14 +++++++-------
- pkgs/development/lua-modules/overrides.nix         |  6 ++++++
- 3 files changed, 14 insertions(+), 8 deletions(-)
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index a4496b177519..5918c7c0d5f3 100644
+index 5918c7c0d5f3..e6f7737952a6 100644
 --- a/maintainers/scripts/luarocks-packages.csv
 +++ b/maintainers/scripts/luarocks-packages.csv
-@@ -143,7 +143,7 @@ teal-language-server,,,http://luarocks.org/dev,,,
+@@ -139,7 +139,7 @@ sqlite,,,,,,
+ std._debug,,,,,,
+ std.normalize,,,,,,
+ stdlib,,,,41.2.2,,vyp
+-teal-language-server,,,http://luarocks.org/dev,,,
++teal-language-server,,,,,,
  telescope-manix,,,,,,
  telescope.nvim,,,,,5.1,
  tiktoken_core,,,,,,natsukium
--tl,,,,0.15.3-1,,mephistophiles
-+tl,,,,,,mephistophiles
- toml-edit,,,,,5.1,mrcjkb
- tree-sitter-norg,,,,,5.1,mrcjkb
- vstruct,,,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 477a73951218..d6dc2998776a 100644
+index d6dc2998776a..9c1cf63c4b12 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -3403,22 +3403,22 @@ buildLuarocksPackage {
+@@ -3305,22 +3305,22 @@ buildLuarocksPackage {
    };
  }) {};
  
--tl = callPackage({ argparse, buildLuarocksPackage, compat53, fetchFromGitHub, fetchurl, luafilesystem }:
-+tl = callPackage({ argparse, buildLuarocksPackage, compat53, fetchFromGitHub, fetchurl }:
+-teal-language-server = callPackage({ buildLuarocksPackage, cyan, dkjson, fetchFromGitHub, fetchurl, luafilesystem }:
++teal-language-server = callPackage({ argparse, buildLuarocksPackage, dkjson, fetchFromGitHub, fetchurl, inspect, luafilesystem, lusc_luv, luv, tl }:
  buildLuarocksPackage {
-   pname = "tl";
--  version = "0.15.3-1";
-+  version = "0.24.1-1";
+   pname = "teal-language-server";
+-  version = "dev-1";
++  version = "0.0.5-1";
    knownRockspec = (fetchurl {
--    url    = "mirror://luarocks/tl-0.15.3-1.rockspec";
--    sha256 = "15p67r5bjp997pymjq80yn1gyf7r5g2nwkachkwx88100ihblqrc";
-+    url    = "mirror://luarocks/tl-0.24.1-1.rockspec";
-+    sha256 = "0r9cp5w824mmn3hmcwjcga182sa25hyvnkk81025hn49jfgr2hps";
+-    url    = "mirror://luarocks/teal-language-server-dev-1.rockspec";
+-    sha256 = "01l44c6bknz7ff9xqgich31hlb0yk4ms5k1hs4rhm3cs95s5vlzc";
++    url    = "mirror://luarocks/teal-language-server-0.0.5-1.rockspec";
++    sha256 = "11ps1hgkgli4sf9gcj7pin4kbc5w0yck0daig1ghqssn2q9m2x5l";
    }).outPath;
    src = fetchFromGitHub {
      owner = "teal-language";
-     repo = "tl";
--    rev = "v0.15.3";
--    hash = "sha256-nkwPYI4uB1rTtcBsZ7TKNPusWXtXViyBDSkiL9UH+Wo=";
-+    rev = "refs/tags/v0.24.1";
-+    hash = "sha256-7jnkURfY2o/32V5sEYleBfwWjDIeo2q/gGrFIizoHZk=";
+     repo = "teal-language-server";
+-    rev = "67b5d7cad60b9df472851a2c61591f2aab97da47";
+-    hash = "sha256-fUuOjJrwpLU1YoJm3yn+X15ioRf4GZoi6323On1W2Io=";
++    rev = "6e50c7d907b150b1b2e03fb5d70f0f3c63dec5c3";
++    hash = "sha256-lTCTePaAYW4pqbJznos3BM0I0/Vaw13TNCCatmQjIJo=";
    };
  
--  propagatedBuildInputs = [ argparse compat53 luafilesystem ];
-+  propagatedBuildInputs = [ argparse compat53 ];
+-  propagatedBuildInputs = [ cyan dkjson luafilesystem ];
++  propagatedBuildInputs = [ argparse dkjson inspect luafilesystem lusc_luv luv tl ];
  
    meta = {
-     homepage = "https://github.com/teal-language/tl";
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 5e9adc307a2a..dbfccf9c5e62 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -855,6 +855,12 @@ in
-     ];
-   });
- 
-+  tl = prev.tl.overrideAttrs ({
-+    preConfigure = ''
-+      rm luarocks.lock
-+    '';
-+  });
-+
-   vstruct = prev.vstruct.overrideAttrs (_: {
-     meta.broken = (luaOlder "5.1" || luaAtLeast "5.4");
-   });
+     homepage = "https://github.com/teal-language/teal-language-server";

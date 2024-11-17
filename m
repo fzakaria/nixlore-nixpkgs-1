@@ -1,20 +1,51 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11] modrinth-app: 0.8.2 -> 0.8.9
-Date: Sun, 17 Nov 2024 16:28:11 +0000
-Message-ID: <356755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] modrinth-app: migrate to new darwin SDK pattern
+Date: Sun, 17 Nov 2024 16:28:12 +0000
+Message-ID: <356755.patch.50226589de4e@nixpkgs.nixlore.dev>
+In-Reply-To: <356755@nixpkgs.nixlore.dev>
+References: <356755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356755/commits/50226589de4e5b3dadf338b11c13e73bffa472f6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356062.
+Part of https://github.com/NixOS/nixpkgs/issues/354146
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8429eab972ee29c3ca16607178955b0dceaddd6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356755
-base-commit: 7937932921ea34c51c1b586e2505574f6f0be5a7
+ pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+index 87a0a82532b1..bf51778e90e2 100644
+--- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
++++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+@@ -5,7 +5,6 @@
+   rustPlatform,
+   cacert,
+   cargo-tauri_1,
+-  darwin,
+   desktop-file-utils,
+   libsoup,
+   nodejs,
+@@ -57,16 +56,7 @@ rustPlatform.buildRustPackage rec {
+     ++ lib.optionals stdenv.hostPlatform.isLinux [
+       libsoup
+       webkitgtk_4_0
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin (
+-      with darwin.apple_sdk.frameworks;
+-      [
+-        AppKit
+-        CoreServices
+-        Security
+-        WebKit
+-      ]
+-    );
++    ];
+ 
+   env = {
+     TURBO_BINARY_PATH = lib.getExe turbo;

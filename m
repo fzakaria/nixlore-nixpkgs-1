@@ -1,61 +1,83 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] containerd: 1.7.23 -> 2.0.0
-Date: Sun, 17 Nov 2024 01:59:15 +0000
-Message-ID: <356618.patch.d697b384d57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] containerd: use standard attributes for make
+Date: Sun, 17 Nov 2024 01:59:16 +0000
+Message-ID: <356618.patch.5db7ee741022@nixpkgs.nixlore.dev>
 In-Reply-To: <356618@nixpkgs.nixlore.dev>
 References: <356618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618/commits/d697b384d57a5cb26ca5e600da02288a88f4cc9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618/commits/5db7ee7410228267ec448abe6413e98e901b813c
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release contains breaking changes. See the full [containerd
-2.0](https://github.com/containerd/containerd/blob/main/docs/containerd-2.0.md)
-documentation for more
-
-Diff: https://github.com/containerd/containerd/compare/v1.7.23...v2.0.0
-
-Changelog: https://github.com/containerd/containerd/releases/tag/v2.0.0
+Instead of inlining flags and targets, we can use standard attributes
+and emulate `mkDerivations`'s default build and install phases to make
+maintaining and overriding the expression much easier
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md | 4 ++++
- pkgs/by-name/co/containerd/package.nix            | 4 ++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/containerd/package.nix | 27 ++++++++++++++++++--------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index d55b5bfd42a7..c9760938b750 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -35,6 +35,10 @@
-   [v1.7.0](https://github.com/jtroo/kanata/releases/tag/v1.7.0)
-   for more information.
- 
-+- `containerd` has been updated to v2, which contains breaking changes. See the [containerd
-+  2.0](https://github.com/containerd/containerd/blob/main/docs/containerd-2.0.md) documentation for more
-+  details.
-+
- - the notmuch vim plugin now lives in a separate output of the `notmuch`
-   package. Installing `notmuch` will not bring the notmuch vim package anymore,
-   add `vimPlugins.notmuch-vim` to your (Neo)vim configuration if you want the
 diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-index 7e0f530f8a4e..9fcc063343ca 100644
+index 9fcc063343ca..25f067e14d23 100644
 --- a/pkgs/by-name/co/containerd/package.nix
 +++ b/pkgs/by-name/co/containerd/package.nix
-@@ -12,13 +12,13 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.7.23";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    hash = "sha256-vuOefU1cZr1pKCYHKyDBx/ohghgPlXhK3a38PQKH0pc=";
-+    hash = "sha256-DFAP+zjBYP2SpyD8KXGvI3i/PUZ6d4jdzGyFfr1lzj4=";
+@@ -4,7 +4,6 @@
+   buildGoModule,
+   fetchFromGitHub,
+   go-md2man,
+-  installShellFiles,
+   kubernetes,
+   nixosTests,
+   util-linux,
+@@ -21,30 +20,42 @@ buildGoModule rec {
+     hash = "sha256-DFAP+zjBYP2SpyD8KXGvI3i/PUZ6d4jdzGyFfr1lzj4=";
    };
  
++  postPatch = "patchShebangs .";
++
    vendorHash = null;
+ 
+   nativeBuildInputs = [
+     go-md2man
+-    installShellFiles
+     util-linux
+   ];
+ 
+   buildInputs = [ btrfs-progs ];
+ 
+-  BUILDTAGS = lib.optionals (btrfs-progs == null) [ "no_btrfs" ];
++  tags = lib.optionals (btrfs-progs == null) [ "no_btrfs" ];
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++
++    "BUILDTAGS=${toString tags}"
++    "REVISION=${src.rev}"
++    "VERSION=v${version}"
++  ];
++
++  installTargets = [
++    "install"
++    "install-doc"
++    "install-man"
++  ];
+ 
+   buildPhase = ''
+     runHook preBuild
+-    patchShebangs .
+-    make binaries "VERSION=v${version}" "REVISION=${src.rev}"
++    make $makeFlags
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -Dm555 bin/* -t $out/bin
+-    installShellCompletion --bash contrib/autocomplete/ctr
+-    installShellCompletion --zsh --name _ctr contrib/autocomplete/zsh_autocomplete
++    make $makeFlags $installTargets
+     runHook postInstall
+   '';
+ 

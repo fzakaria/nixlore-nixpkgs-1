@@ -1,49 +1,210 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bisq-desktop: drop
-Date: Sun, 17 Nov 2024 15:12:51 +0000
-Message-ID: <356730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bisq-desktop: drop
+Date: Sun, 17 Nov 2024 15:12:52 +0000
+Message-ID: <356730.patch.7019530d14ef@nixpkgs.nixlore.dev>
+In-Reply-To: <356730@nixpkgs.nixlore.dev>
+References: <356730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356730/commits/7019530d14ef35645f04a9037cd21355a4661036
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping due to the necessary JDK no longer being in Nixpkgs.
-
-Please do not backport to 24.11. The package being broken is a good signal to bisq-desktop users upgrading to 24.11.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Dropping due to the necessary OpenJFX no longer being in Nixpkgs.
 ---
+ .../blockchains/bisq-desktop/default.nix      | 128 ------------------
+ .../blockchains/bisq-desktop/update.sh        |  21 ---
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 -
+ 4 files changed, 1 insertion(+), 151 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/bisq-desktop/default.nix
+ delete mode 100755 pkgs/applications/blockchains/bisq-desktop/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356730
-base-commit: 8712585f72b29179792492f41e187d45045f5078
+diff --git a/pkgs/applications/blockchains/bisq-desktop/default.nix b/pkgs/applications/blockchains/bisq-desktop/default.nix
+deleted file mode 100644
+index 3f3bbfe80ff8..000000000000
+--- a/pkgs/applications/blockchains/bisq-desktop/default.nix
++++ /dev/null
+@@ -1,128 +0,0 @@
+-{ stdenv
+-, lib
+-, makeWrapper
+-, fetchurl
+-, makeDesktopItem
+-, copyDesktopItems
+-, imagemagick
+-, openjdk11
+-, dpkg
+-, writeScript
+-, bash
+-, stripJavaArchivesHook
+-, tor
+-, zip
+-, xz
+-, findutils
+-}:
+-
+-let
+-  bisq-launcher = args: writeScript "bisq-launcher" ''
+-    #! ${bash}/bin/bash
+-
+-    # This is just a comment to convince Nix that Tor is a
+-    # runtime dependency; The Tor binary is in a *.jar file,
+-    # whereas Nix only scans for hashes in uncompressed text.
+-    # ${bisq-tor}
+-
+-    classpath=@out@/lib/desktop.jar:@out@/lib/*
+-
+-    exec "${openjdk11}/bin/java" -Djpackage.app-version=@version@ -XX:MaxRAM=8g -Xss1280k -XX:+UseG1GC -XX:MaxHeapFreeRatio=10 -XX:MinHeapFreeRatio=5 -XX:+UseStringDeduplication -Djava.net.preferIPv4Stack=true -classpath $classpath ${args} bisq.desktop.app.BisqAppMain "$@"
+-  '';
+-
+-  bisq-tor = writeScript "bisq-tor" ''
+-    #! ${bash}/bin/bash
+-
+-    exec ${tor}/bin/tor "$@"
+-  '';
+-in
+-stdenv.mkDerivation rec {
+-  pname = "bisq-desktop";
+-  version = "1.9.17";
+-
+-  src = fetchurl {
+-    url = "https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq-64bit-${version}.deb";
+-    sha256 = "1wqzgxsm9p6lh0bmvw0byaxx1r5v64d024jf1pg9mykb1dnnx0wy";
+-  };
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    dpkg
+-    imagemagick
+-    makeWrapper
+-    stripJavaArchivesHook
+-    xz
+-    zip
+-    findutils
+-  ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "Bisq";
+-      exec = "bisq-desktop";
+-      icon = "bisq";
+-      desktopName = "Bisq ${version}";
+-      genericName = "Decentralized bitcoin exchange";
+-      categories = [ "Network" "P2P" ];
+-    })
+-
+-    (makeDesktopItem {
+-      name = "Bisq-hidpi";
+-      exec = "bisq-desktop-hidpi";
+-      icon = "bisq";
+-      desktopName = "Bisq ${version} (HiDPI)";
+-      genericName = "Decentralized bitcoin exchange";
+-      categories = [ "Network" "P2P" ];
+-    })
+-  ];
+-
+-  unpackPhase = ''
+-    dpkg -x $src .
+-  '';
+-
+-  buildPhase = ''
+-    # Replace the embedded Tor binary (which is in a Tar archive)
+-    # with one from Nixpkgs.
+-
+-    mkdir -p native/linux/x64/
+-    cp ${bisq-tor} ./tor
+-    tar --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cJf native/linux/x64/tor.tar.xz tor
+-    tor_jar_file=$(find ./opt/bisq/lib/app -name "tor-binary-linux64-*.jar")
+-    zip -r $tor_jar_file native
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out $out/bin
+-    cp -r opt/bisq/lib/app $out/lib
+-
+-    install -D -m 777 ${bisq-launcher ""} $out/bin/bisq-desktop
+-    substituteAllInPlace $out/bin/bisq-desktop
+-
+-    install -D -m 777 ${bisq-launcher "-Dglass.gtk.uiScale=2.0"} $out/bin/bisq-desktop-hidpi
+-    substituteAllInPlace $out/bin/bisq-desktop-hidpi
+-
+-    for n in 16 24 32 48 64 96 128 256; do
+-      size=$n"x"$n
+-      convert opt/bisq/lib/Bisq.png -resize $size bisq.png
+-      install -Dm644 -t $out/share/icons/hicolor/$size/apps bisq.png
+-    done;
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript = ./update.sh;
+-
+-  meta = with lib; {
+-    description = "Decentralized bitcoin exchange network";
+-    homepage = "https://bisq.network";
+-    changelog = "https://github.com/bisq-network/bisq/releases/tag/v${version}";
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ juaningan emmanuelrosa ];
+-    platforms = [ "x86_64-linux" ];
+-    # Requires OpenJFX 11 or 16, which are both EOL.
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/applications/blockchains/bisq-desktop/update.sh b/pkgs/applications/blockchains/bisq-desktop/update.sh
+deleted file mode 100755
+index c65e04e3de40..000000000000
+--- a/pkgs/applications/blockchains/bisq-desktop/update.sh
++++ /dev/null
+@@ -1,21 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq gnused gnupg common-updater-scripts
+-
+-set -eu -o pipefail
+-
+-version="$(curl -s https://api.github.com/repos/bisq-network/bisq/releases| jq '.[] | {name,prerelease} | select(.prerelease==false) | limit(1;.[])' | sed 's/[\"v]//g' | head -n 1)"
+-depname="Bisq-64bit-$version.deb"
+-src="https://github.com/bisq-network/bisq/releases/download/v$version/$depname"
+-signature="$src.asc"
+-
+-pushd $(mktemp -d --suffix=-bisq-updater)
+-export GNUPGHOME=$PWD/gnupg
+-mkdir -m 700 -p "$GNUPGHOME"
+-curl -L -o "$depname" -- "$src"
+-curl -L -o signature.asc -- "$signature"
+-curl https://bisq.network/pubkey/E222AA02.asc | gpg --import
+-gpg --batch --verify signature.asc "$depname"
+-sha256=$(nix-prefetch-url --type sha256 "file://$PWD/$depname")
+-popd
+-
+-update-source-version bisq-desktop "$version" "$sha256"
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d84b67f44d01..654265931148 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -142,6 +142,7 @@ mapAliases {
+   bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bird2 = bird; # Added 2022-02-21
++  bisq-desktop = throw "bisq-desktop has been removed because OpenJFX 11 was removed"; # Added 2024-11-17
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+   blender-with-packages = args:
+     lib.warn "blender-with-packages is deprecated in favor of blender.withPackages, e.g. `blender.withPackages(ps: [ ps.foobar ])`"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18cf18955c4c..40e1e4b9f476 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1764,8 +1764,6 @@ with pkgs;
+     python3Packages = python311Packages;
+   };
+ 
+-  bisq-desktop = callPackage ../applications/blockchains/bisq-desktop { };
+-
+   inherit (callPackages ../tools/security/bitwarden-directory-connector { }) bitwarden-directory-connector-cli bitwarden-directory-connector;
+ 
+   bitwarden-menu = python3Packages.callPackage ../applications/misc/bitwarden-menu { };

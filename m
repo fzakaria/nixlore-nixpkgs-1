@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.immutabledict: 4.2.0 -> 4.2.1
-Date: Sun, 17 Nov 2024 16:56:59 +0000
-Message-ID: <356742.merged.1731862619@nixpkgs.nixlore.dev>
-In-Reply-To: <356742@nixpkgs.nixlore.dev>
-References: <356742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zen: init at 1.0.1-a.19, zen-specific: init at 1.0.1-a.19, maintainers: add kmdtaufik
+Date: Sun, 17 Nov 2024 16:57:41 +0000
+Message-ID: <356646.r2441093829@nixpkgs.nixlore.dev>
+In-Reply-To: <356646@nixpkgs.nixlore.dev>
+References: <356646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356742
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356646#pullrequestreview-2441093829
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c8adc47ce6454a3b7a7a8bb8f9eae75d38b05a2.
+Changes requested.
+
+I don't think this binary approach should be taken over the build-from-source approach of #347222

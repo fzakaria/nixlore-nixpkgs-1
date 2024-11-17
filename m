@@ -1,15 +1,21 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`ruffle`_2024-09-12_=E2=86=92_2024-11-15?=
-Date: Sun, 17 Nov 2024 01:33:59 +0000
-Message-ID: <356127.closed.1731807239@nixpkgs.nixlore.dev>
-In-Reply-To: <356127@nixpkgs.nixlore.dev>
-References: <356127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: backport netrc regression fix
+Date: Sun, 17 Nov 2024 02:33:27 +0000
+Message-ID: <356133.c2480897094@nixpkgs.nixlore.dev>
+In-Reply-To: <356133@nixpkgs.nixlore.dev>
+References: <356133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356127
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356133#issuecomment-2480897094
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> I'd prefer we'd not ship a broken curl and git
+
+I agree
+
+> accept this huge rebuild and get it within this cycle before release.
+
+How much of a delay do you think this could have?

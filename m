@@ -1,19 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] firefox: enable darwin builds; also some of its derivatives (thunderbird, librewolf, floorp)
-Date: Sun, 17 Nov 2024 04:55:29 +0000
-Message-ID: <350384.r2440850223@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 06:44:58 +0000
+Message-ID: <350384.r2440864493@nixpkgs.nixlore.dev>
 In-Reply-To: <350384@nixpkgs.nixlore.dev>
 References: <350384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350384#pullrequestreview-2440850223
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350384#pullrequestreview-2440864493
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Lgtm. de7585dec87f2446b02642df347cd3c5c6208eeb builds and works here (aarch64-darwin). Thanks 👍
+Looks good to me. Will leave it to @mweinelt for final sign‐off.
 
-Reviewed-by: hraban <hraban@users.noreply.github.com>
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,15 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth-bestsource: init at R6
-Date: Sun, 17 Nov 2024 16:07:22 +0000
-Message-ID: <331874.merged.1731859642@nixpkgs.nixlore.dev>
-In-Reply-To: <331874@nixpkgs.nixlore.dev>
-References: <331874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amneziawg-tools: init at 1.0.20240213
+Date: Sun, 17 Nov 2024 16:16:26 +0000
+Message-ID: <331582.c2481339817@nixpkgs.nixlore.dev>
+In-Reply-To: <331582@nixpkgs.nixlore.dev>
+References: <331582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331874
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331582#issuecomment-2481339817
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03510aab958cc9e07e996dbc75400e35491988ac.
+> > > @averyanalex anything left there you want to do before merging?
+> > 
+> > 
+> > New version just released (18.10.2024) with minor improvements, I will update.
+> > Also, what do you think about [#331582 (review)](https://github.com/NixOS/nixpkgs/pull/331582#pullrequestreview-2301345095)? Should "vanilla" systemd services work out of the box?
+> 
+> It would be nice if they did. Not everybody have fully nixos managed wg/awg configs.
+
+If I add coreutils to PATH, systemd service starts without errors, but uses iptables on nftables system and doesn't work. I think this can be merged as is.

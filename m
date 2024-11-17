@@ -1,53 +1,111 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
-Date: Sun, 17 Nov 2024 17:27:35 +0000
-Message-ID: <356771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] juce: reformat
+Date: Sun, 17 Nov 2024 17:27:36 +0000
+Message-ID: <356771.patch.e307440e58d0@nixpkgs.nixlore.dev>
+In-Reply-To: <356771@nixpkgs.nixlore.dev>
+References: <356771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771/commits/e307440e58d0ae7feeec3571c206cbdc29c73e91
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/juce-framework/JUCE/blob/8.0.4/CHANGE_LIST.md)
-
-I have updated the license (AGPL3 or proprietary, only the first one is interesting there).
-
-I have no way to test this on Darwin, and there seem to be no dependents in nixpkgs on Darwin (ysfx is Linux only).
-
-Close #356263
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/misc/juce/default.nix | 69 ++++++++++++++------------
+ 1 file changed, 38 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356771
-base-commit: 52af6223520a471bf962c88a7db66ee8a5d5fcc3
+diff --git a/pkgs/development/misc/juce/default.nix b/pkgs/development/misc/juce/default.nix
+index 476913f0e7ca..3226da00d1ef 100644
+--- a/pkgs/development/misc/juce/default.nix
++++ b/pkgs/development/misc/juce/default.nix
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
+ 
+-# Native build inputs
+-, cmake
+-, pkg-config
+-, makeWrapper
++  # Native build inputs
++  cmake,
++  pkg-config,
++  makeWrapper,
+ 
+-# Dependencies
+-, alsa-lib
+-, freetype
+-, curl
+-, libglvnd
+-, webkitgtk_4_0
+-, pcre
+-, darwin
++  # Dependencies
++  alsa-lib,
++  freetype,
++  curl,
++  libglvnd,
++  webkitgtk_4_0,
++  pcre,
++  darwin,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,20 +44,23 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+   ];
+ 
+-  buildInputs = [
+-    freetype # libfreetype.so
+-    curl # libcurl.so
+-    (lib.getLib stdenv.cc.cc) # libstdc++.so libgcc_s.so
+-    pcre # libpcre2.pc
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib # libasound.so
+-    libglvnd # libGL.so
+-    webkitgtk_4_0 # webkit2gtk-4.0
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.Cocoa
+-    darwin.apple_sdk.frameworks.MetalKit
+-    darwin.apple_sdk.frameworks.WebKit
+-  ];
++  buildInputs =
++    [
++      freetype # libfreetype.so
++      curl # libcurl.so
++      (lib.getLib stdenv.cc.cc) # libstdc++.so libgcc_s.so
++      pcre # libpcre2.pc
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib # libasound.so
++      libglvnd # libGL.so
++      webkitgtk_4_0 # webkit2gtk-4.0
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk.frameworks.Cocoa
++      darwin.apple_sdk.frameworks.MetalKit
++      darwin.apple_sdk.frameworks.WebKit
++    ];
+ 
+   meta = with lib; {
+     description = "Cross-platform C++ application framework";
+@@ -64,7 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
+     longDescription = "JUCE is an open-source cross-platform C++ application framework for desktop and mobile applications, including VST, VST3, AU, AUv3, RTAS and AAX audio plug-ins";
+     homepage = "https://github.com/juce-framework/JUCE";
+     changelog = "https://github.com/juce-framework/JUCE/blob/${finalAttrs.version}/CHANGE_LIST.md";
+-    license = with licenses; [ isc gpl3Plus ];
++    license = with licenses; [
++      isc
++      gpl3Plus
++    ];
+     maintainers = with maintainers; [ kashw2 ];
+     platforms = platforms.all;
+   };

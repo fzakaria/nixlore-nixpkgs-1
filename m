@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Triton171" <Triton171@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pantsbuild/pants
-Date: Sun, 10 Nov 2024 02:12:42 +0000
-Message-ID: <278722.closed.1731204762@nixpkgs.nixlore.dev>
-In-Reply-To: <278722@nixpkgs.nixlore.dev>
-References: <278722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: add backup & restore scripts
+Date: Sun, 17 Nov 2024 11:13:17 +0000
+Message-ID: <278704.c2481189062@nixpkgs.nixlore.dev>
+In-Reply-To: <278704@nixpkgs.nixlore.dev>
+References: <278704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278722
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278704#issuecomment-2481189062
+X-GitHub-Login: Triton171
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+No worries about nitpicking, I'm happy for all the constructive feedback (it just sometimes takes me a few weeks to find time to work on it :smile:). The latest version should address the remaining suggestions.

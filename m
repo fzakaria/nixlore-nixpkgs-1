@@ -1,15 +1,17 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ibus:_1.5.30_=E2=86=92_1.5.31?=
-Date: Sun, 17 Nov 2024 12:01:47 +0000
-Message-ID: <354803.c2481225647@nixpkgs.nixlore.dev>
-In-Reply-To: <354803@nixpkgs.nixlore.dev>
-References: <354803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Sun, 17 Nov 2024 12:39:32 +0000
+Message-ID: <354969.c2481251028@nixpkgs.nixlore.dev>
+In-Reply-To: <354969@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354803#issuecomment-2481225647
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2481251028
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or alternatively in this PR https://github.com/NixOS/nixpkgs/pull/356590
+Just to let you guys know. 0.4.2 came out already.
+
+https://github.com/ollama/ollama/releases/tag/v0.4.2

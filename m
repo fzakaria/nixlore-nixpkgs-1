@@ -1,15 +1,15 @@
-From: "GBT55" <GBT55@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.2 -> 1.9.3
-Date: Sun, 17 Nov 2024 15:36:35 +0000
-Message-ID: <356568.c2481319306@nixpkgs.nixlore.dev>
-In-Reply-To: <356568@nixpkgs.nixlore.dev>
-References: <356568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 8.0.5 -> 8.0.6
+Date: Sun, 17 Nov 2024 15:44:56 +0000
+Message-ID: <356616.c2481322096@nixpkgs.nixlore.dev>
+In-Reply-To: <356616@nixpkgs.nixlore.dev>
+References: <356616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356568#issuecomment-2481319306
-X-GitHub-Login: GBT55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356616#issuecomment-2481322096
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cottand +1 to this, I updated my homelab to 1.9.2 and now I can't use it haha, I need version 1.9.3 to fix it.
+this is in particular relevant, as 8.0.5 currently fails to compile, so moving forward is good.

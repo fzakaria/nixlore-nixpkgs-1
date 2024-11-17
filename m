@@ -1,42 +1,92 @@
 From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: linux-npu-driver
-Date: Sun, 17 Nov 2024 08:03:05 +0000
-Message-ID: <348739.c2481011274@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 10:16:42 +0000
+Message-ID: <348739.c2481149576@nixpkgs.nixlore.dev>
 In-Reply-To: <348739@nixpkgs.nixlore.dev>
 References: <348739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348739#issuecomment-2481011274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348739#issuecomment-2481149576
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after reading https://github.com/NixOS/nixpkgs/issues/287764 I think the issue is in a different place, CC @SomeoneSerge.
-
-I have a minimal NixOS setup, nothing but the driver, openvino, level-zero
-
-This is ldd of level-zero and openvino, they seem to point to different `libstdc++.so.6`
+Finally, I've fixed weird openvino stdenv and the rest of the puzzle started working
 ```
-root@nixos:~/lore/ > ldd /nix/store/9fgniggdbmqfz1i849fbvfc7a02j7qih-openvino-2024.4.1/runtime/lib/intel64/libopenvino_intel_npu_plugin.so
-/nix/store/9fgniggdbmqfz1i849fbvfc7a02j7qih-openvino-2024.4.1/runtime/lib/intel64/libopenvino_intel_npu_plugin.so: /nix/store/zrf9waqkpibfp8rlcc92zi2md8isprpx-gcc-12.4.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /nix/store/in99fi35k65maz0n521sinwqgbqqbkrl-level-zero-1.18.3/lib/libze_loader.so.1)
-        linux-vdso.so.1 (0x00007fc872726000)
-        libopenvino.so.2441 => /nix/store/9fgniggdbmqfz1i849fbvfc7a02j7qih-openvino-2024.4.1/runtime/lib/intel64/libopenvino.so.2441 (0x00007fc871400000)
-        libdl.so.2 => /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib/libdl.so.2 (0x00007fc87271b000)
-        libtbb.so.12 => /nix/store/2v7ljf8fqxknlnmr1l09f61q1vm272fb-tbb-2021.5.0/lib/libtbb.so.12 (0x00007fc8726c4000)
-        libze_loader.so.1 => /nix/store/in99fi35k65maz0n521sinwqgbqqbkrl-level-zero-1.18.3/lib/libze_loader.so.1 (0x00007fc8712f4000)
-        libstdc++.so.6 => /nix/store/zrf9waqkpibfp8rlcc92zi2md8isprpx-gcc-12.4.0-lib/lib/libstdc++.so.6 (0x00007fc871000000)
-        libm.so.6 => /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib/libm.so.6 (0x00007fc870f19000)
-        libgcc_s.so.1 => /nix/store/zrf9waqkpibfp8rlcc92zi2md8isprpx-gcc-12.4.0-lib/lib/libgcc_s.so.1 (0x00007fc8723df000)
-        libc.so.6 => /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib/libc.so.6 (0x00007fc870d20000)
-        /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib64/ld-linux-x86-64.so.2 (0x00007fc872728000)
-root@nixos:~/lore/ > ldd /nix/store/in99fi35k65maz0n521sinwqgbqqbkrl-level-zero-1.18.3/lib/libze_loader.so.1
-        linux-vdso.so.1 (0x00007fbf0ba99000)
-        libdl.so.2 => /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib/libdl.so.2 (0x00007fbf0b982000)
-        libstdc++.so.6 => /nix/store/s94fwp43xhzkvw8l8nqslskib99yifzi-gcc-13.3.0-lib/lib/libstdc++.so.6 (0x00007fbf0b600000)
-        libm.so.6 => /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib/libm.so.6 (0x00007fbf0b89b000)
-        libgcc_s.so.1 => /nix/store/s94fwp43xhzkvw8l8nqslskib99yifzi-gcc-13.3.0-lib/lib/libgcc_s.so.1 (0x00007fbf0b876000)
-        libc.so.6 => /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib/libc.so.6 (0x00007fbf0b407000)
-        /nix/store/3bvxjkkmwlymr0fssczhgi39c3aj1l7i-glibc-2.40-36/lib64/ld-linux-x86-64.so.2 (0x00007fbf0ba9b000)
+root@nixos:~/ > LD_LIBRARY_PATH=/nix/var/nix/profiles/system/sw/lib/ python -c 'import openvino as ov;import openvino.properties as props;core = ov.Core();print(core.get_property("NPU", props.device.full_name))'
+Intel(R) AI Boost
 ```
-https://github.com/NixOS/nixpkgs/blame/d211936a6614051aa950cf92290a500a350872e8/pkgs/by-name/op/openvino/package.nix#L39
+```
+AVAILABLE_DEVICES               : ['3720']
+CACHE_DIR                       :
+COMPILATION_NUM_THREADS         : 22
+DEVICE_ARCHITECTURE             : 3720
+DEVICE_GOPS                     : {<Type: 'float16'>: 0.0, <Type: 'float32'>: 0.0, <Type: 'int8_t'>: 0.0, <Type: 'uint8_t'>: 0.0}
+DEVICE_ID                       :
+DEVICE_PCI_INFO                 : {domain: 0 bus: 0 device: 0xb function: 0}
+DEVICE_TYPE                     : Type.INTEGRATED
+DEVICE_UUID                     : 80d1d11eb73811eab3de0242ac130004
+ENABLE_CPU_PINNING              : False
+EXECUTION_DEVICES               : NPU
+EXECUTION_MODE_HINT             : ExecutionMode.PERFORMANCE
+FULL_DEVICE_NAME                : Intel(R) AI Boost
+INFERENCE_PRECISION_HINT        : <Type: 'float16'>
+LOG_LEVEL                       : Level.ERR
+MODEL_PRIORITY                  : Priority.MEDIUM
+NPU_BYPASS_UMD_CACHING          : False
+NPU_COMPILATION_MODE_PARAMS     :
+NPU_DEVICE_ALLOC_MEM_SIZE       : 0
+NPU_DEVICE_TOTAL_MEM_SIZE       : 33138380800
+NPU_DRIVER_VERSION              : 315532800
+NPU_MAX_TILES                   : 2
+NPU_TILES                       : -1
+NPU_TURBO                       : False
+NUM_STREAMS                     : 1
+OPTIMAL_NUMBER_OF_INFER_REQUESTS: 1
+OPTIMIZATION_CAPABILITIES       : ['FP16', 'INT8', 'EXPORT_IMPORT']
+PERFORMANCE_HINT                : PerformanceMode.LATENCY
+PERFORMANCE_HINT_NUM_REQUESTS   : 1
+PERF_COUNT                      : False
+RANGE_FOR_ASYNC_INFER_REQUESTS  : (1, 10, 1)
+RANGE_FOR_STREAMS               : (1, 4)
+WORKLOAD_TYPE                   : WorkloadType.DEFAULT
+```
+yet having same issues with umd-tests
+```
+[ RUN      ] GraphApi.GetNativeBinaryUsingMemcpy
+/build/source/validation/umd-test/test_graph.cpp:70: Failure
+Expected: (graph) != (nullptr), actual: (nullptr) vs (nullptr)
+
+[  FAILED  ] GraphApi.GetNativeBinaryUsingMemcpy (0 ms)
+[ RUN      ] GraphApi.GetNativeBinaryWithoutMemcpy
+/build/source/validation/umd-test/test_graph.cpp:85: Failure
+Expected: (graph) != (nullptr), actual: (nullptr) vs (nullptr)
+
+[  FAILED  ] GraphApi.GetNativeBinaryWithoutMemcpy (0 ms)
+[ RUN      ] GraphApi.AppendGraphInitAndExecuteReturnsCorrectError
+/build/source/validation/umd-test/test_graph.cpp:97: Failure
+Expected: (graph) != (nullptr), actual: (nullptr) vs (nullptr)
+
+[  FAILED  ] GraphApi.AppendGraphInitAndExecuteReturnsCorrectError (0 ms)
+[ RUN      ] GraphApi.SetArgumentPropertiesReturnsCorrectError
+/build/source/validation/umd-test/test_graph.cpp:113: Failure
+Expected: (graph) != (nullptr), actual: (nullptr) vs (nullptr)
+
+[  FAILED  ] GraphApi.SetArgumentPropertiesReturnsCorrectError (0 ms)
+[ RUN      ] GraphApi.GetArgumentPropertiesReturnsCorrectProperties
+/build/source/validation/umd-test/test_graph.cpp:131: Failure
+Expected: (graph) != (nullptr), actual: (nullptr) vs (nullptr)
+
+[  FAILED  ] GraphApi.GetArgumentPropertiesReturnsCorrectProperties (0 ms)
+[ RUN      ] GraphApi.GetProperties2
+/build/source/validation/umd-test/test_graph.cpp:177: Failure
+Expected: (graph) != (nullptr), actual: (nullptr) vs (nullptr)
+
+[  FAILED  ] GraphApi.GetProperties2 (0 ms)
+[----------] 8 tests from GraphApi (2 ms total)
+
+[----------] 5 tests from CommandGraphLongThreaded
+[ RUN      ] CommandGraphLongThreaded.RunInferenceUseCommandQueueSynchronize/add_abc_2_Threads
+zsh: segmentation fault (core dumped)  LD_LIBRARY_PATH=/nix/var/nix/profiles/system/sw/lib npu-umd-test
+```

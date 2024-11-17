@@ -1,15 +1,17 @@
-From: "player131007" <player131007@users.noreply.github.com>
+From: "simon-bueler" <simon-bueler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces-systemd: improve default ethernet network matching
-Date: Sun, 17 Nov 2024 10:37:09 +0000
-Message-ID: <347283.c2481157268@nixpkgs.nixlore.dev>
-In-Reply-To: <347283@nixpkgs.nixlore.dev>
-References: <347283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Sun, 17 Nov 2024 15:47:39 +0000
+Message-ID: <347222.r2441060921@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347283#issuecomment-2481157268
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#pullrequestreview-2441060921
+X-GitHub-Login: simon-bueler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should keep them separate. A WLAN device could also be a hotspot or an ad-hoc network.
+Approved.
+
+Reviewed-by: simon-bueler <simon-bueler@users.noreply.github.com>

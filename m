@@ -1,38 +1,15 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_12.compiler-rt: fix build race aarch64-darwin
-Date: Sun, 17 Nov 2024 22:00:45 +0000
-Message-ID: <356819.patch.c5d97e05777a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] llvmPackages_12.compiler-rt: fix build race aarch64-darwin
+Date: Sun, 17 Nov 2024 22:00:59 +0000
+Message-ID: <356819.merged.1731880859@nixpkgs.nixlore.dev>
 In-Reply-To: <356819@nixpkgs.nixlore.dev>
 References: <356819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356819/commits/c5d97e05777a018712e2388ce736be80eb20b24a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356819
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/llvm/llvm-project/commit/b31080c596246bc26d2493cfd5e07f053cf9541c
-(cherry picked from commit 47a4caf4839500e93fed4ada995ee40586038e9e)
----
- pkgs/development/compilers/llvm/common/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index fa1f61bfd5d1..b53f76e96c11 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -1006,6 +1006,13 @@ let
-         ++ [
-           (metadata.getVersionFile "compiler-rt/X86-support-extension.patch") # Add support for i486 i586 i686 by reusing i386 config
-         ]
-+        ++ lib.optional (lib.versions.major metadata.release_version == "12") (fetchpatch {
-+          # fixes the parallel build on aarch64 darwin
-+          name = "fix-symlink-race-aarch64-darwin.patch";
-+          url = "https://github.com/llvm/llvm-project/commit/b31080c596246bc26d2493cfd5e07f053cf9541c.patch";
-+          relative = "compiler-rt";
-+          hash = "sha256-Cv2NC8402yU7QaTR6TzdH+qyWRy+tTote7KKWtKRWFQ=";
-+        })
-         ++ lib.optional (
-           lib.versions.major metadata.release_version == "12"
-           || (
+Merged into staging-24.11 as c2ec03988abdd603c304a125f29f5bdfe2b2396b.

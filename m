@@ -1,17 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuzzel: support building with librsvg backend
-Date: Sun, 17 Nov 2024 20:35:02 +0000
-Message-ID: <356621.r2441212530@nixpkgs.nixlore.dev>
-In-Reply-To: <356621@nixpkgs.nixlore.dev>
-References: <356621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.homematicip: 1.1.2 -> 1.1.3
+Date: Sun, 17 Nov 2024 20:35:57 +0000
+Message-ID: <356780.r2441213823@nixpkgs.nixlore.dev>
+In-Reply-To: <356780@nixpkgs.nixlore.dev>
+References: <356780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356621#pullrequestreview-2441212530
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356780#pullrequestreview-2441213823
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I actually like this solution a lot better. Just a few notes
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,47 +1,67 @@
-From: "barsoosayque" <barsoosayque@users.noreply.github.com>
+From: "barsoosayque" <shtoshich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] teal-language-server: dev-1 -> 0.0.5.1
-Date: Sun, 17 Nov 2024 09:56:06 +0000
-Message-ID: <356677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lusc_luv: init at 4.0.1-1
+Date: Sun, 17 Nov 2024 09:56:07 +0000
+Message-ID: <356677.patch.f7b46bfd5f41@nixpkgs.nixlore.dev>
+In-Reply-To: <356677@nixpkgs.nixlore.dev>
+References: <356677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677/commits/f7b46bfd5f410d3854dc519330adbb5c71c7a09c
 X-GitHub-Login: barsoosayque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have regenerated `teal-language-server`, `tl` and a new `lusc_luv` luarocks packages, since previous teal language server didn't work for me. I had to also update `tl`, which introduced a lock file that just failed to build the package. Also updated `cyan`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 25 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356677
-base-commit: d440628dda319389a2c9a104a06e50db4f8c19fa
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 5b1aed463def..a4496b177519 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -103,6 +103,7 @@ luazip,,,,,,
+ lush.nvim,,,https://luarocks.org/dev,,,teto
+ luuid,,,,20120509-2,,
+ luv,,,,1.48.0-2,,
++lusc_luv,,,,,,
+ lyaml,,,,,,lblasc
+ lz.n,,,,,,mrcjkb
+ lze,,,,,,birdee
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 8074651f393c..477a73951218 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2443,6 +2443,31 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++lusc_luv = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl, luaOlder, luv }:
++buildLuarocksPackage {
++  pname = "lusc_luv";
++  version = "4.0.1-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/lusc_luv-4.0.1-1.rockspec";
++    sha256 = "1bgk481ljfy8q7r3w9z1x5ix0dm6v444c7mf9nahlpyrz9skxakp";
++  }).outPath;
++  src = fetchFromGitHub {
++    owner = "svermeulen";
++    repo = "lusc_luv";
++    rev = "838b8f647911b1fcfe160ddce881409ea9b35acf";
++    hash = "sha256-xT3so0QHtzzLRNRb7yqfaRMwkl2bt1MP1xh8BkHKqqo=";
++  };
++
++  disabled = luaOlder "5.1";
++  propagatedBuildInputs = [ luv ];
++
++  meta = {
++    homepage = "https://github.com/svermeulen/lusc_luv";
++    description = "Structured Async/Concurrency for Lua using Luv";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ luv = callPackage({ buildLuarocksPackage, cmake, fetchurl, luaOlder }:
+ buildLuarocksPackage {
+   pname = "luv";

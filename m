@@ -1,29 +1,20 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] otb: init at 9.0.0
-Date: Sun, 17 Nov 2024 05:28:28 +0000
-Message-ID: <325630.rc1845294161@nixpkgs.nixlore.dev>
-In-Reply-To: <325630.rc1845249444@nixpkgs.nixlore.dev>
-References: <325630@nixpkgs.nixlore.dev> <325630.rc1845249444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.beanquery: init at 0.1.0
+Date: Sun, 17 Nov 2024 15:49:29 +0000
+Message-ID: <325917.rc1845494517@nixpkgs.nixlore.dev>
+In-Reply-To: <325917.patch.ea3e2b7b8332@nixpkgs.nixlore.dev>
+References: <325917@nixpkgs.nixlore.dev> <325917.patch.ea3e2b7b8332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325630#discussion_r1845294161
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917#discussion_r1845494517
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ot/otb/itk_4_13/package.nix b/pkgs/by-name/ot/otb/itk_4_13/package.nix
-> @@ -0,0 +1,146 @@
-> [...]
-> +    hdf5-cpp
-> +    libjpeg
-> +    libpng
-> +    libtiff
-> +    zlib
-> +  ];
-> +
-> +  meta = {
+> diff --git a/pkgs/development/python-modules/beanquery/default.nix b/pkgs/development/python-modules/beanquery/default.nix
+> @@ -0,0 +1,58 @@
+> +{ lib
+> +, beancount
 
-Thanks @FliegendeWurst !
-
-I have set the platforms to Linux.
+Please format with the new formatter.

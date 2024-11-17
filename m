@@ -1,51 +1,38 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] podman: 5.2.3 -> 5.3.0
-Date: Sun, 17 Nov 2024 16:26:46 +0000
-Message-ID: <356754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] podman: 5.2.3 -> 5.3.0
+Date: Sun, 17 Nov 2024 16:26:47 +0000
+Message-ID: <356754.patch.c877626bf37d@nixpkgs.nixlore.dev>
+In-Reply-To: <356754@nixpkgs.nixlore.dev>
+References: <356754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356754/commits/c877626bf37d28f328b3fd3885f0c848cc438b80
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating podman to [5.3.0](https://github.com/containers/podman/releases/tag/v5.3.0) mainly due to https://github.com/containers/podman/issues/23712 which fixes compatibility with some Docker API.
-
-Additionally, one of the patches must be updated due to https://github.com/containers/podman/commit/9febd2c27ad6708f1b49326ab00758e499a66617.
-
-This is my first PR in nixpkgs, please bear with me.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/podman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356754
-base-commit: c6ca98b3e9b2817dc664e1a9438f39e05c8bf009
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index 57ede5b8b161..c9c205b618a3 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -66,13 +66,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "podman";
+-  version = "5.2.3";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     rev = "v${version}";
+-    hash = "sha256-2FnUijeQhre7B4utsGGEGbMuuMVZlPDoM2di3z1d4vs=";
++    hash = "sha256-v7srZ1S4qnEOgXvhj+61tSWqzx9qFv0m3iBEUoMu7+U=";
+   };
+ 
+   patches = [

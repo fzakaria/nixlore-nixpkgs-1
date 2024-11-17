@@ -1,22 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.qtile-bonsai: init at 0.4.0
-Date: Sun, 17 Nov 2024 14:40:49 +0000
-Message-ID: <356700.c2481298025@nixpkgs.nixlore.dev>
-In-Reply-To: <356700@nixpkgs.nixlore.dev>
-References: <356700@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libretro.citra.src
+Date: Sun, 17 Nov 2024 14:43:06 +0000
+Message-ID: <356701.c2481298727@nixpkgs.nixlore.dev>
+In-Reply-To: <356701@nixpkgs.nixlore.dev>
+References: <356701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356700#issuecomment-2481298025
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356701#issuecomment-2481298727
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+unfortunately at this point it seems most reasonable to remove this and wait for https://github.com/azahar-emu/azahar to receive a libretro port, i believe
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356700`
-
----
-### `x86_64-linux`
+i wouldn't trust substituting lime3ds in because i'm almost certain nixpkgs maintainers will remove that shortly too... which makes sense because the upstream went into archive mode

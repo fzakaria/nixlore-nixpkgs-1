@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.captum: init at 0.7.0
-Date: Sun, 17 Nov 2024 18:40:17 +0000
-Message-ID: <356087.rc1845557262@nixpkgs.nixlore.dev>
-In-Reply-To: <356087.rc1845444641@nixpkgs.nixlore.dev>
-References: <356087@nixpkgs.nixlore.dev> <356087.rc1845444641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: 3.0.2 -> 3.0.3
+Date: Sun, 17 Nov 2024 18:41:21 +0000
+Message-ID: <356552.merged.1731868881@nixpkgs.nixlore.dev>
+In-Reply-To: <356552@nixpkgs.nixlore.dev>
+References: <356552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087#discussion_r1845557262
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356552
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/captum/default.nix b/pkgs/development/python-modules/captum/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +      "tests/influence/_core/test_tracin_validation.py"
-> +      "tests/influence/_core/test_tracin_xor.py"
-> +      "tests/insights/test_contribution.py"
-> +      "tests/module/test_binary_concrete_stochastic_gates.py"
-> +      "tests/module/test_gaussian_stochastic_gates.py"
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      "tests/attr/test_data_parallel.py"
-
-OK, I disabled that part to run Ofborg, get the log, add the comment, commit and re-request you for a review :D
+Merged into master as 3f173526f15f26139fa79001e1802a7d0c3e9ea9.

@@ -1,17 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gradle: 8.10.2 -> 8.12
-Date: Sun, 17 Nov 2024 15:12:57 +0000
-Message-ID: <356109.c2481311104@nixpkgs.nixlore.dev>
-In-Reply-To: <356109@nixpkgs.nixlore.dev>
-References: <356109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: 0.19.5 -> 0.19.7
+Date: Sun, 17 Nov 2024 15:16:57 +0000
+Message-ID: <356549.merged.1731856617@nixpkgs.nixlore.dev>
+In-Reply-To: <356549@nixpkgs.nixlore.dev>
+References: <356549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356109#issuecomment-2481311104
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356549
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst thanks. It looks like since the MITM cache in #272380 we (may) have to run dependency update for Gradle-built packages.
-
-I’ll run the updates and add refreshed `deps.json` for packages that need it.
+Merged into master as 8c87ca1d4866e34c36b1ba50ec491ce6a9dae668.

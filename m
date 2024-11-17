@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] llvmPackages_12.compiler-rt: fix build race aarch64-darwin
-Date: Sun, 17 Nov 2024 22:00:59 +0000
-Message-ID: <356819.merged.1731880859@nixpkgs.nixlore.dev>
-In-Reply-To: <356819@nixpkgs.nixlore.dev>
-References: <356819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
+Date: Sun, 17 Nov 2024 22:03:50 +0000
+Message-ID: <356763.r2441237240@nixpkgs.nixlore.dev>
+In-Reply-To: <356763@nixpkgs.nixlore.dev>
+References: <356763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356819
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#pullrequestreview-2441237240
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as c2ec03988abdd603c304a125f29f5bdfe2b2396b.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

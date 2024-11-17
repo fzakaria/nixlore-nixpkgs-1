@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stash: refactor; 0.25.1 -> 0.27.2; nixos/stash: init
-Date: Sat, 16 Nov 2024 05:53:35 +0000
-Message-ID: <323231.c2480421408@nixpkgs.nixlore.dev>
-In-Reply-To: <323231@nixpkgs.nixlore.dev>
-References: <323231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] wlr-layout-ui: 1.6.11 -> 1.6.14
+Date: Sun, 17 Nov 2024 16:31:54 +0000
+Message-ID: <323157.r2441083982@nixpkgs.nixlore.dev>
+In-Reply-To: <323157@nixpkgs.nixlore.dev>
+References: <323157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323231#issuecomment-2480421408
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323157#pullrequestreview-2441083982
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4843
+> The failing of "Check cherry-picks / check (pull_request_target)" is caused by different baseline versions of the package between 24.05 and 24.11. This should not be an issue.
+
+I suppose you could also cherry-pick the intermediate update. But the way here is also okay.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

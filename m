@@ -1,34 +1,31 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dwarf-fortress: expose dwarf-fortress-full and dfhack
-Date: Sun, 17 Nov 2024 08:03:55 +0000
-Message-ID: <356659.patch.8a3441a11243@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] release-notes: doc dwarf fortress improvements
+Date: Sun, 17 Nov 2024 08:03:56 +0000
+Message-ID: <356659.patch.9d7246e04697@nixpkgs.nixlore.dev>
 In-Reply-To: <356659@nixpkgs.nixlore.dev>
 References: <356659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356659/commits/8a3441a11243b2d20ebb7283fde6dd4173f29230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356659/commits/9d7246e04697c8009f0d70edcc60834645cbc78d
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/release-notes/rl-2505.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83f48cfe8b1f..151a61e8ab07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17182,9 +17182,9 @@ with pkgs;
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 7667e0912816..621b4a3d3e61 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -349,6 +349,8 @@
+   - Many androidenv packages are now searchable on [search.nixos.org](https://search.nixos.org).
+   - We now use the latest Google repositories, which should improve aarch64-darwin compatibility. The SDK now additionally evaluates on aarch64-linux, though not all packages are functional.
  
-   dwarf-fortress-packages = recurseIntoAttrs (callPackage ../games/dwarf-fortress { });
++- `dwarf-fortress` audio now works again. Additionally, the `dfhack` and `dwarf-fortress-full` packages are now exposed at toplevel, making it easier to install and play Dwarf Fortress. Note that `dwarf-fortress-full` is the Nixpkgs equivalent of the Dwarf Fortress Lazy Pack.
++
+ - `gerbera` now has wavpack support.
  
--  dwarf-fortress = dwarf-fortress-packages.dwarf-fortress;
-+  inherit (dwarf-fortress-packages) dwarf-fortress dwarf-fortress-full dwarf-therapist;
- 
--  dwarf-therapist = dwarf-fortress-packages.dwarf-therapist;
-+  dfhack = dwarf-fortress-packages.dwarf-fortress-full;
- 
-   dxx-rebirth = callPackage ../games/dxx-rebirth { };
- 
+ - GOverlay has been updated to 1.2, please check the [upstream changelog](https://github.com/benjamimgois/goverlay/releases) for more details.

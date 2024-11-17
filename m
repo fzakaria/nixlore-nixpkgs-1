@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autoconf-archive: fix quoting of m4_fatal
-Date: Sat, 16 Nov 2024 23:54:14 +0000
-Message-ID: <355948.rc1845261081@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 01:32:25 +0000
+Message-ID: <355948.rc1845270296@nixpkgs.nixlore.dev>
 In-Reply-To: <355948.rc1844485115@nixpkgs.nixlore.dev>
 References: <355948@nixpkgs.nixlore.dev> <355948.rc1844485115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355948#discussion_r1845261081
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355948#discussion_r1845270296
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    # fix https://bugs.gentoo.org/941845
 > +    (fetchurl {
 
-If there would be a circular dependency with a fetcher, we generally include patches directly in Nixpkgs. Using `fetchurl` for patches means that the patch might become unreproducible if the upstream service changes
+I've updated this to include the patches in nixpkgs.  There were two other similar patches that were merged together, so I grabbed them all.
+
+I think that's a good idea given these are small and it's a critical package.

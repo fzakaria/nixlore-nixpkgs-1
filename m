@@ -1,36 +1,40 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogun: disable hanging tests on aarch64-darwin
-Date: Sun, 17 Nov 2024 14:14:39 +0000
-Message-ID: <356715.patch.32aaefba0d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <356715@nixpkgs.nixlore.dev>
-References: <356715@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_jellyfin{,-web}_10.10.1_=E2=86=92_10.10.2?=
+Date: Sun, 17 Nov 2024 14:17:34 +0000
+Message-ID: <356716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356715/commits/32aaefba0d6aad89ea093dd360f52544e958f4f3
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356716
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/278380903/log/tail
+## Package Information
 
-Curiously, it doesn't hang on x86_64-darwin (but 1 test case fails)
+- Package name: jellyfin/jellyfin-web
+- Latest released version: 10.10.2
+- Current version on the unstable channel: 10.10.1
+- Current version on the stable/release channel: 10.9.11
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@nyanloutre @minijackson @purcell @jojosch
+
 ---
- pkgs/applications/science/machine-learning/shogun/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
-index 75bd2278d606..8eb480d0e39d 100644
---- a/pkgs/applications/science/machine-learning/shogun/default.nix
-+++ b/pkgs/applications/science/machine-learning/shogun/default.nix
-@@ -162,7 +162,9 @@ stdenv.mkDerivation rec {
- 
-   CXXFLAGS = "-faligned-new";
- 
--  doCheck = true;
-+  # The make process hangs when executing the last test case on aarch64-darwin,
-+  # needs more investigation
-+  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
- 
-   postUnpack = ''
-     mkdir -p $sourceRoot/third_party/{rxcpp,GoogleMock}
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356716

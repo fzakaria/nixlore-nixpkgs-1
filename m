@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.4 -> 2.13.5
-Date: Sun, 17 Nov 2024 17:07:39 +0000
-Message-ID: <356083.r2441102683@nixpkgs.nixlore.dev>
-In-Reply-To: <356083@nixpkgs.nixlore.dev>
-References: <356083@nixpkgs.nixlore.dev>
+Subject: Re: Jellyfin hardware acceleration crashes after update
+Date: Sun, 17 Nov 2024 17:27:46 +0000
+Message-ID: <356535.c2481393052@nixpkgs.nixlore.dev>
+In-Reply-To: <356535@nixpkgs.nixlore.dev>
+References: <356535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356083#pullrequestreview-2441102683
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356535#issuecomment-2481393052
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> After i updated my server today
 
-Changelog looks okay, thanks.
+Updated from what to what? Did the jellyfin version change? I see mention of a [similar issue here](https://github.com/jellyfin/jellyfin/issues/12076) that seems related to opencl versions, so perhaps other library versions included in your update are responsible for this regression.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+(Disclaimer: I'd find it hard to help much with the specific issue, not having a suitable Linux host available.)

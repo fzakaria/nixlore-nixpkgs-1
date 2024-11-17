@@ -1,91 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.a2wsgi: fix build
-Date: Sun, 17 Nov 2024 13:26:57 +0000
-Message-ID: <355656.c2481266653@nixpkgs.nixlore.dev>
-In-Reply-To: <355656@nixpkgs.nixlore.dev>
-References: <355656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
+Date: Sun, 17 Nov 2024 13:39:55 +0000
+Message-ID: <355723.rc1845467422@nixpkgs.nixlore.dev>
+In-Reply-To: <355723.rc1845447201@nixpkgs.nixlore.dev>
+References: <355723@nixpkgs.nixlore.dev> <355723.rc1845447201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355656#issuecomment-2481266653
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#discussion_r1845467422
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/nix-build-bazel-package-hacks.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/nix-build-bazel-package-hacks.patch
+> @@ -1,46 +1,37 @@
+> [...]
+> - 
+> -       /* At this point: This is a force fetch, a local repository, OR The repository cache is old or
+> -@@ -610,11 +600,12 @@ public final class RepositoryDelegatorFunction implements SkyFunction {
+> -         builder.append(escape(key)).append(" ").append(escape(value)).append("\n");
+> +-              .setExcludeFromVendoring(excludeRepoFromVendoring)
+> ++              .setDigest(digestWriter.writeMarkerFile(Collections.emptyMap()))
+> +               .build();
+> +         }
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355656`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.a2wsgi
-- python311Packages.a2wsgi.dist
-- python311Packages.baize
-- python311Packages.baize.dist
-- python311Packages.connexion
-- python311Packages.connexion.dist
-- python312Packages.a2wsgi
-- python312Packages.a2wsgi.dist
-- python312Packages.baize
-- python312Packages.baize.dist
-- python312Packages.connexion
-- python312Packages.connexion.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.a2wsgi
-- python311Packages.a2wsgi.dist
-- python311Packages.baize
-- python311Packages.baize.dist
-- python311Packages.connexion
-- python311Packages.connexion.dist
-- python312Packages.a2wsgi
-- python312Packages.a2wsgi.dist
-- python312Packages.baize
-- python312Packages.baize.dist
-- python312Packages.connexion
-- python312Packages.connexion.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.a2wsgi
-- python311Packages.a2wsgi.dist
-- python311Packages.baize
-- python311Packages.baize.dist
-- python311Packages.connexion
-- python311Packages.connexion.dist
-- python312Packages.a2wsgi
-- python312Packages.a2wsgi.dist
-- python312Packages.baize
-- python312Packages.baize.dist
-- python312Packages.connexion
-- python312Packages.connexion.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.a2wsgi
-- python311Packages.a2wsgi.dist
-- python311Packages.baize
-- python311Packages.baize.dist
-- python311Packages.connexion
-- python311Packages.connexion.dist
-- python312Packages.a2wsgi
-- python312Packages.a2wsgi.dist
-- python312Packages.baize
-- python312Packages.baize.dist
-- python312Packages.connexion
-- python312Packages.connexion.dist
+Extra nested block creates a nested lexical scope but `return` still refers to the enclosing function as there's no block-level returns. Added it to reduce formatting indentation diff against bazel upstream

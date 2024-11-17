@@ -1,49 +1,30 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "HPRIOR" <HPRIOR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] containerd: 1.7.23 -> 2.0.0
-Date: Sun, 17 Nov 2024 21:47:36 +0000
-Message-ID: <356618.c2481608693@nixpkgs.nixlore.dev>
-In-Reply-To: <356618@nixpkgs.nixlore.dev>
-References: <356618@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Sun, 17 Nov 2024 21:52:08 +0000
+Message-ID: <356803.c2481609941@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#issuecomment-2481608693
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2481609941
+X-GitHub-Login: HPRIOR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356618`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 20 packages built:
-
-- airlift
-- airlift.dist
-- charliecloud
-- containerd
-- containerd.doc
-- containerd.man
-- devcontainer
-- docker
-- docker-gc
-- docker-sbom
-- docker_25
-- docker_26
-- flintlock
-- fn-cli
-- nomad-driver-containerd
-- pipework
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- python312Packages.jupyter-repo2docker
-- python312Packages.jupyter-repo2docker.dist
+Getting the same error with: `nix build github:nixos/nixpkgs/release-24.05/#python311Packages.dnspython`
+```
+error: builder for '/nix/store/ar2ryb4ighb0x0wlzkq0yb5947xa8slz-python3.11-dnspython-2.6.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > E       AssertionError: False is not true
+       >
+       > tests/test_resolver_override.py:104: AssertionError
+       > ----------------------------- Captured stdout call -----------------------------
+       > NOT EQUIVALENT
+       > [(<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('2001:4860:4860::8844', 53, 0, 0)), (<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('2001:4860:4860::8888', 53, 0, 0))]
+       > [(<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('::ffff:8.8.4.4', 53, 0, 0)), (<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('::ffff:8.8.8.8', 53, 0, 0))]
+       > =========================== short test summary info ============================
+       > FAILED tests/test_resolver_override.py::OverrideSystemResolverTestCase::test_basic_getaddrinfo - AssertionError: False is not true
+       > =========== 1 failed, 1292 passed, 51 skipped, 1 deselected in 6.42s ===========
+       For full logs, run 'nix log /nix/store/ar2ryb4ighb0x0wlzkq0yb5947xa8slz-python3.11-dnspython-2.6.1.drv'.
+```

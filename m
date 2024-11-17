@@ -1,69 +1,48 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lib/test-driver: remove legacy args handling
-Date: Sun, 17 Nov 2024 15:25:34 +0000
-Message-ID: <356735.patch.71306e6b3665@nixpkgs.nixlore.dev>
-In-Reply-To: <356735@nixpkgs.nixlore.dev>
-References: <356735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] luaPackages: refactor custom busted nlua checkPhases; {busted, nlua}: add meta.mainProgram
+Date: Sun, 17 Nov 2024 15:27:14 +0000
+Message-ID: <356736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356735/commits/71306e6b36657f3987214611ec863a891334bf5a
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356736
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scheduled for removal in 24.11, so let's follow through.
+## Things done
+While working on https://github.com/NixOS/nixpkgs/pull/352277 I enabled the checkPhase for vimPlugins. I noticed that nativeCheckInputs don't propogate down to vimPlugin's with the luaAttr. Refactoring the checkPhase to carry the store path of the `busted` and `nlua` binaries.
 
-Added in #291544.
+Breaking this off to remove the noise from the neovimRequireCheckHook diff.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/lib/test-driver/test_driver/driver.py | 37 ---------------------
- 1 file changed, 37 deletions(-)
 
-diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-index 0f01bd6d0ab4..50d299788eda 100644
---- a/nixos/lib/test-driver/test_driver/driver.py
-+++ b/nixos/lib/test-driver/test_driver/driver.py
-@@ -210,43 +210,6 @@ class Driver:
-         name: Optional[str] = None,
-         keep_vm_state: bool = False,
-     ) -> Machine:
--        # Legacy args handling
--        # FIXME: remove after 24.05
--        if isinstance(start_command, dict):
--            if name is not None or keep_vm_state:
--                raise TypeError(
--                    "Dictionary passed to create_machine must be the only argument"
--                )
--
--            args = start_command
--            start_command = args.pop("startCommand", SENTINEL)
--
--            if start_command is SENTINEL:
--                raise TypeError(
--                    "Dictionary passed to create_machine must contain startCommand"
--                )
--
--            if not isinstance(start_command, str):
--                raise TypeError(
--                    f"startCommand must be a string, got: {repr(start_command)}"
--                )
--
--            name = args.pop("name", None)
--            keep_vm_state = args.pop("keep_vm_state", False)
--
--            if args:
--                raise TypeError(
--                    f"Unsupported arguments passed to create_machine: {args}"
--                )
--
--            self.logger.warning(
--                Fore.YELLOW
--                + Style.BRIGHT
--                + "WARNING: Using create_machine with a single dictionary argument is deprecated and will be removed in NixOS 24.11"
--                + Style.RESET_ALL
--            )
--        # End legacy args handling
--
-         tmp_dir = get_tmp_dir()
- 
-         cmd = NixStartScript(start_command)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356736
+base-commit: 7d0c987cea2abfb0fa487f23be4f38c2a29daf00

@@ -1,47 +1,134 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Alberto Merino" <amerinor01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] icestudio: init at 0-unstable-2024-07-11
-Date: Sun, 17 Nov 2024 18:09:19 +0000
-Message-ID: <356775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] icestudio: init at 0-unstable-2024-07-11
+Date: Sun, 17 Nov 2024 18:09:20 +0000
+Message-ID: <356775.patch.16722a0ccf2d@nixpkgs.nixlore.dev>
+In-Reply-To: <356775@nixpkgs.nixlore.dev>
+References: <356775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356775/commits/16722a0ccf2da24c8974863b2c678305e45335ed
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #326358 and #324068
+Co-authored-by: Abdullah Imad <me@imad.nyc>
+Co-authored-by: Alberto Merino <amerinor01@gmail.com>
+Co-authored-by: Enric Morales <me@enric.me>
+Co-authored-by: Jack Leightcap <jack@leightcap.com>
+Co-authored-by: Roland Coeurjoly <rolandcoeurjoly@gmail.com>
+Signed-off-by: Jack Leightcap <jack@leightcap.com>
 
-## Things done
+Fixed formatting
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Fedi Jamoussi <Fedi.Jamoussi@protonmail.ch>
 ---
+ pkgs/by-name/ic/icestudio/package.nix | 99 +++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/ic/icestudio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356775
-base-commit: ebada934ba4fd393f8dd89e8fc3a32a95e83c098
+diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
+new file mode 100644
+index 000000000000..11b484dec191
+--- /dev/null
++++ b/pkgs/by-name/ic/icestudio/package.nix
+@@ -0,0 +1,99 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildNpmPackage,
++  nwjs,
++  makeWrapper,
++  python3,
++  fetchurl,
++}:
++
++let
++  # Use unstable because it has improvements for finding python
++  version = "0-unstable-2024-07-11";
++
++  src = fetchFromGitHub {
++    owner = "FPGAwars";
++    repo = "icestudio";
++    rev = "5df95bfbcc9540675897256e0a372f8039b534c5";
++    hash = "sha256-0HETAeR8OCsu7caP8SbBVYSLQIxMKjV1flR24MizSnU=";
++  };
++
++  collection = fetchurl {
++    url = "https://github.com/FPGAwars/collection-default/archive/v0.4.1.zip";
++    hash = "sha256-F2cAqkTPC7xfGnPQiS8lTrD4y34EkHFUEDPVaYzVVg8=";
++  };
++
++  app = buildNpmPackage {
++    pname = "icestudio-app";
++    inherit version src;
++    sourceRoot = "${src.name}/app";
++    npmDepsHash = "sha256-gfkLW8OaCpaq5KHBhttqMTQPfhUCs22ii6UvNxqWnsQ=";
++    dontNpmBuild = true;
++    installPhase = ''
++      cp -r . $out
++    '';
++  };
++in
++buildNpmPackage rec {
++  inherit version src;
++  pname = "icestudio";
++  npmDepsHash = "sha256-K90zgKHqNEvjjM20YaXa24J0dGA2MESNvzvsr31AR2Y=";
++  npmFlags = [
++    # Use the legacy dependency resolution, with less strict version
++    # requirements for transative dependencies
++    "--legacy-peer-deps"
++
++    # We want to avoid call the scripts/postInstall.sh until we copy the
++    # collection and app derivation we do that on installPhase
++    "--ignore-scripts"
++  ];
++
++  buildPhase = ''
++    # step 1: Copy the `app` derivation into the folder expected for grunt
++    cp -r ${app}/* app
++
++    # step 2: Copy the cached `collection` derivation into the cache location
++    # so that grunt avoids downloading it
++    install -m444 -D ${collection} cache/collection/collection-default.zip
++
++    ./node_modules/.bin/grunt getcollection
++
++    # step 3: use grunt to distribute package
++    # TODO: support aarch64
++    ./node_modules/.bin/grunt dist \
++        --platform=none    `# skip platform-specific steps` \
++        --dont-build-nwjs  `# use the nwjs package shipped by Nix` \
++        --dont-clean-tmp   `# skip cleaning the tmp folder as we'll use it in $out`
++  '';
++
++  installPhase = ''
++    cp -r dist/tmp $out
++    mkdir -p $out/share/applications
++    cp res/AppImage/icestudio.AppDir/Icestudio.desktop $out/share/applications/
++    substituteInPlace $out/share/applications/Icestudio.desktop \
++      --replace-fail "/usr/bin/icestudio" "$out/bin/icestudio"
++    makeWrapper ${nwjs}/bin/nw $out/bin/${pname} \
++        --add-flags $out \
++        --prefix PATH : "${python3}/bin"
++
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ python3 ];
++
++  meta = {
++    description = "Visual editor for open FPGA boards";
++    homepage = "https://github.com/FPGAwars/icestudio/";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [
++      kiike
++      jleightcap
++      rcoeurjoly
++      amerino
++    ];
++    mainProgram = "icestudio";
++    platforms = lib.platforms.linux;
++  };
++}

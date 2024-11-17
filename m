@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.remote-sshfs-nvim: init at 2024-08-29
-Date: Sat, 16 Nov 2024 21:02:24 +0000
-Message-ID: <348018.r2440804351@nixpkgs.nixlore.dev>
-In-Reply-To: <348018@nixpkgs.nixlore.dev>
-References: <348018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freecad: make customizable
+Date: Sun, 17 Nov 2024 01:11:22 +0000
+Message-ID: <347776.c2480878060@nixpkgs.nixlore.dev>
+In-Reply-To: <347776@nixpkgs.nixlore.dev>
+References: <347776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348018#pullrequestreview-2440804351
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776#issuecomment-2480878060
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+In the meantime, freecad is at rc4, maybe worthwhile coordinating with #356605 to avoid unnecessary merge conflicts.

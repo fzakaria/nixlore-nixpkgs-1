@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use pbkdf2 in luksFormat example in manual
-Date: Sun, 17 Nov 2024 12:03:26 +0000
-Message-ID: <324753.c2481226846@nixpkgs.nixlore.dev>
-In-Reply-To: <324753@nixpkgs.nixlore.dev>
-References: <324753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Init: chromium-bin
+Date: Sun, 17 Nov 2024 15:55:28 +0000
+Message-ID: <324701.rc1845496290@nixpkgs.nixlore.dev>
+In-Reply-To: <324701.patch.ee482c089a30@nixpkgs.nixlore.dev>
+References: <324701@nixpkgs.nixlore.dev> <324701.patch.ee482c089a30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324753#issuecomment-2481226846
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701#discussion_r1845496290
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably not recommend GRUB in the manual at all, since it’s undermaintained both upstream and in NixOS.
+> diff --git a/pkgs/applications/networking/browsers/chromium-bin/default.nix b/pkgs/applications/networking/browsers/chromium-bin/default.nix
+
+Should be in pkgs/by-name

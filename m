@@ -1,22 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
-Date: Sun, 17 Nov 2024 11:25:16 +0000
-Message-ID: <356688.rc1845413991@nixpkgs.nixlore.dev>
-In-Reply-To: <356688.rc1845413006@nixpkgs.nixlore.dev>
-References: <356688@nixpkgs.nixlore.dev> <356688.rc1845413006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] luckybackup: support wayland
+Date: Sun, 17 Nov 2024 11:25:44 +0000
+Message-ID: <356696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#discussion_r1845413991
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356696
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -20,6 +20,7 @@ in
->      (mkAliasOptionModuleMD [ "environment" "checkConfigurationOptions" ] [ "_module" "check" ])
->  
->      # Completely removed modules
-> +    (mkRemovedOptionModule [ "boot" "loader" "raspberrypi" ] "The raspberrypi boot loader has been removed.")
+Bot-based backport to `release-24.11`, triggered by a label in #356565.
 
-Right. Added a link to the PR that deprecated it, that should explain the reasoning better than I can.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356696
+base-commit: 19c8994e0c8d21e458885e51df495c25dab3e4f8

@@ -1,19 +1,19 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-crosshair: init at 0.1.0-unstable-2024-05-09
-Date: Sun, 10 Nov 2024 09:15:37 +0000
-Message-ID: <315950.c2466653894@nixpkgs.nixlore.dev>
-In-Reply-To: <315950@nixpkgs.nixlore.dev>
-References: <315950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homer: init at 24.04.1
+Date: Sun, 17 Nov 2024 17:25:24 +0000
+Message-ID: <315813.rc1845544232@nixpkgs.nixlore.dev>
+In-Reply-To: <315813.patch.b7d4c8ed8527@nixpkgs.nixlore.dev>
+References: <315813@nixpkgs.nixlore.dev> <315813.patch.b7d4c8ed8527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315950#issuecomment-2466653894
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315813#discussion_r1845544232
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 315950` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ho/homer/package.nix b/pkgs/by-name/ho/homer/package.nix
+> @@ -0,0 +1,46 @@
+> +{ stdenvNoCC, lib, buildNpmPackage, fetchFromGitHub, nodejs, pnpm_8 }:
 
-  1 package built:
-
-- wl-crosshair
+Please format with the new formatter.

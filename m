@@ -1,53 +1,351 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
-Date: Sun, 17 Nov 2024 20:16:47 +0000
-Message-ID: <356796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/apparmor: Format
+Date: Sun, 17 Nov 2024 20:16:48 +0000
+Message-ID: <356796.patch.4d07e306ade6@nixpkgs.nixlore.dev>
+In-Reply-To: <356796@nixpkgs.nixlore.dev>
+References: <356796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796/commits/4d07e306ade6e3f29b0f6a8b47208312d6786d21
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AppArmor profiles are files written to `/etc/apparmor.d/<name>`. Previously, profiles were defined with a string and written to a store entry, then linked into the etc path. However, this makes little sense if one wants to use profiles that are already files in the nix store, e.g. when using rules from `roddhjav-apparmor-rules` (which is absolutely broken currently, but that is a different topic; PR for that coming eventually). This change in the module exposes an option `security.apparmor.policies.<name>.path` with which a path to a profile can be directly symlinked into the apparmor directory, without first reading and rewriting that file into nix store again. This should boost nixos eval times on systems using prebuilt apparmor rules and makes prebuilding/caching apparmor rulesets via nix possible.
-
-AppArmor profiles always fall within a tristate of `enable`, `disable`, `complain`. It makes no sense to have two boolean options instead of a neat enum config for the tristate. Therefore, i added that tristate, removing the two bools in the process.
-
-The apparmor nixos test breaks often. While testing this PR, i noticed the test failing on master/nixos-unstable too. Therefore, i included a fix to the nixos test.
-
-Yes, the two removed bools are a breaking change. However, the path option addition is inert, it does not break definitions of apparmor policies defined via string.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/apparmor.nix | 262 +++++++++++++++++-----------
+ 1 file changed, 157 insertions(+), 105 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356796
-base-commit: 76abc4faf6a35e9c2fb4c6bb480d6593bad39d4c
+diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+index e463e48f675e..87dde1ad50a9 100644
+--- a/nixos/modules/security/apparmor.nix
++++ b/nixos/modules/security/apparmor.nix
+@@ -1,20 +1,42 @@
+-{ config, lib, pkgs, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
+ let
+-  inherit (builtins) attrNames head map match readFile;
++  inherit (builtins)
++    attrNames
++    head
++    map
++    match
++    readFile
++    ;
+   inherit (lib) types;
+   inherit (config.environment) etc;
+   cfg = config.security.apparmor;
+-  mkDisableOption = name: lib.mkEnableOption name // {
+-    default = true;
+-    example = false;
+-  };
++  mkDisableOption =
++    name:
++    lib.mkEnableOption name
++    // {
++      default = true;
++      example = false;
++    };
+   enabledPolicies = lib.filterAttrs (n: p: p.enable) cfg.policies;
+ in
+ 
+ {
+   imports = [
+-    (lib.mkRemovedOptionModule [ "security" "apparmor" "confineSUIDApplications" ] "Please use the new options: `security.apparmor.policies.<policy>.enable'.")
+-    (lib.mkRemovedOptionModule [ "security" "apparmor" "profiles" ] "Please use the new option: `security.apparmor.policies'.")
++    (lib.mkRemovedOptionModule [
++      "security"
++      "apparmor"
++      "confineSUIDApplications"
++    ] "Please use the new options: `security.apparmor.policies.<policy>.enable'.")
++    (lib.mkRemovedOptionModule [
++      "security"
++      "apparmor"
++      "profiles"
++    ] "Please use the new option: `security.apparmor.policies'.")
+     apparmor/includes.nix
+     apparmor/profiles.nix
+   ];
+@@ -42,22 +64,27 @@ in
+         description = ''
+           AppArmor policies.
+         '';
+-        type = types.attrsOf (types.submodule ({ name, config, ... }: {
+-          options = {
+-            enable = mkDisableOption "loading of the profile into the kernel";
+-            enforce = mkDisableOption "enforcing of the policy or only complain in the logs";
+-            profile = lib.mkOption {
+-              description = "The policy of the profile.";
+-              type = types.lines;
+-              apply = pkgs.writeText name;
+-            };
+-          };
+-        }));
+-        default = {};
++        type = types.attrsOf (
++          types.submodule (
++            { name, config, ... }:
++            {
++              options = {
++                enable = mkDisableOption "loading of the profile into the kernel";
++                enforce = mkDisableOption "enforcing of the policy or only complain in the logs";
++                profile = lib.mkOption {
++                  description = "The policy of the profile.";
++                  type = types.lines;
++                  apply = pkgs.writeText name;
++                };
++              };
++            }
++          )
++        );
++        default = { };
+       };
+       includes = lib.mkOption {
+         type = types.attrsOf types.lines;
+-        default = {};
++        default = { };
+         description = ''
+           List of paths to be added to AppArmor's searched paths
+           when resolving `include` directives.
+@@ -66,7 +93,7 @@ in
+       };
+       packages = lib.mkOption {
+         type = types.listOf types.package;
+-        default = [];
++        default = [ ];
+         description = "List of packages to be added to AppArmor's include path";
+       };
+       enableCache = lib.mkEnableOption ''
+@@ -90,13 +117,12 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    assertions = map (policy:
+-      { assertion = match ".*/.*" policy == null;
+-        message = "`security.apparmor.policies.\"${policy}\"' must not contain a slash.";
+-        # Because, for instance, aa-remove-unknown uses profiles_names_list() in rc.apparmor.functions
+-        # which does not recurse into sub-directories.
+-      }
+-    ) (attrNames cfg.policies);
++    assertions = map (policy: {
++      assertion = match ".*/.*" policy == null;
++      message = "`security.apparmor.policies.\"${policy}\"' must not contain a slash.";
++      # Because, for instance, aa-remove-unknown uses profiles_names_list() in rc.apparmor.functions
++      # which does not recurse into sub-directories.
++    }) (attrNames cfg.policies);
+ 
+     environment.systemPackages = [
+       pkgs.apparmor-utils
+@@ -105,67 +131,81 @@ in
+     environment.etc."apparmor.d".source = pkgs.linkFarm "apparmor.d" (
+       # It's important to put only enabledPolicies here and not all cfg.policies
+       # because aa-remove-unknown reads profiles from all /etc/apparmor.d/*
+-      lib.mapAttrsToList (name: p: { inherit name; path = p.profile; }) enabledPolicies ++
+-      lib.mapAttrsToList (name: path: { inherit name path; }) cfg.includes
++      lib.mapAttrsToList (name: p: {
++        inherit name;
++        path = p.profile;
++      }) enabledPolicies
++      ++ lib.mapAttrsToList (name: path: { inherit name path; }) cfg.includes
+     );
+-    environment.etc."apparmor/parser.conf".text = ''
++    environment.etc."apparmor/parser.conf".text =
++      ''
+         ${if cfg.enableCache then "write-cache" else "skip-cache"}
+         cache-loc /var/cache/apparmor
+         Include /etc/apparmor.d
+-      '' +
+-      lib.concatMapStrings (p: "Include ${p}/etc/apparmor.d\n") cfg.packages;
++      ''
++      + lib.concatMapStrings (p: "Include ${p}/etc/apparmor.d\n") cfg.packages;
+     # For aa-logprof
+-    environment.etc."apparmor/apparmor.conf".text = ''
+-    '';
++    environment.etc."apparmor/apparmor.conf".text = '''';
+     # For aa-logprof
+     environment.etc."apparmor/severity.db".source = pkgs.apparmor-utils + "/etc/apparmor/severity.db";
+-    environment.etc."apparmor/logprof.conf".source = pkgs.runCommand "logprof.conf" {
+-      header = ''
+-        [settings]
+-          # /etc/apparmor.d/ is read-only on NixOS
+-          profiledir = /var/cache/apparmor/logprof
+-          inactive_profiledir = /etc/apparmor.d/disable
+-          # Use: journalctl -b --since today --grep audit: | aa-logprof
+-          logfiles = /dev/stdin
+-
+-          parser = ${pkgs.apparmor-parser}/bin/apparmor_parser
+-          ldd = ${pkgs.glibc.bin}/bin/ldd
+-          logger = ${pkgs.util-linux}/bin/logger
+-
+-          # customize how file ownership permissions are presented
+-          # 0 - off
+-          # 1 - default of what ever mode the log reported
+-          # 2 - force the new permissions to be user
+-          # 3 - force all perms on the rule to be user
+-          default_owner_prompt = 1
+-
+-          custom_includes = /etc/apparmor.d ${lib.concatMapStringsSep " " (p: "${p}/etc/apparmor.d") cfg.packages}
+-
+-        [qualifiers]
+-          ${pkgs.runtimeShell} = icnu
+-          ${pkgs.bashInteractive}/bin/sh = icnu
+-          ${pkgs.bashInteractive}/bin/bash = icnu
+-          ${config.users.defaultUserShell} = icnu
+-      '';
+-      footer = "${pkgs.apparmor-utils}/etc/apparmor/logprof.conf";
+-      passAsFile = [ "header" ];
+-    } ''
+-      cp $headerPath $out
+-      sed '1,/\[qualifiers\]/d' $footer >> $out
+-    '';
+-
+-    boot.kernelParams = [ "apparmor=1" "security=apparmor" ];
++    environment.etc."apparmor/logprof.conf".source =
++      pkgs.runCommand "logprof.conf"
++        {
++          header = ''
++            [settings]
++              # /etc/apparmor.d/ is read-only on NixOS
++              profiledir = /var/cache/apparmor/logprof
++              inactive_profiledir = /etc/apparmor.d/disable
++              # Use: journalctl -b --since today --grep audit: | aa-logprof
++              logfiles = /dev/stdin
++
++              parser = ${pkgs.apparmor-parser}/bin/apparmor_parser
++              ldd = ${pkgs.glibc.bin}/bin/ldd
++              logger = ${pkgs.util-linux}/bin/logger
++
++              # customize how file ownership permissions are presented
++              # 0 - off
++              # 1 - default of what ever mode the log reported
++              # 2 - force the new permissions to be user
++              # 3 - force all perms on the rule to be user
++              default_owner_prompt = 1
++
++              custom_includes = /etc/apparmor.d ${
++                lib.concatMapStringsSep " " (p: "${p}/etc/apparmor.d") cfg.packages
++              }
++
++            [qualifiers]
++              ${pkgs.runtimeShell} = icnu
++              ${pkgs.bashInteractive}/bin/sh = icnu
++              ${pkgs.bashInteractive}/bin/bash = icnu
++              ${config.users.defaultUserShell} = icnu
++          '';
++          footer = "${pkgs.apparmor-utils}/etc/apparmor/logprof.conf";
++          passAsFile = [ "header" ];
++        }
++        ''
++          cp $headerPath $out
++          sed '1,/\[qualifiers\]/d' $footer >> $out
++        '';
++
++    boot.kernelParams = [
++      "apparmor=1"
++      "security=apparmor"
++    ];
+ 
+     systemd.services.apparmor = {
+       after = [
+         "local-fs.target"
+         "systemd-journald-audit.socket"
+       ];
+-      before = [ "sysinit.target" "shutdown.target" ];
++      before = [
++        "sysinit.target"
++        "shutdown.target"
++      ];
+       conflicts = [ "shutdown.target" ];
+       wantedBy = [ "multi-user.target" ];
+       unitConfig = {
+-        Description="Load AppArmor policies";
++        Description = "Load AppArmor policies";
+         DefaultDependencies = "no";
+         ConditionSecurity = "apparmor";
+       };
+@@ -176,37 +216,49 @@ in
+         etc."apparmor/parser.conf".source
+         etc."apparmor.d".source
+       ];
+-      serviceConfig = let
+-        killUnconfinedConfinables = pkgs.writeShellScript "apparmor-kill" ''
+-          set -eu
+-          ${pkgs.apparmor-bin-utils}/bin/aa-status --json |
+-          ${pkgs.jq}/bin/jq --raw-output '.processes | .[] | .[] | select (.status == "unconfined") | .pid' |
+-          xargs --verbose --no-run-if-empty --delimiter='\n' \
+-          kill
+-        '';
+-        commonOpts = p: "--verbose --show-cache ${lib.optionalString (!p.enforce) "--complain "}${p.profile}";
+-        in {
+-        Type = "oneshot";
+-        RemainAfterExit = "yes";
+-        ExecStartPre = "${pkgs.apparmor-utils}/bin/aa-teardown";
+-        ExecStart = lib.mapAttrsToList (n: p: "${pkgs.apparmor-parser}/bin/apparmor_parser --add ${commonOpts p}") enabledPolicies;
+-        ExecStartPost = lib.optional cfg.killUnconfinedConfinables killUnconfinedConfinables;
+-        ExecReload =
+-          # Add or replace into the kernel profiles in enabledPolicies
+-          # (because AppArmor can do that without stopping the processes already confined).
+-          lib.mapAttrsToList (n: p: "${pkgs.apparmor-parser}/bin/apparmor_parser --replace ${commonOpts p}") enabledPolicies ++
+-          # Remove from the kernel any profile whose name is not
+-          # one of the names within the content of the profiles in enabledPolicies
+-          # (indirectly read from /etc/apparmor.d/*, without recursing into sub-directory).
+-          # Note that this does not remove profiles dynamically generated by libvirt.
+-          [ "${pkgs.apparmor-utils}/bin/aa-remove-unknown" ] ++
+-          # Optionally kill the processes which are unconfined but now have a profile loaded
+-          # (because AppArmor can only start to confine new processes).
+-          lib.optional cfg.killUnconfinedConfinables killUnconfinedConfinables;
+-        ExecStop = "${pkgs.apparmor-utils}/bin/aa-teardown";
+-        CacheDirectory = [ "apparmor" "apparmor/logprof" ];
+-        CacheDirectoryMode = "0700";
+-      };
++      serviceConfig =
++        let
++          killUnconfinedConfinables = pkgs.writeShellScript "apparmor-kill" ''
++            set -eu
++            ${pkgs.apparmor-bin-utils}/bin/aa-status --json |
++            ${pkgs.jq}/bin/jq --raw-output '.processes | .[] | .[] | select (.status == "unconfined") | .pid' |
++            xargs --verbose --no-run-if-empty --delimiter='\n' \
++            kill
++          '';
++          commonOpts =
++            p: "--verbose --show-cache ${lib.optionalString (!p.enforce) "--complain "}${p.profile}";
++        in
++        {
++          Type = "oneshot";
++          RemainAfterExit = "yes";
++          ExecStartPre = "${pkgs.apparmor-utils}/bin/aa-teardown";
++          ExecStart = lib.mapAttrsToList (
++            n: p: "${pkgs.apparmor-parser}/bin/apparmor_parser --add ${commonOpts p}"
++          ) enabledPolicies;
++          ExecStartPost = lib.optional cfg.killUnconfinedConfinables killUnconfinedConfinables;
++          ExecReload =
++            # Add or replace into the kernel profiles in enabledPolicies
++            # (because AppArmor can do that without stopping the processes already confined).
++            lib.mapAttrsToList (
++              n: p: "${pkgs.apparmor-parser}/bin/apparmor_parser --replace ${commonOpts p}"
++            ) enabledPolicies
++            ++
++              # Remove from the kernel any profile whose name is not
++              # one of the names within the content of the profiles in enabledPolicies
++              # (indirectly read from /etc/apparmor.d/*, without recursing into sub-directory).
++              # Note that this does not remove profiles dynamically generated by libvirt.
++              [ "${pkgs.apparmor-utils}/bin/aa-remove-unknown" ]
++            ++
++              # Optionally kill the processes which are unconfined but now have a profile loaded
++              # (because AppArmor can only start to confine new processes).
++              lib.optional cfg.killUnconfinedConfinables killUnconfinedConfinables;
++          ExecStop = "${pkgs.apparmor-utils}/bin/aa-teardown";
++          CacheDirectory = [
++            "apparmor"
++            "apparmor/logprof"
++          ];
++          CacheDirectoryMode = "0700";
++        };
+     };
+   };
+ 

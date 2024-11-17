@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "ALameLlama" <ALameLlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: migrate to the new rust fetcher
-Date: Sun, 17 Nov 2024 21:58:58 +0000
-Message-ID: <356385.c2481612883@nixpkgs.nixlore.dev>
-In-Reply-To: <356385@nixpkgs.nixlore.dev>
-References: <356385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pay-respects: actually import the module
+Date: Sun, 17 Nov 2024 21:59:33 +0000
+Message-ID: <356231.c2481613051@nixpkgs.nixlore.dev>
+In-Reply-To: <356231@nixpkgs.nixlore.dev>
+References: <356231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2481612883
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356231#issuecomment-2481613051
+X-GitHub-Login: ALameLlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if you intend to add more packages and which, but for e.g. zed-editor I migrated to the new fetcher in #356757 and it works fine.
+I noticed they've also updated the package too if we wanted to bump the version too in this pr

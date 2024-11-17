@@ -1,26 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
-Date: Sun, 17 Nov 2024 16:44:11 +0000
-Message-ID: <355723.c2481363246@nixpkgs.nixlore.dev>
-In-Reply-To: <355723@nixpkgs.nixlore.dev>
-References: <355723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] opensc: 0.25.1 -> 0.26.0
+Date: Sun, 17 Nov 2024 16:50:45 +0000
+Message-ID: <355910.c2481367818@nixpkgs.nixlore.dev>
+In-Reply-To: <355910@nixpkgs.nixlore.dev>
+References: <355910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#issuecomment-2481363246
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355910#issuecomment-2481367818
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Do you mind doing the same cherry picks against 24.11?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355723`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bazel_7
+@numinit If you mean `release-24.11` then I think there's nothing to do because the branch already contains the relevant commits

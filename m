@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add shell override for NixOS bash location
-Date: Fri, 15 Nov 2024 20:10:30 +0000
-Message-ID: <272711.closed.1731701430@nixpkgs.nixlore.dev>
-In-Reply-To: <272711@nixpkgs.nixlore.dev>
-References: <272711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libtensorflow: 2.13.0 -> 2.14.0
+Date: Sun, 17 Nov 2024 22:43:42 +0000
+Message-ID: <272838.c2481645945@nixpkgs.nixlore.dev>
+In-Reply-To: <272838@nixpkgs.nixlore.dev>
+References: <272838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272711
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272838#issuecomment-2481645945
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Figured out that `pypi_psutil` led to the deps hashes being unstable on `aarch64-linux`. They need to be recomputed now, but should hopefully be stable afterwards.

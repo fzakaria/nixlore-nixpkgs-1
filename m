@@ -1,47 +1,90 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lvtk: 1.2.0 -> 1.2.0-unstable-2024-11-06
-Date: Sun, 17 Nov 2024 06:48:15 +0000
-Message-ID: <356644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pugl: init at 0-unstable-2024-10-06
+Date: Sun, 17 Nov 2024 06:48:16 +0000
+Message-ID: <356644.patch.6e68add23712@nixpkgs.nixlore.dev>
+In-Reply-To: <356644@nixpkgs.nixlore.dev>
+References: <356644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356644/commits/6e68add23712c0004b421d82c9a1e4e5f9e7d8d3
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pu/pugl/package.nix | 65 ++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/pu/pugl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356644
-base-commit: 27bc5d4ffa431a6c78706846dabb4ef08ebc8e36
+diff --git a/pkgs/by-name/pu/pugl/package.nix b/pkgs/by-name/pu/pugl/package.nix
+new file mode 100644
+index 000000000000..2af38bb31d1b
+--- /dev/null
++++ b/pkgs/by-name/pu/pugl/package.nix
+@@ -0,0 +1,65 @@
++{
++  stdenv,
++  lib,
++  meson,
++  fetchFromGitHub,
++  pkg-config,
++  xorg,
++  libGL,
++  cairo,
++  glslang,
++  python3,
++  doxygen,
++  vulkan-loader,
++  vulkan-headers,
++  sphinx,
++  sphinxygen,
++  ninja,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pugl";
++  version = "0-unstable-2024-10-06";
++
++  src = fetchFromGitHub {
++    owner = "lv2";
++    repo = "pugl";
++    rev = "edd13c1b952b16633861855fcdbdd164e87b3c0a";
++    hash = "sha256-s7uvA3F16VxJgaKlQWQP9rQtzzlD1NuebIgR5L3yHw4=";
++  };
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    python3
++    pkg-config
++    doxygen
++    glslang
++    sphinxygen
++    sphinx
++    python3.pkgs.sphinx-lv2-theme
++  ];
++
++  buildInputs = [
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXrandr
++    libGL
++    vulkan-loader
++    vulkan-headers
++    xorg.libXext
++    cairo
++  ];
++
++  meta = {
++    homepage = "https://github.com/lv2/pugl";
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.isc;
++    description = "Minimal portable API for embeddable GUIs";
++  };
++})

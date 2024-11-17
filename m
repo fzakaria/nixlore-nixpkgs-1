@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pg-semver: init at 0.40.0
-Date: Sun, 17 Nov 2024 13:58:45 +0000
-Message-ID: <341014.rc1845471278@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 13:58:59 +0000
+Message-ID: <341014.rc1845471313@nixpkgs.nixlore.dev>
 In-Reply-To: <341014.patch.60533972eca4@nixpkgs.nixlore.dev>
 References: <341014@nixpkgs.nixlore.dev> <341014.patch.60533972eca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#discussion_r1845471278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#discussion_r1845471313
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
 > @@ -0,0 +1,40 @@
-> [...]
-> +  buildPostgresqlExtension,
-> +}:
-> +
-> +buildPostgresqlExtension (finalAttrs: {
-> +  pname = "pg-semver";
-> +  version = "0.40.0";
-> +
-> +  buildInputs = postgresql.buildInputs;
+> +{
+> +  lib,
+> +  stdenv,
 
-Are those really needed?
-I can compile the package without this. `buildPostgresqlExtension` already sets buildInputs.
+Since we're doing another iteration anyways: can you remove the `stdenv` here, it's unused.

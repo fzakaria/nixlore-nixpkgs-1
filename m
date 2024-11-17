@@ -1,19 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: backport netrc regression fix
-Date: Sun, 17 Nov 2024 03:10:50 +0000
-Message-ID: <356133.c2480905582@nixpkgs.nixlore.dev>
-In-Reply-To: <356133@nixpkgs.nixlore.dev>
-References: <356133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
+Date: Sun, 17 Nov 2024 03:11:08 +0000
+Message-ID: <356497.rc1845279630@nixpkgs.nixlore.dev>
+In-Reply-To: <356497.patch.3431d2041aeb@nixpkgs.nixlore.dev>
+References: <356497@nixpkgs.nixlore.dev> <356497.patch.3431d2041aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356133#issuecomment-2480905582
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845279630
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin package fails to build? 
+> diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    upscayl-ncnn
+> +  ];
+> +
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
 
-> How much of a delay do you think this could have
-
-For starters, I think we should merge and backport this to not delay it further. As for the exact time @vcunat can probably answer that. Not familiar with hydra.
+```suggestion
+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+```

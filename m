@@ -1,33 +1,36 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] lammps: remove mpi passthru
-Date: Sun, 17 Nov 2024 15:20:52 +0000
-Message-ID: <356732.patch.6c258ee2bd97@nixpkgs.nixlore.dev>
-In-Reply-To: <356732@nixpkgs.nixlore.dev>
-References: <356732@nixpkgs.nixlore.dev>
+Subject: Package request: factoriolab
+Date: Sun, 17 Nov 2024 15:21:50 +0000
+Message-ID: <356733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356732/commits/6c258ee2bd97c5211e582a59398cb1765f77ebb3
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356733
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Scheduled for 24.05.
----
- pkgs/by-name/la/lammps/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/la/lammps/package.nix b/pkgs/by-name/la/lammps/package.nix
-index 496ea81b0b48..28e98e37dc38 100644
---- a/pkgs/by-name/la/lammps/package.nix
-+++ b/pkgs/by-name/la/lammps/package.nix
-@@ -70,9 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   passthru = {
--    # Remove these at some point - perhaps after release 23.11. See discussion at:
--    # https://github.com/NixOS/nixpkgs/pull/238771#discussion_r1235459961
--    mpi = throw "`lammps-mpi.passthru.mpi` was removed in favor of `extraBuildInputs`";
-     inherit packages;
-     inherit extraCmakeFlags;
-     inherit extraBuildInputs;
+[FactorioLab](https://factoriolab.github.io) is a tool for calculating resource and factory requirements for factory games like Factorio, Dyson Sphere Program, Satisfactory, Captain of Industry, Techtonica and Final Factory.
+
+## Metadata
+
+* homepage URL: https://factoriolab.github.io
+* source URL: https://github.com/factoriolab/factoriolab
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356733

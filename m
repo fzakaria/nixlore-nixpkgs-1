@@ -1,16 +1,28 @@
-From: "xinyangli" <xinyangli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocis: init at 5.0.9
-Date: Sun, 17 Nov 2024 02:29:14 +0000
-Message-ID: <340706.c2480896035@nixpkgs.nixlore.dev>
-In-Reply-To: <340706@nixpkgs.nixlore.dev>
-References: <340706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pg-semver: init at 0.40.0
+Date: Sun, 17 Nov 2024 13:58:45 +0000
+Message-ID: <341014.rc1845471278@nixpkgs.nixlore.dev>
+In-Reply-To: <341014.patch.60533972eca4@nixpkgs.nixlore.dev>
+References: <341014@nixpkgs.nixlore.dev> <341014.patch.60533972eca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706#issuecomment-2480896035
-X-GitHub-Login: xinyangli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341014#discussion_r1845471278
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add updateScript
-- Bump to 5.0.9 from 5.0.7
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  buildPostgresqlExtension,
+> +}:
+> +
+> +buildPostgresqlExtension (finalAttrs: {
+> +  pname = "pg-semver";
+> +  version = "0.40.0";
+> +
+> +  buildInputs = postgresql.buildInputs;
+
+Are those really needed?
+I can compile the package without this. `buildPostgresqlExtension` already sets buildInputs.

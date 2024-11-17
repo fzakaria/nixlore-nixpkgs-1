@@ -1,42 +1,32 @@
 From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mullvad-vpn: 2024.6 -> 2024.7
-Date: Sun, 17 Nov 2024 22:40:34 +0000
-Message-ID: <356825.patch.d753a00a5a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-vpn add darwin as badPlatform
+Date: Sun, 17 Nov 2024 22:40:35 +0000
+Message-ID: <356825.patch.0ce0839bc2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <356825@nixpkgs.nixlore.dev>
 References: <356825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356825/commits/d753a00a5a84b436881a1d6a861d7c0dbd81ad24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356825/commits/0ce0839bc2f6d94109424f4c09491ceade4243d0
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mullvad-vpn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mullvad-vpn/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index 098051c72fb1..025fe29a45d9 100644
+index 025fe29a45d9..0257ea973c9e 100644
 --- a/pkgs/applications/networking/mullvad-vpn/default.nix
 +++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -64,7 +64,7 @@ let
-     systemd
-   ];
- 
--  version = "2024.6";
-+  version = "2024.7";
- 
-   selectSystem = attrs: attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-@@ -74,8 +74,8 @@ let
+@@ -138,7 +138,8 @@ stdenv.mkDerivation {
+     changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${version}/CHANGELOG.md";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.gpl3Only;
+-    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    platforms = platforms.unix ;
++    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
+     maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
    };
- 
-   hash = selectSystem {
--    x86_64-linux = "sha256-paP9W23AbA9O4MiTdF5r7N50GgT4xu2vb9ktfBdPqDM=";
--    aarch64-linux = "sha256-5FRPjiLyWDe7RNlhkiF4NUaCxVkfXZbxeoQxNAAls/I=";
-+    x86_64-linux = "sha256-l6uWrOzMzn8bF5iZzfa/xffLIvAPsCaLwzcRPRW3t0o=";
-+    aarch64-linux = "sha256-/RLTjhkiH9WdYO56njnxQyJ0nSaAq/awrkm0NhctFZY=";
-   };
- in
  

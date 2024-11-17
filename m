@@ -1,30 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuzzel: support building with librsvg backend
-Date: Sun, 17 Nov 2024 20:31:25 +0000
-Message-ID: <356621.rc1845637517@nixpkgs.nixlore.dev>
-In-Reply-To: <356621.patch.b5c19b4cb003@nixpkgs.nixlore.dev>
-References: <356621@nixpkgs.nixlore.dev> <356621.patch.b5c19b4cb003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.daqp: 0.5.1 -> 0.6.0
+Date: Sun, 17 Nov 2024 20:31:28 +0000
+Message-ID: <356631.merged.1731875488@nixpkgs.nixlore.dev>
+In-Reply-To: <356631@nixpkgs.nixlore.dev>
+References: <356631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356621#discussion_r1845637517
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356631
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-> @@ -54,14 +56,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    mesonBuildType = "release";
->  
-> -  mesonFlags = [
-> -    "-Denable-cairo=${if enableCairo then "enabled" else "disabled"}"
-> -    "-Dpng-backend=${if pngSupport then "libpng" else "none"}"
-> -    "-Dsvg-backend=${if svgSupport then "nanosvg" else "none"}"
-> +  mesonFlags = with lib; [
-> +    (mesonOption "enable-cairo" (if enableCairo then "enabled" else "disabled"))
-
-```suggestion
-    (mesonEnable "enable-cairo" enableCairo)
-```
-https://noogle.dev/f/lib/mesonEnable can do this for us
+Merged into master as 99a77cafdb6addc605315027a0b23df7f32e12c5.

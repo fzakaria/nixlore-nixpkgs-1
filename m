@@ -1,27 +1,19 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fuzzel: support building with librsvg backend
-Date: Sun, 17 Nov 2024 06:56:27 +0000
-Message-ID: <356621.rc1845311051@nixpkgs.nixlore.dev>
-In-Reply-To: <356621.patch.b5c19b4cb003@nixpkgs.nixlore.dev>
-References: <356621@nixpkgs.nixlore.dev> <356621.patch.b5c19b4cb003@nixpkgs.nixlore.dev>
+Date: Sun, 17 Nov 2024 06:58:56 +0000
+Message-ID: <356621.r2440867480@nixpkgs.nixlore.dev>
+In-Reply-To: <356621@nixpkgs.nixlore.dev>
+References: <356621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356621#discussion_r1845311051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356621#pullrequestreview-2440867480
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-> @@ -54,14 +55,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    mesonBuildType = "release";
->  
->    mesonFlags = [
->      "-Denable-cairo=${if enableCairo then "enabled" else "disabled"}"
->      "-Dpng-backend=${if pngSupport then "libpng" else "none"}"
-> -    "-Dsvg-backend=${if svgSupport then "nanosvg" else "none"}"
-> +    "-Dsvg-backend=${svgBackend}"
+Approved.
 
-Nitpick: we could also use `(lib.mesonFeature "svg-backend" svgBackend)` here (and with the other flags)
+LGTM. We may want to look into making this backwards compatible with the previous override if backporting to 24.11, though -- it could be done pretty easily  with something like `svgBackend ? if svgSupport then "nanosvg" else "none”`
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

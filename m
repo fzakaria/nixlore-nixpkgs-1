@@ -1,45 +1,66 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lact: 0.5.6 -> 0.6.0
-Date: Sun, 17 Nov 2024 03:07:49 +0000
-Message-ID: <356625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lact: 0.5.6 -> 0.6.0
+Date: Sun, 17 Nov 2024 03:07:50 +0000
+Message-ID: <356625.patch.4248ace0609b@nixpkgs.nixlore.dev>
+In-Reply-To: <356625@nixpkgs.nixlore.dev>
+References: <356625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356625/commits/4248ace0609ba2aed84fba30742368ec8a736692
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/la/lact/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356625
-base-commit: cd43d6867192ddfb98ba106065a89790e2722b3f
+diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+index ed6a4db40ffa..9118e4c79906 100644
+--- a/pkgs/by-name/la/lact/package.nix
++++ b/pkgs/by-name/la/lact/package.nix
+@@ -14,16 +14,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lact";
+-  version = "0.5.6";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ilya-zlobintsev";
+     repo = "LACT";
+     rev = "v${version}";
+-    hash = "sha256-iz6Pl+A7Y/Ljot3QH2GaopgtfuYLpTLSq6uSprQ2EEU=";
++    hash = "sha256-goNwLtVjNY3O/BhFrCcM3X11dtM34XgfHL6bh+YFoIY=";
+   };
+ 
+-  cargoHash = "sha256-uoMkz+0Jr07GpMRUKuJvrTTSAGdhLf35q/8but1fwIk=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-rgpBmoGCNMU5nFVxzNtqsPaOn93mHW5P2isKgbP9UN4=";
+ 
+   nativeBuildInputs = [
+     blueprint-compiler
+@@ -40,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   checkFlags = [
+     # tries and fails to initialize gtk
+-    "--skip=app::root_stack::thermals_page::fan_curve_frame::tests::set_get_curve"
++    "--skip=app::pages::thermals_page::fan_curve_frame::tests::set_get_curve"
+   ];
+ 
+   postPatch = ''
+@@ -52,13 +53,6 @@ rustPlatform.buildRustPackage rec {
+ 
+     substituteInPlace res/io.github.lact-linux.desktop \
+       --replace Exec={lact,$out/bin/lact}
+-
+-    pushd $cargoDepsCopy/pciid-parser
+-    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+-    substituteInPlace src/lib.rs --subst-var-by hwdata ${hwdata}
+-    substituteInPlace .cargo-checksum.json \
+-      --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
+-    popd
+   '';
+ 
+   postInstall = ''

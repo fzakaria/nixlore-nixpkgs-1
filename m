@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.homematicip: 1.1.2 -> 1.1.3
-Date: Sun, 17 Nov 2024 18:22:49 +0000
-Message-ID: <356780.patch.71810b3dfd2a@nixpkgs.nixlore.dev>
-In-Reply-To: <356780@nixpkgs.nixlore.dev>
-References: <356780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "systemd: revert boot-breaking systemd-boot change"
+Date: Sun, 17 Nov 2024 18:23:43 +0000
+Message-ID: <356686.c2481417274@nixpkgs.nixlore.dev>
+In-Reply-To: <356686@nixpkgs.nixlore.dev>
+References: <356686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356780/commits/71810b3dfd2a4f9b410be9d4dc2404e846dff0e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356686#issuecomment-2481417274
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index 28a7cfb3b969..093ba26cdb51 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "homematicip";
--  version = "1.1.2";
-+  version = "1.1.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-f1KjBYwLqQbA6TbQ3ZZ8TgvGe1USbYYNjsni2vsnTP8=";
-+    hash = "sha256-LRljuGOuGwAuZEVYFci5tAb8c15ePR6QYwlTM0hXMgU=";
-   };
- 
-   build-system = [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-356686-to-release-24.11 origin/release-24.11
+cd .worktree/backport-356686-to-release-24.11
+git switch --create backport-356686-to-release-24.11
+git cherry-pick -x 19853b79530b5c99e5e1412aaf9721e0ec3b70bb
+```

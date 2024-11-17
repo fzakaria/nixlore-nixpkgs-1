@@ -1,59 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.captum: init at 0.7.0
-Date: Sun, 17 Nov 2024 20:09:28 +0000
-Message-ID: <356087.c2481517874@nixpkgs.nixlore.dev>
-In-Reply-To: <356087@nixpkgs.nixlore.dev>
-References: <356087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
+Date: Sun, 17 Nov 2024 20:10:16 +0000
+Message-ID: <356504.c2481520454@nixpkgs.nixlore.dev>
+In-Reply-To: <356504@nixpkgs.nixlore.dev>
+References: <356504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087#issuecomment-2481517874
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#issuecomment-2481520454
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm getting this test error on darwin:
+```
+failures:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356087`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
+---- test_clipboard::clipboard_success stdout ----
+thread 'test_clipboard::clipboard_success' panicked at tests/test_clipboard.rs:22:42:
+called `Result::unwrap()` on an `Err` value: ClipboardNotSupported - "The selected clipboard is not supported with the current system configuration."
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```

@@ -1,24 +1,17 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: allow origin url ending without slash
-Date: Sun, 17 Nov 2024 22:20:57 +0000
-Message-ID: <355216.rc1845674493@nixpkgs.nixlore.dev>
-In-Reply-To: <355216.rc1837001628@nixpkgs.nixlore.dev>
-References: <355216@nixpkgs.nixlore.dev> <355216.rc1837001628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] objfw: fetch from the original fossil instance; 1.2 -> 1.2.1
+Date: Sun, 17 Nov 2024 23:21:31 +0000
+Message-ID: <355278.r2441265817@nixpkgs.nixlore.dev>
+In-Reply-To: <355278@nixpkgs.nixlore.dev>
+References: <355278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355216#discussion_r1845674493
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355278#pullrequestreview-2441265817
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-> @@ -502,13 +502,13 @@ in
->                };
->  
->                originUrl = mkOption {
-> -                description = "The origin URL of the service. OAuth2 redirects will only be allowed to sites under this origin. Must end with a slash.";
-> +                description = "The redirect URL of the service. By default this needs to exactly match the OAuth2 redirect target. When disabling strict-redirect-uri kanidm will only match by origin.";
+Approved.
 
-Well. I think we misunderstood, while you are able to change the strict-redirect-uri setting as of 1.4 it doesn't work anymore and will always be enabled.
-I've changed the description.
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

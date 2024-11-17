@@ -1,19 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.2 -> 1.9.3
-Date: Sun, 17 Nov 2024 16:15:21 +0000
-Message-ID: <356568.r2441079113@nixpkgs.nixlore.dev>
-In-Reply-To: <356568@nixpkgs.nixlore.dev>
-References: <356568@nixpkgs.nixlore.dev>
+Subject: Re: Some haskellPackages on x86_64-darwin have a broken package db due to store corruption on a Hydra builder
+Date: Sun, 17 Nov 2024 16:15:44 +0000
+Message-ID: <356741.c2481339556@nixpkgs.nixlore.dev>
+In-Reply-To: <356741@nixpkgs.nixlore.dev>
+References: <356741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356568#pullrequestreview-2441079113
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356741#issuecomment-2481339556
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Notice the hash difference
 
-adding my review again since bot re-requested it from me
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+What hash do you mean? Note that Haskell packages are not bit for bit reproducible, so output hashes are not worth comparing.

@@ -1,94 +1,74 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.curated-tokenizers: init at 0.0.8
-Date: Sun, 17 Nov 2024 13:05:08 +0000
-Message-ID: <356705.patch.648c8933d33a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.curated-transformers: init at 0.1.1
+Date: Sun, 17 Nov 2024 13:05:09 +0000
+Message-ID: <356705.patch.cc51d5006fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <356705@nixpkgs.nixlore.dev>
 References: <356705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705/commits/648c8933d33ac726ba65e744ee69deb4e6c0eabc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705/commits/cc51d5006fa31d20f3b5a02cfd59ffd21be75692
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../curated-tokenizers/default.nix            | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/curated-tokenizers/default.nix
+ .../curated-transformers/default.nix          | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/curated-transformers/default.nix
 
-diff --git a/pkgs/development/python-modules/curated-tokenizers/default.nix b/pkgs/development/python-modules/curated-tokenizers/default.nix
+diff --git a/pkgs/development/python-modules/curated-transformers/default.nix b/pkgs/development/python-modules/curated-transformers/default.nix
 new file mode 100644
-index 000000000000..77f4a77f906b
+index 000000000000..32a52a5fd06a
 --- /dev/null
-+++ b/pkgs/development/python-modules/curated-tokenizers/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/curated-transformers/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  cython,
 +  setuptools,
-+  regex,
-+  pytestCheckHook,
++  torch,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "curated-tokenizers";
-+  version = "0.0.9";
++  pname = "curated-transformers";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "explosion";
-+    repo = "curated-tokenizers";
++    repo = "curated-transformers";
 +    tag = "v${version}";
-+    hash = "sha256-P8kpPnaU3el7sc/vUn4waQN+JV7F9b49i6BtC4BFfIg=";
-+    fetchSubmodules = true;
++    hash = "sha256-QhJZnQIa9TilwdQCUlxnQCEc6Suj669cht6WHUAr/Gw=";
 +  };
 +
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    regex
-+  ];
++  dependencies = [ torch ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # Explicitly set the path to avoid running vendored
-+  # sentencepiece tests.
-+  pytestFlagsArray = [ "tests" ];
-+
-+  preCheck = ''
-+    # avoid local paths, relative imports wont resolve correctly
-+    mv curated_tokenizers/tests tests
-+    rm -r curated_tokenizers
-+  '';
-+
-+  pythonImportsCheck = [ "curated_tokenizers" ];
++  # Unit tests are hard to use, since most tests rely on downloading
++  # models from Hugging Face Hub.
++  pythonImportCheck = [ "curated_transformers" ];
 +
 +  meta = with lib; {
-+    description = "Lightweight piece tokenization library";
-+    homepage = "https://github.com/explosion/curated-tokenizers";
-+    changelog = "https://github.com/explosion/curated-tokenizers/releases/tag/v${version}";
++    description = "PyTorch library of curated Transformer models and their composable components";
++    homepage = "https://github.com/explosion/curated-transformers";
++    changelog = "https://github.com/explosion/curated-transformers/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ danieldk ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bfc7dbd61102..585511d44bf1 100644
+index 585511d44bf1..6af7b60b7a02 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2791,6 +2791,8 @@ self: super: with self; {
+@@ -2793,6 +2793,8 @@ self: super: with self; {
  
-   cu2qu = callPackage ../development/python-modules/cu2qu { };
+   curated-tokenizers = callPackage ../development/python-modules/curated-tokenizers { };
  
-+  curated-tokenizers = callPackage ../development/python-modules/curated-tokenizers { };
++  curated-transformers = callPackage ../development/python-modules/curated-transformers { };
 +
    customtkinter = callPackage ../development/python-modules/customtkinter { };
  

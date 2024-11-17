@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] alt-tab-macos: 6.73.0 -> 7.2.0
-Date: Sun, 17 Nov 2024 13:54:25 +0000
-Message-ID: <354522.merged.1731851665@nixpkgs.nixlore.dev>
-In-Reply-To: <354522@nixpkgs.nixlore.dev>
-References: <354522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] opencommit: init at 3.2.1
+Date: Sun, 17 Nov 2024 13:54:46 +0000
+Message-ID: <354432.merged.1731851686@nixpkgs.nixlore.dev>
+In-Reply-To: <354432@nixpkgs.nixlore.dev>
+References: <354432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354432
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d9b9f316967455a7ed1ca32d10f078181a90c85e.
+Merged into release-24.05 as 5be621c4b1395691041db2a1fdf4021275fc8611.

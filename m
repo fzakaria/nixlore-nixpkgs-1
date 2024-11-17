@@ -1,17 +1,15 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: 3.0.2 -> 3.0.3
-Date: Sun, 17 Nov 2024 09:32:47 +0000
-Message-ID: <356552.r2440905243@nixpkgs.nixlore.dev>
-In-Reply-To: <356552@nixpkgs.nixlore.dev>
-References: <356552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyfa: 2.60.2 -> 2.61.0
+Date: Sun, 17 Nov 2024 09:34:10 +0000
+Message-ID: <356168.closed.1731836050@nixpkgs.nixlore.dev>
+In-Reply-To: <356168@nixpkgs.nixlore.dev>
+References: <356168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356552#pullrequestreview-2440905243
-X-GitHub-Login: kraanzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356168
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kraanzu <kraanzu@users.noreply.github.com>
+Closed without merging.

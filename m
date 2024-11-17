@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
-Date: Sun, 17 Nov 2024 11:13:51 +0000
-Message-ID: <356688.c2481189216@nixpkgs.nixlore.dev>
-In-Reply-To: <356688@nixpkgs.nixlore.dev>
-References: <356688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83Packages.phpstan: fix hash
+Date: Sun, 17 Nov 2024 11:14:47 +0000
+Message-ID: <356691.r2440972000@nixpkgs.nixlore.dev>
+In-Reply-To: <356691@nixpkgs.nixlore.dev>
+References: <356691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#issuecomment-2481189216
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356691#pullrequestreview-2440972000
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should put an error in `rename.nix`.
+Approved.
 
-Something like this?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,45 +1,114 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bambu-studio: 01.09.07.52 > 01.10.01.50
-Date: Sun, 17 Nov 2024 09:35:35 +0000
-Message-ID: <356673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bambu-studio: 01.09.07.52 > 01.10.01.50
+Date: Sun, 17 Nov 2024 09:35:36 +0000
+Message-ID: <356673.patch.1dd96bb0f4ab@nixpkgs.nixlore.dev>
+In-Reply-To: <356673@nixpkgs.nixlore.dev>
+References: <356673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356673/commits/1dd96bb0f4ab4e539f6a1caf8941513c5bb12287
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/bambu-studio/default.nix             | 15 +++++++------
+ .../patches/meshboolean-const.patch           | 21 -------------------
+ 2 files changed, 9 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bambu-studio/patches/meshboolean-const.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356673
-base-commit: c8021779cd365b58838ed456a37d9a0858ba6f80
+diff --git a/pkgs/applications/misc/bambu-studio/default.nix b/pkgs/applications/misc/bambu-studio/default.nix
+index 168c3ccf72f9..d5aafeb2bb8f 100644
+--- a/pkgs/applications/misc/bambu-studio/default.nix
++++ b/pkgs/applications/misc/bambu-studio/default.nix
+@@ -8,11 +8,12 @@
+   wrapGAppsHook3,
+   boost180,
+   cereal,
+-  cgal_5,
++  cgal,
+   curl,
+   dbus,
+   eigen,
+   expat,
++  ffmpeg,
+   gcc-unwrapped,
+   glew,
+   glfw,
+@@ -55,13 +56,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "bambu-studio";
+-  version = "01.09.07.52";
++  version = "01.10.01.50";
+ 
+   src = fetchFromGitHub {
+     owner = "bambulab";
+     repo = "BambuStudio";
+     rev = "v${version}";
+-    hash = "sha256-fhH4N29P/ysdHHbZt+FnBl3+QtTNhbVE3j4ZnFJyJH0=";
++    hash = "sha256-7mkrPl2CQSfc1lRjl1ilwxdYcK5iRU//QGKmdCicK30=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -74,11 +75,12 @@ stdenv.mkDerivation rec {
+     binutils
+     boost180
+     cereal
+-    cgal_5
++    cgal
+     curl
+     dbus
+     eigen
+     expat
++    ffmpeg
+     gcc-unwrapped
+     glew
+     glfw
+@@ -109,8 +111,6 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Fix for webkitgtk linking
+     ./patches/0001-not-for-upstream-CMakeLists-Link-against-webkit2gtk-.patch
+-    # Fix build with cgal-5.6.1+
+-    ./patches/meshboolean-const.patch
+     # Fix an issue with
+     ./patches/dont-link-opencv-world-bambu.patch
+   ];
+@@ -149,6 +149,9 @@ stdenv.mkDerivation rec {
+     "-DSLIC3R_FHS=1"
+     "-DSLIC3R_GTK=3"
+ 
++    # Skips installing ffmpeg, since we BYO.
++    "-DFLATPAK=1"
++
+     # BambuStudio-specific
+     "-DBBL_RELEASE_TO_PUBLIC=1"
+     "-DBBL_INTERNAL_TESTING=0"
+diff --git a/pkgs/applications/misc/bambu-studio/patches/meshboolean-const.patch b/pkgs/applications/misc/bambu-studio/patches/meshboolean-const.patch
+deleted file mode 100644
+index 68e72591d8f4..000000000000
+--- a/pkgs/applications/misc/bambu-studio/patches/meshboolean-const.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-Fix build with cgal 5.6.1+
+-
+-diff --git a/src/libslic3r/MeshBoolean.cpp b/src/libslic3r/MeshBoolean.cpp
+-index 50bbc099..b05245d3 100644
+---- a/src/libslic3r/MeshBoolean.cpp
+-+++ b/src/libslic3r/MeshBoolean.cpp
+-@@ -200,12 +200,12 @@ indexed_triangle_set cgal_to_indexed_triangle_set(const _Mesh &cgalmesh)
+-     const auto &vertices = cgalmesh.vertices();
+-     int vsize = int(vertices.size());
+-
+--    for (auto &vi : vertices) {
+-+    for (const auto &vi : vertices) {
+-         auto &v = cgalmesh.point(vi); // Don't ask...
+-         its.vertices.emplace_back(to_vec3f(v));
+-     }
+-
+--    for (auto &face : faces) {
+-+    for (const auto &face : faces) {
+-         auto vtc = cgalmesh.vertices_around_face(cgalmesh.halfedge(face));
+-
+-         int i = 0;

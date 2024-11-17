@@ -1,19 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hostapd: allow octothorpe characters in SAE password
-Date: Sun, 17 Nov 2024 20:06:24 +0000
-Message-ID: <356079.r2441189770@nixpkgs.nixlore.dev>
-In-Reply-To: <356079@nixpkgs.nixlore.dev>
-References: <356079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] flashprog: 1.2 -> 1.3
+Date: Sun, 17 Nov 2024 20:09:08 +0000
+Message-ID: <356203.r2441196880@nixpkgs.nixlore.dev>
+In-Reply-To: <356203@nixpkgs.nixlore.dev>
+References: <356203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356079#pullrequestreview-2441189770
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356203#pullrequestreview-2441196880
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks!
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>

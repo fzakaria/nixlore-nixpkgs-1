@@ -1,15 +1,29 @@
-From: "technobaboo" <technobaboo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Thu, 14 Nov 2024 22:06:20 +0000
-Message-ID: <316975.c2477501295@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbugs: switch to new upstream
+Date: Sun, 17 Nov 2024 17:29:29 +0000
+Message-ID: <316714.rc1845544954@nixpkgs.nixlore.dev>
+In-Reply-To: <316714.patch.6a0e9fede34c@nixpkgs.nixlore.dev>
+References: <316714@nixpkgs.nixlore.dev> <316714.patch.6a0e9fede34c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2477501295
-X-GitHub-Login: technobaboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316714#discussion_r1845544954
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i honestly have no clue what's happening here, the way stardust works is that the server creates a unix domain socket at `$XDG_RUNTIME_DIR/stardust-0` and `$XDG_RUNTIME_DIR/wayland-<lowest free number>` and monado/wivrn make `$XDG_RUNTIME_DIR/monado_comp_ipc` there and then the stardust clients, wayland apps, openxr runtime libraries, etc. connect to those and send messages.
+> diff --git a/pkgs/applications/science/machine-learning/openbugs/default.nix b/pkgs/applications/science/machine-learning/openbugs/default.nix
+> @@ -1,22 +1,28 @@
+> [...]
+> +    rev = "cd921342ba13ee89ee60f9aebd2e96c42bd59ae3";
+> +    sha256 = "sha256-11LrScN1kvtq0Fo7RWGjbQO0U5b5brCbipl5pdZnrFs=";
+>    };
+>  
+>    meta = with lib; {
+> -    description = "Open source program for Bayesian modelling based on MCMC";
+> +    description = "OpenBUGS is a software package for performing Bayesian analysis and
+> +simulation using Markov Chain Monte Carlo.";
+
+```suggestion
+    description = "Software package for performing Bayesian analysis and simulation using Markov Chain Monte Carlo";
+```

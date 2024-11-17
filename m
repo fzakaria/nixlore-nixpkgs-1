@@ -1,15 +1,15 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
-Date: Sun, 17 Nov 2024 20:33:33 +0000
-Message-ID: <356504.c2481541411@nixpkgs.nixlore.dev>
-In-Reply-To: <356504@nixpkgs.nixlore.dev>
-References: <356504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv/linux: apply default compiler errors from GCC 14
+Date: Sun, 17 Nov 2024 20:35:36 +0000
+Message-ID: <356545.c2481541982@nixpkgs.nixlore.dev>
+In-Reply-To: <356545@nixpkgs.nixlore.dev>
+References: <356545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#issuecomment-2481541411
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356545#issuecomment-2481541982
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to use [arboard](https://github.com/1Password/arboard) for it's clipboard, which is made for X11 and thus won't work on darwin. I'll add it as a disabled test on darwin
+SGTM. We can always roll back.

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/hyprland: adds programs.hyprland.withUWSM option
-Date: Sun, 17 Nov 2024 12:07:31 +0000
-Message-ID: <356542.merged.1731845251@nixpkgs.nixlore.dev>
-In-Reply-To: <356542@nixpkgs.nixlore.dev>
-References: <356542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.77 -> 1.78
+Date: Sun, 17 Nov 2024 12:32:24 +0000
+Message-ID: <356508.c2481248720@nixpkgs.nixlore.dev>
+In-Reply-To: <356508@nixpkgs.nixlore.dev>
+References: <356508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356542
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356508#issuecomment-2481248720
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 37debf5e7dd392e78a41385f45e385c84ab37d21.
+Git push to origin failed for release-24.05 with exitcode 1

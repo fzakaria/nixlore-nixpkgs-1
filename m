@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
-Date: Sun, 17 Nov 2024 20:36:43 +0000
-Message-ID: <355723.c2481542283@nixpkgs.nixlore.dev>
-In-Reply-To: <355723@nixpkgs.nixlore.dev>
-References: <355723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] dotnet: november 2024 upgrades and infrastructure changes
+Date: Sun, 17 Nov 2024 20:41:20 +0000
+Message-ID: <355753.c2481543701@nixpkgs.nixlore.dev>
+In-Reply-To: <355753@nixpkgs.nixlore.dev>
+References: <355753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#issuecomment-2481542283
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753#issuecomment-2481543701
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #356802
+@GGG-KILLER none of my nixpkgs-reviews have built `tests.writers.simple.fsharpNoNugetDeps`.  I'm not sure why that is.  Do you have any idea?

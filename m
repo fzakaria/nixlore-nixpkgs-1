@@ -1,35 +1,44 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libiberty: fix references to /usr/bin/uname for FreeBSD build system
-Date: Sun, 17 Nov 2024 17:00:08 +0000
-Message-ID: <356763.patch.d77191f776ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] isl: use updateAutotoolsGnuConfigScriptsHook to fix build on FreeBSD native
+Date: Sun, 17 Nov 2024 17:00:09 +0000
+Message-ID: <356763.patch.59c5439ea8f1@nixpkgs.nixlore.dev>
 In-Reply-To: <356763@nixpkgs.nixlore.dev>
 References: <356763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763/commits/d77191f776ca1809609c98cf968b8e4ef2f8e0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763/commits/59c5439ea8f18a2c6fe37de3932e09d00af380ee
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libiberty/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/isl/generic.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libiberty/package.nix b/pkgs/by-name/li/libiberty/package.nix
-index 2040ef3bee08..fc7584e484df 100644
---- a/pkgs/by-name/li/libiberty/package.nix
-+++ b/pkgs/by-name/li/libiberty/package.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
+index 8974839dca26..e8612a916532 100644
+--- a/pkgs/development/libraries/isl/generic.nix
++++ b/pkgs/development/libraries/isl/generic.nix
+@@ -11,6 +11,7 @@
+ , gmp
+ , autoreconfHook
+ , buildPackages
++, updateAutotoolsGnuConfigScriptsHook
+ }:
  
-   postUnpack = "sourceRoot=\${sourceRoot}/libiberty";
+ stdenv.mkDerivation {
+@@ -25,7 +26,12 @@ stdenv.mkDerivation {
  
-+  # needed until config scripts are updated to not use /usr/bin/uname on FreeBSD native
-+  # updateAutotoolsGnuConfigScriptsHook doesn't seem to work here
-+  postPatch = ''
-+    substituteInPlace ../config.guess --replace-fail /usr/bin/uname uname
-+  '';
-+
-   configureFlags = [ "--enable-install-libiberty" ]
-     ++ lib.optional (!staticBuild) "--enable-shared";
+   strictDeps = true;
+   depsBuildBuild = lib.optionals (lib.versionAtLeast version "0.24") [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isRiscV && lib.versionOlder version "0.24") [ autoreconfHook ];
++  nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isRiscV && lib.versionOlder version "0.24") [
++    autoreconfHook
++  ] ++ [
++    # needed until config scripts are updated to not use /usr/bin/uname on FreeBSD native
++    updateAutotoolsGnuConfigScriptsHook
++  ];
+   buildInputs = [ gmp ];
  
+   inherit configureFlags;

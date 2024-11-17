@@ -1,30 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
-Date: Sun, 17 Nov 2024 03:21:07 +0000
-Message-ID: <356497.rc1845280705@nixpkgs.nixlore.dev>
-In-Reply-To: <356497.patch.6da00ff00301@nixpkgs.nixlore.dev>
-References: <356497@nixpkgs.nixlore.dev> <356497.patch.6da00ff00301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Take over the role of maintainer luc65r
+Date: Sun, 17 Nov 2024 03:21:50 +0000
+Message-ID: <356536.c2480908007@nixpkgs.nixlore.dev>
+In-Reply-To: <356536@nixpkgs.nixlore.dev>
+References: <356536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845280705
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356536#issuecomment-2480908007
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upscayl-ncnn/package.nix b/pkgs/by-name/up/upscayl-ncnn/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace main.cpp --replace REPLACE_MODELS $out/share/models
-> +  '';
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    glslang
+> I suggest you only pick those that you actually have an interest in maintaining and leave the others without maintainer.
 
-```suggestion
-    glslang
-    installShellFiles
-```
+That's a better idea. I will do this tomorrow.

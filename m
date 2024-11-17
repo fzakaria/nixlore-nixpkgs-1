@@ -1,15 +1,35 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: 3.0.2 -> 3.0.3
-Date: Sun, 17 Nov 2024 18:41:21 +0000
-Message-ID: <356552.merged.1731868881@nixpkgs.nixlore.dev>
-In-Reply-To: <356552@nixpkgs.nixlore.dev>
-References: <356552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nwg-panel: 0.9.48 -> 0.9.50; modernize
+Date: Sun, 17 Nov 2024 18:46:41 +0000
+Message-ID: <356521.c2481424684@nixpkgs.nixlore.dev>
+In-Reply-To: <356521@nixpkgs.nixlore.dev>
+References: <356521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356521#issuecomment-2481424684
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f173526f15f26139fa79001e1802a7d0c3e9ea9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356521`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nwg-panel
+- nwg-panel.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nwg-panel
+- nwg-panel.dist

@@ -1,46 +1,15 @@
-From: "Vri" <vrifox@vrifox.cc>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-dashboard: 2.5.0 -> 2.7.0
-Date: Sun, 17 Nov 2024 15:53:42 +0000
-Message-ID: <356738.patch.640a6391c7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <356738@nixpkgs.nixlore.dev>
-References: <356738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/g810-led: fix module
+Date: Sun, 17 Nov 2024 15:53:44 +0000
+Message-ID: <356721.merged.1731858824@nixpkgs.nixlore.dev>
+In-Reply-To: <356721@nixpkgs.nixlore.dev>
+References: <356721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356738/commits/640a6391c7cf5117d4cad5b1f0dcd8321c36541a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356721
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird-dashboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ne/netbird-dashboard/package.nix b/pkgs/by-name/ne/netbird-dashboard/package.nix
-index 1c54ea57330e..515fae1dda9f 100644
---- a/pkgs/by-name/ne/netbird-dashboard/package.nix
-+++ b/pkgs/by-name/ne/netbird-dashboard/package.nix
-@@ -6,13 +6,13 @@
- 
- buildNpmPackage rec {
-   pname = "netbird-dashboard";
--  version = "2.5.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "dashboard";
-     rev = "v${version}";
--    hash = "sha256-PissALQ/3gARnm2hiURABFqF2OKkFITMKf2Rww56hEM=";
-+    hash = "sha256-wvmwxWvRaSdDHe3cc22U1vLQGGONpjz2zR4vmvpThdo=";
-   };
- 
-   npmDepsHash = "sha256-A8wzM8gYxYHIhPwxZeIWkNwHJ3skSD7MyNA5qWmX0q8=";
-@@ -30,6 +30,6 @@ buildNpmPackage rec {
-     description = "NetBird Management Service Web UI Panel";
-     homepage = "https://github.com/netbirdio/dashboard";
-     license = licenses.bsd3;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ vrifox ];
-   };
- }
+Merged into release-24.11 as 7937932921ea34c51c1b586e2505574f6f0be5a7.

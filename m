@@ -1,15 +1,31 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fcitx5-mozc
-Date: Sun, 17 Nov 2024 16:32:43 +0000
-Message-ID: <355852.closed.1731861163@nixpkgs.nixlore.dev>
-In-Reply-To: <355852@nixpkgs.nixlore.dev>
-References: <355852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bazel_7: 7.4.0 -> 7.4.1
+Date: Sun, 17 Nov 2024 16:36:07 +0000
+Message-ID: <355723.c2481359175@nixpkgs.nixlore.dev>
+In-Reply-To: <355723@nixpkgs.nixlore.dev>
+References: <355723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355723#issuecomment-2481359175
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355723`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- fcitx5-mozc
+- fcitx5-mozc-ut
+
+  :white_check_mark: 1 package built:
+
+- bazel_7

@@ -1,39 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vengi-tools: 0.0.33 -> 0.0.34
-Date: Sun, 17 Nov 2024 14:53:23 +0000
-Message-ID: <356722.patch.fcf21f7ac94f@nixpkgs.nixlore.dev>
-In-Reply-To: <356722@nixpkgs.nixlore.dev>
-References: <356722@nixpkgs.nixlore.dev>
+Subject: Build failure: XtreemFS
+Date: Sun, 17 Nov 2024 14:53:36 +0000
+Message-ID: <356723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356722/commits/fcf21f7ac94f7134c636f6095b90df853a8d729f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356723
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f477b3752d320789ee094225b053943ba30edb5a)
----
- pkgs/applications/graphics/vengi-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
-index be14ad6c63e9..1487e2d65324 100644
---- a/pkgs/applications/graphics/vengi-tools/default.nix
-+++ b/pkgs/applications/graphics/vengi-tools/default.nix
-@@ -35,13 +35,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vengi-tools";
--  version = "0.0.33";
-+  version = "0.0.34";
- 
-   src = fetchFromGitHub {
-     owner = "mgerhardy";
-     repo = "vengi";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ljB36A5b8K1KBBuQVISb1fkWxb/tTTwojE31KPMg1xQ=";
-+    hash = "sha256-a78Oiwln3vyzCyjNewbK1/05bnGcSixxzKIgz4oiDmA=";
-   };
- 
-   nativeBuildInputs = [
+Steps to reproduce the behavior:
+
+1. `nix build nixpkgs#xtreemfs`
+
+## Build log
+
+Build Log
+```
+error: builder for '/nix/store/95jzyw30aix4r9lszv20drq1ig94rq8m-XtreemFS-unstable-2015-06-17.drv' failed with exit code 2;
+       last 25 log lines:
+       >   127 |     struct _GLIBCXX17_DEPRECATED iterator
+       >       |                                  ^~~~~~~~
+       > In file included from include/boost/functional/hash.hpp:6,
+       >                  from include/boost/unordered/unordered_set.hpp:18,
+       >                  from include/boost/unordered_set.hpp:17,
+       >                  from /build/source/cpp/include/libxtreemfs/helper.h:13,
+       >                  from /build/source/cpp/src/lsfs.xtreemfs/lsfs_options.cpp:14:
+       > include/boost/container_hash/hash.hpp:132:33: warning: 'template<class _Arg, class _Result> struct std::unary_function' is deprecated [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations8;;]
+       > In file included from /nix/store/xzfmarrq8x8s4ivpya24rrndqsq2ndiz-gcc-13.3.0/include/c++/13.3.0/functional:49:
+       > /nix/store/xzfmarrq8x8s4ivpya24rrndqsq2ndiz-gcc-13.3.0/include/c++/13.3.0/bits/stl_function.h:117:12: note: declared here
+       >   117 |     struct unary_function
+       >       |            ^~~~~~~~~~~~~~
+       > [ 85%] Linking CXX executable lsfs.xtreemfs
+       > [ 85%] Built target lsfs.xtreemfs
+       > [ 87%] Building CXX object CMakeFiles/mount.xtreemfs.dir/src/fuse/fuse_adapter.cpp.o
+       > In file included from /build/source/cpp/src/fuse/fuse_adapter.cpp:8:
+       > /build/source/cpp/include/fuse/fuse_adapter.h:13:10: fatal error: fuse.h: No such file or directory
+       >    13 | #include <fuse.h>
+       >       |          ^~~~~~~~
+       > compilation terminated.
+       > make[3]: *** [CMakeFiles/mount.xtreemfs.dir/build.make:76: CMakeFiles/mount.xtreemfs.dir/src/fuse/fuse_adapter.cpp.o] Error 1
+       > make[2]: *** [CMakeFiles/Makefile2:253: CMakeFiles/mount.xtreemfs.dir/all] Error 2
+       > make[1]: *** [Makefile:91: all] Error 2
+       > make[1]: Leaving directory '/build/source/cpp/build'
+       > make: *** [Makefile:274: client] Error 2
+       For full logs, run 'nix log /nix/store/95jzyw30aix4r9lszv20drq1ig94rq8m-XtreemFS-unstable-2015-06-17.drv'.
+```
+## Additional context
+
+I think this is caused by the fuse package splitting more, need to grab the `dev` output.
+
+This is related to ZHF: #352882
+
+## Metadata
+
+N/A
+
+## Notify maintainers
+
+(I plan on submitting a fix for this myself so I will not notify anyone yet.)
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356723

@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: 0.19.5 -> 0.19.7
-Date: Sun, 17 Nov 2024 15:16:57 +0000
-Message-ID: <356549.merged.1731856617@nixpkgs.nixlore.dev>
-In-Reply-To: <356549@nixpkgs.nixlore.dev>
-References: <356549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages{12-git}.clang: don't swallow unsupported option errors when compiling + linking
+Date: Sun, 17 Nov 2024 15:24:36 +0000
+Message-ID: <356547.r2441056352@nixpkgs.nixlore.dev>
+In-Reply-To: <356547@nixpkgs.nixlore.dev>
+References: <356547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356549
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356547#pullrequestreview-2441056352
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c87ca1d4866e34c36b1ba50ec491ce6a9dae668.
+Approved.
+
+The patch seems reasonable and it seems like the most elegant fix for the OCaml problem. We can revert if upstream has opinions on it later.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some haskellPackages on x86_64-darwin have a broken package db due to store corruption on a Hydra builder
-Date: Sun, 17 Nov 2024 16:23:36 +0000
-Message-ID: <356741.c2481351605@nixpkgs.nixlore.dev>
-In-Reply-To: <356741@nixpkgs.nixlore.dev>
-References: <356741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove deprecations up until 24.11 (staging part)
+Date: Sun, 17 Nov 2024 16:24:04 +0000
+Message-ID: <356735.c2481351815@nixpkgs.nixlore.dev>
+In-Reply-To: <356735@nixpkgs.nixlore.dev>
+References: <356735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356741#issuecomment-2481351605
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356735#issuecomment-2481351815
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Notice the hash difference
-> 
-> What hash do you mean? Note that Haskell packages are not bit for bit reproducible, so output hashes are not worth comparing.
+> Please drop the Go commit, args have already been removed for `buildGoModule` on staging, and `buldGoPackage` is removen in total on #349478, so this will only cause merge conflict between staging and master.
 
-Between the hydra cache and the locally build package. Also, `nix-build -A haskellPackages.filepath-bytestring --system "x86_64-darwin" --check` will fail with `error: derivation '/nix/store/m1vhbnxqpapssfivncxl8fs0qz2qb52y-filepath-bytestring-1.4.100.3.2.drv' may not be deterministic: output '/nix/store/2l34mrv2p55rgh2x42m7vr4s65mnl1wd-filepath-bytestring-1.4.100.3.2' differs`
+Thanks for the heads-up. In fact, half of my commit was already gone by rebasing on staging (modules part) - didn't even notice. Dropped!

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golem: init at 1.0.26
-Date: Sun, 17 Nov 2024 12:37:58 +0000
-Message-ID: <344289.c2481250576@nixpkgs.nixlore.dev>
-In-Reply-To: <344289@nixpkgs.nixlore.dev>
-References: <344289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wikit: init at 4.4-unstable-2022-10-17
+Date: Sun, 17 Nov 2024 15:25:00 +0000
+Message-ID: <344508.closed.1731857100@nixpkgs.nixlore.dev>
+In-Reply-To: <344508@nixpkgs.nixlore.dev>
+References: <344508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344289#issuecomment-2481250576
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344508
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your patience !
+Closed without merging.

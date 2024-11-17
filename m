@@ -1,30 +1,15 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixosTests.systemd-repart.create-root: fix node filesystem config
-Date: Sun, 17 Nov 2024 21:59:51 +0000
-Message-ID: <356818.patch.97c9cb713b68@nixpkgs.nixlore.dev>
-In-Reply-To: <356818@nixpkgs.nixlore.dev>
-References: <356818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-24.11] llvmPackages_12: build from monorepo source
+Date: Sun, 17 Nov 2024 21:59:52 +0000
+Message-ID: <356654.merged.1731880792@nixpkgs.nixlore.dev>
+In-Reply-To: <356654@nixpkgs.nixlore.dev>
+References: <356654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356818/commits/97c9cb713b681befd22ccc70484ebd3788923c3a
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356654
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-repart.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/tests/systemd-repart.nix b/nixos/tests/systemd-repart.nix
-index d16783444c71..ab81ec0f370a 100644
---- a/nixos/tests/systemd-repart.nix
-+++ b/nixos/tests/systemd-repart.nix
-@@ -151,6 +151,7 @@ in
-       }:
-       {
-         virtualisation.useDefaultFilesystems = false;
-+        virtualisation.mountHostNixStore = false;
-         virtualisation.fileSystems = {
-           "/" = {
-             device = "/dev/disk/by-partlabel/created-root";
+Merged into staging-24.11 as bcf31aa3bd40b4b87ae6d2f19854343d7d1b9928.

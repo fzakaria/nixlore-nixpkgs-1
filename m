@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.2 -> 1.9.3
-Date: Sun, 17 Nov 2024 16:35:01 +0000
-Message-ID: <356568.c2481357909@nixpkgs.nixlore.dev>
-In-Reply-To: <356568@nixpkgs.nixlore.dev>
-References: <356568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] luaPackages: refactor custom busted nlua checkPhases; {busted, nlua}: add meta.mainProgram
+Date: Sun, 17 Nov 2024 16:35:19 +0000
+Message-ID: <356736.c2481358646@nixpkgs.nixlore.dev>
+In-Reply-To: <356736@nixpkgs.nixlore.dev>
+References: <356736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356568#issuecomment-2481357909
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356736#issuecomment-2481358646
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GBT55 I'd suggest using an overlay (temporarily) as even if this gets merged now, it'll still take time to be built by hydra. You can see an example of the overlay I'm using here: https://gitea.com/techknowlogick/tklk-flake/commit/eee906b5026de9bee6ff8cf1f23874b2c5455655 Note: I don't suggest that you use my flake directly, as it's not built for general consumption, but the overlay that I linked can be copied into your local nix config
+> question: wouldn't it be better to propagate the `nativeCheckInputs` to the vim plugin, for example in the `neovimUtils.buildNeovimPlugin` function? Asking, because we will probably want to fix luarocks-nix to add a luarocks package's `test_dependencies` to the `nativeCheckInputs`.
+
+Yeah, ideally that would work. I just wasn't familiar with those enough, yet. I can take a look.

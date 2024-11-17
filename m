@@ -1,27 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabian-mv" <fabian-mv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresqlPackages.timescaledb: 2.14.2 -> 2.17.2; adopt, nixfmt; postgresqlPackages.timescaledb_toolkit: 1.18.0 -> 1.19.0
-Date: Sat, 16 Nov 2024 13:28:58 +0000
-Message-ID: <348223.c2480561085@nixpkgs.nixlore.dev>
-In-Reply-To: <348223@nixpkgs.nixlore.dev>
-References: <348223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-next: init at 0.90.4
+Date: Sun, 17 Nov 2024 21:41:47 +0000
+Message-ID: <348144.c2481606963@nixpkgs.nixlore.dev>
+In-Reply-To: <348144@nixpkgs.nixlore.dev>
+References: <348144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348223#issuecomment-2480561085
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348144#issuecomment-2481606963
+X-GitHub-Login: fabian-mv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the following things to note:
+sadly this wont be coming out in 24.11, since [branch out was 4 days ago](https://github.com/NixOS/nixpkgs/issues/339153). this is very bad, as trilium next is now more important as sync became incompatible with the old version.
 
-- https://github.com/timescale/timescaledb/releases/tag/2.15.0
+this means that trilium next won't be in nixpkgs until mid-2025 (since releases are very 6months). pretty sad if you ask me
 
-  > For self-hosted TimescaleDB v2.15.0 deployments only
-  >
-  > After you run ALTER EXTENSION, you must run [this SQL script](https://github.com/timescale/timescaledb-extras/blob/master/utils/2.15.X-fix_hypertable_foreign_keys.sql). For more details, see the following pull requests https://github.com/timescale/timescaledb/pull/6797.
-
-- https://github.com/timescale/timescaledb/releases/tag/2.16.0
-
-  > PostgreSQL 13 is no longer supported in TimescaleDB v2.16.
-
-Those might need to be mentioned in our release notes, too?
+@eliandoran i can help if you need

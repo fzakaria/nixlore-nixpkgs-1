@@ -1,10 +1,12 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alist: 3.38.0 -> 3.39.2
-Date: Sun, 17 Nov 2024 18:09:37 +0000
-Message-ID: <356776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alist: 3.38.0 -> 3.39.2
+Date: Sun, 17 Nov 2024 18:09:38 +0000
+Message-ID: <356776.patch.8d286f8b476a@nixpkgs.nixlore.dev>
+In-Reply-To: <356776@nixpkgs.nixlore.dev>
+References: <356776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356776/commits/8d286f8b476aa4943e7709d933fc4d098d7047c9
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/AlistGo/alist/releases/tag/v3.39.2
 https://github.com/AlistGo/alist-web/releases/tag/3.39.2
-
-Although the latest version of `alist` is [v3.39.4](https://github.com/AlistGo/alist/releases/tag/v3.39.4), the latest version of `alist-web` is still [v3.39.2](https://github.com/AlistGo/alist-web/releases/tag/3.39.2).
-Update to `3.39.2` to make sure frontend and backend are built from the same source.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/al/alist/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356776
-base-commit: 9100366975cd576a7f0a660f9f358ff2f0d5361a
+diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+index b89eb1387968..4e92f00123e4 100644
+--- a/pkgs/by-name/al/alist/package.nix
++++ b/pkgs/by-name/al/alist/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ buildGoModule rec {
+   pname = "alist";
+-  version = "3.38.0";
++  version = "3.39.2";
+ 
+   src = fetchFromGitHub {
+     owner = "AlistGo";
+     repo = "alist";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HF5T/TZXiyT186qZyzz+m0K9ajF1wk8YAZljcq5ccWM=";
++    hash = "sha256-ayIbmoemaDKZu+jYJ33GXq5XORNn6rJ3yOpDgFeXA/4=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -30,11 +30,11 @@ buildGoModule rec {
+   };
+   web = fetchurl {
+     url = "https://github.com/AlistGo/alist-web/releases/download/${version}/dist.tar.gz";
+-    hash = "sha256-jHbWhjvHfgtdocuuELbOwrMzL8tOQfBVdH9MxasEwGo=";
++    hash = "sha256-2ZgxWv9VROfXJIIU0Co7BKkjZr8KxQ+0eRsjgz6LVDo=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-Q5E86bNedXOqMKS3WrXicWg27vnjyGao0nE34Ws2l9E=";
++  vendorHash = "sha256-S8TPu+pOljrA8GAeCzxgv09pb5rauSYvRm8gt8oMPTs=";
+ 
+   buildInputs = [ fuse ];
+ 

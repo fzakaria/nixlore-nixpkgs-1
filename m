@@ -1,30 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] upscaler: init at 1.4.0
-Date: Sun, 17 Nov 2024 03:28:12 +0000
-Message-ID: <356497.rc1845281490@nixpkgs.nixlore.dev>
-In-Reply-To: <356497.patch.3431d2041aeb@nixpkgs.nixlore.dev>
-References: <356497@nixpkgs.nixlore.dev> <356497.patch.3431d2041aeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-artifact-registry: 1.12.0 -> 1.13.1
+Date: Sun, 17 Nov 2024 03:28:13 +0000
+Message-ID: <356480.r2440843486@nixpkgs.nixlore.dev>
+In-Reply-To: <356480@nixpkgs.nixlore.dev>
+References: <356480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356497#discussion_r1845281490
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356480#pullrequestreview-2440843486
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upscaler/package.nix b/pkgs/by-name/up/upscaler/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
-> +
-> +  meta = {
-> +    description = "Upscale and enhance images";
-> +    homepage = "https://tesk.page/upscaler";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ grimmauld ];
+Approved.
 
-```suggestion
-    maintainers = with lib.maintainers; [ grimmauld getchoo ];
-```
-And feel free to add me here as well :)
+diff lgtm
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

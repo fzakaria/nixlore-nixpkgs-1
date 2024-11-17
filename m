@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 0-unstable-2024-06-23 -> 0-unstable-2024-10-10
-Date: Sun, 17 Nov 2024 04:10:55 +0000
-Message-ID: <354646.merged.1731816655@nixpkgs.nixlore.dev>
-In-Reply-To: <354646@nixpkgs.nixlore.dev>
-References: <354646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.setuptools: 75.1.0 -> 75.1.1
+Date: Sun, 17 Nov 2024 08:22:44 +0000
+Message-ID: <354579.merged.1731831764@nixpkgs.nixlore.dev>
+In-Reply-To: <354579@nixpkgs.nixlore.dev>
+References: <354579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354646
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354579
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a14706530dcb90acecb81ce0da219d88baaae75.
+Merged into staging as d495f20f0ebd6030495dd827578297cae18178c5.

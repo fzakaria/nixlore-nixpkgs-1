@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-artifact-registry: 1.12.0 -> 1.13.1
-Date: Sun, 17 Nov 2024 08:19:06 +0000
-Message-ID: <356480.merged.1731831546@nixpkgs.nixlore.dev>
-In-Reply-To: <356480@nixpkgs.nixlore.dev>
-References: <356480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.slack-sdk: 3.33.2 -> 3.33.3, python312Packages.slack-bolt: 1.20.1 -> 1.21.2
+Date: Sun, 17 Nov 2024 08:20:34 +0000
+Message-ID: <356128.merged.1731831634@nixpkgs.nixlore.dev>
+In-Reply-To: <356128@nixpkgs.nixlore.dev>
+References: <356128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356128
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ebc2cd41f3cb207921e3553c7087ba6c32edccb.
+Merged into master as a28f84c1dc8676190e84a950e91b9573e8333f4c.

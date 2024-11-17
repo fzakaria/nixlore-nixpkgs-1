@@ -1,32 +1,31 @@
 From: "008" <147173391+xeroxero8x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zen: init at 1.0.1-a.19
-Date: Sun, 17 Nov 2024 07:10:06 +0000
-Message-ID: <356646.patch.41ae1d73cfb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zen-specific: init at 1.0.1-a.19
+Date: Sun, 17 Nov 2024 07:10:07 +0000
+Message-ID: <356646.patch.ceda6202994b@nixpkgs.nixlore.dev>
 In-Reply-To: <356646@nixpkgs.nixlore.dev>
 References: <356646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356646/commits/41ae1d73cfb20d63e09d4a4b62ca4d897d0ed677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356646/commits/ceda6202994b943e71c5d4dccd5676fc5df0708a
 X-GitHub-Login: kmdtaufik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zen/package.nix | 46 +++++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ze/zen/package.nix
+ pkgs/by-name/ze/zen-specific/package.nix | 45 ++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zen-specific/package.nix
 
-diff --git a/pkgs/by-name/ze/zen/package.nix b/pkgs/by-name/ze/zen/package.nix
+diff --git a/pkgs/by-name/ze/zen-specific/package.nix b/pkgs/by-name/ze/zen-specific/package.nix
 new file mode 100644
-index 000000000000..6e47a458835f
+index 000000000000..1a5d370f5101
 --- /dev/null
-+++ b/pkgs/by-name/ze/zen/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/ze/zen-specific/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  appimageTools,
 +  lib,
-+  pkgs,
 +  fetchurl,
 +  ...
 +}:
@@ -36,8 +35,8 @@ index 000000000000..6e47a458835f
 +
 +  # Fetch the Zen Browser AppImage
 +  src = fetchurl {
-+    url = "https://github.com/zen-browser/desktop/releases/download/${version}/zen-generic.AppImage";
-+    sha256 = "sha256-fubz5D1rKjapKbrIQ5yYuBnqn4ppvbJNgLh2Gmgl/hM=";
++    url = "https://github.com/zen-browser/desktop/releases/download/${version}/zen-specific.AppImage";
++    sha256 = "sha256-qAPZ4VyVmeZLRfL0kPHF75zyrSUFHKQUSUcpYKs3jk8=";
 +  };
 +
 +  # Extract the contents of the AppImage
@@ -61,7 +60,7 @@ index 000000000000..6e47a458835f
 +
 +  # Metadata for the package
 +  meta = with lib; {
-+    description = "Zen is a privacy-focused browser that blocks trackers, ads, and other unwanted content while offering the best browsing experience!";
++    description = "Optimized Version of zen Browser for avx2 Supported CPU";
 +    homepage = "https://zen-browser.app";
 +    license = licenses.mpl20;
 +    mainProgram = "zen";

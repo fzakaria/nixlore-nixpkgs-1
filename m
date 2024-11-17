@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] zoneminder: 1.36.34 -> 1.36.35
-Date: Sun, 17 Nov 2024 13:55:05 +0000
-Message-ID: <353263.merged.1731851705@nixpkgs.nixlore.dev>
-In-Reply-To: <353263@nixpkgs.nixlore.dev>
-References: <353263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kimai, nixos/kimai: init at 2.24.0
+Date: Sun, 17 Nov 2024 16:24:02 +0000
+Message-ID: <353187.c2481351809@nixpkgs.nixlore.dev>
+In-Reply-To: <353187@nixpkgs.nixlore.dev>
+References: <353187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353263
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353187#issuecomment-2481351809
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as fdff97ba504015ee892ff69f4401688c3fdfff99.
+25.05 is OK for me. Changelog is moved to 25.05 entries.

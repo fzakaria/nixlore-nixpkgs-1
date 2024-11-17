@@ -1,99 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygithub: 2.4.0 -> 2.5.0
-Date: Sun, 17 Nov 2024 10:12:19 +0000
-Message-ID: <356676.c2481141514@nixpkgs.nixlore.dev>
-In-Reply-To: <356676@nixpkgs.nixlore.dev>
-References: <356676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.term-image: fix build
+Date: Sun, 17 Nov 2024 10:16:49 +0000
+Message-ID: <356680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356676#issuecomment-2481141514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356680
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The package does not allow pillow v11, but works just fine with it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested that `toot` works fine with this change.
 
-Command: `nixpkgs-review pr 356676`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 74 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- azure-cli
-- azure-cli.dist
-- breezy (python312Packages.breezy)
-- breezy.dist (python312Packages.breezy.dist)
-- cabal2nix
-- cligh
-- cligh.dist
-- dep-scan
-- dep-scan.dist
-- devpi-client
-- devpi-client.dist
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- ghrepo-stats (python312Packages.ghrepo-stats)
-- ghrepo-stats.dist (python312Packages.ghrepo-stats.dist)
-- hydra
-- luarocks-packages-updater
-- luarocks-packages-updater.dist
-- mathlibtools (python312Packages.mathlibtools)
-- mathlibtools.dist (python312Packages.mathlibtools.dist)
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- nix-update-source.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- python311Packages.breezy
-- python311Packages.breezy.dist
-- python311Packages.check-manifest
-- python311Packages.check-manifest.dist
-- python311Packages.criticality-score
-- python311Packages.criticality-score.dist
-- python311Packages.gftools
-- python311Packages.gftools.dist
-- python311Packages.ghrepo-stats
-- python311Packages.ghrepo-stats.dist
-- python311Packages.howdoi
-- python311Packages.howdoi.dist
-- python311Packages.keep
-- python311Packages.keep.dist
-- python311Packages.mathlibtools
-- python311Packages.mathlibtools.dist
-- python311Packages.notobuilder
-- python311Packages.notobuilder.dist
-- python311Packages.pygithub
-- python311Packages.pygithub.dist
-- python311Packages.spyder
-- python311Packages.spyder.dist
-- python312Packages.check-manifest
-- python312Packages.check-manifest.dist
-- python312Packages.criticality-score
-- python312Packages.criticality-score.dist
-- python312Packages.gftools
-- python312Packages.gftools.dist
-- python312Packages.howdoi
-- python312Packages.howdoi.dist
-- python312Packages.keep
-- python312Packages.keep.dist
-- python312Packages.notobuilder
-- python312Packages.notobuilder.dist
-- python312Packages.pygithub
-- python312Packages.pygithub.dist
-- spyder (python312Packages.spyder)
-- spyder.dist (python312Packages.spyder.dist)
-- rocmPackages.rocm-docs-core
-- rocmPackages.rocm-docs-core.dist
-- rocmPackages_5.rocm-docs-core
-- rocmPackages_5.rocm-docs-core.dist
-- silver-platter
-- silver-platter.dist
-- vcstool
-- vcstool.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356680
+base-commit: cef0e6e27b9aeb027f9b37e8d36120d6e046afb9

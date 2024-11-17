@@ -1,24 +1,30 @@
-From: "HPRIOR" <HPRIOR@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-dnspython-2.6.1
-Date: Sun, 17 Nov 2024 21:39:45 +0000
-Message-ID: <356803.c2481606384@nixpkgs.nixlore.dev>
-In-Reply-To: <356803@nixpkgs.nixlore.dev>
-References: <356803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
+Date: Sun, 17 Nov 2024 21:42:00 +0000
+Message-ID: <356796.rc1845659405@nixpkgs.nixlore.dev>
+In-Reply-To: <356796.patch.e87b9b1f3e4c@nixpkgs.nixlore.dev>
+References: <356796@nixpkgs.nixlore.dev> <356796.patch.e87b9b1f3e4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2481606384
-X-GitHub-Login: HPRIOR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#discussion_r1845659405
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of `nix-shell -p nix-info --run "nix-info -m"` when on a working commit in my system:
+> diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+> @@ -1,23 +1,32 @@
+> [...]
+>    imports = [
+> -    (mkRemovedOptionModule [ "security" "apparmor" "confineSUIDApplications" ] "Please use the new options: `security.apparmor.policies.<policy>.enable'.")
+> -    (mkRemovedOptionModule [ "security" "apparmor" "profiles" ] "Please use the new option: `security.apparmor.policies'.")
+> +    (mkRemovedOptionModule [
+> +      "security"
+> +      "apparmor"
+> +      "confineSUIDApplications"
+> +    ] "Please use the new options: `security.apparmor.policies.<policy>.enable'.")
+
+```suggestion
+    ] "Please use the new options: `security.apparmor.policies.<policy>.state'.")
 ```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/dxdcvjnvz3b91gvsrhpb7gp156nnj8bf-source`
-```
+AIUI the enable option was replaced by the tristate option.

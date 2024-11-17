@@ -1,26 +1,59 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
-Date: Sun, 17 Nov 2024 11:19:55 +0000
-Message-ID: <356688.rc1845413006@nixpkgs.nixlore.dev>
-In-Reply-To: <356688.patch.8ca24a7a2b81@nixpkgs.nixlore.dev>
-References: <356688@nixpkgs.nixlore.dev> <356688.patch.8ca24a7a2b81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83Packages.phpstan: fix hash
+Date: Sun, 17 Nov 2024 11:19:57 +0000
+Message-ID: <356691.c2481190973@nixpkgs.nixlore.dev>
+In-Reply-To: <356691@nixpkgs.nixlore.dev>
+References: <356691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#discussion_r1845413006
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356691#issuecomment-2481190973
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-> @@ -20,6 +20,7 @@ in
->      (mkAliasOptionModuleMD [ "environment" "checkConfigurationOptions" ] [ "_module" "check" ])
->  
->      # Completely removed modules
-> +    (mkRemovedOptionModule [ "boot" "loader" "raspberrypi" ] "The raspberrypi boot loader has been removed.")
+## `nixpkgs-review` result
 
-```suggestion
-    (mkRemovedOptionModule [ "boot" "loader" "raspberryPi" ] "The raspberryPi boot loader has been removed.")
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It might also be nice to tell people what they should be using instead.
+Command: `nixpkgs-review pr 356691`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php81Packages.phpstan
+- php82Packages.phpstan
+- php83Packages.phpstan
+- php84Packages.phpstan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- php81Packages.phpstan
+- php82Packages.phpstan
+- php83Packages.phpstan
+- php84Packages.phpstan
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- php81Packages.phpstan
+- php82Packages.phpstan
+- php83Packages.phpstan
+- php84Packages.phpstan
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- php81Packages.phpstan
+- php82Packages.phpstan
+- php83Packages.phpstan
+- php84Packages.phpstan

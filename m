@@ -1,69 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioipp: 0.22.0 -> 0.22.1
-Date: Sat, 12 Dec 2026 00:48:45 +0000
-Message-ID: <601111.patch.22a29371549d@nixpkgs.nixlore.dev>
-In-Reply-To: <601111@nixpkgs.nixlore.dev>
-References: <601111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixVersions.latest: set to nix 2.25
+Date: Mon, 18 Nov 2024 19:14:40 +0000
+Message-ID: <357056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601111/commits/22a29371549deaf542ad46729774ce20029aa420
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357056
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/brianegge/aioipp/compare/0.22.0...0.22.1
+## Things done
 
-Changelog: https://github.com/brianegge/aioipp/releases/tag/0.22.1
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/aioipp/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioipp/default.nix b/pkgs/development/python-modules/aioipp/default.nix
-index c28973e7e800..f3830bc3283f 100644
---- a/pkgs/development/python-modules/aioipp/default.nix
-+++ b/pkgs/development/python-modules/aioipp/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   aiohttp,
--  aresponses,
-+  aiointercept,
-   awesomeversion,
-   buildPythonPackage,
-   deepmerge,
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioipp";
--  version = "0.22.0";
-+  version = "0.22.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -27,15 +27,9 @@ buildPythonPackage (finalAttrs: {
-     owner = "brianegge";
-     repo = "aioipp";
-     tag = finalAttrs.version;
--    hash = "sha256-3Y++bQKioPJC8saiIPZLxCQZwcjRO4bJZwPkuPRbe4c=";
-+    hash = "sha256-Mq5tf2js67l2tQHvjieY9SIPJiDsL2cD9BDzGEohs9E=";
-   };
- 
--  postPatch = ''
--    # https://github.com/brianegge/aioipp/pull/111
--    substituteInPlace tests/test_tls_errors.py \
--      --replace-fail 'if TYPE_CHECKING:' 'if True:'
--  '';
--
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
- 
-   build-system = [ poetry-core ];
-@@ -48,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
--    aresponses
-+    aiointercept
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357056
+base-commit: 2b552e98ea099d6b7d1a809e32a478f1f6258dd1

@@ -1,87 +1,40 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] fizz: split outputs
-Date: Mon, 18 Nov 2024 08:25:05 +0000
-Message-ID: <356895.patch.8f709e8f6dd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] fizz: add update script
+Date: Mon, 18 Nov 2024 08:25:06 +0000
+Message-ID: <356895.patch.d81dc9e7c4e0@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/8f709e8f6dd0377efff653a1c7954fe9770f1d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/d81dc9e7c4e0216b6f8f01517517d86417b4a7ff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dbb5591b5b267339ac46448b1096f0d457c237b6)
+(cherry picked from commit 0414a001b6b80cbf81c84cbbe67fc418191f581d)
 ---
- pkgs/by-name/fi/fizz/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ pkgs/by-name/fi/fizz/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index a78218ad8d09..e5927116c456 100644
+index e5927116c456..81bb4e5f6792 100644
 --- a/pkgs/by-name/fi/fizz/package.nix
 +++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -6,6 +6,7 @@
+@@ -22,6 +22,8 @@
+   zlib,
  
-   cmake,
-   ninja,
-+  removeReferencesTo,
- 
-   openssl,
-   glog,
-@@ -27,6 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "fizz";
-   version = "2024.11.18.00";
- 
-+  outputs = [
-+    "bin"
-+    "out"
-+    "dev"
-+  ];
+   gtest,
 +
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = "fizz";
-@@ -37,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
-+    removeReferencesTo
-   ];
++  nix-update-script,
+ }:
  
-   buildInputs =
-@@ -67,7 +75,16 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -114,6 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
  
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-+
-+    (lib.cmakeFeature "BIN_INSTALL_DIR" "${placeholder "bin"}/bin")
-+    (lib.cmakeFeature "INCLUDE_INSTALL_DIR" "${placeholder "dev"}/include")
-+    (lib.cmakeFeature "LIB_INSTALL_DIR" "${placeholder "out"}/lib")
-+    (lib.cmakeFeature "CMAKE_INSTALL_DIR" "${placeholder "dev"}/lib/cmake/fizz")
-+    # Fizz puts test headers into `${CMAKE_INSTALL_PREFIX}/include`
-+    # for other projects to consume.
-+    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" (placeholder "dev"))
-   ];
- 
-   __darwinAllowLocalNetworking = true;
-@@ -85,6 +102,18 @@ stdenv.mkDerivation (finalAttrs: {
-       export GTEST_FILTER="-${lib.concatStringsSep ":" disabledTests}"
-     '';
- 
-+  postFixup = ''
-+    # Sanitize header paths to avoid runtime dependencies leaking in
-+    # through `__FILE__`.
-+    (
-+      shopt -s globstar
-+      for header in "$dev/include"/**/*.h; do
-+        sed -i "1i#line 1 \"$header\"" "$header"
-+        remove-references-to -t "$dev" "$header"
-+      done
-+    )
-+  '';
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      description = "C++14 implementation of the TLS-1.3 standard";

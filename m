@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lomiri.*: OTA-6
-Date: Mon, 18 Nov 2024 21:40:08 +0000
-Message-ID: <355289.merged.1731966008@nixpkgs.nixlore.dev>
-In-Reply-To: <355289@nixpkgs.nixlore.dev>
-References: <355289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsc-safenet: 10.8.28 -> 10.8.1050
+Date: Mon, 18 Nov 2024 22:25:14 +0000
+Message-ID: <355186.c2484261669@nixpkgs.nixlore.dev>
+In-Reply-To: <355186@nixpkgs.nixlore.dev>
+References: <355186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355289
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355186#issuecomment-2484261669
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d87ec425fd0d7961d30f369c4a23342c6c2f8cb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2121

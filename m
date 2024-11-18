@@ -1,27 +1,27 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] calibre-web: 0.6.22 -> 0.6.24
-Date: Mon, 18 Nov 2024 18:33:00 +0000
-Message-ID: <356882.rc1847073038@nixpkgs.nixlore.dev>
-In-Reply-To: <356882.rc1846672946@nixpkgs.nixlore.dev>
-References: <356882@nixpkgs.nixlore.dev> <356882.rc1846672946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
+Date: Mon, 18 Nov 2024 18:35:18 +0000
+Message-ID: <356578.rc1847075590@nixpkgs.nixlore.dev>
+In-Reply-To: <356578.rc1847005052@nixpkgs.nixlore.dev>
+References: <356578@nixpkgs.nixlore.dev> <356578.rc1847005052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882#discussion_r1847073038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847075590
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/atheris/default.nix b/pkgs/development/python-modules/atheris/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/by-name/th/the-dark-mod/package.nix b/pkgs/by-name/th/the-dark-mod/package.nix
+> @@ -0,0 +1,109 @@
 > [...]
-> +    description = "Coverage-guided fuzzer for Python and Python extensions";
-> +    homepage = "https://github.com/google/atheris";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ getchoo ];
-> +    mainProgram = "atheris";
-> +    platforms = lib.intersectLists python.meta.platforms llvmPackages.compiler-rt.meta.platforms;
-> +    # https://github.com/google/atheris/issues/82
-> +    broken = pythonAtLeast "3.12";
+> +      export LD_LIBRARY_PATH=${libPath}:$LD_LIBRARY_PATH
+> +
+> +      # I don't know why openal-soft doesn't detect this by itself, but without
+> +      # this there is no audio :p
+> +      export ALSOFT_CONF=$gameDir/alsoft.ini
+> +
+> +      ${lib.getExe the-dark-mod-unwrapped} \
+> +        +set fs_basepath "$gameDir" \
 
-Yeah, that's what I'd guessed but good to see I'm not the only one who's _kind of_ uncertain.
+Would upstream be receptive to a bug report (definitely not a blocker for merging the package)?

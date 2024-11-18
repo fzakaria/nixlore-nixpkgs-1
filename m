@@ -1,22 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File set library tracking issue and feature requests
-Date: Sun, 10 Nov 2024 13:19:11 +0000
-Message-ID: <266356.c2466733325@nixpkgs.nixlore.dev>
-In-Reply-To: <266356@nixpkgs.nixlore.dev>
-References: <266356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ufetch: init at 0.3
+Date: Mon, 18 Nov 2024 12:17:01 +0000
+Message-ID: <266274.rc1846487246@nixpkgs.nixlore.dev>
+In-Reply-To: <266274.patch.5177bf330e11@nixpkgs.nixlore.dev>
+References: <266274@nixpkgs.nixlore.dev> <266274.patch.5177bf330e11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266356#issuecomment-2466733325
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266274#discussion_r1846487246
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Flakes, the exclusion of `.git` is almost unavoidable. You'd have to use `file://` installables on the command line to avoid the normal git-based behavior, but this is not feasible for flakes that are imported using Flake `inputs`.
+> diff --git a/pkgs/by-name/uf/ufetch/package.nix b/pkgs/by-name/uf/ufetch/package.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenvNoCC, fetchFromGitLab, lib }:
 
-Instead, Flakes gives you a `.rev` attribute that contains the commit hash.
-
-This solves a reproducibility problem: if you include for example `.git/refs/heads`, your derivation hash will depend on the set of all refs, which changes all the time as the project develops. When building a past version, branches that were created or deleted since then will cause changes in the hash, causing different inputs hashes, rebuilds and cache misses, unnecessary redeployments, and frustrated collaborators.
-
-If you're in a monorepo, or really any large enough repo where the majority of files isn't consumed by a single derivation, I would recommend against even using `.rev` because it causes unnecessary rebuilds just to update the version everywhere, even when a change only happened in some corner of the repo.
-Or at least use it in fewer places. Using it in a wrapper derivation or config file that's added after the build may be ok, if the main concern is build time. It doesn't solve the redeployments, and not 100% of the cache misses, but those may not be an real problem in some cases.
+Please format with the new formatter.

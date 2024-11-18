@@ -1,63 +1,60 @@
-From: "ivvil" <ivvil@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mission-center
-Date: Mon, 18 Nov 2024 17:16:58 +0000
-Message-ID: <357026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] legcord: 1.0.2 -> 1.0.4
+Date: Mon, 18 Nov 2024 17:17:31 +0000
+Message-ID: <357027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357026
-X-GitHub-Login: ivvil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357027
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+https://github.com/Legcord/Legcord/releases/tag/v1.0.4
 
-Steps to reproduce the behavior:
+## `nixpkgs-review` result
 
-1. build *mission-center*
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Build log
+Command: `nixpkgs-review pr 357027`
 
-Build Log
-```nix
-Using versionCheckHook
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/pdzy121sbx8zgpqjfbgjd12sx02yxb08-source
-source root is source
-Executing cargoSetupPostUnpackHook
-Finished cargoSetupPostUnpackHook
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-substituteInPlace called without any files to operate on (files must come before options!)
-```
-## Additional context
+---
+### `x86_64-linux`
 
-Tried it by updating my system and building it with `nix shell nixpkgs#mission-center`
+  :white_check_mark: 1 package built:
 
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5-zen1, NixOS, 24.11 (Vicuna), 24.11.20241111.dc460ec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/4r8s42c9mwfvgdlxv0izb1cmlzrsb5nz-source`
-```
-## Notify maintainers
+- legcord
 
-@GaetanLepage
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/357026
+GitHub: https://github.com/NixOS/nixpkgs/pull/357027
+base-commit: 45533e4b16bcdafbd28eec81cc959028e8e9982c

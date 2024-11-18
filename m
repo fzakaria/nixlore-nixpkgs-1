@@ -1,73 +1,71 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python312Packages.wordninja: init at 2.0.0
-Date: Mon, 18 Nov 2024 06:18:24 +0000
-Message-ID: <356882.patch.c3e2dace1a02@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python312Packages.text2digits: init at 0.1.0
+Date: Mon, 18 Nov 2024 06:18:25 +0000
+Message-ID: <356882.patch.3601d5e8a635@nixpkgs.nixlore.dev>
 In-Reply-To: <356882@nixpkgs.nixlore.dev>
 References: <356882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882/commits/c3e2dace1a02015541349a0ebc33b11c5b5c4b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882/commits/3601d5e8a6356972f53c6f865d2b3bacf7e69c35
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wordninja/default.nix      | 34 +++++++++++++++++++
+ .../python-modules/text2digits/default.nix    | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/wordninja/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/text2digits/default.nix
 
-diff --git a/pkgs/development/python-modules/wordninja/default.nix b/pkgs/development/python-modules/wordninja/default.nix
+diff --git a/pkgs/development/python-modules/text2digits/default.nix b/pkgs/development/python-modules/text2digits/default.nix
 new file mode 100644
-index 000000000000..69617bc2bafc
+index 000000000000..2dd59134a1aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/wordninja/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/text2digits/default.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  setuptools,
-+  setuptools-scm,
-+  wheel,
++  pypaInstallHook,
++  setuptoolsBuildHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wordninja";
-+  version = "2.0.0";
-+  pyproject = true;
++  pname = "text2digits";
++  version = "0.1.0";
++  pyproject = false;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-GhzH7BRq0Z1vcZQe6CrvPTEiFwDw2L+EQTbPjfedKBo=";
++    hash = "sha256-oB2NyNVxediIulid9A4Ccw878t2JKrIsN1OOR5lyi7I=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+    wheel
++  nativeBuildInputs = [
++    pypaInstallHook
++    setuptoolsBuildHook
 +  ];
 +
-+  pythonImportsCheck = [ "wordninja" ];
++  pythonImportsCheck = [ "text2digits" ];
 +
 +  meta = {
-+    description = "Probabilistically split concatenated words using NLP based on English Wikipedia unigram frequencies";
-+    homepage = "https://github.com/keredson/wordninja";
++    description = "Converts text such as 'twenty three' to number/digit '23' in any sentence";
++    homepage = "https://github.com/ShailChoksi/text2digits";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ getchoo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8c03b3d2f03..20321c2e80cc 100644
+index 20321c2e80cc..5428cfb5c9fc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18616,6 +18616,8 @@ self: super: with self; {
+@@ -16478,6 +16478,8 @@ self: super: with self; {
  
-   wordfreq = callPackage ../development/python-modules/wordfreq { };
+   texsoup = callPackage ../development/python-modules/texsoup { };
  
-+  wordninja = callPackage ../development/python-modules/wordninja { };
++  text2digits = callPackage ../development/python-modules/text2digits { };
 +
-   world-bank-data = callPackage ../development/python-modules/world-bank-data { };
+   textblob = callPackage ../development/python-modules/textblob { };
  
-   worldengine = callPackage ../development/python-modules/worldengine { };
+   textfsm = callPackage ../development/python-modules/textfsm { };

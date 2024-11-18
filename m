@@ -1,96 +1,47 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] calibre-web: 0.6.22 -> 0.6.24
-Date: Mon, 18 Nov 2024 07:00:55 +0000
-Message-ID: <356882.c2482109210@nixpkgs.nixlore.dev>
-In-Reply-To: <356882@nixpkgs.nixlore.dev>
-References: <356882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lsof: 4.99.3 -> 4.99.4
+Date: Mon, 18 Nov 2024 07:02:19 +0000
+Message-ID: <356887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882#issuecomment-2482109210
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356887
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes: https://github.com/lsof-org/lsof/releases/tag/4.99.4
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 356882`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 7 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python312Packages.atheris
-- python312Packages.comicapi
-- python312Packages.comicapi.dist
-- python312Packages.py7zr
-- python312Packages.py7zr.dist
-- python312Packages.pyppmd
-- python312Packages.pyppmd.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 61 packages built:
-
-- calibre-web
-- calibre-web.dist
-- python311Packages.atheris
-- python311Packages.comicapi
-- python311Packages.comicapi.dist
-- python311Packages.flask-dance
-- python311Packages.flask-dance.dist
-- python311Packages.inflate64
-- python311Packages.inflate64.dist
-- python311Packages.multivolumefile
-- python311Packages.multivolumefile.dist
-- python311Packages.netifaces-plus
-- python311Packages.netifaces-plus.dist
-- python311Packages.pallets-sphinx-themes
-- python311Packages.pallets-sphinx-themes.dist
-- python311Packages.py7zr
-- python311Packages.py7zr.dist
-- python311Packages.pybcj
-- python311Packages.pybcj.dist
-- python311Packages.pyppmd
-- python311Packages.pyppmd.dist
-- python311Packages.pytest-leaks
-- python311Packages.pytest-leaks.dist
-- python311Packages.pytest-profiling
-- python311Packages.pyzstd
-- python311Packages.scholarly
-- python311Packages.scholarly.dist
-- python311Packages.sphinx-a4doc
-- python311Packages.sphinx-a4doc.dist
-- python311Packages.sphinx-py3doc-enhanced-theme
-- python311Packages.text2digits
-- python311Packages.text2digits.dist
-- python311Packages.urlobject
-- python311Packages.wordninja
-- python311Packages.wordninja.dist
-- python312Packages.flask-dance
-- python312Packages.flask-dance.dist
-- python312Packages.inflate64
-- python312Packages.inflate64.dist
-- python312Packages.multivolumefile
-- python312Packages.multivolumefile.dist
-- python312Packages.netifaces-plus
-- python312Packages.netifaces-plus.dist
-- python312Packages.pallets-sphinx-themes
-- python312Packages.pallets-sphinx-themes.dist
-- python312Packages.pybcj
-- python312Packages.pybcj.dist
-- python312Packages.pytest-leaks
-- python312Packages.pytest-leaks.dist
-- python312Packages.pytest-profiling
-- python312Packages.pyzstd
-- python312Packages.scholarly
-- python312Packages.scholarly.dist
-- python312Packages.sphinx-a4doc
-- python312Packages.sphinx-a4doc.dist
-- python312Packages.sphinx-py3doc-enhanced-theme
-- python312Packages.text2digits
-- python312Packages.text2digits.dist
-- python312Packages.urlobject
-- python312Packages.wordninja
-- python312Packages.wordninja.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356887
+base-commit: fbc12b07e2ca85b424d6d7877ac711254d2d160b

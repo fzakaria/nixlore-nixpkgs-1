@@ -1,15 +1,34 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.py3langid: pyproject, relax numpy
-Date: Mon, 18 Nov 2024 13:33:23 +0000
-Message-ID: <356865.merged.1731936803@nixpkgs.nixlore.dev>
-In-Reply-To: <356865@nixpkgs.nixlore.dev>
-References: <356865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.11] root: 6.32.06 -> 6.32.08, fix on darwin, move to pkgs/by-name
+Date: Mon, 18 Nov 2024 13:33:28 +0000
+Message-ID: <356953.c2483057265@nixpkgs.nixlore.dev>
+In-Reply-To: <356953@nixpkgs.nixlore.dev>
+References: <356953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356865
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356953#issuecomment-2483057265
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfd4e661ee4f57c8f0ebb59af87366dea28ff115.
+Result of `nixpkgs-review pr 356953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- apfelgrid
+- applgrid
+- hepmc3
+- herwig
+- ns-3
+- python311Packages.hepmc3
+- python311Packages.rivet
+- python312Packages.hepmc3
+- rivet (python312Packages.rivet)
+- root
+- root.debug
+- root5
+- sherpa
+- thepeg
+- xfitter
+- yoda-with-root

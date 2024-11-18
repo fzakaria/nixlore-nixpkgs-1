@@ -1,19 +1,20 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cemu-ti: platform changes
-Date: Mon, 18 Nov 2024 16:59:49 +0000
-Message-ID: <356874.c2483604352@nixpkgs.nixlore.dev>
-In-Reply-To: <356874@nixpkgs.nixlore.dev>
-References: <356874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/arp-scan: init, nixos/tcpdump: init
+Date: Mon, 18 Nov 2024 17:01:26 +0000
+Message-ID: <356994.r2443212932@nixpkgs.nixlore.dev>
+In-Reply-To: <356994@nixpkgs.nixlore.dev>
+References: <356994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356874#issuecomment-2483604352
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994#pullrequestreview-2443212932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> add aarch64-darwin
+Approved.
 
-I considered it, however I was unable (at the time) to even install Nix on my machine. I didn’t want to add something that I had absolutely no capability to test.
+I am not familiar with `security.wrappers`, but otherwise the change looks OK.
+I assume that you have tested the module locally.
 
-However, I’ve installed just Nix on MacOS now, and cemu-ti fails to build (MacOS). I’m not entirely sure if it’s related to aarch64 or it being unable to build with Nix.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

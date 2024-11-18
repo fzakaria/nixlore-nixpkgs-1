@@ -1,15 +1,40 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_026/100]_[Backport_staging-24.11]_Revert_"stdenv:_set_NI?= =?utf-8?q?X=5FDONT=5FSET=5FRPATH=5FFOR=5FT=E2=80=A6?=
-Date: Mon, 18 Nov 2024 08:23:54 +0000
-Message-ID: <356895.patch.06c93b6f38c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] llvmPackages_{12,13}.lldb: don't try to find nonexistent patch
+Date: Mon, 18 Nov 2024 08:23:55 +0000
+Message-ID: <356895.patch.9bf90993f4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/06c93b6f38c8d31bf6199ab4c50db7ca57d79162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/9bf90993f4ba264b12733c3ae768db6e821279c5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 06c93b6f38c8d31bf6199ab4c50db7ca57d79162 is a merge and has no patch of its own.]
+We just need to make sure the attribute evaluates so we can cleanly
+access `meta.broken` for those versions.
+
+(cherry picked from commit ce6c31c312584ce8f5a32fd7bbfe5e89734524b4)
+---
+ pkgs/development/compilers/llvm/common/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 707bb91b875d..9d74c65eaaf1 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -713,8 +713,12 @@ let
+             #
+             # See here for some context:
+             # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
++            #
++            # Patch is applied for >= 14 as the versions below are broken anyways.
+             ++ lib.optional (
+-              stdenv.targetPlatform.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"
++              lib.versionAtLeast metadata.release_version "14"
++              && stdenv.targetPlatform.isDarwin
++              && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"
+             ) (metadata.getVersionFile "lldb/cpu_subtype_arm64e_replacement.patch");
+         }
+         // lib.optionalAttrs (lib.versions.major metadata.release_version == "16") {

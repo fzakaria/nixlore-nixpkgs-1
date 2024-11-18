@@ -1,51 +1,19 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 14.0.1 -> 14.0.2
-Date: Mon, 18 Nov 2024 11:47:14 +0000
-Message-ID: <356933.patch.874bc873f721@nixpkgs.nixlore.dev>
-In-Reply-To: <356933@nixpkgs.nixlore.dev>
-References: <356933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-next-{desktop,server}: init at 0.90.12
+Date: Mon, 18 Nov 2024 11:53:54 +0000
+Message-ID: <356930.r2442411814@nixpkgs.nixlore.dev>
+In-Reply-To: <356930@nixpkgs.nixlore.dev>
+References: <356930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356933/commits/874bc873f721a81f83a3c9a01bcd6fa87829091c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356930#pullrequestreview-2442411814
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-1402/
-(cherry picked from commit 66cb0f8ff52cba3282046081c4ce16dd4ee35fc3)
----
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index cdda6d6b9d57..bff9d6133ece 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ lib.warnIf (useHardenedMalloc != null)
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "14.0.1";
-+  version = "14.0.2";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -112,7 +112,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-DQbKMaXgEXNKHPonQF7RZ1TtEqCRnvD81ahyVUkknY8=";
-+      hash = "sha256-dHyCHIM5obNH4evDP2yekFfhJ8J0OGSnCEOlV3ldC5o=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -122,7 +122,7 @@ lib.warnIf (useHardenedMalloc != null)
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-khY/B4c0DjqRd0s9PblEhL0jJONVU5mQCAqZ60M+CjE=";
-+      hash = "sha256-iXrQniSu+eJ5Uyb85qeO7gqa+Qg2cM2Dj1ur8YIBzCc=";
-     };
-   };
- 
+LGTM.
+
+Reviewed-by: eliandoran <eliandoran@users.noreply.github.com>

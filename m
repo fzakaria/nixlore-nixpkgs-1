@@ -1,87 +1,68 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] veilid: format using nixfmt
-Date: Mon, 18 Nov 2024 14:32:39 +0000
-Message-ID: <356974.patch.8a5a6905dde0@nixpkgs.nixlore.dev>
-In-Reply-To: <356974@nixpkgs.nixlore.dev>
-References: <356974@nixpkgs.nixlore.dev>
+Subject: `imhex`: EGL: Library not found
+Date: Mon, 18 Nov 2024 14:35:40 +0000
+Message-ID: <356975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356974/commits/8a5a6905dde09e33b6bd1f75cbb7c03c6f3bb74d
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356975
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/veilid/default.nix | 41 +++++++++++++++---------
- 1 file changed, 26 insertions(+), 15 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
-index 3a60c442284a..7ce40cdf4ef0 100644
---- a/pkgs/tools/networking/veilid/default.nix
-+++ b/pkgs/tools/networking/veilid/default.nix
-@@ -1,15 +1,16 @@
--{ lib
--, stdenv
--, AppKit
--, Security
--, fetchFromGitLab
--, rustPlatform
--, protobuf
--, capnproto
--, cmake
--, testers
--, veilid
--, gitUpdater
-+{
-+  lib,
-+  stdenv,
-+  AppKit,
-+  Security,
-+  fetchFromGitLab,
-+  rustPlatform,
-+  protobuf,
-+  capnproto,
-+  cmake,
-+  testers,
-+  veilid,
-+  gitUpdater,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -32,7 +33,10 @@ rustPlatform.buildRustPackage rec {
-     protobuf
-   ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ AppKit Security ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    AppKit
-+    Security
-+  ];
- 
-   cargoBuildFlags = [
-     "--workspace"
-@@ -42,7 +46,11 @@ rustPlatform.buildRustPackage rec {
- 
-   doCheck = false;
- 
--  outputs = [ "out" "lib" "dev" ];
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
- 
-   postInstall = ''
-     moveToOutput "lib" "$lib"
-@@ -62,6 +70,9 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "veilid-server";
-     homepage = "https://veilid.com";
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ bbigras qbit ];
-+    maintainers = with maintainers; [
-+      bbigras
-+      qbit
-+    ];
-   };
- }
+ImHex wont launch because of missing egl library
+
+## Steps To Reproduce
+
+N/A (Launch ImHex)
+
+## Expected behavior
+
+N/A
+
+## Screenshots
+
+![image](https://github.com/user-attachments/assets/5fdf5dba-c87a-4782-9e9d-14e706852ce0)
+
+## Additional context
+
+N/A
+
+## Metadata
+
+fetching path input 'path:/nix/store/hfz1qqd0z8amlgn8qwich1dvkmldik36-source'
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.5-zen1, NixOS, 25.05 (Warbler), 25.05.20241115.5e4fbfb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/user/.config/nix/nix.conf:/nix/store/1c1x2ki3lz5k5nw5z0bl0glizgb0k0rb-plasma-workspace-6.2.3/etc/xdg/nix/nix.conf:/nix/store/ya7vhc1j80aq3vn643k2sq4i7c2vsqr1-kglobalacceld-6.2.3/etc/xdg/nix/nix.conf:/nix/store/pdgsrs8i0crldkl8n2cp9jx3h06rcnzc-baloo-6.8.0/etc/xdg/nix/nix.conf:/home/user/.config/kdedefaults/nix/nix.conf:/nix/store/1c1x2ki3lz5k5nw5z0bl0glizgb0k0rb-plasma-workspace-6.2.3/etc/xdg/nix/nix.conf:/nix/store/ya7vhc1j80aq3vn643k2sq4i7c2vsqr1-kglobalacceld-6.2.3/etc/xdg/nix/nix.conf:/nix/store/pdgsrs8i0crldkl8n2cp9jx3h06rcnzc-baloo-6.8.0/etc/xdg/nix/nix.conf:/nix/store/1c1x2ki3lz5k5nw5z0bl0glizgb0k0rb-plasma-workspace-6.2.3/etc/xdg/nix/nix.conf:/nix/store/ya7vhc1j80aq3vn643k2sq4i7c2vsqr1-kglobalacceld-6.2.3/etc/xdg/nix/nix.conf:/nix/store/pdgsrs8i0crldkl8n2cp9jx3h06rcnzc-baloo-6.8.0/etc/xdg/nix/nix.conf:/home/user/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/user/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/user/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/user/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/kqpjnkkpv1drbnvrqbhnyd2ixy9dymzb-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/hfz1qqd0z8amlgn8qwich1dvkmldik36-source`
+
+## Notify maintainers
+
+@kashw2
+@cafkafk
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356975

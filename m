@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.beanquery: init at 0.1.0
-Date: Sun, 17 Nov 2024 15:49:37 +0000
-Message-ID: <325917.r2441061235@nixpkgs.nixlore.dev>
-In-Reply-To: <325917@nixpkgs.nixlore.dev>
-References: <325917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Mon, 18 Nov 2024 10:15:55 +0000
+Message-ID: <325824.rc1846279276@nixpkgs.nixlore.dev>
+In-Reply-To: <325824.rc1836965099@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev> <325824.rc1836965099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917#pullrequestreview-2441061235
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1846279276
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      owner = "ente-io";
+> +      repo = "ente";
+> +      sparseCheckout = [ "web" ];
+> +      rev = "photos-v${finalAttrs.version}";
+> +      fetchSubmodules = true;
+> +      hash = "sha256-DqfUUXY79CndEqPT8TR4PasLtaSCtqZaV2kp10Vu4PQ=";
+> +    }
+> +    + "/web";
+
+@pinpox is there anything stopping you from applying the suggestion in this review comment?

@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.neocd: unstable-2024-06-22 -> unstable-2024-10-21
-Date: Mon, 18 Nov 2024 13:59:36 +0000
-Message-ID: <356961.patch.d6e26c4e7d78@nixpkgs.nixlore.dev>
-In-Reply-To: <356961@nixpkgs.nixlore.dev>
-References: <356961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlparse: 0.5.1 -> 0.5.2
+Date: Mon, 18 Nov 2024 13:59:53 +0000
+Message-ID: <356914.r2442710844@nixpkgs.nixlore.dev>
+In-Reply-To: <356914@nixpkgs.nixlore.dev>
+References: <356914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356961/commits/d6e26c4e7d7847dc448365bd92f22aac9c84b5d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356914#pullrequestreview-2442710844
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4eb2a1f17578..805720cef7a8 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -550,10 +550,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "neocd_libretro",
--            "rev": "f87ed9eb4a7bf1243f031044c4e2ae1a7bf7100b",
--            "hash": "sha256-DqXYMno+NGIZrE1Q0y0WYR/jnjjHMfVT6lasLG4ew9A="
-+            "rev": "5eca2c8fd567b5261251c65ecafa8cf5b179d1d2",
-+            "hash": "sha256-72tmPCb7AXsamaQsMAPiYpgDR8DER2GTz4hcbN8wy7g="
-         },
--        "version": "unstable-2024-06-22"
-+        "version": "unstable-2024-10-21"
-     },
-     "nestopia": {
-         "fetcher": "fetchFromGitHub",
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

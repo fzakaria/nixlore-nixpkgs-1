@@ -1,18 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild output within nixos-enter is confusing
-Date: Mon, 18 Nov 2024 09:01:54 +0000
-Message-ID: <356432.c2482337371@nixpkgs.nixlore.dev>
-In-Reply-To: <356432@nixpkgs.nixlore.dev>
-References: <356432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskwarrior3: 3.1.0 -> 3.2.0
+Date: Mon, 18 Nov 2024 10:11:41 +0000
+Message-ID: <356198.c2482530039@nixpkgs.nixlore.dev>
+In-Reply-To: <356198@nixpkgs.nixlore.dev>
+References: <356198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356432#issuecomment-2482337371
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356198#issuecomment-2482530039
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's right. The new interface between `nixos-rebuild` and `toplevel` is the `apply` script, and it is located such that everything that inherently needs to run on the target host is executed by the `apply` script.
-That includes the `systemd-run` wrapping and manipulation of the profile.
+## `nixpkgs-review` result
 
-I can confirm that stc requires no change for this issue.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356198`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- taskwarrior3
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.taskwarrior3

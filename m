@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sodiboo" <sodiboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-brother-dcpt310: init at 1.0.1
-Date: Sun, 17 Nov 2024 16:36:45 +0000
-Message-ID: <309096.r2441085816@nixpkgs.nixlore.dev>
-In-Reply-To: <309096@nixpkgs.nixlore.dev>
-References: <309096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackblur-go: init at 1.1.0
+Date: Mon, 18 Nov 2024 21:08:57 +0000
+Message-ID: <309117.c2484134716@nixpkgs.nixlore.dev>
+In-Reply-To: <309117@nixpkgs.nixlore.dev>
+References: <309117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309096#pullrequestreview-2441085816
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309117#issuecomment-2484134716
+X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+(these commits should probably be squash merged )

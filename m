@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python3Packages.importmagic: fix build
-Date: Mon, 18 Nov 2024 12:31:51 +0000
-Message-ID: <356942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.importmagic: fix build
+Date: Mon, 18 Nov 2024 12:31:52 +0000
+Message-ID: <356666.c2482911781@nixpkgs.nixlore.dev>
+In-Reply-To: <356666@nixpkgs.nixlore.dev>
+References: <356666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356666#issuecomment-2482911781
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356666.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356942
-base-commit: 9967464f5873a1eff54c0d2f9616b711fcec2d21
+Git push to origin failed for release-24.11 with exitcode 1

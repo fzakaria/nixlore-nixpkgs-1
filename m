@@ -1,64 +1,71 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.ipu6-drivers: unstable-2024-10-10 -> unstable-2024-11-19
-Date: Mon, 18 Nov 2024 18:39:31 +0000
-Message-ID: <357050.patch.029a990d27d1@nixpkgs.nixlore.dev>
-In-Reply-To: <357050@nixpkgs.nixlore.dev>
-References: <357050@nixpkgs.nixlore.dev>
+Subject: Build failure: re2 (test timeout)
+Date: Mon, 18 Nov 2024 18:41:10 +0000
+Message-ID: <357051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357050/commits/029a990d27d18274414c202925972b53065af9a7
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357051
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/intel/ipu6-drivers/pull/283 got merged, so we just
-can update the snapshot we're pointing to.
----
- .../linux/ipu6-drivers/default.nix            | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+Labeled as "reproducible builds" because this is a timing/performance dependent bug. Builds must reproduce on CPUs of any speed.
 
-diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-index c6453fcc2a67..117aefc25eca 100644
---- a/pkgs/os-specific/linux/ipu6-drivers/default.nix
-+++ b/pkgs/os-specific/linux/ipu6-drivers/default.nix
-@@ -1,36 +1,23 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , ivsc-driver
- , kernel
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ipu6-drivers";
--  version = "unstable-2024-10-10";
-+  version = "unstable-2024-11-19";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "ipu6-drivers";
--    rev = "118952d49ec598f56add50d93fa7bc3ac4a05643";
--    hash = "sha256-xdMwINoKrdRHCPMpdZQn86ATi1dAXncMU39LLXS16mc=";
-+    rev = "0ad4988248d7e9382498a0b47fc78bb990b29a58";
-+    hash = "sha256-UFvwuoAzwk1k4YiUK+4EeMKeTx9nVvBgBN5JKAfqZkQ=";
-   };
- 
-   patches = [
-     "${src}/patches/0001-v6.10-IPU6-headers-used-by-PSYS.patch"
--
--
--    # Fix compilation with kernels >= 6.12
--    # https://github.com/intel/ipu6-drivers/pull/283
--    (fetchpatch {
--      url = "https://github.com/intel/ipu6-drivers/pull/283/commits/391832777148e8e59ebf08e5d04f87dc8f3cef5b.patch";
--      hash = "sha256-oC7wn4jrHNtvsgouq7F+ufIE02pJcm42ZmgU2TrAvjA=";
--    })
--    (fetchpatch {
--      url = "https://github.com/intel/ipu6-drivers/pull/283/commits/5379758bcb21be56b600817edf989dcc2c1775cf.patch";
--      hash = "sha256-9nOm0ffSNoyVV1y4J6RKBVRVYRxrEPOnggFXGIExLxs=";
--    })
-   ];
- 
-   postPatch = ''
+## Steps To Reproduce
+
+1. build re2
+
+## Build log
+
+Build Log
+```
+20/20 Test #16: exhaustive1_test .................***Timeout 1500.11 sec
+Running main() from /build/source/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from Repetition
+[ RUN      ] Repetition.Simple
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1731951868.375463     619 tester.cc:86] Backtrack enabled
+I0000 00:00:1731951868.375483     619 tester.cc:86] NFA enabled
+I0000 00:00:1731951868.375485     619 tester.cc:86] DFA enabled
+I0000 00:00:1731951868.375487     619 tester.cc:86] DFA1 enabled
+I0000 00:00:1731951868.375489     619 tester.cc:86] OnePass enabled
+I0000 00:00:1731951868.375491     619 tester.cc:86] BitState enabled
+I0000 00:00:1731951868.375492     619 tester.cc:86] RE2 enabled
+I0000 00:00:1731951868.375494     619 tester.cc:86] RE2a enabled
+I0000 00:00:1731951868.375495     619 tester.cc:86] RE2b enabled
+
+
+90% tests passed, 2 tests failed out of 20
+
+Total Test time (real) = 1500.37 sec
+
+The following tests FAILED:
+         16 - exhaustive1_test (Timeout)
+         19 - exhaustive_test (Timeout)
+Errors while running CTest
+FAILED: CMakeFiles/test.util
+```
+## Metadata
+
+Doesn't matter
+
+## Notify maintainers
+
+@azahi @networkException
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357051

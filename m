@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flarum: fix 'mysql' has been renamed to/replaced by 'mariadb'
-Date: Mon, 18 Nov 2024 21:54:08 +0000
-Message-ID: <356868.merged.1731966848@nixpkgs.nixlore.dev>
-In-Reply-To: <356868@nixpkgs.nixlore.dev>
-References: <356868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hikari: remove asyncio_default_fixture_loop_scope
+Date: Mon, 18 Nov 2024 21:54:30 +0000
+Message-ID: <357037.closed.1731966870@nixpkgs.nixlore.dev>
+In-Reply-To: <357037@nixpkgs.nixlore.dev>
+References: <357037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356868
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357037
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16952bdb0c3f7b99c6106caa3dcdfafc2212cc68.
+Closed without merging.

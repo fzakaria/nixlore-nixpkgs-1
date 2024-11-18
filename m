@@ -1,13 +1,13 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `buildGoPackage`: remove
-Date: Mon, 18 Nov 2024 12:53:35 +0000
-Message-ID: <349478.rc1846535598@nixpkgs.nixlore.dev>
-In-Reply-To: <349478.patch.2ac1f685b699@nixpkgs.nixlore.dev>
-References: <349478@nixpkgs.nixlore.dev> <349478.patch.2ac1f685b699@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 13:02:04 +0000
+Message-ID: <349478.rc1846547389@nixpkgs.nixlore.dev>
+In-Reply-To: <349478.rc1846535598@nixpkgs.nixlore.dev>
+References: <349478@nixpkgs.nixlore.dev> <349478.rc1846535598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349478#discussion_r1846535598
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349478#discussion_r1846547389
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    ],
 > -  "buildGoModule-vendorHash": [
 
-Shouldnt this redirect to the new urls?
+It does: https://github.com/NixOS/nixpkgs/pull/349478/files#diff-9499ad98fd024845445ff2f32b424d29f632932b4bbe15dfd9d0f447890bbae6R2764

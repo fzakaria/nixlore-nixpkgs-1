@@ -1,47 +1,17 @@
-From: "Winston R. Milling" <Winston@Milli.ng>
+From: "diegs" <diegs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legcord: 1.0.2 -> 1.0.4
-Date: Mon, 18 Nov 2024 17:17:32 +0000
-Message-ID: <357027.patch.02cc2a7b0370@nixpkgs.nixlore.dev>
-In-Reply-To: <357027@nixpkgs.nixlore.dev>
-References: <357027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-cli: 1.4.6 -> 1.4.8
+Date: Mon, 18 Nov 2024 17:18:53 +0000
+Message-ID: <356844.r2443253213@nixpkgs.nixlore.dev>
+In-Reply-To: <356844@nixpkgs.nixlore.dev>
+References: <356844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357027/commits/02cc2a7b0370097a36db783509eed21387843d77
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356844#pullrequestreview-2443253213
+X-GitHub-Login: diegs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Legcord/Legcord/releases/tag/v1.0.4
----
- pkgs/by-name/le/legcord/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/le/legcord/package.nix b/pkgs/by-name/le/legcord/package.nix
-index 3f2bb86fd965..e83bf3d254e2 100644
---- a/pkgs/by-name/le/legcord/package.nix
-+++ b/pkgs/by-name/le/legcord/package.nix
-@@ -11,20 +11,20 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "legcord";
--  version = "1.0.2";
-+  version = "1.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Legcord";
-     repo = "Legcord";
-     rev = "v${version}";
--    hash = "sha256-YmNRkNN7lWHMbUiGOxPa9b+TaLybj1XE7AonCnB88KY=";
-+    hash = "sha256-1nM0v8cjLcctvRcGHGtbyGxaqonIY8wM9s413NxTo+I=";
-   };
- 
-   nativeBuildInputs = [ pnpm.configHook nodejs makeWrapper copyDesktopItems ];
- 
-   pnpmDeps = pnpm.fetchDeps {
-     inherit pname version src;
--    hash = "sha256-ZPTp6l7qtvgsYPY6FZvhuYxD8TdkBkaQO2SG1fQzU7s=";
-+    hash = "sha256-E1kT3WiCYkLwrfHa11P1Z6e0fVnZSpXEQStr1NPjEJU=";
-   };
- 
-   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+Reviewed-by: diegs <diegs@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] dotnet: november 2024 upgrades and infrastructure changes
-Date: Mon, 18 Nov 2024 21:59:46 +0000
-Message-ID: <355753.c2484219858@nixpkgs.nixlore.dev>
-In-Reply-To: <355753@nixpkgs.nixlore.dev>
-References: <355753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: 1.46.8 -> 1.48.0
+Date: Mon, 18 Nov 2024 22:05:57 +0000
+Message-ID: <355575.merged.1731967557@nixpkgs.nixlore.dev>
+In-Reply-To: <355575@nixpkgs.nixlore.dev>
+References: <355575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753#issuecomment-2484219858
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355575
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, seems we indeed have a flaky test on `pre-commit` @corngood, maybe we should open an issue to notify maintainers or just leave this as a one-off?
+Merged into master as 76e882d4e71a543b7e71d562dc798f704799ad93.

@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] impala: 0.2.3 -> 0.2.4
-Date: Mon, 18 Nov 2024 03:03:58 +0000
-Message-ID: <356858.patch.bec6d6151202@nixpkgs.nixlore.dev>
-In-Reply-To: <356858@nixpkgs.nixlore.dev>
-References: <356858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: drop use of `sed -i`
+Date: Mon, 18 Nov 2024 03:04:59 +0000
+Message-ID: <356585.c2481847005@nixpkgs.nixlore.dev>
+In-Reply-To: <356585@nixpkgs.nixlore.dev>
+References: <356585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356858/commits/bec6d615120287cbda343ca7f6cddf0678b9bbfa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356585#issuecomment-2481847005
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/impala/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I am not sure I understand the problem. if `sed -I` failed to write a temporary file then replacing the original will fail as well as the temporary file is written in the same directory.
 
-diff --git a/pkgs/by-name/im/impala/package.nix b/pkgs/by-name/im/impala/package.nix
-index 6a775dc25433..28312ea0b064 100644
---- a/pkgs/by-name/im/impala/package.nix
-+++ b/pkgs/by-name/im/impala/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "impala";
--  version = "0.2.3";
-+  version = "0.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "pythops";
-     repo = "impala";
-     rev = "v${version}";
--    hash = "sha256-4LQmM4VTW3ykh6eDWKxBe3jxlJphgAytgeaQZNwivsQ=";
-+    hash = "sha256-NPNzvqnuYXrHCOLN0kZwtzPiKVdl6UFnb/S/XtG+sEY=";
-   };
- 
--  cargoHash = "sha256-IMvlGAD9DB00luu9F4UKxwSYt0sV+IU8Pb7r10VtyYg=";
-+  cargoHash = "sha256-3mRWXUWyMgeaGOFvZXUeZmlD607zCz8a2d3O+MzhhNo=";
- 
-   meta = {
-     description = "TUI for managing wifi";
+This issue only occurs when the target file is directly located under /nix/store (rather than a subdirectory of /nix/store). One easy way to reproduce this issue is by running `sudo nix build --rebuild 'github:NixOS/nixpkgs#update-python-libraries' --debug --option sandbox true`, which should fail with the following error:
+
+```
+patching script interpreter paths in /nix/store/z7s7dzwcgzd76mvyq1bl189zv4nhrrv7-update-python-libraries
+/nix/store/z7s7dzwcgzd76mvyq1bl189zv4nhrrv7-update-python-libraries: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/nnnf70axphcvrjj73hh6ydijz9q31hhl-python3-3.12.7-env/bin/python3"
+sed: couldn't open temporary file /nix/store/sednDzCSM: Operation not permitted
+```
+
+`--debug` dumps the sandbox profile. It allows read/write access to the `update-python-libraries` script under /nix/store:
+
+```
+sandbox setup: (allow file-read* file-write* process-exec
+sandbox setup:   (subpath "/nix/store/z7s7dzwcgzd76mvyq1bl189zv4nhrrv7-update-python-libraries")
+sandbox setup: )
+```
+
+Read-write access is also granted for dependencies in /nix/store. However, /nix/store itself only has read access:
+```
+sandbox setup: (allow file-read*
+sandbox setup:        (literal "/")
+sandbox setup:   (literal "/System")
+sandbox setup:     (literal "/System/Library")
+sandbox setup:     (literal "/bin")
+sandbox setup:        (literal "/dev")
+sandbox setup:        (literal "/nix")
+sandbox setup:        (literal "/nix/store")
+sandbox setup:  (literal "/private")
+sandbox setup:    (literal "/private/tmp")
+sandbox setup:        (literal "/private/var")
+sandbox setup:        (literal "/usr")
+sandbox setup:        (literal "/usr/lib")
+sandbox setup:    (literal "/usr/lib/system")
+sandbox setup: )
+```
+
+Which explains why `sed` failed to create a temporary file under /nix/store.

@@ -1,55 +1,126 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stdenv.mkDerivation: support output checks with and without structuredAttrs
-Date: Mon, 18 Nov 2024 19:08:52 +0000
-Message-ID: <357054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stdenv.mkDerivation: refactor output checks
+Date: Mon, 18 Nov 2024 19:08:53 +0000
+Message-ID: <357054.patch.da1e1a03cb7d@nixpkgs.nixlore.dev>
+In-Reply-To: <357054@nixpkgs.nixlore.dev>
+References: <357054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054/commits/da1e1a03cb7d185d22a91e4d1f930946d061dae8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a [recent enough nix](https://github.com/NixOS/nix/issues/10856), there will be an eval warning when building a derivation with `__structuredAttrs = true` and e.g. `disallowedReferences = ..`. With structuredAttrs, nix expects those split up in `outputChecks.<output>.disallowedReferences` etc. instead.
+This just moves the code around a little bit to be able to build on it
+in follow up commits without too much of a diff.
 
-To allow derivations to support both structuredAttrs enabled and disabled during a transition period, this PR maps top-level `disallowedReferences` and friends to each output's `outputChecks`. This has the nice side-effect that it is possible to define checks which should apply to *all* outputs at the top-level, and extend them with output-specific checks as well.
-
-While on it, we also apply the same fix that #211783 did to those structured `outputChecks`, which had not been the case before.
-
-Part of the overall effort to enable structuredAttrs by default eventually, tracking: https://github.com/NixOS/nixpkgs/issues/205690
-
-~~Marking as draft for now, because I intend to add some tests as well.~~ It's really annoying to write tests for this, because we effectively need to test a `nix-build` failure :/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adding to removedOrReplacedAttrNames is just a cleanup right now and
+doesn't change anything functionally, yet. This will be required for
+later on to avoid having structured outputChecks and those directly on
+the derivation at the same time.
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 76 +++++++++++++------------
+ 1 file changed, 41 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357054
-base-commit: 25260cd864ae032a3b9d2b78d6c2ff1387deca2e
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index d4d5ee46638a..c9ae4cf1fd9e 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -134,6 +134,8 @@ let
+     "__darwinAllowLocalNetworking"
+     "__impureHostDeps" "__propagatedImpureHostDeps"
+     "sandboxProfile" "propagatedSandboxProfile"
++    "disallowedReferences" "disallowedRequisites"
++    "allowedReferences" "allowedRequisites"
+   ];
+ 
+   # Turn a derivation into its outPath without a string context attached.
+@@ -143,6 +145,42 @@ let
+     then builtins.unsafeDiscardStringContext drv.outPath
+     else drv;
+ 
++  makeOutputChecks = attrs:
++    # If we use derivations directly here, they end up as build-time dependencies.
++    # This is especially problematic in the case of disallowed*, since the disallowed
++    # derivations will be built by nix as build-time dependencies, while those
++    # derivations might take a very long time to build, or might not even build
++    # successfully on the platform used.
++    # We can improve on this situation by instead passing only the outPath,
++    # without an attached string context, to nix. The out path will be a placeholder
++    # which will be replaced by the actual out path if the derivation in question
++    # is part of the final closure (and thus needs to be built). If it is not
++    # part of the final closure, then the placeholder will be passed along,
++    # but in that case we know for a fact that the derivation is not part of the closure.
++    # This means that passing the out path to nix does the right thing in either
++    # case, both for disallowed and allowed references/requisites, and we won't
++    # build the derivation if it wouldn't be part of the closure, saving time and resources.
++    # While the problem is less severe for allowed*, since we want the derivation
++    # to be built eventually, we would still like to get the error early and without
++    # having to wait while nix builds a derivation that might not be used.
++    # See also https://github.com/NixOS/nix/issues/4629
++    optionalAttrs (attrs ? disallowedReferences) {
++      disallowedReferences =
++        map unsafeDerivationToUntrackedOutpath attrs.disallowedReferences;
++    } //
++    optionalAttrs (attrs ? disallowedRequisites) {
++      disallowedRequisites =
++        map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
++    } //
++    optionalAttrs (attrs ? allowedReferences) {
++      allowedReferences =
++        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
++    } //
++    optionalAttrs (attrs ? allowedRequisites) {
++      allowedRequisites =
++        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
++    };
++
+   makeDerivationArgument =
+ 
+ 
+@@ -455,41 +493,9 @@ else let
+         "/bin/sh"
+       ];
+       __propagatedImpureHostDeps = computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps;
+-    }) //
+-    # If we use derivations directly here, they end up as build-time dependencies.
+-    # This is especially problematic in the case of disallowed*, since the disallowed
+-    # derivations will be built by nix as build-time dependencies, while those
+-    # derivations might take a very long time to build, or might not even build
+-    # successfully on the platform used.
+-    # We can improve on this situation by instead passing only the outPath,
+-    # without an attached string context, to nix. The out path will be a placeholder
+-    # which will be replaced by the actual out path if the derivation in question
+-    # is part of the final closure (and thus needs to be built). If it is not
+-    # part of the final closure, then the placeholder will be passed along,
+-    # but in that case we know for a fact that the derivation is not part of the closure.
+-    # This means that passing the out path to nix does the right thing in either
+-    # case, both for disallowed and allowed references/requisites, and we won't
+-    # build the derivation if it wouldn't be part of the closure, saving time and resources.
+-    # While the problem is less severe for allowed*, since we want the derivation
+-    # to be built eventually, we would still like to get the error early and without
+-    # having to wait while nix builds a derivation that might not be used.
+-    # See also https://github.com/NixOS/nix/issues/4629
+-    optionalAttrs (attrs ? disallowedReferences) {
+-      disallowedReferences =
+-        map unsafeDerivationToUntrackedOutpath attrs.disallowedReferences;
+-    } //
+-    optionalAttrs (attrs ? disallowedRequisites) {
+-      disallowedRequisites =
+-        map unsafeDerivationToUntrackedOutpath attrs.disallowedRequisites;
+-    } //
+-    optionalAttrs (attrs ? allowedReferences) {
+-      allowedReferences =
+-        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedReferences;
+-    } //
+-    optionalAttrs (attrs ? allowedRequisites) {
+-      allowedRequisites =
+-        mapNullable unsafeDerivationToUntrackedOutpath attrs.allowedRequisites;
+-    };
++    }) // (
++      makeOutputChecks attrs
++    );
+ 
+ in
+   derivationArg;

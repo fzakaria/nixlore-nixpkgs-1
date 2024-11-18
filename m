@@ -1,15 +1,29 @@
-From: "fagg" <fagg@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtsam: init at 4.2
-Date: Sun, 17 Nov 2024 17:22:41 +0000
-Message-ID: <277630.closed.1731864161@nixpkgs.nixlore.dev>
-In-Reply-To: <277630@nixpkgs.nixlore.dev>
-References: <277630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocrodjvu: init at 0.13.2
+Date: Mon, 18 Nov 2024 11:55:53 +0000
+Message-ID: <277773.rc1846461106@nixpkgs.nixlore.dev>
+In-Reply-To: <277773.patch.805d7318fe4a@nixpkgs.nixlore.dev>
+References: <277773@nixpkgs.nixlore.dev> <277773.patch.805d7318fe4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277630
-X-GitHub-Login: fagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277773#discussion_r1846461106
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/oc/ocrodjvu/package.nix b/pkgs/by-name/oc/ocrodjvu/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  cuneiform,
+> +  withGocr ? false,
+> +  gocr,
+> +  withOcrad ? false,
+> +  ocrad,
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
+
+```suggestion
+python3Packages.buildPythonApplication rec {
+```

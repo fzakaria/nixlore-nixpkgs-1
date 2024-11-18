@@ -1,19 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Mon, 18 Nov 2024 12:54:49 +0000
-Message-ID: <294504.c2482970072@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zephyr-sdk: init at 0.16.5-1
+Date: Mon, 18 Nov 2024 13:47:48 +0000
+Message-ID: <294092.rc1846619839@nixpkgs.nixlore.dev>
+In-Reply-To: <294092.patch.2b6c33b5ee73@nixpkgs.nixlore.dev>
+References: <294092@nixpkgs.nixlore.dev> <294092.patch.2b6c33b5ee73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2482970072
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294092#discussion_r1846619839
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > With a bit of patching (of which I have a working PoC already), this will allow us to build postgresql (at least libpq, but possibly even more) in `pkgsStatic` - which is probably the biggest thing that didn't work so far and why a separate libpq package was asked for in the first place.
-> 
-> @wolfgangwalther did you manage to find a way to build `libpq` in `pkgsStatic`?
+> diff --git a/pkgs/by-name/ze/zephyr-sdk/package.nix b/pkgs/by-name/ze/zephyr-sdk/package.nix
+> @@ -0,0 +1,46 @@
+> +{ lib
+> +, stdenv
 
-Yes, see #345289.
+Please format with the new formatter.

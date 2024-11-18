@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wget: 1.24.5 -> 1.25.0
-Date: Mon, 18 Nov 2024 21:01:34 +0000
-Message-ID: <355837.merged.1731963694@nixpkgs.nixlore.dev>
-In-Reply-To: <355837@nixpkgs.nixlore.dev>
-References: <355837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: fix build against nix 2.24
+Date: Mon, 18 Nov 2024 21:47:20 +0000
+Message-ID: <355745.c2484199291@nixpkgs.nixlore.dev>
+In-Reply-To: <355745@nixpkgs.nixlore.dev>
+References: <355745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355837
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355745#issuecomment-2484199291
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbd0c0de6e5f803081885dad8e67a2767eb1f282.
+This effort would have been better spent on https://github.com/NixOS/nixpkgs/pull/313497 as nixos-option is a reimplementation of a bunch of the nix CLI front-end and is a giant pile of bad code. We should just get rid of it being a C++ API client and use the CLI and Nix expressions.
+
+Nevertheless, thanks for fixing the dependency in the default closure!

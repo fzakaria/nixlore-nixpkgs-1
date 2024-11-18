@@ -1,27 +1,44 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] calibre-web: 0.6.22 -> 0.6.24
-Date: Mon, 18 Nov 2024 14:29:35 +0000
-Message-ID: <356882.rc1846686381@nixpkgs.nixlore.dev>
-In-Reply-To: <356882.rc1846672946@nixpkgs.nixlore.dev>
-References: <356882@nixpkgs.nixlore.dev> <356882.rc1846672946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-init: fix build on x86_64-darwin
+Date: Mon, 18 Nov 2024 14:32:02 +0000
+Message-ID: <356960.c2483225804@nixpkgs.nixlore.dev>
+In-Reply-To: <356960@nixpkgs.nixlore.dev>
+References: <356960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882#discussion_r1846686381
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356960#issuecomment-2483225804
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/atheris/default.nix b/pkgs/development/python-modules/atheris/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    description = "Coverage-guided fuzzer for Python and Python extensions";
-> +    homepage = "https://github.com/google/atheris";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ getchoo ];
-> +    mainProgram = "atheris";
-> +    platforms = lib.intersectLists python.meta.platforms llvmPackages.compiler-rt.meta.platforms;
-> +    # https://github.com/google/atheris/issues/82
-> +    broken = pythonAtLeast "3.12";
+## `nixpkgs-review` result
 
-As in, I don't know  which one is preferred in `python-modules` for such cases.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356960`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-init
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nix-init
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- libretro.stella2014
+
+  :white_check_mark: 1 package built:
+
+- nix-init

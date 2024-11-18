@@ -1,53 +1,23 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "vendion" <vendion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] azure-cli: 2.65.0 -> 2.66.0
-Date: Mon, 18 Nov 2024 07:18:36 +0000
-Message-ID: <355163.c2482134918@nixpkgs.nixlore.dev>
-In-Reply-To: <355163@nixpkgs.nixlore.dev>
-References: <355163@nixpkgs.nixlore.dev>
+Subject: Re: SDDM fails to launch Plasma wayland session
+Date: Mon, 18 Nov 2024 08:31:16 +0000
+Message-ID: <355533.c2482265791@nixpkgs.nixlore.dev>
+In-Reply-To: <355533@nixpkgs.nixlore.dev>
+References: <355533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355163#issuecomment-2482134918
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355533#issuecomment-2482265791
+X-GitHub-Login: vendion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I also had problem with plasma 6 solution was: Migrate from stable to unstable channel
+> 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm already using the unstable in my flake and seeing this on two different x86_64 and one aarch64 machines, all running Plasma6.
 
-Command: `nixpkgs-review pr 355163`
+Direct links to my flake:
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 28 packages built:
-
-- azure-cli
-- azure-cli-extensions.aks-preview
-- azure-cli-extensions.aks-preview.dist
-- azure-cli-extensions.amg
-- azure-cli-extensions.amg.dist
-- azure-cli-extensions.azure-firewall
-- azure-cli-extensions.azure-firewall.dist
-- azure-cli-extensions.dataprotection
-- azure-cli-extensions.dataprotection.dist
-- azure-cli-extensions.image-copy-extension
-- azure-cli-extensions.image-copy-extension.dist
-- azure-cli-extensions.multicloud-connector
-- azure-cli-extensions.multicloud-connector.dist
-- azure-cli-extensions.networkcloud
-- azure-cli-extensions.networkcloud.dist
-- azure-cli-extensions.virtual-network-manager
-- azure-cli-extensions.virtual-network-manager.dist
-- azure-cli-extensions.virtual-network-tap
-- azure-cli-extensions.virtual-network-tap.dist
-- azure-cli.dist
-- python311Packages.azure-mgmt-mysqlflexibleservers
-- python311Packages.azure-mgmt-mysqlflexibleservers.dist
-- python311Packages.azure-mgmt-postgresqlflexibleservers
-- python311Packages.azure-mgmt-postgresqlflexibleservers.dist
-- python312Packages.azure-mgmt-mysqlflexibleservers
-- python312Packages.azure-mgmt-mysqlflexibleservers.dist
-- python312Packages.azure-mgmt-postgresqlflexibleservers
-- python312Packages.azure-mgmt-postgresqlflexibleservers.dist
+- https://git.sr.ht/~vendion/vendionOS/tree/master/item/hosts/common/optional/services/sddm.nix
+- https://git.sr.ht/~vendion/vendionOS/tree/master/item/hosts/common/optional/kde.nix

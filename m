@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/tools: add enable options to manual
-Date: Mon, 18 Nov 2024 16:05:08 +0000
-Message-ID: <357005.merged.1731945908@nixpkgs.nixlore.dev>
-In-Reply-To: <357005@nixpkgs.nixlore.dev>
-References: <357005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.accuweather: 3.0.0 -> 4.0.0
+Date: Mon, 18 Nov 2024 16:08:11 +0000
+Message-ID: <356998.r2443082795@nixpkgs.nixlore.dev>
+In-Reply-To: <356998@nixpkgs.nixlore.dev>
+References: <356998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357005
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356998#pullrequestreview-2443082795
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 783008b28c589eb73873b764525c36cc6f61c44b.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>

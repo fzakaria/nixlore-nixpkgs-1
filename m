@@ -1,27 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beatsabermodmanager: 0.0.5 -> 0.0.7
-Date: Mon, 18 Nov 2024 12:03:18 +0000
-Message-ID: <339370.c2482848381@nixpkgs.nixlore.dev>
-In-Reply-To: <339370@nixpkgs.nixlore.dev>
-References: <339370@nixpkgs.nixlore.dev>
+Subject: Re: `luarocks-packages-updater` script is flaky
+Date: Mon, 18 Nov 2024 17:26:30 +0000
+Message-ID: <339236.c2483671700@nixpkgs.nixlore.dev>
+In-Reply-To: <339236@nixpkgs.nixlore.dev>
+References: <339236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339370#issuecomment-2482848381
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2483671700
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 339370`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- beatsabermodmanager
+Pinging @gvvaughan just in case he missed the previous comment

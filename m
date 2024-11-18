@@ -1,43 +1,27 @@
-From: "Brandon" <bb.fifield@gmail.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] walker: 0.7.7 -> 0.8.12
-Date: Mon, 18 Nov 2024 18:36:12 +0000
-Message-ID: <357049.patch.fe0d4782250b@nixpkgs.nixlore.dev>
-In-Reply-To: <357049@nixpkgs.nixlore.dev>
-References: <357049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
+Date: Mon, 18 Nov 2024 18:36:45 +0000
+Message-ID: <356578.rc1847077434@nixpkgs.nixlore.dev>
+In-Reply-To: <356578.rc1847005052@nixpkgs.nixlore.dev>
+References: <356578@nixpkgs.nixlore.dev> <356578.rc1847005052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357049/commits/fe0d4782250b5aeaa552586466c0d65598f79ba6
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847077434
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Donovan Glover <donovan@dglover.co>
----
- pkgs/by-name/wa/walker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/th/the-dark-mod/package.nix b/pkgs/by-name/th/the-dark-mod/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +      export LD_LIBRARY_PATH=${libPath}:$LD_LIBRARY_PATH
+> +
+> +      # I don't know why openal-soft doesn't detect this by itself, but without
+> +      # this there is no audio :p
+> +      export ALSOFT_CONF=$gameDir/alsoft.ini
+> +
+> +      ${lib.getExe the-dark-mod-unwrapped} \
+> +        +set fs_basepath "$gameDir" \
 
-diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
-index dc374bb02536..484de327b45e 100644
---- a/pkgs/by-name/wa/walker/package.nix
-+++ b/pkgs/by-name/wa/walker/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "walker";
--  version = "0.7.7";
-+  version = "0.8.12";
- 
-   src = fetchFromGitHub {
-     owner = "abenz1267";
-     repo = "walker";
-     rev = "v${version}";
--    hash = "sha256-UJxLVnKfMLPkzec3XwNHcHE1x5kPFMoyqed0VNgFJ4w=";
-+    hash = "sha256-K65bzaUcTBqsqngxbxwEEsTVZA2s8lX6+HEhu03Nywk=";
-   };
- 
--  vendorHash = "sha256-xLhpHrggOGq5VLjQO7OvH/Ei5YivJJhTsy2ek2AudRs=";
-+  vendorHash = "sha256-nc/WKBhUxhs1aNUg/GM7vhrKd7FrUdl2uKp7MX2VCdE=";
-   subPackages = [ "cmd/walker.go" ];
- 
-   passthru.updateScript = nix-update-script { };
+Certainly

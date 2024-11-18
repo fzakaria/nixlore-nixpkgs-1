@@ -1,17 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onthespot: 0.5 -> 1.0.4
-Date: Mon, 18 Nov 2024 12:15:28 +0000
-Message-ID: <356878.c2482874648@nixpkgs.nixlore.dev>
-In-Reply-To: <356878@nixpkgs.nixlore.dev>
-References: <356878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.229.0 -> 0.234.0
+Date: Mon, 18 Nov 2024 12:17:19 +0000
+Message-ID: <356926.c2482878748@nixpkgs.nixlore.dev>
+In-Reply-To: <356926@nixpkgs.nixlore.dev>
+References: <356926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356878#issuecomment-2482874648
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356926#issuecomment-2482878748
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks nice, thank you!
+Result of `nixpkgs-review pr 356926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Would be nice if you could split up the commit into several ones like `onthespot: modernize package`, `onthespot: add XYZ as maintainer` etc
+  1 package built:
+
+- databricks-cli

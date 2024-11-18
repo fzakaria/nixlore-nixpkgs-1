@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] task-keeper: init at 0.27.0
-Date: Mon, 18 Nov 2024 18:38:25 +0000
-Message-ID: <352935.r2443323084@nixpkgs.nixlore.dev>
-In-Reply-To: <352935@nixpkgs.nixlore.dev>
-References: <352935@nixpkgs.nixlore.dev>
+Subject: Re: bug: error running vimUpdatePlugins
+Date: Mon, 18 Nov 2024 22:45:14 +0000
+Message-ID: <353044.c2484290211@nixpkgs.nixlore.dev>
+In-Reply-To: <353044@nixpkgs.nixlore.dev>
+References: <353044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352935#pullrequestreview-2443323084
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353044#issuecomment-2484290211
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Seems to have fixed itself on it's own. You were probably right about it being something weird in my channels.

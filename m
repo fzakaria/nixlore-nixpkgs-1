@@ -1,46 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.11.0 -> 0.11.1
-Date: Mon, 18 Nov 2024 21:26:36 +0000
-Message-ID: <357087.patch.8a95027e71a3@nixpkgs.nixlore.dev>
-In-Reply-To: <357087@nixpkgs.nixlore.dev>
-References: <357087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovimUtils.grammarToPlugin: improve error message on invalid grammarPlugins
+Date: Mon, 18 Nov 2024 21:28:25 +0000
+Message-ID: <357062.c2484167905@nixpkgs.nixlore.dev>
+In-Reply-To: <357062@nixpkgs.nixlore.dev>
+References: <357062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357087/commits/8a95027e71a3c6a63d96d8caac27f8d5ce85a079
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357062#issuecomment-2484167905
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.11.1
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index 5c13215e2ad9..5f4e1683fa18 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -13,19 +13,19 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-D9ed2/3ymUmZotnD8AZngPGQtzr8+R7xfbcdQLb3EKU=";
-+    hash = "sha256-yl/vDshjbJqGj6Kwhl6VnosbyrDCwt/0f3kHaxjYJmU=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-qd8dGJe3h6JG6B9pZbJXHk3NwYddfHXzprSH20jn9Bk=";
-+  vendorHash = "sha256-Uv4xoyBmmC3pCiJv5bhof73y30e52mdqfUZ5GORjMUM=";
- 
-   doCheck = false;
- 
+Also theyre talking about reworking how host providers will work in the future for nvim? I dont know much about it, is that something we are going to have to think about? Currently we add those by just setting the host variables [like this in neovim/utils.nix](https://github.com/NixOS/nixpkgs/blob/3c28956cd3dbc885f973bde12a4fdace775af857/pkgs/applications/editors/neovim/utils.nix#L130-L156) and then we also do [this thing where we generate some sort of manifest thing?](https://github.com/NixOS/nixpkgs/blob/3c28956cd3dbc885f973bde12a4fdace775af857/pkgs/applications/editors/neovim/wrapper.nix#L191-L220) Will these still be the way to do it? Id be interested to know because I replicate that logic in nixCats as well and the manifest thing is the only thing I dont fully understand. I know what its for and why its there sorta but also not enough to explain it to someone. So really if anyone has any knowledge to drop on that let me know here or on discord lol

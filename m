@@ -1,47 +1,63 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "MithicSpirit" <rpc01234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/obs-studio: nullable package
-Date: Mon, 18 Nov 2024 00:52:59 +0000
-Message-ID: <356845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/obs-studio: nullable package
+Date: Mon, 18 Nov 2024 00:53:00 +0000
+Message-ID: <356845.patch.d14392eaf6c6@nixpkgs.nixlore.dev>
+In-Reply-To: <356845@nixpkgs.nixlore.dev>
+References: <356845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356845/commits/d14392eaf6c6402eacbdf71ef7854d5a535f3601
 X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows setting `programs.obs-studio.package = null`, which is useful in case the user wants the appropriate kernel modules from `programs.obs-studio.enableVirtualCamera`, but does not wish to install obs system-wide with nixos (e.g., because they want to install it just for their user with home-manager or maybe via flatpak).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allows setting `programs.obs-studio.package = null`, which is useful in
+case the user wants the appropriate kernel modules from
+`programs.obs-studio.enableVirtualCamera`, but does not wish to install
+obs system-wide with nixos (e.g., because they want to install it just
+for their user with home-manager or maybe via flatpak).
 ---
+ nixos/modules/programs/obs-studio.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356845
-base-commit: 45533e4b16bcdafbd28eec81cc959028e8e9982c
+diff --git a/nixos/modules/programs/obs-studio.nix b/nixos/modules/programs/obs-studio.nix
+index ee9ec520d1fb..b2a56ea61a6e 100644
+--- a/nixos/modules/programs/obs-studio.nix
++++ b/nixos/modules/programs/obs-studio.nix
+@@ -12,10 +12,13 @@ in
+   options.programs.obs-studio = {
+     enable = lib.mkEnableOption "Free and open source software for video recording and live streaming";
+ 
+-    package = lib.mkPackageOption pkgs "obs-studio" { example = "obs-studio"; };
++    package = lib.mkPackageOption pkgs "obs-studio" {
++      nullable = true;
++      example = "obs-studio";
++    };
+ 
+     finalPackage = lib.mkOption {
+-      type = lib.types.package;
++      type = lib.types.nullOr lib.types.package;
+       visible = false;
+       readOnly = true;
+       description = "Resulting customized OBS Studio package.";
+@@ -39,11 +42,16 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    programs.obs-studio.finalPackage = pkgs.wrapOBS.override { obs-studio = cfg.package; } {
+-      plugins = cfg.plugins;
++    assertions = lib.singleton {
++      assertion = cfg.package == null -> cfg.plugins == [ ];
++      message = "Plugins cannot be set if package is null";
+     };
+ 
+-    environment.systemPackages = [ cfg.finalPackage ];
++    programs.obs-studio.finalPackage = lib.mapNullable (
++      obs-studio: pkgs.wrapOBS.override { inherit obs-studio; } { plugins = cfg.plugins; }
++    ) cfg.package;
++
++    environment.systemPackages = lib.optional (cfg.finalPackage != null) cfg.finalPackage;
+ 
+     boot = lib.mkIf cfg.enableVirtualCamera {
+       kernelModules = [ "v4l2loopback" ];

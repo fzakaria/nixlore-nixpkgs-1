@@ -1,40 +1,87 @@
 From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] veilid: use `useFetchCargoVendor`
-Date: Mon, 18 Nov 2024 14:32:38 +0000
-Message-ID: <356974.patch.0d6360ad5b68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] veilid: format using nixfmt
+Date: Mon, 18 Nov 2024 14:32:39 +0000
+Message-ID: <356974.patch.8a5a6905dde0@nixpkgs.nixlore.dev>
 In-Reply-To: <356974@nixpkgs.nixlore.dev>
 References: <356974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356974/commits/0d6360ad5b68da63b4eac0313433adc557e113ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356974/commits/8a5a6905dde09e33b6bd1f75cbb7c03c6f3bb74d
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/veilid/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/tools/networking/veilid/default.nix | 41 +++++++++++++++---------
+ 1 file changed, 26 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
-index 35e4166c85ab..3a60c442284a 100644
+index 3a60c442284a..7ce40cdf4ef0 100644
 --- a/pkgs/tools/networking/veilid/default.nix
 +++ b/pkgs/tools/networking/veilid/default.nix
-@@ -23,15 +23,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-/RdPq2rHs+lfB3odwO7yRGFi3j0INdJvbWccTsGO54g=";
+@@ -1,15 +1,16 @@
+-{ lib
+-, stdenv
+-, AppKit
+-, Security
+-, fetchFromGitLab
+-, rustPlatform
+-, protobuf
+-, capnproto
+-, cmake
+-, testers
+-, veilid
+-, gitUpdater
++{
++  lib,
++  stdenv,
++  AppKit,
++  Security,
++  fetchFromGitLab,
++  rustPlatform,
++  protobuf,
++  capnproto,
++  cmake,
++  testers,
++  veilid,
++  gitUpdater,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -32,7 +33,10 @@ rustPlatform.buildRustPackage rec {
+     protobuf
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ AppKit Security ];
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    AppKit
++    Security
++  ];
+ 
+   cargoBuildFlags = [
+     "--workspace"
+@@ -42,7 +46,11 @@ rustPlatform.buildRustPackage rec {
+ 
+   doCheck = false;
+ 
+-  outputs = [ "out" "lib" "dev" ];
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++  ];
+ 
+   postInstall = ''
+     moveToOutput "lib" "$lib"
+@@ -62,6 +70,9 @@ rustPlatform.buildRustPackage rec {
+     mainProgram = "veilid-server";
+     homepage = "https://veilid.com";
+     license = licenses.mpl20;
+-    maintainers = with maintainers; [ bbigras qbit ];
++    maintainers = with maintainers; [
++      bbigras
++      qbit
++    ];
    };
- 
--  cargoLock = {
--    lockFile = ./Cargo.lock;
--    outputHashes = {
--      "ansi-parser-0.9.1" = "sha256-Vdjt8QDstrfxYfklZ5vYPGhVNG1BVh4cpKGwvvsHlS4=";
--      "cursive-0.20.0" = "sha256-EGKO7JVN9hIqADKKC3mUHHOCSxMjPoXzYBZujzdgk3E=";
--      "cursive_buffered_backend-0.6.1" = "sha256-+sTJnp570HupwaJxV2x+oKyLwNmqQ4HqOH2P1s9Hhw8=";
--      "cursive_table_view-0.14.0" = "sha256-haos82qtobMsFCP3sNRu5u1mki4bsjrV+eqFxUGIHqk=";
--    };
--  };
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-l+WBdj4rkmFYPm6xBfu4XbqBWOzGCUqRpTOunR6Mm7E=";
- 
-   nativeBuildInputs = [
-     capnproto
+ }

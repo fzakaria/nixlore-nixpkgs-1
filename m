@@ -1,27 +1,41 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
-Date: Mon, 18 Nov 2024 18:36:45 +0000
-Message-ID: <356578.rc1847077434@nixpkgs.nixlore.dev>
-In-Reply-To: <356578.rc1847005052@nixpkgs.nixlore.dev>
-References: <356578@nixpkgs.nixlore.dev> <356578.rc1847005052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] febio: 4.7 -> 4.8; febio-studio: 2.7 -> 2.8.1
+Date: Mon, 18 Nov 2024 18:37:29 +0000
+Message-ID: <357044.c2483829156@nixpkgs.nixlore.dev>
+In-Reply-To: <357044@nixpkgs.nixlore.dev>
+References: <357044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847077434
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357044#issuecomment-2483829156
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/the-dark-mod/package.nix b/pkgs/by-name/th/the-dark-mod/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +      export LD_LIBRARY_PATH=${libPath}:$LD_LIBRARY_PATH
-> +
-> +      # I don't know why openal-soft doesn't detect this by itself, but without
-> +      # this there is no audio :p
-> +      export ALSOFT_CONF=$gameDir/alsoft.ini
-> +
-> +      ${lib.getExe the-dark-mod-unwrapped} \
-> +        +set fs_basepath "$gameDir" \
+## `nixpkgs-review` result
 
-Certainly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357044`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- febio
+- febio-studio
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- febio
+- febio-studio
+
+---
+### `aarch64-darwin`

@@ -1,45 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python312Packages.dissect-vmfs: 3.9 -> 3.10
-Date: Mon, 18 Nov 2024 19:38:09 +0000
-Message-ID: <357064.patch.676c03fdec71@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python312Packages.dissect-volume: 3.12 -> 3.13
+Date: Mon, 18 Nov 2024 19:38:10 +0000
+Message-ID: <357064.patch.13d7d7f76554@nixpkgs.nixlore.dev>
 In-Reply-To: <357064@nixpkgs.nixlore.dev>
 References: <357064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357064/commits/676c03fdec71399059cedd0d74a9047a25f69d3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357064/commits/13d7d7f76554611278c859fc8ec74e8bd9b80c2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.vmfs/compare/refs/tags/3.9...3.10
+Diff: https://github.com/fox-it/dissect.volume/compare/refs/tags/3.12...3.13
 
-Changelog: https://github.com/fox-it/dissect.vmfs/releases/tag/3.10
+Changelog: https://github.com/fox-it/dissect.volume/releases/tag/3.13
 ---
- pkgs/development/python-modules/dissect-vmfs/default.nix | 6 +++---
+ pkgs/development/python-modules/dissect-volume/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-vmfs/default.nix b/pkgs/development/python-modules/dissect-vmfs/default.nix
-index 57511b5af47d..da99ff9ffd02 100644
---- a/pkgs/development/python-modules/dissect-vmfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-vmfs/default.nix
+diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
+index 06903d466c50..9c4956b4c816 100644
+--- a/pkgs/development/python-modules/dissect-volume/default.nix
++++ b/pkgs/development/python-modules/dissect-volume/default.nix
 @@ -12,16 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-vmfs";
--  version = "3.9";
-+  version = "3.10";
-   format = "pyproject";
+   pname = "dissect-volume";
+-  version = "3.12";
++  version = "3.13";
+   pyproject = true;
  
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
+-  disabled = pythonOlder "3.12";
++  disabled = pythonOlder "3.13";
  
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.vmfs";
+     repo = "dissect.volume";
      rev = "refs/tags/${version}";
--    hash = "sha256-855Rqz4WuTwopJo1yT8zsSvods3p+7EoB1sAXu3U5QU=";
-+    hash = "sha256-/D5EaTNLxdzTMF/9S9esFXAxIwesEp0tdAMUAyeNtSI=";
+-    hash = "sha256-IhG2FZdCmYrGxHc2i+ERhphxP/uGgOY67epHEWnQXb0=";
++    hash = "sha256-uTbXvJ8lP4ir9rTToDGYXD837Z1fzi+Eh6cASg+jxdc=";
    };
  
-   nativeBuildInputs = [
+   build-system = [

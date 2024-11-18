@@ -1,45 +1,92 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbomnix: 1.6.1 -> 1.7.0
-Date: Mon, 18 Nov 2024 08:49:56 +0000
-Message-ID: <356901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbomnix: 1.6.1 -> 1.7.0
+Date: Mon, 18 Nov 2024 08:49:57 +0000
+Message-ID: <356901.patch.492845060d1c@nixpkgs.nixlore.dev>
+In-Reply-To: <356901@nixpkgs.nixlore.dev>
+References: <356901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356901/commits/492845060d1ca4a0f34cf730529882d506a231aa
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
+ pkgs/tools/security/sbomnix/default.nix | 29 +++++++++++++------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356901
-base-commit: db65b080f070fa43c2328faf0172da3a7428bbfb
+diff --git a/pkgs/tools/security/sbomnix/default.nix b/pkgs/tools/security/sbomnix/default.nix
+index d4ce0c4feaec..7370854f9f60 100644
+--- a/pkgs/tools/security/sbomnix/default.nix
++++ b/pkgs/tools/security/sbomnix/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, git
+ , grype
+ , nix
+ , nix-visualize
+@@ -9,6 +10,7 @@
+   beautifulsoup4
+ , colorlog
+ , dfdiskcache
++, filelock
+ , graphviz
+ , numpy
+ , packageurl-python
+@@ -26,14 +28,14 @@
+ 
+ python.pkgs.buildPythonApplication rec {
+   pname = "sbomnix";
+-  version = "1.6.1";
++  version = "1.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tiiuae";
+     repo = "sbomnix";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-kPjCK9NEs3D0qFsSSVX6MYGKbwqeij0svTfzz5JC4qM=";
++    hash = "sha256-n5nK9fqgAC10jU9BcO+EEVrSD0YEr/hp6XDcTqVrvP8=";
+ 
+     # Remove documentation as it contains references to nix store
+     postFetch = ''
+@@ -42,18 +44,16 @@ python.pkgs.buildPythonApplication rec {
+     '';
+   };
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/sbomnix \
+-      --prefix PATH : ${lib.makeBinPath [nix graphviz]}
+-    wrapProgram $out/bin/nixgraph \
+-      --prefix PATH : ${lib.makeBinPath [nix graphviz]}
+-    wrapProgram $out/bin/vulnxscan \
+-      --prefix PATH : ${lib.makeBinPath [grype nix vulnix]}
+-    wrapProgram $out/bin/nix_outdated \
+-      --prefix PATH : ${lib.makeBinPath [nix-visualize]}
+-    wrapProgram $out/bin/provenance \
+-      --prefix PATH : ${lib.makeBinPath [nix]}
+-  '';
++  makeWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [
++      git
++      nix
++      graphviz
++      nix-visualize
++      vulnix
++      grype
++    ]}"
++  ];
+ 
+   nativeBuildInputs = [ setuptools ];
+ 
+@@ -62,6 +62,7 @@ python.pkgs.buildPythonApplication rec {
+     colorlog
+     dfdiskcache
+     graphviz
++    filelock
+     numpy
+     packageurl-python
+     packaging

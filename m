@@ -1,17 +1,27 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "linnnus" <linnnus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
-Date: Mon, 18 Nov 2024 22:58:45 +0000
-Message-ID: <356504.r2443926163@nixpkgs.nixlore.dev>
-In-Reply-To: <356504@nixpkgs.nixlore.dev>
-References: <356504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.generators.toPlist: escape XML syntax in strings & keys
+Date: Mon, 18 Nov 2024 23:16:43 +0000
+Message-ID: <356502.rc1847413534@nixpkgs.nixlore.dev>
+In-Reply-To: <356502.rc1847011059@nixpkgs.nixlore.dev>
+References: <356502@nixpkgs.nixlore.dev> <356502.rc1847011059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#pullrequestreview-2443926163
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356502#discussion_r1847413534
+X-GitHub-Login: linnnus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -597,7 +604,10 @@ in rec {
+>        (expr "\t${ind}" value)
+>      ]) x));
+> 
+> -  in ''<?xml version="1.0" encoding="UTF-8"?>
+> +  in
+> +  # TODO: As discussed in #356502, we should do the actual deprecation in a future release cycle.
+> +  lib.warnIf (!escape) "Using `lib.generators.toPlist` without escape = true; is deprecated"
 
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+Good call; that message was pretty badly formatted.
+
+I was intentionally vague about versioning because I didn't know which XX.YY this PR would become part of or which release the actual removal would happen in.

@@ -1,48 +1,49 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vvenc: 1.12.0 -> 1.12.1
-Date: Mon, 18 Nov 2024 22:35:04 +0000
-Message-ID: <357104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vvenc: 1.12.0 -> 1.12.1
+Date: Mon, 18 Nov 2024 22:35:05 +0000
+Message-ID: <357104.patch.1c82a1d6bf23@nixpkgs.nixlore.dev>
+In-Reply-To: <357104@nixpkgs.nixlore.dev>
+References: <357104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357104/commits/1c82a1d6bf23f67e5af25278b7fa7281bfa69a4b
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #352882
-Closes: #355958
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (binfmt)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vv/vvenc/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357104
-base-commit: 768c6ed059f0237ae2f871b5e2b0a960f4e26674
+diff --git a/pkgs/by-name/vv/vvenc/package.nix b/pkgs/by-name/vv/vvenc/package.nix
+index 774645e29ff9..8419b215b832 100644
+--- a/pkgs/by-name/vv/vvenc/package.nix
++++ b/pkgs/by-name/vv/vvenc/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vvenc";
+-  version = "1.12.0";
++  version = "1.12.1";
+ 
+   outputs = [
+     "out"
+@@ -21,9 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "fraunhoferhhi";
+     repo = "vvenc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-C7ApayhubunkXBqJ/EqntaFPn6zk8rZ9fUqg7kbhvAk=";
++    hash = "sha256-Et/JmF/2hh6A1EsOzvgzruMN47rd5cPgRke3uPvz298=";
+   };
+ 
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.cc.isGNU [
++      "-Wno-maybe-uninitialized"
++      "-Wno-uninitialized"
++    ]
++  );
++
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [

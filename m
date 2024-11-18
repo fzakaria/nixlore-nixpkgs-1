@@ -1,32 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] fizz: remove unnecessary `NIX_LDFLAGS`
-Date: Mon, 18 Nov 2024 08:24:57 +0000
-Message-ID: <356895.patch.0fc901f234cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] fizz: remove unnecessary CMake flag
+Date: Mon, 18 Nov 2024 08:24:58 +0000
+Message-ID: <356895.patch.c025010fb10c@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/0fc901f234cb213c8902dc1fa2ad5f44e57c6550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/c025010fb10cfee5d9ae451131baf780de0fb7fa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb829657b8992dee9d0781462718bd5a6498245b)
+No point silencing these warnings.
+
+(cherry picked from commit ca280ee51f8c404858fa2778889ec155cb5c2390)
 ---
- pkgs/by-name/fi/fizz/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/fi/fizz/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index c6711fe77d3e..976a8194a414 100644
+index 976a8194a414..a822021cd333 100644
 --- a/pkgs/by-name/fi/fizz/package.nix
 +++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -62,8 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeDir = "../fizz";
+ 
+   cmakeFlags = [
+-    "-Wno-dev"
      (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
    ];
  
--  NIX_LDFLAGS = "-lz";
--
-   doCheck = true;
- 
-   preCheck =

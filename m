@@ -1,32 +1,17 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] containerd: 1.7.23 -> 2.0.0
-Date: Mon, 18 Nov 2024 08:08:19 +0000
-Message-ID: <356618.rc1846051107@nixpkgs.nixlore.dev>
-In-Reply-To: <356618.rc1846043491@nixpkgs.nixlore.dev>
-References: <356618@nixpkgs.nixlore.dev> <356618.rc1846043491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openh264: 2.4.1 -> 2.5.0
+Date: Mon, 18 Nov 2024 08:10:06 +0000
+Message-ID: <356649.r2441803142@nixpkgs.nixlore.dev>
+In-Reply-To: <356649@nixpkgs.nixlore.dev>
+References: <356649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#discussion_r1846051107
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356649#pullrequestreview-2441803142
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/containerd/package.nix b/pkgs/by-name/co/containerd/package.nix
-> @@ -1,56 +1,85 @@
-> [...]
-> -  nativeBuildInputs = [ go-md2man installShellFiles util-linux ];
-> +  nativeBuildInputs = [
-> +    go
-> +    go-md2man
-> +    util-linux
-> +  ];
->  
->    buildInputs = [ btrfs-progs ];
+Approved.
 
-Or maybe just like that, if you're supposed to disable btrfs using `override { btrfs-progs = null; }`
-
-```patch
--  tags = lib.optional (!btrfsSupport) "no_btrfs";
-+  tags = lib.optional (btrfs-progs == null) "no_btrfs";
-```
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

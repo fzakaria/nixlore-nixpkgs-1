@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licensed: init at 5.0.0
-Date: Sun, 17 Nov 2024 17:42:25 +0000
-Message-ID: <304022.r2441112508@nixpkgs.nixlore.dev>
-In-Reply-To: <304022@nixpkgs.nixlore.dev>
-References: <304022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doom64ex-minus: init at 1
+Date: Mon, 18 Nov 2024 21:25:55 +0000
+Message-ID: <303690.c2484163812@nixpkgs.nixlore.dev>
+In-Reply-To: <303690@nixpkgs.nixlore.dev>
+References: <303690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304022#pullrequestreview-2441112508
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303690#issuecomment-2484163812
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Pending https://github.com/NixOS/nixpkgs/pull/326699

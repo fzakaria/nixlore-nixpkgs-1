@@ -1,35 +1,35 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] lib/systems: use `execline` from a bootstrap package set
-Date: Mon, 18 Nov 2024 14:51:21 +0000
-Message-ID: <356979.patch.572788555297@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "tests.cc-wrapper.default: reduce rebuild amount from `429` to `319`"
+Date: Mon, 18 Nov 2024 14:51:22 +0000
+Message-ID: <356979.patch.685c448de213@nixpkgs.nixlore.dev>
 In-Reply-To: <356979@nixpkgs.nixlore.dev>
 References: <356979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356979/commits/572788555297d4477a3fb4baaed0bd8210fed41a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356979/commits/685c448de2136c4225d0b29727474f55fed8bd1a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids bringing in a bunch of cURL and OpenSSL stuff.
----
- lib/systems/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+This now only adds seven more simple derivations to the closure,
+so I think it’s fine to restore the uniformity.
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index a6ceef2cc3a1..41a761204534 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -283,7 +283,10 @@ let
-           # to an emulator program. That is, if an emulator requires additional
-           # arguments, a wrapper should be used.
-           if pkgs.stdenv.hostPlatform.canExecute final
--          then "${pkgs.execline}/bin/exec"
-+          # We use a bootstrap package set here to avoid bringing in
-+          # an entire cURL/OpenSSL/etc. set to download the execline
-+          # source code.
-+          then "${pkgs.stdenv.__bootPackages.stdenv.__bootPackages.execline}/bin/exec"
-           else if final.isWindows
-           then "${wine}/bin/wine${optionalString (final.parsed.cpu.bits == 64) "64"}"
-           else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux && final.qemuArch != null
+This reverts commit 5f2d5d77da18a89fc1378defa4c2e066a8180bab.
+---
+ pkgs/test/cc-wrapper/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/test/cc-wrapper/default.nix b/pkgs/test/cc-wrapper/default.nix
+index 9f477ccdc3b3..22991e0dc07d 100644
+--- a/pkgs/test/cc-wrapper/default.nix
++++ b/pkgs/test/cc-wrapper/default.nix
+@@ -8,7 +8,7 @@ let
+     || (stdenv.cc.isGNU && stdenv.hostPlatform.isLinux)
+   );
+   staticLibc = lib.optionalString (stdenv.hostPlatform.libc == "glibc") "-L ${glibc.static}/lib";
+-  emulator = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) (stdenv.hostPlatform.emulator buildPackages);
++  emulator = stdenv.hostPlatform.emulator buildPackages;
+   isCxx = stdenv.cc.libcxx != null;
+   libcxxStdenvSuffix = lib.optionalString isCxx "-libcxx";
+   CC = "PATH= ${lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}cc"}";

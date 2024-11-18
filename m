@@ -1,17 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
-Date: Mon, 18 Nov 2024 16:29:46 +0000
-Message-ID: <356862.c2483535080@nixpkgs.nixlore.dev>
-In-Reply-To: <356862@nixpkgs.nixlore.dev>
-References: <356862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.xiaomi_miot: 0.7.21 -> 0.7.23
+Date: Mon, 18 Nov 2024 16:30:56 +0000
+Message-ID: <356947.r2443140227@nixpkgs.nixlore.dev>
+In-Reply-To: <356947@nixpkgs.nixlore.dev>
+References: <356947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2483535080
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356947#pullrequestreview-2443140227
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't be against a retry system, but I don't think we should up the thread numbers by much.
+Update `propagatedBuildInputs` and rename to `dependencies`.
 
-Speed was not really a concern for me, since you're only going to build the FOD once or twice in normal circumstances.
+```json
+  "requirements": [
+    "construct>=2.10.68",
+    "python-miio>=0.5.12",
+    "micloud>=0.5"
+  ],
+```

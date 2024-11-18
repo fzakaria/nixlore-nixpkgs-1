@@ -1,51 +1,106 @@
-From: "KamWithK" <KamWithK@users.noreply.github.com>
+From: "Kamron Bhavnagri" <kamwithk@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/navidrome: add credentials file option
-Date: Mon, 18 Nov 2024 10:41:00 +0000
-Message-ID: <356919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: option for credentials file
+Date: Mon, 18 Nov 2024 10:41:01 +0000
+Message-ID: <356919.patch.4781681dc691@nixpkgs.nixlore.dev>
+In-Reply-To: <356919@nixpkgs.nixlore.dev>
+References: <356919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356919/commits/4781681dc6910925eb90eff16549f2e4cbabdb2f
 X-GitHub-Login: KamWithK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Navidrome has optional integrations with Spotify and LastFM, these use API keys which currently you need to pass into the config build-time only.
-I am adding in a new credentials file to allow these secrets to be stored separately and and get merged at runtime with the predefined configuration.
-This allows the use of Agenix or Sops with Navidrome.
-
-## Things done
-
-Added credentials file and used `jq` to merge it the (existing build time) configuration options.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Credential file option for usage with secret managers
+Needed to remove chroot, so Navidrome directory options changed
+Mount APIVFS option also set
 ---
+ nixos/modules/services/audio/navidrome.nix | 44 +++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356919
-base-commit: 50a1682822a0cefbd032f8d75957d86289cd5f21
+diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+index c3540196c7a3..ba0c3fad9249 100644
+--- a/nixos/modules/services/audio/navidrome.nix
++++ b/nixos/modules/services/audio/navidrome.nix
+@@ -17,6 +17,7 @@ let
+     port
+     str
+     submodule
++    path
+     ;
+   cfg = config.services.navidrome;
+   settingsFormat = pkgs.formats.json { };
+@@ -60,6 +61,17 @@ in
+         description = "Configuration for Navidrome, see <https://www.navidrome.org/docs/usage/configuration-options/> for supported values.";
+       };
+ 
++      credentialsFile = mkOption {
++        type = path;
++        description = ''
++          Path to a JSON file to be merged with the settings.
++          Useful to merge a file which is better kept out of the Nix store
++          to set secret config parameters like api keys.
++        '';
++        default = "/dev/null";
++        example = "/var/lib/secrets/navidrome/settings.json";
++      };
++
+       user = mkOption {
+         type = str;
+         default = "navidrome";
+@@ -90,8 +102,16 @@ in
+     let
+       inherit (lib) mkIf optional getExe;
+       WorkingDirectory = "/var/lib/navidrome";
++      rootDir = "/run/navidrome";
++      settingsFile = settingsFormat.generate "navidrome.json" cfg.settings;
+     in
+     mkIf cfg.enable {
++      system.activationScripts = {
++        navidrome-demon = ''
++          install -d -m 700 '${WorkingDirectory}'
++          chown -R '${cfg.user}:${cfg.group}' ${WorkingDirectory}
++        '';
++      };
+       systemd = {
+         tmpfiles.settings.navidromeDirs = {
+           "${cfg.settings.DataFolder or WorkingDirectory}"."d" = {
+@@ -108,19 +128,31 @@ in
+           after = [ "network.target" ];
+           wantedBy = [ "multi-user.target" ];
+           serviceConfig = {
++            ExecStartPre = [
++              (
++                "+"
++                + pkgs.writeShellScript "navidrome-prestart" ''
++                  ${pkgs.jq}/bin/jq --slurp add ${settingsFile} '${cfg.credentialsFile}' |
++                  install -D -m 600 -o '${cfg.user}' -g '${cfg.group}' /dev/stdin "${rootDir}/settings.json"
++                ''
++              )
++            ];
+             ExecStart = ''
+-              ${getExe cfg.package} --configfile ${settingsFormat.generate "navidrome.json" cfg.settings}
++              ${getExe cfg.package} --configfile %t/navidrome/settings.json
+             '';
+             EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+             User = cfg.user;
+             Group = cfg.group;
+-            StateDirectory = "navidrome";
++            StateDirectory = baseNameOf rootDir;
++            RuntimeDirectory = baseNameOf rootDir;
+             inherit WorkingDirectory;
+-            RuntimeDirectory = "navidrome";
+-            RootDirectory = "/run/navidrome";
+-            ReadWritePaths = "";
++            MountAPIVFS = true;
+             BindPaths =
+-              optional (cfg.settings ? DataFolder) cfg.settings.DataFolder
++              [
++                "${WorkingDirectory}"
++                "/run"
++              ]
++              ++ optional (cfg.settings ? DataFolder) cfg.settings.DataFolder
+               ++ optional (cfg.settings ? CacheFolder) cfg.settings.CacheFolder;
+             BindReadOnlyPaths =
+               [

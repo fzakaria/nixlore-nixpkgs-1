@@ -1,15 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.hikari
-Date: Mon, 18 Nov 2024 19:34:58 +0000
-Message-ID: <353691.closed.1731958498@nixpkgs.nixlore.dev>
-In-Reply-To: <353691@nixpkgs.nixlore.dev>
-References: <353691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.bgx: fix build
+Date: Mon, 18 Nov 2024 20:13:20 +0000
+Message-ID: <353620.r2443631931@nixpkgs.nixlore.dev>
+In-Reply-To: <353620@nixpkgs.nixlore.dev>
+References: <353620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353691
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353620#pullrequestreview-2443631931
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

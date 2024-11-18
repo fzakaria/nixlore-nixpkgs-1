@@ -1,39 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] fizz: remove unnecessary input
-Date: Mon, 18 Nov 2024 08:24:56 +0000
-Message-ID: <356895.patch.e9379b763eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] fizz: remove unnecessary `NIX_LDFLAGS`
+Date: Mon, 18 Nov 2024 08:24:57 +0000
+Message-ID: <356895.patch.0fc901f234cb@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/e9379b763eff3cbb93ddf6b3ec32481fb3e11352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/0fc901f234cb213c8902dc1fa2ad5f44e57c6550
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 74e329179b95b39fd04bb04c415d350c98488113)
+(cherry picked from commit cb829657b8992dee9d0781462718bd5a6498245b)
 ---
  pkgs/by-name/fi/fizz/package.nix | 2 --
  1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index 5a6579918d4e..c6711fe77d3e 100644
+index c6711fe77d3e..976a8194a414 100644
 --- a/pkgs/by-name/fi/fizz/package.nix
 +++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -15,7 +15,6 @@
-   gflags,
-   zlib,
-   libevent,
--  libiberty,
-   apple-sdk_11,
-   darwinMinVersionHook,
+@@ -62,8 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+   ];
  
-@@ -46,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
-       gflags
-       zlib
-       libevent
--      libiberty
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       apple-sdk_11
+-  NIX_LDFLAGS = "-lz";
+-
+   doCheck = true;
+ 
+   preCheck =

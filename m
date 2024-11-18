@@ -1,55 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dissect-hypervisor: 3.15 -> 3.16
-Date: Mon, 18 Nov 2024 19:30:58 +0000
-Message-ID: <357059.patch.66b277980572@nixpkgs.nixlore.dev>
-In-Reply-To: <357059@nixpkgs.nixlore.dev>
-References: <357059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.azure-mgmt-network: 27.0.0 -> 28.0.0
+Date: Mon, 18 Nov 2024 19:32:07 +0000
+Message-ID: <357060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357059/commits/66b277980572880afb036a4de30841f144b5cd7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357060
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dissect-hypervisor/default.nix           | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-network_28.0.0/sdk/network/azure-mgmt-network/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-index 4a1cb39782d3..ccd36f66c3cf 100644
---- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
-+++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
-@@ -8,14 +8,13 @@
-   pycryptodome,
-   pytestCheckHook,
-   pythonOlder,
--  rich,
-   setuptools,
-   setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-   pname = "dissect-hypervisor";
--  version = "3.15";
-+  version = "3.16";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +23,7 @@ buildPythonPackage rec {
-     owner = "fox-it";
-     repo = "dissect.hypervisor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bSDO8MMkDbyJ8ylB5PXmVHnzp/4UYQ4NKhOTXONVBzc=";
-+    hash = "sha256-9Ev7/W/+gfljBPCu4OGXzg2cWkUNFijcaRtKGkTck5k=";
-   };
- 
-   build-system = [
-@@ -41,7 +40,6 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     full = [
-       pycryptodome
--      rich
-     ];
-   };
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357060
+base-commit: 2d158cdf210ad64c892240cdfefd42b989087c65

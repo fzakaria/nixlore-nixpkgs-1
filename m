@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
-Date: Mon, 18 Nov 2024 14:10:23 +0000
-Message-ID: <308700.c2483155826@nixpkgs.nixlore.dev>
-In-Reply-To: <308700@nixpkgs.nixlore.dev>
-References: <308700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragmap: init at 1.3.0
+Date: Mon, 18 Nov 2024 22:26:03 +0000
+Message-ID: <309006.r2443860843@nixpkgs.nixlore.dev>
+In-Reply-To: <309006@nixpkgs.nixlore.dev>
+References: <309006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#issuecomment-2483155826
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#pullrequestreview-2443860843
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #356965.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

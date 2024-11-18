@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
-Date: Mon, 18 Nov 2024 18:06:09 +0000
-Message-ID: <356578.rc1847039193@nixpkgs.nixlore.dev>
-In-Reply-To: <356578.rc1847003757@nixpkgs.nixlore.dev>
-References: <356578@nixpkgs.nixlore.dev> <356578.rc1847003757@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 18:07:33 +0000
+Message-ID: <356578.rc1847040799@nixpkgs.nixlore.dev>
+In-Reply-To: <356578.rc1847005052@nixpkgs.nixlore.dev>
+References: <356578@nixpkgs.nixlore.dev> <356578.rc1847005052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847039193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847040799
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/th/the-dark-mod/package.nix b/pkgs/by-name/th/the-dark-mod/package.nix
 > @@ -0,0 +1,109 @@
 > [...]
-> +  runScript = writeShellApplication {
-> +    name = "the-dark-mod";
-> +    runtimeInputs = [ xorg.lndir ];
+> +      export LD_LIBRARY_PATH=${libPath}:$LD_LIBRARY_PATH
 > +
-> +    text = ''
-> +      gameDir=''${XDG_DATA_HOME:-$HOME/.local/share}/darkmod
-> +      mkdir -p "$gameDir"
-> +      lndir -silent ${the-dark-mod-assets} "$gameDir"
+> +      # I don't know why openal-soft doesn't detect this by itself, but without
+> +      # this there is no audio :p
+> +      export ALSOFT_CONF=$gameDir/alsoft.ini
+> +
+> +      ${lib.getExe the-dark-mod-unwrapped} \
+> +        +set fs_basepath "$gameDir" \
 
-Any updated files will be re-linked but old files won't be purged. I think what we have to do is remove all symlinks that belonged to the last version of assets first, like what I've done for [nzportable](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/nz/nzportable/package.nix#L38-L50)
+It really wants to write things directly next to itself, or to the game data folder. Internal comments indicate that `fs_gamepath` is *supposed* to be read-only but that's just not the case after very extensive testing
+
+(I've genuinely wasted ~3-4 hours trying to coax it into working. It just doesn't.)

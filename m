@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex: work around corrupted store paths of dependencies
-Date: Mon, 18 Nov 2024 22:28:28 +0000
-Message-ID: <356918.merged.1731968908@nixpkgs.nixlore.dev>
-In-Reply-To: <356918@nixpkgs.nixlore.dev>
-References: <356918@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud non-default datadir results in empty configuration directory
+Date: Mon, 18 Nov 2024 22:35:14 +0000
+Message-ID: <356973.c2484275673@nixpkgs.nixlore.dev>
+In-Reply-To: <356973@nixpkgs.nixlore.dev>
+References: <356973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356918
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356973#issuecomment-2484275673
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e1144c572a133b129d004275e3afde53e248fce.
+@wueestry my theory is that the file is created before the `/mnt/...` stuff gets mounted. Can you `umount` the datadir and check if there's a symlink in the mount's directory then?
+
+How are you mounting the filesystem btw?

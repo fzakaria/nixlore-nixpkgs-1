@@ -1,143 +1,31 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cynthion: init at 0.1.7
-Date: Mon, 18 Nov 2024 12:28:59 +0000
-Message-ID: <353392.c2482905398@nixpkgs.nixlore.dev>
-In-Reply-To: <353392@nixpkgs.nixlore.dev>
-References: <353392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
+Date: Mon, 18 Nov 2024 13:53:29 +0000
+Message-ID: <353086.rc1846628549@nixpkgs.nixlore.dev>
+In-Reply-To: <353086.rc1832647846@nixpkgs.nixlore.dev>
+References: <353086@nixpkgs.nixlore.dev> <353086.rc1832647846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353392#issuecomment-2482905398
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#discussion_r1846628549
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    openssl
+> +  ];
+> +
+> +  meta = with lib; {
+> +    mainProgram = "sqlcipher3";
+> +    homepage = "https://github.com/coleifer/sqlcipher3";
+> +    description = "Python 3 bindings for SQLCipher";
+> +    platforms = platforms.unix;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It is the dream2nix documentation, not the nixpkgs one.
+The nixpkgs documentation is [here](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck-using-pythonimportscheck). (or [rendered one](https://nixos.org/manual/nixpkgs/unstable/#python))
 
-Command: `nixpkgs-review pr 353392`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- python311Packages.cynthion
-- python311Packages.cynthion.dist
-- python311Packages.luna-soc
-- python311Packages.luna-soc.dist
-- python311Packages.luna-usb
-- python311Packages.luna-usb.dist
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-- python312Packages.luna-soc
-- python312Packages.luna-soc.dist
-- python312Packages.luna-usb
-- python312Packages.luna-usb.dist
-
-  :white_check_mark: 10 packages built:
-
-- cynthion
-- cynthion.dist
-- python311Packages.apollo-fpga
-- python311Packages.apollo-fpga.dist
-- python311Packages.usb-protocol
-- python311Packages.usb-protocol.dist
-- python312Packages.apollo-fpga
-- python312Packages.apollo-fpga.dist
-- python312Packages.usb-protocol
-- python312Packages.usb-protocol.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- python311Packages.cynthion
-- python311Packages.cynthion.dist
-- python311Packages.luna-soc
-- python311Packages.luna-soc.dist
-- python311Packages.luna-usb
-- python311Packages.luna-usb.dist
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-- python312Packages.luna-soc
-- python312Packages.luna-soc.dist
-- python312Packages.luna-usb
-- python312Packages.luna-usb.dist
-
-  :white_check_mark: 10 packages built:
-
-- cynthion
-- cynthion.dist
-- python311Packages.apollo-fpga
-- python311Packages.apollo-fpga.dist
-- python311Packages.usb-protocol
-- python311Packages.usb-protocol.dist
-- python312Packages.apollo-fpga
-- python312Packages.apollo-fpga.dist
-- python312Packages.usb-protocol
-- python312Packages.usb-protocol.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- python311Packages.cynthion
-- python311Packages.cynthion.dist
-- python311Packages.luna-soc
-- python311Packages.luna-soc.dist
-- python311Packages.luna-usb
-- python311Packages.luna-usb.dist
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-- python312Packages.luna-soc
-- python312Packages.luna-soc.dist
-- python312Packages.luna-usb
-- python312Packages.luna-usb.dist
-
-  :white_check_mark: 10 packages built:
-
-- cynthion
-- cynthion.dist
-- python311Packages.apollo-fpga
-- python311Packages.apollo-fpga.dist
-- python311Packages.usb-protocol
-- python311Packages.usb-protocol.dist
-- python312Packages.apollo-fpga
-- python312Packages.apollo-fpga.dist
-- python312Packages.usb-protocol
-- python312Packages.usb-protocol.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- python311Packages.cynthion
-- python311Packages.cynthion.dist
-- python311Packages.luna-soc
-- python311Packages.luna-soc.dist
-- python311Packages.luna-usb
-- python311Packages.luna-usb.dist
-- python312Packages.cynthion
-- python312Packages.cynthion.dist
-- python312Packages.luna-soc
-- python312Packages.luna-soc.dist
-- python312Packages.luna-usb
-- python312Packages.luna-usb.dist
-
-  :white_check_mark: 10 packages built:
-
-- cynthion
-- cynthion.dist
-- python311Packages.apollo-fpga
-- python311Packages.apollo-fpga.dist
-- python311Packages.usb-protocol
-- python311Packages.usb-protocol.dist
-- python312Packages.apollo-fpga
-- python312Packages.apollo-fpga.dist
-- python312Packages.usb-protocol
-- python312Packages.usb-protocol.dist
+Unfortunately, `meta` is not mentioned, but the implementation is here.
+https://github.com/NixOS/nixpkgs/blob/f93401eeed99c853c8c92158555dcc17eae4d914/pkgs/development/interpreters/python/mk-python-derivation.nix#L326-L330

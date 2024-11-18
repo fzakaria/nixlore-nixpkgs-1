@@ -1,47 +1,51 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-prole: 0.5.1 -> 0.5.3
-Date: Mon, 18 Nov 2024 19:43:22 +0000
-Message-ID: <357066.patch.1a03c1d3835c@nixpkgs.nixlore.dev>
-In-Reply-To: <357066@nixpkgs.nixlore.dev>
-References: <357066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.opencv4Full: init at 4.12.0
+Date: Mon, 18 Nov 2024 19:45:06 +0000
+Message-ID: <357067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357066/commits/1a03c1d3835c615da27a367ca5455a5f956b3910
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357067
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/9999years/git-prole/compare/refs/tags/v0.5.1...v0.5.3
+Closes #165724.
 
-Changelog: https://github.com/9999years/git-prole/releases/tag/v0.5.3
+Hopefully `opencv4Full` will get cached so that people don't have to waste valuable time and electricity on setting up a dev env with OpenCV. Every `enableXxx` except `enableUnfree` and CUDA-related options are overridden to `true`.
+
+I guess it still cannot be cached if `config.cudaSupport = true` though. Ideally https://cuda-maintainers.cachix.org can cache it maybe? I don't quite understand the current situation with CUDA. CC @NixOS/cuda-maintainers.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/gi/git-prole/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-prole/package.nix b/pkgs/by-name/gi/git-prole/package.nix
-index 9519c7840eeb..d303c2394776 100644
---- a/pkgs/by-name/gi/git-prole/package.nix
-+++ b/pkgs/by-name/gi/git-prole/package.nix
-@@ -7,7 +7,7 @@
-   nix-update-script,
- }:
- let
--  version = "0.5.1";
-+  version = "0.5.3";
- in
- rustPlatform.buildRustPackage {
-   pname = "git-prole";
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
-     owner = "9999years";
-     repo = "git-prole";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jJEskahZRCpM2WEH4myTLfowQxEJ4WCNXbTwGkwBHnY=";
-+    hash = "sha256-QwLkByC8gdAnt6geZS285ErdH8nfV3vsWjMF4hTzq9Y=";
-   };
- 
--  cargoHash = "sha256-u4UJH+dIDI+I6fEQTRe3RRufYZwxBENxnwULSSCOZF8=";
-+  cargoHash = "sha256-K4gIvK0qxMJh9SXF9JZFacDKv6TwvDQe8JVX2rtq/hU=";
- 
-   nativeCheckInputs = [
-     git
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357067
+base-commit: d53b07225fbe7d27e9ab02499396972655578a29

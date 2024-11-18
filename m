@@ -1,17 +1,23 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
-Date: Mon, 18 Nov 2024 18:08:52 +0000
-Message-ID: <356578.rc1847042312@nixpkgs.nixlore.dev>
-In-Reply-To: <356578.rc1846999917@nixpkgs.nixlore.dev>
-References: <356578@nixpkgs.nixlore.dev> <356578.rc1846999917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix_2_25: init at 2.25.2
+Date: Mon, 18 Nov 2024 18:09:31 +0000
+Message-ID: <356984.c2483776020@nixpkgs.nixlore.dev>
+In-Reply-To: <356984@nixpkgs.nixlore.dev>
+References: <356984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847042312
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356984#issuecomment-2483776020
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/the-dark-mod-assets/package.nix b/pkgs/by-name/th/the-dark-mod-assets/package.nix
+Result of `nixpkgs-review pr 356984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For games? Not necessarily, since often times assets have to be `requireFile`'d from an installer and so are usually made separate
+  5 packages built:
+
+- nixVersions.nix_2_25
+- nixVersions.nix_2_25.debug
+- nixVersions.nix_2_25.dev
+- nixVersions.nix_2_25.doc
+- nixVersions.nix_2_25.man

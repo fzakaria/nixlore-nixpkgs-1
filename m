@@ -1,33 +1,43 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] fizz: remove unnecessary CMake flag
-Date: Mon, 18 Nov 2024 08:24:58 +0000
-Message-ID: <356895.patch.c025010fb10c@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] fizz: use Ninja
+Date: Mon, 18 Nov 2024 08:24:59 +0000
+Message-ID: <356895.patch.04e66d17a3ae@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/c025010fb10cfee5d9ae451131baf780de0fb7fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/04e66d17a3ae675ec76bb0b3e8a14583e1b1fb41
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No point silencing these warnings.
-
-(cherry picked from commit ca280ee51f8c404858fa2778889ec155cb5c2390)
+(cherry picked from commit 1c1d6a6ba2943c6272ee865021b9ca4c02f7876c)
 ---
- pkgs/by-name/fi/fizz/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/fi/fizz/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fi/fizz/package.nix b/pkgs/by-name/fi/fizz/package.nix
-index 976a8194a414..a822021cd333 100644
+index a822021cd333..85511fdf9853 100644
 --- a/pkgs/by-name/fi/fizz/package.nix
 +++ b/pkgs/by-name/fi/fizz/package.nix
-@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeDir = "../fizz";
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
  
-   cmakeFlags = [
--    "-Wno-dev"
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
+   cmake,
++  ninja,
  
+   folly,
+   openssl,
+@@ -32,7 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-IHWotiVUjGOvebXy4rwsh8U8UMxTrF1VaqXzZMjojiM=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
+ 
+   buildInputs =
+     [

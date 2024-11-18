@@ -1,21 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rfmakecloud: 0.0.18 -> 0.0.21
-Date: Mon, 18 Nov 2024 23:48:02 +0000
-Message-ID: <356963.r2444010506@nixpkgs.nixlore.dev>
-In-Reply-To: <356963@nixpkgs.nixlore.dev>
-References: <356963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.29.0 -> 2.30.1
+Date: Mon, 18 Nov 2024 23:49:24 +0000
+Message-ID: <356939.c2484407549@nixpkgs.nixlore.dev>
+In-Reply-To: <356939@nixpkgs.nixlore.dev>
+References: <356939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356963#pullrequestreview-2444010506
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356939#issuecomment-2484407549
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diffs looking good to me.
-It's very nice to have a test.
-Thanks :+1:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+Command: `nixpkgs-review pr 356939`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

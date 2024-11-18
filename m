@@ -1,25 +1,21 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-dnspython-2.6.1
-Date: Mon, 18 Nov 2024 10:21:25 +0000
-Message-ID: <356803.c2482590079@nixpkgs.nixlore.dev>
-In-Reply-To: <356803@nixpkgs.nixlore.dev>
-References: <356803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson.setupHook: Add timeout-multiplier
+Date: Mon, 18 Nov 2024 10:21:56 +0000
+Message-ID: <356589.r2442178780@nixpkgs.nixlore.dev>
+In-Reply-To: <356589@nixpkgs.nixlore.dev>
+References: <356589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2482590079
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356589#pullrequestreview-2442178780
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This must be something system-specific then. I updated my mac and I still cannot reproduce this issue.
-@gshpychka what does nix-info say about your system? 
+Approved.
 
-@HPRIOR 
-> Is there a way to disable the test doing impure stuff?
+Thanks! The change and reasoning is sound IMO.
 
-I would recommend against it. A change to `dnspython` will cause a rebuild of basically all your packages. This is the first time I read about an issue with `dnspython` with mac and a specific test failure..
+I think the best would to just merge this and see whether it breaks anything in the staging cycle. I'm going to ask in the staging room for opinion on that.
 
->One change on my end that I can think of is an update to macOS 15.1 (24B83). However, previous versions of nixpkgs still work on my current system
-
-Probably because you pull the prebuild `dns` package from the cache. The failing one is not in the cache, hence the local build which fails.
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

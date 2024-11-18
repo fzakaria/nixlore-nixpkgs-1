@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jcelerier" <jcelerier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Mon, 18 Nov 2024 19:46:28 +0000
-Message-ID: <355973.c2483957635@nixpkgs.nixlore.dev>
-In-Reply-To: <355973@nixpkgs.nixlore.dev>
-References: <355973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossia-score: 3.2.4 -> 3.3.2
+Date: Mon, 18 Nov 2024 19:50:52 +0000
+Message-ID: <355581.c2483969666@nixpkgs.nixlore.dev>
+In-Reply-To: <355581@nixpkgs.nixlore.dev>
+References: <355581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2483957635
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355581#issuecomment-2483969666
+X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like that is a contrived example, do you expect that to actually happen? This seems to be a theoretical concern to me, not a practical one.
+needs update to 3.3.2, is there a command to automate that (+ the automatic hash generation ?)

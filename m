@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unison: 2.53.5 -> 2.53.7
-Date: Mon, 18 Nov 2024 15:21:52 +0000
-Message-ID: <354120.c2483360077@nixpkgs.nixlore.dev>
-In-Reply-To: <354120@nixpkgs.nixlore.dev>
-References: <354120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: make node-based built-in LSPs work on NixOS
+Date: Mon, 18 Nov 2024 15:58:51 +0000
+Message-ID: <354063.c2483459070@nixpkgs.nixlore.dev>
+In-Reply-To: <354063@nixpkgs.nixlore.dev>
+References: <354063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354120#issuecomment-2483360077
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354063#issuecomment-2483459070
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356989
+Am I the only one now having to build zed entirely on my own machine? (It doesn't use the cache for the FHS or normal version).
+
+This was never the case before

@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] Merge staging-next-24.11 into staging-24.11
-Date: Mon, 18 Nov 2024 08:23:51 +0000
-Message-ID: <356895.patch.cb56c4da27f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] Revert "stdenv: set NIX_DONT_SET_RPATH_FOR_TARGET on Darwin"
+Date: Mon, 18 Nov 2024 08:23:52 +0000
+Message-ID: <356895.patch.46affc630052@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/cb56c4da27f764d3c182fc168ca8fbeab4edfa1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/46affc630052d0ff791d7dd79c9ef3296121114b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cb56c4da27f764d3c182fc168ca8fbeab4edfa1f is a merge and has no patch of its own.]
+This reverts commit 10c87ee2c7661b0e699b270744439b2643aaa43b.
+
+(cherry picked from commit 1810b522d7c69fbc67f05aed4183aa53afffecfd)
+---
+ pkgs/stdenv/generic/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 2cbd2636a463..2cda43d5632f 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -114,9 +114,14 @@ let
+         export NIX_NO_SELF_RPATH=1
+       '' + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
+         export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
+-      '' + lib.optionalString targetPlatform.isDarwin ''
+-        export NIX_DONT_SET_RPATH_FOR_TARGET=1
+-      '';
++      ''
++      # TODO this should be uncommented, but it causes stupid mass rebuilds. I
++      # think the best solution would just be to fixup linux RPATHs so we don't
++      # need to set `-rpath` anywhere.
++      # + lib.optionalString targetPlatform.isDarwin ''
++      #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
++      # ''
++      ;
+ 
+       inherit initialPath shell
+         defaultNativeBuildInputs defaultBuildInputs;

@@ -1,36 +1,91 @@
 From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] darwin bazelDeps hashes
-Date: Mon, 18 Nov 2024 08:24:10 +0000
-Message-ID: <356895.patch.7d71c28a8972@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] bazel_7/nix-hacks.patch: make it apply
+Date: Mon, 18 Nov 2024 08:24:11 +0000
+Message-ID: <356895.patch.f1bfce6034ab@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/7d71c28a8972b5e5106cee8a841f6825c1efaee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/f1bfce6034ab460abe4ecabf5047f44ed5ae366e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 82c4c76594a56c6251663bbbcc33e889296b2fbe)
+(cherry picked from commit c499a0d6cdd4b197c0ebe13d41dd2d5e77e7c990)
 ---
- .../tools/build-managers/bazel/bazel_7/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../bazel/bazel_7/nix-hacks.patch             | 51 ++++++++-----------
+ 1 file changed, 21 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-index 6c84ef64515b..cd049996c7ba 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
-@@ -248,10 +248,10 @@ let
-         else if stdenv.hostPlatform.system == "aarch64-linux" then
-           "sha256-NW/JMVC7k2jBW+d8syMl9L5tDB7SQENJtlMFjAKascI="
-         else if stdenv.hostPlatform.system == "aarch64-darwin" then
--          lib.fakeHash
-+          "sha256-QVk0Qr86U350oLJ5P50SE6CUYqn5XEqgGCXVf+89wVY="
-         else
-           # x86_64-darwin
--          lib.fakeHash;
-+          "sha256-VDrqS9YByYxboF6AcjAR0BRZa5ioGgX1pjx09zPfWTE=";
-       outputHashAlgo = "sha256";
- 
-     };
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/nix-hacks.patch b/pkgs/development/tools/build-managers/bazel/bazel_7/nix-hacks.patch
+index 07fd098b8043..28fe172f3e5c 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_7/nix-hacks.patch
++++ b/pkgs/development/tools/build-managers/bazel/bazel_7/nix-hacks.patch
+@@ -1,10 +1,18 @@
+ diff --git a/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java b/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java
+-index 4d8c46f8d5..ed311226f0 100644
++index 53e6494656..22261cd268 100644
+ --- a/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java
+ +++ b/src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDelegatorFunction.java
+-@@ -178,18 +178,8 @@ public final class RepositoryDelegatorFunction implements SkyFunction {
+-         }
++@@ -55,6 +55,7 @@ import com.google.devtools.build.skyframe.SkyFunctionException.Transience;
++ import com.google.devtools.build.skyframe.SkyKey;
++ import com.google.devtools.build.skyframe.SkyValue;
++ import java.io.IOException;
+++import java.util.Collections;
++ import java.util.Map;
++ import java.util.Optional;
++ import java.util.TreeMap;
++@@ -193,16 +194,11 @@ public final class RepositoryDelegatorFunction implements SkyFunction {
+        }
++ 
+        if (shouldUseCachedRepos(env, handler, repoRoot, rule)) {
+ -        // Make sure marker file is up-to-date; correctly describes the current repository state
+ -        byte[] markerHash = digestWriter.areRepositoryAndMarkerFileConsistent(handler, env);
+@@ -12,35 +20,18 @@ index 4d8c46f8d5..ed311226f0 100644
+ -          return null;
+ -        }
+ -        if (markerHash != null) { // repo exist & up-to-date
+--          return RepositoryDirectoryValue.builder()
+--              .setPath(repoRoot)
+++        {
+++          // Nix hack: Always consider cached dirs as up-to-date
++           return RepositoryDirectoryValue.builder()
++               .setPath(repoRoot)
+ -              .setDigest(markerHash)
+--              .setExcludeFromVendoring(shouldExcludeRepoFromVendoring(handler, rule))
+--              .build();
+--        }
+-+        // Nix hack: Always consider cached dirs as up-to-date
+-+        return RepositoryDirectoryValue.builder().setPath(repoRoot).setDigest(digestWriter.writeMarkerFile()).build();
+-       }
+- 
+-       /* At this point: This is a force fetch, a local repository, OR The repository cache is old or
+-@@ -610,11 +600,12 @@ public final class RepositoryDelegatorFunction implements SkyFunction {
+-         builder.append(escape(key)).append(" ").append(escape(value)).append("\n");
++-              .setExcludeFromVendoring(excludeRepoFromVendoring)
+++              .setDigest(digestWriter.writeMarkerFile(Collections.emptyMap()))
++               .build();
++         }
+        }
+-       String content = builder.toString();
+--      try {
+--        FileSystemUtils.writeContent(markerPath, UTF_8, content);
+--      } catch (IOException e) {
+--        throw new RepositoryFunctionException(e, Transience.TRANSIENT);
+--      }
+-+      // Nix hack: Do not write these pesky marker files
+-+      //try {
+-+      //  FileSystemUtils.writeContent(markerPath, UTF_8, content);
+-+      //} catch (IOException e) {
+-+      //  throw new RepositoryFunctionException(e, Transience.TRANSIENT);
+-+      //}
+-       return new Fingerprint().addString(content).digestAndReset();
+-     }
+- 
++
++
+ diff --git a/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java b/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java
+ index 649647c5f2..64d05b530c 100644
+ --- a/src/main/java/com/google/devtools/build/lib/shell/JavaSubprocessFactory.java

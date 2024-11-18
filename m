@@ -1,15 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hikari: remove asyncio_default_fixture_loop_scope
-Date: Mon, 18 Nov 2024 19:33:59 +0000
-Message-ID: <357037.c2483934159@nixpkgs.nixlore.dev>
-In-Reply-To: <357037@nixpkgs.nixlore.dev>
-References: <357037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-next-{desktop,server}: init at 0.90.12
+Date: Mon, 18 Nov 2024 19:34:00 +0000
+Message-ID: <356930.rc1847143081@nixpkgs.nixlore.dev>
+In-Reply-To: <356930.rc1847139831@nixpkgs.nixlore.dev>
+References: <356930@nixpkgs.nixlore.dev> <356930.rc1847139831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357037#issuecomment-2483934159
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356930#discussion_r1847143081
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be a duplicate of https://github.com/NixOS/nixpkgs/pull/355886, but I'm not sure.
+> diff --git a/pkgs/by-name/tr/trilium-next/server.nix b/pkgs/by-name/tr/trilium-next/server.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/share/trilium-server
+> +
+> +    cp -r ./* $out/share/trilium-server
+> +
+> +    makeWrapper $out/share/trilium-server/node/bin/node $out/bin/trilium-server \
+> +      --chdir "$out/share/trilium-server" \
+> +      --add-flags "src/www"
+
+Thanks for the heads-up.

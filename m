@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tower-pixel-dungeon: init at 0.3.2
-Date: Mon, 18 Nov 2024 18:39:14 +0000
-Message-ID: <353424.r2443418823@nixpkgs.nixlore.dev>
-In-Reply-To: <353424@nixpkgs.nixlore.dev>
-References: <353424@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mealie_1.12.0_=E2=86=92_2.1.0?=
+Date: Mon, 18 Nov 2024 19:53:09 +0000
+Message-ID: <353395.closed.1731959589@nixpkgs.nixlore.dev>
+In-Reply-To: <353395@nixpkgs.nixlore.dev>
+References: <353395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353424#pullrequestreview-2443418823
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353395
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed.

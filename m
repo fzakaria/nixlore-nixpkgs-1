@@ -1,49 +1,50 @@
-From: "Error-undef" <Error-undef@users.noreply.github.com>
+From: "error" <github@undefinedbehavior.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verifpal: 0.27.0 -> 0.27.4
-Date: Mon, 18 Nov 2024 13:39:18 +0000
-Message-ID: <356957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verifpal: 0.27.0 -> 0.27.4
+Date: Mon, 18 Nov 2024 13:39:19 +0000
+Message-ID: <356957.patch.8dd8ed68a168@nixpkgs.nixlore.dev>
+In-Reply-To: <356957@nixpkgs.nixlore.dev>
+References: <356957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356957/commits/8dd8ed68a1685a373361cc87a41beb1837b4d297
 X-GitHub-Login: Error-undef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update verifpal from 0.27.0 to 0.27.4
-
-The changelog for this version can be found [here](https://github.com/symbolicsoft/verifpal/releases/tag/v0.27).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/verifpal/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356957
-base-commit: 9b9f7c70951cafca1db700e355524dccdfa36151
+diff --git a/pkgs/by-name/ve/verifpal/package.nix b/pkgs/by-name/ve/verifpal/package.nix
+index 378bd4731a41..41172aab28bb 100644
+--- a/pkgs/by-name/ve/verifpal/package.nix
++++ b/pkgs/by-name/ve/verifpal/package.nix
+@@ -1,20 +1,21 @@
+ { lib
+-, fetchgit
++, fetchFromGitHub
+ , buildGoModule
+ , pigeon
+ }:
+ 
+ buildGoModule rec {
+   pname = "verifpal";
+-  version = "0.27.0";
++  version = "0.27.4";
+ 
+-  src = fetchgit {
+-    url = "https://source.symbolic.software/verifpal/verifpal.git";
++  src = fetchFromGitHub {
++    owner = "symbolicsoft";
++    repo = "verifpal";
+     rev = "v${version}";
+-    hash = "sha256-rihY5p6nJ1PKjI+gn3NNXy+uzeBG2UNyRYy3UjScf2Q=";
++    hash = "sha256-kBeQ7U97Ezj85A/FbNnE1dXR7VJzx0EUrDbzwOgKl8E=";
+   };
+ 
+-  vendorHash = "sha256-XOCRwh2nEIC+GjGwqd7nhGWQD7vBMLEZZ2FNxs0NX+E=";
++  vendorHash = "sha256-FvboLGdT+/W5on7NSzRp9QfV2peNVICypSFWAGFakLU=";
+ 
+   nativeBuildInputs = [ pigeon ];
+ 

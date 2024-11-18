@@ -1,15 +1,28 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Applications missing darwin bundle on macOS (thus doesn't show up in Launchpad)
-Date: Mon, 18 Nov 2024 09:59:45 +0000
-Message-ID: <356913.c2482485969@nixpkgs.nixlore.dev>
-In-Reply-To: <356913@nixpkgs.nixlore.dev>
-References: <356913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygccxml: 2.5.0 -> 2.6.0
+Date: Mon, 18 Nov 2024 09:59:58 +0000
+Message-ID: <356872.c2482486695@nixpkgs.nixlore.dev>
+In-Reply-To: <356872@nixpkgs.nixlore.dev>
+References: <356872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356913#issuecomment-2482485969
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356872#issuecomment-2482486695
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t think Homebrew regularly creates bundles for apps that don’t have them, so for the purpose of attracting converts we should focus on correctly building and installing bundles for apps that support them upstream rather than spending engineering effort on creating our own or automating that process. Automatically‐generated bundles are generally of lower quality, anyway, not that they’re not nice to have.
+Result of `nixpkgs-review pr 356872` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- gnss-sdr
+- gnuradio
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- ns-3
+- python311Packages.pygccxml
+- python311Packages.pygccxml.dist
+- python312Packages.pygccxml
+- python312Packages.pygccxml.dist
+- trunk-recorder

@@ -1,15 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc13: apply default errors from gcc14
-Date: Sun, 17 Nov 2024 21:29:40 +0000
-Message-ID: <344239.c2481603353@nixpkgs.nixlore.dev>
-In-Reply-To: <344239@nixpkgs.nixlore.dev>
-References: <344239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libuv: 1.48.0 -> 1.49.2
+Date: Mon, 18 Nov 2024 00:31:04 +0000
+Message-ID: <344438.c2481706867@nixpkgs.nixlore.dev>
+In-Reply-To: <344438@nixpkgs.nixlore.dev>
+References: <344438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344239#issuecomment-2481603353
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344438#issuecomment-2481706867
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to fix this in https://github.com/NixOS/nixpkgs/pull/356545, and have now given up and opened https://github.com/NixOS/nixpkgs/pull/356812.
+Fails to build on aarch64-darwin:
+
+```
+not ok 52 - fs_event_watch_delete_dir
+# exit code 6
+# Output from process `fs_event_watch_delete_dir`:
+# Assertion failed in test/test-fs-event.c on line 154: `status == 0` (-24 == 0)

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Remove old / unused JDK derivations
-Date: Mon, 11 Nov 2024 09:47:36 +0000
-Message-ID: <313208.c2467688151@nixpkgs.nixlore.dev>
-In-Reply-To: <313208@nixpkgs.nixlore.dev>
-References: <313208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
+Date: Mon, 18 Nov 2024 21:49:47 +0000
+Message-ID: <313497.c2484203288@nixpkgs.nixlore.dev>
+In-Reply-To: <313497@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313208#issuecomment-2467688151
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2484203288
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I’d personally lean towards just patching such requirements out – it’s less invasive than some of the things we have to do to get software working with Nix – but I can understand if organizational conservatism prevents that.
+> What further work is needed to get this in?
+
+The flakes pieces need to be removed and then it can be merged with no other changes.

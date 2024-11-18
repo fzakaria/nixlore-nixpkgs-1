@@ -1,46 +1,77 @@
-From: "Golbinex" <Golbinex@users.noreply.github.com>
+From: "Golbinex" <2061409-Golbinex@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.vacuum-card: init at 2.10.1
-Date: Mon, 18 Nov 2024 20:09:01 +0000
-Message-ID: <357070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.vacuum-card: init at 2.10.1
+Date: Mon, 18 Nov 2024 20:09:02 +0000
+Message-ID: <357070.patch.015328399ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <357070@nixpkgs.nixlore.dev>
+References: <357070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357070/commits/015328399ec733874282b9bc8855bca7db650e73
 X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds vacuum-card Lovelace module for controlling robots.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../custom-lovelace-modules/default.nix       |  2 +
+ .../vacuum-card/default.nix                   | 38 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100755 pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357070
-base-commit: 2a5ea0028078f17849a06f95eecc79bbf4047272
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+index f71bf6271f85..96e1eca0692f 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+@@ -39,6 +39,8 @@
+ 
+   universal-remote-card = callPackage ./universal-remote-card { };
+ 
++  vacuum-card = callPackage ./vacuum-card { };
++
+   valetudo-map-card = callPackage ./valetudo-map-card { };
+ 
+   weather-card = callPackage ./weather-card { };
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix
+new file mode 100755
+index 000000000000..7caf03b226a0
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/vacuum-card/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage rec {
++  pname = "vacuum-card";
++  version = "2.10.1";
++
++  src = fetchFromGitHub {
++    owner = "denysdovhan";
++    repo = "vacuum-card";
++    rev = "v${version}";
++    hash = "sha256-NJeD6YhXmNNBuhRWjK74sTrxzXyGSbehm5lz05sNA3Y=";
++  };
++
++  npmDepsHash = "sha256-x+pq58chBSgFVGr9Xtka5/MH/AHV0zMpyKfA/kEEXBM=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp dist/vacuum-card.js $out
++
++    runHook postInstall
++  '';
++
++  passthru.entrypoint = "vacuum-card.js";
++
++  meta = with lib; {
++    description = "Vacuum cleaner card for Home Assistant Lovelace UI";
++    homepage = "https://github.com/denysdovhan/vacuum-card";
++    license = licenses.mit;
++    maintainers = with maintainers; [ baksa ];
++    platforms = platforms.all;
++  };
++}

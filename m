@@ -1,8 +1,8 @@
 From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
-Date: Mon, 18 Nov 2024 16:18:58 +0000
-Message-ID: <356504.closed.1731946738@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 16:19:01 +0000
+Message-ID: <356504.reopened.1731946741@nixpkgs.nixlore.dev>
 In-Reply-To: <356504@nixpkgs.nixlore.dev>
 References: <356504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

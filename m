@@ -1,41 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] febio: 4.7 -> 4.8; febio-studio: 2.7 -> 2.8.1
-Date: Mon, 18 Nov 2024 18:37:29 +0000
-Message-ID: <357044.c2483829156@nixpkgs.nixlore.dev>
-In-Reply-To: <357044@nixpkgs.nixlore.dev>
-References: <357044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
+Date: Mon, 18 Nov 2024 18:38:37 +0000
+Message-ID: <356826.c2483831264@nixpkgs.nixlore.dev>
+In-Reply-To: <356826@nixpkgs.nixlore.dev>
+References: <356826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357044#issuecomment-2483829156
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#issuecomment-2483831264
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hmm, my understanding was that it avoiding us vendoring the `Cargo.lock` was a plus in all cases.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357044`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- febio
-- febio-studio
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- febio
-- febio-studio
-
----
-### `aarch64-darwin`
+I'll defer to more knowledgeable Rust maintainers to weight in the.

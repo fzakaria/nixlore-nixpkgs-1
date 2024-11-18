@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicost: init at 1.1.18
-Date: Mon, 11 Nov 2024 13:04:00 +0000
-Message-ID: <301782.rc1836641430@nixpkgs.nixlore.dev>
-In-Reply-To: <301782.patch.668a2c3a9d6d@nixpkgs.nixlore.dev>
-References: <301782@nixpkgs.nixlore.dev> <301782.patch.668a2c3a9d6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts: 24.3.1 -> 24.9.1
+Date: Mon, 18 Nov 2024 09:34:23 +0000
+Message-ID: <301787.closed.1731922463@nixpkgs.nixlore.dev>
+In-Reply-To: <301787@nixpkgs.nixlore.dev>
+References: <301787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301782#discussion_r1836641430
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301787
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix b/pkgs/development/python-modules/kicost-digikey-api-v3/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "set-soft";
-> +    repo = "kicost-digikey-api-v3";
-> +    rev = "v${version}";
-> +    hash = "sha256-O4bYvf8EnAlcgJ/fqYEuo2+37Q6lTdmlSrmaD2Cl/q8=";
-> +  };
-> +
-> +  dependencies = with python3Packages; [
-
-You need to add distutils for Python 3.12+
+Closed without merging.

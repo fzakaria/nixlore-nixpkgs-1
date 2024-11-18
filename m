@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 18 Nov 2024 19:34:22 +0000
-Message-ID: <355053.rc1847143417@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 19:43:55 +0000
+Message-ID: <355053.rc1847154742@nixpkgs.nixlore.dev>
 In-Reply-To: <355053.rc1847064860@nixpkgs.nixlore.dev>
 References: <355053@nixpkgs.nixlore.dev> <355053.rc1847064860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847143417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847154742
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,40 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "...";
 > +  };
 
-sure:
-```
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-index 90057be587d6..1fe5f1a1906c 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-@@ -153,7 +153,9 @@ in
+> Oh I think I have a guess what's going here - you were testing changes to the `berry_{3,4}` attributes at `tests/default.nix`? There, a raw file / directory is currently used (e.g `src = ./berry_3`) - Nix puts that file in the store as is, but in the case of regular packages that have a single `src`, that shouldn't happen. Could you push what you did and I'll try to debug that?
 
-               export HOME="$NIX_BUILD_TOP"
-               export YARN_ENABLE_TELEMETRY=0
--
-+              yarnLock=''${yarnLock:=$PWD/yarn.lock}
-+              DIR=$(dirname $yarnLock)
-+              cp $DIR/yarn.lock $DIR/package.json $HOME/
-               yarn config set enableGlobalCache false
-               yarn config set cacheFolder $out
-               yarn config set supportedArchitectures --json "$(cat ${./yarn-berry-supported-archs.json})"
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix b/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix
-index dda298b51a02..d3864be70ea0 100644
---- a/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix
-+++ b/pkgs/build-support/node/fetch-yarn-deps/tests/default.nix
-@@ -26,12 +26,12 @@
-     sha256 = "sha256-VPnyqN6lePQZGXwR7VhbFnP7/0/LB621RZwT1F+KzVQ=";
-   };
-   berry_3 = testers.invalidateFetcherByDrvHash fetchYarnDeps {
--    src = ./berry_3;
-+    yarnLock = "${./berry_3}/yarn.lock";
-     yarnVersion = 3;
-     sha256 = "sha256-eiVOpRHuAS7zb6JpCzS3TIHbqQU+wCrMItzZGrE6Fbo=";
-   };
-   berry_4 = testers.invalidateFetcherByDrvHash fetchYarnDeps {
--    src = ./berry_4;
-+    yarnLock = "${./berry_4}/yarn.lock";
-     yarnVersion = 4;
-     sha256 = "sha256-Eq37qKn5P7rkufJBhME0OG/3BsWlCsFYVnWHP5uVhAQ=";
-   };
-```
+You're right, this is probably only needed for this artificial test suite and should work fine in a real work scenario. The docs should probably make a note of that. So everyone knows that pointing `yarnLock` to a store path (file) will fail.

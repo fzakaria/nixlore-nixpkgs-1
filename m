@@ -1,19 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2024.03.11.00 -> 2024.11.18.00, refactor
-Date: Mon, 18 Nov 2024 17:49:55 +0000
-Message-ID: <356219.c2483727650@nixpkgs.nixlore.dev>
-In-Reply-To: <356219@nixpkgs.nixlore.dev>
-References: <356219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
+Date: Mon, 18 Nov 2024 18:02:03 +0000
+Message-ID: <356504.r2443340818@nixpkgs.nixlore.dev>
+In-Reply-To: <356504@nixpkgs.nixlore.dev>
+References: <356504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219#issuecomment-2483727650
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#pullrequestreview-2443340818
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Took a sec to build, but looks like everything is passing.
+Approved.
 
-You should see how many times I had to rebuild this whole stack when getting it all to work properly… 🫠
+This looks good to me and works on nixos! I have a slight preference to sort the skipped tests within each comment section to keep those grouped, but it's not super important.
 
-Updated to the latest version; will probably merge in a day or two so I don’t have to contemplate the prospect of them putting out *another* release.
+@uncenter thanks for the cargo lock file suggestion. Wasn't aware of that and I'll be using that in the future!
+
+Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>

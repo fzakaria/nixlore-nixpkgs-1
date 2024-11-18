@@ -1,71 +1,122 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python312Packages.text2digits: init at 0.1.0
-Date: Mon, 18 Nov 2024 06:18:25 +0000
-Message-ID: <356882.patch.3601d5e8a635@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python312Packages.comicapi: init at 3.2.0
+Date: Mon, 18 Nov 2024 06:18:26 +0000
+Message-ID: <356882.patch.3f66e7e71cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <356882@nixpkgs.nixlore.dev>
 References: <356882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882/commits/3601d5e8a6356972f53c6f865d2b3bacf7e69c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882/commits/3f66e7e71cf70816e76e0e1eb153f803ffefc6d0
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/text2digits/default.nix    | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/text2digits/default.nix
+ .../python-modules/comicapi/default.nix       | 83 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/comicapi/default.nix
 
-diff --git a/pkgs/development/python-modules/text2digits/default.nix b/pkgs/development/python-modules/text2digits/default.nix
+diff --git a/pkgs/development/python-modules/comicapi/default.nix b/pkgs/development/python-modules/comicapi/default.nix
 new file mode 100644
-index 000000000000..2dd59134a1aa
+index 000000000000..4a6721359728
 --- /dev/null
-+++ b/pkgs/development/python-modules/text2digits/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/comicapi/default.nix
+@@ -0,0 +1,83 @@
 +{
 +  lib,
++  stdenv,
 +  buildPythonPackage,
-+  fetchPypi,
-+  pypaInstallHook,
-+  setuptoolsBuildHook,
++  fetchFromGitHub,
++  importlib-metadata,
++  natsort,
++  pillow,
++  py7zr,
++  pycountry,
++  pyicu,
++  pytestCheckHook,
++  pythonOlder,
++  rapidfuzz,
++  rarfile,
++  setuptools,
++  setuptools-scm,
++  text2digits,
++  wheel,
++  wordninja,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "text2digits";
-+  version = "0.1.0";
-+  pyproject = false;
++  pname = "comicapi";
++  version = "3.2.0";
++  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-oB2NyNVxediIulid9A4Ccw878t2JKrIsN1OOR5lyi7I=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "comictagger";
++    repo = "comicapi";
++    rev = "2bf8332114e49add0bbc0fd3d85bdbba02de3d1a";
++    hash = "sha256-Cd3ILy/4PqWUj1Uu9of9gCpdVp2R6CXjPOuSXgrB894=";
 +  };
 +
-+  nativeBuildInputs = [
-+    pypaInstallHook
-+    setuptoolsBuildHook
++  build-system = [
++    setuptools
++    setuptools-scm
++    wheel
 +  ];
 +
-+  pythonImportsCheck = [ "text2digits" ];
++  dependencies = [
++    importlib-metadata
++    natsort
++    pillow
++    pycountry
++    rapidfuzz
++    text2digits
++    wordninja
++  ];
++
++  optional-dependencies = {
++    _7z = [ py7zr ];
++
++    all = [
++      py7zr
++      rarfile
++    ] ++ lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) pyicu;
++
++    cbr = [ rarfile ];
++
++    icu = lib.optional (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) pyicu;
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  pythonRelaxDeps = [ "pycountry" ];
++
++  disabledTests = [
++    # AssertionError
++    "test_copy_from_archive"
++  ];
++
++  pythonImportsCheck = [ "comicapi" ];
 +
 +  meta = {
-+    description = "Converts text such as 'twenty three' to number/digit '23' in any sentence";
-+    homepage = "https://github.com/ShailChoksi/text2digits";
-+    license = lib.licenses.mit;
++    description = "Comic archive (cbr/cbz/cbt) and metadata utilities";
++    homepage = "https://github.com/comictagger/comicapi";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ getchoo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20321c2e80cc..5428cfb5c9fc 100644
+index 5428cfb5c9fc..d6b1e24acb07 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16478,6 +16478,8 @@ self: super: with self; {
+@@ -2196,6 +2196,8 @@ self: super: with self; {
+     inherit (pkgs) secp256k1;
+   };
  
-   texsoup = callPackage ../development/python-modules/texsoup { };
- 
-+  text2digits = callPackage ../development/python-modules/text2digits { };
++  comicapi = callPackage ../development/python-modules/comicapi { };
 +
-   textblob = callPackage ../development/python-modules/textblob { };
+   comicon = callPackage ../development/python-modules/comicon { };
  
-   textfsm = callPackage ../development/python-modules/textfsm { };
+   command-runner = callPackage ../development/python-modules/command-runner { };

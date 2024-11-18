@@ -1,69 +1,86 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenv.mkDerivation: avoid depending on derivations passed in outputChecks
-Date: Mon, 18 Nov 2024 19:08:54 +0000
-Message-ID: <357054.patch.5bff902d5ec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stdenv.mkDerivation: support output checks with structuredAttrs
+Date: Mon, 18 Nov 2024 19:08:55 +0000
+Message-ID: <357054.patch.d37f90a2b3ca@nixpkgs.nixlore.dev>
 In-Reply-To: <357054@nixpkgs.nixlore.dev>
 References: <357054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054/commits/5bff902d5ec322f8ad238c48a050f43a7b5f32cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054/commits/d37f90a2b3ca3716e9297478e2a6827798ffd7cf
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was added for non-structuredAttrs output checks in #211783. Here we
-extend the same concept to structuredAttrs-enabled outputChecks, too.
+Once __structuredAttrs are enabled, nix only supports
+disallowedReferences and friends inside the outputChecks attribute set,
+defined specifically for each output.
 
-The postgresql package worked around this with some conditionals. Those
-can now be removed - without causing LLVM to be built or substituted.
+Top-level disallowedReferences, as used throughout nixpkgs without
+structuredAttrs, throws a warning instead:
+
+  warning: In a derivation named 'perl-5.40.0', 'structuredAttrs'
+  disables the effect of the derivation attribute
+  'disallowedReferences'; use
+  'outputChecks.<output>.disallowedReferences' instead
+
+To support a seamless migration to enabling structuredAttrs by default,
+those derivation attributes are now mapped to each output separately
+when structuredAttrs are enabled.
+
+Since both top-level disallowedReferences and outputChecks can be given
+at the same time, those are now merged together. One package that can be
+simplified this way is neovim, because all checks should be applied to
+all outputs anyway.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 10 ++++------
- pkgs/stdenv/generic/make-derivation.nix |  4 +++-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 13 +------------
+ pkgs/stdenv/generic/make-derivation.nix      | 10 ++++++++--
+ 2 files changed, 9 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 79111b589938..afb06a24b789 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -132,21 +132,19 @@ let
-       disallowedReferences = [ "dev" "doc" "man" ];
-       disallowedRequisites = [
-         stdenv'.cc
-+        llvmPackages.llvm.out
-       ] ++ (
-         map lib.getDev (builtins.filter (drv: drv ? "dev") finalAttrs.buildInputs)
--      ) ++ lib.optionals jitSupport [
--        llvmPackages.llvm.out
--      ];
-+      );
-     };
-     outputChecks.lib = {
-       disallowedReferences = [ "out" "dev" "doc" "man" ];
-       disallowedRequisites = [
-         stdenv'.cc
-+        llvmPackages.llvm.out
-       ] ++ (
-         map lib.getDev (builtins.filter (drv: drv ? "dev") finalAttrs.buildInputs)
--      ) ++ lib.optionals jitSupport [
--        llvmPackages.llvm.out
--      ];
-+      );
-     };
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index fb185d85f646..2507934eca13 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -193,18 +193,7 @@ stdenv.mkDerivation (
+       find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
+     '';
+     # check that the above patching actually works
+-    outputChecks =
+-      let
+-        disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
+-      in
+-      {
+-        out = {
+-          inherit disallowedRequisites;
+-        };
+-        debug = {
+-          inherit disallowedRequisites;
+-        };
+-      };
++    disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
  
-     buildInputs = [
+     cmakeFlags =
+       [
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index c9ae4cf1fd9e..fd3a51e06e42 100644
+index fd3a51e06e42..b640474e3ab3 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -495,7 +495,9 @@ else let
+@@ -493,10 +493,16 @@ else let
+         "/bin/sh"
+       ];
        __propagatedImpureHostDeps = computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps;
-     }) // (
+-    }) // (
++    }) // lib.optionalAttrs (!__structuredAttrs) (
        makeOutputChecks attrs
--    );
-+    ) // lib.optionalAttrs (__structuredAttrs) {
-+      outputChecks = builtins.mapAttrs (_: makeOutputChecks) attrs.outputChecks or {};
-+    };
+     ) // lib.optionalAttrs (__structuredAttrs) {
+-      outputChecks = builtins.mapAttrs (_: makeOutputChecks) attrs.outputChecks or {};
++      outputChecks = builtins.listToAttrs (map (name: {
++        inherit name;
++        value = lib.zipAttrsWith (_: builtins.concatLists) [
++          (makeOutputChecks attrs)
++          (makeOutputChecks attrs.outputChecks.${name} or {})
++        ];
++      }) outputs);
+     };
  
  in
-   derivationArg;

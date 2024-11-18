@@ -1,41 +1,93 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tools: add enable options to manual
-Date: Mon, 18 Nov 2024 16:04:20 +0000
-Message-ID: <357005.patch.35e60b321e80@nixpkgs.nixlore.dev>
-In-Reply-To: <357005@nixpkgs.nixlore.dev>
-References: <357005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.textual: 0.82.0 -> 0.86.1, harlequin: 1.25.0 -> 1.25.2
+Date: Mon, 18 Nov 2024 16:04:48 +0000
+Message-ID: <356997.c2483474160@nixpkgs.nixlore.dev>
+In-Reply-To: <356997@nixpkgs.nixlore.dev>
+References: <356997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357005/commits/35e60b321e803beeadd83452833deb174b70a747
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356997#issuecomment-2483474160
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. when overriding `nix` with `pkgs.lix`, `nixos-option` will fail.
-Given that I haven't used it in a very long time, I wanted to disable
-it, but finding an option to turn off `nixos-option` is kinda hard given
-that the options are generated here using `mkToolModule`.
+## `nixpkgs-review` result
 
-I assumed that this isn't possible until I learned that
-`system.tools.X.enable` exists. To me, this is a clear sign that these
-shouldn't be internal.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit 859c76c505a4f2b80c32c64a22e51e139b6d68fa)
+Command: `nixpkgs-review pr 356997`
+
 ---
- nixos/modules/installer/tools/tools.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index 0887dd56a67e..2eb70e5211b6 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -218,7 +218,7 @@ in
-     mkToolModule = { name, package ? pkgs.${name} }: { config, ... }: {
-       options.system.tools.${name}.enable = lib.mkEnableOption "${name} script" // {
-         default = config.nix.enable && ! config.system.disableInstallerTools;
--        internal = true;
-+        defaultText = "config.nix.enable && !config.system.disableInstallerTools";
-       };
- 
-       config = lib.mkIf config.system.tools.${name}.enable {
+  :x: 2 packages failed to build:
+
+- memray
+- memray.dist
+
+  :white_check_mark: 63 packages built:
+
+- browsr
+- browsr.dist
+- dooit
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- python311Packages.manifestoo
+- python311Packages.manifestoo.dist
+- python311Packages.pytest-textual-snapshot
+- python311Packages.pytest-textual-snapshot.dist
+- python311Packages.sqlfmt
+- python311Packages.sqlfmt.dist
+- python311Packages.textual
+- python311Packages.textual-dev
+- python311Packages.textual-dev.dist
+- python311Packages.textual-fastdatatable
+- python311Packages.textual-fastdatatable.dist
+- python311Packages.textual-slider
+- python311Packages.textual-slider.dist
+- python311Packages.textual-textarea
+- python311Packages.textual-textarea.dist
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.textual.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.sqlfmt
+- python312Packages.sqlfmt.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist

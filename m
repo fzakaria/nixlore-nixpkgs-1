@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild output within nixos-enter is confusing
-Date: Mon, 18 Nov 2024 19:04:43 +0000
-Message-ID: <356432.c2483880509@nixpkgs.nixlore.dev>
-In-Reply-To: <356432@nixpkgs.nixlore.dev>
-References: <356432@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] Custom tree-sitter grammars broken
+Date: Mon, 18 Nov 2024 19:16:02 +0000
+Message-ID: <356274.c2483901317@nixpkgs.nixlore.dev>
+In-Reply-To: <356274@nixpkgs.nixlore.dev>
+References: <356274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356432#issuecomment-2483880509
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356274#issuecomment-2483901317
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can confirm that stc requires no change for this issue.
+> We could do `value.origGrammar or throw "useful message here"` for overlay authors to know what is wrong better?
 
-I still think it would be a good idea for stc to bail if it shouldn't be attempting to switch. It's not uncommon for people to run that script manually.
+Yeah, that's the only solution for this problem I would agree on

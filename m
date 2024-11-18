@@ -1,26 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodePackages_latest.nodejs
-Date: Mon, 18 Nov 2024 12:26:16 +0000
-Message-ID: <355919.c2482899018@nixpkgs.nixlore.dev>
-In-Reply-To: <355919@nixpkgs.nixlore.dev>
-References: <355919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: fix build against nix 2.24
+Date: Mon, 18 Nov 2024 13:08:12 +0000
+Message-ID: <355745.c2482999944@nixpkgs.nixlore.dev>
+In-Reply-To: <355745@nixpkgs.nixlore.dev>
+References: <355745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919#issuecomment-2482899018
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355745#issuecomment-2482999944
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/6492aa2f-49cb-4543-9b8a-4fcf226014e0)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Same thing with `v23.1.0`
-
-```log
-❯  nice
-renice --priority 19 $$
-nice
-16
-30272 (process ID) old priority 16, new priority 19
-19
-```
+https://discourse.nixos.org/t/2024-11-13-nix-team-meeting-minutes-194/56211/1

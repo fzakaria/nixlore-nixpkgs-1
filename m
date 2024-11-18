@@ -1,62 +1,47 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.bang-bang: init at 0-unstable-2023-07-23
-Date: Mon, 18 Nov 2024 18:09:45 +0000
-Message-ID: <357041.patch.75d6e7b24288@nixpkgs.nixlore.dev>
-In-Reply-To: <357041@nixpkgs.nixlore.dev>
-References: <357041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages.compiler-rt: use `$SDKROOT` to fix Darwin static
+Date: Mon, 18 Nov 2024 18:11:54 +0000
+Message-ID: <357042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357041/commits/75d6e7b2428880e40987073674060376f9431db7
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357042
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/bang-bang.nix | 23 +++++++++++++++++++++++
- pkgs/shells/fish/plugins/default.nix   |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/bang-bang.nix
+Should fix eval.
 
-diff --git a/pkgs/shells/fish/plugins/bang-bang.nix b/pkgs/shells/fish/plugins/bang-bang.nix
-new file mode 100644
-index 000000000000..942316d0cbc4
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/bang-bang.nix
-@@ -0,0 +1,23 @@
-+{
-+  lib,
-+  buildFishPlugin,
-+  fetchFromGitHub,
-+}:
-+buildFishPlugin {
-+  pname = "bang-bang";
-+  version = "0-unstable-2023-07-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "oh-my-fish";
-+    repo = "plugin-bang-bang";
-+    rev = "ec991b80ba7d4dda7a962167b036efc5c2d79419";
-+    hash = "sha256-oPPCtFN2DPuM//c48SXb4TrFRjJtccg0YPXcAo0Lxq0=";
-+  };
-+
-+  meta = {
-+    description = "Bash style history substitution for Oh My Fish";
-+    homepage = "https://github.com/oh-my-fish/plugin-bang-bang";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ theobori ];
-+  };
-+}
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index 8967e9380d0b..d37e1d507eeb 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -5,6 +5,8 @@ lib.makeScope newScope (self: with self; {
- 
-   autopair = callPackage ./autopair.nix { };
- 
-+  bang-bang = callPackage ./bang-bang.nix { };
-+
-   bobthefish = callPackage ./bobthefish.nix { };
- 
-   bobthefisher = callPackage ./bobthefisher.nix { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357042
+base-commit: dec49458b8811186cf0a4e1a70e81d5ea18f2e7c

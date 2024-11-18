@@ -1,15 +1,17 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Mon, 18 Nov 2024 07:20:54 +0000
-Message-ID: <355973.c2482138206@nixpkgs.nixlore.dev>
-In-Reply-To: <355973@nixpkgs.nixlore.dev>
-References: <355973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: document commonly used fetchgit flags
+Date: Mon, 18 Nov 2024 07:27:42 +0000
+Message-ID: <355685.c2482148159@nixpkgs.nixlore.dev>
+In-Reply-To: <355685@nixpkgs.nixlore.dev>
+References: <355685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2482138206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355685#issuecomment-2482148159
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/355685 is now in master.
+Thanks for the fix @gador.
+
+@fricklerhandwerk @GetPsyched I was not aware that you'd need to do this. You should probably announce the fact that you *must* do this in the breaking changes for unstable thread.

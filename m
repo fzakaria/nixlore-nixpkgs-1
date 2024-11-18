@@ -1,17 +1,20 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `imhex`: EGL: Library not found
-Date: Mon, 18 Nov 2024 22:58:23 +0000
-Message-ID: <356975.c2484311382@nixpkgs.nixlore.dev>
-In-Reply-To: <356975@nixpkgs.nixlore.dev>
-References: <356975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
+Date: Mon, 18 Nov 2024 23:01:18 +0000
+Message-ID: <356862.c2484317737@nixpkgs.nixlore.dev>
+In-Reply-To: <356862@nixpkgs.nixlore.dev>
+References: <356862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356975#issuecomment-2484311382
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2484317737
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah I'm hitting this aswell,
-an easy workaround is to find a 'libglvnd' in the nix-store and set LD_LIBRARY_PATH
-i.e. `LD_LIBRARY_PATH=/nix/store/wmm60qwckax108ffr8x1fm2xkzmm0vmh-libglvnd-1.7.0/lib/ && imhex`
+> @Tomahna We can run nixpkgs-review to check what package can't be built and remove them.
+
+Probably pinged the wrong person.
+
+Also, these would probably result in eval errors.
+If you look at the nixpkgs-vet CI jobs you can see which packages fail.

@@ -1,34 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] folly: remove obsolete AArch64 hack
-Date: Mon, 18 Nov 2024 08:24:42 +0000
-Message-ID: <356895.patch.da0502a94ace@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] folly: condition shared libraries on platform setting
+Date: Mon, 18 Nov 2024 08:24:43 +0000
+Message-ID: <356895.patch.d0c2ddc592e3@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/da0502a94ace2c402892ed389aae89c50b814b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/d0c2ddc592e377347d29be520d8cab5e75d5d602
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3352d4f1ab484923e31f86a2969e6c8442efd964)
+(cherry picked from commit cad3e3ece680b4bab28d15c9626dd78b4d4db726)
 ---
- pkgs/by-name/fo/folly/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/fo/folly/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 626dd800ce91..809f62eb5d14 100644
+index 809f62eb5d14..b21a2ad50466 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -88,10 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+   propagatedBuildInputs = lib.optional stdenv.hostPlatform.isLinux jemalloc;
  
--    # temporary hack until folly builds work on aarch64,
--    # see https://github.com/facebook/folly/issues/1880
--    "-DCMAKE_LIBRARY_ARCHITECTURE=${if stdenv.hostPlatform.isx86_64 then "x86_64" else "dummy"}"
--
+   cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+ 
      # Folly uses these instead of the standard CMake variables for some reason.
      (lib.cmakeFeature "INCLUDE_INSTALL_DIR" "${placeholder "dev"}/include")
-     (lib.cmakeFeature "LIB_INSTALL_DIR" "${placeholder "out"}/lib")

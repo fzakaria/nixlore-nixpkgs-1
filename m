@@ -1,28 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fpringle" <fpringle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] advantagescope: init at 3.2.0
-Date: Thu, 14 Nov 2024 17:44:27 +0000
-Message-ID: <294440.rc1842651627@nixpkgs.nixlore.dev>
-In-Reply-To: <294440.patch.7703fcfa5fb3@nixpkgs.nixlore.dev>
-References: <294440@nixpkgs.nixlore.dev> <294440.patch.7703fcfa5fb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Mon, 18 Nov 2024 12:37:26 +0000
+Message-ID: <294504.c2482925064@nixpkgs.nixlore.dev>
+In-Reply-To: <294504@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294440#discussion_r1842651627
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2482925064
+X-GitHub-Login: fpringle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/advantagescope/package.nix b/pkgs/by-name/ad/advantagescope/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    aarch64-linux = fetchurl {
-> +      url = "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v${version}/advantagescope-linux-arm64-v${version}.AppImage";
-> +      hash = "sha256-FAhJr8PFDhkR03WWT/FvIAJhrnR2tcBWCv8NqrPL7oM=";
-> +    };
-> +  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${pname}-${version} $out/bin/${pname}
+> With a bit of patching (of which I have a working PoC already), this will allow us to build postgresql (at least libpq, but possibly even more) in `pkgsStatic` - which is probably the biggest thing that didn't work so far and why a separate libpq package was asked for in the first place.
 
-```suggestion
-```
+@wolfgangwalther did you manage to find a way to build `libpq` in `pkgsStatic`?

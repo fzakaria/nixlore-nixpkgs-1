@@ -1,19 +1,39 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "deivpaukst" <deivpaukst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.py3langid: pyproject, relax numpy
+Subject: =?utf-8?q?Update_request:_nerdfonts_3.2.1_=E2=86=92_3.3.0?=
 Date: Mon, 18 Nov 2024 13:11:27 +0000
-Message-ID: <356865.c2483006900@nixpkgs.nixlore.dev>
-In-Reply-To: <356865@nixpkgs.nixlore.dev>
-References: <356865@nixpkgs.nixlore.dev>
+Message-ID: <356952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356865#issuecomment-2483006900
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356952
+X-GitHub-Login: deivpaukst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, true. Though perhaps it would make more sense to just use `numpy_2` here? I’m not sure what the conventions are. cc @mweinelt @natsukium
+## Package Information
 
-this is fine. see changelog. nothing changed other than swapping a setup.py to a pyproject.toml when they bumped to numpy 2.0 and python 3.8 is still at an old numpy. IIRC, bumping to a new numpy just means that the wheel can load either numpy 2 or numpy < 2.
+- Package name: nerdfonts
+- Latest released version: 3.3.0
+- Current version on the unstable channel: 3.2.1
+- Current version on the stable/release channel: 3.2.1
 
-https://github.com/adbar/py3langid/commits/master/
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+@doronbehar
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/356952

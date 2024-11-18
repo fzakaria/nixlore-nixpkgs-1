@@ -1,15 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] flashprog: 1.2 -> 1.3
-Date: Mon, 18 Nov 2024 17:29:56 +0000
-Message-ID: <356203.merged.1731950996@nixpkgs.nixlore.dev>
-In-Reply-To: <356203@nixpkgs.nixlore.dev>
-References: <356203@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] Custom tree-sitter grammars broken
+Date: Mon, 18 Nov 2024 17:36:43 +0000
+Message-ID: <356274.c2483700575@nixpkgs.nixlore.dev>
+In-Reply-To: <356274@nixpkgs.nixlore.dev>
+References: <356274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356203
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356274#issuecomment-2483700575
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as efec2c11581918aba3b6b9d060d59916e8384d07.
+> This had no effect 
+
+This doesn't make much sense.
+
+https://github.com/NixOS/nixpkgs/blob/45533e4b16bcdafbd28eec81cc959028e8e9982c/pkgs/applications/editors/neovim/utils.nix#L179
+
+I specifically specify `vimPlugins.nvim-treesitter.grammarPlugins` so it takes grammars ONLY from nixpkgs. If you don't do an override for this attribute (like [here](https://github.com/nvim-neorg/nixpkgs-neorg-overlay/pull/11/files#diff-206b9ce276ab5971a2489d75eb1b12999d4bf3843b7988cbe8d687cfde61dea0L54-R55)), this error can't occur. And I can't find an override in your config
+
+Could OP (@ndean-bdaii) post a full log with `--show-trace`?

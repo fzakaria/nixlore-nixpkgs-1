@@ -1,20 +1,47 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] ant: 1.10.11 -> 1.10.15, add update script
-Date: Mon, 18 Nov 2024 06:11:56 +0000
-Message-ID: <356880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ant: add update script
+Date: Mon, 18 Nov 2024 06:11:57 +0000
+Message-ID: <356880.patch.e7b8e2b9145e@nixpkgs.nixlore.dev>
+In-Reply-To: <356880@nixpkgs.nixlore.dev>
+References: <356880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356880/commits/e7b8e2b9145e14a8d3c834cd3c2062a179ba3f26
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #353301.
+Currently only updates the main ant
+package (and not the ant-contrib part
+included in this derivation).
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b43cf9aaba2834621999f74ea5b0794ad49cb43c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356880
-base-commit: 3048d1e373b04fe851d90a87c3dfb965d4f42a75
+ pkgs/by-name/ap/apacheAnt/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ap/apacheAnt/package.nix b/pkgs/by-name/ap/apacheAnt/package.nix
+index 883163d00c42..70ba6d96d89d 100644
+--- a/pkgs/by-name/ap/apacheAnt/package.nix
++++ b/pkgs/by-name/ap/apacheAnt/package.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, lib, stdenv, coreutils, makeWrapper }:
++{ fetchurl, lib, stdenv, coreutils, makeWrapper, gitUpdater }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ant";
+@@ -78,6 +78,13 @@ stdenv.mkDerivation rec {
+       chmod +x $out/bin/ant
+     ''; # */
+ 
++  passthru = {
++    updateScript = gitUpdater {
++      rev-prefix = "rel/";
++      url = "https://gitbox.apache.org/repos/asf/ant";
++    };
++  };
++
+   meta = {
+     homepage = "https://ant.apache.org/";
+     description = "Java-based build tool";

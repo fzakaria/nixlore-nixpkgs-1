@@ -1,47 +1,60 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixStatic: fix darwin build
-Date: Mon, 18 Nov 2024 15:03:56 +0000
-Message-ID: <356983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixStatic: fix darwin build
+Date: Mon, 18 Nov 2024 15:03:57 +0000
+Message-ID: <356983.patch.c0a2b079affe@nixpkgs.nixlore.dev>
+In-Reply-To: <356983@nixpkgs.nixlore.dev>
+References: <356983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356983/commits/c0a2b079affe8397f6160baa075a7f017ad0ae9c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-~~Depends on https://github.com/NixOS/nixpkgs/pull/355350~~
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix/common.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356983
-base-commit: 0cb51d5706c0a13ec367a920b249ff295740295f
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index 62b8e2dbcf3a..1f68cb68ef92 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -53,6 +53,7 @@ in
+ , gnutar
+ , gtest
+ , gzip
++, iconv
+ , jq
+ , lib
+ , libarchive
+@@ -163,6 +164,20 @@ self = stdenv.mkDerivation {
+     aws-sdk-cpp
+   ] ++ lib.optional (atLeast218 && stdenv.hostPlatform.isDarwin) [
+     darwin.apple_sdk.libs.sandbox
++  ] ++ lib.optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic) [
++    # libarchive requires a iconv.pc file to be present
++    (pkgs.runCommand "iconv-pkgconfig" {} ''
++      mkdir -p $out/lib/pkgconfig
++      cat > $out/lib/pkgconfig/iconv.pc <<EOF
++      prefix=${iconv}
++
++      Name: iconv
++      Description: GNU iconv
++      Version: ${lib.getVersion iconv}
++      Libs: -liconv
++      EOF
++    '')
++    iconv
+   ] ++ lib.optional (atLeast224 && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+     # Fix the following error with the default x86_64-darwin SDK:
+     #
+@@ -174,6 +189,8 @@ self = stdenv.mkDerivation {
+     (darwinMinVersionHook "10.13")
+   ];
+ 
++  NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
++      "-framework CoreFoundation -framework SystemConfiguration";
+ 
+   propagatedBuildInputs = [
+     boehmgc

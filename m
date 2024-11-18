@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrgiles" <mrgiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pymodbus: 3.7.2 -> 3.7.4
-Date: Mon, 18 Nov 2024 01:43:16 +0000
-Message-ID: <356848.patch.456d1f15efb5@nixpkgs.nixlore.dev>
-In-Reply-To: <356848@nixpkgs.nixlore.dev>
-References: <356848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k8sgpt: 0.3.41 -> 0.3.46
+Date: Mon, 18 Nov 2024 01:44:08 +0000
+Message-ID: <356805.c2481760024@nixpkgs.nixlore.dev>
+In-Reply-To: <356805@nixpkgs.nixlore.dev>
+References: <356805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356848/commits/456d1f15efb5c3b5875be7d0447e6be66c145528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356805#issuecomment-2481760024
+X-GitHub-Login: mrgiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package built and tested locally:
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index d1243d08bf4b..dffd4aed6941 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.7.2";
-+  version = "3.7.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "pymodbus-dev";
-     repo = "pymodbus";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-y+WNXYqKkr8WQUNSmcWNRjF6yWkxD+l6++K1fiBOHek=";
-+    hash = "sha256-DaUpLIGvE8541208zY5vu6dkEjRhlVeH9pikP8OeUFo=";
-   };
- 
-   postPatch = ''
+```
+nix build github:r-ryantm/nixpkgs/06c4131f5bab42e12d992f091566f976866ac829#k8sgpt
+
+/nix/store/ynzh38955vwa2lzvzxy9qpbgyysd6s98-k8sgpt-0.3.46/bin/k8sgpt version
+k8sgpt: v0.3.46 (v0.3.46), built at: 1970-01-01-00:00:01
+```

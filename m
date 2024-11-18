@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rust-analyzer-unwrapped: 2024-09-02 -> 2024-11-11
-Date: Sun, 17 Nov 2024 14:49:52 +0000
-Message-ID: <354304.merged.1731854992@nixpkgs.nixlore.dev>
-In-Reply-To: <354304@nixpkgs.nixlore.dev>
-References: <354304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ox: add test, update script and nixfmt-rfc-style
+Date: Mon, 18 Nov 2024 02:41:04 +0000
+Message-ID: <354285.c2481815106@nixpkgs.nixlore.dev>
+In-Reply-To: <354285@nixpkgs.nixlore.dev>
+References: <354285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354304
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354285#issuecomment-2481815106
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f36c78e33f4b755877df84be26050f476695433.
+Thanks for merging!

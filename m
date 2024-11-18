@@ -1,15 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_045/100]_[Backport_staging-24.11]_llvmPackages=5F12:_bui?= =?utf-8?q?ld_from_monorepo_source_=E2=80=A6?=
-Date: Mon, 18 Nov 2024 08:24:13 +0000
-Message-ID: <356895.patch.bcf31aa3bd40@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] llvmPackages_12.compiler-rt: fix build race aarch64-darwin
+Date: Mon, 18 Nov 2024 08:24:14 +0000
+Message-ID: <356895.patch.c5d97e05777a@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/bcf31aa3bd40b4b87ae6d2f19854343d7d1b9928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/c5d97e05777a018712e2388ce736be80eb20b24a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bcf31aa3bd40b4b87ae6d2f19854343d7d1b9928 is a merge and has no patch of its own.]
+https://github.com/llvm/llvm-project/commit/b31080c596246bc26d2493cfd5e07f053cf9541c
+(cherry picked from commit 47a4caf4839500e93fed4ada995ee40586038e9e)
+---
+ pkgs/development/compilers/llvm/common/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index fa1f61bfd5d1..b53f76e96c11 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -1006,6 +1006,13 @@ let
+         ++ [
+           (metadata.getVersionFile "compiler-rt/X86-support-extension.patch") # Add support for i486 i586 i686 by reusing i386 config
+         ]
++        ++ lib.optional (lib.versions.major metadata.release_version == "12") (fetchpatch {
++          # fixes the parallel build on aarch64 darwin
++          name = "fix-symlink-race-aarch64-darwin.patch";
++          url = "https://github.com/llvm/llvm-project/commit/b31080c596246bc26d2493cfd5e07f053cf9541c.patch";
++          relative = "compiler-rt";
++          hash = "sha256-Cv2NC8402yU7QaTR6TzdH+qyWRy+tTote7KKWtKRWFQ=";
++        })
+         ++ lib.optional (
+           lib.versions.major metadata.release_version == "12"
+           || (

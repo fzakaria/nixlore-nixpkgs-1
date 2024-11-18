@@ -1,15 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Mon, 18 Nov 2024 14:41:28 +0000
-Message-ID: <355785.c2483249313@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
+Date: Mon, 18 Nov 2024 15:02:44 +0000
+Message-ID: <355989.c2483309214@nixpkgs.nixlore.dev>
+In-Reply-To: <355989@nixpkgs.nixlore.dev>
+References: <355989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#issuecomment-2483249313
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2483309214
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently I fucked up making a merge commit instead of rebase, but I force pushed so it should have fixed it now?
+I'll look today.

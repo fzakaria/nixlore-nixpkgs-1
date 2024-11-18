@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovimUtils.grammarToPlugin: improve error message on invalid grammarPlugins
-Date: Mon, 18 Nov 2024 19:36:40 +0000
-Message-ID: <357062.r2443533429@nixpkgs.nixlore.dev>
-In-Reply-To: <357062@nixpkgs.nixlore.dev>
-References: <357062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] python312Packages.hikari: fix build
+Date: Mon, 18 Nov 2024 19:37:31 +0000
+Message-ID: <357063.merged.1731958651@nixpkgs.nixlore.dev>
+In-Reply-To: <357063@nixpkgs.nixlore.dev>
+References: <357063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357062#pullrequestreview-2443533429
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357063
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into release-24.11 as 8ebbdd9318953e1d8e9893f85fd3ccdf5ce4576f.

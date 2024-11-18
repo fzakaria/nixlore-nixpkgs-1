@@ -1,22 +1,19 @@
-From: "cleeyv" <cleeyv@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitmask-vpn: fix calyx build
-Date: Sun, 17 Nov 2024 23:51:17 +0000
-Message-ID: <348299.rc1845699564@nixpkgs.nixlore.dev>
-In-Reply-To: <348299.rc1804058868@nixpkgs.nixlore.dev>
-References: <348299@nixpkgs.nixlore.dev> <348299.rc1804058868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stp: 2.3.3 -> 2.3.4; fix tests; fix aarch64 compatibility; fix Python bindings; fix Darwin compatibility
+Date: Mon, 18 Nov 2024 04:26:59 +0000
+Message-ID: <348447.c2481925308@nixpkgs.nixlore.dev>
+In-Reply-To: <348447@nixpkgs.nixlore.dev>
+References: <348447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348299#discussion_r1845699564
-X-GitHub-Login: cleeyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348447#issuecomment-2481925308
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/bitmask-vpn/default.nix b/pkgs/tools/networking/bitmask-vpn/default.nix
-> @@ -25,12 +27,11 @@
->  let
->    version = "0.24.8";
->  
-> -  src = fetchFromGitLab {
+Result of `nixpkgs-review pr 348447 --extra-nixpkgs-config '{ packageOverrides = pkgs: with pkgs; { stp = stp.override { stdenv = zigStdenv; }; }; }'` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You're right, I must have misread the fetchers section of the reference manual and thought that leaveDotGit required using fetchgit. What the docs actually say is that if leaveDotGit is true then the platform-specific fetcher will revert to using fetchgit automatically but that doesn't require any other change. Thanks for catching that, I'm pushing a new version switching back to fetchFromGitLab.
+  1 package failed to build:
+
+- stp

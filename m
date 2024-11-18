@@ -1,125 +1,61 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] llvmPackages_12.compiler-rt: move codesign patch into versioned dir
-Date: Mon, 18 Nov 2024 08:23:57 +0000
-Message-ID: <356895.patch.e33308016c10@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] llvmPackages_12.clang: use nostdlibinc patch instead of sed command
+Date: Mon, 18 Nov 2024 08:23:58 +0000
+Message-ID: <356895.patch.f30f8ee969e6@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/e33308016c10e2c67551e448b420bed634907c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/f30f8ee969e6a395da091e7a8053e779b39686ff
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All LLVM versions < 12 have been removed, so this patch can live in the
-versioned directory, simplifying the patch list in the process.
+Seems like the patch we've written for LLVM 13 and above also works for
+LLVM 12 which seems a little more robust.
 
-(cherry picked from commit 8408b91e8dae5b31807f43da351b3271316fb165)
+(cherry picked from commit 37437849deb116c22c01191f5ecbef2c7b30f1f7)
 ---
- .../llvm/12/compiler-rt/codesign.patch        | 33 +++++++++++++++++++
- .../common/compiler-rt/7-12-codesign.patch    | 33 -------------------
- .../compilers/llvm/common/default.nix         | 10 ++----
- 3 files changed, 36 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/12/compiler-rt/codesign.patch
- delete mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/7-12-codesign.patch
+ .../compilers/llvm/common/clang/default.nix          | 12 +-----------
+ pkgs/development/compilers/llvm/common/default.nix   |  4 +---
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/codesign.patch b/pkgs/development/compilers/llvm/12/compiler-rt/codesign.patch
-new file mode 100644
-index 000000000000..3cc12b94b200
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/12/compiler-rt/codesign.patch
-@@ -0,0 +1,33 @@
-+From 3dec5f3475a26aeb4678627795c4b67c6b7b4785 Mon Sep 17 00:00:00 2001
-+From: Will Dietz <w@wdtz.org>
-+Date: Tue, 19 Sep 2017 13:13:06 -0500
-+Subject: [PATCH] remove codesign use on Apple, disable ios sim testing that
-+ needs it
-+
-+---
-+ cmake/Modules/AddCompilerRT.cmake |  8 ------
-+ test/asan/CMakeLists.txt          | 52 ---------------------------------------
-+ test/tsan/CMakeLists.txt          | 47 -----------------------------------
-+ 3 files changed, 107 deletions(-)
-+
-+diff --git a/cmake/Modules/AddCompilerRT.cmake b/cmake/Modules/AddCompilerRT.cmake
-+index bc5fb9ff7..b64eb4246 100644
-+--- a/cmake/Modules/AddCompilerRT.cmake
-++++ b/cmake/Modules/AddCompilerRT.cmake
-+@@ -210,14 +210,6 @@ function(add_compiler_rt_runtime name type)
-+         set_target_properties(${libname} PROPERTIES IMPORT_PREFIX "")
-+         set_target_properties(${libname} PROPERTIES IMPORT_SUFFIX ".lib")
-+       endif()
-+-      if(APPLE)
-+-        # Ad-hoc sign the dylibs
-+-        add_custom_command(TARGET ${libname}
-+-          POST_BUILD  
-+-          COMMAND codesign --sign - $<TARGET_FILE:${libname}>
-+-          WORKING_DIRECTORY ${COMPILER_RT_LIBRARY_OUTPUT_DIR}
-+-        )
-+-      endif()
-+     endif()
-+     install(TARGETS ${libname}
-+       ARCHIVE DESTINATION ${COMPILER_RT_LIBRARY_INSTALL_DIR}
-+2.14.1
-+
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/7-12-codesign.patch b/pkgs/development/compilers/llvm/common/compiler-rt/7-12-codesign.patch
-deleted file mode 100644
-index 3cc12b94b200..000000000000
---- a/pkgs/development/compilers/llvm/common/compiler-rt/7-12-codesign.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--From 3dec5f3475a26aeb4678627795c4b67c6b7b4785 Mon Sep 17 00:00:00 2001
--From: Will Dietz <w@wdtz.org>
--Date: Tue, 19 Sep 2017 13:13:06 -0500
--Subject: [PATCH] remove codesign use on Apple, disable ios sim testing that
-- needs it
--
-----
-- cmake/Modules/AddCompilerRT.cmake |  8 ------
-- test/asan/CMakeLists.txt          | 52 ---------------------------------------
-- test/tsan/CMakeLists.txt          | 47 -----------------------------------
-- 3 files changed, 107 deletions(-)
--
--diff --git a/cmake/Modules/AddCompilerRT.cmake b/cmake/Modules/AddCompilerRT.cmake
--index bc5fb9ff7..b64eb4246 100644
----- a/cmake/Modules/AddCompilerRT.cmake
--+++ b/cmake/Modules/AddCompilerRT.cmake
--@@ -210,14 +210,6 @@ function(add_compiler_rt_runtime name type)
--         set_target_properties(${libname} PROPERTIES IMPORT_PREFIX "")
--         set_target_properties(${libname} PROPERTIES IMPORT_SUFFIX ".lib")
--       endif()
---      if(APPLE)
---        # Ad-hoc sign the dylibs
---        add_custom_command(TARGET ${libname}
---          POST_BUILD  
---          COMMAND codesign --sign - $<TARGET_FILE:${libname}>
---          WORKING_DIRECTORY ${COMPILER_RT_LIBRARY_OUTPUT_DIR}
---        )
---      endif()
--     endif()
--     install(TARGETS ${libname}
--       ARCHIVE DESTINATION ${COMPILER_RT_LIBRARY_INSTALL_DIR}
--2.14.1
--
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index f842e11530e2..44e13c48fd4b 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -78,17 +78,7 @@ let
+       substituteInPlace lib/Driver/ToolChains/Darwin.cpp \
+         --replace-fail 'StringRef P = llvm::sys::path::parent_path(D.Dir);' 'StringRef P = "${lib.getLib libllvm}";'
+       (cd tools && ln -s ../../clang-tools-extra extra)
+-    '' + lib.optionalString (
+-      lib.versionOlder release_version "13"
+-      # See the comment on the `add-nostdlibinc-flag.patch` patch in
+-      # `../default.nix` for why we skip Darwin here.
+-      && (!stdenv.hostPlatform.isDarwin || !stdenv.targetPlatform.isDarwin
+-    ) ''
+-      sed -i -e 's/DriverArgs.hasArg(options::OPT_nostdlibinc)/true/' \
+-             -e 's/Args.hasArg(options::OPT_nostdlibinc)/true/' \
+-             lib/Driver/ToolChains/*.cpp
+-    ''
+-    + lib.optionalString (lib.versionOlder release_version "13") ''
++    '' + lib.optionalString (lib.versionOlder release_version "13") ''
+       substituteInPlace tools/extra/clangd/quality/CompletionModel.cmake \
+         --replace ' ''${CMAKE_SOURCE_DIR}/../clang-tools-extra' ' ''${CMAKE_SOURCE_DIR}/tools/extra'
+     ''
 diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 5264dd05f012..8349e506c666 100644
+index 8349e506c666..fa1f61bfd5d1 100644
 --- a/pkgs/development/compilers/llvm/common/default.nix
 +++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -1002,13 +1002,9 @@ let
-       );
- 
-       compiler-rtPatches =
--        lib.optionals (lib.versions.major metadata.release_version == "12") [
--          # Revert compiler-rt commit that makes codesign mandatory
--          ./compiler-rt/7-12-codesign.patch
--        ]
--        ++ lib.optional (
--          lib.versionAtLeast metadata.release_version "13" && lib.versionOlder metadata.release_version "15"
--        ) (metadata.getVersionFile "compiler-rt/codesign.patch") # Revert compiler-rt commit that makes codesign mandatory
-+        lib.optional (lib.versionOlder metadata.release_version "15") (
-+          metadata.getVersionFile "compiler-rt/codesign.patch"
-+        ) # Revert compiler-rt commit that makes codesign mandatory
-         ++ [
-           (metadata.getVersionFile "compiler-rt/X86-support-extension.patch") # Add support for i486 i586 i686 by reusing i386 config
-         ]
+@@ -555,9 +555,7 @@ let
+           # compilers breaking libclang when we can do Linux‐to‐Darwin
+           # cross‐compilation again.
+           ++ lib.optional (
+-            # TODO: This also applies for clang == 12, do we need it?
+-            lib.versionAtLeast metadata.release_version "13" &&
+-            (!args.stdenv.hostPlatform.isDarwin || !args.stdenv.targetPlatform.isDarwin)
++            !args.stdenv.hostPlatform.isDarwin || !args.stdenv.targetPlatform.isDarwin
+           ) ./clang/add-nostdlibinc-flag.patch
+           ++ [
+             (substituteAll {

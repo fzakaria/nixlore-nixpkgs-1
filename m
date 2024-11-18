@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mupen64plus: unstable-2024-08-21 -> unstable-2024-10-29
-Date: Mon, 18 Nov 2024 11:32:33 +0000
-Message-ID: <356929.patch.ec24d96ad57a@nixpkgs.nixlore.dev>
-In-Reply-To: <356929@nixpkgs.nixlore.dev>
-References: <356929@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Mon, 18 Nov 2024 11:36:21 +0000
+Message-ID: <356803.c2482788905@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356929/commits/ec24d96ad57a80ff9bc8d5f8a1d7d4ac0da271ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2482788905
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just chiming in, I can reproduce this aswel, using 5G mobile connection (so no router involved except for my iphone):
+```sh
+nix build github:nixos/nixpkgs/release-24.05/#python311Packages.dnspython
+warning: Ignoring setting 'auto-allocate-uids' because experimental feature 'auto-allocate-uids' is not enabled
+warning: Ignoring setting 'impure-env' because experimental feature 'configurable-impure-env' is not enabled
+error: builder for '/nix/store/ar2ryb4ighb0x0wlzkq0yb5947xa8slz-python3.11-dnspython-2.6.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > E       AssertionError: False is not true
+       >
+       > tests/test_resolver_override.py:104: AssertionError
+       > ----------------------------- Captured stdout call -----------------------------
+       > NOT EQUIVALENT
+       > [(<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('2001:4860:4860::8888', 53, 0, 0)), (<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('2001:4860:4860::8844', 53, 0, 0))]
+       > [(<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('::ffff:8.8.8.8', 53, 0, 0)), (<AddressFamily.AF_INET6: 30>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('::ffff:8.8.4.4', 53, 0, 0))]
+       > =========================== short test summary info ============================
+       > FAILED tests/test_resolver_override.py::OverrideSystemResolverTestCase::test_basic_getaddrinfo - AssertionError: False is not true
+       > ========== 1 failed, 1292 passed, 51 skipped, 1 deselected in 50.36s ===========
+       For full logs, run 'nix-store -l /nix/store/ar2ryb4ighb0x0wlzkq0yb5947xa8slz-python3.11-dnspython-2.6.1.drv'.
+```
+```sh
+nix-shell -p nix-info --run "nix-info -m"
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.7`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.8`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4eb2a1f17578..a89f380e5abb 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -540,10 +540,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "mupen64plus-libretro-nx",
--            "rev": "c2f6acfe3b7b07ab86c3e4cd89f61a9911191793",
--            "hash": "sha256-yV67rr0eIBdBU/quTCXasnFXy5MCO77rtvdd8DuVWIY="
-+            "rev": "4249e39b2c200e5f0895385f76d99928785f2bea",
-+            "hash": "sha256-nII/PMYo2xLznmAcKs6jDWGRS1DC3tiDeT6KJKRnaCI="
-         },
--        "version": "unstable-2024-08-21"
-+        "version": "unstable-2024-10-29"
-     },
-     "neocd": {
-         "fetcher": "fetchFromGitHub",
+ ```sh
+readlink /nix/var/nix/profiles/per-user/root/channels/nixpkgs
+/nix/store/81d6lv96pws78iijmmsra5ql8wxgb1cb-nixpkgs/nixpkgs
+```
+```sh
+cat /nix/store/81d6lv96pws78iijmmsra5ql8wxgb1cb-nixpkgs/nixpkgs/.git-revision
+09ec6a0881e1a36c29d67497693a67a16f4da573
+```
+```sh
+dig +short -t AAAA dns.google
+2001:4860:4860::8844
+2001:4860:4860::8888
+
+dig +short -t A dns.google
+8.8.4.4
+8.8.8.8
+```

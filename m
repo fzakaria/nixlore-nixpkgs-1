@@ -1,41 +1,15 @@
-From: "Josh Hoffer" <jhoffer@sansorgan.es>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] systemd: 256.7 -> 256.8
-Date: Mon, 18 Nov 2024 08:23:48 +0000
-Message-ID: <356895.patch.30bda35f7a9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] [Backport staging-24.11] systemd: 256.7 -> 256.8 (#356555)
+Date: Mon, 18 Nov 2024 08:23:49 +0000
+Message-ID: <356895.patch.ed82d4a30d69@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/30bda35f7a9b616ad3b38968eca47b9d3624d310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/ed82d4a30d6982aa7d0fdcfe04058b322b9ee52b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fc6e7bce851f59f61c3f96c62a014bedc40fbf0)
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 5d10d3bcd3f0..5f86cfb32f6a 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -185,7 +185,7 @@ assert withBootloader -> withEfi;
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "256.7";
-+  version = "256.8";
- 
-   # Use the command below to update `releaseTimestamp` on every (major) version
-   # change. More details in the commentary at mesonFlags.
-@@ -203,7 +203,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "systemd";
-     repo = "systemd";
-     rev = "v${version}";
--    hash = "sha256-x214fOhEWLoiexRrN4lGx4Pqx2+jYN94w9GzntVRcZ4=";
-+    hash = "sha256-L/MCsCCMVvK7LgxlaLFpnmsJuTu33cPaiMxIpHU7Tzg=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* :
+[nixlore: commit ed82d4a30d6982aa7d0fdcfe04058b322b9ee52b is a merge and has no patch of its own.]

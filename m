@@ -1,33 +1,20 @@
-From: "Valentin Conrad" <nivadis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] set $PATH for nextcloud-cron to same value as phpfpm
-Date: Mon, 18 Nov 2024 15:20:34 +0000
-Message-ID: <356988.patch.317f2f4a6023@nixpkgs.nixlore.dev>
-In-Reply-To: <356988@nixpkgs.nixlore.dev>
-References: <356988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] unison: 2.53.5 -> 2.53.7
+Date: Mon, 18 Nov 2024 15:21:51 +0000
+Message-ID: <356989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356988/commits/317f2f4a6023cfae0e3c2694b554195a079ddac1
-X-GitHub-Login: nivadis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356989
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-set $PATH for cron
+Bot-based backport to `release-24.11`, triggered by a label in #354120.
 
-usecase: https://apps.nextcloud.com/apps/workflow_script uses sh without absolte path
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index 8cb4b4c439f9..0a35dab6e2f6 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -1030,6 +1030,7 @@ in {
-         nextcloud-cron = {
-           after = [ "nextcloud-setup.service" ];
-           environment.NEXTCLOUD_CONFIG_DIR = "${datadir}/config";
-+          environment.PATH = "/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin:/usr/bin:/bin";
-           serviceConfig = {
-             Type = "exec";
-             User = "nextcloud";
+GitHub: https://github.com/NixOS/nixpkgs/pull/356989
+base-commit: 27a14cbd7abc27c3d142006b2db64c33a82c84f7

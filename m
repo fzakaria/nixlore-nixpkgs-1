@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] darwin: set the minimum version to macOS 11.3; nixos/doc/rl-2505: announce macOS version support policy
-Date: Mon, 18 Nov 2024 11:14:08 +0000
-Message-ID: <352129.merged.1731928448@nixpkgs.nixlore.dev>
-In-Reply-To: <352129@nixpkgs.nixlore.dev>
-References: <352129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
+Date: Mon, 18 Nov 2024 15:35:05 +0000
+Message-ID: <352277.rc1846803315@nixpkgs.nixlore.dev>
+In-Reply-To: <352277.rc1845487841@nixpkgs.nixlore.dev>
+References: <352277@nixpkgs.nixlore.dev> <352277.rc1845487841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352129
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#discussion_r1846803315
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f23067f508de2d28c9a401c529c752399a332a09.
+> diff --git a/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh b/pkgs/applications/editors/vim/plugins/neovim-require-check-hook.sh
+> @@ -1,24 +1,143 @@
+> [...]
+> +    # Check directory and organize lua files into buckets
+> +    while IFS= read -r lua_file; do
+> +        if [[ "$lua_file" =~ lua/([^/]+)/init\.lua$ ]]; then
+> +            echo "$lua_file"
+> +            lua_init+=("${BASH_REMATCH[1]}")
+> +        elif [[ "$lua_file" =~ plugin/([^/]+)\.lua$ && ! "$lua_file" =~ ftplugin ]]; then
+> +            echo "$lua_file"
+> +            plugin+=("${BASH_REMATCH[1]}")
+
+Do you mean implementing another loop to check for the specific name discovered in this matching path? We already test requiring the name later. Are you worried about a false negative test case? Because in auto discover mode we just succeed on first success since that might happen later.

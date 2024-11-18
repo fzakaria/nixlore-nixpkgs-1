@@ -1,17 +1,19 @@
-From: "HPRIOR" <HPRIOR@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-dnspython-2.6.1
-Date: Mon, 18 Nov 2024 18:22:29 +0000
-Message-ID: <356803.c2483800540@nixpkgs.nixlore.dev>
-In-Reply-To: <356803@nixpkgs.nixlore.dev>
-References: <356803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xtreemfs: fix, format
+Date: Mon, 18 Nov 2024 18:22:40 +0000
+Message-ID: <356725.r2443384693@nixpkgs.nixlore.dev>
+In-Reply-To: <356725@nixpkgs.nixlore.dev>
+References: <356725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2483800540
-X-GitHub-Login: HPRIOR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356725#pullrequestreview-2443384693
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I noticed that it builds correctly if there is no internet connectivity whatsoever.
+Approved.
 
-Interesting. Me too
+I will give some time to decide to try or not try the version with moved `which` (wouldn't be surprised if it was used at runtime…) and will merge whatever you decide
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

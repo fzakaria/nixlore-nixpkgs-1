@@ -1,15 +1,16 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-wallpaperengine: fix hash mismatch
-Date: Mon, 18 Nov 2024 05:45:52 +0000
-Message-ID: <356804.merged.1731908752@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 05:46:20 +0000
+Message-ID: <356804.c2482006994@nixpkgs.nixlore.dev>
 In-Reply-To: <356804@nixpkgs.nixlore.dev>
 References: <356804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356804
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356804#issuecomment-2482006994
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22f7ff4ebad3bccde151160449571d08faa37bee.
+Successfully created backport PR for `release-24.11`:
+- #356876

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "thomasfire" <thomasfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Mon, 18 Nov 2024 08:23:52 +0000
-Message-ID: <352300.c2482250638@nixpkgs.nixlore.dev>
-In-Reply-To: <352300@nixpkgs.nixlore.dev>
-References: <352300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] network: Fix cycle dependency causing race of netdev and address configuration
+Date: Mon, 18 Nov 2024 09:32:56 +0000
+Message-ID: <352523.c2482412690@nixpkgs.nixlore.dev>
+In-Reply-To: <352523@nixpkgs.nixlore.dev>
+References: <352523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#issuecomment-2482250638
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352523#issuecomment-2482412690
+X-GitHub-Login: thomasfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has not, in fact, landed (yet).
+Hi @rnhmjoj , were you able to check it?

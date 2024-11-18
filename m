@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2024-10-03 -> 0.4.0-unstable-2024-11-11
-Date: Mon, 18 Nov 2024 18:40:58 +0000
-Message-ID: <356069.merged.1731955258@nixpkgs.nixlore.dev>
-In-Reply-To: <356069@nixpkgs.nixlore.dev>
-References: <356069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
+Date: Mon, 18 Nov 2024 18:54:41 +0000
+Message-ID: <356504.c2483861490@nixpkgs.nixlore.dev>
+In-Reply-To: <356504@nixpkgs.nixlore.dev>
+References: <356504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356069
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#issuecomment-2483861490
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b552e98ea099d6b7d1a809e32a478f1f6258dd1.
+Can I get these GitHub actions checks re-run? Looks like they all failed when I accidentally closed this, but they should be passing fine.

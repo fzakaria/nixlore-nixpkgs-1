@@ -1,17 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
-Date: Mon, 18 Nov 2024 22:06:25 +0000
-Message-ID: <356504.r2443830027@nixpkgs.nixlore.dev>
-In-Reply-To: <356504@nixpkgs.nixlore.dev>
-References: <356504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.48.0 -> 1.49.0
+Date: Mon, 18 Nov 2024 22:28:23 +0000
+Message-ID: <356090.c2484266149@nixpkgs.nixlore.dev>
+In-Reply-To: <356090@nixpkgs.nixlore.dev>
+References: <356090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#pullrequestreview-2443830027
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356090#issuecomment-2484266149
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2119

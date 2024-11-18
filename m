@@ -1,29 +1,32 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rstudio: clean up and refactor
-Date: Mon, 18 Nov 2024 19:35:17 +0000
-Message-ID: <357034.rc1847144395@nixpkgs.nixlore.dev>
-In-Reply-To: <357034.patch.e8cc15f2b53a@nixpkgs.nixlore.dev>
-References: <357034@nixpkgs.nixlore.dev> <357034.patch.e8cc15f2b53a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch-shebangs: drop use of `sed -i`
+Date: Mon, 18 Nov 2024 19:36:14 +0000
+Message-ID: <356585.rc1847145398@nixpkgs.nixlore.dev>
+In-Reply-To: <356585.rc1846004083@nixpkgs.nixlore.dev>
+References: <356585@nixpkgs.nixlore.dev> <356585.rc1846004083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357034#discussion_r1847144395
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356585#discussion_r1847145398
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-> @@ -73,24 +53,39 @@ let
+> diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+> @@ -126,7 +126,13 @@ patchShebangs() {
 > [...]
-> +  RSTUDIO_VERSION_MINOR = lib.versions.minor version;
-> +  RSTUDIO_VERSION_PATCH = lib.versions.patch version;
-> +  RSTUDIO_VERSION_SUFFIX = "+" + toString (lib.tail (lib.splitString "+" version));
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rstudio";
-> +    repo = "rstudio";
-> +    rev = "v" + version;
+> -                sed -i -e "1 s|.*|#\!$escapedInterpreterLine|" "$f"
+> +                # Don't use sed -i to avoid creating temp files directly under
+> +                # /nix/store, which results in sandbox failures on Darwin
+> +                # (see: https://github.com/NixOS/nixpkgs/issues/343576).
+> +                tmpPath=$(mktemp)
+> +                sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpPath"
+> +                chmod --reference="$f" "$tmpPath"
+> +                mv "$tmpPath" "$f"
 
-```suggestion
-    rev = "refs/tags/v${version}";
+also removed with sandbox disabled.
+```
+# run prev runCommand
+$ file /private/tmp/nix-build-foo.drv-0/tmp.kiIU5wkNU1
+/private/tmp/nix-build-foo.drv-0/tmp.kiIU5wkNU1: cannot open `/private/tmp/nix-build-foo.drv-0/tmp.kiIU5wkNU1' (No such file or directory)
 ```

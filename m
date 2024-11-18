@@ -1,21 +1,15 @@
-From: "sedbytes" <sedbytes@users.noreply.github.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaak: init at 2024.12.1
-Date: Sat, 16 Nov 2024 21:05:22 +0000
-Message-ID: <341253.rc1845239182@nixpkgs.nixlore.dev>
-In-Reply-To: <341253.rc1836867983@nixpkgs.nixlore.dev>
-References: <341253@nixpkgs.nixlore.dev> <341253.rc1836867983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.29.0 -> 0.31.0
+Date: Mon, 18 Nov 2024 17:34:00 +0000
+Message-ID: <341513.c2483694890@nixpkgs.nixlore.dev>
+In-Reply-To: <341513@nixpkgs.nixlore.dev>
+References: <341513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341253#discussion_r1845239182
-X-GitHub-Login: sedbytes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341513#issuecomment-2483694890
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yaak/package.nix b/pkgs/by-name/ya/yaak/package.nix
-> @@ -0,0 +1,56 @@
-> +{
-> +  appimageTools,
-> +  targetPlatform,
-
-That was super helpful, thanks! will push the change in a while.
+[0.32.1](https://github.com/ipfs/kubo/releases/tag/v0.32.1) is out. Tried it with [the migration PR](https://github.com/NixOS/nixpkgs/pull/344265), works fine.

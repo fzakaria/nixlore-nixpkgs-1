@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.5.0 -> 2.5.1
-Date: Mon, 18 Nov 2024 14:18:11 +0000
-Message-ID: <356672.c2483174472@nixpkgs.nixlore.dev>
-In-Reply-To: <356672@nixpkgs.nixlore.dev>
-References: <356672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-gba: unstable-2021-09-18 -> unstable-2024-10-21
+Date: Mon, 18 Nov 2024 14:18:18 +0000
+Message-ID: <356946.r2442759590@nixpkgs.nixlore.dev>
+In-Reply-To: <356946@nixpkgs.nixlore.dev>
+References: <356946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356672#issuecomment-2483174472
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356946#pullrequestreview-2442759590
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@inclyc should we backport the 24.11?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

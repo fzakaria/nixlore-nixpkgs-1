@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocis: init at 5.0.9
-Date: Mon, 18 Nov 2024 13:09:11 +0000
-Message-ID: <340706.rc1846556478@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 13:09:26 +0000
+Message-ID: <340706.rc1846556817@nixpkgs.nixlore.dev>
 In-Reply-To: <340706.patch.4e17c3e53fda@nixpkgs.nixlore.dev>
 References: <340706@nixpkgs.nixlore.dev> <340706.patch.4e17c3e53fda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706#discussion_r1846556478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706#discussion_r1846556817
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +  };
 > +
-> +  nativeBuildInputs = [
-> +    nodejs
-> +    pnpm.configHook
-> +  ];
-> +
-> +  buildPhase = ''
+> +  meta = {
+> +    homepage = "https://github.com/owncloud/ocis";
+> +    description = "ownCloud Infinite Scale Stack";
+> +    mainProgram = "ocis";
+> +    maintainers = with lib.maintainers; [ xinyangli ];
+> +    license = [ lib.licenses.agpl3Only ];
 
-Should include runHook preBuild / postBuild.
-
-Same below.
+```suggestion
+    license = lib.licenses.agpl3Only;
+```

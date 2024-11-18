@@ -1,104 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] qradiolink: switch to GR 3.10
-Date: Mon, 18 Nov 2024 14:40:26 +0000
-Message-ID: <356976.patch.d50107f081e8@nixpkgs.nixlore.dev>
-In-Reply-To: <356976@nixpkgs.nixlore.dev>
-References: <356976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenith: use `useFetchCargoVendor`
+Date: Mon, 18 Nov 2024 14:41:48 +0000
+Message-ID: <356977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356976/commits/d50107f081e8b864aab09117074ade7202d1295d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356977
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/radio/qradiolink/default.nix | 37 +++++++++++--------
- 1 file changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/radio/qradiolink/default.nix b/pkgs/applications/radio/qradiolink/default.nix
-index 035f97fd1915..6d60329d717c 100644
---- a/pkgs/applications/radio/qradiolink/default.nix
-+++ b/pkgs/applications/radio/qradiolink/default.nix
-@@ -3,7 +3,8 @@
- , libpulseaudio
- , libconfig
- # Needs a gnuradio built with qt gui support
--, gnuradio3_8
-+, gnuradio
-+, log4cpp
- , thrift
- # Not gnuradioPackages'
- , codec2
-@@ -22,15 +23,16 @@
- , uhd
- }:
- 
--gnuradio3_8.pkgs.mkDerivation rec {
-+gnuradio.pkgs.mkDerivation rec {
-   pname = "qradiolink";
--  version = "0.9.0-1";
-+  # https://github.com/qradiolink/qradiolink/tree/gr_3.10
-+  version = "0.9.0-1-unstable-2024-08-29";
- 
-   src = fetchFromGitHub {
-     owner = "qradiolink";
-     repo = "qradiolink";
--    rev = version;
--    sha256 = "sha256-Js6DzmUG8O9c9VvjE6hc7JGuFmgc1Wq41zVJb8Us/yI=";
-+    rev = "f1006a20e0a642d0ac20aab18b19fa97567f2621";
-+    sha256 = "sha256-9AYFO+mmwLAH8gEpZn6qcENabc/KBMcg/0wCTKsInNY=";
-   };
- 
-   preBuild = ''
-@@ -48,35 +50,40 @@ gnuradio3_8.pkgs.mkDerivation rec {
-   '';
- 
-   buildInputs = [
--    gnuradio3_8.unwrapped.boost
-+    gnuradio.unwrapped.boost
-     codec2
--    gnuradio3_8.unwrapped.logLib
-+    gnuradio.unwrapped.logLib
-+    # gnuradio uses it's own log library (spdlog), and qradiolink is still
-+    # using the old gnuradio log library log4cpp. Perhaps this won't be needed
-+    # once the gr_3.10 branch will mature enough to be merged into qradiolink's
-+    # master branch.
-+    log4cpp
-     gmp
-     libpulseaudio
-     libconfig
-     gsm
--    gnuradio3_8.pkgs.osmosdr
-+    gnuradio.pkgs.osmosdr
-     libopus
-     libjpeg
-     limesuite
-     soapysdr-with-plugins
-     speex
-     speexdsp
--    gnuradio3_8.qt.qtbase
--    gnuradio3_8.qt.qtmultimedia
-+    gnuradio.qt.qtbase
-+    gnuradio.qt.qtmultimedia
-     libftdi
-     libsndfile
-     cppzmq
--    gnuradio3_8.qwt
-+    gnuradio.qwt
-     uhd
--  ] ++ lib.optionals (gnuradio3_8.hasFeature "gr-ctrlport") [
-+  ] ++ lib.optionals (gnuradio.hasFeature "gr-ctrlport") [
-     thrift
--    gnuradio3_8.unwrapped.python.pkgs.thrift
-+    gnuradio.unwrapped.python.pkgs.thrift
-   ];
-   nativeBuildInputs = [
-     protobuf
--    gnuradio3_8.qt.qmake
--    gnuradio3_8.qt.wrapQtAppsHook
-+    gnuradio.qt.qmake
-+    gnuradio.qt.wrapQtAppsHook
-   ];
- 
-   meta = with lib; {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356977
+base-commit: 48a8c0b281f4d9e0691d817fd1646eb560f2fae6

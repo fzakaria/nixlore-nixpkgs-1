@@ -1,40 +1,29 @@
-From: "seth" <getchoo@tuta.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] calibre-web: don't overuse `with lib;`
-Date: Mon, 18 Nov 2024 06:18:34 +0000
-Message-ID: <356882.patch.4b3bacf9bd34@nixpkgs.nixlore.dev>
-In-Reply-To: <356882@nixpkgs.nixlore.dev>
-References: <356882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/obs-studio: nullable package
+Date: Mon, 18 Nov 2024 06:30:03 +0000
+Message-ID: <356845.rc1845952528@nixpkgs.nixlore.dev>
+In-Reply-To: <356845.patch.d14392eaf6c6@nixpkgs.nixlore.dev>
+References: <356845@nixpkgs.nixlore.dev> <356845.patch.d14392eaf6c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356882/commits/4b3bacf9bd34bd14947897369781c5c8afa2c83e
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356845#discussion_r1845952528
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calibre-web/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/programs/obs-studio.nix b/nixos/modules/programs/obs-studio.nix
+> @@ -39,11 +42,16 @@ in
+> [...]
+>      };
+>  
+> -    environment.systemPackages = [ cfg.finalPackage ];
+> +    programs.obs-studio.finalPackage = lib.mapNullable (
+> +      obs-studio: pkgs.wrapOBS.override { inherit obs-studio; } { plugins = cfg.plugins; }
+> +    ) cfg.package;
+> +
+> +    environment.systemPackages = if cfg.finalPackage != null then [ cfg.finalPackage ] else [ ];
 
-diff --git a/pkgs/by-name/ca/calibre-web/package.nix b/pkgs/by-name/ca/calibre-web/package.nix
-index 00d520a94e5b..6e7fe46c42fa 100644
---- a/pkgs/by-name/ca/calibre-web/package.nix
-+++ b/pkgs/by-name/ca/calibre-web/package.nix
-@@ -144,13 +144,13 @@ python3Packages.buildPythonApplication rec {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Web app for browsing, reading and downloading eBooks stored in a Calibre database";
-     homepage = "https://github.com/janeczku/calibre-web";
-     changelog = "https://github.com/janeczku/calibre-web/releases/tag/${src.tag}";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pborzenkov ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ pborzenkov ];
-     mainProgram = "calibre-web";
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
-   };
- }
+```suggestion
+    environment.systemPackages = lib.optionals (cfg.finalPackage != null) [ cfg.finalPackage ];
+```

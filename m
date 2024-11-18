@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Kernel updates for 2024-11-14
-Date: Mon, 18 Nov 2024 08:35:58 +0000
-Message-ID: <355921.c2482275511@nixpkgs.nixlore.dev>
-In-Reply-To: <355921@nixpkgs.nixlore.dev>
-References: <355921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Mon, 18 Nov 2024 08:44:14 +0000
+Message-ID: <356023.c2482294184@nixpkgs.nixlore.dev>
+In-Reply-To: <356023@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355921#issuecomment-2482275511
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#issuecomment-2482294184
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #356898
+I did a rewrite and a rebase, check out https://github.com/tweag/nixpkgs/actions/runs/11888336167?pr=99 now, you can download the computed outpaths!
+
+Still left to do is some docs and some final cleanup, but otherwise I'm fairly content with this.

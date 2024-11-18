@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 18 Nov 2024 19:18:02 +0000
-Message-ID: <355053.rc1847125068@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 19:28:30 +0000
+Message-ID: <355053.rc1847136750@nixpkgs.nixlore.dev>
 In-Reply-To: <355053.rc1847064860@nixpkgs.nixlore.dev>
 References: <355053@nixpkgs.nixlore.dev> <355053.rc1847064860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847125068
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847136750
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "...";
 > +  };
 
-Small update. I would work with 
-```nix
-berry_4 = testers.invalidateFetcherByDrvHash fetchYarnDeps {
-    yarnLock = "${./berry_4}/yarn.lock";
-    yarnVersion = 4;
-    sha256 = "sha256-Eq37qKn5P7rkufJBhME0OG/3BsWlCsFYVnWHP5uVhAQ=";
-  };
-```
-This way, the folder get committed to the nix store. I find this version rather more confusing and error prone than using the `src` argument. What do you think?
+> Ok, I gave it a try, but this is actually harder than I thought. The reason is, that the `yarnLock` file is a _singular_ file in the nixstore, completely independent of the project folder. `yarn-berry` needs both files (it actually wants the project folder, but these two files suffice), but we cannot deduce the project folder from a yarn lockfile which is just a store path. We _need_ a directory (or a separate `packageJson` argument)
+
+Oh I think I have a guess what's going here - you were testing changes to the `berry_{3,4}` attributes at `tests/default.nix`? There, a raw file / directory is currently used (e.g `src = ./berry_3`) - Nix puts that file in the store as is, but in the case of regular packages that have a single `src`, that shouldn't happen. Could you push what you did and I'll try to debug that?

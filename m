@@ -1,15 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "ndean-bdaii" <ndean-bdaii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 1.12.0 -> 2.2.0
-Date: Mon, 18 Nov 2024 13:58:01 +0000
-Message-ID: <356150.c2483125334@nixpkgs.nixlore.dev>
-In-Reply-To: <356150@nixpkgs.nixlore.dev>
-References: <356150@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] Custom tree-sitter grammars broken
+Date: Mon, 18 Nov 2024 14:14:56 +0000
+Message-ID: <356274.c2483166379@nixpkgs.nixlore.dev>
+In-Reply-To: <356274@nixpkgs.nixlore.dev>
+References: <356274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356150#issuecomment-2483125334
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356274#issuecomment-2483166379
+X-GitHub-Login: ndean-bdaii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some testing too on my side, didn't have any issues, so I think it's safe to merge :smile:
+Is there a way for `nix` to ignore an error on the build? Seems crazy that one commit in `nixpkgs` can block everything else from deploying. Since I don't want to locally maintain a fork of `nixpkgs`, it's not feasible for me to revert the commit.
+
+At any rate, checking for the `origGrammar` property and either adding a sentinel value or having a fallthrough effect is better defensive coding practice IMO. But that is up to you and your organization's practice. Since it is evident that no other action will take place, I will close the ticket.

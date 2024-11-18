@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
-Date: Mon, 18 Nov 2024 22:53:26 +0000
-Message-ID: <356862.c2484301857@nixpkgs.nixlore.dev>
-In-Reply-To: <356862@nixpkgs.nixlore.dev>
-References: <356862@nixpkgs.nixlore.dev>
+Subject: Re: `imhex`: EGL: Library not found
+Date: Mon, 18 Nov 2024 22:58:23 +0000
+Message-ID: <356975.c2484311382@nixpkgs.nixlore.dev>
+In-Reply-To: <356975@nixpkgs.nixlore.dev>
+References: <356975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2484301857
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356975#issuecomment-2484311382
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can run nixpkgs-review to check what package can't be built and remove them.
+yeah I'm hitting this aswell,
+an easy workaround is to find a 'libglvnd' in the nix-store and set LD_LIBRARY_PATH
+i.e. `LD_LIBRARY_PATH=/nix/store/wmm60qwckax108ffr8x1fm2xkzmm0vmh-libglvnd-1.7.0/lib/ && imhex`

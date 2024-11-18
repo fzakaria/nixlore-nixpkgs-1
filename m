@@ -1,15 +1,15 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "x-zvf" <x-zvf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 24.11: jetbrains.plugins.addPlugins no longer finds github-copilot
-Date: Mon, 18 Nov 2024 10:44:57 +0000
-Message-ID: <356840.c2482657751@nixpkgs.nixlore.dev>
-In-Reply-To: <356840@nixpkgs.nixlore.dev>
-References: <356840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pferd: 3.6.0 -> 3.7.0
+Date: Mon, 18 Nov 2024 10:47:43 +0000
+Message-ID: <356724.c2482665051@nixpkgs.nixlore.dev>
+In-Reply-To: <356724@nixpkgs.nixlore.dev>
+References: <356724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356840#issuecomment-2482657751
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356724#issuecomment-2482665051
+X-GitHub-Login: x-zvf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See comment in #355566
+tagging @pSub, as they previously merged #304197

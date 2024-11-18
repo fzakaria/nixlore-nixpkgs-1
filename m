@@ -1,80 +1,106 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] gnuradioPackages.osmosdr: simplify expression for a single GR version
-Date: Mon, 18 Nov 2024 14:40:19 +0000
-Message-ID: <356976.patch.c405f45fc0a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] gnuradioPackages.ais: remove
+Date: Mon, 18 Nov 2024 14:40:20 +0000
+Message-ID: <356976.patch.90639458999c@nixpkgs.nixlore.dev>
 In-Reply-To: <356976@nixpkgs.nixlore.dev>
 References: <356976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356976/commits/c405f45fc0a1136e3044d9791ede7db1246fb517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356976/commits/90639458999c66bc2d8d85eea67dfcf818baa62f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unused swig3 dependency - was really needed only for GR 3.8 that
-is now removed.
+Cannot be used anymore by any modern GR version.
 ---
- .../gnuradio-modules/osmosdr/default.nix      | 30 +++++--------------
- 1 file changed, 7 insertions(+), 23 deletions(-)
+ .../gnuradio-modules/ais/default.nix          | 66 -------------------
+ pkgs/top-level/gnuradio-packages.nix          |  2 -
+ 2 files changed, 68 deletions(-)
+ delete mode 100644 pkgs/development/gnuradio-modules/ais/default.nix
 
-diff --git a/pkgs/development/gnuradio-modules/osmosdr/default.nix b/pkgs/development/gnuradio-modules/osmosdr/default.nix
-index 82acd2554d38..5fe07a0d5d2f 100644
---- a/pkgs/development/gnuradio-modules/osmosdr/default.nix
-+++ b/pkgs/development/gnuradio-modules/osmosdr/default.nix
-@@ -13,7 +13,6 @@
- , thrift
- , fftwFloat
- , python
--, swig3
- , uhd
- , icu
- , airspy
-@@ -24,26 +23,16 @@
- , gnuradioAtLeast
- }:
+diff --git a/pkgs/development/gnuradio-modules/ais/default.nix b/pkgs/development/gnuradio-modules/ais/default.nix
+deleted file mode 100644
+index a86fce043d97..000000000000
+--- a/pkgs/development/gnuradio-modules/ais/default.nix
++++ /dev/null
+@@ -1,66 +0,0 @@
+-{ lib
+-, stdenv
+-, mkDerivation
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, python
+-, boost
+-, cppunit
+-, logLib
+-, osmosdr
+-, gmp
+-, mpir
+-, fftwFloat
+-, icu
+-, gnuradio
+-, thrift
+-, gnuradioAtLeast
+-}:
+-
+-mkDerivation rec {
+-  pname = "gr-ais";
+-  version = "2020-08-13";
+-  src = fetchFromGitHub {
+-    owner = "bistromath";
+-    repo = "gr-ais";
+-    rev = "2162103226f3dae43c8c2ab23b79483b84346665";
+-    sha256 = "1vackka34722d8pcspfwj0j6gc9ic7dqq64sgkrpjm94sh3bmb0b";
+-  };
+-  disabled = gnuradioAtLeast "3.9";
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    python
+-  ];
+-
+-  cmakeFlags = [
+-    "-DCMAKE_EXE_LINKER_FLAGS=-pthread"
+-  ];
+-
+-  buildInputs = [
+-    cppunit
+-    osmosdr
+-    boost
+-    logLib
+-    gmp
+-    mpir
+-    fftwFloat
+-    icu
+-    thrift
+-    gnuradio.python.pkgs.thrift
+-  ];
+-
+-  meta = with lib; {
+-    description = "Gnuradio block for ais";
+-    mainProgram = "ais_rx";
+-    homepage = "https://github.com/bistromath/gr-ais";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
+-    # rpcserver_aggregator.h:111:54: error: no template named 'unary_function'
+-    # in namespace 'std'; did you mean '__unary_function'?
+-    broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = with maintainers; [ mog ];
+-  };
+-}
+diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
+index d2bcb572ac0b..2d772e79a301 100644
+--- a/pkgs/top-level/gnuradio-packages.nix
++++ b/pkgs/top-level/gnuradio-packages.nix
+@@ -37,8 +37,6 @@ in {
  
--let
--  version = {
--    "3.7" = "0.1.5";
--    "3.8" = "0.2.3";
--    "3.9" = "0.2.6";
--    "3.10" = "0.2.6";
--  }.${gnuradio.versionAttr.major};
-+mkDerivation rec {
-+  pname = "gr-osmosdr";
-+  version = "0.2.6";
-+
-   src = fetchgit {
-     url = "https://gitea.osmocom.org/sdr/gr-osmosdr";
-     rev = "v${version}";
--    sha256 = {
--      "3.7" = "0bf9bnc1c3c4yqqqgmg3nhygj6rcfmyk6pybi27f7461d2cw1drv";
--      "3.8" = "sha256-ZfI8MshhZOdJ1U5FlnZKXsg2Rsvb6oKg943ZVYd/IWo=";
--      "3.9" = "sha256-jCUzBY1pYiEtcRQ97t9F6uEMVYw2NU0eoB5Xc2H6pGQ=";
--      "3.10" = "sha256-jCUzBY1pYiEtcRQ97t9F6uEMVYw2NU0eoB5Xc2H6pGQ=";
--    }.${gnuradio.versionAttr.major};
-+    hash = "sha256-jCUzBY1pYiEtcRQ97t9F6uEMVYw2NU0eoB5Xc2H6pGQ=";
-   };
--in mkDerivation {
--  pname = "gr-osmosdr";
--  inherit version src;
-+
-   disabled = gnuradioAtLeast "3.11";
+   osmosdr = callPackage ../development/gnuradio-modules/osmosdr/default.nix { };
  
-   outputs = [ "out" "dev" ];
-@@ -81,13 +70,8 @@ in mkDerivation {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
--    swig3
-   ] ++ lib.optionals (gnuradio.hasFeature "python-support") [
--      (if (gnuradio.versionAttr.major == "3.7") then
--        python.pkgs.cheetah
--      else
--        python.pkgs.mako
--      )
-+      python.pkgs.mako
-       python
-     ]
-   ;
+-  ais = callPackage ../development/gnuradio-modules/ais/default.nix { };
+-
+   fosphor = callPackage ../development/gnuradio-modules/fosphor/default.nix { };
+ 
+   grnet = callPackage ../development/gnuradio-modules/grnet/default.nix { };

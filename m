@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keepmenu: 1.4.0 -> 1.4.2
-Date: Mon, 18 Nov 2024 09:14:15 +0000
-Message-ID: <328672.c2482367751@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 09:14:22 +0000
+Message-ID: <328672.merged.1731921262@nixpkgs.nixlore.dev>
 In-Reply-To: <328672@nixpkgs.nixlore.dev>
 References: <328672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328672#issuecomment-2482367751
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328672
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 328672`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- keepmenu
-- keepmenu.dist
+Merged into master as 1cca2aea31333a09aa730e1ab6df4c66fb0db665.

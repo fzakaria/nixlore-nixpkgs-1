@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.scrapy: 2.11.2 -> 2.12.0
-Date: Mon, 18 Nov 2024 16:47:57 +0000
-Message-ID: <357022.patch.abf6cabd404d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.scrapy-splash: mark as broken
+Date: Mon, 18 Nov 2024 16:47:58 +0000
+Message-ID: <357022.patch.3f7081540c5e@nixpkgs.nixlore.dev>
 In-Reply-To: <357022@nixpkgs.nixlore.dev>
 References: <357022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357022/commits/abf6cabd404d114ed6d65b13f5e6dc773bd3f054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357022/commits/3f7081540c5e0eaf32bbc41315c7447b4785487f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scrapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/scrapy-splash/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index 010481da31e8..f587a31f6e7e 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -36,7 +36,7 @@
- 
- buildPythonPackage rec {
-   pname = "scrapy";
--  version = "2.11.2";
-+  version = "2.12.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-     owner = "scrapy";
-     repo = "scrapy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-EaO1kQ3VSTwEW+r0kSKycOxHNTPwwCVjch1ZBrTU0qQ=";
-+    hash = "sha256-o3+57+bZRohgrld2EuoQDU2LioJu0jmaC/RPREvI1t8=";
+diff --git a/pkgs/development/python-modules/scrapy-splash/default.nix b/pkgs/development/python-modules/scrapy-splash/default.nix
+index f3de180ef948..19fea2639b73 100644
+--- a/pkgs/development/python-modules/scrapy-splash/default.nix
++++ b/pkgs/development/python-modules/scrapy-splash/default.nix
+@@ -30,5 +30,9 @@ buildPythonPackage rec {
+     homepage = "https://github.com/scrapy-plugins/scrapy-splash";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ evanjs ];
++    # 2024-11-18: broken on latest scrapy due to calls to a method removed in scrapy 2.12
++    # https://github.com/scrapy-plugins/scrapy-splash/issues/314
++    # https://github.com/scrapy-plugins/scrapy-splash/pull/311
++    broken = true;
    };
- 
-   pythonRelaxDeps = [
+ }

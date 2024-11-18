@@ -1,24 +1,34 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] dotnet: november 2024 upgrades and infrastructure changes
-Date: Mon, 18 Nov 2024 02:00:00 +0000
-Message-ID: <355753.rc1845742288@nixpkgs.nixlore.dev>
-In-Reply-To: <355753.rc1842841758@nixpkgs.nixlore.dev>
-References: <355753@nixpkgs.nixlore.dev> <355753.rc1842841758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] root: 6.32.06 -> 6.32.08, fix on darwin, move to pkgs/by-name
+Date: Mon, 18 Nov 2024 03:01:55 +0000
+Message-ID: <355981.c2481844390@nixpkgs.nixlore.dev>
+In-Reply-To: <355981@nixpkgs.nixlore.dev>
+References: <355981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753#discussion_r1845742288
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355981#issuecomment-2481844390
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
-> @@ -8,22 +8,24 @@
->  { package ? null
->  , maintainer ? null
->  , predicate ? null
-> +, get-script ? pkg: pkg.updateScript or null
+Result of `nixpkgs-review pr 355981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Yeah, I would just disable aliases unconditionally.
+  16 packages built:
 
-this is done now
+- apfelgrid
+- applgrid
+- hepmc3
+- herwig
+- ns-3
+- python311Packages.hepmc3
+- python311Packages.rivet
+- python312Packages.hepmc3
+- rivet (python312Packages.rivet)
+- root
+- root.debug
+- root5
+- sherpa
+- thepeg
+- xfitter
+- yoda-with-root

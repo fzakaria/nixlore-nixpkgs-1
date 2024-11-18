@@ -1,17 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freebsd: set `BOOTSTRAPPING` when building for Linux
-Date: Mon, 18 Nov 2024 02:35:40 +0000
-Message-ID: <337351.r2441370920@nixpkgs.nixlore.dev>
-In-Reply-To: <337351@nixpkgs.nixlore.dev>
-References: <337351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
+Date: Mon, 18 Nov 2024 22:01:10 +0000
+Message-ID: <337212.rc1847333985@nixpkgs.nixlore.dev>
+In-Reply-To: <337212@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337351#pullrequestreview-2441370920
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1847333985
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -173,6 +173,8 @@
+>  
+>  - [foot](https://codeberg.org/dnkl/foot), a fast, lightweight and minimalistic Wayland terminal emulator. Available as [programs.foot](#opt-programs.foot.enable).
+>  
+> +- [Amazon CloudWatch Agent](https://github.com/aws/amazon-cloudwatch-agent), the official telemetry collector for AWS CloudWatch and AWS X-Ray. Available as [services.amazon-cloudwatch-agent](#opt-services.amazon-cloudwatch-agent.enable).
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+this will have to be 25.05 now

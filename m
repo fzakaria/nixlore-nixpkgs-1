@@ -1,21 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] wlr-layout-ui: 1.6.11 -> 1.6.14
-Date: Sun, 17 Nov 2024 16:31:54 +0000
-Message-ID: <323157.r2441083982@nixpkgs.nixlore.dev>
-In-Reply-To: <323157@nixpkgs.nixlore.dev>
-References: <323157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-pass-search-provider: init at 1.4.0
+Date: Mon, 18 Nov 2024 17:00:19 +0000
+Message-ID: <323291.rc1846949526@nixpkgs.nixlore.dev>
+In-Reply-To: <323291.patch.5403a688978a@nixpkgs.nixlore.dev>
+References: <323291@nixpkgs.nixlore.dev> <323291.patch.5403a688978a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323157#pullrequestreview-2441083982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323291#discussion_r1846949526
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gn/gnome-pass-search-provider/package.nix b/pkgs/by-name/gn/gnome-pass-search-provider/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +    gtk3
+> +    gobject-introspection
+> +  ];
+> +
+> +  env = {
+> +    LIBDIR = builtins.placeholder "out" + "/lib";
+> +    DATADIR = builtins.placeholder "out" + "/share";
 
-> The failing of "Check cherry-picks / check (pull_request_target)" is caused by different baseline versions of the package between 24.05 and 24.11. This should not be an issue.
-
-I suppose you could also cherry-pick the intermediate update. But the way here is also okay.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+    LIBDIR = placeholder "out" + "/lib";
+    DATADIR = placeholder "out" + "/share";
+```

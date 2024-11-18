@@ -1,19 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some haskellPackages on x86_64-darwin have a broken package db due to store corruption on a Hydra builder
-Date: Mon, 18 Nov 2024 10:20:13 +0000
-Message-ID: <356741.c2482582931@nixpkgs.nixlore.dev>
-In-Reply-To: <356741@nixpkgs.nixlore.dev>
-References: <356741@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Mon, 18 Nov 2024 10:21:25 +0000
+Message-ID: <356803.c2482590079@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356741#issuecomment-2482582931
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2482590079
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that forcing a rebuild of `magic` and `filepath-bytestring` are enough to make `git-annex` succeed again. It is unfortunately hard to tell how many packages are actually affected.
+This must be something system-specific then. I updated my mac and I still cannot reproduce this issue.
+@gshpychka what does nix-info say about your system? 
 
-https://github.com/NixOS/nixpkgs/pull/356918
+@HPRIOR 
+> Is there a way to disable the test doing impure stuff?
 
-The issue will probably only properly be fixed by a future staging rotation.
+I would recommend against it. A change to `dnspython` will cause a rebuild of basically all your packages. This is the first time I read about an issue with `dnspython` with mac and a specific test failure..
+
+>One change on my end that I can think of is an update to macOS 15.1 (24B83). However, previous versions of nixpkgs still work on my current system
+
+Probably because you pull the prebuild `dns` package from the cache. The failing one is not in the cache, hence the local build which fails.

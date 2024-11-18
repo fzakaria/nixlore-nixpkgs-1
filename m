@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 18 Nov 2024 14:48:29 +0000
-Message-ID: <355053.r2442839474@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.ini: expose INI atom from all ini formats
+Date: Mon, 18 Nov 2024 15:10:58 +0000
+Message-ID: <354800.r2442905199@nixpkgs.nixlore.dev>
+In-Reply-To: <354800@nixpkgs.nixlore.dev>
+References: <354800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#pullrequestreview-2442839474
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354800#pullrequestreview-2442905199
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small request, looks pretty good overall.
+Approved.
+
+Reviewed together in a meeting with @hsjobeki, looking good!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

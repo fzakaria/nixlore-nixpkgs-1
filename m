@@ -1,22 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "grahamnorris" <grahamnorris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Mon, 18 Nov 2024 19:52:19 +0000
-Message-ID: <355785.rc1847165092@nixpkgs.nixlore.dev>
-In-Reply-To: <355785.rc1846993113@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev> <355785.rc1846993113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashgbx: 4.2 -> 4.3
+Date: Mon, 18 Nov 2024 20:10:38 +0000
+Message-ID: <355787.c2484026814@nixpkgs.nixlore.dev>
+In-Reply-To: <355787@nixpkgs.nixlore.dev>
+References: <355787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1847165092
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355787#issuecomment-2484026814
+X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -87,6 +87,8 @@
->  
->  - [Goatcounter](https://www.goatcounter.com/), an easy web analytics platform with no tracking of personal data. Available as [services.goatcounter](options.html#opt-services.goatcocunter.enable).
->  
-> +- [Porn-Vault](https://gitlab.com/porn-vault/porn-vault), a porn organizing web app. Available as [services.porn-vault](#opt-services.porn-vault.enable).
-
-Done, removed
+Tested on nix-aarch64-darwin. LGTM.

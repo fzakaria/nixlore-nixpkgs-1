@@ -1,27 +1,43 @@
-From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
+From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/obs-studio: nullable package
-Date: Mon, 18 Nov 2024 16:34:05 +0000
-Message-ID: <356845.rc1846910319@nixpkgs.nixlore.dev>
-In-Reply-To: <356845.rc1845952528@nixpkgs.nixlore.dev>
-References: <356845@nixpkgs.nixlore.dev> <356845.rc1845952528@nixpkgs.nixlore.dev>
+Subject: Update request: rquickshare build from source
+Date: Mon, 18 Nov 2024 16:34:32 +0000
+Message-ID: <357017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356845#discussion_r1846910319
-X-GitHub-Login: MithicSpirit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357017
+X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/obs-studio.nix b/nixos/modules/programs/obs-studio.nix
-> @@ -39,11 +42,16 @@ in
-> [...]
->      };
->  
-> -    environment.systemPackages = [ cfg.finalPackage ];
-> +    programs.obs-studio.finalPackage = lib.mapNullable (
-> +      obs-studio: pkgs.wrapOBS.override { inherit obs-studio; } { plugins = cfg.plugins; }
-> +    ) cfg.package;
-> +
-> +    environment.systemPackages = if cfg.finalPackage != null then [ cfg.finalPackage ] else [ ];
+Now that Tauri has been updated to v2 https://github.com/NixOS/nixpkgs/pull/346277, can rquickshare be built from source instead of wrapping the AppImage?
+The bulk of the work has already been done here https://github.com/Martichou/rquickshare/pull/241
 
-thanks!
+## Package Information
+
+- Package name: `rquickshare`
+- Latest released version: 0.11.2
+- Current version on the unstable channel: 0.11.2
+- Current version on the stable/release channel: 0.8.2
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@luftmensch-luftmensch
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357017

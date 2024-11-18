@@ -1,49 +1,74 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.manifold3d: 2.5.1 -> 3.0.0
-Date: Mon, 18 Nov 2024 09:07:42 +0000
-Message-ID: <356904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.manifold3d: 2.5.1 -> 3.0.0
+Date: Mon, 18 Nov 2024 09:07:43 +0000
+Message-ID: <356904.patch.b5849962dfb4@nixpkgs.nixlore.dev>
+In-Reply-To: <356904@nixpkgs.nixlore.dev>
+References: <356904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356904/commits/b5849962dfb4eae3a5bc192ed8e9e066d00e8bd4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/elalish/manifold/releases/tag/v3.0.0
-
-major breaking change, no backport
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/manifold3d/default.nix     | 21 ++-----------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356904
-base-commit: 04386ac325a813047fc314d4b4d838a5b1e3c7fe
+diff --git a/pkgs/development/python-modules/manifold3d/default.nix b/pkgs/development/python-modules/manifold3d/default.nix
+index 62852fe60a0c..cb0468c6bff4 100644
+--- a/pkgs/development/python-modules/manifold3d/default.nix
++++ b/pkgs/development/python-modules/manifold3d/default.nix
+@@ -11,34 +11,20 @@
+   numpy,
+   clipper2,
+   tbb,
+-  glm,
+   pytestCheckHook,
+   trimesh,
+ }:
+ 
+-let
+-  # archived library, but manifold3d has removed this on master
+-  thrust-src = fetchFromGitHub {
+-    owner = "NVIDIA";
+-    repo = "thrust";
+-    rev = "refs/tags/2.1.0";
+-    hash = "sha256-U9WgRZva7R/bNOF5VZTvIwIQDQDD3/bRO08j2TPLl9Q=";
+-    fetchSubmodules = true;
+-  };
+-
+-in
+-
+ buildPythonPackage rec {
+   pname = "manifold3d";
+-  version = "2.5.1";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "elalish";
+     repo = "manifold";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-0zjS4ygt85isP1jyiTCeD/umhQ8ffIN+u2CeLeybX9U=";
+-    fetchSubmodules = true;
++    hash = "sha256-02bZAPA4mnWzS9NYVcSW0JE7BidrwzNKBO2nl7BxiiE=";
+   };
+ 
+   dontUseCmakeConfigure = true;
+@@ -56,13 +42,10 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
+-    glm
+     tbb
+     clipper2
+   ];
+ 
+-  env.SKBUILD_CMAKE_DEFINE = "FETCHCONTENT_SOURCE_DIR_THRUST=${thrust-src}";
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     trimesh

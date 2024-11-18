@@ -1,24 +1,25 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.40.128 -> 4.41.97
-Date: Mon, 18 Nov 2024 11:47:12 +0000
-Message-ID: <351762.c2482812568@nixpkgs.nixlore.dev>
-In-Reply-To: <351762@nixpkgs.nixlore.dev>
-References: <351762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-smash: init at 0.1.1
+Date: Mon, 18 Nov 2024 18:39:34 +0000
+Message-ID: <351949.rc1847080741@nixpkgs.nixlore.dev>
+In-Reply-To: <351949.rc1819538059@nixpkgs.nixlore.dev>
+References: <351949@nixpkgs.nixlore.dev> <351949.rc1819538059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351762#issuecomment-2482812568
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351949#discussion_r1847080741
+X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release segfaults at start on my machine.
+> diff --git a/pkgs/by-name/gi/git-smash/package.nix b/pkgs/by-name/gi/git-smash/package.nix
+> @@ -0,0 +1,51 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  installShellFiles,
+> +  makeWrapper,
+> +  fuzzyMatcherPackage ? fzf,
 
-Previous release (4.40.128) works just fine:
-```
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:NixOS/nixpkgs/23013c12a779831597abfc9aa5e59ed8cbc86e29#slack
-```
-Update release just segfaults at start:
-```
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:NixOS/nixpkgs/011ff65c38d9419be13d77406f752fdd33b3c29e#slack
-```
+Absolutely, added a comment.

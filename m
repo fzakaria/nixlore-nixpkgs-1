@@ -1,15 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: upgrade pcre to pcre2
-Date: Mon, 18 Nov 2024 15:02:44 +0000
-Message-ID: <355989.c2483309214@nixpkgs.nixlore.dev>
-In-Reply-To: <355989@nixpkgs.nixlore.dev>
-References: <355989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rJava: set JAVA_HOME, fixes darwin
+Date: Mon, 18 Nov 2024 15:23:21 +0000
+Message-ID: <355931.r2437115855@nixpkgs.nixlore.dev>
+In-Reply-To: <355931@nixpkgs.nixlore.dev>
+References: <355931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355989#issuecomment-2483309214
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355931#pullrequestreview-2437115855
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look today.
+Sorry, forgot to click submit review... Anyway it's merged now and after all, it's working.

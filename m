@@ -1,17 +1,39 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qsv: 0.131.1 -> 0.138.0, build simplification
-Date: Mon, 18 Nov 2024 15:55:49 +0000
-Message-ID: <356504.c2483451215@nixpkgs.nixlore.dev>
-In-Reply-To: <356504@nixpkgs.nixlore.dev>
-References: <356504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: migrate to the new rust fetcher
+Date: Mon, 18 Nov 2024 16:07:50 +0000
+Message-ID: <356385.c2483481843@nixpkgs.nixlore.dev>
+In-Reply-To: <356385@nixpkgs.nixlore.dev>
+References: <356385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356504#issuecomment-2483451215
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2483481843
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems to use [arboard](https://github.com/1Password/arboard) for it's clipboard, which is made for X11 and thus won't work on darwin. I'll add it as a disabled test on darwin
+## `nixpkgs-review` result
 
-Interestingly the clipboard feature seems to work, but the test doesn't. Odd!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356385`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- cloud-hypervisor
+- cloud-hypervisor.debug
+- conduwuit
+- mullvad
+
+  :white_check_mark: 7 packages built:
+
+- alfis
+- alfis-nogui
+- chiptrack
+- cosmic-session
+- workstyle
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug

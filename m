@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swig: fix cross-compilation
-Date: Mon, 18 Nov 2024 17:39:39 +0000
-Message-ID: <353232.r2443295176@nixpkgs.nixlore.dev>
-In-Reply-To: <353232@nixpkgs.nixlore.dev>
-References: <353232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tower-pixel-dungeon: init at 0.3.2
+Date: Mon, 18 Nov 2024 18:39:14 +0000
+Message-ID: <353424.r2443418823@nixpkgs.nixlore.dev>
+In-Reply-To: <353424@nixpkgs.nixlore.dev>
+References: <353424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353232#pullrequestreview-2443295176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353424#pullrequestreview-2443418823
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

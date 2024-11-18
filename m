@@ -1,55 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] folly: use `finalAttrs`
-Date: Mon, 18 Nov 2024 08:24:30 +0000
-Message-ID: <356895.patch.55793f0501ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] folly: remove `with lib;`
+Date: Mon, 18 Nov 2024 08:24:31 +0000
+Message-ID: <356895.patch.5705b45c48ac@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/55793f0501ae04cc72ac31befe60140cf8146547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/5705b45c48ac661106df502d0cb8d41596d65386
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77300534286faf02ec5a6513399e8db928e8028a)
+(cherry picked from commit fbb9ab5079a9269684c3d07edb355f992b462d77)
 ---
- pkgs/by-name/fo/folly/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fo/folly/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 8ceedfd73ba4..fe8ed68dc2c0 100644
+index fe8ed68dc2c0..0508275b6d3f 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -27,14 +27,14 @@
-   watchman,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "folly";
-   version = "2024.03.11.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-INvWTw27fmVbKQIT9ebdRGMCOIzpc/NepRN2EnKLJx0=";
+@@ -112,10 +112,10 @@ stdenv.mkDerivation (finalAttrs: {
+     };
    };
  
-@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
-   # patch prefix issues again
-   # see https://github.com/NixOS/nixpkgs/issues/144170
-   postFixup = ''
--    substituteInPlace $dev/lib/cmake/${pname}/${pname}-targets-release.cmake  \
-+    substituteInPlace $dev/lib/cmake/${finalAttrs.pname}/${finalAttrs.pname}-targets-release.cmake  \
-       --replace '$'{_IMPORT_PREFIX}/lib/ $out/lib/
-   '';
- 
-@@ -128,4 +128,4 @@ stdenv.mkDerivation rec {
+-  meta = with lib; {
++  meta = {
+     description = "Open-source C++ library developed and used at Facebook";
+     homepage = "https://github.com/facebook/folly";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     # 32bit is not supported: https://github.com/facebook/folly/issues/103
+     platforms = [
+       "x86_64-linux"
+@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "aarch64-darwin"
+       "aarch64-linux"
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       abbradar
        pierreis
      ];
-   };
--}
-+})

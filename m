@@ -1,37 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] stdenv: elaborate on nature of mass rebuilds
-Date: Mon, 18 Nov 2024 08:23:53 +0000
-Message-ID: <356895.patch.7ad36a552348@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_026/100]_[Backport_staging-24.11]_Revert_"stdenv:_set_NI?= =?utf-8?q?X=5FDONT=5FSET=5FRPATH=5FFOR=5FT=E2=80=A6?=
+Date: Mon, 18 Nov 2024 08:23:54 +0000
+Message-ID: <356895.patch.06c93b6f38c8@nixpkgs.nixlore.dev>
 In-Reply-To: <356895@nixpkgs.nixlore.dev>
 References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/7ad36a5523482864431135715ba35cce2c6d46ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/06c93b6f38c8d31bf6199ab4c50db7ca57d79162
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 719c731df3f1b48570fc1e89d83e27d78ee26b23)
----
- pkgs/stdenv/generic/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 2cda43d5632f..9952a6ae0623 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -115,8 +115,11 @@ let
-       '' + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
-         export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
-       ''
--      # TODO this should be uncommented, but it causes stupid mass rebuilds. I
--      # think the best solution would just be to fixup linux RPATHs so we don't
-+      # TODO this should be uncommented, but it causes stupid mass rebuilds due to
-+      # `pkgsCross.*.buildPackages` not being the same, resulting in cross-compiling
-+      # for a target rebuilding all of `nativeBuildInputs` for that target.
-+      #
-+      # I think the best solution would just be to fixup linux RPATHs so we don't
-       # need to set `-rpath` anywhere.
-       # + lib.optionalString targetPlatform.isDarwin ''
-       #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
+[nixlore: commit 06c93b6f38c8d31bf6199ab4c50db7ca57d79162 is a merge and has no patch of its own.]

@@ -1,15 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
-Date: Mon, 18 Nov 2024 17:12:59 +0000
-Message-ID: <356862.c2483635381@nixpkgs.nixlore.dev>
-In-Reply-To: <356862@nixpkgs.nixlore.dev>
-References: <356862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] falkor: init at 0.0.92
+Date: Mon, 18 Nov 2024 17:14:31 +0000
+Message-ID: <357021.rc1846970345@nixpkgs.nixlore.dev>
+In-Reply-To: <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
+References: <357021@nixpkgs.nixlore.dev> <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2483635381
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357021#discussion_r1846970345
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the current script can't handle cases where upstream doesn't have the lockfile. This means that we can't just blindly assume that having `outputHashes` present means that it can be migrated.
+> diff --git a/pkgs/by-name/fa/falkor/package.nix b/pkgs/by-name/fa/falkor/package.nix
+> @@ -0,0 +1,55 @@
+> +{
+> +  lib,
+> +  stdenv,
+
+`stdenvNoCC` can be used instead, as there's no build step taking place.

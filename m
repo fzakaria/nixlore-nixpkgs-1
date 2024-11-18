@@ -1,50 +1,17 @@
-From: "Zhong Jianxin" <azuwis@gmail.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.xiaomi_miot: add meta.longDescription, remove `with lib`
-Date: Mon, 18 Nov 2024 12:39:09 +0000
-Message-ID: <356947.patch.c4c6f5030209@nixpkgs.nixlore.dev>
-In-Reply-To: <356947@nixpkgs.nixlore.dev>
-References: <356947@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Mon, 18 Nov 2024 12:39:16 +0000
+Message-ID: <356803.c2482929212@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356947/commits/c4c6f50302096e7957a17b35b05ec9c4c4db6298
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2482929212
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/xiaomi_miot/package.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Possibly related https://github.com/rthalley/dnspython/issues/1035 and https://github.com/rthalley/dnspython/commit/1b22985f2d67b6dd43259e3c6b853498f1cff712
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-index 6934aa251e9f..005284c76b6a 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
-@@ -30,11 +30,24 @@ buildHomeAssistantComponent rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/al-one/hass-xiaomi-miot/releases/tag/v${version}";
-     description = "Automatic integrate all Xiaomi devices to HomeAssistant via miot-spec, support Wi-Fi, BLE, ZigBee devices";
-+    longDescription = ''
-+      Xiaomi Miot For HomeAssistant depends on `ffmpeg` and `homekit`, example how to setup in NixOS `configuration.nix`:
-+
-+      ```
-+      { config, lib, pkgs, ... }:
-+      {
-+        services.home-assistant = {
-+          customComponents = [ pkgs.home-assistant-custom-components.xiaomi_miot ];
-+          extraComponents = [ "ffmpeg" "homekit" ];
-+        };
-+      }
-+      ```
-+    '';
-     homepage = "https://github.com/al-one/hass-xiaomi-miot";
--    maintainers = with maintainers; [ azuwis ];
--    license = licenses.asl20;
-+    maintainers = with lib.maintainers; [ azuwis ];
-+    license = lib.licenses.asl20;
-   };
- }
+Could you try to reproduce this issue on current `nixos-unstable` and with a `--rebuild` flag? ( So `nix build github:nixos/nixpkgs/nixos-unstable/#python311Packages.dnspython --rebuild -L`) I suspect some darwin machines (and hydra builders) do not have a problem and created a working, downloadable `dnspython` and the issue is only now apparent, because this specific `dnspython` hasn't been build for the cache

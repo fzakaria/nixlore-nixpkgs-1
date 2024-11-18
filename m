@@ -1,27 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
-Date: Mon, 18 Nov 2024 17:40:43 +0000
-Message-ID: <356578.rc1847005052@nixpkgs.nixlore.dev>
-In-Reply-To: <356578.patch.559cab0e33d4@nixpkgs.nixlore.dev>
-References: <356578@nixpkgs.nixlore.dev> <356578.patch.559cab0e33d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/arp-scan: init, nixos/tcpdump: init
+Date: Mon, 18 Nov 2024 17:42:21 +0000
+Message-ID: <356994.r2443300354@nixpkgs.nixlore.dev>
+In-Reply-To: <356994@nixpkgs.nixlore.dev>
+References: <356994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847005052
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994#pullrequestreview-2443300354
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/the-dark-mod/package.nix b/pkgs/by-name/th/the-dark-mod/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +      export LD_LIBRARY_PATH=${libPath}:$LD_LIBRARY_PATH
-> +
-> +      # I don't know why openal-soft doesn't detect this by itself, but without
-> +      # this there is no audio :p
-> +      export ALSOFT_CONF=$gameDir/alsoft.ini
-> +
-> +      ${lib.getExe the-dark-mod-unwrapped} \
-> +        +set fs_basepath "$gameDir" \
+Approved.
 
-I assume this is for the assets? If so, why can't it just directly point to the nix store and instead need linking into `XDG_DATA_HOME`?
+Haven't really looked deep into `security.wrappers` but the changes look reasonable to me.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

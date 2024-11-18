@@ -1,26 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] ghostunnel: 1.8.1 -> 1.8.2
-Date: Mon, 18 Nov 2024 14:06:44 +0000
-Message-ID: <356893.c2483147499@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 14:06:49 +0000
+Message-ID: <356893.merged.1731938809@nixpkgs.nixlore.dev>
 In-Reply-To: <356893@nixpkgs.nixlore.dev>
 References: <356893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356893#issuecomment-2483147499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356893
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356893`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ghostunnel
+Merged into release-24.11 as 27a14cbd7abc27c3d142006b2db64c33a82c84f7.

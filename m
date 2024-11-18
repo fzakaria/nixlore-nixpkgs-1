@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] Recurse into python313Packages
-Date: Mon, 18 Nov 2024 18:30:29 +0000
-Message-ID: <354627.merged.1731954629@nixpkgs.nixlore.dev>
-In-Reply-To: <354627@nixpkgs.nixlore.dev>
-References: <354627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions: set pname
+Date: Mon, 18 Nov 2024 18:34:43 +0000
+Message-ID: <354740.c2483823832@nixpkgs.nixlore.dev>
+In-Reply-To: <354740@nixpkgs.nixlore.dev>
+References: <354740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354627
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354740#issuecomment-2483823832
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7b0b389941442d38135cf654885b355354013599.
+@drupol, changed it pnames now, does this look good now?

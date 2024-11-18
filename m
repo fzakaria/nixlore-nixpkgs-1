@@ -1,27 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dragmap: init at 1.3.0
-Date: Sun, 17 Nov 2024 22:41:08 +0000
-Message-ID: <309006.rc1845680204@nixpkgs.nixlore.dev>
-In-Reply-To: <309006.patch.c35f615aea0c@nixpkgs.nixlore.dev>
-References: <309006@nixpkgs.nixlore.dev> <309006.patch.c35f615aea0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] glitchtip: init at 4.0.9
+Date: Mon, 18 Nov 2024 12:15:50 +0000
+Message-ID: <308647.rc1846485791@nixpkgs.nixlore.dev>
+In-Reply-To: <308647.patch.9d4b99705b45@nixpkgs.nixlore.dev>
+References: <308647@nixpkgs.nixlore.dev> <308647.patch.9d4b99705b45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309006#discussion_r1845680204
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647#discussion_r1846485791
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    ./stdio-pclose.patch
+> diff --git a/nixos/tests/glitchtip.nix b/nixos/tests/glitchtip.nix
+> @@ -0,0 +1,21 @@
+> +import ./make-test-python.nix ({ lib, ... }:
 > +
-> +    # Add missing include cstdint.  Upstream does not accept PR. Issue opened at
-> +    # https://github.com/Illumina/DRAGMAP/issues/63
-> +    ./cstdint.patch
-> +  ];
-> +
-> +  GTEST_INCLUDEDIR = "${gtest.dev}/include";
+> +with lib;
 
-These env. vars should be under the `env` attribute.
+```suggestion
+```
+Use `lib.` or inherit specific parts of lib.

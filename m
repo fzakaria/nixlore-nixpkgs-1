@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-packages: move to new cargo fetcher
-Date: Mon, 18 Nov 2024 02:19:29 +0000
-Message-ID: <356539.c2481790700@nixpkgs.nixlore.dev>
-In-Reply-To: <356539@nixpkgs.nixlore.dev>
-References: <356539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant: 2024.11.1 -> 2024.11.2
+Date: Mon, 18 Nov 2024 02:56:30 +0000
+Message-ID: <356272.merged.1731898590@nixpkgs.nixlore.dev>
+In-Reply-To: <356272@nixpkgs.nixlore.dev>
+References: <356272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356539#issuecomment-2481790700
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356272
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It won't "stop" you, nix update just isn't compatible with it since it's a new fetcher. See https://github.com/Mic92/nix-update/issues/298, adding support should be one PR away
+Merged into master as 6a70100fb702712aa13f630c833e2c33c6e21ee2.

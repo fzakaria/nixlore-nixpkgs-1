@@ -1,15 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `flutterPackages-source.stable`
-Date: Mon, 18 Nov 2024 21:55:35 +0000
-Message-ID: <357088.c2484212809@nixpkgs.nixlore.dev>
-In-Reply-To: <357088@nixpkgs.nixlore.dev>
-References: <357088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.latest: set to nix 2.25
+Date: Mon, 18 Nov 2024 21:57:01 +0000
+Message-ID: <357056.r2443815236@nixpkgs.nixlore.dev>
+In-Reply-To: <357056@nixpkgs.nixlore.dev>
+References: <357056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357088#issuecomment-2484212809
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357056#pullrequestreview-2443815236
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been aware, the problem is the update script got broken when changing `*Platform` -> `stdenv.*Platform`. I haven't had the energy to revert that change and rerun the script.
+Approved.
+
+Diff LGTM - waiting ofborg
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

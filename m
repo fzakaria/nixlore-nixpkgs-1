@@ -1,15 +1,16 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] containerd: 1.7.23 -> 2.0.0
-Date: Mon, 18 Nov 2024 09:35:02 +0000
-Message-ID: <356618.c2482417492@nixpkgs.nixlore.dev>
-In-Reply-To: <356618@nixpkgs.nixlore.dev>
-References: <356618@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: octoprint
+Date: Mon, 18 Nov 2024 09:38:32 +0000
+Message-ID: <356883.c2482426258@nixpkgs.nixlore.dev>
+In-Reply-To: <356883@nixpkgs.nixlore.dev>
+References: <356883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#issuecomment-2482417492
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356883#issuecomment-2482426258
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wait, `rebuild-darwin: 1`, what?
+duplicate of #356665
+fixed by #356685

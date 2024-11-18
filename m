@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.play: unstable-2024-09-23 -> unstable-2024-11-14
-Date: Mon, 18 Nov 2024 08:22:25 +0000
-Message-ID: <356894.patch.3810673409ce@nixpkgs.nixlore.dev>
-In-Reply-To: <356894@nixpkgs.nixlore.dev>
-References: <356894@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-24.11 iteration 1 - 2024-11-17
+Date: Mon, 18 Nov 2024 08:23:28 +0000
+Message-ID: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356894/commits/3810673409ce9bb375aff6a2bc6fd360173a5f5d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Helpful links
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4eb2a1f17578..8772572aed6e 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -652,11 +652,11 @@
-         "src": {
-             "owner": "jpd002",
-             "repo": "Play-",
--            "rev": "e70ee1608f9bc3a075c85ce1aab0cf9074201f12",
--            "hash": "sha256-hD+QgvPXPJ4cVqkk15bY9lZIytCiiuSwNK1MYJzP9T0=",
-+            "rev": "c3cba5418b4e5618befd9c2790498cf3cf88372a",
-+            "hash": "sha256-xO2Pgl1E0JFEsthTmG+Ka+NqOTWG/JeeAIa6wBWXJyc=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-09-23"
-+        "version": "unstable-2024-11-14"
-     },
-     "ppsspp": {
-         "fetcher": "fetchFromGitHub",
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-24.11/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-24.11-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-24.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-24.11: https://github.com/NixOS/nixpkgs/pull/354201 (kind of, for unstable/master)
+- next staging-next-24.11: #369690
+
+_Some of the links above aren't really useful yet, but they should be soon._
+##### Important breakages
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356895
+base-commit: ce81fec8878691dab602bcc1cae56e9e41f78b3c

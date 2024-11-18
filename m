@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] eapmd5pass: init at 1.5
-Date: Sun, 17 Nov 2024 21:59:13 +0000
-Message-ID: <298424.rc1845662949@nixpkgs.nixlore.dev>
-In-Reply-To: <298424.patch.36cce933141b@nixpkgs.nixlore.dev>
-References: <298424@nixpkgs.nixlore.dev> <298424.patch.36cce933141b@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 10:06:40 +0000
+Message-ID: <298424.rc1846238463@nixpkgs.nixlore.dev>
+In-Reply-To: <298424.rc1845662949@nixpkgs.nixlore.dev>
+References: <298424@nixpkgs.nixlore.dev> <298424.rc1845662949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298424#discussion_r1845662949
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298424#discussion_r1846238463
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  fetchFromGitHub,
 > +  openssl_1_1,
 
-Actually, I think new packages depending on openssl 1.1 won't last long.
-
-See #269713
+You are right. Maybe it makes more sense to close this then.

@@ -1,52 +1,61 @@
-From: "alex-robbins" <alex-robbins@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virt-viewer: Audio doesn't work
-Date: Mon, 18 Nov 2024 00:19:16 +0000
-Message-ID: <356839@nixpkgs.nixlore.dev>
+Subject: 24.11: jetbrains.plugins.addPlugins no longer finds github-copilot
+Date: Mon, 18 Nov 2024 00:20:06 +0000
+Message-ID: <356840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356839
-X-GitHub-Login: alex-robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356840
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Describe the bug
 
-Audio playback seems to be broken with virt-viewer in nixpkgs dc460ec76. When I try to play audio in a VM, I don't hear anything. I see the following lines in virt-viewer's output:
-```
-(virt-viewer:5129): GSpice-CRITICAL **: 00:06:36.336: connect_channel: assertion 'p->rchannel == NULL' failed
+I am unable to add official GitHub Copilot plugin to Rider (haven't tried with other JetBrains products):
 
-(virt-viewer:5129): GSpice-WARNING **: 00:06:36.355: (../src/spice-session.c:2333):spice_session_channel_new: runtime check failed: (s->playback_channel == NULL)
-
-(virt-viewer:5129): GSpice-CRITICAL **: 00:06:36.356: connect_channel: assertion 'p->pchannel == NULL' failed
-
-(virt-viewer:5129): GSpice-WARNING **: 00:06:44.332: (../src/spice-session.c:2333):spice_session_channel_new: runtime check failed: (s->playback_channel == NULL)
-
-(virt-viewer:5129): GSpice-CRITICAL **: 00:06:44.332: connect_channel: assertion 'p->pchannel == NULL' failed
-```
-
-This output and the issue were both absent in nixpkgs 1925c603f1. 
+> error: Could not resolve plugin github-copilot
 
 ## Steps To Reproduce
 
 Steps to reproduce the behavior:
 
-1. Start virt-viewer and attempt to play audio in the guest
-2. Observe the lack of audio and presence of error output
+1. Config
+```nix
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) [
+      "rider"
+      "rider-with-plugins"
+    ];
+
+   environment.systemPackages = with pkgs; [
+    (jetbrains.plugins.addPlugins jetbrains.rider ["github-copilot" "nixidea"])
+    ...
+  ];
+```
+## Expected behavior
+
+Configuration builds. Rider has GitHub Copilot plugin
+
+## Screenshots
 
 ## Additional context
 
-I am using pipewire.
+I believe this is a regression since 24.05
 
 ## Metadata
 
-> Please insert the output of running `nix-shell -p nix-info --run "nix-info -m"` below this line 
-
-I'm using flakes so I don't think these commands work.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11beta708443.057f63b6dc1a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"home-manager, nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ## Notify maintainers
 
-@Atemu @7c6f434c 
+@Followin @wegank
 
 ---
 
@@ -60,4 +69,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/356839
+GitHub: https://github.com/NixOS/nixpkgs/issues/356840

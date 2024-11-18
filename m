@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.bgx: fix build
-Date: Mon, 18 Nov 2024 20:13:33 +0000
-Message-ID: <353620.merged.1731960813@nixpkgs.nixlore.dev>
-In-Reply-To: <353620@nixpkgs.nixlore.dev>
-References: <353620@nixpkgs.nixlore.dev>
+Subject: Re: Applications (gnome related possibly) don't work after update
+Date: Mon, 18 Nov 2024 22:46:19 +0000
+Message-ID: <353990.c2484291725@nixpkgs.nixlore.dev>
+In-Reply-To: <353990@nixpkgs.nixlore.dev>
+References: <353990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353620
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353990#issuecomment-2484291725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dfb4fec585009d2dcac1a1f59eb6fa0bfbea7b8.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/problem-with-wayland-after-nvidia-install-and-configuration-kinda/56124/10

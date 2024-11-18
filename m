@@ -1,29 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotemplate: 3.9.2 -> 3.10.1
-Date: Mon, 18 Nov 2024 17:38:07 +0000
-Message-ID: <356248.rc1847001811@nixpkgs.nixlore.dev>
-In-Reply-To: <356248.patch.dd47611368ab@nixpkgs.nixlore.dev>
-References: <356248@nixpkgs.nixlore.dev> <356248.patch.dd47611368ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.generators.toPlist: escape XML syntax in strings & keys
+Date: Mon, 18 Nov 2024 17:45:22 +0000
+Message-ID: <356502.rc1847011059@nixpkgs.nixlore.dev>
+In-Reply-To: <356502.patch.d1cb670ee647@nixpkgs.nixlore.dev>
+References: <356502@nixpkgs.nixlore.dev> <356502.patch.d1cb670ee647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356248#discussion_r1847001811
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356502#discussion_r1847011059
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gotemplate/package.nix b/pkgs/by-name/go/gotemplate/package.nix
-> @@ -2,16 +2,16 @@
-> [...]
->  buildGo123Module rec {
->    pname = "gotemplate";
-> -  version = "3.9.2";
-> +  version = "3.10.1";
->  
->    src = fetchFromGitHub {
->      owner = "coveooss";
->      repo = pname;
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -597,7 +604,10 @@ in rec {
+>        (expr "\t${ind}" value)
+>      ]) x));
+> 
+> -  in ''<?xml version="1.0" encoding="UTF-8"?>
+> +  in
+> +  # TODO: As discussed in #356502, we should do the actual deprecation in a future release cycle.
+> +  lib.warnIf (!escape) "Using `lib.generators.toPlist` without escape = true; is deprecated"
+
+If you use backticks, use them consistently :-)
+
+I also think that the semi-colon looks bad.
 
 ```suggestion
-    repo = "gotemplate";
+  lib.warnIf (!escape) "Using `lib.generators.toPlist` without `escape = true` is deprecated"
 ```
+
+Should the warning say "deprecated since XX.YY`? Not sure if we mention release names in `lib/`.

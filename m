@@ -1,17 +1,34 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
-Date: Mon, 18 Nov 2024 18:38:37 +0000
-Message-ID: <356826.c2483831264@nixpkgs.nixlore.dev>
-In-Reply-To: <356826@nixpkgs.nixlore.dev>
-References: <356826@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Mon, 18 Nov 2024 18:38:59 +0000
+Message-ID: <356803.c2483831883@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#issuecomment-2483831264
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2483831883
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, my understanding was that it avoiding us vendoring the `Cargo.lock` was a plus in all cases.
+yes. This seems to be the cause:
 
-I'll defer to more knowledgeable Rust maintainers to weight in the.
+On https://hydra.nixos.org/build/278393773 it skips the tests:
+```
+tests/test_resolver_override.py sssssssss....s 
+```
+
+but on your build, it tries it:
+```
+tests/test_resolver_override.py F.............
+```
+So hydra probably uses a sandbox, or at least limited network access whereas your build has network access.
+
+On a side note, I also don't have sandbox enabled on macOS and my tests get executed and do _not_ fail:
+
+```
+dnspython> tests/test_resolver_override.py ..............
+```
+
+Does your dns resolver works with IPv6? and do you have IPv6 connectivity?

@@ -1,15 +1,23 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pferd: 3.6.0 -> 3.7.0
-Date: Mon, 18 Nov 2024 22:02:09 +0000
-Message-ID: <356724.merged.1731967329@nixpkgs.nixlore.dev>
-In-Reply-To: <356724@nixpkgs.nixlore.dev>
-References: <356724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixStatic: fix darwin build
+Date: Mon, 18 Nov 2024 22:18:55 +0000
+Message-ID: <356983.rc1847351195@nixpkgs.nixlore.dev>
+In-Reply-To: <356983.rc1847225126@nixpkgs.nixlore.dev>
+References: <356983@nixpkgs.nixlore.dev> <356983.rc1847225126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356724
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356983#discussion_r1847351195
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d73ebd246ddbd76485485c329d1d0e2b3272a79e.
+> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+> @@ -174,6 +189,8 @@ self = stdenv.mkDerivation {
+>      (darwinMinVersionHook "10.13")
+>    ];
+>  
+> +  NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
+> +      "-framework CoreFoundation -framework SystemConfiguration";
+
+I don't think adding the package will actually cause the build to link against the framework. The issue I am adding these is that I see missing symbols when linking libcurl.

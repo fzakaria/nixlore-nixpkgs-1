@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn-webview-qt: init at 1.1.2
-Date: Mon, 18 Nov 2024 12:14:42 +0000
-Message-ID: <283560.r2442454737@nixpkgs.nixlore.dev>
-In-Reply-To: <283560@nixpkgs.nixlore.dev>
-References: <283560@nixpkgs.nixlore.dev>
+Subject: Re: Several issues with `cinny` and `cinny-desktop`
+Date: Mon, 18 Nov 2024 19:15:49 +0000
+Message-ID: <283756.c2483900888@nixpkgs.nixlore.dev>
+In-Reply-To: <283756@nixpkgs.nixlore.dev>
+References: <283756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283560#pullrequestreview-2442454737
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283756#issuecomment-2483900888
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Yes it is known: https://github.com/cinnyapp/cinny/issues/1869

@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "m1dugh" <m1dugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixVersions.nix_2_25: init at 2.25.2
-Date: Mon, 18 Nov 2024 15:31:51 +0000
-Message-ID: <356984.reopened.1731943911@nixpkgs.nixlore.dev>
-In-Reply-To: <356984@nixpkgs.nixlore.dev>
-References: <356984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: 05.00.07 -> 05.01.01
+Date: Mon, 18 Nov 2024 15:35:57 +0000
+Message-ID: <356987.r2442982246@nixpkgs.nixlore.dev>
+In-Reply-To: <356987@nixpkgs.nixlore.dev>
+References: <356987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356984
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356987#pullrequestreview-2442982246
+X-GitHub-Login: m1dugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: m1dugh <m1dugh@users.noreply.github.com>

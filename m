@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 18 Nov 2024 18:45:28 +0000
-Message-ID: <355053.rc1847087584@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1847064860@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1847064860@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 18:45:44 +0000
+Message-ID: <355053.rc1847087870@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1847066015@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1847066015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847087584
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847087870
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
 > @@ -594,6 +594,24 @@ To install the package `yarnInstallHook` uses both `npm` and `yarn` to cleanup p
 > [...]
-> +The above works well with `yarn` version 1. However, `yarn-berry` introduced a new version of lockfiles, which will not work with classic `yarn`. To still be able to use `fetchYarnDeps` with `yarn-berry`, you will need to supply the source folder containing the `yarn.lock`  and the corresponding project files, and the version of the lockfile:
-> +
-> +```nix
-> +yarnOfflineCache = fetchYarnDeps {
-> +    src = "${src}/web";
-> +    yarnVersion = 3;
-> +    hash = "...";
 > +  };
+> +```
+> +
+> +`yarnVersion = 3` is for `yarn-berry_3` lockfiles and `yarnVersion = 4` will use `yarn-berry_4` to generate `node_modules`.
+> +
+> +The hook to be used with `yarn-berry` is called `yarnBerry3ConfigHook` for version 3 lockfiles and `yarnBerry4ConfigHook` for version 4 lockfiles.
+> +
+> +There is currently neither an `yarnBuildHook` nor an `yarnInstallHook` for `yarn-berry`.
 
-> It actually needs more than the `lock` file (the `package.json` is mandatory, too, see the test folders)
-
-Hmm maybe you'd be willing to make the effort to modify `fetchYarnDeps` of yarnVersion == 1 to then accept simply an `src` argument?
+I'm not sure what you mean. If upstream uses yarn-v1, we can use the usual hooks. It upstream uses a yarn-berry lockfile (and package.json) we'll have to use either the `yarnBerry3ConfigHook` or the `yarnBerry4ConfigHook`.

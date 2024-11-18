@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Mon, 18 Nov 2024 18:43:25 +0000
-Message-ID: <355053.rc1847085241@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 18:45:28 +0000
+Message-ID: <355053.rc1847087584@nixpkgs.nixlore.dev>
 In-Reply-To: <355053.rc1847064860@nixpkgs.nixlore.dev>
 References: <355053@nixpkgs.nixlore.dev> <355053.rc1847064860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847085241
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847087584
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "...";
 > +  };
 
-It actually needs more than the `lock` file (the `package.json` is mandatory, too, see the test folders)
+> It actually needs more than the `lock` file (the `package.json` is mandatory, too, see the test folders)
+
+Hmm maybe you'd be willing to make the effort to modify `fetchYarnDeps` of yarnVersion == 1 to then accept simply an `src` argument?

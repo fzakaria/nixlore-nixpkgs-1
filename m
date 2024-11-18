@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/arp-scan: init, nixos/tcpdump: init
-Date: Mon, 18 Nov 2024 17:42:21 +0000
-Message-ID: <356994.r2443300354@nixpkgs.nixlore.dev>
-In-Reply-To: <356994@nixpkgs.nixlore.dev>
-References: <356994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] path-of-building.data: 2.48.2 -> 2.49.0
+Date: Mon, 18 Nov 2024 17:43:31 +0000
+Message-ID: <356951.merged.1731951811@nixpkgs.nixlore.dev>
+In-Reply-To: <356951@nixpkgs.nixlore.dev>
+References: <356951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994#pullrequestreview-2443300354
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356951
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Haven't really looked deep into `security.wrappers` but the changes look reasonable to me.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as 4a2fe438081e653fb0556c8fcc036bc003306413.

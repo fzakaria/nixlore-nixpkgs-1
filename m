@@ -1,48 +1,52 @@
-From: "sei40kr" <sei40kr@users.noreply.github.com>
+From: "Seong Yong-ju" <sei40kr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-pomodoro-watcher: init at 0-unstable-2023-12-20
-Date: Mon, 18 Nov 2024 13:25:55 +0000
-Message-ID: <356954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-pomodoro-watcher: init at 0-unstable-2023-12-20
+Date: Mon, 18 Nov 2024 13:25:56 +0000
+Message-ID: <356954.patch.c5c3bde2fb30@nixpkgs.nixlore.dev>
+In-Reply-To: <356954@nixpkgs.nixlore.dev>
+References: <356954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356954/commits/c5c3bde2fb304a2a0ca1094251c4d0a19edeb7dc
 X-GitHub-Login: sei40kr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A helper tool to watch GNOME Pomodoro timer.
-https://github.com/sei40kr/gnome-pomodoro-watcher
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gn/gnome-pomodoro-watcher/package.nix     | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-pomodoro-watcher/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356954
-base-commit: 44f293ffad589be9063688b81bbc009332ef3679
+diff --git a/pkgs/by-name/gn/gnome-pomodoro-watcher/package.nix b/pkgs/by-name/gn/gnome-pomodoro-watcher/package.nix
+new file mode 100644
+index 000000000000..48d4fea990ef
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-pomodoro-watcher/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "gnome-pomodoro-watcher";
++  version = "0-unstable-2023-12-20";
++
++  src = fetchFromGitHub {
++    owner = "sei40kr";
++    repo = "gnome-pomodoro-watcher";
++    rev = "7c1443d470c9a6bfc07fd9d26a138f136de96515";
++    hash = "sha256-VQjjLK2gnxbf7CzRjNrS/562fBGVAFMTxj6F71hOXrU=";
++  };
++
++  cargoHash = "sha256-P7hrSTb8XE/rCAGflbZwrqpQGxWnXFREqXSmZmIMAGU=";
++
++  meta = with lib; {
++    description = "Helper tool to watch GNOME Pomodoro timer";
++    homepage = "https://github.com/sei40kr/gnome-pomodoro-watcher";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sei40kr ];
++    mainProgram = "gnome-pomodoro-watcher";
++  };
++}

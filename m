@@ -1,41 +1,29 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-generator-cli: 7.9.0 -> 7.10.0
-Date: Mon, 18 Nov 2024 18:01:49 +0000
-Message-ID: <357039.patch.5d171bb64731@nixpkgs.nixlore.dev>
-In-Reply-To: <357039@nixpkgs.nixlore.dev>
-References: <357039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
+Date: Mon, 18 Nov 2024 18:05:29 +0000
+Message-ID: <356578.rc1847038460@nixpkgs.nixlore.dev>
+In-Reply-To: <356578.rc1847001606@nixpkgs.nixlore.dev>
+References: <356578@nixpkgs.nixlore.dev> <356578.rc1847001606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357039/commits/5d171bb64731a9bf7e25452e776c77902ccce37e
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847038460
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.10.0
----
- pkgs/tools/networking/openapi-generator-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/th/the-dark-mod-unwrapped/package.nix b/pkgs/by-name/th/the-dark-mod-unwrapped/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "the-dark-mod-unwrapped";
+> +  version = "2.12";
+> +
+> +  # We use the SVN repo as it contains built static binaries that are not
+> +  # present in the Git mirror. Currently Nixpkgs only supports a limited set
+> +  # of packages that can be statically linked (notably excluding ffmpeg, pulseaudio
+> +  # and pipewire), so we couldn't build everything from scratch even if we want to :(
 
-diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
-index 648991ef73e0..e8a25490c284 100644
---- a/pkgs/tools/networking/openapi-generator-cli/default.nix
-+++ b/pkgs/tools/networking/openapi-generator-cli/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, lib, stdenv, fetchurl, jre, makeWrapper }:
- 
- let this = stdenv.mkDerivation (finalAttrs: {
--  version = "7.9.0";
-+  version = "7.10.0";
-   pname = "openapi-generator-cli";
- 
-   jarfilename = "openapi-generator-cli-${finalAttrs.version}.jar";
-@@ -12,7 +12,7 @@ let this = stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://maven/org/openapitools/openapi-generator-cli/${finalAttrs.version}/${finalAttrs.jarfilename}";
--    sha256 = "sha256-8Mt4OaLq2QQLIEUZsD8Uc7OcdyX9H0MTS7VQUVyz2+4=";
-+    sha256 = "sha256-YV4BRwWvNIYeeJ4LKhEHXTyA2xNPiB6TcmVHmkqDmW4=";
-   };
- 
-   dontUnpack = true;
+No — it specifically expects *statically-linked* libraries (.a) which Nixpkgs has a very limited support for right now: PulseAudio, Pipewire and libav are all marked broken when evaluated under `pkgsStatic`. I did manage to get some of them working including patching OpenAL, and some of them already have prebuilt statically-linked libraries, but trying to coerce FFmpeg into building statically is a rabbithole I really don't want to get down right now.
+
+I'm open to devendoring them when we have support for static linking for all of these dependencies.

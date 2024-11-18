@@ -1,49 +1,17 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vvenc: 1.12.0 -> 1.12.1
-Date: Mon, 18 Nov 2024 22:35:05 +0000
-Message-ID: <357104.patch.1c82a1d6bf23@nixpkgs.nixlore.dev>
-In-Reply-To: <357104@nixpkgs.nixlore.dev>
-References: <357104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nix-update: 1.6.0 -> 1.7.0
+Date: Mon, 18 Nov 2024 22:38:07 +0000
+Message-ID: <357101.r2443885764@nixpkgs.nixlore.dev>
+In-Reply-To: <357101@nixpkgs.nixlore.dev>
+References: <357101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357104/commits/1c82a1d6bf23f67e5af25278b7fa7281bfa69a4b
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357101#pullrequestreview-2443885764
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vv/vvenc/package.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/vv/vvenc/package.nix b/pkgs/by-name/vv/vvenc/package.nix
-index 774645e29ff9..8419b215b832 100644
---- a/pkgs/by-name/vv/vvenc/package.nix
-+++ b/pkgs/by-name/vv/vvenc/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vvenc";
--  version = "1.12.0";
-+  version = "1.12.1";
- 
-   outputs = [
-     "out"
-@@ -21,9 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fraunhoferhhi";
-     repo = "vvenc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-C7ApayhubunkXBqJ/EqntaFPn6zk8rZ9fUqg7kbhvAk=";
-+    hash = "sha256-Et/JmF/2hh6A1EsOzvgzruMN47rd5cPgRke3uPvz298=";
-   };
- 
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optionals stdenv.cc.isGNU [
-+      "-Wno-maybe-uninitialized"
-+      "-Wno-uninitialized"
-+    ]
-+  );
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

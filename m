@@ -1,17 +1,20 @@
-From: "CHN-beta" <CHN-beta@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma6: black screen with a cursor after login
-Date: Sat, 16 Nov 2024 09:15:45 +0000
-Message-ID: <315246.c2480489609@nixpkgs.nixlore.dev>
-In-Reply-To: <315246@nixpkgs.nixlore.dev>
-References: <315246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rfeed, python312Packages.rfeed: init at 1.1.1
+Date: Mon, 18 Nov 2024 13:50:49 +0000
+Message-ID: <315113.rc1846624465@nixpkgs.nixlore.dev>
+In-Reply-To: <315113.patch.2c9f6929847c@nixpkgs.nixlore.dev>
+References: <315113@nixpkgs.nixlore.dev> <315113.patch.2c9f6929847c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315246#issuecomment-2480489609
-X-GitHub-Login: CHN-beta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315113#discussion_r1846624465
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do you check the package dependency chain for qt5 libraries instead of qt6? (May have run into this same problem, but don't have any of the same packages mentioned so far.)
+> diff --git a/pkgs/development/python-modules/rfeed/default.nix b/pkgs/development/python-modules/rfeed/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, buildPythonPackage
 
-Try to find some packages that are installed on your machine but merely installed on other people's machines. Remove them and see if the issue has gone. If yes, you may be probably meeting the same issue.
+Please format with the new formatter.

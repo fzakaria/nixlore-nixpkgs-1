@@ -1,15 +1,27 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
-Date: Mon, 18 Nov 2024 10:21:55 +0000
-Message-ID: <325566.c2482592969@nixpkgs.nixlore.dev>
-In-Reply-To: <325566@nixpkgs.nixlore.dev>
-References: <325566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Mon, 18 Nov 2024 14:09:03 +0000
+Message-ID: <325824.rc1846654057@nixpkgs.nixlore.dev>
+In-Reply-To: <325824.rc1836965099@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev> <325824.rc1836965099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566#issuecomment-2482592969
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1846654057
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is ofborg stuck? should I nudge it with `git commit --amend --no-edit` ?
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      owner = "ente-io";
+> +      repo = "ente";
+> +      sparseCheckout = [ "web" ];
+> +      rev = "photos-v${finalAttrs.version}";
+> +      fetchSubmodules = true;
+> +      hash = "sha256-DqfUUXY79CndEqPT8TR4PasLtaSCtqZaV2kp10Vu4PQ=";
+> +    }
+> +    + "/web";
+
+I'm using `finalAttrs` instead of `rec` here, thinking this was the recommendation where. I'm not sure how to use `name` with that.

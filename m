@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Thu, 14 Nov 2024 16:13:23 +0000
-Message-ID: <325511.r2436566230@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Subject: Re: linux-rpi: 6.6 kernel causes boot loop on Raspberry Pi 4
+Date: Mon, 18 Nov 2024 09:37:46 +0000
+Message-ID: <325473.closed.1731922666@nixpkgs.nixlore.dev>
+In-Reply-To: <325473@nixpkgs.nixlore.dev>
+References: <325473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2436566230
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325473
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed.

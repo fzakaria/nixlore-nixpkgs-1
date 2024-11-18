@@ -1,40 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/iftop: improve description, use lib.getExe
-Date: Mon, 18 Nov 2024 15:29:42 +0000
-Message-ID: <356994.patch.4fae28967bbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/traceroute: use lib.getExe
+Date: Mon, 18 Nov 2024 15:29:43 +0000
+Message-ID: <356994.patch.a6ee554a67d5@nixpkgs.nixlore.dev>
 In-Reply-To: <356994@nixpkgs.nixlore.dev>
 References: <356994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994/commits/4fae28967bbc2c04a48066891c01bfb1c798fc98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994/commits/a6ee554a67d563c96134fd7b3797552c72113b68
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/iftop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/programs/traceroute.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/iftop.nix b/nixos/modules/programs/iftop.nix
-index d6e56c8fded6..8118fb232c6e 100644
---- a/nixos/modules/programs/iftop.nix
-+++ b/nixos/modules/programs/iftop.nix
-@@ -4,7 +4,7 @@ let
-   cfg = config.programs.iftop;
- in {
-   options = {
--    programs.iftop.enable = lib.mkEnableOption "iftop + setcap wrapper";
-+    programs.iftop.enable = lib.mkEnableOption "iftop and setcap wrapper for it";
-   };
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.iftop ];
-@@ -12,7 +12,7 @@ in {
+diff --git a/nixos/modules/programs/traceroute.nix b/nixos/modules/programs/traceroute.nix
+index 0864dbe79db6..7a010058eba9 100644
+--- a/nixos/modules/programs/traceroute.nix
++++ b/nixos/modules/programs/traceroute.nix
+@@ -20,7 +20,7 @@ in {
        owner = "root";
        group = "root";
        capabilities = "cap_net_raw+p";
--      source = "${pkgs.iftop}/bin/iftop";
-+      source = lib.getExe pkgs.iftop;
+-      source = "${pkgs.traceroute}/bin/traceroute";
++      source = lib.getExe pkgs.traceroute;
      };
    };
  }

@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Duckle29" <Duckle29@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Emacs: use --replace-warn instead of deprecated --replace
-Date: Sat, 16 Nov 2024 20:46:38 +0000
-Message-ID: <341656.rc1845236639@nixpkgs.nixlore.dev>
-In-Reply-To: <341656.rc1828120511@nixpkgs.nixlore.dev>
-References: <341656@nixpkgs.nixlore.dev> <341656.rc1828120511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sopel: add missing packaging dependency and mainProgram
+Date: Mon, 18 Nov 2024 01:40:39 +0000
+Message-ID: <342045.c2481757069@nixpkgs.nixlore.dev>
+In-Reply-To: <342045@nixpkgs.nixlore.dev>
+References: <342045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341656#discussion_r1845236639
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342045#issuecomment-2481757069
+X-GitHub-Login: Duckle29
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -185,20 +185,20 @@ mkDerivation (finalAttrs: {
-> [...]
-> -
-> +        --replace-fail /usr/share/locale ${gettext}/share/locale
-> +    ''
-> +  ] ++ lib.optionals (lib.versionOlder version "29") [
-> +    ''
->        for makefile_in in $(find . -name Makefile.in -print); do
-> -        substituteInPlace $makefile_in --replace /bin/pwd pwd
-> +        substituteInPlace $makefile_in --replace-fail /bin/pwd pwd
+Thanks for the reviews guys! :)
 
-Solved.
+I believe I have squashed and re-worded the commit to be compliant now? 🙂

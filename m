@@ -1,105 +1,18 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/{arp-scan,iftop,tcpdump,traceroute}: format
-Date: Mon, 18 Nov 2024 15:29:44 +0000
-Message-ID: <356994.patch.b4d622fd7acd@nixpkgs.nixlore.dev>
-In-Reply-To: <356994@nixpkgs.nixlore.dev>
-References: <356994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
+Date: Mon, 18 Nov 2024 15:30:01 +0000
+Message-ID: <356826.c2483382838@nixpkgs.nixlore.dev>
+In-Reply-To: <356826@nixpkgs.nixlore.dev>
+References: <356826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994/commits/b4d622fd7acd3842ad6dc9b0580cc8299c98bf8c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#issuecomment-2483382838
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/arp-scan.nix   | 10 ++++++++--
- nixos/modules/programs/iftop.nix      | 10 ++++++++--
- nixos/modules/programs/tcpdump.nix    | 10 ++++++++--
- nixos/modules/programs/traceroute.nix | 10 ++++++++--
- 4 files changed, 32 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/modules/programs/arp-scan.nix b/nixos/modules/programs/arp-scan.nix
-index 09775670b973..3580148f637a 100644
---- a/nixos/modules/programs/arp-scan.nix
-+++ b/nixos/modules/programs/arp-scan.nix
-@@ -1,8 +1,14 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- 
- let
-   cfg = config.programs.arp-scan;
--in {
-+in
-+{
-   options = {
-     programs.arp-scan = {
-       enable = lib.mkOption {
-diff --git a/nixos/modules/programs/iftop.nix b/nixos/modules/programs/iftop.nix
-index 8118fb232c6e..dee64502e7f7 100644
---- a/nixos/modules/programs/iftop.nix
-+++ b/nixos/modules/programs/iftop.nix
-@@ -1,8 +1,14 @@
--{ config, pkgs, lib, ... }:
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
- 
- let
-   cfg = config.programs.iftop;
--in {
-+in
-+{
-   options = {
-     programs.iftop.enable = lib.mkEnableOption "iftop and setcap wrapper for it";
-   };
-diff --git a/nixos/modules/programs/tcpdump.nix b/nixos/modules/programs/tcpdump.nix
-index 428ac9e741d6..396a9ce9c9d6 100644
---- a/nixos/modules/programs/tcpdump.nix
-+++ b/nixos/modules/programs/tcpdump.nix
-@@ -1,8 +1,14 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- 
- let
-   cfg = config.programs.tcpdump;
--in {
-+in
-+{
-   options = {
-     programs.tcpdump = {
-       enable = lib.mkOption {
-diff --git a/nixos/modules/programs/traceroute.nix b/nixos/modules/programs/traceroute.nix
-index 7a010058eba9..0b2a78aff6db 100644
---- a/nixos/modules/programs/traceroute.nix
-+++ b/nixos/modules/programs/traceroute.nix
-@@ -1,8 +1,14 @@
--{ config, lib, pkgs, ... }:
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- 
- let
-   cfg = config.programs.traceroute;
--in {
-+in
-+{
-   options = {
-     programs.traceroute = {
-       enable = lib.mkOption {
+@NixOS/nix-formatting the formatting check fails if formatted with  
+`nix run '.#nixfmt' 'pkgs/by-name/ne/neohtop/package.nix'` 
+but then recommands using exactly that to format, but it actually requires 
+`nix run '.#nixfmt-rfc-style' 'pkgs/by-name/ne/neohtop/package.nix'`

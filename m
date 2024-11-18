@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
-Date: Mon, 18 Nov 2024 17:31:17 +0000
-Message-ID: <355785.rc1846993113@nixpkgs.nixlore.dev>
-In-Reply-To: <355785@nixpkgs.nixlore.dev>
-References: <355785@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 17:33:42 +0000
+Message-ID: <355785.rc1846996543@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1846993113@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1846993113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1846993113
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1846996543
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- [Porn-Vault](https://gitlab.com/porn-vault/porn-vault), a porn organizing web app. Available as [services.porn-vault](#opt-services.porn-vault.enable).
 
-One thing, I am the last person to judge anyone but considering this will show in the homepage for 25.05 I think it is better that we don't add release notes for this module.
-
-Everyone that needs this will probably find it, so I don't think we need to add it here.
+Idk lmao, the guidelines say I should add it there so I added
+But if y’all need me to remove it I can definitely remove it lol

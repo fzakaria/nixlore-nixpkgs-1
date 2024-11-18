@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos-option: cleanup and linting
-Date: Mon, 18 Nov 2024 16:23:58 +0000
-Message-ID: <355748.rc1846894808@nixpkgs.nixlore.dev>
-In-Reply-To: <355748.rc1842552200@nixpkgs.nixlore.dev>
-References: <355748@nixpkgs.nixlore.dev> <355748.rc1842552200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkuPackages.chez-srfi: 0.0.0 -> 0.0.0-unstable-2024-10-31
+Date: Mon, 18 Nov 2024 16:29:02 +0000
+Message-ID: <355826.c2483533240@nixpkgs.nixlore.dev>
+In-Reply-To: <355826@nixpkgs.nixlore.dev>
+References: <355826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355748#discussion_r1846894808
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355826#issuecomment-2483533240
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-option/.clang-tidy b/pkgs/tools/nix/nixos-option/.clang-tidy
-> @@ -0,0 +1,22 @@
-> +Checks:
-> +- bugprone-*
-> +# don't find them too problematic
-> +- -bugprone-easily-swappable-parameters
-> +- performance-*
-> +- modernize-*
-
-removed.
+`akkuPackages.akku`  builds on ARM. I think I can do a full test next weekend. But, I haven't tried `scheme-langserver` yet because I was pressed on time. Also, it might be broken in general, as it didn't work a few months ago on x86 Linux https://github.com/NixOS/nixpkgs/issues/341727

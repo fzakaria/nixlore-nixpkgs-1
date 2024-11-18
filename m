@@ -1,13 +1,13 @@
-From: "TheGiraffe3" <TheGiraffe3@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [WIP] add eval action
-Date: Mon, 18 Nov 2024 08:04:25 +0000
-Message-ID: <352808.rc1846046615@nixpkgs.nixlore.dev>
-In-Reply-To: <352808.patch.eed2f44e4820@nixpkgs.nixlore.dev>
-References: <352808@nixpkgs.nixlore.dev> <352808.patch.eed2f44e4820@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 08:23:59 +0000
+Message-ID: <352808.rc1846070201@nixpkgs.nixlore.dev>
+In-Reply-To: <352808.rc1846046615@nixpkgs.nixlore.dev>
+References: <352808@nixpkgs.nixlore.dev> <352808.rc1846046615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352808#discussion_r1846046615
-X-GitHub-Login: TheGiraffe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352808#discussion_r1846070201
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          git config --global user.email "github-actions[bot]@users.noreply.github.com"
 > +          git config --global user.name "GitHub Actions"
 
-One thing I've run into in the past is "global" can cause problems for other people.
-Might it be worth switching to local (like this):
-```suggestion
-          git config --local user.name "GitHub Actions"
-```
-to not cause problems for other people?
+It is "global" for the GH action run. So it doesn't really matter, I think

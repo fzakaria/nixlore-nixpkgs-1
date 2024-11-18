@@ -1,52 +1,61 @@
-From: "SlyCrackz" <SlyCrackz@users.noreply.github.com>
+From: "slycrackz" <slycrackz@slycrackz.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gns3-{gui,server}: 2.2.50 -> 2.2.51
-Date: Mon, 18 Nov 2024 07:18:44 +0000
-Message-ID: <356889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gns3-gui: update to 2.2.51
+Date: Mon, 18 Nov 2024 07:18:45 +0000
+Message-ID: <356889.patch.a5c0f9ce9bb0@nixpkgs.nixlore.dev>
+In-Reply-To: <356889@nixpkgs.nixlore.dev>
+References: <356889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356889/commits/a5c0f9ce9bb0880def8b7e8864c31de7adc1d6a8
 X-GitHub-Login: SlyCrackz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated gns3-gui to version 2.2.51(Needed to use the latest stable release of the server properly).
-- Updated gns3-server to version 2.2.51
+- Updated gns3-gui to version 2.2.51.
 - Updated hash values to match the new release.
 - Tested locally by building with `nix build .#gns3-gui`.
 - Verified functionality of the GUI application.
-- https://github.com/GNS3/gns3-gui/releases/tag/v2.2.51
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/gns3/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356889
-base-commit: 22354d579d1ed16a999eb6ae407e35d491de937b
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index 62ba3b369e90..4f1d4bec8930 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -12,25 +12,26 @@ in
+ {
+   guiStable = mkGui {
+     channel = "stable";
+-    version = "2.2.50";
+-    hash = "sha256-A6aLp/fN/0u5VIOX6d0QrZ2zWuNPvhI1xfw7cKU9jRA=";
++    version = "2.2.51";
++    hash = "sha256-HXuhaJEcr33qYm2v/wFqnO7Ba4lyZgSzvh6dkNZX9XI=";
+   };
+ 
+   guiPreview = mkGui {
+     channel = "stable";
+-    version = "2.2.50";
+-    hash = "sha256-A6aLp/fN/0u5VIOX6d0QrZ2zWuNPvhI1xfw7cKU9jRA=";
++    version = "2.2.51";
++    hash = "sha256-HXuhaJEcr33qYm2v/wFqnO7Ba4lyZgSzvh6dkNZX9XI=";
+   };
+ 
+   serverStable = mkServer {
+     channel = "stable";
+-    version = "2.2.50";
+-    hash = "sha256-m5Od3IPn31JaFOtilKh79aISH4lRd+KatSLRqsF8n4Y=";
++    version = "2.2.51";
++    hash = "sha256-Yw6RvHZzVU2wWXVxvuIu7GLFyqjakwqJ0EV6H0ZdVcQ=";
+   };
+ 
+   serverPreview = mkServer {
+     channel = "stable";
+-    version = "2.2.50";
+-    hash = "sha256-m5Od3IPn31JaFOtilKh79aISH4lRd+KatSLRqsF8n4Y=";
++    version = "2.2.51";
++    hash = "sha256-Yw6RvHZzVU2wWXVxvuIu7GLFyqjakwqJ0EV6H0ZdVcQ=";
+   };
+ }
++

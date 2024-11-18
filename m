@@ -1,29 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] the-dark-mod: init at 2.12
-Date: Mon, 18 Nov 2024 18:05:29 +0000
-Message-ID: <356578.rc1847038460@nixpkgs.nixlore.dev>
-In-Reply-To: <356578.rc1847001606@nixpkgs.nixlore.dev>
-References: <356578@nixpkgs.nixlore.dev> <356578.rc1847001606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
+Date: Mon, 18 Nov 2024 18:05:36 +0000
+Message-ID: <356826.c2483768464@nixpkgs.nixlore.dev>
+In-Reply-To: <356826@nixpkgs.nixlore.dev>
+References: <356826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356578#discussion_r1847038460
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#issuecomment-2483768464
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/the-dark-mod-unwrapped/package.nix b/pkgs/by-name/th/the-dark-mod-unwrapped/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "the-dark-mod-unwrapped";
-> +  version = "2.12";
-> +
-> +  # We use the SVN repo as it contains built static binaries that are not
-> +  # present in the Git mirror. Currently Nixpkgs only supports a limited set
-> +  # of packages that can be statically linked (notably excluding ffmpeg, pulseaudio
-> +  # and pipewire), so we couldn't build everything from scratch even if we want to :(
+> A new fetcher has been introduced and its usage is encouraged: #349360.
 
-No — it specifically expects *statically-linked* libraries (.a) which Nixpkgs has a very limited support for right now: PulseAudio, Pipewire and libav are all marked broken when evaluated under `pkgsStatic`. I did manage to get some of them working including patching OpenAL, and some of them already have prebuilt statically-linked libraries, but trying to coerce FFmpeg into building statically is a rabbithole I really don't want to get down right now.
+the docs say to use that new fetcher only if cargo lock has git dependencies:
+> Exception: If the application has cargo git dependencies, the cargoHash approach will not work by default. In this case, you can set useFetchCargoVendor = true to use an improved fetcher that supports handling git dependencies.
 
-I'm open to devendoring them when we have support for static linking for all of these dependencies.
+but if you say I should use that.. does simply adding `useFetchCargoVendor = true;` do the trick, or do i need to something else? @ambroisie

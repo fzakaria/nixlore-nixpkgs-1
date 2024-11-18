@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HPRIOR" <HPRIOR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2010: unstable-2022-06-14 -> unstable-2024-10-23
-Date: Mon, 18 Nov 2024 08:26:00 +0000
-Message-ID: <356896.patch.c450d7b798ff@nixpkgs.nixlore.dev>
-In-Reply-To: <356896@nixpkgs.nixlore.dev>
-References: <356896@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Mon, 18 Nov 2024 08:26:20 +0000
+Message-ID: <356803.c2482255719@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356896/commits/c450d7b798ffa1f42a4a0cf9b78f4f40b87eb871
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2482255719
+X-GitHub-Login: HPRIOR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Do you have anything on your network intercepting DNS requests and redirecting them to a different DNS server? Do you have any non-default settings for DNS or IPv6? `::ffff:8.8.8.8` is the IPv6 compatibility address for `8.8.8.8`.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4eb2a1f17578..fdab68301f40 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -449,10 +449,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "mame2010-libretro",
--            "rev": "5f524dd5fca63ec1dcf5cca63885286109937587",
--            "hash": "sha256-OmJgDdlan/niGQfajv0KNG8NJfEKn7Nfe6GRQD+TZ8M="
-+            "rev": "c5b413b71e0a290c57fc351562cd47ba75bac105",
-+            "hash": "sha256-p+uEhxjr/07YJxInhW7oJDr8KurD36JxnSfJo17FOxM="
-         },
--        "version": "unstable-2022-06-14"
-+        "version": "unstable-2024-10-23"
-     },
-     "mame2015": {
-         "fetcher": "fetchFromGitHub",
+It looks as though all my DNS requests are going straight to my router, and I'm using the default DNS settings on my mac and router. 
+
+> IME dnspython does impure stuff with networking. I have my home network configured to redirect DNS requests to my internal server (because some Android phones hardcode a resolver, which prevents resolving network-local names). That breaks building dnspython unless I temporarily disable the redirect.
+
+Is there a way to disable the test doing impure stuff? 
+
+One change on my end that I can think of is an update to macOS 15.1 (24B83). However, previous versions of nixpkgs still work on my current system:
+
+> Not sure if this will help, but I was walking back through my flake.lock history to check what changed when the error occured:

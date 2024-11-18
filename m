@@ -1,25 +1,47 @@
-From: "HPRIOR" <HPRIOR@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-dnspython-2.6.1
-Date: Mon, 18 Nov 2024 08:26:20 +0000
-Message-ID: <356803.c2482255719@nixpkgs.nixlore.dev>
-In-Reply-To: <356803@nixpkgs.nixlore.dev>
-References: <356803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_jellyfin{,-web}:_10.10.1_=E2=86=92_10.10.2_?= =?utf-8?q?=E2=86=92_10.10.3?=
+Date: Mon, 18 Nov 2024 08:26:46 +0000
+Message-ID: <356897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2482255719
-X-GitHub-Login: HPRIOR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356897
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have anything on your network intercepting DNS requests and redirecting them to a different DNS server? Do you have any non-default settings for DNS or IPv6? `::ffff:8.8.8.8` is the IPv6 compatibility address for `8.8.8.8`.
+Resolves #356716. Requires .NET SDK update, therefore depends on aa319c6f1e150efc6c21326979d40088c28564a1 (part of #355753, now merged)
 
-It looks as though all my DNS requests are going straight to my router, and I'm using the default DNS settings on my mac and router. 
+## Things done
 
-> IME dnspython does impure stuff with networking. I have my home network configured to redirect DNS requests to my internal server (because some Android phones hardcode a resolver, which prevents resolving network-local names). That breaks building dnspython unless I temporarily disable the redirect.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Is there a way to disable the test doing impure stuff? 
+---
 
-One change on my end that I can think of is an update to macOS 15.1 (24B83). However, previous versions of nixpkgs still work on my current system:
+Add a :+1: [reaction] to [pull requests you find important].
 
-> Not sure if this will help, but I was walking back through my flake.lock history to check what changed when the error occured:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/356897
+base-commit: 52f90d32ccc6788ef95cec4f9677e22698e648fd

@@ -1,32 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next-24.11 iteration 1 - 2024-11-17
-Date: Mon, 18 Nov 2024 08:23:28 +0000
-Message-ID: <356895@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] xorg.libX11: Fix spurious Xerror when running synchronized
+Date: Mon, 18 Nov 2024 08:23:29 +0000
+Message-ID: <356895.patch.9b1475f9c400@nixpkgs.nixlore.dev>
+In-Reply-To: <356895@nixpkgs.nixlore.dev>
+References: <356895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895/commits/9b1475f9c400ca704d615ae6f80de747244a8e59
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
+This backports https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/264.
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next-24.11/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-24.11-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-24.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-24.11: https://github.com/NixOS/nixpkgs/pull/354201 (kind of, for unstable/master)
-- next staging-next-24.11: #369690
+This fixes 'XIO: fatal IO error 9 (Bad file descriptor) on X server
+":102"' when GNOME's mutter is tearing down.
 
-_Some of the links above aren't really useful yet, but they should be soon._
-##### Important breakages
-_nothing notable so far_
-
+ref: https://src.fedoraproject.org/rpms/libX11/c/ddc5e3368d876332178857fbdd3dce97fe614f9c
+ref: https://gitlab.gnome.org/GNOME/mutter/-/commit/f88b54502c77000d70e30984e7903b808d947049
+(cherry picked from commit 6ac7c0c4d0e8f4fdae1f08f263f23c689f1ecb76)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/356895
-base-commit: ce81fec8878691dab602bcc1cae56e9e41f78b3c
+ pkgs/servers/x11/xorg/overrides.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index fcc9937b63b8..94158aa99fcd 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -149,6 +149,14 @@ self: super:
+ 
+   libX11 = super.libX11.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" "man" ];
++    patches = [
++      # Fix spurious Xerror when running synchronized
++      # https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/264
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/f3d6ebac35301d4ad068e307f0fbe6aa12ccbccb.patch";
++        hash = "sha256-wQNMsbQ+h9VlNiWr+r34AxvViC8fq02ZhcARRnw7O9k=";
++      })
++    ];
+     configureFlags = attrs.configureFlags or []
+       ++ malloc0ReturnsNullCrossFlag
+       ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";

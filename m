@@ -1,47 +1,108 @@
-From: "ToyVo" <ToyVo@users.noreply.github.com>
+From: "Collin Diekvoss" <Collin@Diekvoss.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nh_plus: init at 3.6.0-0
-Date: Mon, 18 Nov 2024 22:52:18 +0000
-Message-ID: <357106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nh_plus: init at 3.6.0-0
+Date: Mon, 18 Nov 2024 22:52:19 +0000
+Message-ID: <357106.patch.94142d368b17@nixpkgs.nixlore.dev>
+In-Reply-To: <357106@nixpkgs.nixlore.dev>
+References: <357106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357106/commits/94142d368b179ba8ad9f0d50bb0694b7400d426d
 X-GitHub-Login: ToyVo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there currently exists `programs.nh.package` that can be set to this. For nix-darwin to get similar options, nh_plus exists to support nix-darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix     |  6 +++
+ pkgs/by-name/nh/nh_plus/package.nix | 65 +++++++++++++++++++++++++++++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/nh/nh_plus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357106
-base-commit: 96b329f8050d026fa3490d21af1b5c58cf13b384
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 79dab21bad9e..2f65b3b66a9d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22396,6 +22396,12 @@
+     githubId = 90456;
+     name = "Rebecca (Bex) Kelly";
+   };
++  ToyVo = {
++    name = "Collin Diekvoss";
++    email = "Collin@Diekvoss.com";
++    github = "ToyVo";
++    githubId = 5168912;
++  };
+   tpw_rules = {
+     name = "Thomas Watson";
+     email = "twatson52@icloud.com";
+diff --git a/pkgs/by-name/nh/nh_plus/package.nix b/pkgs/by-name/nh/nh_plus/package.nix
+new file mode 100644
+index 000000000000..aac000d42316
+--- /dev/null
++++ b/pkgs/by-name/nh/nh_plus/package.nix
+@@ -0,0 +1,65 @@
++{
++  stdenv,
++  lib,
++  rustPlatform,
++  installShellFiles,
++  makeBinaryWrapper,
++  darwin,
++  fetchFromGitHub,
++  nix-update-script,
++  nvd,
++  nix-output-monitor,
++}:
++let
++  version = "3.6.0-0";
++  runtimeDeps = [
++    nvd
++    nix-output-monitor
++  ];
++in
++rustPlatform.buildRustPackage {
++  inherit version;
++  pname = "nh_plus";
++
++  src = fetchFromGitHub {
++    owner = "ToyVo";
++    repo = "nh_plus";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-u6rTrvXRii4wm1qs1F0/IcRDLwfEcEDxC5YO5NkL8Gg=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeBinaryWrapper
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.apple_sdk.frameworks.SystemConfiguration
++  ];
++
++  preFixup = ''
++    installShellCompletion --cmd nh \
++      --bash <("$out/bin/nh" completions --shell bash) \
++      --zsh <("$out/bin/nh" completions --shell zsh) \
++      --fish <("$out/bin/nh" completions --shell fish)
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/nh \
++      --prefix PATH : ${lib.makeBinPath runtimeDeps}
++  '';
++
++  cargoHash = "sha256-U6ff8spNpAp50QcLVQzIB9zUOGkBbd5E5S4eFD5Cdgk=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fork of nh with added support for nix-darwin and other features.";
++    homepage = "https://github.com/ToyVo/nh_plus";
++    license = lib.licenses.eupl12;
++    mainProgram = "nh";
++    maintainers = with lib.maintainers; [ ToyVo ];
++  };
++}

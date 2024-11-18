@@ -1,15 +1,55 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: fix port conflict on metrics endpoint
-Date: Mon, 18 Nov 2024 23:14:27 +0000
-Message-ID: <357105.c2484341199@nixpkgs.nixlore.dev>
-In-Reply-To: <357105@nixpkgs.nixlore.dev>
-References: <357105@nixpkgs.nixlore.dev>
+Subject: [24.11] Merkuro Calendar won't start
+Date: Mon, 18 Nov 2024 23:14:54 +0000
+Message-ID: <357111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357105#issuecomment-2484341199
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357111
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I based this on the netbird 0.32.0 release before realizing that PR was merged to master after the branch off - it would be helpful to know from @Saturn745 or @vrifox whether I should rebase this PR against the 0.31.1 release currently in the branch off (which still has the issues fixed) or if the 0.32.0 release PR should be backported as well.
+## Describe the bug
+
+QmlApplicationEngine failed to load component
+qrc:/main.qml:344:26: Type IncidenceInfoDrawer unavailable
+qrc:/IncidenceInfoDrawer.qml:111:13: Type IncidenceInfoContents unavailable
+qrc:/IncidenceInfoContents.qml:8:1: module "QtLocation" is not installed
+
+## Steps To Reproduce
+
+1. Add `kdePackages.merkuro` to `environment.systemPackages`
+2. Run `merkuro-calendar`
+
+## Expected behavior
+
+Calendar starts
+
+## Screenshots
+
+## Additional context
+
+KDE + Wayland
+
+Sounds like some dependency is not declared
+
+## Metadata
+
+## Notify maintainers
+
+@LunNova @mjm @NickCao @ttuegel
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357111

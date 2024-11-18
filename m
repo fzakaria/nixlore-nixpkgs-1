@@ -1,109 +1,120 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python312Packages.sqlfmt: refactor
-Date: Mon, 18 Nov 2024 15:36:59 +0000
-Message-ID: <356997.patch.e3b12254fbdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] harlequin: enable tests
+Date: Mon, 18 Nov 2024 15:37:00 +0000
+Message-ID: <356997.patch.f673b7793387@nixpkgs.nixlore.dev>
 In-Reply-To: <356997@nixpkgs.nixlore.dev>
 References: <356997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356997/commits/e3b12254fbdcb9b9e28dbfff274e6478265b8c8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356997/commits/f673b779338786f6553c7118ed1703fa6072260e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlfmt/default.nix         | 46 +++++++++++--------
- 1 file changed, 26 insertions(+), 20 deletions(-)
+ pkgs/by-name/ha/harlequin/package.nix | 57 ++++++++++++++++++---------
+ 1 file changed, 38 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlfmt/default.nix b/pkgs/development/python-modules/sqlfmt/default.nix
-index 6b35dbcfc44f..3d191ea49208 100644
---- a/pkgs/development/python-modules/sqlfmt/default.nix
-+++ b/pkgs/development/python-modules/sqlfmt/default.nix
-@@ -1,17 +1,20 @@
- {
-   lib,
-+  black,
-   buildPythonPackage,
--  fetchPypi,
-+  click,
-   fetchFromGitHub,
-+  fetchPypi,
-+  gitpython,
-   importlib-metadata,
--  black,
--  poetry-core,
--  click,
-   jinja2,
-   platformdirs,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-   tomli,
-   tqdm,
--  gitpython,
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index 6451391a4d83..4f9afa90bd28 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -6,6 +6,7 @@
+   testers,
+   nix-update-script,
+   versionCheckHook,
++  glibcLocales,
+   withPostgresAdapter ? true,
+   withBigQueryAdapter ? true,
  }:
- 
- buildPythonPackage rec {
-@@ -19,6 +22,8 @@ buildPythonPackage rec {
-   version = "0.23.3";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.9";
-+
-   src = fetchFromGitHub {
-     owner = "tconbeer";
-     repo = "sqlfmt";
-@@ -26,9 +31,9 @@ buildPythonPackage rec {
-     hash = "sha256-kbluj29P1HwTaCYv1Myslak9s8FFm2e/eHdGgi3H4i0=";
+@@ -21,34 +22,32 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-ov9pMvFzJAMfOM7JeSgnp6dZ424GiRaH7W5OCKin9Jk=";
    };
  
--  build-system = [
+-  build-system = with python3Packages; [
 -    poetry-core
 -  ];
-+  pythonRelaxDeps = [ "platformdirs" ];
++  pythonRelaxDeps = [ "textual" ];
 +
-+  build-system = [ poetry-core ];
++  build-system = with python3Packages; [ poetry-core ];
++
++  nativeBuildInputs = [ glibcLocales ];
  
-   dependencies = [
-     click
-@@ -40,25 +45,26 @@ buildPythonPackage rec {
-   ];
- 
-   optional-dependencies = {
--    jinjafmt = [
--      black
--    ];
--    sqlfmt_primer = [
--      gitpython
--    ];
-+    jinjafmt = [ black ];
-+    sqlfmt_primer = [ gitpython ];
-   };
+   dependencies =
+     with python3Packages;
+     [
+-      textual
+-      textual-fastdatatable
+-      textual-textarea
+       click
+-      rich-click
+       duckdb
+-      sqlfmt
+-      platformdirs
+       importlib-metadata
+-      tomlkit
+-      questionary
+       numpy
+       packaging
++      platformdirs
++      questionary
++      rich-click
++      sqlfmt
++      textual
++      textual-fastdatatable
++      textual-textarea
++      tomlkit
+     ]
+     ++ lib.optionals withPostgresAdapter [ harlequin-postgres ]
+     ++ lib.optionals withBigQueryAdapter [ harlequin-bigquery ];
  
 -  pythonRelaxDeps = [
--    "platformdirs"
+-    "textual"
 -  ];
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+-
+   pythonImportsCheck = [
+     "harlequin"
+     "harlequin_duckdb"
+@@ -60,17 +59,37 @@ python3Packages.buildPythonApplication rec {
+     updateScript = nix-update-script { };
+   };
  
--  pythonImportsCheck = [
--    "sqlfmt"
--  ];
+-  nativeCheckInputs = [
+-    versionCheckHook
 +  preCheck = ''
 +    export HOME=$(mktemp -d)
-+    export PATH="$PATH:$out/bin";
 +  '';
 +
-+  pythonImportsCheck = [ "sqlfmt" ];
++  nativeCheckInputs =
++    [
++      versionCheckHook
++    ]
++    ++ (with python3Packages; [
++      pytest-asyncio
++      pytestCheckHook
++    ]);
++
++  disabledTests = [
++    # Tests require network access
++    "test_connect_extensions"
++    "test_connect_prql"
++  ];
++
++  disabledTestPaths = [
++    # Tests requires more setup
++    "tests/functional_tests/"
+   ];
  
    meta = {
-     description = "Sqlfmt formats your dbt SQL files so you don't have to";
-     homepage = "https://github.com/tconbeer/sqlfmt";
-+    changelog = "https://github.com/tconbeer/sqlfmt/blob/${src.rev}/CHANGELOG.md";
-     license = lib.licenses.asl20;
+     description = "The SQL IDE for Your Terminal";
+     homepage = "https://harlequin.sh";
+-    mainProgram = "harlequin";
++    changelog = "https://github.com/tconbeer/harlequin/releases/tag/v${version}";
+     license = lib.licenses.mit;
++    mainProgram = "harlequin";
      maintainers = with lib.maintainers; [ pcboy ];
-     mainProgram = "sqlfmt";
+     platforms = lib.platforms.unix;
+-    changelog = "https://github.com/tconbeer/harlequin/releases/tag/v${version}";
+   };
+ }

@@ -1,47 +1,103 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corretto{11,17,21}: {11.0.24.8.1,17.0.12.7.1,21.0.4.7.1} -> {11.0.25.9.1,17.0.13.11.1,21.0.5.11.1}
-Date: Mon, 18 Nov 2024 15:01:29 +0000
-Message-ID: <356982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corretto{11,17,21}: {11.0.24.8.1,17.0.12.7.1,21.0.4.7.1} -> {11.0.25.9.1,17.0.13.11.1,21.0.5.11.1}
+Date: Mon, 18 Nov 2024 15:01:30 +0000
+Message-ID: <356982.patch.71936fca9802@nixpkgs.nixlore.dev>
+In-Reply-To: <356982@nixpkgs.nixlore.dev>
+References: <356982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356982/commits/71936fca9802aa6e0f500cd7f7050e2d70de8efb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #356964
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/corretto/11.nix        |  4 ++--
+ pkgs/development/compilers/corretto/17.nix        |  4 ++--
+ pkgs/development/compilers/corretto/21.nix        |  4 ++--
+ .../compilers/corretto/mk-corretto.nix            | 15 ++++++---------
+ 4 files changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/356982
-base-commit: d8ddabfaab0e82d3efb1e8266124f5deee06c4e9
+diff --git a/pkgs/development/compilers/corretto/11.nix b/pkgs/development/compilers/corretto/11.nix
+index c1bf6347947c..6094f07057a0 100644
+--- a/pkgs/development/compilers/corretto/11.nix
++++ b/pkgs/development/compilers/corretto/11.nix
+@@ -26,12 +26,12 @@ let
+       # Corretto, too.
+       "--disable-warnings-as-errors"
+     ];
+-    version = "11.0.24.8.1";
++    version = "11.0.25.9.1";
+     src = fetchFromGitHub {
+       owner = "corretto";
+       repo = "corretto-11";
+       rev = version;
+-      sha256 = "sha256-MD/ipEulQCEgfqqa0QQrD6x6GQwirQfb8OT2UBDLYEE=";
++      hash = "sha256-ewGGj4BHmwoPdULeT3PSI0Fo9T3cFbTO7cZXhzuKISY=";
+     };
+   };
+ in
+diff --git a/pkgs/development/compilers/corretto/17.nix b/pkgs/development/compilers/corretto/17.nix
+index 90ca350a355d..ec1c7d759798 100644
+--- a/pkgs/development/compilers/corretto/17.nix
++++ b/pkgs/development/compilers/corretto/17.nix
+@@ -21,12 +21,12 @@ let
+       ;
+     jdk = jdk17;
+     gradle = gradle_7;
+-    version = "17.0.12.7.1";
++    version = "17.0.13.11.1";
+     src = fetchFromGitHub {
+       owner = "corretto";
+       repo = "corretto-17";
+       rev = version;
+-      sha256 = "sha256-aRn1hqaqNsBkp2jHHkwMKc8cNiBM+TYVm3tVMPJJ1YE=";
++      hash = "sha256-2jMre5aI02uDFjSgToTyVNriyb4EuZ01lKsNi822o5Q=";
+     };
+   };
+ in
+diff --git a/pkgs/development/compilers/corretto/21.nix b/pkgs/development/compilers/corretto/21.nix
+index a5ab64d02c24..731eecca1fb3 100644
+--- a/pkgs/development/compilers/corretto/21.nix
++++ b/pkgs/development/compilers/corretto/21.nix
+@@ -21,12 +21,12 @@ let
+       ;
+     jdk = jdk21;
+     gradle = gradle_7;
+-    version = "21.0.4.7.1";
++    version = "21.0.5.11.1";
+     src = fetchFromGitHub {
+       owner = "corretto";
+       repo = "corretto-21";
+       rev = version;
+-      sha256 = "sha256-EQqktd2Uz9PhkCaqvbuzmONcSiRppQ40tpLB3mqu2wo=";
++      hash = "sha256-Df2Pq2aPrTxD4FeqG12apE/USfQULmMGsDsgXrmCINc=";
+     };
+   };
+ in
+diff --git a/pkgs/development/compilers/corretto/mk-corretto.nix b/pkgs/development/compilers/corretto/mk-corretto.nix
+index 0de05fb0f6c8..ae77a19385e9 100644
+--- a/pkgs/development/compilers/corretto/mk-corretto.nix
++++ b/pkgs/development/compilers/corretto/mk-corretto.nix
+@@ -117,14 +117,11 @@ jdk.overrideAttrs (
+     # Some of the OpenJDK derivation set their `pos` by hand. We need to
+     # overwrite this in order to point to Corretto, not OpenJDK.
+     pos = __curPos;
+-    meta =
+-      with lib;
+-      oldAttrs.meta
+-      // {
+-        homepage = "https://aws.amazon.com/corretto";
+-        license = licenses.gpl2Only;
+-        description = "Amazon's distribution of OpenJDK";
+-        maintainers = with maintainers; [ rollf ];
+-      };
++    meta = oldAttrs.meta // {
++      homepage = "https://aws.amazon.com/corretto";
++      license = lib.licenses.gpl2Only;
++      description = "Amazon's distribution of OpenJDK";
++      maintainers = with lib.maintainers; [ rollf ];
++    };
+   }
+ )

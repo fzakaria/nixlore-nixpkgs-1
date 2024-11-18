@@ -1,15 +1,15 @@
-From: "yelite" <yelite@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opentelemetry-collector-contrib
-Date: Mon, 18 Nov 2024 03:36:13 +0000
-Message-ID: <356708.c2481877944@nixpkgs.nixlore.dev>
-In-Reply-To: <356708@nixpkgs.nixlore.dev>
-References: <356708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0: 1.7.1 -> 1.7.3
+Date: Mon, 18 Nov 2024 03:36:17 +0000
+Message-ID: <356729.merged.1731900977@nixpkgs.nixlore.dev>
+In-Reply-To: <356729@nixpkgs.nixlore.dev>
+References: <356729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356708#issuecomment-2481877944
-X-GitHub-Login: yelite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356729
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's caused by https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/34844. Generated code is removed.
+Merged into master as 9cd949255c7c5608fbb7eac2b36452fc79b87dbc.

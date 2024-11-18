@@ -1,34 +1,19 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_jellyfin{,-web}:_10.10.1_=E2=86=92_10.10.2_?= =?utf-8?q?=E2=86=92_10.10.3?=
-Date: Mon, 18 Nov 2024 08:42:40 +0000
-Message-ID: <356897.c2482290717@nixpkgs.nixlore.dev>
-In-Reply-To: <356897@nixpkgs.nixlore.dev>
-References: <356897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alexandria: 0.12.0 -> 0.13.1
+Date: Mon, 18 Nov 2024 08:44:04 +0000
+Message-ID: <356800.r2441874440@nixpkgs.nixlore.dev>
+In-Reply-To: <356800@nixpkgs.nixlore.dev>
+References: <356800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356897#issuecomment-2482290717
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356800#pullrequestreview-2441874440
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To test:
-```sh
-# Fetch dotnet updates
-git fetch https://github.com/corngood/nixpkgs dotnet-next
-git checkout FETCH_HEAD
-# [OPTIONAL] Rebase on top of trunk
-git fetch https://github.com/nixos/nixpkgs master
-git rebase FETCH_HEAD
+Approved.
 
-# (Optionally, instead you could do:)
-# git checkout <whatever branch you want>
-# git fetch https://github.com/corngood/nixpkgs dotnet-next
-# git cherry-pick upstream/master..FETCH_HEAD
+LGTM
 
-# Cherry-pick Jellyfin update commit
-git fetch https://github.com/vikanezrimaya/nixpkgs jellyfin-10.10.2
-git cherry-pick FETCH_HEAD
-# Build
-nix build .#jellyfin
-```
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

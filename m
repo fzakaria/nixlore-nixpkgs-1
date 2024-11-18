@@ -1,108 +1,36 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `tensoflow-bin: unsupported configuration: x86_64-darwin_312` / `beets-2.0.0` evaluation error
-Date: Mon, 18 Nov 2024 14:15:47 +0000
-Message-ID: <356030.c2483168535@nixpkgs.nixlore.dev>
-In-Reply-To: <356030@nixpkgs.nixlore.dev>
-References: <356030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] porn-vault: init at 0.30.0-rc.11
+Date: Mon, 18 Nov 2024 14:31:25 +0000
+Message-ID: <355785.rc1846689439@nixpkgs.nixlore.dev>
+In-Reply-To: <355785.rc1846622400@nixpkgs.nixlore.dev>
+References: <355785@nixpkgs.nixlore.dev> <355785.rc1846622400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356030#issuecomment-2483168535
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355785#discussion_r1846689439
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hmm nice, are you talking about using Hydra's eval errors?
-> 
-> No, you can just run `nix build --system x86_64-darwin` on any machine. `nix-instantiate` also does the trick.
+> diff --git a/pkgs/by-name/po/porn-vault/Cargo.lock b/pkgs/by-name/po/porn-vault/Cargo.lock
 
-Hmm are you sure? First of all, there are no docs for that in `nix build --help`, 2ndly: 
-
+I get
 ```
-nix build --system x86_64-darwin -Lf. python312Packages.tensorflow-bin
+Running phase: buildPhase
+Traceback (most recent call last):
+  File "/nix/store/rhm7zn3pxrm6805v5fkbvyrxa53yf8fb-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 283, in <module>
+    main()
+  File "/nix/store/rhm7zn3pxrm6805v5fkbvyrxa53yf8fb-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 279, in main
+    subcommand_func()
+  File "/nix/store/rhm7zn3pxrm6805v5fkbvyrxa53yf8fb-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 270, in <lambda>
+    "create-vendor-staging": lambda: create_vendor_staging(lockfile_path=Path(sys.argv[2]), out_dir=Path(sys.argv[3])),
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/rhm7zn3pxrm6805v5fkbvyrxa53yf8fb-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 95, in create_vendor_staging
+    cargo_toml = load_toml(lockfile_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/rhm7zn3pxrm6805v5fkbvyrxa53yf8fb-fetch-cargo-vendor-util/bin/fetch-cargo-vendor-util", line 20, in load_toml
+    with open(path, "rb") as f:
+         ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'Cargo.lock'
 ```
-
-Doesn't return me that eval error with `jaraco-path`, but rather:
-
-```
-error:
-       … while evaluating the attribute 'drvPath'
-         at /home/doron/repos/nixpkgs/lib/customisation.nix:365:7:
-          364|     in commonAttrs // {
-          365|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          366|       outPath = assert condition; drv.outPath;
-
-       … while evaluating the attribute 'drvPath'
-         at /home/doron/repos/nixpkgs/lib/customisation.nix:365:7:
-          364|     in commonAttrs // {
-          365|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          366|       outPath = assert condition; drv.outPath;
-
-       … in the condition of the assert statement
-         at /home/doron/repos/nixpkgs/lib/customisation.nix:365:17:
-          364|     in commonAttrs // {
-          365|       drvPath = assert condition; drv.drvPath;
-             |                 ^
-          366|       outPath = assert condition; drv.outPath;
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: Package ‘python3.12-tensorflow-2.18.0’ in /home/doron/repos/nixpkgs/pkgs/development/python-modules/tensorflow/bin.nix:227 is not available on the requested hostPlatform:
-         hostPlatform.config = "x86_64-apple-darwin"
-         package.meta.platforms = [
-           "aarch64-linux"
-           "armv5tel-linux"
-           "armv6l-linux"
-           "armv7a-linux"
-           "armv7l-linux"
-           "i686-linux"
-           "loongarch64-linux"
-           "m68k-linux"
-           "microblaze-linux"
-           "microblazeel-linux"
-           "mips-linux"
-           "mips64-linux"
-           "mips64el-linux"
-           "mipsel-linux"
-           "powerpc64-linux"
-           "powerpc64le-linux"
-           "riscv32-linux"
-           "riscv64-linux"
-           "s390-linux"
-           "s390x-linux"
-           "x86_64-linux"
-           "x86_64-darwin"
-           "i686-darwin"
-           "aarch64-darwin"
-           "armv7a-darwin"
-           "i686-cygwin"
-           "x86_64-cygwin"
-           "aarch64-windows"
-           "x86_64-windows"
-           "i686-windows"
-           "i686-freebsd"
-           "x86_64-freebsd"
-         ]
-         package.meta.badPlatforms = [
-           "x86_64-darwin"
-         ]
-       , refusing to evaluate.
-
-       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnsupportedSystem = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnsupportedSystem = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
+which makes sense, since if we don't have a lock there's no guarantee the hash won't change if a new minor release of some lib releases

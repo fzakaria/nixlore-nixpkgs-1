@@ -1,15 +1,17 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reformat Nixpkgs
-Date: Sun, 17 Nov 2024 18:50:55 +0000
-Message-ID: <322520.c2481425864@nixpkgs.nixlore.dev>
-In-Reply-To: <322520@nixpkgs.nixlore.dev>
-References: <322520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaderc: 2024.0 -> 2024.1
+Date: Mon, 18 Nov 2024 11:59:15 +0000
+Message-ID: <322143.c2482839077@nixpkgs.nixlore.dev>
+In-Reply-To: <322143@nixpkgs.nixlore.dev>
+References: <322143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322520#issuecomment-2481425864
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322143#issuecomment-2482839077
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we include `formatter = forAllSystems (system: self.legacyPackages.${system}.nixfmt-rfc-style);` in flake.nix?
+@ofborg build shaderc
+
+(timeout due to dependencies)

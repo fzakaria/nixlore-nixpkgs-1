@@ -1,49 +1,165 @@
-From: "adrlau" <adrlau@users.noreply.github.com>
+From: "Adrian G L" <adrian@lauterer.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qbittorrent: init module qbittorrent
-Date: Mon, 18 Nov 2024 15:52:57 +0000
-Message-ID: <357000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qbittorrent: init module qbittorrentvvvvvv
+Date: Mon, 18 Nov 2024 15:52:58 +0000
+Message-ID: <357000.patch.1b7a75a9d2d3@nixpkgs.nixlore.dev>
+In-Reply-To: <357000@nixpkgs.nixlore.dev>
+References: <357000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357000/commits/1b7a75a9d2d395210c0910cf68fc0f2cfbc405f8
 X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried making a nixos module for qbittorrent-nox.
-
-It seems to work but have not really battle tested.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/torrent/qbittorrent.nix  | 140 ++++++++++++++++++
+ 1 file changed, 140 insertions(+)
+ create mode 100644 nixos/modules/services/torrent/qbittorrent.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357000
-base-commit: 40641d0a8476b34fdc9075865770cb49ba701000
+diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+new file mode 100644
+index 000000000000..2dd6ff909be4
+--- /dev/null
++++ b/nixos/modules/services/torrent/qbittorrent.nix
+@@ -0,0 +1,140 @@
++{
++  lib,
++  pkgs,
++  config,
++  ...
++}:
++
++let
++  cfg = config.services.qbittorrent-nox;
++  settingsFormat = pkgs.formats.ini { };
++
++  confirmLegalNoticeString = if cfg.confirmLegalNotice then "--confirm-legal-notice" else "";
++
++in
++{
++  options = {
++    services.qbittorrent-nox = {
++      enable = lib.mkEnableOption "Enable qBittorrent-nox service";
++
++      settings = lib.mkOption {
++        type = lib.types.submodule { freeformType = settingsFormat.type; };
++        default = { };
++        description = lib.mdDoc ''
++          qBittorrent settings. These will be merged with the default settings.
++          Settings defined here will override the defaults.
++          Se https://github.com/qbittorrent/qBittorrent/wiki/Explanation-of-Options-in-qBittorrent
++        '';
++      };
++
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 8080;
++        description = "Port for the web UI.";
++      };
++
++      torrentPort = lib.mkOption {
++        type = lib.types.port;
++        default = 6881;
++        description = "Port for torrenting.";
++      };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "qbittorrent";
++        description = "User to run the service.";
++      };
++
++      group = lib.mkOption {
++        type = lib.types.str;
++        default = "qbittorrent";
++        description = "Group to run the service.";
++      };
++
++      package = lib.mkOption {
++        type = lib.types.package;
++        default = pkgs.qbittorrent-nox;
++        description = "Package to use for the service.";
++      };
++
++      stateDir = lib.mkOption {
++        type = lib.types.path;
++        default = "/var/lib/qbittorrent";
++        description = "Directory for qBittorrent-nox data.";
++      };
++
++      confirmLegalNotice = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          qBittorrent is a file sharing program. When you run a torrent, its data will be made available to others by means of upload. Any content you share is your sole responsibility.
++
++          If you confirm the legal notice you can enable this option.
++        '';
++      };
++
++    };
++  };
++  config = lib.mkIf cfg.enable {
++    systemd.services.qbittorrent-nox = {
++      description = "qBittorrent-nox Service";
++      wants = [ "network-online.target" ];
++      after = [
++        "network.target"
++        "network-online.target"
++        "nss-lookup.target"
++      ];
++      wantedBy = [ "multi-user.target" ];
++      path = [
++        cfg.package
++        cfg.stateDir
++      ];
++
++      preStart = ''
++        # Ensure proper permissions on directories
++        mkdir -p ${cfg.stateDir}
++        chown ${cfg.user}:${cfg.group} ${cfg.stateDir}
++
++        # Create config directory if it doesn't exist
++        mkdir -p ${cfg.stateDir}/qBittorrent/config
++        chown ${cfg.user}:${cfg.group} ${cfg.stateDir}/qBittorrent
++        chown ${cfg.user}:${cfg.group} ${cfg.stateDir}/qBittorrent/config
++
++        # Generate config file if settings are provided
++        ${lib.optionalString (cfg.settings != { }) ''
++          cp ${settingsFormat.generate "qBittorrent.conf" cfg.settings} ${cfg.stateDir}/qBittorrent/config/qBittorrent.conf
++          chown ${cfg.user}:${cfg.group} ${cfg.stateDir}/qBittorrent/config/qBittorrent.conf
++          chmod 600 ${cfg.stateDir}/qBittorrent/config/qBittorrent.conf
++        ''}
++      '';
++
++      serviceConfig = {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        WorkingDirectory = cfg.stateDir;
++        Restart = "always";
++        RuntimeDirectory = "qbittorrent";
++        RuntimeDirectoryMode = "0755";
++        StateDirectory = "qbittorrent";
++        StateDirectoryMode = "0755";
++        ReadWritePaths = [ cfg.stateDir ];
++        ExecStart = "${cfg.package}/bin/qbittorrent-nox --profile=${cfg.stateDir} --webui-port=${builtins.toString cfg.port} --torrenting-port=${builtins.toString cfg.torrentPort} ${confirmLegalNoticeString}";
++      };
++
++    };
++
++    users.users = lib.mkIf (cfg.user == "qbittorrent") {
++      qbittorrent = {
++        isSystemUser = true;
++        group = cfg.group;
++        home = cfg.stateDir;
++        useDefaultShell = true;
++        createHome = true;
++      };
++    };
++
++    users.groups = lib.mkIf (cfg.group == "qbittorrent") { qbittorrent = { }; };
++
++  };
++}

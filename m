@@ -1,47 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gotemplate: 3.9.2 -> 3.10.1
-Date: Mon, 18 Nov 2024 22:01:22 +0000
-Message-ID: <356248.c2484222603@nixpkgs.nixlore.dev>
+Date: Mon, 18 Nov 2024 22:02:42 +0000
+Message-ID: <356248.r2443824073@nixpkgs.nixlore.dev>
 In-Reply-To: <356248@nixpkgs.nixlore.dev>
 References: <356248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356248#issuecomment-2484222603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356248#pullrequestreview-2443824073
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM thanks !
 
-Command: `nixpkgs-review pr 356248`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gotemplate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gotemplate
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gotemplate
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gotemplate
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

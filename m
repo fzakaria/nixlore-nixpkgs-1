@@ -1,18 +1,29 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.defaultTypeMerge: refactor functor.{payload,wrapped} merging
-Date: Tue, 19 Nov 2024 08:29:07 +0000
-Message-ID: <350906.c2485020847@nixpkgs.nixlore.dev>
-In-Reply-To: <350906@nixpkgs.nixlore.dev>
-References: <350906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gower: init at 0.1.2
+Date: Tue, 19 Nov 2024 08:33:53 +0000
+Message-ID: <350747.rc1847893852@nixpkgs.nixlore.dev>
+In-Reply-To: <350747.patch.0af8b18cef1a@nixpkgs.nixlore.dev>
+References: <350747@nixpkgs.nixlore.dev> <350747.patch.0af8b18cef1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350906#issuecomment-2485020847
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350747#discussion_r1847893852
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil Just pushed all the updates we made.
-I am wondering: Since we now decided that `wrapped` + `payload` is an error. This means `attrsWith` and the resulting types `attrsOf` and `layzAttrsOf` must use `payload` exlucsively. This could potentially break downstream code that relies on `functor.wrapped`
+> diff --git a/pkgs/development/python-modules/gower/default.nix b/pkgs/development/python-modules/gower/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +buildPythonPackage rec {
+> +
+> +  pname = "gower";
+> +  version = "0.1.2";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    inherit pname version;
 
-So maybe we should add a warning instead of a hard failure?
+```suggestion
+```
+bad rebase

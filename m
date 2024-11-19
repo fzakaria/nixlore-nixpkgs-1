@@ -1,98 +1,138 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/93] libretro.parallel-n64: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:19 +0000
-Message-ID: <357228.patch.1556d2c6de2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 62/93] libretro.pcsx2: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:20 +0000
+Message-ID: <357228.patch.bbb92a0b2700@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/1556d2c6de2ba0d623d035806c3ba8268dcbb910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/bbb92a0b2700def4c2dc9bf769d5eec85c8376d9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 19 +--------
- .../retroarch/cores/parallel-n64.nix          | 42 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/parallel-n64.nix
+ .../emulators/retroarch/cores.nix             | 37 +----------
+ .../emulators/retroarch/cores/pcsx2.nix       | 64 +++++++++++++++++++
+ 2 files changed, 65 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/pcsx2.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index f3d922b7a7a7..65c6a342dde3 100644
+index 65c6a342dde3..c0b1919c4bc3 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -209,24 +209,7 @@ lib.makeScope newScope (self: rec {
+@@ -211,42 +211,7 @@ lib.makeScope newScope (self: rec {
  
-   opera = self.callPackage ./cores/opera.nix {  };
+   parallel-n64 = self.callPackage ./cores/parallel-n64.nix {  };
  
--  parallel-n64 = mkLibretroCore {
--    core = "parallel-n64";
--    extraBuildInputs = [ libGLU libGL libpng ];
--    makefile = "Makefile";
--    makeFlags = [
--      "HAVE_PARALLEL=1"
--      "HAVE_PARALLEL_RSP=1"
--      "ARCH=${stdenv.hostPlatform.parsed.cpu.name}"
+-  pcsx2 = mkLibretroCore {
+-    core = "pcsx2";
+-    extraNativeBuildInputs = [
+-      cmake
+-      gettext
+-      pkg-config
 -    ];
--    postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
--      sed -i -e '1 i\CPUFLAGS += -DARM_FIX -DNO_ASM -DARM_ASM -DDONT_WANT_ARM_OPTIMIZATIONS -DARM64' Makefile \
--      && sed -i -e 's,CPUFLAGS  :=,,g' Makefile
+-    extraBuildInputs = [
+-      libaio
+-      libGL
+-      libGLU
+-      libpcap
+-      libpng
+-      libxml2
+-      xz
+-      xxd
+-    ];
+-    makefile = "Makefile";
+-    cmakeFlags = [ "-DLIBRETRO=ON" ];
+-    # remove ccache
+-    postPatch = ''
+-      substituteInPlace CMakeLists.txt --replace "ccache" ""
 -    '';
+-    postBuild = "cd pcsx2";
+-    # causes redefinition of _FORTIFY_SOURCE
+-    hardeningDisable = [ "fortify3" ];
+-    # FIXME: multiple build errors with GCC13.
+-    # Unlikely to be fixed until we switch to libretro/pcsx2 that is a more
+-    # up-to-date port (but still WIP).
+-    stdenv = gcc12Stdenv;
 -    meta = {
--      description = "Parallel Mupen64plus rewrite for libretro";
--      license = lib.licenses.gpl3Only;
+-      description = "Port of PCSX2 to libretro";
+-      license = lib.licenses.gpl3Plus;
+-      platforms = lib.platforms.x86;
 -    };
 -  };
-+  parallel-n64 = self.callPackage ./cores/parallel-n64.nix {  };
++  pcsx2 = self.callPackage ./cores/pcsx2.nix {  };
  
-   pcsx2 = mkLibretroCore {
-     core = "pcsx2";
-diff --git a/pkgs/applications/emulators/retroarch/cores/parallel-n64.nix b/pkgs/applications/emulators/retroarch/cores/parallel-n64.nix
+   pcsx-rearmed = mkLibretroCore {
+     core = "pcsx_rearmed";
+diff --git a/pkgs/applications/emulators/retroarch/cores/pcsx2.nix b/pkgs/applications/emulators/retroarch/cores/pcsx2.nix
 new file mode 100644
-index 000000000000..f6ba71d47c63
+index 000000000000..d24311b4df62
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/parallel-n64.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/applications/emulators/retroarch/cores/pcsx2.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
-+  stdenv,
++  cmake,
 +  fetchFromGitHub,
++  gcc12Stdenv,
++  gettext,
 +  libGL,
 +  libGLU,
++  libaio,
++  libpcap,
 +  libpng,
++  libxml2,
 +  mkLibretroCore,
++  pkg-config,
++  xxd,
++  xz,
 +}:
 +mkLibretroCore {
-+  core = "parallel-n64";
-+  version = "unstable-2024-10-21";
++  core = "pcsx2";
++  version = "unstable-2023-01-30";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "parallel-n64";
-+    rev = "e372c5e327dcd649e9d840ffc3d88480b6866eda";
-+    hash = "sha256-q4octB5XDdl4PtLYVZfBgydVBNaOwzu9dPBY+Y68lVo=";
++    repo = "lrps2";
++    rev = "f3c8743d6a42fe429f703b476fecfdb5655a98a9";
++    hash = "sha256-0piCNWX7QbZ58KyTlWp4h1qLxXpi1z6ML8sBHMTvCY4=";
 +  };
 +
++  extraNativeBuildInputs = [
++    cmake
++    gettext
++    pkg-config
++  ];
 +  extraBuildInputs = [
-+    libGLU
++    libaio
 +    libGL
++    libGLU
++    libpcap
 +    libpng
++    libxml2
++    xz
++    xxd
 +  ];
 +  makefile = "Makefile";
-+  makeFlags = [
-+    "HAVE_PARALLEL=1"
-+    "HAVE_PARALLEL_RSP=1"
-+    "ARCH=${stdenv.hostPlatform.parsed.cpu.name}"
-+  ];
-+  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+    sed -i -e '1 i\CPUFLAGS += -DARM_FIX -DNO_ASM -DARM_ASM -DDONT_WANT_ARM_OPTIMIZATIONS -DARM64' Makefile \
-+    && sed -i -e 's,CPUFLAGS  :=,,g' Makefile
++  cmakeFlags = [ "-DLIBRETRO=ON" ];
++  # remove ccache
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail "ccache" ""
 +  '';
++  postBuild = "cd pcsx2";
++  # causes redefinition of _FORTIFY_SOURCE
++  hardeningDisable = [ "fortify3" ];
++  # FIXME: multiple build errors with GCC13.
++  # Unlikely to be fixed until we switch to libretro/pcsx2 that is a more
++  # up-to-date port (but still WIP).
++  stdenv = gcc12Stdenv;
 +
 +  meta = {
-+    description = "Parallel Mupen64plus rewrite for libretro";
-+    homepage = "https://github.com/libretro/parallel-n64";
-+    license = lib.licenses.gpl3Only;
++    description = "Port of PCSX2 to libretro";
++    homepage = "https://github.com/libretro/lrps2";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.x86;
 +  };
 +}

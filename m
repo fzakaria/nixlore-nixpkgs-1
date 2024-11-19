@@ -1,40 +1,25 @@
-From: "wueestry" <wueestry@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud non-default datadir results in empty configuration directory
-Date: Tue, 19 Nov 2024 05:20:26 +0000
-Message-ID: <356973.c2484732106@nixpkgs.nixlore.dev>
-In-Reply-To: <356973@nixpkgs.nixlore.dev>
-References: <356973@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-dnspython-2.6.1
+Date: Tue, 19 Nov 2024 05:23:16 +0000
+Message-ID: <356803.c2484734986@nixpkgs.nixlore.dev>
+In-Reply-To: <356803@nixpkgs.nixlore.dev>
+References: <356803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356973#issuecomment-2484732106
-X-GitHub-Login: wueestry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356803#issuecomment-2484734986
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean exactly? If I `umount` the datadir and then restart `nextcloud-setup.service` manually, there is nothing, just the empty mount folder. If I then rebuild the system the drive is then mounted automatically again.
 
-This is how I currently mount the filesystem
-```
-  fileSystems."/mnt/storage" = {
-    device = "/dev/disk/by-uuid/4ece4a2c-f2bb-4017-84e7-072233329253";
-    fsType = "btrfs";
-  };
-```
+> @gshpychka what does nix-info say about your system?
 
-I also have tried if adding
 ```
-  systemd.services."nextcloud-setup" = {
-    requires = ["mnt-storage.mount"];
-    after = ["mnt-storage.mount"];
-  };
-```
-could help solving the timing issue. But no luck.
-
-My current workaround is using a bind mount, which works, but is probably not the most elegant solution.
-```
-    fileSystems."/var/lib/nextcloud" = {
-      device = "/mnt/storage/nextcloud";
-      options = [ "bind" ];
-    };
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.0.0, macOS 15.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/qsmvjnr03r913hmmkiis39jw6ls8d5jl-source`
 ```

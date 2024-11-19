@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] postgresql_17: init at 17.0
-Date: Tue, 19 Nov 2024 12:18:21 +0000
-Message-ID: <351253.c2485560747@nixpkgs.nixlore.dev>
-In-Reply-To: <351253@nixpkgs.nixlore.dev>
-References: <351253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Fix registry port
+Date: Tue, 19 Nov 2024 16:29:20 +0000
+Message-ID: <351496.r2446000341@nixpkgs.nixlore.dev>
+In-Reply-To: <351496@nixpkgs.nixlore.dev>
+References: <351496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351253#issuecomment-2485560747
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351496#pullrequestreview-2446000341
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure where to write, hope this isn't too bad of a place.
+Approved.
 
-Not too bad of a place, but even better is #348223. If you could help pushing that forward, e.g. via testing etc., that would be good.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

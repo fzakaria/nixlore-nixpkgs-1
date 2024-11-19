@@ -1,49 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] containerd: 1.7.23 -> 2.0.0
-Date: Tue, 19 Nov 2024 04:19:47 +0000
-Message-ID: <356618.c2484675916@nixpkgs.nixlore.dev>
-In-Reply-To: <356618@nixpkgs.nixlore.dev>
-References: <356618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
+Date: Tue, 19 Nov 2024 04:27:59 +0000
+Message-ID: <356862.c2484682785@nixpkgs.nixlore.dev>
+In-Reply-To: <356862@nixpkgs.nixlore.dev>
+References: <356862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#issuecomment-2484675916
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2484682785
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356618`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 20 packages built:
-
-- airlift
-- airlift.dist
-- charliecloud
-- containerd
-- containerd.doc
-- containerd.man
-- devcontainer
-- docker
-- docker-gc
-- docker-sbom
-- docker_25
-- docker_26
-- flintlock
-- fn-cli
-- nomad-driver-containerd
-- pipework
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- python312Packages.jupyter-repo2docker
-- python312Packages.jupyter-repo2docker.dist
+FYI `qsv` is already being updated to the new fetcher in https://github.com/NixOS/nixpkgs/pull/356504 - no need for [`0027ca3` (#356862)](https://github.com/NixOS/nixpkgs/pull/356862/commits/0027ca3a04aee8c825ee7f6bd4813e8d9c9537de).

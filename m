@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] azure-cli-extensions.devcenter: 6.0.1 -> 6.1.0
-Date: Tue, 19 Nov 2024 12:12:16 +0000
-Message-ID: <357241.patch.e3a1939d6375@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] azure-cli-extensions.dns-resolver: 0.2.0 -> 1.0.0
+Date: Tue, 19 Nov 2024 12:12:17 +0000
+Message-ID: <357241.patch.70a1a9985e18@nixpkgs.nixlore.dev>
 In-Reply-To: <357241@nixpkgs.nixlore.dev>
 References: <357241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357241/commits/e3a1939d63750e314baa46e962e590dc22196f4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357241/commits/70a1a9985e18aeaeeb0a4fb56584ce31e7ebb5d7
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index d849eb6e13e3..cda8dd225a5e 100644
+index cda8dd225a5e..50bae676197b 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -344,9 +344,9 @@
+@@ -372,9 +372,9 @@
    },
-   "devcenter": {
-     "pname": "devcenter",
--    "version": "6.0.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/devcenter-6.0.1-py3-none-any.whl",
--    "hash": "sha256-JePc3Jy4MkPOsu1qbe3CJ5U8BsthC6lchN3sD3UDIk8=",
-+    "version": "6.1.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/devcenter-6.1.0-py3-none-any.whl",
-+    "hash": "sha256-OaWjjAv4bu2KsUYXcQrxrlEiiUrnqa2rfHXg7ZxbyB4=",
-     "description": "Microsoft Azure Command-Line Tools DevCenter Extension"
+   "dns-resolver": {
+     "pname": "dns-resolver",
+-    "version": "0.2.0",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dns_resolver-0.2.0-py3-none-any.whl",
+-    "hash": "sha256-HEu4IW5QnC8I+nXEWTDsN3doMm8wy5qxJYQqqTUsbi4=",
++    "version": "1.0.0",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/dns_resolver-1.0.0-py3-none-any.whl",
++    "hash": "sha256-DdTqcuNTVT8gVFyv8lePy3YqniY3pFamM1ERCOLsAOM=",
+     "description": "Microsoft Azure Command-Line Tools DnsResolverManagementClient Extension"
    },
-   "diskpool": {
+   "durabletask": {

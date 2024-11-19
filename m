@@ -1,48 +1,17 @@
-From: "vfosnar" <vfosnar@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Disk IO speed regression after upgrading from 24.05 to either 24.11 or unstable
-Date: Tue, 19 Nov 2024 18:53:45 +0000
-Message-ID: <357361@nixpkgs.nixlore.dev>
+Subject: Re: Ollama does not use gpu acceleration on 7900xtx
+Date: Tue, 19 Nov 2024 18:56:56 +0000
+Message-ID: <357345.c2486504657@nixpkgs.nixlore.dev>
+In-Reply-To: <357345@nixpkgs.nixlore.dev>
+References: <357345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357361
-X-GitHub-Login: vfosnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357345#issuecomment-2486504657
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-I've tried switching to unstable ~month ago and notices an extreme disk IO speed slowdown. I reverted back to stable. Today I switched to 24.11 beta and the bug seems to still be there.
+> Have you tried setting [`services.ollama.rocmOverrideGfx`](https://search.nixos.org/options?channel=unstable&show=services.ollama.rocmOverrideGfx&from=0&size=50&sort=relevance&type=packages&query=ollama.rocmOverrideGfx) to something that your GPU might support? For example `11.0.0`.
 
-Disk IO seems to be extremely slow after upgrading to either 24.11 or unstable. I'm using
-```
-boot.kernelPackages = pkgs.linuxPackages_latest;
-```
-
-## Steps To Reproduce
-Change nothing in configuration except for `nixpkgs` version and `stateVersion`.
-
-## Expected behavior
-Subsequent `nixos-rebuild`, `nix-collect-garbage` and even writing short script files in home to take the same time. Saving a single file now takes >10s sometimes. Garbage collection didn't finish after a whole night even though it took less than few minutes before switch.
-
-## Additional context
-
-Configuration https://gitlab.com/vfosnar/nixos
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.20241116.057f63b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/idq1bmwwy9rlkc21hccvx42wlwpxsx1f-source`
-
-from fastfetch:
-- Host: ASUS Vivobook S 15 S5506MA_S5506MA (1.0)
-- CPU: Intel(R) Core(TM) Ultra 7 155H (22) @ 4.80 GHz
-- Memory: 4.07 GiB / 15.23 GiB (27%)
-- Swap: Disabled
-- Disk (/): 464.77 GiB / 920.82 GiB (50%) - ext4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357361
+For context, some GPUs that are officially supported don't work without setting `rocmOverrideGfx` (`HSA_OVERRIDE_GFX_VERSION`) ever since #320202 was merged, which reverted a change I made in #312608. The reason it *was* merged, even knowing that, is because otherwise every user would need to compile the rocm dependencies and `ollama-rocm` from scratch (which is so resource intensive that it was causing freezing and crashing on some weaker hardware), due to size limits for what packages are added to the binary cache. It's unfortunate, but there doesn't seem to be a good solution (at least, I wasn't able to find one).

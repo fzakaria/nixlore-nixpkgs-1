@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: 3.0.3 -> 3.0.4
-Date: Tue, 19 Nov 2024 13:12:28 +0000
-Message-ID: <357016.merged.1732021948@nixpkgs.nixlore.dev>
-In-Reply-To: <357016@nixpkgs.nixlore.dev>
-References: <357016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dissect-fat: 3.10 -> 3.11
+Date: Tue, 19 Nov 2024 13:14:41 +0000
+Message-ID: <357040.r2445440028@nixpkgs.nixlore.dev>
+In-Reply-To: <357040@nixpkgs.nixlore.dev>
+References: <357040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357016
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357040#pullrequestreview-2445440028
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d967c01005e6698be7ac458c50ae02599c4ac9a.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

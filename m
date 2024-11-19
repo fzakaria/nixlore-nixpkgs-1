@@ -1,15 +1,41 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.5.57 -> 1.6.30
-Date: Tue, 19 Nov 2024 16:33:22 +0000
-Message-ID: <349683.c2486200547@nixpkgs.nixlore.dev>
-In-Reply-To: <349683@nixpkgs.nixlore.dev>
-References: <349683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
+Date: Tue, 19 Nov 2024 18:10:25 +0000
+Message-ID: <349714.c2486415620@nixpkgs.nixlore.dev>
+In-Reply-To: <349714@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2486200547
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#issuecomment-2486415620
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m okay trying packaging a newer Pandoc for 24.11 if we think it will solve the outstanding known issues; just worried about being due to release in ~a week’s time with this package being subtly broken. I would recommend joining the [Nix Haskell](https://matrix.to/#/#haskell:nixos.org) room on Matrix if you need help packaging it. I’m not sure how best to do multiple versions given the automatically‐generated nature of the Haskell package set.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 349714`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nagstamon
+- nagstamon.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nagstamon
+- nagstamon.dist
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

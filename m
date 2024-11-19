@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxvk_2: 2.5 -> 2.5.1
-Date: Tue, 19 Nov 2024 15:02:43 +0000
-Message-ID: <357295.r2445750127@nixpkgs.nixlore.dev>
-In-Reply-To: <357295@nixpkgs.nixlore.dev>
-References: <357295@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.billiard (test timeout)
+Date: Tue, 19 Nov 2024 15:03:28 +0000
+Message-ID: <357170.c2485965032@nixpkgs.nixlore.dev>
+In-Reply-To: <357170@nixpkgs.nixlore.dev>
+References: <357170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357295#pullrequestreview-2445750127
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357170#issuecomment-2485965032
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Which commit? Likely a time sensitive test.

@@ -1,28 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Tue, 19 Nov 2024 08:26:24 +0000
-Message-ID: <355506.rc1847883340@nixpkgs.nixlore.dev>
-In-Reply-To: <355506.rc1839097492@nixpkgs.nixlore.dev>
-References: <355506@nixpkgs.nixlore.dev> <355506.rc1839097492@nixpkgs.nixlore.dev>
+Subject: Re: Kvantum theming broken on qt5
+Date: Tue, 19 Nov 2024 08:37:30 +0000
+Message-ID: <355277.c2485038169@nixpkgs.nixlore.dev>
+In-Reply-To: <355277@nixpkgs.nixlore.dev>
+References: <355277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1847883340
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355277#issuecomment-2485038169
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kfactory/default.nix b/pkgs/development/python-modules/kfactory/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    tomli
-> +    toolz
-> +    typer
-> +  ];
-> +
-> +  postInstall = ''
-> +    ln -s "${klayout}/lib/pymod/klayout" "$out/lib/python$(python -V | sed -E 's/Python ([0-9]+\.[0-9]+).*/\1/')/site-packages/klayout"
-> +  '';
-
-It is common for applications to have python bindings.
-For example, kicad is a similar application.
+I think this might be an upstream issue. I was looking at the code but couldn't find a difference betweeen the Qt 5 and Qt 6 plugin that would cause this. In fact, I couldn't even find code that *would* respect `XDG_DATA_DIRS` at all.

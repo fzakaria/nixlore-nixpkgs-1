@@ -1,17 +1,27 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "knvpk" <knvpk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.1.15 -> 1.3.0
-Date: Tue, 19 Nov 2024 08:04:39 +0000
-Message-ID: <353610.c2484974496@nixpkgs.nixlore.dev>
-In-Reply-To: <353610@nixpkgs.nixlore.dev>
-References: <353610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.harlequin-mysql: init at 0.3.0
+Date: Tue, 19 Nov 2024 08:10:16 +0000
+Message-ID: <353633.rc1847860926@nixpkgs.nixlore.dev>
+In-Reply-To: <353633.rc1846187532@nixpkgs.nixlore.dev>
+References: <353633@nixpkgs.nixlore.dev> <353633.rc1846187532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353610#issuecomment-2484974496
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#discussion_r1847860926
+X-GitHub-Login: knvpk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ofborg test failure
+> diff --git a/pkgs/development/python-modules/harlequin-mysql/default.nix b/pkgs/development/python-modules/harlequin-mysql/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    hash = "sha256-Ru9CxbZYVo9TQO5TwkHLEzPz4EkUgHwfg3Qeg1F4eLM=";
+> +  };
+> +
+> +  build-system = [
+> +    poetry-core
+> +  ];
+> +
+> +  dependencies = with python3Packages; [
 
-Are there any security constraints within the tests? Hm, … :thinking:
+Seems there is no direct mysql-connector package, shall i change to ` dependencies = with python312Packages; [`?

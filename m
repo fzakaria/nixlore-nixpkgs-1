@@ -1,23 +1,47 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: use new cargo fetcher part 6
-Date: Tue, 19 Nov 2024 13:26:33 +0000
-Message-ID: <357268.r2445477166@nixpkgs.nixlore.dev>
-In-Reply-To: <357268@nixpkgs.nixlore.dev>
-References: <357268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
+Date: Tue, 19 Nov 2024 13:32:03 +0000
+Message-ID: <357261.c2485724758@nixpkgs.nixlore.dev>
+In-Reply-To: <357261@nixpkgs.nixlore.dev>
+References: <357261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357268#pullrequestreview-2445477166
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#issuecomment-2485724758
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The problems from https://github.com/NixOS/nixpkgs/pull/356862 remain:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* Treewide formatting changes mixed into commits that affect the build.
+Command: `nixpkgs-review pr 357261`
 
-* No independent review of the scripts and confirmation of reproduction as of yet.
+---
+### `x86_64-linux`
 
-Leaving this as an indicator not to merge until they have been addressed.
+  :x: 1 package failed to build:
+
+- zellij
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- zellij
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zellij
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zellij

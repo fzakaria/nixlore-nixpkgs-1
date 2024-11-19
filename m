@@ -1,32 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wueestry" <wueestry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] vaultwarden: 1.32.4 -> 1.32.5
-Date: Tue, 19 Nov 2024 05:14:38 +0000
-Message-ID: <357001.c2484726259@nixpkgs.nixlore.dev>
-In-Reply-To: <357001@nixpkgs.nixlore.dev>
-References: <357001@nixpkgs.nixlore.dev>
+Subject: Re: Nextcloud non-default datadir results in empty configuration directory
+Date: Tue, 19 Nov 2024 05:20:26 +0000
+Message-ID: <356973.c2484732106@nixpkgs.nixlore.dev>
+In-Reply-To: <356973@nixpkgs.nixlore.dev>
+References: <356973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357001#issuecomment-2484726259
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356973#issuecomment-2484732106
+X-GitHub-Login: wueestry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+What do you mean exactly? If I `umount` the datadir and then restart `nextcloud-setup.service` manually, there is nothing, just the empty mount folder. If I then rebuild the system the drive is then mounted automatically again.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is how I currently mount the filesystem
+```
+  fileSystems."/mnt/storage" = {
+    device = "/dev/disk/by-uuid/4ece4a2c-f2bb-4017-84e7-072233329253";
+    fsType = "btrfs";
+  };
+```
 
-Command: `nixpkgs-review pr 357001`
+I also have tried if adding
+```
+  systemd.services."nextcloud-setup" = {
+    requires = ["mnt-storage.mount"];
+    after = ["mnt-storage.mount"];
+  };
+```
+could help solving the timing issue. But no luck.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 3 packages built:
-
-- vaultwarden
-- vaultwarden-mysql
-- vaultwarden-postgresql
+My current workaround is using a bind mount, which works, but is probably not the most elegant solution.
+```
+    fileSystems."/var/lib/nextcloud" = {
+      device = "/mnt/storage/nextcloud";
+      options = [ "bind" ];
+    };
+```

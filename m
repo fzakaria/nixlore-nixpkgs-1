@@ -1,55 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] isabelle: fix darwin build
-Date: Tue, 19 Nov 2024 04:43:26 +0000
-Message-ID: <348092.c2484696779@nixpkgs.nixlore.dev>
-In-Reply-To: <348092@nixpkgs.nixlore.dev>
-References: <348092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] postgresqlPackages.timescaledb: 2.14.2 -> 2.17.2; adopt, nixfmt; postgresqlPackages.timescaledb_toolkit: 1.18.0 -> 1.19.0
+Date: Tue, 19 Nov 2024 20:04:05 +0000
+Message-ID: <348223.rc1848990364@nixpkgs.nixlore.dev>
+In-Reply-To: <348223.rc1826843832@nixpkgs.nixlore.dev>
+References: <348223@nixpkgs.nixlore.dev> <348223.rc1826843832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348092#issuecomment-2484696779
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348223#discussion_r1848990364
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
+> @@ -32,16 +51,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    maintainers = [ maintainers.kirillrdy ];
+>      platforms = postgresql.meta.platforms;
+>      license = with licenses; if enableUnfree then tsl else asl20;
+> -    broken = versionOlder postgresql.version "13" ||
+> +    broken = versionOlder postgresql.version "14" ||
+>        # timescaledb supports PostgreSQL 17 from 2.17.0 on:
+>        # https://github.com/timescale/timescaledb/releases/tag/2.17.0
+>        # We can't upgrade to it, yet, because this would imply dropping support for
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 348092`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- isabelle
-- isabelle-components.isabelle-linter
-- tlaps
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- isabelle
-- isabelle-components.isabelle-linter
-- tlaps
-
----
-### `x86_64-darwin`
-
-  :x: 3 packages failed to build:
-
-- isabelle
-- isabelle-components.isabelle-linter
-- tlaps
-
----
-### `aarch64-darwin`
-
-  :x: 3 packages failed to build:
-
-- isabelle
-- isabelle-components.isabelle-linter
-- tlaps
+done

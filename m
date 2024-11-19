@@ -1,15 +1,16 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option: use the Nix C API, reduce maintenance burden
-Date: Tue, 19 Nov 2024 12:34:45 +0000
-Message-ID: <355914.c2485595669@nixpkgs.nixlore.dev>
-In-Reply-To: <355914@nixpkgs.nixlore.dev>
-References: <355914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Tue, 19 Nov 2024 12:56:58 +0000
+Message-ID: <356023.c2485645921@nixpkgs.nixlore.dev>
+In-Reply-To: <356023@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355914#issuecomment-2485595669
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#issuecomment-2485645921
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/313497
+The nixpkgs-review counterpart is being worked on here: https://github.com/Mic92/nixpkgs-review/pull/429
+This will bring both worlds closer together.

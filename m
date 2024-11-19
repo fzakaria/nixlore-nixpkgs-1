@@ -1,15 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protonvpn-gui: 4.7.3 -> 4.7.4; proton-vpn-api-core: 0.36.4 -> 0.36.6; proton-vpn-network-manager: 0.9.4 -> 0.9.7
-Date: Tue, 19 Nov 2024 02:42:59 +0000
-Message-ID: <356720.merged.1731984179@nixpkgs.nixlore.dev>
-In-Reply-To: <356720@nixpkgs.nixlore.dev>
-References: <356720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.xiaomi_miot: 0.7.21 -> 0.7.23
+Date: Tue, 19 Nov 2024 02:47:15 +0000
+Message-ID: <356947.rc1847564176@nixpkgs.nixlore.dev>
+In-Reply-To: <356947.patch.c4c6f5030209@nixpkgs.nixlore.dev>
+References: <356947@nixpkgs.nixlore.dev> <356947.patch.c4c6f5030209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356720
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356947#discussion_r1847564176
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0607c01b32939ecdd044c409fa98805d4c4ba7c.
+> diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+> @@ -2,29 +2,33 @@
+> [...]
+> +    hash = "sha256-PTjkKuK+DAOmKREr0AHjFXzy4ktguD4ZOHcWuLedLH0=";
+>    };
+> 
+> -  propagatedBuildInputs = [
+> +  # Need `hap-python` or:
+> +  #   File "/nix/store/...-homeassistant-2024.11.1/lib/python3.12/site-packages/homeassistant/components/homekit/__init__.py", line 16, in <module>
+> +  #    from pyhap import util as pyhap_util
+> +  # ModuleNotFoundError: No module named 'pyhap'
+
+That is in a totally different component, the homekit bridge. How does this make sense?

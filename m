@@ -1,28 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4: fix darwin build
-Date: Tue, 19 Nov 2024 20:40:36 +0000
-Message-ID: <357381.c2486707070@nixpkgs.nixlore.dev>
-In-Reply-To: <357381@nixpkgs.nixlore.dev>
-References: <357381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-render-docs-redirects: init
+Date: Tue, 19 Nov 2024 20:46:49 +0000
+Message-ID: <357383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357381#issuecomment-2486707070
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+A helper command to manipulate the redirects mapping to avoid having to do it manually.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357381`
+As of writing, this is still a WIP, and I have mentioned a few concerns as review comments to make the discussion async.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- p4
-- p4.bin
-- p4.dev
+GitHub: https://github.com/NixOS/nixpkgs/pull/357383
+base-commit: 98dece1bf5f69dbe87f236cb1caf5952fa4da2f3

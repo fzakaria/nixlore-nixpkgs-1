@@ -1,21 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
-Date: Tue, 19 Nov 2024 10:00:46 +0000
-Message-ID: <356862.r2444936025@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 10:02:04 +0000
+Message-ID: <356862.c2485232632@nixpkgs.nixlore.dev>
 In-Reply-To: <356862@nixpkgs.nixlore.dev>
 References: <356862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#pullrequestreview-2444936025
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2485232632
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone needs to run nixpkgs-review to check if it all builds. 
+@JohnRTitor The problem you mentioned can be solved if we allow it retris for 10 times.
 
-I am also seeing an issue with the fetcher, when ran with Nixpkgs-review. https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2484753957 (https://termbin.com/3mz8)
+Another problem is some Cargo.lock doesn't have checksum even for crates.
 
-Would like to get that resolved before merging this. 
-
-PS: If all is fine, please remove this stale review!
+I'm currently run eval on github actions in https://github.com/Bot-wxt1221/nixpkgs/pull/4

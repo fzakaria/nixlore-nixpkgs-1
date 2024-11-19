@@ -1,20 +1,27 @@
-From: "kmdtaufik" <kmdtaufik@users.noreply.github.com>
+From: "james-atkins" <james-atkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zen: init at 1.0.1-a.19, zen-specific: init at 1.0.1-a.19, maintainers: add kmdtaufik
-Date: Tue, 19 Nov 2024 03:46:49 +0000
-Message-ID: <356646.c2484647291@nixpkgs.nixlore.dev>
-In-Reply-To: <356646@nixpkgs.nixlore.dev>
-References: <356646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] matlab: init at R2024b
+Date: Tue, 19 Nov 2024 03:56:26 +0000
+Message-ID: <356831.rc1847605627@nixpkgs.nixlore.dev>
+In-Reply-To: <356831.rc1846156739@nixpkgs.nixlore.dev>
+References: <356831@nixpkgs.nixlore.dev> <356831.rc1846156739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356646#issuecomment-2484647291
-X-GitHub-Login: kmdtaufik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356831#discussion_r1847605627
+X-GitHub-Login: james-atkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The other PR is done and just needs to be merged so Hydra can begin caching binaries. It also supports `aarch64-linux` which Zen does not provide binaries for.
+> diff --git a/pkgs/applications/science/math/matlab/generic.nix b/pkgs/applications/science/math/matlab/generic.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +
+> +let
+> +  products = [ "MATLAB" ] ++ withProducts;
+> +
+> +  # The MATLAB installation isn't 100% deterministic due to how the classpath.txt file is generated.
+> +  # But mpm download does appear to be deterministic. So create a fixed output derivation from the
+> +  # downloaded files, and then run the installer.
+> +  matlab-download = stdenvNoCC.mkDerivation {
 
-It would be better to have it built from source, but while I was searching I couldn't find any PR for zen, so I built this and put it on PR :)
-
-
-Off-topic : why is ofborg checking it for Darwin
+This is a nice idea. I've had a go at implementing this.

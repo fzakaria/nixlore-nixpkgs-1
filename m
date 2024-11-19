@@ -1,60 +1,15 @@
-From: "Jordan Williams" <jordan@jwillikers.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poppler: add dependency for glib-mkenums to fix cross building
-Date: Tue, 19 Nov 2024 17:48:35 +0000
-Message-ID: <357344.patch.c972c7432f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <357344@nixpkgs.nixlore.dev>
-References: <357344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: 10.4 -> 10.5.rc0
+Date: Tue, 19 Nov 2024 17:52:02 +0000
+Message-ID: <357335.c2486378121@nixpkgs.nixlore.dev>
+In-Reply-To: <357335@nixpkgs.nixlore.dev>
+References: <357335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357344/commits/c972c7432f8d18c9f1e5f6b52d2724c99e6d05a9
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357335#issuecomment-2486378121
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/poppler/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 1f47d3724117..160206196d64 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -10,6 +10,7 @@
-   curl,
-   fontconfig,
-   freetype,
-+  glib,
-   lcms,
-   libiconv,
-   libintl,
-@@ -94,6 +95,8 @@ stdenv.mkDerivation (finalAttrs: rec {
-     ninja
-     pkg-config
-     python3
-+  ] ++ lib.optionals (!minimal) [
-+    glib # for glib-mkenums
-   ];
- 
-   buildInputs =
-@@ -190,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: rec {
-     };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://poppler.freedesktop.org/";
-     changelog = "https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-${version}/NEWS";
-     description = "PDF rendering library";
-@@ -198,8 +201,8 @@ stdenv.mkDerivation (finalAttrs: rec {
-       Poppler is a PDF rendering library based on the xpdf-3.0 code base. In
-       addition it provides a number of tools that can be installed separately.
-     '';
--    license = licenses.gpl2Plus;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ ttuegel ] ++ teams.freedesktop.members;
-+    license = with lib.licenses; [ gpl2Plus ];
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ ttuegel ] ++ lib.teams.freedesktop.members;
-   };
- })
+Any objections to updating to a RC? I think it would be nice to have Sage 10.5 in Nixpkgs 24.11 and this is the safest way. It will make a few dependency updates easier too (the `gap` update is necessary, but this will help with `singular` as well and maybe a few others).

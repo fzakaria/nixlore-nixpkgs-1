@@ -1,76 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zellij: misc cleaning
-Date: Tue, 19 Nov 2024 13:11:27 +0000
-Message-ID: <357261.patch.dd90985ce908@nixpkgs.nixlore.dev>
-In-Reply-To: <357261@nixpkgs.nixlore.dev>
-References: <357261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustPlatform.fetchCargoVendor: retry fetching tarballs
+Date: Tue, 19 Nov 2024 13:11:29 +0000
+Message-ID: <357262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261/commits/dd90985ce9082d8b39ec31af52b2e6070d0f12b2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357262
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zellij/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Not sure if a backup_factor of 0.5 is too high.
 
-diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
-index c48e89cc6139..d1fe6127597d 100644
---- a/pkgs/by-name/ze/zellij/package.nix
-+++ b/pkgs/by-name/ze/zellij/package.nix
-@@ -1,14 +1,15 @@
- {
-   lib,
--  fetchFromGitHub,
--  rustPlatform,
-   stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  mandown,
-   installShellFiles,
-   pkg-config,
-   curl,
-   openssl,
--  mandown,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,6 +19,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-xdWfaXWmqFJuquE7n3moUjGuFqKB90OE6lqPuC3onOg=";
-   };
- 
-@@ -45,7 +47,7 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   preCheck = ''
--    HOME=$TMPDIR
-+    HOME=$(mktemp -d)
-   '';
- 
-   nativeInstallCheckInputs = [
-@@ -75,13 +77,14 @@ rustPlatform.buildRustPackage rec {
-         --zsh <($out/bin/zellij setup --generate-completion zsh)
-     '';
- 
-+  passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Terminal workspace with batteries included";
-     homepage = "https://zellij.dev/";
-     changelog = "https://github.com/zellij-org/zellij/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [
-       therealansh
-       _0x4A6F
-       abbe
+@JohnRTitor
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357262
+base-commit: e00129e6cdec12d6a4987dde4899d7994d88cb79

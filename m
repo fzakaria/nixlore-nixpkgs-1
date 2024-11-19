@@ -1,61 +1,17 @@
-From: "Jan Weitz" <jan.weitz@dkb.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipe: 0.24.2 -> 1.0.0
-Date: Tue, 19 Nov 2024 09:23:17 +0000
-Message-ID: <357207.patch.69e0b18a2c62@nixpkgs.nixlore.dev>
-In-Reply-To: <357207@nixpkgs.nixlore.dev>
-References: <357207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
+Date: Tue, 19 Nov 2024 09:23:39 +0000
+Message-ID: <357119.r2444836603@nixpkgs.nixlore.dev>
+In-Reply-To: <357119@nixpkgs.nixlore.dev>
+References: <357119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357207/commits/69e0b18a2c62214d1bd94fa945ceb2cb51be24c5
-X-GitHub-Login: weitzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#pullrequestreview-2444836603
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steampipe/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
-index a16c3c9e40ba..b7939523369b 100644
---- a/pkgs/by-name/st/steampipe/package.nix
-+++ b/pkgs/by-name/st/steampipe/package.nix
-@@ -11,23 +11,25 @@
- 
- buildGoModule rec {
-   pname = "steampipe";
--  version = "0.24.2";
-+  version = "1.0.0";
-+
-+  CGO_ENABLED=0;
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FBWKXj1BfB9jbFMAmeBOHmv0QXmiZ3y7u1n1L8anUEg=";
-+    hash = "sha256-BGV5x828WRaBTCddmKl6quMR/FGxXtJEezt8J3H6gPQ=";
-   };
- 
--  vendorHash = "sha256-m4cgYDCugI7mCLCpRbVlNe0SeWZf1aVpeggufxw64oI=";
-+  vendorHash = "sha256-+y9OX/ywS/0AXCnVHf4VisTegFamt3sT/m43yVhbCNc=";
-   proxyVendor = true;
- 
-   postPatch = ''
-     # Patch test that relies on looking up homedir in user struct to prefer ~
-     substituteInPlace pkg/steampipeconfig/shared_test.go \
-       --replace-fail 'filehelpers "github.com/turbot/go-kit/files"' "" \
--      --replace-fail 'filepaths.SteampipeDir, _ = filehelpers.Tildefy("~/.steampipe")' 'filepaths.SteampipeDir = "~/.steampipe"';
-+      --replace-fail 'app_specific.InstallDir, _ = filehelpers.Tildefy("~/.steampipe")' 'app_specific.InstallDir = "~/.steampipe"';
-   '';
- 
-   nativeBuildInputs = [
-@@ -47,8 +49,6 @@ buildGoModule rec {
-       skippedTests = [
-         # panic: could not create backups directory: mkdir /var/empty/.steampipe: operation not permitted
-         "TestTrimBackups"
--        # Skip tests that require network access
--        "TestIsPortBindable"
-       ];
-     in
-     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

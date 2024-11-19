@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] flyctl: 0.3.29 -> 0.3.37
-Date: Tue, 19 Nov 2024 14:11:20 +0000
-Message-ID: <357280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.3.29 -> 0.3.37
+Date: Tue, 19 Nov 2024 14:11:21 +0000
+Message-ID: <357076.c2485828898@nixpkgs.nixlore.dev>
+In-Reply-To: <357076@nixpkgs.nixlore.dev>
+References: <357076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357076#issuecomment-2485828898
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357076.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357280
-base-commit: 3b9b50532fb7712d3714cf25f4e61e8f71a04292
+Successfully created backport PR for `release-24.11`:
+- #357280

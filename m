@@ -1,51 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langcodes: 3.4.1 -> 3.5.0
-Date: Tue, 19 Nov 2024 19:55:50 +0000
-Message-ID: <357374.patch.bee089e0e10f@nixpkgs.nixlore.dev>
-In-Reply-To: <357374@nixpkgs.nixlore.dev>
-References: <357374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] nixos/pay-respects: actually import the module
+Date: Tue, 19 Nov 2024 19:56:26 +0000
+Message-ID: <357375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357374/commits/bee089e0e10f2d1c81f941c36d818cb6e870c800
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357375
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/langcodes/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #356231.
 
-diff --git a/pkgs/development/python-modules/langcodes/default.nix b/pkgs/development/python-modules/langcodes/default.nix
-index 342459baea45..c69eaa54f189 100644
---- a/pkgs/development/python-modules/langcodes/default.nix
-+++ b/pkgs/development/python-modules/langcodes/default.nix
-@@ -12,22 +12,22 @@
- 
- buildPythonPackage rec {
-   pname = "langcodes";
--  version = "3.4.1";
--  format = "pyproject";
-+  version = "3.5.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-okh5/tI4ATrDryQkudESTji0o4sgRP0pfI/zjlkS5xg=";
-+    hash = "sha256-Hu+BaNB+UeExokl//srUtmP2II58OuO43BXFFzSm+AE=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     language-data
-     marisa-trie
-     setuptools # pkg_resources import in language_data/util.py
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357375
+base-commit: 23f0925292d938d0682ddddf5696e2edb1d593f7

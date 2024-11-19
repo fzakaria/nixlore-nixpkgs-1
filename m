@@ -1,107 +1,145 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] opentelemetry-collector-contrib: alias to opentelemetry-collector-releases.otelcol-contrib
-Date: Tue, 19 Nov 2024 20:59:14 +0000
-Message-ID: <357386.patch.3b73cec2ccb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] opentelemetry-collector-builder: move to the package set
+Date: Tue, 19 Nov 2024 20:59:15 +0000
+Message-ID: <357386.patch.1f62f5853591@nixpkgs.nixlore.dev>
 In-Reply-To: <357386@nixpkgs.nixlore.dev>
 References: <357386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357386/commits/3b73cec2ccb5193e51601d5b1b786bb2e1c7c29d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357386/commits/1f62f5853591f4586e4edcabc9648bcde1f1525e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since the package versions are best kept in sync, move it close to the
+other opentelemetry-collector packages.
 ---
- .../misc/opentelemetry-collector/contrib.nix  | 68 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 1 insertion(+), 69 deletions(-)
- delete mode 100644 pkgs/tools/misc/opentelemetry-collector/contrib.nix
+ .../package.nix                               | 47 -------------------
+ .../misc/opentelemetry-collector/builder.nix  | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 3 files changed, 49 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/by-name/op/opentelemetry-collector-builder/package.nix
+ create mode 100644 pkgs/tools/misc/opentelemetry-collector/builder.nix
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
+diff --git a/pkgs/by-name/op/opentelemetry-collector-builder/package.nix b/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
 deleted file mode 100644
-index 219f7b81c5f3..000000000000
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
+index 1a9eb128bcf7..000000000000
+--- a/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
--{ buildGoModule
--, fetchFromGitHub
--, lib
--, stdenv
--, systemdMinimal
--, withSystemd ? false
+@@ -1,47 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
 -}:
--
 -buildGoModule rec {
--  pname = "opentelemetry-collector-contrib";
--  version = "0.110.0";
+-  pname = "ocb";
+-  # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
+-  # whenever that version changes.
+-  version = "0.114.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "open-telemetry";
--    repo = "opentelemetry-collector-contrib";
--    rev = "v${version}";
--    hash = "sha256-bDtP7EFKus0NJpLccbD+HlzEusc+KAbKWmS/KGthtwY=";
+-    repo = "opentelemetry-collector";
+-    rev = "cmd/builder/v${version}";
+-    hash = "sha256-zy+TWjh7janUhpxO9fOC8C9vz/tI0mbAyEsCo9zZ1j4=";
 -  };
 -
--  # proxy vendor to avoid hash mismatches between linux and macOS
--  proxyVendor = true;
--  vendorHash = "sha256-pDDEqtXu167b+J1+k7rC1BE5/ehxzG0ZAkhxqmJpHsg=";
+-  sourceRoot = "${src.name}/cmd/builder";
+-  vendorHash = "sha256-dLNs9Vgn6f10hl5XuPzzE4eFNfvELWSKGsd7FbSiHkU=";
 -
--  # there is a nested go.mod
--  sourceRoot = "${src.name}/cmd/otelcontribcol";
--
--  # upstream strongly recommends disabling CGO
--  # additionally dependencies have had issues when GCO was enabled that weren't caught upstream
--  # https://github.com/open-telemetry/opentelemetry-collector/blob/main/CONTRIBUTING.md#using-cgo
 -  CGO_ENABLED = 0;
--
--  # journalctl is required in-$PATH for the journald receiver tests.
--  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [ systemdMinimal ];
--
--  # We don't inject the package into propagatedBuildInputs unless
--  # asked to avoid hard-requiring a large package. For the journald
--  # receiver to work, journalctl will need to be available in-$PATH,
--  # so expose this as an option for those who want more control over
--  # it instead of trusting the global $PATH.
--  propagatedBuildInputs = lib.optionals withSystemd [ systemdMinimal ];
--
--  doCheck = false;
--
 -  ldflags = [
 -    "-s"
 -    "-w"
--    "-X github.com/open-telemetry/opentelemetry-collector-contrib/internal/version.Version=v${version}"
+-    "-X go.opentelemetry.io/collector/cmd/builder/internal.version=${version}"
 -  ];
 -
--  meta = with lib; {
--    description = "OpenTelemetry Collector superset with additional community collectors";
--    longDescription = ''
--      The OpenTelemetry Collector offers a vendor-agnostic implementation on how
--      to receive, process and export telemetry data. In addition, it removes the
--      need to run, operate and maintain multiple agents/collectors in order to
--      support open-source telemetry data formats (e.g. Jaeger, Prometheus, etc.)
--      sending to multiple open-source or commercial back-ends. The Contrib
--      edition provides aditional vendor specific receivers/exporters and/or
--      components that are only useful to a relatively small number of users and
--      is multiple times larger as a result.
--    '';
--    homepage = "https://github.com/open-telemetry/opentelemetry-collector-contrib";
--    changelog = "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v${version}/CHANGELOG.md";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ uri-canva jk ];
--    mainProgram = "otelcontribcol";
+-  # Some tests download new dependencies for a modified go.mod. Nix doesn't allow network access so skipping.
+-  checkFlags = [
+-    "-skip TestGenerateAndCompile|TestReplaceStatementsAreComplete|TestVersioning"
+-  ];
+-
+-  # Rename to ocb (it's generated as "builder")
+-  postInstall = ''
+-    mv $out/bin/builder $out/bin/ocb
+-  '';
+-
+-  meta = {
+-    description = "OpenTelemetry Collector";
+-    homepage = "https://github.com/open-telemetry/opentelemetry-collector.git";
+-    changelog = "https://github.com/open-telemetry/opentelemetry-collector/blob/${src.rev}/CHANGELOG.md";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ davsanchez ];
+-    mainProgram = "ocb";
 -  };
 -}
+diff --git a/pkgs/tools/misc/opentelemetry-collector/builder.nix b/pkgs/tools/misc/opentelemetry-collector/builder.nix
+new file mode 100644
+index 000000000000..1a9eb128bcf7
+--- /dev/null
++++ b/pkgs/tools/misc/opentelemetry-collector/builder.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++buildGoModule rec {
++  pname = "ocb";
++  # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
++  # whenever that version changes.
++  version = "0.114.0";
++
++  src = fetchFromGitHub {
++    owner = "open-telemetry";
++    repo = "opentelemetry-collector";
++    rev = "cmd/builder/v${version}";
++    hash = "sha256-zy+TWjh7janUhpxO9fOC8C9vz/tI0mbAyEsCo9zZ1j4=";
++  };
++
++  sourceRoot = "${src.name}/cmd/builder";
++  vendorHash = "sha256-dLNs9Vgn6f10hl5XuPzzE4eFNfvELWSKGsd7FbSiHkU=";
++
++  CGO_ENABLED = 0;
++  ldflags = [
++    "-s"
++    "-w"
++    "-X go.opentelemetry.io/collector/cmd/builder/internal.version=${version}"
++  ];
++
++  # Some tests download new dependencies for a modified go.mod. Nix doesn't allow network access so skipping.
++  checkFlags = [
++    "-skip TestGenerateAndCompile|TestReplaceStatementsAreComplete|TestVersioning"
++  ];
++
++  # Rename to ocb (it's generated as "builder")
++  postInstall = ''
++    mv $out/bin/builder $out/bin/ocb
++  '';
++
++  meta = {
++    description = "OpenTelemetry Collector";
++    homepage = "https://github.com/open-telemetry/opentelemetry-collector.git";
++    changelog = "https://github.com/open-telemetry/opentelemetry-collector/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ davsanchez ];
++    mainProgram = "ocb";
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b13a8ed50431..d9ea8c345f99 100644
+index d9ea8c345f99..ea4d3d6fd9b1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4795,7 +4795,7 @@ with pkgs;
+@@ -4794,8 +4794,9 @@ with pkgs;
+   update-systemd-resolved = callPackage ../tools/networking/openvpn/update-systemd-resolved.nix { };
  
    opentelemetry-collector = opentelemetry-collector-releases.otelcol;
-   opentelemetry-collector-releases = callPackage ../tools/misc/opentelemetry-collector/releases.nix { };
--  opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
-+  opentelemetry-collector-contrib = opentelemetry-collector-releases.otelcol-contrib;
+-  opentelemetry-collector-releases = callPackage ../tools/misc/opentelemetry-collector/releases.nix { };
++  opentelemetry-collector-builder = callPackage ../tools/misc/opentelemetry-collector/builder.nix { };
+   opentelemetry-collector-contrib = opentelemetry-collector-releases.otelcol-contrib;
++  opentelemetry-collector-releases = callPackage ../tools/misc/opentelemetry-collector/releases.nix { };
  
    openvswitch-dpdk = callPackage ../by-name/op/openvswitch/package.nix { withDPDK = true; };
  

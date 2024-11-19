@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/93] libretro.prosystem: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:26 +0000
-Message-ID: <357228.patch.eb45df7d86ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/93] libretro.puae: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:27 +0000
+Message-ID: <357228.patch.9c4bcd0e97c8@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/eb45df7d86baaeef2d52452c2c179544794c103f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/9c4bcd0e97c88fa84554d471cdda2c08f00ddc33
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../emulators/retroarch/cores.nix             |  9 +------
- .../emulators/retroarch/cores/prosystem.nix   | 24 +++++++++++++++++++
+ .../emulators/retroarch/cores/puae.nix        | 24 +++++++++++++++++++
  2 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/prosystem.nix
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/puae.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 95ec8eed6a79..171955eed008 100644
+index 171955eed008..2b24e7963b58 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -224,14 +224,7 @@ lib.makeScope newScope (self: rec {
+@@ -226,14 +226,7 @@ lib.makeScope newScope (self: rec {
  
-   prboom = self.callPackage ./cores/prboom.nix {  };
+   prosystem = self.callPackage ./cores/prosystem.nix {  };
  
--  prosystem = mkLibretroCore {
--    core = "prosystem";
+-  puae = mkLibretroCore {
+-    core = "puae";
 -    makefile = "Makefile";
 -    meta = {
--      description = "Port of ProSystem to libretro";
+-      description = "Amiga emulator based on WinUAE";
 -      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  prosystem = self.callPackage ./cores/prosystem.nix {  };
++  puae = self.callPackage ./cores/puae.nix {  };
  
-   puae = mkLibretroCore {
-     core = "puae";
-diff --git a/pkgs/applications/emulators/retroarch/cores/prosystem.nix b/pkgs/applications/emulators/retroarch/cores/prosystem.nix
+   quicknes = mkLibretroCore {
+     core = "quicknes";
+diff --git a/pkgs/applications/emulators/retroarch/cores/puae.nix b/pkgs/applications/emulators/retroarch/cores/puae.nix
 new file mode 100644
-index 000000000000..30aedcb7e346
+index 000000000000..9fe0184c36e0
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/prosystem.nix
++++ b/pkgs/applications/emulators/retroarch/cores/puae.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -50,21 +50,21 @@ index 000000000000..30aedcb7e346
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "prosystem";
-+  version = "unstable-2024-10-21";
++  core = "puae";
++  version = "unstable-2024-10-19";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "prosystem-libretro";
-+    rev = "acae250da8d98b8b9707cd499e2a0bf6d8500652";
-+    hash = "sha256-AGF3K3meZEEsnzHmMTCsFXBGNvWVELH8a8qET07kP0o=";
++    repo = "libretro-uae";
++    rev = "c60e42ef9ad474518d4be859b7c1da2c0c7e1d6f";
++    hash = "sha256-WCkz7BUgYaI+yRhPmNuOKGJC/GxV+n2aeJVn8vhx0Ng=";
 +  };
 +
 +  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Port of ProSystem to libretro";
-+    homepage = "https://github.com/libretro/prosystem-libretro";
++    description = "Amiga emulator based on WinUAE";
++    homepage = "https://github.com/libretro/libretro-uae";
 +    license = lib.licenses.gpl2Only;
 +  };
 +}

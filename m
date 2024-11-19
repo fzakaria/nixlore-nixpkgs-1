@@ -1,33 +1,36 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "gustavomedeiross" <gustavomedeiross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
-Date: Tue, 19 Nov 2024 14:17:15 +0000
-Message-ID: <355231.rc1848448266@nixpkgs.nixlore.dev>
-In-Reply-To: <355231.rc1841534187@nixpkgs.nixlore.dev>
-References: <355231@nixpkgs.nixlore.dev> <355231.rc1841534187@nixpkgs.nixlore.dev>
+Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
+Date: Tue, 19 Nov 2024 14:19:24 +0000
+Message-ID: <355486.c2485848443@nixpkgs.nixlore.dev>
+In-Reply-To: <355486@nixpkgs.nixlore.dev>
+References: <355486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#discussion_r1848448266
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2485848443
+X-GitHub-Login: gustavomedeiross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -768,9 +768,12 @@ mapAliases {
-> [...]
-> -  minetestclient_5 = minetestclient; # Added 2023-12-11
-> -  minetestserver_5 = minetestserver; # Added 2023-12-11
-> +  minetest = luanti; # Added 2024-11-11
-> +  minetestclient = luanticlient; # Added 2024-11-11
-> +  minetestserver = luantiserver; # Added 2024-11-11
-> +  minetest-touch = luanticlient; # Added 2024-08-12
-> +  minetestclient_5 = luanticlient; # Added 2023-12-11
-> +  minetestserver_5 = luantiserver; # Added 2023-12-11
+@reckenrode Interesting, I created a new directory and copied exactly the same flake as yours, but I still get the same issue:
 
-Thanks. I'm tweaking them to throws and fixing the formatting complaint
+```sh
+$ cat flake.nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs?ref=5e4fbfb6b3de1aa2872b76d49fafc942626e2add";
 
-Any thoughts from people on dropping the `_5` items completely vs adding a `luanticlient_5` alias?
-Also what to do with `minetest-touch`.
-And maybe while we're renaming stuff, `minetestclient` -> `luanti-client` would be nice IMO
+  outputs = { self, nixpkgs }:
+  {
+    devShells.aarch64-darwin.default = nixpkgs.legacyPackages.aarch64-darwin.mkShell { };
+  };
+}
+$ nix develop
+$ command -v xcrun
+/nix/store/3a99nvsn1jh7h3vklnd8py5jplls9q41-xcbuild-0.1.1-unstable-2019-11-20-xcrun/bin/xcrun
+$ git --version
+error: tool 'git' not found
+$ xcrun --find git
+error: tool 'git' not found
+```
 
-cc @fpletz @fgaz
+I'll continue investigating why this is happening, thanks for the help so far!

@@ -1,15 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warp-terminal crash after execution
-Date: Fri, 15 Nov 2024 14:22:23 +0000
-Message-ID: <336434.c2479005965@nixpkgs.nixlore.dev>
-In-Reply-To: <336434@nixpkgs.nixlore.dev>
-References: <336434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemat: init at 0.2.9-unstable-2024-08-20
+Date: Tue, 19 Nov 2024 16:37:10 +0000
+Message-ID: <336329.c2486209199@nixpkgs.nixlore.dev>
+In-Reply-To: <336329@nixpkgs.nixlore.dev>
+References: <336329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336434#issuecomment-2479005965
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336329#issuecomment-2486209199
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still an issue?
+I no longer am interested in maintaining this package as I've migrated to another one. If someone wants to pick this up later, feel free to.

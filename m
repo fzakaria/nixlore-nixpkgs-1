@@ -1,38 +1,21 @@
-From: "techie2000" <techie2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: tududi
-Date: Tue, 19 Nov 2024 14:20:05 +0000
-Message-ID: <357283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
+Date: Tue, 19 Nov 2024 14:21:08 +0000
+Message-ID: <357261.c2485852721@nixpkgs.nixlore.dev>
+In-Reply-To: <357261@nixpkgs.nixlore.dev>
+References: <357261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357283
-X-GitHub-Login: techie2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#issuecomment-2485852721
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> Why did you remove the check that makes sure that curl is not vendored? I added that to make sure that we don't accidentally start using the vendored version again.
+> 
+> I also think that that's what happens in this PR, I think we need to add the newly added cargo feature to unvendor curl.
 
-A task and project management web application that allows users to efficiently manage their tasks and projects, categorize them into different areas, and track due dates. It is designed to be intuitive and easy to use, providing a seamless experience for personal productivity.
-
-
-
-## Metadata
-
-* homepage URL: https://tududi.com/
-* source URL: https://github.com/chrisvel/tududi
-* license: free personal use
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357283
+I have put it back.
+Since last release, [they have introduced a global feature `vendored_curl`](https://github.com/zellij-org/zellij/pull/3766) (enabled by default) to link against the vendored curl.
+I have patched `Cargo.toml`  to remove it from the default features.

@@ -1,70 +1,79 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/93] libretro.stella2014: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:38 +0000
-Message-ID: <357228.patch.0d5079de2d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/93] libretro.swanstation: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:39 +0000
+Message-ID: <357228.patch.35a15946800b@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/0d5079de2d817160e21f56056227daf681cc8a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/35a15946800b19ee36acb3b94a4f186f41f83467
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +------
- .../emulators/retroarch/cores/stella2014.nix  | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/stella2014.nix
+ .../emulators/retroarch/cores.nix             | 13 +--------
+ .../emulators/retroarch/cores/swanstation.nix | 29 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/swanstation.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index f4b238f4c0bb..87643c0d3451 100644
+index 87643c0d3451..51c22146d160 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -250,14 +250,7 @@ lib.makeScope newScope (self: rec {
+@@ -252,18 +252,7 @@ lib.makeScope newScope (self: rec {
  
-   stella = self.callPackage ./cores/stella.nix {  };
+   stella2014 = self.callPackage ./cores/stella2014.nix {  };
  
--  stella2014 = mkLibretroCore {
--    core = "stella2014";
+-  swanstation = mkLibretroCore {
+-    core = "swanstation";
+-    extraNativeBuildInputs = [ cmake ];
 -    makefile = "Makefile";
+-    cmakeFlags = [
+-      "-DBUILD_LIBRETRO_CORE=ON"
+-    ];
 -    meta = {
--      description = "Port of Stella ~2014 to libretro";
--      license = lib.licenses.gpl2Only;
+-      description = "Port of SwanStation (a fork of DuckStation) to libretro";
+-      license = lib.licenses.gpl3Only;
 -    };
 -  };
-+  stella2014 = self.callPackage ./cores/stella2014.nix {  };
++  swanstation = self.callPackage ./cores/swanstation.nix {  };
  
-   swanstation = mkLibretroCore {
-     core = "swanstation";
-diff --git a/pkgs/applications/emulators/retroarch/cores/stella2014.nix b/pkgs/applications/emulators/retroarch/cores/stella2014.nix
+   tgbdual = mkLibretroCore {
+     core = "tgbdual";
+diff --git a/pkgs/applications/emulators/retroarch/cores/swanstation.nix b/pkgs/applications/emulators/retroarch/cores/swanstation.nix
 new file mode 100644
-index 000000000000..2baf66a65f7b
+index 000000000000..aa87dc8178b1
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/stella2014.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/applications/emulators/retroarch/cores/swanstation.nix
+@@ -0,0 +1,29 @@
 +{
 +  lib,
++  cmake,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "stella2014";
-+  version = "unstable-2024-10-21";
++  core = "swanstation";
++  version = "unstable-2024-07-24";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "stella2014-libretro";
-+    rev = "3cc89f0d316d6c924a5e3f4011d17421df58e615";
-+    hash = "sha256-2gnFWau7F45SdzoqDUlqYXfXVE1EUPozHZv7BhyRRIA=";
++    repo = "swanstation";
++    rev = "37cd87e14ca09ac1b558e5b2c7db4ad256865bbb";
++    hash = "sha256-dNIxlTPoY4S6VMtTN22ti3DE4aU/8XN/XhAo3DMNR/E=";
 +  };
 +
++  extraNativeBuildInputs = [ cmake ];
 +  makefile = "Makefile";
++  cmakeFlags = [
++    "-DBUILD_LIBRETRO_CORE=ON"
++  ];
 +
 +  meta = {
-+    description = "Port of Stella ~2014 to libretro";
-+    homepage = "https://github.com/libretro/stella2014-libretro";
-+    license = lib.licenses.gpl2Only;
++    description = "Port of SwanStation (a fork of DuckStation) to libretro";
++    homepage = "https://github.com/libretro/swanstation";
++    license = lib.licenses.gpl3Only;
 +  };
 +}

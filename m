@@ -1,85 +1,36 @@
-From: "Jordan Williams" <jordan@jwillikers.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matio: avoid ac_cv_av_copy check to fix cross building
-Date: Tue, 19 Nov 2024 12:01:11 +0000
-Message-ID: <357235.patch.7322145b0341@nixpkgs.nixlore.dev>
-In-Reply-To: <357235@nixpkgs.nixlore.dev>
-References: <357235@nixpkgs.nixlore.dev>
+Subject: Package request: wayclip
+Date: Tue, 19 Nov 2024 12:02:23 +0000
+Message-ID: <357236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357235/commits/7322145b03415901e7bae78f770b141ec8c533b8
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357236
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set ac_cv_av_copy to indicate the av_copy function exists.
-The function should exist in C99 implementations.
+## Project description
 
-Add passthru tests and update script.
-Remove use of pname.
-Reduce scope of lib.
-Add myself as maintainer.
+wayland clipboard utilities
+
+## Metadata
+
+* homepage URL: https://github.com/noocsharp/wayclip
+* source URL: https://github.com/noocsharp/wayclip
+* license: isc
+* platforms: unix, linux, darwin, ...
+
 ---
- pkgs/by-name/ma/matio/package.nix | 35 ++++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ma/matio/package.nix b/pkgs/by-name/ma/matio/package.nix
-index 7b4953064e8e..f763608c3cb5 100644
---- a/pkgs/by-name/ma/matio/package.nix
-+++ b/pkgs/by-name/ma/matio/package.nix
-@@ -1,7 +1,14 @@
- {
-   fetchurl,
-+  hdf5,
-   lib,
-+  matio,
-+  nix-update-script,
-+  pkgconf,
-   stdenv,
-+  testers,
-+  validatePkgConfig,
-+  zlib,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -13,13 +20,39 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-naaYk0ohVprwWOY0hWRmb0UCnmwrCHjKDY+WCb93uNg=";
-   };
- 
-+  configureFlags = [ "ac_cv_va_copy=1" ];
-+
-+  nativeBuildInputs = [
-+    pkgconf
-+    validatePkgConfig
-+  ];
-+
-+  buildInputs = [
-+    hdf5
-+    zlib
-+  ];
-+
-+  passthru = {
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = matio;
-+        versionCheck = true;
-+      };
-+      version = testers.testVersion {
-+        package = matio;
-+      };
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     changelog = "https://sourceforge.net/p/matio/news/";
-     description = "C library for reading and writing Matlab MAT files";
-     homepage = "http://matio.sourceforge.net/";
-     license = lib.licenses.bsd2;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ jwillikers ];
-     mainProgram = "matdump";
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "matio" ];
-   };
- })
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357236

@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] prismlauncher-unwrapped: adopt new darwin SDK pattern
-Date: Tue, 19 Nov 2024 16:10:44 +0000
-Message-ID: <357318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prismlauncher-unwrapped: adopt new darwin SDK pattern
+Date: Tue, 19 Nov 2024 16:10:45 +0000
+Message-ID: <357318.patch.0f5022706ba3@nixpkgs.nixlore.dev>
+In-Reply-To: <357318@nixpkgs.nixlore.dev>
+References: <357318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357318/commits/0f5022706ba3edb779030160f0170670e6c8683c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357193.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit f407e86350d66f2e7c862bec83419658676a08ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357318
-base-commit: 22b9a981dae4412651cc50d0f8f810a604a00e4f
+ pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+index 19dc354aee92..dffc73ff16d6 100644
+--- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
++++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   cmark,
+-  darwin,
++  apple-sdk_11,
+   extra-cmake-modules,
+   gamemode,
+   ghc_filesystem,
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+       tomlplusplus
+       zlib
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ]
+     ++ lib.optional gamemodeSupport gamemode;
+ 
+   hardeningEnable = lib.optionals stdenv.hostPlatform.isLinux [ "pie" ];

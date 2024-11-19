@@ -1,47 +1,87 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vimPlugins.nvim-compe: deprecate for nvim-cmp
-Date: Tue, 19 Nov 2024 18:07:09 +0000
-Message-ID: <357347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.compe-conjure: deprecate
+Date: Tue, 19 Nov 2024 18:07:10 +0000
+Message-ID: <357347.patch.bac42af79592@nixpkgs.nixlore.dev>
+In-Reply-To: <357347@nixpkgs.nixlore.dev>
+References: <357347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357347/commits/bac42af795923eeeb98557221f63edfce58382f8
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-While going through all the plugins and requires testing. I noticed the nvim-compe plugin has been archived for a couple years and all development moved to nvim-cmp.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nvim-compe has been replaced with nvim-cmp
 ---
+ .../applications/editors/vim/plugins/deprecated.json |  4 ++++
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ------------
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ----
+ .../editors/vim/plugins/vim-plugin-names             |  1 -
+ 4 files changed, 4 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357347
-base-commit: 8ceedba559e6d30f57c5362bfa7a62bfef3abd14
+diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
+index 3a50da15261b..aad41914a483 100644
+--- a/pkgs/applications/editors/vim/plugins/deprecated.json
++++ b/pkgs/applications/editors/vim/plugins/deprecated.json
+@@ -7,6 +7,10 @@
+         "date": "2021-12-07",
+         "new": "cmp-tmux"
+     },
++    "compe-conjure": {
++        "date": "2024-11-19",
++        "new": "cmp-conjure"
++    },
+     "fern-vim": {
+         "date": "2024-05-12",
+         "new": "vim-fern"
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index b2f16e1434ac..2e00feeef5f2 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2561,18 +2561,6 @@ final: prev:
+     meta.homepage = "https://github.com/rhysd/committia.vim/";
+   };
+ 
+-  compe-conjure = buildVimPlugin {
+-    pname = "compe-conjure";
+-    version = "2020-12-06";
+-    src = fetchFromGitHub {
+-      owner = "hrsh7th";
+-      repo = "compe-conjure";
+-      rev = "8d00e1dcee861a296bab36c06511ae4e083d5a0c";
+-      sha256 = "1ral3rmzw96xsvjnlf65mvlnvm05jmy90abrgay6ilng20bfxjiz";
+-    };
+-    meta.homepage = "https://github.com/hrsh7th/compe-conjure/";
+-  };
+-
+   compe-latex-symbols = buildVimPlugin {
+     pname = "compe-latex-symbols";
+     version = "2021-05-14";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 7a299f346a4c..b58fd4d30e15 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -752,10 +752,6 @@ in
+     nvimRequireCheck = "competitest";
+   };
+ 
+-  compe-conjure = super.compe-conjure.overrideAttrs {
+-    dependencies = [ self.conjure ];
+-  };
+-
+   compe-latex-symbols = super.compe-latex-symbols.overrideAttrs {
+     dependencies = [ self.nvim-compe ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 2c69c1d78378..1ccdcd466a70 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -212,7 +212,6 @@ https://github.com/wincent/command-t/,,
+ https://github.com/LudoPinelli/comment-box.nvim/,HEAD,
+ https://github.com/numtostr/comment.nvim/,,
+ https://github.com/rhysd/committia.vim/,,
+-https://github.com/hrsh7th/compe-conjure/,,
+ https://github.com/GoldsteinE/compe-latex-symbols/,,
+ https://github.com/tzachar/compe-tabnine/,,
+ https://github.com/tamago324/compe-zsh/,,

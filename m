@@ -1,13 +1,13 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-ec2-net-utils: init at 2.5.4
-Date: Tue, 19 Nov 2024 04:42:57 +0000
-Message-ID: <355111.rc1847632172@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 11:27:09 +0000
+Message-ID: <355111.rc1848172577@nixpkgs.nixlore.dev>
 In-Reply-To: <355111.rc1837045051@nixpkgs.nixlore.dev>
 References: <355111@nixpkgs.nixlore.dev> <355111.rc1837045051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355111#discussion_r1847632172
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355111#discussion_r1848172577
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +            wants = [ "refresh-policy-routes@%i.timer" ];
 > +            # TODO: Need [Install] for Also = "refresh-policy-routes@%i.timer". systemd.services.<name> has no installConfig attribute.
 
-Yup, will need to get that fixed upstream.
+Instead of systemctl start/enable, they could use https://www.freedesktop.org/software/systemd/man/latest/systemd.device.html#SYSTEMD_WANTS= in the udev rule.
 
-Will swap this PR back to draft in the meanwhile as I figure out what to do. Doesn't make sense to merge this package until the systemd stuff it provides is usable.
+But i think this has the downside it will never stop the unit. Only start .
+
+So they probably still want `systemctl start`

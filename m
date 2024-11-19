@@ -1,18 +1,21 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nixos/lyratris-config: cloud init config for lyratris VPS
-Date: Tue, 19 Nov 2024 22:56:41 +0000
-Message-ID: <357424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/pay-respects: add `runtimeRules` and `aiIntegration` options
+Date: Tue, 19 Nov 2024 23:00:26 +0000
+Message-ID: <357425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357424
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357425
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+~~**Requires #374279**~~ (Merged)
+
+* Adds the runtimeRules option to the module to allow Nix to configure the latter feature.
+* Wraps the package to configure the AI-related options.
+
 ## Things done
-I am working with [lyratris](https://lyratris.com/) together to add first party support to them for NixOS.
-It is a barebones cloud init config, that allows the creation of an self expanding `btrfs` volume started with systemd boot.
 
 - Built on platform(s)
   - [x] x86_64-linux
@@ -27,13 +30,15 @@ It is a barebones cloud init config, that allows the creation of an self expandi
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+oh my god I actually managed to use `jj`
 
 ---
 
@@ -43,5 +48,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357424
-base-commit: 4a58b6f6b83d29354def3125c45530d7e1bda0fd
+GitHub: https://github.com/NixOS/nixpkgs/pull/357425
+base-commit: c79c52d6ddeccbdfa7366d7cbd732d59ee33c36f

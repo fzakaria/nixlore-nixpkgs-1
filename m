@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: migrate to the new macOS SDK
-Date: Tue, 19 Nov 2024 18:12:55 +0000
-Message-ID: <357277.c2486420399@nixpkgs.nixlore.dev>
-In-Reply-To: <357277@nixpkgs.nixlore.dev>
-References: <357277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: fix port conflict on metrics endpoint
+Date: Tue, 19 Nov 2024 18:14:39 +0000
+Message-ID: <357105.c2486423652@nixpkgs.nixlore.dev>
+In-Reply-To: <357105@nixpkgs.nixlore.dev>
+References: <357105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357277#issuecomment-2486420399
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357105#issuecomment-2486423652
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357349
+> What do you mean? Assuming you mean the issue is not present in 0.31.1 then I guess we won't have to backport at all
+
+Both 0.31.1 and 0.32.0 are affected by the port clash. I realized after I created the PR that the 0.32.0 update PR didn't make it into the branch off.
+This only really matters because of the release notes, since theres a link in there pointing to the 0.32.0 release notes. My question was whether or not I should change the link to point at 0.31.1, or if we should backport the 0.32.0 PR as well.

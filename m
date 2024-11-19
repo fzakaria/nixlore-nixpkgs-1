@@ -1,52 +1,119 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpitPlugins.cockpit-machines: init at 323
-Date: Tue, 19 Nov 2024 16:27:49 +0000
-Message-ID: <357323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpitPlugins.cockpit-machines: init at 323
+Date: Tue, 19 Nov 2024 16:27:50 +0000
+Message-ID: <357323.patch.709ce890ae0f@nixpkgs.nixlore.dev>
+In-Reply-To: <357323@nixpkgs.nixlore.dev>
+References: <357323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357323/commits/709ce890ae0fc18865b0b285494b3e554296841a
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **cockpitPlugins.cockpit-machines: init at 323**
-
-- Introduce the cockpitPlugins scope
-- Introduce the first cockpit plugin: cockpit-machines
-
-Closes #287644
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ .../cockpit/cockpit-machines/default.nix      | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +
+ pkgs/top-level/cockpit-plugins.nix            | 13 +++++
+ 3 files changed, 73 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/cockpit/cockpit-machines/default.nix
+ create mode 100644 pkgs/top-level/cockpit-plugins.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357323
-base-commit: fe94d7da5ccbf302a12f5214da5621d8455f7b6a
+diff --git a/pkgs/servers/monitoring/cockpit/cockpit-machines/default.nix b/pkgs/servers/monitoring/cockpit/cockpit-machines/default.nix
+new file mode 100644
+index 000000000000..59f0b47b9df9
+--- /dev/null
++++ b/pkgs/servers/monitoring/cockpit/cockpit-machines/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  cockpit,
++  nodejs,
++  gettext,
++  writeShellScriptBin,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cockpit-machines";
++  version = "323";
++
++  src = fetchFromGitHub {
++    owner = "cockpit-project";
++    repo = "cockpit-machines";
++    rev = "refs/tags/${finalAttrs.version}";
++    fetchSubmodules = true;
++    hash = "sha256-7JWUwYGnxPq+/B1MXu8cOMptvj8P1htlgF2yOtVaNH4=";
++
++    postFetch = ''
++      cp $out/node_modules/.package-lock.json $out/package-lock.json
++    '';
++  };
++
++  buildInputs = [
++    nodejs
++    gettext
++    (writeShellScriptBin "git" "true")
++  ];
++
++  cockpitSrc = cockpit.src;
++
++  postPatch = ''
++    mkdir -p pkg; cp -r $cockpitSrc/pkg/lib pkg
++    mkdir -p test; cp -r $cockpitSrc/test/static-code test
++    mkdir -p test; cp -r $cockpitSrc/test/common test
++
++    substituteInPlace Makefile \
++      --replace-fail '$(MAKE) package-lock.json' 'true' \
++      --replace-fail '$(COCKPIT_REPO_FILES) | tar x' "" \
++      --replace-fail '/usr/local' "$out"
++    patchShebangs build.js
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "Cockpit UI for virtual machines";
++    homepage = "https://github.com/cockpit-project/cockpit-machines";
++    changelog = "https://github.com/cockpit-project/cockpit-machines/releases/tag/${finalAttrs.version}";
++    license = [ lib.licenses.lgpl21 ];
++    maintainers = [ lib.maintainers.lucasew ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ba67980dc0d3..f4f72e170704 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16964,6 +16964,9 @@ with pkgs;
+     protobuf = protobuf_21;
+   };
+ 
++  cockpitPlugins = recurseIntoAttrs
++    (callPackage ./cockpit-plugins.nix {} cockpit);
++
+   construoBase = lowPrio (callPackage ../games/construo {
+     libGL = null;
+     libGLU = null;
+diff --git a/pkgs/top-level/cockpit-plugins.nix b/pkgs/top-level/cockpit-plugins.nix
+new file mode 100644
+index 000000000000..0ec95f38333a
+--- /dev/null
++++ b/pkgs/top-level/cockpit-plugins.nix
+@@ -0,0 +1,13 @@
++{
++  lib,
++  newScope,
++  pkgs,
++  config,
++}:
++
++cockpit:
++(lib.makeScope newScope (self: {
++  inherit cockpit;
++
++  cockpit-machines = self.callPackage ../servers/monitoring/cockpit/cockpit-machines { };
++}))

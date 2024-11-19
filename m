@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] libuv: disable some tests on FreeBSD
-Date: Tue, 19 Nov 2024 07:34:56 +0000
-Message-ID: <357176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libuv: disable some tests on FreeBSD
+Date: Tue, 19 Nov 2024 07:34:57 +0000
+Message-ID: <357176.patch.31268cc4616f@nixpkgs.nixlore.dev>
+In-Reply-To: <357176@nixpkgs.nixlore.dev>
+References: <357176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357176/commits/31268cc4616fb7620f3405c3749d3670bddb31f1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356761.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit cacfa997c1940097e679fa89a127ff2680790aed)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357176
-base-commit: 8d48200ead5adea71485965f92405575c66dab04
+ pkgs/development/libraries/libuv/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index 181462dc39dd..12fee00ae9fc 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -79,6 +79,12 @@ stdenv.mkDerivation (finalAttrs: {
+       # I observe this test failing with some regularity on ARMv7:
+       # https://github.com/libuv/libuv/issues/1871
+       "shutdown_close_pipe"
++    ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
++      # EOPNOTSUPP when performed in jailed build env
++      "tcp_reuseport" "udp_reuseport"
++      # Fails when built on non-nix FreeBSD
++      # https://github.com/libuv/libuv/issues/4606
++      "fs_event_watch_delete_dir"
+     ];
+     tdRegexp = lib.concatStringsSep "\\|" toDisable;
+     in lib.optionalString (finalAttrs.finalPackage.doCheck) ''

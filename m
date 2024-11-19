@@ -1,37 +1,60 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rl-2411.section.md: update to inform the removal of (buildPythonPackage { ... }).overrideDerivation
-Date: Tue, 19 Nov 2024 08:46:03 +0000
-Message-ID: <357196.patch.23669eccf2d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pythonCatchConflictsHook: fix tests with lib.overrideDerivation
+Date: Tue, 19 Nov 2024 08:46:04 +0000
+Message-ID: <357196.patch.5e26356aa33a@nixpkgs.nixlore.dev>
 In-Reply-To: <357196@nixpkgs.nixlore.dev>
 References: <357196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357196/commits/23669eccf2d553d985b206ffb195ab6bff321d77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357196/commits/5e26356aa33af2ae726bdc9ebd4a60c5119943ff
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use lib.overrideDerivation instead of <pkg>.overrideDerivation
+to fix the evaluation of
+python3Packages.pythonCatchConflictsHook.tests.catches-conflict-multiple-chains,
+as buildPythonPackage and buildPythonApplication no longer provide
+<pkg>.overrideDerivation
+
 Clean up the leftover of commit 58bfe7412308 ("buildPython*:
 Deprecate and remove (buildPython* { ... }).override")
 
-(cherry picked from commit b4e9f423f494dce9f506916cea13c885ae92e595)
+(cherry picked from commit 3e8d53b9e8eebdbe1a33e9e8e76522ca3e2aa07e)
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/python/hooks/default.nix        | 1 +
+ .../python/hooks/python-catch-conflicts-hook-tests.nix        | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 6fce4f2a04dc..0256e07ca436 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -213,8 +213,9 @@
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index ca70d452c808..b4f7ca9cd837 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -122,6 +122,7 @@ in {
+       };
+       passthru.tests = import ./python-catch-conflicts-hook-tests.nix {
+         inherit pythonOnBuildForHost runCommand;
++        inherit lib;
+         inherit (pkgs) coreutils gnugrep writeShellScript;
+       };
+     } ./python-catch-conflicts-hook.sh) {};
+diff --git a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
+index 3890df40cb74..2a77ef015015 100644
+--- a/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
++++ b/pkgs/development/interpreters/python/hooks/python-catch-conflicts-hook-tests.nix
+@@ -1,4 +1,4 @@
+-{ pythonOnBuildForHost, runCommand, writeShellScript, coreutils, gnugrep }: let
++{ lib, pythonOnBuildForHost, runCommand, writeShellScript, coreutils, gnugrep }: let
  
- - The NVIDIA driver no longer defaults to the proprietary kernel module with versions >= 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open modules.
+   pythonPkgs = pythonOnBuildForHost.pkgs;
  
--- The `(buildPythonPackage { ... }).override` attribute is now deprecated and removed in favour of `overridePythonAttrs`.
-+- The `(buildPythonPackage { ... }).override` and `(buildPythonPackage { ... }).overrideDerivation` attributes is now deprecated and removed in favour of `overridePythonAttrs` and `lib.overrideDerivation`.
-   This change does not affect the override interface of most Python packages, as [`<pkg>.override`](https://nixos.org/manual/nixpkgs/unstable/#sec-pkg-override) provided by `callPackage` shadows such a locally-defined `override` attribute.
-+  The `<pkg>.overrideDerivation` attribute of Python packages called with `callPackage` will also remain available after this change.
+@@ -38,7 +38,7 @@
+   );
  
- - All Cinnamon and XApp packages have been moved to top-level (i.e., `cinnamon.nemo` is now `nemo`).
- 
+   # in order to test for a failing build, wrap it in a shell script
+-  expectFailure = build: errorMsg: build.overrideDerivation (old: {
++  expectFailure = build: errorMsg: lib.overrideDerivation build (old: {
+     builder = writeShellScript "test-for-failure" ''
+       export PATH=${coreutils}/bin:${gnugrep}/bin:$PATH
+       ${old.builder} "$@" > ./log 2>&1

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.spacy-models: fix model builds
-Date: Tue, 19 Nov 2024 07:03:08 +0000
-Message-ID: <356705.c2484851186@nixpkgs.nixlore.dev>
-In-Reply-To: <356705@nixpkgs.nixlore.dev>
-References: <356705@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_dart:_fix_nativeBuildInputs,_buildInputs_and_en?= =?utf-8?q?v_are_not_accesible_in=E2=80=A6?=
+Date: Tue, 19 Nov 2024 07:03:13 +0000
+Message-ID: <356777.c2484851303@nixpkgs.nixlore.dev>
+In-Reply-To: <356777@nixpkgs.nixlore.dev>
+References: <356777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#issuecomment-2484851186
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356777#issuecomment-2484851303
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Could I update the hash mismatch in this PR?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4855
+How did you update the hashes? Did you use the update script? The update script is broken after the `*Platform` -> `stdenv.*Platform` PR.

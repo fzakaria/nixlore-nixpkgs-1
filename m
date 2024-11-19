@@ -1,71 +1,79 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/93] libretro.mame2003-plus: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:02 +0000
-Message-ID: <357228.patch.5dab5710c5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/93] libretro.mame2010: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:03 +0000
+Message-ID: <357228.patch.3bb5ff0ceb41@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/5dab5710c5c11fbab7bef13c3291cbdc86e28118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/3bb5ff0ceb41d527e15e43ef6b9933cf72dd8e40
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 10 +-------
- .../retroarch/cores/mame2003-plus.nix         | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix
+ .../emulators/retroarch/cores.nix             | 11 +------
+ .../emulators/retroarch/cores/mame2010.nix    | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/mame2010.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 27e6feed4d96..aaec6a7f9d89 100644
+index aaec6a7f9d89..b2663cd42d39 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -175,15 +175,7 @@ lib.makeScope newScope (self: rec {
+@@ -177,16 +177,7 @@ lib.makeScope newScope (self: rec {
  
-   mame2003 = self.callPackage ./cores/mame2003.nix {  };
+   mame2003-plus = self.callPackage ./cores/mame2003-plus.nix {  };
  
--  mame2003-plus = mkLibretroCore {
--    core = "mame2003-plus";
+-  mame2010 = mkLibretroCore {
+-    core = "mame2010";
 -    makefile = "Makefile";
+-    makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [ "PTR64=1" "ARM_ENABLED=1" "X86_SH2DRC=0" "FORCE_DRC_C_BACKEND=1" ];
 -    meta = {
--      description = "Port of MAME ~2003+ to libretro, compatible with MAME 0.78 sets";
+-      description = "Port of MAME ~2010 to libretro, compatible with MAME 0.139 sets";
 -      # MAME license, non-commercial clause
 -      license = lib.licenses.unfreeRedistributable;
 -    };
 -  };
-+  mame2003-plus = self.callPackage ./cores/mame2003-plus.nix {  };
++  mame2010 = self.callPackage ./cores/mame2010.nix {  };
  
-   mame2010 = mkLibretroCore {
-     core = "mame2010";
-diff --git a/pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix b/pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix
+   mame2015 = mkLibretroCore {
+     core = "mame2015";
+diff --git a/pkgs/applications/emulators/retroarch/cores/mame2010.nix b/pkgs/applications/emulators/retroarch/cores/mame2010.nix
 new file mode 100644
-index 000000000000..048211d985c3
+index 000000000000..529c79b7d9be
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/applications/emulators/retroarch/cores/mame2010.nix
+@@ -0,0 +1,32 @@
 +{
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "mame2003-plus";
-+  version = "unstable-2024-11-01";
++  core = "mame2010";
++  version = "unstable-2024-10-23";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "mame2003-plus-libretro";
-+    rev = "b00ea1c9574126d75ae7b80c3b41e1186421fc1d";
-+    hash = "sha256-Zq4P5UsZh3p9/zasfTC+pzWiLAo7T2qAgZw4bJ4ADdM=";
++    repo = "mame2010-libretro";
++    rev = "c5b413b71e0a290c57fc351562cd47ba75bac105";
++    hash = "sha256-p+uEhxjr/07YJxInhW7oJDr8KurD36JxnSfJo17FOxM=";
 +  };
 +
 +  makefile = "Makefile";
++  makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [
++    "PTR64=1"
++    "ARM_ENABLED=1"
++    "X86_SH2DRC=0"
++    "FORCE_DRC_C_BACKEND=1"
++  ];
 +
 +  meta = {
-+    description = "Port of MAME ~2003+ to libretro, compatible with MAME 0.78 sets";
-+    homepage = "https://github.com/libretro/mame2003-plus-libretro";
++    description = "Port of MAME ~2010 to libretro, compatible with MAME 0.139 sets";
++    homepage = "https://github.com/libretro/mame2010-libretro";
 +    # MAME license, non-commercial clause
 +    license = lib.licenses.unfreeRedistributable;
 +  };

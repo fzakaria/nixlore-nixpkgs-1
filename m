@@ -1,32 +1,32 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] archipelago: build from source
-Date: Tue, 19 Nov 2024 16:50:28 +0000
-Message-ID: <355563.rc1848717371@nixpkgs.nixlore.dev>
-In-Reply-To: <355563.patch.6e6dd9d26e41@nixpkgs.nixlore.dev>
-References: <355563@nixpkgs.nixlore.dev> <355563.patch.6e6dd9d26e41@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 16:51:02 +0000
+Message-ID: <355563.rc1848718232@nixpkgs.nixlore.dev>
+In-Reply-To: <355563.patch.d7f6c92654e7@nixpkgs.nixlore.dev>
+References: <355563@nixpkgs.nixlore.dev> <355563.patch.d7f6c92654e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563#discussion_r1848717371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563#discussion_r1848718232
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/factorio-rcon-py/default.nix b/pkgs/development/python-modules/factorio-rcon-py/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/maseya-z3pr/default.nix b/pkgs/development/python-modules/maseya-z3pr/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  setuptools,
+> +  pytestCheckHook,
 > +  nix-update-script,
 > +}:
 > +buildPythonPackage rec {
-> +  pname = "factorio-rcon-py";
-> +  version = "2.1.3";
+> +  pname = "maseya-z3pr";
+> +  version = "1.0.0.rc1";
 > +  pyproject = true;
 > +
 
 ```suggestion
 
-  disabled = pythonOlder "3.8";
+  disabled = pythonOlder "3.4";
 
 ```
 Nit

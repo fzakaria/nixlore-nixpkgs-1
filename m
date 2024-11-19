@@ -1,45 +1,47 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_peertube_6.0.4_=E2=86=92_6.3.3?=
-Date: Tue, 19 Nov 2024 14:31:51 +0000
-Message-ID: <357286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
+Date: Tue, 19 Nov 2024 14:33:53 +0000
+Message-ID: <357261.c2485885895@nixpkgs.nixlore.dev>
+In-Reply-To: <357261@nixpkgs.nixlore.dev>
+References: <357261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357286
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#issuecomment-2485885895
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+## `nixpkgs-review` result
 
-- Package name: peertube
-- Latest released version: 6.3.3
-- Current version on the unstable channel: 6.0.4
-- Current version on the stable/release channel: 6.0.4
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Checklist
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@immae  
-@Izorkin
-@mohe2015
-@stevenroose
-
-https://github.com/Chocobozzz/PeerTube/releases/tag/v6.3.3
+Command: `nixpkgs-review pr 357261`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- zellij
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/357286
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zellij
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zellij
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zellij

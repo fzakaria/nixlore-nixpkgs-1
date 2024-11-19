@@ -1,22 +1,20 @@
-From: "weitzj" <weitzj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.24.2 -> 1.0.0
-Date: Tue, 19 Nov 2024 09:28:11 +0000
-Message-ID: <357207.rc1847975217@nixpkgs.nixlore.dev>
-In-Reply-To: <357207.patch.69e0b18a2c62@nixpkgs.nixlore.dev>
-References: <357207@nixpkgs.nixlore.dev> <357207.patch.69e0b18a2c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python3Packages.term-image: fix build
+Date: Tue, 19 Nov 2024 09:32:20 +0000
+Message-ID: <357209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357207#discussion_r1847975217
-X-GitHub-Login: weitzj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357209
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
-> @@ -47,8 +49,6 @@ buildGoModule rec {
->        skippedTests = [
->          # panic: could not create backups directory: mkdir /var/empty/.steampipe: operation not permitted
->          "TestTrimBackups"
-> -        # Skip tests that require network access
+Bot-based backport to `release-24.11`, triggered by a label in #356680.
 
-This test does not exist any more.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357209
+base-commit: bdb84ef77dc83966becca7497b30275e08bce266

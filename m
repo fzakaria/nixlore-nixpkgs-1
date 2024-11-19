@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbuild: look in native toolchain when `/usr/bin` is in path
-Date: Tue, 19 Nov 2024 15:37:47 +0000
-Message-ID: <353893.c2486057335@nixpkgs.nixlore.dev>
-In-Reply-To: <353893@nixpkgs.nixlore.dev>
-References: <353893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-desktop: init at 2.44
+Date: Tue, 19 Nov 2024 16:25:17 +0000
+Message-ID: <353864.c2486181146@nixpkgs.nixlore.dev>
+In-Reply-To: <353864@nixpkgs.nixlore.dev>
+References: <353864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353893#issuecomment-2486057335
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353864#issuecomment-2486181146
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/error-tool-gcc-not-found-on-macos-14-7-1-with-m3/56238/3
+@ofborg build discordchatexporter-desktop

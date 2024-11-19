@@ -1,40 +1,39 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginx: upgrade pcre to pcre2
-Date: Tue, 19 Nov 2024 15:29:25 +0000
-Message-ID: <357304.patch.861b05cff266@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openresty: 1.25.3.2 -> 1.27.1.1
+Date: Tue, 19 Nov 2024 15:29:26 +0000
+Message-ID: <357304.patch.e70ee96f0b14@nixpkgs.nixlore.dev>
 In-Reply-To: <357304@nixpkgs.nixlore.dev>
 References: <357304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357304/commits/861b05cff266cb78a2fd7204bb9476f4e82549a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357304/commits/e70ee96f0b14ff5758dac22515ab3af222779c4e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nginx builds with pcre2 by default as of version 1.21.5.
-
-(cherry picked from commit 06b9024cc001fe8b1d4306808bc93432ba0a6cd8)
+(cherry picked from commit 84a3cd93612f924674b40a0f6e667d18b43507ce)
 ---
- pkgs/servers/http/nginx/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/http/openresty/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 266c09755ab0..a9346c8e0fa2 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -1,4 +1,4 @@
--outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre, libxml2, libxslt
-+outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre2, libxml2, libxslt
- , nginx-doc
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index c684b83633ab..65191c6d713a 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -10,12 +10,12 @@
  
- , nixosTests
-@@ -66,7 +66,7 @@ stdenv.mkDerivation {
-     removeReferencesTo
-   ] ++ nativeBuildInputs;
+ callPackage ../nginx/generic.nix args rec {
+   pname = "openresty";
+-  nginxVersion = "1.25.3";
+-  version = "${nginxVersion}.2";
++  nginxVersion = "1.27.1";
++  version = "${nginxVersion}.1";
  
--  buildInputs = [ openssl zlib pcre libxml2 libxslt perl ]
-+  buildInputs = [ openssl zlib pcre2 libxml2 libxslt perl ]
-     ++ buildInputs
-     ++ mapModules "inputs"
-     ++ lib.optional withGeoIP geoip
+   src = fetchurl {
+     url = "https://openresty.org/download/openresty-${version}.tar.gz";
+-    sha256 = "sha256-LVZAIrBuM7Rfflz68eXcVx041hgDr5+idU3/81PCjZw=";
++    sha256 = "sha256-ebBx4nvcFD1fQB0Nv1BN5EIAcNhnU4xe3CVG0DUf1cA=";
+   };
+ 
+   # generic.nix applies fixPatch on top of every patch defined there.

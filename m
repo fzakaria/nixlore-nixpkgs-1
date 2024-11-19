@@ -1,99 +1,98 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/93] libretro.bsnes-hd: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:36 +0000
-Message-ID: <357228.patch.aac2ac2dbc0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/93] libretro.bsnes-mercury{,-balanced,-performance}: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:37 +0000
+Message-ID: <357228.patch.813002b41134@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/aac2ac2dbc0b47a42ff5391f9ca5f7b9a6615fdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/813002b411344a99fea41b37512e90966830c331
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 24 +-----------
- .../emulators/retroarch/cores/bsnes-hd.nix    | 38 +++++++++++++++++++
- 2 files changed, 39 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/bsnes-hd.nix
+ .../emulators/retroarch/cores.nix             | 33 ++-----------------
+ .../retroarch/cores/bsnes-mercury.nix         | 26 +++++++++++++++
+ 2 files changed, 29 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/bsnes-mercury.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 6e94d6cb04e0..da3df1e4b4dd 100644
+index da3df1e4b4dd..e4f4232cfcb6 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -119,29 +119,7 @@ lib.makeScope newScope (self: rec {
+@@ -121,38 +121,11 @@ lib.makeScope newScope (self: rec {
  
-   bsnes = self.callPackage ./cores/bsnes.nix { };
+   bsnes-hd = self.callPackage ./cores/bsnes-hd.nix { };
  
--  bsnes-hd = mkLibretroCore {
--    core = "bsnes-hd-beta";
--    repo = "bsnes-hd";
--    makefile = "GNUmakefile";
--    makeFlags =
--      let
--        # linux = bsd
--        # https://github.com/DerKoun/bsnes-hd/blob/f0b6cf34e9780d53516977ed2de64137a8bcc3c5/bsnes/GNUmakefile#L37
--        platform = if stdenv.hostPlatform.isDarwin then "macos" else "linux";
--      in
--      [
--        "-C"
--        "bsnes"
--        "target=libretro"
--        "platform=${platform}"
--      ];
--    extraBuildInputs = [ xorg.libX11 xorg.libXext ];
--    postBuild = "cd bsnes/out";
+-  bsnes-mercury = mkLibretroCore {
+-    core = "bsnes-mercury-accuracy";
+-    repo = "bsnes-mercury";
+-    makefile = "Makefile";
+-    makeFlags = [ "PROFILE=accuracy" ];
 -    meta = {
--      description = "Port of bsnes-hd to libretro";
+-      description = "Fork of bsnes with HLE DSP emulation restored (accuracy profile)";
 -      license = lib.licenses.gpl3Only;
 -    };
 -  };
-+  bsnes-hd = self.callPackage ./cores/bsnes-hd.nix { };
++  bsnes-mercury = self.callPackage ./cores/bsnes-mercury.nix { };
  
-   bsnes-mercury = mkLibretroCore {
-     core = "bsnes-mercury-accuracy";
-diff --git a/pkgs/applications/emulators/retroarch/cores/bsnes-hd.nix b/pkgs/applications/emulators/retroarch/cores/bsnes-hd.nix
+-  bsnes-mercury-balanced = mkLibretroCore {
+-    core = "bsnes-mercury-balanced";
+-    repo = "bsnes-mercury";
+-    makefile = "Makefile";
+-    makeFlags = [ "PROFILE=balanced" ];
+-    meta = {
+-      description = "Fork of bsnes with HLE DSP emulation restored (balanced profile)";
+-      license = lib.licenses.gpl3Only;
+-    };
+-  };
++  bsnes-mercury-balanced = self.bsnes-mercury.override { withProfile = "balanced"; };
+ 
+-  bsnes-mercury-performance = mkLibretroCore {
+-    core = "bsnes-mercury-performance";
+-    repo = "bsnes-mercury";
+-    makefile = "Makefile";
+-    makeFlags = [ "PROFILE=performance" ];
+-    meta = {
+-      description = "Fork of bsnes with HLE DSP emulation restored (performance profile)";
+-      license = lib.licenses.gpl3Only;
+-    };
+-  };
++  bsnes-mercury-performance = self.bsnes-mercury.override { withProfile = "performance"; };
+ 
+   citra = mkLibretroCore rec {
+     core = "citra";
+diff --git a/pkgs/applications/emulators/retroarch/cores/bsnes-mercury.nix b/pkgs/applications/emulators/retroarch/cores/bsnes-mercury.nix
 new file mode 100644
-index 000000000000..33cef08d93bf
+index 000000000000..f86a355a7c69
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/bsnes-hd.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/applications/emulators/retroarch/cores/bsnes-mercury.nix
+@@ -0,0 +1,26 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
-+  xorg,
++  withProfile ? "accuracy",
 +}:
 +mkLibretroCore {
-+  core = "bsnes-hd-beta";
-+  version = "unstable-2023-04-26";
++  core = "bsnes-mercury-${withProfile}";
++  version = "unstable-2024-10-21";
 +
 +  src = fetchFromGitHub {
-+    owner = "DerKoun";
-+    repo = "bsnes-hd";
-+    rev = "f46b6d6368ea93943a30b5d4e79e8ed51c2da5e8";
-+    hash = "sha256-Y3FhGtcz7BzwUSBy1SGMuylJdZti/JB8qQnabIkG/dI=";
++    owner = "libretro";
++    repo = "bsnes-mercury";
++    rev = "0f35d044bf2f2b879018a0500e676447e93a1db1";
++    hash = "sha256-skVREKYITZn+gKKSZmwuBCWrG0jb/pifwIgat8VyQ8U=";
 +  };
 +
-+  extraBuildInputs = [
-+    xorg.libX11
-+    xorg.libXext
-+  ];
-+
-+  makefile = "GNUmakefile";
-+  makeFlags = [
-+    "-C"
-+    "bsnes"
-+    "target=libretro"
-+    "platform=linux"
-+  ];
-+
-+  postBuild = "cd bsnes/out";
++  makefile = "Makefile";
++  makeFlags = [ "PROFILE=${withProfile}" ];
 +
 +  meta = {
-+    description = "Port of bsnes-hd to libretro";
-+    homepage = "https://github.com/DerKoun/bsnes-hd";
++    description = "Fork of bsnes with HLE DSP emulation restored (${withProfile} profile)";
++    homepage = "https://github.com/libretro/bsnes-mercury";
 +    license = lib.licenses.gpl3Only;
 +  };
 +}

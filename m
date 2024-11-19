@@ -1,44 +1,74 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] mvfst: format with `nixfmt-rfc-style`
-Date: Tue, 19 Nov 2024 15:13:56 +0000
-Message-ID: <357299.patch.c5b4d50fb388@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] mvfst: convert to new Darwin SDK pattern
+Date: Tue, 19 Nov 2024 15:13:57 +0000
+Message-ID: <357299.patch.193326735b10@nixpkgs.nixlore.dev>
 In-Reply-To: <357299@nixpkgs.nixlore.dev>
 References: <357299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/c5b4d50fb38878d5f8b60743ef555b0de5efc337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/193326735b10ac43fdd60a4154429c77921f6c1d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee8c1b1980f466183f36b473accf64b58de12aa4)
+(cherry picked from commit 5b60e96f64c75a169768492ef30e125037242f66)
 ---
- pkgs/development/libraries/mvfst/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/mvfst/default.nix | 23 +++++++++++---------
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 14 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/libraries/mvfst/default.nix b/pkgs/development/libraries/mvfst/default.nix
-index f99fc041ab97..fe2513b2c220 100644
+index fe2513b2c220..429de18e2267 100644
 --- a/pkgs/development/libraries/mvfst/default.nix
 +++ b/pkgs/development/libraries/mvfst/default.nix
-@@ -1,11 +1,12 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, cmake
--, fizz
--, folly
--, gflags
--, glog
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  fizz,
-+  folly,
-+  gflags,
-+  glog,
+@@ -7,6 +7,8 @@
+   folly,
+   gflags,
+   glog,
++  apple-sdk_11,
++  darwinMinVersionHook,
  }:
  
  stdenv.mkDerivation rec {
+@@ -22,16 +24,17 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.14" # For aligned allocation
+-  ];
+-
+-  buildInputs = [
+-    fizz
+-    folly
+-    gflags
+-    glog
+-  ];
++  buildInputs =
++    [
++      fizz
++      folly
++      gflags
++      glog
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      apple-sdk_11
++      (darwinMinVersionHook "11.0")
++    ];
+ 
+   meta = with lib; {
+     description = "Implementation of the QUIC transport protocol";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f99585bfe50a..3c2515b8d1df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10461,7 +10461,7 @@ with pkgs;
+ 
+   mpich-pmix = mpich.override { pmixSupport = true; withPm = [ ]; };
+ 
+-  mvfst = darwin.apple_sdk_11_0.callPackage ../development/libraries/mvfst { };
++  mvfst = callPackage ../development/libraries/mvfst { };
+ 
+   mygpoclient = with python3.pkgs; toPythonApplication mygpoclient;
+ 

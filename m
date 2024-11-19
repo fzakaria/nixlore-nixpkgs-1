@@ -1,48 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] postgresqlPackages: enable update scripts and update many packages
-Date: Tue, 19 Nov 2024 15:44:46 +0000
-Message-ID: <356283.rc1848606515@nixpkgs.nixlore.dev>
-In-Reply-To: <356283.rc1848532740@nixpkgs.nixlore.dev>
-References: <356283@nixpkgs.nixlore.dev> <356283.rc1848532740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: migrate to the new rust fetcher
+Date: Tue, 19 Nov 2024 15:53:07 +0000
+Message-ID: <356385.c2486096783@nixpkgs.nixlore.dev>
+In-Reply-To: <356385@nixpkgs.nixlore.dev>
+References: <356385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356283#discussion_r1848606515
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2486096783
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/buildPostgresqlExtension.nix b/pkgs/servers/sql/postgresql/buildPostgresqlExtension.nix
-> @@ -60,70 +60,88 @@
-> [...]
-> -        # We'll now remove the /nix/store/<postgresql> part:
-> -        if [[ -d "$out${postgresql}" ]]; then
-> -            cp -alt "$out" "$out${postgresql}"/*
-> -            rm -r "$out${postgresql}"
-> -        fi
-> +      installFlags = [
-> +        "DESTDIR=${placeholder "out"}"
-> +      ] ++ prevAttrs.installFlags or [ ];
+Gonna merge this, since eval passed along with a nixpkgs-review
 
-> but now has another indent which makes it very hard to distinguish between indents from the formatter and actual changes.
-
-I think you need to turn of whitespace diff in the GitHub settings for this one. Then it's actually quite ok.
-
-> Is this the same issue as https://github.com/NixOS/nixfmt/issues/228?
-
-I don't think so. What happened here is:
-
-```diff
--  buildPostgresqlExtension = finalAttrs: prevAttrs: {
-+  buildPostgresqlExtension =
-+    finalAttrs:
-+    {
-+      enableUpdateScript ? true,
-+      ...
-+    }@prevAttrs:
-+    {
-```
-
-So I replaced `prevAttrs` with a `{ ... } @ ..` construct. I think it's reasonable to have that on a new line.. and then we get a huge diff, because we get another indent level.
-
-So I think the whitespace change here is actually OK. Turning off the GitHub whitespace setting should make this very reviewable.
+The above retry issue will be solved by https://github.com/NixOS/nixpkgs/pull/357262

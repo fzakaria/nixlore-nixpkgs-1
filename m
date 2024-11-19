@@ -1,39 +1,49 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] postgresqlPackages.periods: 1.2.2 -> 1.2.3
-Date: Tue, 19 Nov 2024 21:31:53 +0000
-Message-ID: <357398.patch.850bcea10c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] postgresqlPackages.pg_bigm: 1.2-20200228 -> 1.2-20240606
+Date: Tue, 19 Nov 2024 21:31:54 +0000
+Message-ID: <357398.patch.6ebb3fd7849c@nixpkgs.nixlore.dev>
 In-Reply-To: <357398@nixpkgs.nixlore.dev>
 References: <357398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357398/commits/850bcea10c1117c62b987d98ad1b3dd3f853ae9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357398/commits/6ebb3fd7849c40632bdad76e221e4e0f26c42762
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c19e850655c1bf03ef0a31c4ab13b95ce9bbed3)
+(cherry picked from commit 448763cd4be54d2441f094af9ac28ce071c5bfef)
 ---
- pkgs/servers/sql/postgresql/ext/periods.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/pg_bigm.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/periods.nix b/pkgs/servers/sql/postgresql/ext/periods.nix
-index c5c0d4a8dc42..cc751a49d3c0 100644
---- a/pkgs/servers/sql/postgresql/ext/periods.nix
-+++ b/pkgs/servers/sql/postgresql/ext/periods.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_bigm.nix b/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
+index e7980e305bf3..58dba27e9601 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
+@@ -2,23 +2,15 @@
  
  buildPostgresqlExtension rec {
-   pname = "periods";
--  version = "1.2.2";
-+  version = "1.2.3";
+   pname = "pg_bigm";
+-  version = "1.2-20200228";
++  version = "1.2-20240606";
  
    src = fetchFromGitHub {
-     owner = "xocolatl";
-     repo = pname;
+     owner = "pgbigm";
+     repo = "pg_bigm";
      rev = "v${version}";
--    sha256 = "sha256-ezt+MtDqPM8OmJCD6oQTS644l+XHZoxuivq0PUIXOY8=";
-+    sha256 = "sha256-97v6+WNDcYb/KivlE/JBlRIZ3gYHj68AlK0fylp1cPo=";
+-    hash = "sha256-3lspEglVWzEUTiRIWqW0DpQe8gDn9R/RxsWuI9znYc8=";
++    hash = "sha256-5Uy1DmGZR4WdtRUvNdZ5b9zBHJUb9idcEzW20rkreBs=";
    };
+ 
+-  patches = [
+-    # Fix compatibility with PostgreSQL 16. Remove with the next release.
+-    (fetchpatch {
+-      url = "https://github.com/pgbigm/pg_bigm/commit/2a9d783c52a1d7a2eb414da6f091f6035da76edf.patch";
+-      hash = "sha256-LuMpSUPnT8cPChQfA9sJEKP4aGpsbN5crfTKLnDzMN8=";
+-    })
+-  ];
+-
+   makeFlags = [ "USE_PGXS=1" ];
  
    meta = with lib; {

@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Tue, 19 Nov 2024 07:54:16 +0000
-Message-ID: <355053.rc1847831660@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 09:50:22 +0000
+Message-ID: <355053.rc1848012537@nixpkgs.nixlore.dev>
 In-Reply-To: <355053.rc1847064860@nixpkgs.nixlore.dev>
 References: <355053@nixpkgs.nixlore.dev> <355053.rc1847064860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847831660
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1848012537
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "...";
 > +  };
 
-> Right now, the signature is the same as the existing one (so it will work with a supplied `yarnLock` file), but also accepts a `src` argument.
-> After this PR gets merged, I can start a tracking issue to recommend users to switch to `src` for all preexisting `fetchYarnDeps` instances
-
-That sounds great, but could you point me please to where the desired `src` signature is treated? I'd like to see if there is a TODO there.
+I added a TODO above the function signature

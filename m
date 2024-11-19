@@ -1,67 +1,50 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 85/93] libretro.twenty-fortyeight: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:43 +0000
-Message-ID: <357228.patch.9455b06a10aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 86/93] libretro.vba-m: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:44 +0000
+Message-ID: <357228.patch.55c673765c27@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/9455b06a10aac04d94b5c4da276a7526a150e0fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/55c673765c27ee35c4747c007023fd3f8450b031
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  8 +------
- .../retroarch/cores/twenty-fortyeight.nix     | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/twenty-fortyeight.nix
+ .../emulators/retroarch/cores/vba-m.nix       | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/vba-m.nix
 
-diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index c20c529aba84..37b197e3bf2e 100644
---- a/pkgs/applications/emulators/retroarch/cores.nix
-+++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -260,13 +260,7 @@ lib.makeScope newScope (self: rec {
- 
-   tic80 = self.callPackage ./cores/tic80.nix {  };
- 
--  twenty-fortyeight = mkLibretroCore {
--    core = "2048";
--    meta = {
--      description = "Port of 2048 puzzle game to the libretro API";
--      license = lib.licenses.unlicense;
--    };
--  };
-+  twenty-fortyeight = self.callPackage ./cores/twenty-fortyeight.nix {  };
- 
-   vba-m = mkLibretroCore {
-     core = "vbam";
-diff --git a/pkgs/applications/emulators/retroarch/cores/twenty-fortyeight.nix b/pkgs/applications/emulators/retroarch/cores/twenty-fortyeight.nix
+diff --git a/pkgs/applications/emulators/retroarch/cores/vba-m.nix b/pkgs/applications/emulators/retroarch/cores/vba-m.nix
 new file mode 100644
-index 000000000000..23d72dfead1b
+index 000000000000..5b50f4d9a094
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/twenty-fortyeight.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/applications/emulators/retroarch/cores/vba-m.nix
+@@ -0,0 +1,25 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "2048";
-+  version = "unstable-2024-06-28";
++  core = "vbam";
++  version = "unstable-2024-10-21";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "libretro-2048";
-+    rev = "5474ed1ab880b3296c9860d0943d7de1970c79dd";
-+    hash = "sha256-i6bbxsLpSicDDGYKAxTMCMioHHfvBzVokun3PNYgDsc=";
++    repo = "vbam-libretro";
++    rev = "379dd97301458a51fb69dd93ba21b64f81e01ef2";
++    hash = "sha256-UbXSHdKfa91MpcYityo+aILbI0DfkLqZh8YfGcRx/BI=";
 +  };
 +
++  makefile = "Makefile";
++  preBuild = "cd src/libretro";
++
 +  meta = {
-+    description = "Port of 2048 puzzle game to libretro";
-+    homepage = "https://github.com/libretro/libretro-2048";
-+    license = lib.licenses.unlicense;
++    description = "VBA-M libretro port";
++    homepage = "https://github.com/libretro/vbam-libretro";
++    license = lib.licenses.gpl2Only;
 +  };
 +}

@@ -1,39 +1,39 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] postgresqlPackages.pg_uuidv7: 1.5.0 -> 1.6.0
-Date: Tue, 19 Nov 2024 21:31:57 +0000
-Message-ID: <357398.patch.8cb8a741f3a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] postgresqlPackages.pgmq: 1.4.4 -> 1.4.5
+Date: Tue, 19 Nov 2024 21:31:58 +0000
+Message-ID: <357398.patch.cc000088e630@nixpkgs.nixlore.dev>
 In-Reply-To: <357398@nixpkgs.nixlore.dev>
 References: <357398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357398/commits/8cb8a741f3a53e0499f0862ef2fe5a73a94a15dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357398/commits/cc000088e630ce9f28773d893804aaa79c7f5fd8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 796e44d16836501ef62eb3633b57f0d149e02087)
+(cherry picked from commit b0187db3697bf74f00b2dc52af07236b6350abdb)
 ---
- pkgs/servers/sql/postgresql/ext/pg_uuidv7.nix | 4 ++--
+ pkgs/servers/sql/postgresql/ext/pgmq.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_uuidv7.nix b/pkgs/servers/sql/postgresql/ext/pg_uuidv7.nix
-index 81a4e69015e2..7418b833716d 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_uuidv7.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_uuidv7.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pgmq.nix b/pkgs/servers/sql/postgresql/ext/pgmq.nix
+index 8a5319efb66b..c3511e3dfbd5 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgmq.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgmq.nix
+@@ -8,13 +8,13 @@
  
  buildPostgresqlExtension rec {
-   pname = "pg_uuidv7";
--  version = "1.5.0";
-+  version = "1.6.0";
+   pname = "pgmq";
+-  version = "1.4.4";
++  version = "1.4.5";
  
    src = fetchFromGitHub {
-     owner = "fboulnois";
-     repo = "pg_uuidv7";
+     owner = "tembo-io";
+     repo = "pgmq";
      rev = "v${version}";
--    hash = "sha256-oVyRtjl3KsD3j96qvQb8bFLMhoWO81OudOL4wVXrjzI=";
-+    hash = "sha256-lG6dCnbLALnfQc4uclqXXXfYjK/WXLV0lo5I8l1E5p4=";
+-    hash = "sha256-z+8/BqIlHwlMnuIzMz6eylmYbSmhtsNt7TJf/CxbdVw=";
++    hash = "sha256-ynco5t/z7+IPEynuY1wtSaoVloMr6z7UYn4byZecOhg=";
    };
  
-   meta = with lib; {
+   sourceRoot = "${src.name}/pgmq-extension";

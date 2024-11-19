@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs_{18,20}: fix build with LLVM 19
-Date: Tue, 19 Nov 2024 23:38:52 +0000
-Message-ID: <356408.c2486987601@nixpkgs.nixlore.dev>
-In-Reply-To: <356408@nixpkgs.nixlore.dev>
-References: <356408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: 0.5.1 -> 0.5.2
+Date: Tue, 19 Nov 2024 23:40:15 +0000
+Message-ID: <356353.merged.1732059615@nixpkgs.nixlore.dev>
+In-Reply-To: <356353@nixpkgs.nixlore.dev>
+References: <356353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356408#issuecomment-2486987601
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356353
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 gentle ping, if you don’t mind taking a look at this :) I feel pretty confident about the V8 backports but would like to understand why the vendored Zlib is getting used at all.
+Merged into master as 9342b5d01ca4dc5a43ba627e47cb4ac0d1b2f561.

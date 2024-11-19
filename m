@@ -1,60 +1,40 @@
-From: "Keyruu" <Keyruu@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kanidm can't read secrets from /run/secrets
-Date: Tue, 19 Nov 2024 19:36:17 +0000
-Message-ID: <357370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] chromium: fetch src from git instead of using release tarball, {ungoogled-,}chromium,chromedriver: 130.0.6723.116 -> 131.0.6778.69/85
+Date: Tue, 19 Nov 2024 19:37:28 +0000
+Message-ID: <357371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357370
-X-GitHub-Login: Keyruu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357371
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Please refer to the commit message for details.
 
-`services.kanidm` can't read from /run/secrets. This is an issue when you try to use `services.kanidm.provision` and specify `adminPasswordFile`, `idmAdminPasswordFile` or any OAuth2 `basicSecretFile`. The systemd service will throw a `No such file or directory` error.
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Enable `services.kanidm.enableServer` and configure it
-2. Enable `services.kanidm.provision.enable` and provide `services.kanidm.provision.adminPasswordFile` and/or `services.kanidm.provision.idmAdminPasswordFile` with a file from `/run/secrets` like with sops-nix.
-3. The service can't start now.
-
-## Expected behavior
-
-The service should start and be able to read from the provided file paths
-
-## Additional context
-
-The service should either provide an option to let the user provide addition `BindReadOnlyPaths` or should automatically add the paths you provide in the config.
-
-## Metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.7.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/hfz1qqd0z8amlgn8qwich1dvkmldik36-source`
-
-## Notify maintainers
-
-@Flakebi 
-@oddlama 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357370
+GitHub: https://github.com/NixOS/nixpkgs/pull/357371
+base-commit: a113a85dfa69bf0b15b32e17ba4fbae91b3e8c52

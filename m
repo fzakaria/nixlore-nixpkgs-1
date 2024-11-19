@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: Fix and document the removal of the local `.overrideAttrs` attribute
-Date: Tue, 19 Nov 2024 08:46:13 +0000
-Message-ID: <350127.c2485056388@nixpkgs.nixlore.dev>
-In-Reply-To: <350127@nixpkgs.nixlore.dev>
-References: <350127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swig: 4.2.1 -> 4.3.0
+Date: Tue, 19 Nov 2024 09:05:25 +0000
+Message-ID: <350118.c2485099566@nixpkgs.nixlore.dev>
+In-Reply-To: <350118@nixpkgs.nixlore.dev>
+References: <350118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350127#issuecomment-2485056388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350118#issuecomment-2485099566
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Bisect claims that bd565dc53d4b16def65154d7beb2635cb63294bd `swig: 4.2.1 -> 4.3.0` broke `libselinux` build in `staging` on `x86_64-linux` (a popular dependency) as:
+
+```
+$ nix build --no-link -f. libselinux -L
+...
+libselinux> selinuxswig_python_wrap.c: In function ‘_wrap_security_compute_user’:
+libselinux> selinuxswig_python_wrap.c:11504:17: error: too few arguments to function ‘SWIG_Python_AppendOutput’
+libselinux> 11504 |     resultobj = SWIG_Python_AppendOutput(resultobj, plist);
+libselinux>       |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+libselinux> selinuxswig_python_wrap.c:1259:1: note: declared here
+libselinux>  1259 | SWIG_Python_AppendOutput(PyObject* result, PyObject* obj, int is_void) {
+libselinux>       | ^~~~~~~~~~~~~~~~~~~~~~~~
+```

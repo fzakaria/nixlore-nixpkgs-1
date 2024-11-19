@@ -1,70 +1,75 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 89/93] libretro.virtualjaguar: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:47 +0000
-Message-ID: <357228.patch.a994304cda56@nixpkgs.nixlore.dev>
+Subject: [PATCH 90/93] libretro.yabause: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:48 +0000
+Message-ID: <357228.patch.b57fd97854c2@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/a994304cda565949ebe63ef779b29aa72e2a8ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/b57fd97854c24f559085feda787dd1ce80c99605
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +------
- .../retroarch/cores/virtualjaguar.nix         | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/virtualjaguar.nix
+ .../emulators/retroarch/cores.nix             | 12 +-------
+ .../emulators/retroarch/cores/yabause.nix     | 28 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/yabause.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 8c4028f586d5..199939aa498f 100644
+index 199939aa498f..ebfc283d2360 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -268,14 +268,7 @@ lib.makeScope newScope (self: rec {
+@@ -270,15 +270,5 @@ lib.makeScope newScope (self: rec {
  
-   vecx = self.callPackage ./cores/vecx.nix {  };
+   virtualjaguar = self.callPackage ./cores/virtualjaguar.nix {  };
  
--  virtualjaguar = mkLibretroCore {
--    core = "virtualjaguar";
+-  yabause = mkLibretroCore {
+-    core = "yabause";
 -    makefile = "Makefile";
+-    # Disable SSE for non-x86. DYNAREC doesn't build on aarch64.
+-    makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "HAVE_SSE=0";
+-    preBuild = "cd yabause/src/libretro";
 -    meta = {
--      description = "Port of VirtualJaguar to libretro";
--      license = lib.licenses.gpl3Only;
+-      description = "Port of Yabause to libretro";
+-      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  virtualjaguar = self.callPackage ./cores/virtualjaguar.nix {  };
- 
-   yabause = mkLibretroCore {
-     core = "yabause";
-diff --git a/pkgs/applications/emulators/retroarch/cores/virtualjaguar.nix b/pkgs/applications/emulators/retroarch/cores/virtualjaguar.nix
++  yabause = self.callPackage ./cores/yabause.nix {  };
+ })
+diff --git a/pkgs/applications/emulators/retroarch/cores/yabause.nix b/pkgs/applications/emulators/retroarch/cores/yabause.nix
 new file mode 100644
-index 000000000000..c90c4b081002
+index 000000000000..dec1fe3e89b9
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/virtualjaguar.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/applications/emulators/retroarch/cores/yabause.nix
+@@ -0,0 +1,28 @@
 +{
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "virtualjaguar";
++  core = "yabause";
 +  version = "unstable-2024-10-21";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "virtualjaguar-libretro";
-+    rev = "48096c1f6f8b98cfff048a5cb4e6a86686631072";
-+    hash = "sha256-DLBQQARHqupGGQS8YznDSSMuxQliyt5apGA4Ku2jlYo=";
++    repo = "yabause";
++    rev = "c35712c5ed33e18d77097f2059a036e19d1d66f2";
++    hash = "sha256-4/gxWNPkGKBf4ti7ZF4GXgng6ZPyM9prrvK0S5tZ6V8=";
 +  };
 +
 +  makefile = "Makefile";
++  # Disable SSE for non-x86. DYNAREC doesn't build on aarch64.
++  makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "HAVE_SSE=0";
++  preBuild = "cd yabause/src/libretro";
 +
 +  meta = {
-+    description = "Port of VirtualJaguar to libretro";
-+    homepage = "https://github.com/libretro/virtualjaguar-libretro";
-+    license = lib.licenses.gpl3Only;
++    description = "Port of Yabause to libretro";
++    homepage = "https://github.com/libretro/yabause";
++    license = lib.licenses.gpl2Only;
 +  };
 +}

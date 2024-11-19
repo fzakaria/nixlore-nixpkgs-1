@@ -1,89 +1,137 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/93] libretro.desmume2015: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:40 +0000
-Message-ID: <357228.patch.a9249a3beac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/93] libretro.dolphin: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:41 +0000
+Message-ID: <357228.patch.41a7b6c5a85d@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/a9249a3beac10bb566b6c9ea56d8ff8ec146b92d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/41a7b6c5a85df48d9950a5941955cc5d7a585414
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 12 +-----
- .../emulators/retroarch/cores/desmume2015.nix | 40 +++++++++++++++++++
- 2 files changed, 41 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/desmume2015.nix
+ .../emulators/retroarch/cores.nix             | 29 +-------
+ .../emulators/retroarch/cores/dolphin.nix     | 71 +++++++++++++++++++
+ 2 files changed, 72 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/dolphin.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 3a1603af73a4..5e48a73e9ca1 100644
+index 5e48a73e9ca1..beb5c8393f68 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -131,17 +131,7 @@ lib.makeScope newScope (self: rec {
+@@ -133,34 +133,7 @@ lib.makeScope newScope (self: rec {
  
-   desmume = self.callPackage ./cores/desmume.nix {  };
+   desmume2015 = self.callPackage ./cores/desmume2015.nix {  };
  
--  desmume2015 = mkLibretroCore {
--    core = "desmume2015";
--    extraBuildInputs = [ libpcap libGLU libGL xorg.libX11 ];
--    makeFlags = lib.optional stdenv.hostPlatform.isAarch32 "platform=armv-unix"
--      ++ lib.optional (!stdenv.hostPlatform.isx86) "DESMUME_JIT=0";
--    preBuild = "cd desmume";
+-  dolphin = mkLibretroCore {
+-    core = "dolphin";
+-    extraNativeBuildInputs = [ cmake curl pkg-config ];
+-    extraBuildInputs = [
+-      libGLU
+-      libGL
+-      pcre
+-      sfml
+-      gettext
+-      hidapi
+-      libevdev
+-      udev
+-    ] ++ (with xorg; [ libSM libX11 libXi libpthreadstubs libxcb xcbutil libXext libXrandr libXinerama libXxf86vm ]);
+-    makefile = "Makefile";
+-    cmakeFlags = [
+-      "-DLIBRETRO=ON"
+-      "-DLIBRETRO_STATIC=1"
+-      "-DENABLE_QT=OFF"
+-      "-DENABLE_LTO=OFF"
+-      "-DUSE_UPNP=OFF"
+-      "-DUSE_DISCORD_PRESENCE=OFF"
+-    ];
+-    dontUseCmakeBuildDir = true;
 -    meta = {
--      description = "Port of DeSmuME ~2015 to libretro";
+-      description = "Port of Dolphin to libretro";
 -      license = lib.licenses.gpl2Plus;
 -    };
 -  };
-+  desmume2015 = self.callPackage ./cores/desmume2015.nix {  };
++  dolphin = self.callPackage ./cores/dolphin.nix {  };
  
-   dolphin = mkLibretroCore {
-     core = "dolphin";
-diff --git a/pkgs/applications/emulators/retroarch/cores/desmume2015.nix b/pkgs/applications/emulators/retroarch/cores/desmume2015.nix
+   dosbox = mkLibretroCore {
+     core = "dosbox";
+diff --git a/pkgs/applications/emulators/retroarch/cores/dolphin.nix b/pkgs/applications/emulators/retroarch/cores/dolphin.nix
 new file mode 100644
-index 000000000000..af9f8870d846
+index 000000000000..f73ecff6c673
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/desmume2015.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/applications/emulators/retroarch/cores/dolphin.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
-+  stdenv,
 +  fetchFromGitHub,
-+  mkLibretroCore,
-+  libpcap,
-+  libGLU,
++  cmake,
++  curl,
++  gettext,
++  hidapi,
 +  libGL,
++  libGLU,
++  libevdev,
++  mkLibretroCore,
++  pcre,
++  pkg-config,
++  sfml,
++  udev,
 +  xorg,
 +}:
 +mkLibretroCore {
-+  core = "desmume2015";
-+  version = "unstable-2024-10-21";
++  core = "dolphin";
++  version = "unstable-2024-04-19";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "desmume2015";
-+    rev = "af397ff3d1f208c27f3922cc8f2b8e08884ba893";
-+    hash = "sha256-kEb+og4g7rJvCinBZKcb42geZO6W8ynGsTG9yqYgI+U=";
++    repo = "dolphin";
++    rev = "89a4df725d4eb24537728f7d655cddb1add25c18";
++    hash = "sha256-f9O3//EuoCSPQC7GWmf0EzAEpjoKof30kIDBCDw0dbs=";
 +  };
 +
++  extraNativeBuildInputs = [
++    cmake
++    curl
++    pkg-config
++  ];
 +  extraBuildInputs = [
-+    libpcap
-+    libGLU
++    gettext
++    hidapi
 +    libGL
++    libGLU
++    libevdev
++    pcre
++    sfml
++    udev
++    xorg.libSM
 +    xorg.libX11
++    xorg.libXext
++    xorg.libXi
++    xorg.libXinerama
++    xorg.libXrandr
++    xorg.libXxf86vm
++    xorg.libpthreadstubs
++    xorg.libxcb
++    xorg.xcbutil
 +  ];
 +
-+  makeFlags =
-+    lib.optional stdenv.hostPlatform.isAarch32 "platform=armv-unix"
-+    ++ lib.optional (!stdenv.hostPlatform.isx86) "DESMUME_JIT=0";
-+
-+  preBuild = "cd desmume";
++  makefile = "Makefile";
++  cmakeFlags = [
++    "-DLIBRETRO=ON"
++    "-DLIBRETRO_STATIC=1"
++    "-DENABLE_QT=OFF"
++    "-DENABLE_LTO=OFF"
++    "-DUSE_UPNP=OFF"
++    "-DUSE_DISCORD_PRESENCE=OFF"
++  ];
++  dontUseCmakeBuildDir = true;
 +
 +  meta = {
-+    description = "Port of DeSmuME ~2015 to libretro";
-+    homepage = "https://github.com/libretro/desmume2015";
++    description = "Port of Dolphin to libretro";
++    homepage = "https://github.com/libretro/dolphin";
 +    license = lib.licenses.gpl2Plus;
 +  };
 +}

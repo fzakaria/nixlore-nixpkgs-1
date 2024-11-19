@@ -1,47 +1,143 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.tinygrad: 0.9.2 -> 0.10.0
-Date: Tue, 19 Nov 2024 07:40:59 +0000
-Message-ID: <357177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.tinygrad: 0.9.2 -> 0.10.0
+Date: Tue, 19 Nov 2024 07:41:00 +0000
+Message-ID: <357177.patch.fedd9d123012@nixpkgs.nixlore.dev>
+In-Reply-To: <357177@nixpkgs.nixlore.dev>
+References: <357177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357177/commits/fedd9d1230125a5685cfd5c55e0a1354094daf5f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/tinygrad/tinygrad/compare/refs/tags/v0.9.2...v0.10.0
 
 Changelog: https://github.com/tinygrad/tinygrad/releases/tag/v0.10.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tinygrad/default.nix       | 44 +++++++++----------
+ 1 file changed, 20 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357177
-base-commit: 1b5d0bc061aadb8c36e7da959182c5c2752dee24
+diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+index ae55395b2ca2..d181f339b5b7 100644
+--- a/pkgs/development/python-modules/tinygrad/default.nix
++++ b/pkgs/development/python-modules/tinygrad/default.nix
+@@ -15,9 +15,8 @@
+   # build-system
+   setuptools,
+ 
+-  # dependencies
++  # optional-dependencies
+   llvmlite,
+-  numpy,
+   triton,
+   unicorn,
+ 
+@@ -29,6 +28,7 @@
+   hypothesis,
+   librosa,
+   networkx,
++  numpy,
+   onnx,
+   pillow,
+   pytest-xdist,
+@@ -45,14 +45,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "tinygrad";
+-  version = "0.9.2";
++  version = "0.10.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tinygrad";
+     repo = "tinygrad";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-fCKtJhZtqq6yjc6m41uvikzM9GArUlB8Q7jN/Np8+SM=";
++    hash = "sha256-IIyTb3jDUSEP2IXK6DLsI15E5N34Utt7xv86aTHpXf8=";
+   };
+ 
+   patches = [
+@@ -68,15 +68,15 @@ buildPythonPackage rec {
+   ];
+ 
+   postPatch =
+-    ''
+-      substituteInPlace tinygrad/runtime/autogen/opencl.py \
+-        --replace-fail "ctypes.util.find_library('OpenCL')" "'${ocl-icd}/lib/libOpenCL.so'"
+-    ''
+     # Patch `clang` directly in the source file
+-    + ''
++    ''
+       substituteInPlace tinygrad/runtime/ops_clang.py \
+         --replace-fail "'clang'" "'${lib.getExe clang}'"
+     ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      substituteInPlace tinygrad/runtime/autogen/opencl.py \
++        --replace-fail "ctypes.util.find_library('OpenCL')" "'${ocl-icd}/lib/libOpenCL.so'"
++    ''
+     # `cuda_fp16.h` and co. are needed at runtime to compile kernels
+     + lib.optionalString cudaSupport ''
+       substituteInPlace tinygrad/runtime/support/compiler_cuda.py \
+@@ -95,15 +95,6 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies =
+-    [
+-      numpy
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # pyobjc-framework-libdispatch
+-      # pyobjc-framework-metal
+-    ];
+-
+   optional-dependencies = {
+     llvm = [ llvmlite ];
+     arm = [ unicorn ];
+@@ -126,6 +117,7 @@ buildPythonPackage rec {
+     hypothesis
+     librosa
+     networkx
++    numpy
+     onnx
+     pillow
+     pytest-xdist
+@@ -144,9 +136,9 @@ buildPythonPackage rec {
+ 
+   disabledTests =
+     [
+-      # flaky: https://github.com/tinygrad/tinygrad/issues/6542
+-      # TODO: re-enable when https://github.com/tinygrad/tinygrad/pull/6560 gets merged
+-      "test_broadcastdot"
++      # Fixed in https://github.com/tinygrad/tinygrad/pull/7792
++      # TODO: re-enable at next release
++      "test_kernel_cache_in_action"
+ 
+       # Require internet access
+       "test_benchmark_openpilot_model"
+@@ -181,8 +173,12 @@ buildPythonPackage rec {
+       "test_transcribe_long_no_batch"
+       "test_vgg7"
+     ]
+-    # Fail on aarch64-linux with AssertionError
+     ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
++      # Fixed in https://github.com/tinygrad/tinygrad/pull/7796
++      # TODO: re-enable at next release
++      "test_interpolate_bilinear"
++
++      # Fail with AssertionError
+       "test_casts_from"
+       "test_casts_to"
+       "test_int8"
+@@ -209,7 +205,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/tinygrad/tinygrad/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+-    # Requires unpackaged pyobjc-framework-libdispatch and pyobjc-framework-metal
+-    broken = stdenv.hostPlatform.isDarwin;
++    # Tests segfault on darwin
++    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
+   };
+ }

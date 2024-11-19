@@ -1,36 +1,56 @@
-From: "Celio Grand" <celiogrand@outlook.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tuxguitar: nixfmt
-Date: Tue, 19 Nov 2024 12:23:28 +0000
-Message-ID: <357246.patch.63b1496a2ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <357246@nixpkgs.nixlore.dev>
-References: <357246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: init at 0.5.0
+Date: Tue, 19 Nov 2024 12:24:31 +0000
+Message-ID: <357237.rc1848258053@nixpkgs.nixlore.dev>
+In-Reply-To: <357237.patch.ddb939709f59@nixpkgs.nixlore.dev>
+References: <357237@nixpkgs.nixlore.dev> <357237.patch.ddb939709f59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357246/commits/63b1496a2ce377644f1efbf2e462790d93bb225f
-X-GitHub-Login: c31io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357237#discussion_r1848258053
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuxguitar/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/te/television/package.nix b/pkgs/by-name/te/television/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +      to be fast, efficient, simple to use and easily extensible. It is built
+> +      on top of tokio, ratatui and the nucleo matcher used by the helix editor.
+> +    '';
+> +    homepage = "https://github.com/alexpasmantier/television";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "tv";
+> +    maintainers = with lib.maintainers; [ louis-thevenet ];
+> +  };
 
-diff --git a/pkgs/by-name/tu/tuxguitar/package.nix b/pkgs/by-name/tu/tuxguitar/package.nix
-index abbc7dfd9662..a393c1a85d7c 100644
---- a/pkgs/by-name/tu/tuxguitar/package.nix
-+++ b/pkgs/by-name/tu/tuxguitar/package.nix
-@@ -44,7 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
-   postFixup = ''
-     wrapProgram $out/bin/tuxguitar \
-       "''${gappsWrapperArgs[@]}" \
--      --prefix PATH : ${lib.makeBinPath [ jre which ]} \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          jre
-+          which
-+        ]
-+      } \
-       --prefix LD_LIBRARY_PATH : "$out/lib/:${
-         lib.makeLibraryPath [
-           swt
+Small nit but we should add newlines between the sections like this.
+
+```suggestion
+rustPlatform.buildRustPackage rec {
+  pname = "television";
+  version = "0.5.0";
+
+  src = fetchFromGitHub {
+    owner = "alexpasmantier";
+    repo = pname;
+    rev = "${version}";
+    hash = "sha256-yi8lPm3zkmamN6gPlGfojNlIXM1cgSr1zL2zMNni5f0=";
+  };
+
+  cargoHash = "sha256-1SdyVtMjkfXH9iGew9i8xpx8WlUly4vIcKY3weeW3LQ=";
+
+  meta = {
+    description = "Television is a blazingly fast general purpose fuzzy finder";
+    longDescription = ''
+      Television is a blazingly fast general purpose fuzzy finder TUI written
+      in Rust. It is inspired by the neovim telescope plugin and is designed
+      to be fast, efficient, simple to use and easily extensible. It is built
+      on top of tokio, ratatui and the nucleo matcher used by the helix editor.
+    '';
+    homepage = "https://github.com/alexpasmantier/television";
+    license = lib.licenses.mit;
+    mainProgram = "tv";
+    maintainers = with lib.maintainers; [ louis-thevenet ];
+  };
+```

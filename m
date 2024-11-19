@@ -1,47 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.2 -> 1.9.3
-Date: Tue, 19 Nov 2024 02:48:51 +0000
-Message-ID: <356568.c2484595747@nixpkgs.nixlore.dev>
-In-Reply-To: <356568@nixpkgs.nixlore.dev>
-References: <356568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] falkor: init at 0.0.92
+Date: Tue, 19 Nov 2024 02:55:18 +0000
+Message-ID: <357021.rc1847569292@nixpkgs.nixlore.dev>
+In-Reply-To: <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
+References: <357021@nixpkgs.nixlore.dev> <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356568#issuecomment-2484595747
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357021#discussion_r1847569292
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fa/falkor/package.nix b/pkgs/by-name/fa/falkor/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Electron-based gaming hub";
+> +    homepage = "https://github.com/Team-Falkor/app";
+> +    license = with lib.licenses; [ mit ];
+> +    maintainers = with lib.maintainers; [ icedborn ];
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356568`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nomad_1_9
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nomad_1_9
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nomad_1_9
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nomad_1_9
+set hydraPlatforms = [ ]; here

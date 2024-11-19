@@ -1,17 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `Cargo.lock` considered harmful
-Date: Tue, 19 Nov 2024 10:48:49 +0000
-Message-ID: <327063.c2485347941@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 11:03:19 +0000
+Message-ID: <327063.c2485392460@nixpkgs.nixlore.dev>
 In-Reply-To: <327063@nixpkgs.nixlore.dev>
 References: <327063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2485347941
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2485392460
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Question: How would you handle cases where you need to build a cargo subproject (not the whole workspace)? But upstream only has Cargo.lock on the root, no Cargo.lock is in the subproject root.
+> We should ask the upstreams to provide it but if they don't cooperate, I think that's mostly unavoidable.
 
-`buildAndTestSubdir` is probably what you're looking for
+Well, https://github.com/NixOS/nixpkgs/issues/333702 would make each one of those packages add less to the tarball on the margin, though of course by amortizing the cost of the information across other packages (in a way that would provide value to maintainers and users). I agree that with the current scheme there’s not much we can do.

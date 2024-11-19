@@ -1,44 +1,52 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "opentelemetry-collector-contrib: 0.110.0 -> 0.112.0"
-Date: Tue, 19 Nov 2024 16:26:55 +0000
-Message-ID: <357322.patch.f739f88a2f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <357322@nixpkgs.nixlore.dev>
-References: <357322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockpitPlugins.cockpit-machines: init at 323
+Date: Tue, 19 Nov 2024 16:27:49 +0000
+Message-ID: <357323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357322/commits/f739f88a2f9fb47b5f3a237e56fbcf6707133130
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357323
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/contrib.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- **cockpitPlugins.cockpit-machines: init at 323**
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/contrib.nix b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-index 49904bff0c17..219f7b81c5f3 100644
---- a/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/contrib.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule rec {
-   pname = "opentelemetry-collector-contrib";
--  version = "0.112.0";
-+  version = "0.110.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector-contrib";
-     rev = "v${version}";
--    hash = "sha256-EWmSN9PfbNxEyRCz07pVQa1b0eQ9eq7LsrF2euWmz7E=";
-+    hash = "sha256-bDtP7EFKus0NJpLccbD+HlzEusc+KAbKWmS/KGthtwY=";
-   };
- 
-   # proxy vendor to avoid hash mismatches between linux and macOS
-   proxyVendor = true;
--  vendorHash = null;
-+  vendorHash = "sha256-pDDEqtXu167b+J1+k7rC1BE5/ehxzG0ZAkhxqmJpHsg=";
- 
-   # there is a nested go.mod
-   sourceRoot = "${src.name}/cmd/otelcontribcol";
+- Introduce the cockpitPlugins scope
+- Introduce the first cockpit plugin: cockpit-machines
+
+Closes #287644
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357323
+base-commit: fe94d7da5ccbf302a12f5214da5621d8455f7b6a

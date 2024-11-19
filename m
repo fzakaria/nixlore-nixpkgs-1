@@ -1,70 +1,85 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/93] libretro.nxengine: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:15 +0000
-Message-ID: <357228.patch.b336ab6fa3a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/93] libretro.np2kai: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:16 +0000
+Message-ID: <357228.patch.d9c95ab53e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/b336ab6fa3a8b7ea2550d124032491e9cddba5cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/d9c95ab53e4d71f90ac75e0b29a142e0d6926b0c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +------
- .../emulators/retroarch/cores/nxengine.nix    | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/nxengine.nix
+ .../emulators/retroarch/cores.nix             | 16 ++--------
+ .../emulators/retroarch/cores/np2kai.nix      | 31 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/np2kai.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 76dbebe9012e..36edc7cbcd98 100644
+index 36edc7cbcd98..1e617d342980 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -201,14 +201,7 @@ lib.makeScope newScope (self: rec {
+@@ -201,21 +201,9 @@ lib.makeScope newScope (self: rec {
  
    nestopia = self.callPackage ./cores/nestopia.nix {  };
  
--  nxengine = mkLibretroCore {
--    core = "nxengine";
--    makefile = "Makefile";
+-  nxengine = self.callPackage ./cores/nxengine.nix {  };
++  np2kai = self.callPackage ./cores/np2kai.nix {  };
+ 
+-  np2kai = mkLibretroCore rec {
+-    core = "np2kai";
+-    makeFlags = [
+-      # See https://github.com/AZO234/NP2kai/tags
+-      "NP2KAI_VERSION=rev.22"
+-      "NP2KAI_HASH=${(getCoreSrc core).rev}"
+-    ];
+-    preBuild = "cd sdl";
 -    meta = {
--      description = "NXEngine libretro port";
--      license = lib.licenses.gpl3Only;
+-      description = "Neko Project II kai libretro port";
+-      license = lib.licenses.mit;
 -    };
 -  };
 +  nxengine = self.callPackage ./cores/nxengine.nix {  };
  
-   np2kai = mkLibretroCore rec {
-     core = "np2kai";
-diff --git a/pkgs/applications/emulators/retroarch/cores/nxengine.nix b/pkgs/applications/emulators/retroarch/cores/nxengine.nix
+   o2em = mkLibretroCore {
+     core = "o2em";
+diff --git a/pkgs/applications/emulators/retroarch/cores/np2kai.nix b/pkgs/applications/emulators/retroarch/cores/np2kai.nix
 new file mode 100644
-index 000000000000..6754dd7a3926
+index 000000000000..f840b04327cf
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/nxengine.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/applications/emulators/retroarch/cores/np2kai.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
-+mkLibretroCore {
-+  core = "nxengine";
-+  version = "unstable-2024-10-21";
++mkLibretroCore rec {
++  core = "np2kai";
++  version = "unstable-2024-11-03";
 +
 +  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "nxengine-libretro";
-+    rev = "9adc032a5f6aa913d71d22042bb72cb11cf0f4a2";
-+    hash = "sha256-8XjZp18lQU3xFNDjIuNsSHn7Mhba8Lze/IeRsy8/U1U=";
++    owner = "AZO234";
++    repo = "NP2kai";
++    rev = "4b109eaac4f79b04065ff5025319fce51537e04d";
++    hash = "sha256-tRFvK8d5Y/umy/b1BKN85ZSaDWyK95hII4RVng7A5uU=";
++    fetchSubmodules = true;
 +  };
 +
-+  makefile = "Makefile";
++  makeFlags = [
++    # See https://github.com/AZO234/NP2kai/tags
++    "NP2KAI_VERSION=rev.22"
++    "NP2KAI_HASH=${builtins.substring 0 7 src.rev}"
++  ];
++
++  preBuild = "cd sdl";
 +
 +  meta = {
-+    description = "NXEngine libretro port";
-+    homepage = "https://github.com/libretro/nxengine-libretro";
-+    license = lib.licenses.gpl3Only;
++    description = "Neko Project II kai libretro port";
++    homepage = "https://github.com/AZO234/NP2kai";
++    license = lib.licenses.mit;
 +  };
 +}

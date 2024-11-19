@@ -1,70 +1,73 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/93] libretro.dosbox: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:42 +0000
-Message-ID: <357228.patch.61c780f7b83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/93] libretro.dosbox-pure: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:43 +0000
+Message-ID: <357228.patch.12a9521009bc@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/61c780f7b83cf978d3ed6a6348ac3f911cf8d489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/12a9521009bcd0d430ff0975b7307c6d4d8b5962
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +------
- .../emulators/retroarch/cores/dosbox.nix      | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/dosbox.nix
+ .../emulators/retroarch/cores.nix             | 11 +-------
+ .../emulators/retroarch/cores/dosbox-pure.nix | 25 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/dosbox-pure.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index beb5c8393f68..5910a24dabe3 100644
+index 5910a24dabe3..627f8e0c1f45 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -135,14 +135,7 @@ lib.makeScope newScope (self: rec {
+@@ -137,16 +137,7 @@ lib.makeScope newScope (self: rec {
  
-   dolphin = self.callPackage ./cores/dolphin.nix {  };
+   dosbox = self.callPackage ./cores/dosbox.nix {  };
  
--  dosbox = mkLibretroCore {
--    core = "dosbox";
+-  dosbox-pure = mkLibretroCore {
+-    core = "dosbox-pure";
 -    CXXFLAGS = "-std=gnu++11";
+-    hardeningDisable = [ "format" ];
+-    makefile = "Makefile";
 -    meta = {
--      description = "Port of DOSBox to libretro";
+-      description = "Port of DOSBox to libretro aiming for simplicity and ease of use";
 -      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  dosbox = self.callPackage ./cores/dosbox.nix {  };
++  dosbox-pure = self.callPackage ./cores/dosbox-pure.nix {  };
  
-   dosbox-pure = mkLibretroCore {
-     core = "dosbox-pure";
-diff --git a/pkgs/applications/emulators/retroarch/cores/dosbox.nix b/pkgs/applications/emulators/retroarch/cores/dosbox.nix
+   easyrpg = mkLibretroCore {
+     core = "easyrpg";
+diff --git a/pkgs/applications/emulators/retroarch/cores/dosbox-pure.nix b/pkgs/applications/emulators/retroarch/cores/dosbox-pure.nix
 new file mode 100644
-index 000000000000..50eb9ab55e9f
+index 000000000000..152ad2e280af
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/dosbox.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/applications/emulators/retroarch/cores/dosbox-pure.nix
+@@ -0,0 +1,25 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "dosbox";
-+  version = "unstable-2022-07-18";
++  core = "dosbox-pure";
++  version = "unstable-2024-09-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "dosbox-libretro";
-+    rev = "b7b24262c282c0caef2368c87323ff8c381b3102";
-+    hash = "sha256-PG2eElenlEpu0U/NIh53p0uLqewnEdaq6Aoak5E1P3I=";
++    owner = "schellingb";
++    repo = "dosbox-pure";
++    rev = "9b4147fd14332a7354c9b76fa72653bda2d919e9";
++    hash = "sha256-lzRBzBMIQ3X+VAHK8pl/HYELecTkdFlWJI7C1csmZ7I=";
 +  };
 +
-+  env.CXXFLAGS = "-std=gnu++11";
++  hardeningDisable = [ "format" ];
++  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Port of DOSBox to libretro";
-+    homepage = "https://github.com/libretro/dosbox-libretro";
++    description = "Port of DOSBox to libretro aiming for simplicity and ease of use";
++    homepage = "https://github.com/schellingb/dosbox-pure";
 +    license = lib.licenses.gpl2Only;
 +  };
 +}

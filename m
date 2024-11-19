@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] nixos/pay-respects: actually import the module
-Date: Tue, 19 Nov 2024 19:56:26 +0000
-Message-ID: <357375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pay-respects: actually import the module
+Date: Tue, 19 Nov 2024 19:56:27 +0000
+Message-ID: <357375.patch.bc84a4af0bed@nixpkgs.nixlore.dev>
+In-Reply-To: <357375@nixpkgs.nixlore.dev>
+References: <357375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357375/commits/bc84a4af0bedda61049ed2a8e9cf1076c4939039
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #356231.
+I am unbelievably stupid sometimes.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+(cherry picked from commit 3cd382262c19cab764c8d31b70227fb742d63cdf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357375
-base-commit: 23f0925292d938d0682ddddf5696e2edb1d593f7
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4977b6a73ec6..630fb176c253 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -263,6 +263,7 @@
+   ./programs/openvpn3.nix
+   ./programs/obs-studio.nix
+   ./programs/partition-manager.nix
++  ./programs/pay-respects.nix
+   ./programs/plotinus.nix
+   ./programs/pqos-wrapper.nix
+   ./programs/projecteur.nix

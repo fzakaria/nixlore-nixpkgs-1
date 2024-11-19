@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/93] libretro.beetle-ngp: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:23 +0000
-Message-ID: <357228.patch.1066bbd6a401@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/93] libretro.mednafen-pce: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:24 +0000
+Message-ID: <357228.patch.a00a3734e052@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/1066bbd6a401e5e07b0f4a7bb183d9f2930de03e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/a00a3734e052e89900be481a46d4935a64d4f9ab
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../emulators/retroarch/cores.nix             | 10 +-------
- .../emulators/retroarch/cores/beetle-ngp.nix  | 24 +++++++++++++++++++
+ .../emulators/retroarch/cores/beetle-pce.nix  | 24 +++++++++++++++++++
  2 files changed, 25 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/beetle-ngp.nix
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/beetle-pce.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index a5d5382c0de0..aaca31f33272 100644
+index aaca31f33272..09917bbdbd0d 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -91,15 +91,7 @@ lib.makeScope newScope (self: rec {
+@@ -93,15 +93,7 @@ lib.makeScope newScope (self: rec {
  
-   beetle-lynx = self.callPackage ./cores/beetle-lynx.nix { };
+   beetle-ngp = self.callPackage ./cores/beetle-ngp.nix { };
  
--  beetle-ngp = mkLibretroCore {
--    core = "mednafen-ngp";
--    repo = "beetle-ngp";
+-  beetle-pce = mkLibretroCore {
+-    core = "mednafen-pce";
+-    repo = "beetle-pce";
 -    makefile = "Makefile";
 -    meta = {
--      description = "Port of Mednafen's NeoGeo Pocket core to libretro";
+-      description = "Port of Mednafen's PC Engine core to libretro";
 -      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  beetle-ngp = self.callPackage ./cores/beetle-ngp.nix { };
++  beetle-pce = self.callPackage ./cores/beetle-pce.nix { };
  
-   beetle-pce = mkLibretroCore {
-     core = "mednafen-pce";
-diff --git a/pkgs/applications/emulators/retroarch/cores/beetle-ngp.nix b/pkgs/applications/emulators/retroarch/cores/beetle-ngp.nix
+   beetle-pce-fast = mkLibretroCore {
+     core = "mednafen-pce-fast";
+diff --git a/pkgs/applications/emulators/retroarch/cores/beetle-pce.nix b/pkgs/applications/emulators/retroarch/cores/beetle-pce.nix
 new file mode 100644
-index 000000000000..6c86135282ad
+index 000000000000..934ff1e0ba0d
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/beetle-ngp.nix
++++ b/pkgs/applications/emulators/retroarch/cores/beetle-pce.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -51,21 +51,21 @@ index 000000000000..6c86135282ad
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "mednafen-ngp";
-+  version = "unstable-2024-10-21";
++  core = "mednafen-pce";
++  version = "unstable-2024-11-15";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "beetle-ngp-libretro";
-+    rev = "139fe34c8dfc5585d6ee1793a7902bca79d544de";
-+    hash = "sha256-ruWnCgMxfpPHTWQ7vgNUczmGRzNKKhoZTNlUcNgm4T8=";
++    repo = "beetle-pce-libretro";
++    rev = "af28fb0385d00e0292c4703b3aa7e72762b564d2";
++    hash = "sha256-W+74RTIidSUdviihLy926OvlSdqMECvOLEEiWMtB50w=";
 +  };
 +
 +  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Port of Mednafen's NeoGeo Pocket core to libretro";
-+    homepage = "https://github.com/libretro/beetle-ngp-libretro";
++    description = "Port of Mednafen's PC Engine core to libretro";
++    homepage = "https://github.com/libretro/beetle-pce-libretro";
 +    license = lib.licenses.gpl2Only;
 +  };
 +}

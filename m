@@ -1,77 +1,88 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/93] libretro.hatari: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:58 +0000
-Message-ID: <357228.patch.35ec5e76a0bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/93] libretro.mame: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:59 +0000
+Message-ID: <357228.patch.fcd77c39f033@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/35ec5e76a0bcb9124b343acdedeb3277bcb285ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/fcd77c39f03355d8c0096109575762b637bffeba
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 12 +-------
- .../emulators/retroarch/cores/hatari.nix      | 28 +++++++++++++++++++
- 2 files changed, 29 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/hatari.nix
+ .../emulators/retroarch/cores.nix             | 12 +-----
+ .../emulators/retroarch/cores/mame.nix        | 39 +++++++++++++++++++
+ 2 files changed, 40 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/mame.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 02e47700346f..ce13f44c9efd 100644
+index ce13f44c9efd..5d6479aef692 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -167,17 +167,7 @@ lib.makeScope newScope (self: rec {
+@@ -169,17 +169,7 @@ lib.makeScope newScope (self: rec {
  
-   handy = self.callPackage ./cores/handy.nix {  };
+   hatari = self.callPackage ./cores/hatari.nix {  };
  
--  hatari = mkLibretroCore {
--    core = "hatari";
--    extraNativeBuildInputs = [ which ];
--    dontConfigure = true;
--    # zlib is already included in mkLibretroCore as buildInputs
--    makeFlags = [ "EXTERNAL_ZLIB=1" ];
+-  mame = mkLibretroCore {
+-    core = "mame";
+-    extraNativeBuildInputs = [ python3 ];
+-    extraBuildInputs = [ alsa-lib libGLU libGL ];
+-    # Setting this is breaking compilation of src/3rdparty/genie for some reason
+-    makeFlags = [ "ARCH=" ];
 -    meta = {
--      description = "Port of Hatari to libretro";
--      license = lib.licenses.gpl2Only;
+-      description = "Port of MAME to libretro";
+-      license = with lib.licenses; [ bsd3 gpl2Plus ];
 -    };
 -  };
-+  hatari = self.callPackage ./cores/hatari.nix {  };
++  mame = self.callPackage ./cores/mame.nix {  };
  
-   mame = mkLibretroCore {
-     core = "mame";
-diff --git a/pkgs/applications/emulators/retroarch/cores/hatari.nix b/pkgs/applications/emulators/retroarch/cores/hatari.nix
+   mame2000 = mkLibretroCore {
+     core = "mame2000";
+diff --git a/pkgs/applications/emulators/retroarch/cores/mame.nix b/pkgs/applications/emulators/retroarch/cores/mame.nix
 new file mode 100644
-index 000000000000..e1ded94dc175
+index 000000000000..20a8f8dd5cee
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/hatari.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/applications/emulators/retroarch/cores/mame.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
-+  which,
++  python3,
++  alsa-lib,
++  libGLU,
++  libGL,
 +}:
 +mkLibretroCore {
-+  core = "hatari";
-+  version = "unstable-2024-10-21";
++  core = "mame";
++  version = "unstable-2024-11-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "hatari";
-+    rev = "7008194d3f951a157997f67a820578f56f7feee0";
-+    hash = "sha256-ZPzwUBaxs2ivE9n9cb5XB5mhixY9b6qIlq7OiVSLbqg=";
++    repo = "mame";
++    rev = "a67797ad2f7516906ed7acef87569c6f35ca8739";
++    hash = "sha256-MF6MWQftHBYL1Uv3ZYKFqCH24nd1+M73rhUzkdftMzk=";
++    fetchSubmodules = true;
 +  };
 +
-+  extraNativeBuildInputs = [ which ];
-+  dontConfigure = true;
-+  # zlib is already included in mkLibretroCore as buildInputs
-+  makeFlags = [ "EXTERNAL_ZLIB=1" ];
++  extraNativeBuildInputs = [ python3 ];
++  extraBuildInputs = [
++    alsa-lib
++    libGLU
++    libGL
++  ];
++  # Setting this is breaking compilation of src/3rdparty/genie for some reason
++  makeFlags = [ "ARCH=" ];
 +
 +  meta = {
-+    description = "Port of Hatari to libretro";
-+    homepage = "https://github.com/libretro/hatari";
-+    license = lib.licenses.gpl2Only;
++    description = "Port of MAME to libretro";
++    homepage = "https://github.com/libretro/mame";
++    license = with lib.licenses; [
++      bsd3
++      gpl2Plus
++    ];
 +  };
 +}

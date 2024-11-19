@@ -1,17 +1,15 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: fix port conflict on metrics endpoint
-Date: Tue, 19 Nov 2024 20:15:40 +0000
-Message-ID: <357105.c2486662614@nixpkgs.nixlore.dev>
-In-Reply-To: <357105@nixpkgs.nixlore.dev>
-References: <357105@nixpkgs.nixlore.dev>
+Subject: Re: Wayland Plasma 6 not working since rebuilding after NVIDIA driver update and flake update, says Xwayland has crashed
+Date: Tue, 19 Nov 2024 20:16:07 +0000
+Message-ID: <357152.c2486663400@nixpkgs.nixlore.dev>
+In-Reply-To: <357152@nixpkgs.nixlore.dev>
+References: <357152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357105#issuecomment-2486662614
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357152#issuecomment-2486663400
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think if we're backporting this we should do it right and add a dedicated `metricsPort` option, you can just copy mine from the other PR. Sounds like a bad idea to rely on a default `extraOption`, those should only be used in special cases.
-
-Will do. I'll still add the `extraOptions` to signal to make it consistent and to aid in case of further breakages from upstream.
+Is it normal that it gets into mesa on a system using proprietary NVIDIA driver in first place?

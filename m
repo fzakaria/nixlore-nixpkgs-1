@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
-Date: Tue, 19 Nov 2024 21:53:42 +0000
-Message-ID: <357261.r2446730707@nixpkgs.nixlore.dev>
-In-Reply-To: <357261@nixpkgs.nixlore.dev>
-References: <357261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.16.2 -> 2.17.1
+Date: Tue, 19 Nov 2024 21:53:44 +0000
+Message-ID: <357085.merged.1732053224@nixpkgs.nixlore.dev>
+In-Reply-To: <357085@nixpkgs.nixlore.dev>
+References: <357085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#pullrequestreview-2446730707
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357085
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Merged into master as 4310011ecd445313349c575cae1b771c4f1a5a41.

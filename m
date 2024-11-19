@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.picodrive: unstable-2024-10-01 -> unstable-2024-10-19
-Date: Tue, 19 Nov 2024 09:09:17 +0000
-Message-ID: <356949.merged.1732007357@nixpkgs.nixlore.dev>
-In-Reply-To: <356949@nixpkgs.nixlore.dev>
-References: <356949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.229.0 -> 0.234.0
+Date: Tue, 19 Nov 2024 09:12:15 +0000
+Message-ID: <356926.r2444806746@nixpkgs.nixlore.dev>
+In-Reply-To: <356926@nixpkgs.nixlore.dev>
+References: <356926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356949
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356926#pullrequestreview-2444806746
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe38cf004cea1390f8182000ea280505429de0f4.
+Approved.
+
+Reviewed-by: kfollesdal <kfollesdal@users.noreply.github.com>

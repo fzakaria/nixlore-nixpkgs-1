@@ -1,15 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roman3pm" <roman3pm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx: add graphviz to the check inputs make checks pass
-Date: Tue, 19 Nov 2024 09:48:20 +0000
-Message-ID: <356511.c2485200858@nixpkgs.nixlore.dev>
-In-Reply-To: <356511@nixpkgs.nixlore.dev>
-References: <356511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Tue, 19 Nov 2024 11:45:58 +0000
+Message-ID: <356339.c2485491079@nixpkgs.nixlore.dev>
+In-Reply-To: <356339@nixpkgs.nixlore.dev>
+References: <356339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356511#issuecomment-2485200858
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2485491079
+X-GitHub-Login: roman3pm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is triggering an infinite recursion. Maybe graphviz or a dep of it is building its doc with sphinx. Can we patch out the requirement for graphviz in sphinx?
+I'm really interested in ipv6 feature. How can I help to test this? In case of implementation I think we can do something like this:
+```nix
+(lib.mkIf cfg.configureFirewall {
+  networking.firewall.extraCommands =
+    let
+      httpParams = lib.optionalString (
+        cfg.httpMode == "first"
+      ) "-m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6";
+
+      udpPorts = lib.concatStringsSep "," cfg.udpPorts;
+      iptablesCommands = [ "iptables" ] ++ lib.optional (cfg.ipv6) "ip6tables";
+      mkIptablesRules =
+        command:
+        ''
+          ${command} -t mangle -I POSTROUTING -p tcp --dport 443 -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
+        ''
+        + lib.optionalString (cfg.httpSupport) ''
+          ${command} -t mangle -I POSTROUTING -p tcp --dport 80 ${httpParams} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
+        ''
+        + lib.optionalString (cfg.udpSupport) ''
+          ${command} -t mangle -A POSTROUTING -p udp -m multiport --dports ${udpPorts} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
+        '';
+    in
+    lib.concatMapStrings mkIptablesRules iptablesCommands;
+})
+```

@@ -1,27 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: find system toolchain on macOS Sonoma and earlier
-Date: Tue, 19 Nov 2024 14:41:42 +0000
-Message-ID: <357132.rc1848492179@nixpkgs.nixlore.dev>
-In-Reply-To: <357132.rc1848461340@nixpkgs.nixlore.dev>
-References: <357132@nixpkgs.nixlore.dev> <357132.rc1848461340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 6.11 -> 6.12
+Date: Tue, 19 Nov 2024 14:42:15 +0000
+Message-ID: <357084.merged.1732027335@nixpkgs.nixlore.dev>
+In-Reply-To: <357084@nixpkgs.nixlore.dev>
+References: <357084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357132#discussion_r1848492179
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357084
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
-> @@ -12,12 +11,17 @@ index 9d6d4576d7..73aabc3d42 100644
-> [...]
-> 
-> -+#define SYSTEM_DEVELOPER_DIR "/private/var/select/developer_dir"
-> ++namespace {
-> ++  const std::vector<const std::string> kSystemDeveloperDirs = {
-> ++    "/private/var/select/developer_dir",
-> ++    "/private/var/db/xcode_select_link"
-> ++  };
-> ++}
-
-I think it's possible to make this a function and add the availability attribute to it, but I personally prefer checking every possible path because it doesn't depend on knowing which macOS release does what.
+Merged into master as cbe59f30e699577de26054e1a3642b064e42d842.

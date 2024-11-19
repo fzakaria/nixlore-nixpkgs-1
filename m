@@ -1,74 +1,71 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/93] libretro.mame2000: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:00 +0000
-Message-ID: <357228.patch.1d0c291d0dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/93] libretro.mame2003: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:01 +0000
+Message-ID: <357228.patch.2aff23484753@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/1d0c291d0deca2ca612bbf86ea8eb2ea3f991fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/2aff2348475301282b5572a8ed3ad7e6e5015faa
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 11 +-------
- .../emulators/retroarch/cores/mame2000.nix    | 27 +++++++++++++++++++
- 2 files changed, 28 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/mame2000.nix
+ .../emulators/retroarch/cores.nix             | 10 +-------
+ .../emulators/retroarch/cores/mame2003.nix    | 25 +++++++++++++++++++
+ 2 files changed, 26 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/mame2003.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 5d6479aef692..ed809ceaa73d 100644
+index ed809ceaa73d..27e6feed4d96 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -171,16 +171,7 @@ lib.makeScope newScope (self: rec {
+@@ -173,15 +173,7 @@ lib.makeScope newScope (self: rec {
  
-   mame = self.callPackage ./cores/mame.nix {  };
+   mame2000 = self.callPackage ./cores/mame2000.nix {  };
  
--  mame2000 = mkLibretroCore {
--    core = "mame2000";
+-  mame2003 = mkLibretroCore {
+-    core = "mame2003";
 -    makefile = "Makefile";
--    makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "IS_X86=0";
 -    meta = {
--      description = "Port of MAME ~2000 to libretro, compatible with MAME 0.37b5 sets";
+-      description = "Port of MAME ~2003 to libretro, compatible with MAME 0.78 sets";
 -      # MAME license, non-commercial clause
 -      license = lib.licenses.unfreeRedistributable;
 -    };
 -  };
-+  mame2000 = self.callPackage ./cores/mame2000.nix {  };
++  mame2003 = self.callPackage ./cores/mame2003.nix {  };
  
-   mame2003 = mkLibretroCore {
-     core = "mame2003";
-diff --git a/pkgs/applications/emulators/retroarch/cores/mame2000.nix b/pkgs/applications/emulators/retroarch/cores/mame2000.nix
+   mame2003-plus = mkLibretroCore {
+     core = "mame2003-plus";
+diff --git a/pkgs/applications/emulators/retroarch/cores/mame2003.nix b/pkgs/applications/emulators/retroarch/cores/mame2003.nix
 new file mode 100644
-index 000000000000..f9ece98f68f5
+index 000000000000..96786a4c1a0e
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/mame2000.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/applications/emulators/retroarch/cores/mame2003.nix
+@@ -0,0 +1,25 @@
 +{
 +  lib,
-+  stdenv,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "mame2000";
++  core = "mame2003";
 +  version = "unstable-2024-11-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "mame2000-libretro";
-+    rev = "2ec60f6e1078cf9ba173e80432cc28fd4eea200f";
-+    hash = "sha256-AYZj7bvO9oc7wmEBbj6DPRzpQFHl8diIcunSSpD4Vok=";
++    repo = "mame2003-libretro";
++    rev = "6d543115531fc96422b73c989a628600cacbea50";
++    hash = "sha256-jFzFQVB0uiSRa82sq1fiMEXyzzDJqRANNgq5hj/ZAl4=";
 +  };
 +
 +  makefile = "Makefile";
-+  makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "IS_X86=0";
 +
 +  meta = {
-+    description = "Port of MAME ~2000 to libretro, compatible with MAME 0.37b5 sets";
-+    homepage = "https://github.com/libretro/mame2000-libretro";
++    description = "Port of MAME ~2003 to libretro, compatible with MAME 0.78 sets";
++    homepage = "https://github.com/libretro/mame2003-libretro";
 +    # MAME license, non-commercial clause
 +    license = lib.licenses.unfreeRedistributable;
 +  };

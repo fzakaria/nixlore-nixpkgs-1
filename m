@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.quicknes: unstable-2024-06-28 -> unstable-2024-10-21
+Subject: [PATCH 00/93] libretro: refactor infrastructure
 Date: Tue, 19 Nov 2024 11:22:18 +0000
-Message-ID: <357227.patch.989f43ffaeea@nixpkgs.nixlore.dev>
-In-Reply-To: <357227@nixpkgs.nixlore.dev>
-References: <357227@nixpkgs.nixlore.dev>
+Message-ID: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357227/commits/989f43ffaeead84acef42a89b73a5780f1f5db8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a full refactor on how we package Libretro cores inside `nixpkgs`. The idea is to remove all our custom infrastructure (e.g.: `update_cores.py`) in favor of just having each core in their own file calling the `mkLibretroCore` function. This has lots of advantages:
+- We don't need a custom update script anymore, we can simple use the existing update scripts
+- Much easier to reason about each core, instead of looking at 3 different files
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 193c0271ba82..796eef84c086 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -704,10 +704,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "QuickNES_Core",
--            "rev": "89d649a544e7d37a5cdbc77c811e88753fa23131",
--            "hash": "sha256-OPZVYQVbtIfmmKmuLQ5eVqZf+41ovyoa17YHvjKgd6w="
-+            "rev": "dbf19f73e3eb9701d1c7f5898f57c097e05c9fbd",
-+            "hash": "sha256-oFQUMp1imc8JCsQYCy1BtIUmTC+u0VcoYHpWzUpKNb4="
-         },
--        "version": "unstable-2024-06-28"
-+        "version": "unstable-2024-10-21"
-     },
-     "same_cdi": {
-         "fetcher": "fetchFromGitHub",
+All cores are in their own scope (this is the reason we can't move the cores to `pkgs/by-name` though, since they have their own scope), making it much easier to override dependencies cross packages.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357228
+base-commit: 1f8150661e78f70bda0b51893344326fc2ca264c

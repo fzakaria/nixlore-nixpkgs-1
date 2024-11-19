@@ -1,21 +1,19 @@
-From: "JuxGD" <JuxGD@users.noreply.github.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wayland Plasma 6 not working since rebuilding after NVIDIA driver update and flake update, says Xwayland has crashed
-Date: Tue, 19 Nov 2024 22:08:18 +0000
-Message-ID: <357152.c2486852270@nixpkgs.nixlore.dev>
-In-Reply-To: <357152@nixpkgs.nixlore.dev>
-References: <357152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 3.80.1 -> 3.99.0
+Date: Tue, 19 Nov 2024 22:22:12 +0000
+Message-ID: <357161.c2486872103@nixpkgs.nixlore.dev>
+In-Reply-To: <357161@nixpkgs.nixlore.dev>
+References: <357161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357152#issuecomment-2486852270
-X-GitHub-Login: JuxGD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357161#issuecomment-2486872103
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you try the following configuration to try disabling this feature?
+> I'm getting the same issues with `auto-patchelf` listed in #352287
 
-I added the provided configuration to `graphics.nix` in my config, sadly didn't work either.
+#352305 should have allowed Darwin to build. what is the exact error? and can you confirm whether Darwin or linux?
 
-I have a bit of an idea. I'll try reverting to the commit where it was working, rebuilding, then deleting all past generations, collecting all garbage, adding the changes back, and rebuilding again to where I am now (maybe I'll update the flake again, in case it coincidentally got fixed during these few hours). Maybe the full rebuild output could have more relevant information? And besides, my generations list needs a cleanup
-
-(edit: I ended up just reverting the commit that updated the flake.lock (aka I downgraded), meaning I am currently using NVIDIA driver 560, and Plasma now works. So yeah I think NVIDIA is definitely not the (main?) problem. I'll do the rest of my idea and come back)
+If Darwin are you able to build master branch just not this feature?

@@ -1,51 +1,129 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] python3Packages.qiskit*: update qiskit and remove deprecated packages
-Date: Tue, 19 Nov 2024 09:24:19 +0000
-Message-ID: <357208@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.qiskit-ignis: drop
+Date: Tue, 19 Nov 2024 09:24:20 +0000
+Message-ID: <357208.patch.01ee8811db94@nixpkgs.nixlore.dev>
+In-Reply-To: <357208@nixpkgs.nixlore.dev>
+References: <357208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357208/commits/01ee8811db948a1cc89313fb22eeb7603a9e38e0
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request is an attempt to fix the broken qiskit package in nixpkgs. It removes deprecated Qiskit-related Python packages from `nixpkgs` and updates `python3Packages.qiskit` ~from version 1.2.2 to 1.2.4~ to 2.2.3. The upstream changes consolidated functionality from `qiskit-terra` into `qiskit`, so the update primarily involved migrating the `qiskit-terra` definition into `qiskit` and making minor adjustments.
-
-Due to time constraints, I was unable to adjust the extensive list of currently disabled tests, which must be extended to account for new test failures. As a temporary measure, I have removed the `pytestCheckHook`.
-
-I performed some quick manual testing with qiskit, and everything appears to be working as expected.
-
-Other `qiskit-*` packages still fail to build and should be addressed in future pull requests.
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The project has been deprecated upstream.
 ---
+ .../python-modules/qiskit-ignis/default.nix   | 76 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 78 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/qiskit-ignis/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357208
-base-commit: e94598aee5ff4708477367cec430d1916b292c06
+diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
+deleted file mode 100644
+index 9fb6826634aa..000000000000
+--- a/pkgs/development/python-modules/qiskit-ignis/default.nix
++++ /dev/null
+@@ -1,76 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  pythonOlder,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  numpy,
+-  qiskit-terra,
+-  scikit-learn,
+-  scipy,
+-  # Optional package inputs
+-  withVisualization ? false,
+-  matplotlib,
+-  withCvx ? false,
+-  cvxpy,
+-  withJit ? false,
+-  numba,
+-  # Check Inputs
+-  pytestCheckHook,
+-  ddt,
+-  pyfakefs,
+-  qiskit-aer,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "qiskit-ignis";
+-  version = "0.7.1";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  # Pypi's tarball doesn't contain tests
+-  src = fetchFromGitHub {
+-    owner = "Qiskit";
+-    repo = "qiskit-ignis";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-WyLNtZhtuGzqCJdOBvtBjZZiGFQihpeSjJQtP7lI248=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    numpy
+-    qiskit-terra
+-    scikit-learn
+-    scipy
+-  ]
+-  ++ lib.optionals withCvx [ cvxpy ]
+-  ++ lib.optionals withVisualization [ matplotlib ]
+-  ++ lib.optionals withJit [ numba ];
+-
+-  # Tests
+-  pythonImportsCheck = [ "qiskit.ignis" ];
+-  preCheck = ''
+-    export HOME=$TMPDIR
+-  '';
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-    ddt
+-    pyfakefs
+-    qiskit-aer
+-  ];
+-  disabledTests = [
+-    "test_tensored_meas_cal_on_circuit" # Flaky test, occasionally returns result outside bounds
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+-    "test_fitters" # Fails check that arrays are close. Might be due to aarch64 math issues.
+-  ];
+-
+-  meta = with lib; {
+-    description = "Qiskit tools for quantum hardware verification, noise characterization, and error correction";
+-    homepage = "https://qiskit.org/ignis";
+-    downloadPage = "https://github.com/QISKit/qiskit-ignis/releases";
+-    changelog = "https://qiskit.org/documentation/release_notes.html";
+-    license = licenses.asl20;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 76d5079ab81b..c2aa89c0badf 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -396,6 +396,7 @@ mapAliases {
+   PyVirtualDisplay = throw "'PyVirtualDisplay' has been renamed to/replaced by 'pyvirtualdisplay'"; # Converted to throw 2025-10-29
+   pyvoro = throw "pyvoro has been removed because it is unmaintained upstream and has been marked as broken since 2023."; # Added 2025-10-11
+   qds_sdk = throw "'qds_sdk' has been renamed to/replaced by 'qds-sdk'"; # Converted to throw 2025-10-29
++  qiskit-ignis = throw "qiskit-ignis has been removed, since it was deprecated upstream"; # added 2025-09-13
+   Quandl = throw "'Quandl' has been renamed to/replaced by 'quandl'"; # Converted to throw 2025-10-29
+   querystring_parser = throw "'querystring_parser' has been renamed to/replaced by 'querystring-parser'"; # Converted to throw 2025-10-29
+   radian = throw "radian has been promoted to a top-level attribute name: `pkgs.radian`"; # added 2025-05-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f64e762c71d..97cdb537eb69 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15805,8 +15805,6 @@ self: super: with self; {
+ 
+   qiskit-ibmq-provider = callPackage ../development/python-modules/qiskit-ibmq-provider { };
+ 
+-  qiskit-ignis = callPackage ../development/python-modules/qiskit-ignis { };
+-
+   qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
+ 
+   qiskit-nature = callPackage ../development/python-modules/qiskit-nature { };

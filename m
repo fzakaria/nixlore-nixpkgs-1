@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: add missing libXmu to targetPkgs
-Date: Tue, 19 Nov 2024 17:57:38 +0000
-Message-ID: <353796.r2446220523@nixpkgs.nixlore.dev>
-In-Reply-To: <353796@nixpkgs.nixlore.dev>
-References: <353796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Virtualbox: 7.0.22 -> 7.1.4 (Qt6 support)
+Date: Tue, 19 Nov 2024 18:15:08 +0000
+Message-ID: <353857.c2486424609@nixpkgs.nixlore.dev>
+In-Reply-To: <353857@nixpkgs.nixlore.dev>
+References: <353857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353796#pullrequestreview-2446220523
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353857#issuecomment-2486424609
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+https://discourse.nixos.org/t/install-virtualbox-7-1/56265/2

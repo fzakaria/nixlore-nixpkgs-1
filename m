@@ -1,68 +1,70 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/93] libretro.genesis-plus-gx: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:54 +0000
-Message-ID: <357228.patch.c887658db423@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/93] libretro.gpsp: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:55 +0000
+Message-ID: <357228.patch.d5623dc94a8f@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/c887658db423538949d5e867b3eb9cad7ea38cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/d5623dc94a8ffea79568c8ee0f86b0ec9723e7f5
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +-------
- .../retroarch/cores/genesis-plus-gx.nix       | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/genesis-plus-gx.nix
+ .../emulators/retroarch/cores.nix             |  9 +------
+ .../emulators/retroarch/cores/gpsp.nix        | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/gpsp.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 11ac6c5573d1..ebcae71a522f 100644
+index ebcae71a522f..5fa0d079d5fe 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -159,14 +159,7 @@ lib.makeScope newScope (self: rec {
+@@ -161,14 +161,7 @@ lib.makeScope newScope (self: rec {
  
-   gambatte = self.callPackage ./cores/gambatte.nix {  };
+   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix {  };
  
--  genesis-plus-gx = mkLibretroCore {
--    core = "genesis-plus-gx";
+-  gpsp = mkLibretroCore {
+-    core = "gpsp";
+-    makefile = "Makefile";
 -    meta = {
--      description = "Enhanced Genesis Plus libretro port";
--      # Non-commercial clause
--      license = lib.licenses.unfreeRedistributable;
+-      description = "Port of gpSP to libretro";
+-      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix {  };
++  gpsp = self.callPackage ./cores/gpsp.nix {  };
  
-   gpsp = mkLibretroCore {
-     core = "gpsp";
-diff --git a/pkgs/applications/emulators/retroarch/cores/genesis-plus-gx.nix b/pkgs/applications/emulators/retroarch/cores/genesis-plus-gx.nix
+   gw = mkLibretroCore {
+     core = "gw";
+diff --git a/pkgs/applications/emulators/retroarch/cores/gpsp.nix b/pkgs/applications/emulators/retroarch/cores/gpsp.nix
 new file mode 100644
-index 000000000000..7754df92f19a
+index 000000000000..e51e86e31be9
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/genesis-plus-gx.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/applications/emulators/retroarch/cores/gpsp.nix
+@@ -0,0 +1,24 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "genesis-plus-gx";
++  core = "gpsp";
 +  version = "unstable-2024-09-18";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "Genesis-Plus-GX";
-+    rev = "7de0f0b6cde9bda1235b448aa607044b3f80ab3c";
-+    hash = "sha256-W06vSrGKbXMcXIouW9/fD93sBfwREqIL8HvB3kan0tM=";
++    repo = "gpsp";
++    rev = "36061caf8cc5e15c3c92fb772b6b8560c7c59ec7";
++    hash = "sha256-o36OUdgm7p+rAMN6R2e2Lqi4oBLTyxziw7Lr20ERBg0=";
 +  };
 +
++  makefile = "Makefile";
++
 +  meta = {
-+    description = "Enhanced Genesis Plus libretro port";
-+    homepage = "https://github.com/libretro/Genesis-Plus-GX";
-+    license = lib.licenses.unfreeRedistributable;
++    description = "Port of gpSP to libretro";
++    homepage = "https://github.com/libretro/gpsp";
++    license = lib.licenses.gpl2Only;
 +  };
 +}

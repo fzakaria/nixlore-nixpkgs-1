@@ -1,111 +1,47 @@
-From: "Toast" <39011842+toast003@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] handheld-daemon-ui: init at 3.2.3 (#305027)
-Date: Tue, 19 Nov 2024 15:42:47 +0000
-Message-ID: <357308.patch.1b54dff64e52@nixpkgs.nixlore.dev>
-In-Reply-To: <357308@nixpkgs.nixlore.dev>
-References: <357308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib/systems: use a shell script for native `emulator`
+Date: Tue, 19 Nov 2024 15:44:52 +0000
+Message-ID: <357309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357308/commits/1b54dff64e52d32021adbaa98ce5b6f4d956515c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357309
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
-(cherry picked from commit d5808aee19c06e9e6b2603d0b600de34ed890de8)
----
- .../services/hardware/handheld-daemon.nix     | 15 ++++++-
- .../by-name/ha/handheld-daemon-ui/package.nix | 42 +++++++++++++++++++
- 2 files changed, 56 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ha/handheld-daemon-ui/package.nix
+This avoids pulling in all of `execline`’s closure.
 
-diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
-index a5ba1856d015..c1a628e1697d 100644
---- a/nixos/modules/services/hardware/handheld-daemon.nix
-+++ b/nixos/modules/services/hardware/handheld-daemon.nix
-@@ -11,6 +11,11 @@ in
-     enable = mkEnableOption "Handheld Daemon";
-     package = mkPackageOption pkgs "handheld-daemon" { };
- 
-+    ui = {
-+      enable = mkEnableOption "Handheld Daemon UI";
-+      package = mkPackageOption pkgs "handheld-daemon-ui" { };
-+    };
-+
-     user = mkOption {
-       type = types.str;
-       description = ''
-@@ -20,7 +25,10 @@ in
-   };
- 
-   config = mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
-+    services.handheld-daemon.ui.enable = mkDefault true;
-+    environment.systemPackages = [
-+      cfg.package
-+    ] ++ lib.optional cfg.ui.enable cfg.ui.package;
-     services.udev.packages = [ cfg.package ];
-     systemd.packages = [ cfg.package ];
- 
-@@ -31,6 +39,11 @@ in
- 
-       restartIfChanged = true;
- 
-+      path = mkIf cfg.ui.enable [
-+        cfg.ui.package
-+        pkgs.lsof
-+      ];
-+
-       serviceConfig = {
-         ExecStart = "${ lib.getExe cfg.package } --user ${ cfg.user }";
-         Nice = "-12";
-diff --git a/pkgs/by-name/ha/handheld-daemon-ui/package.nix b/pkgs/by-name/ha/handheld-daemon-ui/package.nix
-new file mode 100644
-index 000000000000..00c830bd3fc6
---- /dev/null
-+++ b/pkgs/by-name/ha/handheld-daemon-ui/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  appimageTools,
-+  fetchurl,
-+}:
-+let
-+  pname = "handheld-daemon-ui";
-+  version = "3.2.3";
-+
-+  src = fetchurl {
-+    url = "https://github.com/hhd-dev/hhd-ui/releases/download/v${version}/hhd-ui.Appimage";
-+    hash = "sha256-VhJrOvE+BebJIAeQlwOOsPfqSrvBnJQavGT7glTrG2o=";
-+  };
-+  extractedFiles = appimageTools.extractType2 { inherit pname version src; };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    # Handheld-daemon expects the UI binary to be called hhd-ui
-+    mv $out/bin/${pname}* $out/bin/hhd-ui
-+
-+    mkdir -p $out/share/applications
-+    substitute ${extractedFiles}/hhd-ui.desktop \
-+      $out/share/applications/hhd-ui.desktop \
-+      --replace-fail "Exec=AppRun" "Exec=hhd-ui" \
-+      --replace-fail "Categories=game;" "Categories=Game;"
-+    iconDir=$out/share/icons/hicolor/512x512/apps
-+    mkdir -p $iconDir
-+    cp ${extractedFiles}/hhd-ui.png $iconDir
-+  '';
-+
-+  meta = {
-+    description = "UI for the Handheld Daemon";
-+    homepage = "https://github.com/hhd-dev/hhd-ui";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ toast ];
-+    mainProgram = "hhd-ui";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357309
+base-commit: 98d43dea795923c04ca0260bd28fad83664beedf

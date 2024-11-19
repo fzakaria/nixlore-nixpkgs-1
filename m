@@ -1,38 +1,41 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-containers: fix enableTun option
-Date: Tue, 19 Nov 2024 13:55:29 +0000
-Message-ID: <357276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-containers: fix enableTun option
+Date: Tue, 19 Nov 2024 13:55:30 +0000
+Message-ID: <357276.patch.853d34898d84@nixpkgs.nixlore.dev>
+In-Reply-To: <357276@nixpkgs.nixlore.dev>
+References: <357276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357276/commits/853d34898d84b54977f24e5f1e13d1bcf6972cd8
 X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After upgrading to `24.11`, my container failed to start:
-
-```
-Nov 19 14:29:18 nixos-oci systemd[1]: Starting Container 'web'...
-Nov 19 14:29:18 nixos-oci systemd-nspawn[159842]: ░ Spawning container web on /var/lib/nixos-containers/web.
-Nov 19 14:29:18 nixos-oci systemd-nspawn[159852]: Selected user namespace base 76480512 and range 65536.
-Nov 19 14:29:18 nixos-oci systemd-nspawn[159852]: mknod(/var/lib/nixos-containers/web/dev/net/tun) failed: Operation not permitted
-Nov 19 14:29:18 nixos-oci systemd[1]: run-systemd-nspawn-unix\x2dexport-web.mount: Deactivated successfully.
-Nov 19 14:29:18 nixos-oci systemd[1]: container@web.service: Main process exited, code=exited, status=1/FAILURE
-Nov 19 14:29:18 nixos-oci systemd[1]: container@web.service: Failed with result 'exit-code'.
-Nov 19 14:29:18 nixos-oci systemd[1]: Failed to start Container 'web'.
-Nov 19 14:29:18 nixos-oci systemd[1]: container@web.service: Scheduled restart job, restart counter is at 5.
-Nov 19 14:29:18 nixos-oci systemd[1]: container@web.service: Start request repeated too quickly.
-Nov 19 14:29:18 nixos-oci systemd[1]: container@web.service: Failed with result 'exit-code'.
-Nov 19 14:29:18 nixos-oci systemd[1]: Failed to start Container 'web'.
-```
-
-I found this other helpful comment on discourse: https://discourse.nixos.org/t/error-cannot-open-tun-tap-dev-dev-net-tun-inside-systemd-nspawn-container/18079/4?u=paulgrandperrin and it works.
-
-Looking a title bit into it, it makes sense to me: when using private users, `mknod /dev/net/tun` is run from the guest and therefor needs the `m` modifier.
-
-Recent contributors: @r-vdp  @K900 @Sohalt @Gabriella439 @fpletz
-
+When using private users, `mknod /dev/net/tun` is run from the guest and therefor needs the `m` modifier.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357276
-base-commit: bb6e579b1acb03404f0b4243946f97bfd2e7372c
+ nixos/modules/virtualisation/nixos-containers.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 812d22d773e1..cd9f4b3a5d26 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -705,7 +705,7 @@ in
+             allowedDevices = mkOption {
+               type = with types; listOf (submodule allowedDeviceOpts);
+               default = [];
+-              example = [ { node = "/dev/net/tun"; modifier = "rw"; } ];
++              example = [ { node = "/dev/net/tun"; modifier = "rwm"; } ];
+               description = ''
+                 A list of device nodes to which the containers has access to.
+               '';
+@@ -835,7 +835,7 @@ in
+             optionalAttrs cfg.enableTun
+               {
+                 allowedDevices = cfg.allowedDevices
+-                  ++ [ { node = "/dev/net/tun"; modifier = "rw"; } ];
++                  ++ [ { node = "/dev/net/tun"; modifier = "rwm"; } ];
+                 additionalCapabilities = cfg.additionalCapabilities
+                   ++ [ "CAP_NET_ADMIN" ];
+               }

@@ -1,39 +1,20 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar: 2.21.0 -> 2.22.0
-Date: Tue, 19 Nov 2024 21:09:37 +0000
-Message-ID: <357391.patch.52d54e081bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <357391@nixpkgs.nixlore.dev>
-References: <357391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] jankyborders: 1.6.0 -> 1.7.0
+Date: Tue, 19 Nov 2024 21:09:48 +0000
+Message-ID: <357392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357391/commits/52d54e081bc04259f476ba339f619c9dbe48fe37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357392
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68fca2812bca7d98829ef9813b54bdaa0d36b072)
----
- pkgs/by-name/sk/sketchybar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357012.
 
-diff --git a/pkgs/by-name/sk/sketchybar/package.nix b/pkgs/by-name/sk/sketchybar/package.nix
-index c6c83ca298cd..0fa7b1deeacb 100644
---- a/pkgs/by-name/sk/sketchybar/package.nix
-+++ b/pkgs/by-name/sk/sketchybar/package.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sketchybar";
--  version = "2.21.0";
-+  version = "2.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "FelixKratz";
-     repo = "SketchyBar";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hTfQQjx6ai83zYFfccsz/KaoZUIj5Dfz4ENe59gS02E=";
-+    hash = "sha256-0082rRSfIKJFTAzmJ65ItEdLSwjFks5ZkTlVZqaWKEw=";
-   };
- 
-   buildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357392
+base-commit: 7ee36530ee5f31f4a1cbf1bc487b8fac5332caf2

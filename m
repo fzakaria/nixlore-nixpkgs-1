@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
-Date: Tue, 19 Nov 2024 13:32:03 +0000
-Message-ID: <357261.c2485724758@nixpkgs.nixlore.dev>
-In-Reply-To: <357261@nixpkgs.nixlore.dev>
-References: <357261@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calibre
+Date: Tue, 19 Nov 2024 13:36:33 +0000
+Message-ID: <357206.c2485741815@nixpkgs.nixlore.dev>
+In-Reply-To: <357206@nixpkgs.nixlore.dev>
+References: <357206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#issuecomment-2485724758
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357206#issuecomment-2485741815
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357261`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- zellij
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- zellij
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zellij
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zellij
+I confirm this to be fixed by https://github.com/NixOS/nixpkgs/pull/356515.

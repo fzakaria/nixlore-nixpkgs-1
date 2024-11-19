@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vvenc: 1.12.0 -> 1.12.1
-Date: Tue, 19 Nov 2024 18:26:18 +0000
-Message-ID: <357104.c2486445754@nixpkgs.nixlore.dev>
-In-Reply-To: <357104@nixpkgs.nixlore.dev>
-References: <357104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4-layer-shell: fix cross compilation
+Date: Tue, 19 Nov 2024 18:27:40 +0000
+Message-ID: <357230.r2446279740@nixpkgs.nixlore.dev>
+In-Reply-To: <357230@nixpkgs.nixlore.dev>
+References: <357230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357104#issuecomment-2486445754
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357230#pullrequestreview-2446279740
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357354
+Approved.
+
+Thanks
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

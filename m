@@ -1,28 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pedro-raccoon-plymouth init 1.1
-Date: Tue, 19 Nov 2024 08:33:49 +0000
-Message-ID: <333794.rc1847893761@nixpkgs.nixlore.dev>
-In-Reply-To: <333794.patch.da2e0256ec4a@nixpkgs.nixlore.dev>
-References: <333794@nixpkgs.nixlore.dev> <333794.patch.da2e0256ec4a@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 08:34:11 +0000
+Message-ID: <333794.r2444715477@nixpkgs.nixlore.dev>
+In-Reply-To: <333794@nixpkgs.nixlore.dev>
+References: <333794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333794#discussion_r1847893761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333794#pullrequestreview-2444715477
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pe/pedro-raccoon-plymouth/package.nix b/pkgs/by-name/pe/pedro-raccoon-plymouth/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = {
-> +    description = "Simple Pedro racoon meme Plymouth theme.";
-> +    longDescription = ''
-> +      Simple Pedro racoon meme Plymouth theme.
-> +    '';
+Changes requested.
 
-```suggestion
-```
+Please squash your commits so there are only two. And make sure your commit messages follow CONTRIBUTING.md

@@ -1,20 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] envision: autopatchelf after build
-Date: Mon, 18 Nov 2024 23:22:28 +0000
-Message-ID: <337340.rc1847424929@nixpkgs.nixlore.dev>
-In-Reply-To: <337340.rc1838691103@nixpkgs.nixlore.dev>
-References: <337340@nixpkgs.nixlore.dev> <337340.rc1838691103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: init at 1.300049.1
+Date: Tue, 19 Nov 2024 00:04:25 +0000
+Message-ID: <337212.rc1847459471@nixpkgs.nixlore.dev>
+In-Reply-To: <337212.rc1847333985@nixpkgs.nixlore.dev>
+References: <337212@nixpkgs.nixlore.dev> <337212.rc1847333985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337340#discussion_r1847424929
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337212#discussion_r1847459471
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/envision/package.nix b/pkgs/by-name/en/envision/package.nix
-> @@ -1,45 +1,36 @@
->  {
-> +  lib,
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -173,6 +173,8 @@
+>  
+>  - [foot](https://codeberg.org/dnkl/foot), a fast, lightweight and minimalistic Wayland terminal emulator. Available as [programs.foot](#opt-programs.foot.enable).
+>  
+> +- [Amazon CloudWatch Agent](https://github.com/aws/amazon-cloudwatch-agent), the official telemetry collector for AWS CloudWatch and AWS X-Ray. Available as [services.amazon-cloudwatch-agent](#opt-services.amazon-cloudwatch-agent.enable).
 
-Would you mind fixing the formatting. I can also do it myself if you prefer.
+Moved from 24.11 to 25.05 release notes.

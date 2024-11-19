@@ -1,67 +1,88 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/93] libretro.fceumm: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:48 +0000
-Message-ID: <357228.patch.1e7e62c52a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/93] libretro.flycast: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:49 +0000
+Message-ID: <357228.patch.f66bd675c48a@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/1e7e62c52a453ff1a4f6cb9e82ef7db76ec19de0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/f66bd675c48a8f178cc7c6b766281f31a704c0c3
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  8 +------
- .../emulators/retroarch/cores/fceumm.nix      | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/fceumm.nix
+ .../emulators/retroarch/cores.nix             | 13 +------
+ .../emulators/retroarch/cores/flycast.nix     | 38 +++++++++++++++++++
+ 2 files changed, 39 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/flycast.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 6354edf11a29..0e25640d9dd2 100644
+index 0e25640d9dd2..1dfb91867049 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -147,13 +147,7 @@ lib.makeScope newScope (self: rec {
+@@ -149,18 +149,7 @@ lib.makeScope newScope (self: rec {
  
-   fbneo = self.callPackage ./cores/fbneo.nix {  };
+   fceumm = self.callPackage ./cores/fceumm.nix {  };
  
--  fceumm = mkLibretroCore {
--    core = "fceumm";
+-  flycast = mkLibretroCore {
+-    core = "flycast";
+-    extraNativeBuildInputs = [ cmake ];
+-    extraBuildInputs = [ libGL libGLU ];
+-    cmakeFlags = [ "-DLIBRETRO=ON" ];
+-    makefile = "Makefile";
 -    meta = {
--      description = "FCEUmm libretro port";
+-      description = "Flycast libretro port";
 -      license = lib.licenses.gpl2Only;
+-      platforms = [ "aarch64-linux" "x86_64-linux" ];
 -    };
 -  };
-+  fceumm = self.callPackage ./cores/fceumm.nix {  };
++  flycast = self.callPackage ./cores/flycast.nix {  };
  
-   flycast = mkLibretroCore {
-     core = "flycast";
-diff --git a/pkgs/applications/emulators/retroarch/cores/fceumm.nix b/pkgs/applications/emulators/retroarch/cores/fceumm.nix
+   fmsx = mkLibretroCore {
+     core = "fmsx";
+diff --git a/pkgs/applications/emulators/retroarch/cores/flycast.nix b/pkgs/applications/emulators/retroarch/cores/flycast.nix
 new file mode 100644
-index 000000000000..e8ada8587cbf
+index 000000000000..43982c818d2d
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/fceumm.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/applications/emulators/retroarch/cores/flycast.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
++  cmake,
++  libGL,
++  libGLU,
 +}:
 +mkLibretroCore {
-+  core = "fceumm";
-+  version = "unstable-2024-09-23";
++  core = "flycast";
++  version = "unstable-2024-10-05";
 +
 +  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "libretro-fceumm";
-+    rev = "e226068f979cd8fbfc3be9780d16cfb1405095b0";
-+    hash = "sha256-2G5EzcDJkEhaN+nXi/wu3+Ejim04ZzOr+LW69cLAEuM=";
++    owner = "flyinghead";
++    repo = "flycast";
++    rev = "d689c50e21bf956913ac607933cd4082eaedc06b";
++    hash = "sha256-XIe1JrKVY4ba5WnKrVofWNpJU5pcwUyDd14ZzaGcf+k=";
++    fetchSubmodules = true;
 +  };
 +
++  extraNativeBuildInputs = [ cmake ];
++  extraBuildInputs = [
++    libGL
++    libGLU
++  ];
++  cmakeFlags = [ "-DLIBRETRO=ON" ];
++  makefile = "Makefile";
++
 +  meta = {
-+    description = "FCEUmm libretro port";
-+    homepage = "https://github.com/libretro/libretro-fceumm";
++    description = "Flycast libretro port";
++    homepage = "https://github.com/flyinghead/flycast";
 +    license = lib.licenses.gpl2Only;
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
 +  };
 +}

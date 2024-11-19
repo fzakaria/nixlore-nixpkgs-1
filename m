@@ -1,13 +1,13 @@
-From: "knvpk" <knvpk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python312Packages.harlequin-mysql: init at 0.3.0
-Date: Tue, 19 Nov 2024 08:10:16 +0000
-Message-ID: <353633.rc1847860926@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 08:15:14 +0000
+Message-ID: <353633.rc1847868337@nixpkgs.nixlore.dev>
 In-Reply-To: <353633.rc1846187532@nixpkgs.nixlore.dev>
 References: <353633@nixpkgs.nixlore.dev> <353633.rc1846187532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#discussion_r1847860926
-X-GitHub-Login: knvpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353633#discussion_r1847868337
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dependencies = with python3Packages; [
 
-Seems there is no direct mysql-connector package, shall i change to ` dependencies = with python312Packages; [`?
+Did you add it to the inputs?

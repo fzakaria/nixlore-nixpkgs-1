@@ -1,88 +1,151 @@
-From: "Ram Kromberg" <ramkromberg@mail.com>
+From: "FlyingWombat" <25214020+FlyingWombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] taglib2: init @ 2.0.1
-Date: Tue, 19 Nov 2024 17:42:23 +0000
-Message-ID: <357341.patch.e7096e92b286@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cantata: use nullobsi fork, update v2.5.0 -> 3.3.0
+Date: Tue, 19 Nov 2024 17:42:24 +0000
+Message-ID: <357341.patch.a769bee3539e@nixpkgs.nixlore.dev>
 In-Reply-To: <357341@nixpkgs.nixlore.dev>
 References: <357341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357341/commits/e7096e92b2866810f0a5bbb63c440ee7385fe44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357341/commits/a769bee3539e4dc46c3a72ff01ca2dd2321fe258
 X-GitHub-Login: FlyingWombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taglib/2.x.nix  | 49 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ta/taglib/2.x.nix
+Cantata now based on Qt6.
+Requires taglib 2.x
 
-diff --git a/pkgs/by-name/ta/taglib/2.x.nix b/pkgs/by-name/ta/taglib/2.x.nix
-new file mode 100644
-index 000000000000..de3be22144ed
---- /dev/null
-+++ b/pkgs/by-name/ta/taglib/2.x.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, zlib
-+, testers
-+, utf8cpp
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "taglib";
-+  version = "2.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "taglib";
-+    repo = "taglib";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-zoZir1TtYtEEZBudlGRLYPFIFJl5oad4+l64lytJ+bc=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ zlib utf8cpp ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    # Workaround unconditional ${prefix} until upstream is fixed:
-+    #   https://github.com/taglib/taglib/issues/1098
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ];
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-+  meta = with lib; {
-+    homepage = "https://taglib.org/";
-+    description = "A library for reading and editing audio file metadata";
-+    mainProgram = "taglib-config";
-+    longDescription = ''
-+      TagLib is a library for reading and editing the meta-data of several
-+      popular audio formats. Currently it supports both ID3v1 and ID3v2 for MP3
-+      files, Ogg Vorbis comments and ID3 tags and Vorbis comments in FLAC, MPC,
-+      Speex, WavPack, TrueAudio, WAV, AIFF, MP4 and ASF files.
-+    '';
-+    license = with licenses; [ lgpl3 mpl11 ];
-+    maintainers = with maintainers; [ ttuegel ];
-+    pkgConfigModules = [ "taglib" "taglib_c" ];
-+  };
-+})
+Based on PR #317834
+closes #315695
+---
+ .../cantata/dont-check-for-perl-in-PATH.diff  | 21 ++++++++---------
+ pkgs/by-name/ca/cantata/package.nix           | 23 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 ----
+ 3 files changed, 22 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff b/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff
+index effb0f3b502c..3e1f1b83d0c8 100644
+--- a/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff
++++ b/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff
+@@ -1,17 +1,16 @@
+ diff --git a/playlists/dynamicplaylists.cpp b/playlists/dynamicplaylists.cpp
+-index 07b6dce3..6a3f97c9 100644
++index b85e93b5..3c29f775 100644
+ --- a/playlists/dynamicplaylists.cpp
+ +++ b/playlists/dynamicplaylists.cpp
+-@@ -211,11 +211,6 @@ void DynamicPlaylists::start(const QString &name)
+-         return;
+-     }
++@@ -205,11 +205,6 @@ void DynamicPlaylists::start(const QString& name)
++ 		return;
++ 	}
+  
+--    if (Utils::findExe("perl").isEmpty()) {
+--        emit error(tr("You need to install \"perl\" on your system in order for Cantata's dynamic mode to function."));
+--        return;
+--    }
++-	if (Utils::findExe("perl").isEmpty()) {
++-		emit error(tr("You need to install \"perl\" on your system in order for Cantata's dynamic mode to function."));
++-		return;
++-	}
+ -
+-     QString fName(Utils::dataDir(rulesDir, false)+name+constExtension);
++ 	QString fName(Utils::dataDir(rulesDir, false) + name + constExtension);
+  
+-     if (!QFile::exists(fName)) {
+-
++ 	if (!QFile::exists(fName)) {
+diff --git a/pkgs/by-name/ca/cantata/package.nix b/pkgs/by-name/ca/cantata/package.nix
+index 7bb809dae7ee..c071f3059b61 100644
+--- a/pkgs/by-name/ca/cantata/package.nix
++++ b/pkgs/by-name/ca/cantata/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   pkg-config,
+-  qt5,
++  qt6,
+   perl,
+ 
+   # Cantata doesn't build with cdparanoia enabled so we disable that
+@@ -19,7 +19,7 @@
+   libmusicbrainz5,
+ 
+   withTaglib ? true,
+-  taglib,
++  taglib2,
+   taglib_extras,
+   withHttpStream ? true,
+   withReplaygain ? true,
+@@ -100,7 +100,7 @@ let
+     {
+       names = [ "HTTP_STREAM_PLAYBACK" ];
+       enable = withHttpStream;
+-      pkgs = [ qt5.qtmultimedia ];
++      pkgs = [ qt6.qtmultimedia ];
+     }
+     {
+       names = [ "LAME" ];
+@@ -139,7 +139,7 @@ let
+       ];
+       enable = withTaglib;
+       pkgs = [
+-        taglib
++        taglib2
+         taglib_extras
+       ];
+     }
+@@ -153,13 +153,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cantata";
+-  version = "2.5.0";
++  version = "3.3.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "CDrummond";
++    owner = "nullobsi";
+     repo = "cantata";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UaZEKZvCA50WsdQSSJQQ11KTK6rM4ouCHDX7pn3NlQw=";
++    hash = "sha256-dx0XkMUrxg3+c3fxhXjYK36x5M8xbX+IyVAalvib2iY=";
+   };
+ 
+   patches = [
+@@ -174,16 +174,17 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   buildInputs = [
+-    qt5.qtbase
+-    qt5.qtsvg
++    qt6.qtbase
++    qt6.qtsvg
++    qt6.qtwayland
+     (perl.withPackages (ppkgs: with ppkgs; [ URI ]))
+   ] ++ lib.flatten (builtins.catAttrs "pkgs" (builtins.filter (e: e.enable) options));
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    qt5.qttools
+-    qt5.wrapQtAppsHook
++    qt6.qttools
++    qt6.wrapQtAppsHook
+   ];
+ 
+   cmakeFlags = lib.flatten (map (e: map (f: fstat e.enable f) e.names) options);
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bd94a560651..face5174a59b 100644
+index face5174a59b..835be746d51c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11116,6 +11116,8 @@ with pkgs;
+@@ -19217,10 +19217,6 @@ with pkgs;
+     fltk = fltk13;
+   };
  
-   tageditor = libsForQt5.callPackage ../applications/audio/tageditor { };
- 
-+  taglib2 = callPackage ../by-name/ta/taglib/2.x.nix { };
-+
-   tclap = tclap_1_2;
- 
-   tclap_1_2 = callPackage ../development/libraries/tclap/1.2.nix { };
+-  cantata = callPackage ../by-name/ca/cantata/package.nix {
+-    ffmpeg = ffmpeg_6;
+-  };
+-
+   tree-from-tags = callPackage ../by-name/tr/tree-from-tags/package.nix {
+     ruby = ruby_3_1;
+   };

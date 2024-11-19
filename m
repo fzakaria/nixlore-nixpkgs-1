@@ -1,15 +1,28 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-filingcabinet: init at 0-unstable-2024-11-15
-Date: Tue, 19 Nov 2024 23:34:45 +0000
-Message-ID: <355390.merged.1732059285@nixpkgs.nixlore.dev>
-In-Reply-To: <355390@nixpkgs.nixlore.dev>
-References: <355390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalp: unstable-2022-03-15 -> 0-unstable-2024-08-28
+Date: Tue, 19 Nov 2024 23:37:48 +0000
+Message-ID: <355476.c2486986510@nixpkgs.nixlore.dev>
+In-Reply-To: <355476@nixpkgs.nixlore.dev>
+References: <355476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355390
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355476#issuecomment-2486986510
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e973c8a041befe448467e95119603362d4dea35b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355476`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- flopoco
+- pagsuite
+- scalp

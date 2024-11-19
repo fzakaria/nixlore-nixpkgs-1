@@ -1,68 +1,89 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rustPlatform.buildRustPackage: allow specifying cargoDeps
-Date: Tue, 19 Nov 2024 18:48:34 +0000
-Message-ID: <357358.patch.6c4d710b9452@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libdeltachat: use fetchCargoVendor
+Date: Tue, 19 Nov 2024 18:48:35 +0000
+Message-ID: <357358.patch.55a51905434f@nixpkgs.nixlore.dev>
 In-Reply-To: <357358@nixpkgs.nixlore.dev>
 References: <357358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357358/commits/6c4d710b94524c2b2c55adf79b571a8a42964a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357358/commits/55a51905434f3b52c729f6f9a38dab9313dfeb37
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rust/build-rust-package/default.nix             | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/de/deltachat-repl/package.nix     |  2 +-
+ .../de/deltachat-rpc-server/package.nix        |  2 +-
+ pkgs/by-name/li/libdeltachat/package.nix       | 18 ++++++------------
+ 3 files changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-index 0b77df55ba72..0498161a7a62 100644
---- a/pkgs/build-support/rust/build-rust-package/default.nix
-+++ b/pkgs/build-support/rust/build-rust-package/default.nix
-@@ -38,6 +38,7 @@
- , buildType ? "release"
- , meta ? {}
- , useFetchCargoVendor ? false
-+, cargoDeps ? null
- , cargoLock ? null
- , cargoVendorDir ? null
- , checkType ? buildType
-@@ -60,14 +61,15 @@
- , buildAndTestSubdir ? null
- , ... } @ args:
+diff --git a/pkgs/by-name/de/deltachat-repl/package.nix b/pkgs/by-name/de/deltachat-repl/package.nix
+index eedda8a397af..2cf3bc5f42cc 100644
+--- a/pkgs/by-name/de/deltachat-repl/package.nix
++++ b/pkgs/by-name/de/deltachat-repl/package.nix
+@@ -6,7 +6,7 @@
+ rustPlatform.buildRustPackage {
+   pname = "deltachat-repl";
  
--assert cargoVendorDir == null && cargoLock == null
-+assert cargoVendorDir == null && cargoDeps == null && cargoLock == null
-     -> !(args ? cargoSha256 && args.cargoSha256 != null) && !(args ? cargoHash && args.cargoHash != null)
--    -> throw "cargoHash, cargoVendorDir, or cargoLock must be set";
-+    -> throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set";
+-  inherit (libdeltachat) version src cargoLock buildInputs;
++  inherit (libdeltachat) version src cargoDeps buildInputs;
  
- let
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/by-name/de/deltachat-rpc-server/package.nix b/pkgs/by-name/de/deltachat-rpc-server/package.nix
+index 1e1e95796771..7dfd75ef8f66 100644
+--- a/pkgs/by-name/de/deltachat-rpc-server/package.nix
++++ b/pkgs/by-name/de/deltachat-rpc-server/package.nix
+@@ -6,7 +6,7 @@
+ rustPlatform.buildRustPackage {
+   pname = "deltachat-rpc-server";
  
--  cargoDeps =
-+  cargoDeps' =
-     if cargoVendorDir != null then null
-+    else if cargoDeps != null then cargoDeps
-     else if cargoLock != null then importCargoLock cargoLock
-     else if useFetchCargoVendor then (fetchCargoVendor {
-       inherit src srcs sourceRoot preUnpack unpackPhase postUnpack;
-@@ -102,7 +104,7 @@ in
- # See https://os.phil-opp.com/testing/ for more information.
- assert useSysroot -> !(args.doCheck or true);
+-  inherit (libdeltachat) version src cargoLock buildInputs;
++  inherit (libdeltachat) version src cargoDeps buildInputs;
  
--stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoLock" ]) // lib.optionalAttrs useSysroot {
-+stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoDeps" "cargoLock" ]) // lib.optionalAttrs useSysroot {
-   RUSTFLAGS = "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
- } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && buildType == "debug") {
-   RUSTFLAGS =
-@@ -110,7 +112,8 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
-     + lib.optionalString useSysroot "--sysroot ${sysroot} "
-     + (args.RUSTFLAGS or "");
- } // {
--  inherit buildAndTestSubdir cargoDeps;
-+  cargoDeps = cargoDeps';
-+  inherit buildAndTestSubdir;
+   nativeBuildInputs = [
+     pkg-config
+diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
+index a5df231b8657..c8f40db5b660 100644
+--- a/pkgs/by-name/li/libdeltachat/package.nix
++++ b/pkgs/by-name/li/libdeltachat/package.nix
+@@ -18,16 +18,7 @@
+ , libiconv
+ }:
  
-   cargoBuildType = buildType;
+-let
+-  cargoLock = {
+-    lockFile = ./Cargo.lock;
+-    outputHashes = {
+-      "email-0.0.20" = "sha256-rV4Uzqt2Qdrfi5Ti1r+Si1c2iW1kKyWLwOgLkQ5JGGw=";
+-      "encoded-words-0.2.0" = "sha256-KK9st0hLFh4dsrnLd6D8lC6pRFFs8W+WpZSGMGJcosk=";
+-      "lettre-0.9.2" = "sha256-+hU1cFacyyeC9UGVBpS14BWlJjHy90i/3ynMkKAzclk=";
+-    };
+-  };
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "libdeltachat";
+   version = "1.148.7";
  
+@@ -42,7 +33,11 @@ in stdenv.mkDerivation rec {
+     ./no-static-lib.patch
+   ];
+ 
+-  cargoDeps = rustPlatform.importCargoLock cargoLock;
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    pname = "deltachat-core-rust";
++    inherit version src;
++    hash = "sha256-eDj8DIvvWWj+tfHuzR35WXlKY5klGxW+MixdN++vugk=";
++  };
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -78,7 +73,6 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   passthru = {
+-    inherit cargoLock;
+     tests = {
+       inherit deltachat-desktop deltachat-repl deltachat-rpc-server;
+       python = python3.pkgs.deltachat;

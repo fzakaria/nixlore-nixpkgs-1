@@ -1,15 +1,27 @@
 From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
-Date: Tue, 19 Nov 2024 22:20:44 +0000
-Message-ID: <353724.c2486870061@nixpkgs.nixlore.dev>
-In-Reply-To: <353724@nixpkgs.nixlore.dev>
-References: <353724@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 22:21:42 +0000
+Message-ID: <353724.rc1849128842@nixpkgs.nixlore.dev>
+In-Reply-To: <353724.patch.dc3b3ca10ff9@nixpkgs.nixlore.dev>
+References: <353724@nixpkgs.nixlore.dev> <353724.patch.dc3b3ca10ff9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#issuecomment-2486870061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#discussion_r1849128842
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice, i got it to work this way as well :)
+> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  imagemagick,
+> +  lib,
+> +  ...
+> +}:
+> +let
+> +  pname = "apidog";
+> +  version = "2.6.28";
+> +  name = "${pname}-${version}";
+
+this one is to reference later i guess?

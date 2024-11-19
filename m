@@ -1,74 +1,42 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] fbthrift: propagate required dependencies
-Date: Tue, 19 Nov 2024 15:14:43 +0000
-Message-ID: <357299.patch.58e8c1a41f95@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] fbthrift: add note about tests
+Date: Tue, 19 Nov 2024 15:14:44 +0000
+Message-ID: <357299.patch.a312d7310b3c@nixpkgs.nixlore.dev>
 In-Reply-To: <357299@nixpkgs.nixlore.dev>
 References: <357299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/58e8c1a41f952aa4cb95ddd34e41bf60a42de430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/a312d7310b3c0ca11cd53d7a2bd9a5f6dece7976
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3dd6e0e71a23a91aaf1f846ef487f6a0e59bc69e)
+(cherry picked from commit acf1c72bfceec7572b7043dd42abee0bf76dfa16)
 ---
- pkgs/by-name/fb/fbthrift/package.nix         | 8 ++++++--
- pkgs/development/libraries/fb303/default.nix | 2 --
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/fb/fbthrift/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/fb/fbthrift/package.nix b/pkgs/by-name/fb/fbthrift/package.nix
-index fcfc8d8ffdf3..f7a5d630ff12 100644
+index f7a5d630ff12..ebc8f5c688cd 100644
 --- a/pkgs/by-name/fb/fbthrift/package.nix
 +++ b/pkgs/by-name/fb/fbthrift/package.nix
-@@ -16,9 +16,10 @@
-   zlib,
-   zstd,
-   xxHash,
--  mvfst,
-   apple-sdk_11,
+@@ -20,6 +20,7 @@
    darwinMinVersionHook,
+ 
+   mvfst,
 +
-+  mvfst,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -48,13 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
-       zlib
-       zstd
-       xxHash
--      mvfst
+@@ -64,6 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
+       (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+ 
+       (lib.cmakeBool "thriftpy" false)
++
++      # TODO: Can’t figure out where the C++ tests are wired up in the
++      # CMake build, if anywhere, and this requires Python.
++      #(lib.cmakeBool "enable_tests" finalAttrs.finalPackage.doCheck)
      ]
      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       apple-sdk_11
-       (darwinMinVersionHook "11.0")
-     ];
- 
-+  propagatedBuildInputs = [
-+    mvfst
-+  ];
-+
-   cmakeFlags =
-     [
-       (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-diff --git a/pkgs/development/libraries/fb303/default.nix b/pkgs/development/libraries/fb303/default.nix
-index 5236e07b77d3..f77979a51e6a 100644
---- a/pkgs/development/libraries/fb303/default.nix
-+++ b/pkgs/development/libraries/fb303/default.nix
-@@ -6,7 +6,6 @@
- , fizz
- , folly
- , glog
--, mvfst
- , python3
- , wangle
- }:
-@@ -34,7 +33,6 @@ stdenv.mkDerivation rec {
-     fizz
-     folly
-     glog
--    mvfst
-     python3
-     wangle
-   ];
+       # Homebrew sets this, and the shared library build fails without

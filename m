@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame: unstable-2024-10-04 -> unstable-2024-11-01
-Date: Tue, 19 Nov 2024 14:41:20 +0000
-Message-ID: <357287.patch.c2c256bdf803@nixpkgs.nixlore.dev>
-In-Reply-To: <357287@nixpkgs.nixlore.dev>
-References: <357287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: find system toolchain on macOS Sonoma and earlier
+Date: Tue, 19 Nov 2024 14:41:42 +0000
+Message-ID: <357132.rc1848492179@nixpkgs.nixlore.dev>
+In-Reply-To: <357132.rc1848461340@nixpkgs.nixlore.dev>
+References: <357132@nixpkgs.nixlore.dev> <357132.rc1848461340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357287/commits/c2c256bdf803d21471ab4fb0b07be80328b12573
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357132#discussion_r1848492179
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
+> @@ -12,12 +11,17 @@ index 9d6d4576d7..73aabc3d42 100644
+> [...]
+> 
+> -+#define SYSTEM_DEVELOPER_DIR "/private/var/select/developer_dir"
+> ++namespace {
+> ++  const std::vector<const std::string> kSystemDeveloperDirs = {
+> ++    "/private/var/select/developer_dir",
+> ++    "/private/var/db/xcode_select_link"
+> ++  };
+> ++}
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 193c0271ba82..7f7fb5d2aa78 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -408,11 +408,11 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "mame",
--            "rev": "6a3d1606e41aaedc94e6b00d68e682a95ac36bec",
--            "hash": "sha256-Fcd906E1I52fDnBWehrdtk6NfYA1yhmHIQ7xZCcbtEU=",
-+            "rev": "a67797ad2f7516906ed7acef87569c6f35ca8739",
-+            "hash": "sha256-MF6MWQftHBYL1Uv3ZYKFqCH24nd1+M73rhUzkdftMzk=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-10-04"
-+        "version": "unstable-2024-11-01"
-     },
-     "mame2000": {
-         "fetcher": "fetchFromGitHub",
+I think it's possible to make this a function and add the availability attribute to it, but I personally prefer checking every possible path because it doesn't depend on knowing which macOS release does what.

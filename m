@@ -1,110 +1,89 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/93] libretro.citra: unstable-2024-01-24 -> unstable-2024-04-01, move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:38 +0000
-Message-ID: <357228.patch.3f0e78e5b891@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/93] libretro.desmume: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:39 +0000
+Message-ID: <357228.patch.2c54c27cbe77@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/3f0e78e5b8912fc8f2596f0646b073ec465ea6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/2c54c27cbe77ef454b7d26c85f25a8d0cf3cc517
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 21 +-------
- .../emulators/retroarch/cores/citra.nix       | 52 +++++++++++++++++++
- 2 files changed, 53 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/citra.nix
+ .../emulators/retroarch/cores.nix             | 12 +-----
+ .../emulators/retroarch/cores/desmume.nix     | 40 +++++++++++++++++++
+ 2 files changed, 41 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/desmume.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index e4f4232cfcb6..3ea8b478a469 100644
+index 3ea8b478a469..3a1603af73a4 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -127,26 +127,7 @@ lib.makeScope newScope (self: rec {
+@@ -129,17 +129,7 @@ lib.makeScope newScope (self: rec {
  
-   bsnes-mercury-performance = self.bsnes-mercury.override { withProfile = "performance"; };
+   citra = self.callPackage ./cores/citra.nix {  };
  
--  citra = mkLibretroCore rec {
--    core = "citra";
--    extraBuildInputs = [ libGLU libGL boost ffmpeg_6 nasm ];
--    makefile = "Makefile";
--    makeFlags = [
--      "HAVE_FFMPEG_STATIC=0"
--      # https://github.com/libretro/citra/blob/1a66174355b5ed948de48ef13c0ed508b6d6169f/Makefile#L87-L90
--      "GIT_REV=${(getCoreSrc core).rev}"
--      "GIT_DESC=${lib.substring 0 8 (getCoreSrc core).rev}"
--      "GIT_BRANCH=master"
--      "BUILD_DATE=01/01/1970_00:00"
--    ];
--    # FIXME: build fail with GCC13:
--    # error: 'mic_device_name' has incomplete type
--    stdenv = gcc12Stdenv;
+-  desmume = mkLibretroCore {
+-    core = "desmume";
+-    preBuild = "cd desmume/src/frontend/libretro";
+-    extraBuildInputs = [ libpcap libGLU libGL xorg.libX11 ];
+-    makeFlags = lib.optional stdenv.hostPlatform.isAarch32 "platform=armv-unix"
+-      ++ lib.optional (!stdenv.hostPlatform.isx86) "DESMUME_JIT=0";
 -    meta = {
--      description = "Port of Citra to libretro";
+-      description = "Port of DeSmuME to libretro";
 -      license = lib.licenses.gpl2Plus;
 -    };
 -  };
-+  citra = self.callPackage ./cores/citra.nix {  };
++  desmume = self.callPackage ./cores/desmume.nix {  };
  
-   desmume = mkLibretroCore {
-     core = "desmume";
-diff --git a/pkgs/applications/emulators/retroarch/cores/citra.nix b/pkgs/applications/emulators/retroarch/cores/citra.nix
+   desmume2015 = mkLibretroCore {
+     core = "desmume2015";
+diff --git a/pkgs/applications/emulators/retroarch/cores/desmume.nix b/pkgs/applications/emulators/retroarch/cores/desmume.nix
 new file mode 100644
-index 000000000000..1a826fed9eaa
+index 000000000000..5236a4bddc1f
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/citra.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/applications/emulators/retroarch/cores/desmume.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
++  stdenv,
 +  fetchFromGitHub,
-+  boost,
-+  ffmpeg_6,
-+  gcc12Stdenv,
-+  libGL,
-+  libGLU,
 +  mkLibretroCore,
-+  nasm,
++  libpcap,
++  libGLU,
++  libGL,
++  xorg,
 +}:
-+mkLibretroCore rec {
-+  core = "citra";
-+  version = "unstable-2024-04-01";
++mkLibretroCore {
++  core = "desmume";
++  version = "unstable-2024-10-21";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "citra";
-+    # TODO: upstream migrated to cmake, this is the latest rev without it
-+    rev = "36b600692905ebd457cbc9321e2f521938eced16";
-+    hash = "sha256-ZJcsdFgLBda4xS4Z6I8Pu+6B9TYwak//0CbloDK3Yg0=";
-+    fetchSubmodules = true;
++    repo = "desmume";
++    rev = "7f05a8d447b00acd9e0798aee97b4f72eb505ef9";
++    hash = "sha256-BttWMunVbfPOTGx+DV+3QyOwW+55tgXKVIn99DZhbBI=";
 +  };
 +
-+  makefile = "Makefile";
-+  makeFlags = [
-+    "HAVE_FFMPEG_STATIC=0"
-+    # https://github.com/libretro/citra/blob/1a66174355b5ed948de48ef13c0ed508b6d6169f/Makefile#L87-L90
-+    "GIT_REV=${src.rev}"
-+    "GIT_DESC=${lib.substring 0 7 src.rev}"
-+    "GIT_BRANCH=master"
-+    "BUILD_DATE=01/01/1970_00:00"
-+  ];
-+
 +  extraBuildInputs = [
-+    boost
-+    ffmpeg_6
-+    libGL
++    libpcap
 +    libGLU
-+    nasm
++    libGL
++    xorg.libX11
 +  ];
 +
-+  # FIXME: build fail with GCC13:
-+  # error: 'mic_device_name' has incomplete type
-+  stdenv = gcc12Stdenv;
++  makeFlags =
++    lib.optional stdenv.hostPlatform.isAarch32 "platform=armv-unix"
++    ++ lib.optional (!stdenv.hostPlatform.isx86) "DESMUME_JIT=0";
++
++  preBuild = "cd desmume/src/frontend/libretro";
 +
 +  meta = {
-+    description = "Port of Citra to libretro";
-+    homepage = "https://github.com/libretro/citra";
++    description = "Port of DeSmuME to libretro";
++    homepage = "https://github.com/libretro/desmume";
 +    license = lib.licenses.gpl2Plus;
 +  };
 +}

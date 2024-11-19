@@ -1,13 +1,13 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Tue, 19 Nov 2024 10:40:34 +0000
-Message-ID: <354555.rc1848095370@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 10:44:57 +0000
+Message-ID: <354555.rc1848101828@nixpkgs.nixlore.dev>
 In-Reply-To: <354555.rc1848074808@nixpkgs.nixlore.dev>
 References: <354555@nixpkgs.nixlore.dev> <354555.rc1848074808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1848095370
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1848101828
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstall
 > +  '';
 
-As far as I can tell having built it in a NixOS VM just now, the postInstall does run as the assets seem to be copied to the output path as they should. Don't know if this is only a problem in some cases though?
+Ah, indeed that appears to work these days. Neat.

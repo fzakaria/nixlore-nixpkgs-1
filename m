@@ -1,15 +1,19 @@
-From: "erikeah" <erikeah@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_dart:_fix_nativeBuildInputs,_buildInputs_and_en?= =?utf-8?q?v_are_not_accesible_in=E2=80=A6?=
-Date: Tue, 19 Nov 2024 10:12:46 +0000
-Message-ID: <356777.c2485258701@nixpkgs.nixlore.dev>
-In-Reply-To: <356777@nixpkgs.nixlore.dev>
-References: <356777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
+Date: Tue, 19 Nov 2024 10:12:57 +0000
+Message-ID: <356862.c2485259388@nixpkgs.nixlore.dev>
+In-Reply-To: <356862@nixpkgs.nixlore.dev>
+References: <356862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356777#issuecomment-2485258701
-X-GitHub-Login: erikeah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2485259388
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RossComputerGuy I replace all hashes which match the incorrect hash, if you want I could leave aarch64-linux unchanged.
+https://gist.github.com/Bot-wxt1221/ade23ef8d34233d370d4dfbb93725fc7
+
+raw data: https://github.com/Bot-wxt1221/nixpkgs/actions/runs/11910811560?pr=4
+
+https://github.com/Bot-wxt1221/nixpkgs/actions/runs/11911035428?pr=6

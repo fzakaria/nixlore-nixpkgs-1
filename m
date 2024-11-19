@@ -1,147 +1,27 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plasticity: format
-Date: Tue, 19 Nov 2024 22:02:52 +0000
-Message-ID: <357411.patch.4847bcf397de@nixpkgs.nixlore.dev>
-In-Reply-To: <357411@nixpkgs.nixlore.dev>
-References: <357411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] opentelemetry-collector-releases: init at 0.114.0
+Date: Tue, 19 Nov 2024 22:03:59 +0000
+Message-ID: <357386.rc1849113609@nixpkgs.nixlore.dev>
+In-Reply-To: <357386.patch.1f62f5853591@nixpkgs.nixlore.dev>
+References: <357386@nixpkgs.nixlore.dev> <357386.patch.1f62f5853591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357411/commits/4847bcf397de30ac0c407b1fc4508ff94b2fc231
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357386#discussion_r1849113609
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticity/package.nix | 96 ++++++++++++++------------
- 1 file changed, 51 insertions(+), 45 deletions(-)
+> diff --git a/pkgs/by-name/op/opentelemetry-collector-builder/package.nix b/pkgs/by-name/op/opentelemetry-collector-builder/package.nix
+> @@ -5,17 +5,19 @@
+>  }:
+>  buildGoModule rec {
+>    pname = "ocb";
+> -  version = "0.112.0";
+> +  # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
+> +  # whenever that version changes.
+> +  version = "0.114.0";
 
-diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
-index 405adfba9e2a..7318880e6849 100644
---- a/pkgs/by-name/pl/plasticity/package.nix
-+++ b/pkgs/by-name/pl/plasticity/package.nix
-@@ -1,37 +1,38 @@
--{ alsa-lib
--, at-spi2-atk
--, autoPatchelfHook
--, cairo
--, cups
--, dbus
--, desktop-file-utils
--, expat
--, fetchurl
--, gdk-pixbuf
--, gtk3
--, gvfs
--, hicolor-icon-theme
--, lib
--, libdrm
--, libglvnd
--, libnotify
--, libsForQt5
--, libxkbcommon
--, mesa
--, nspr
--, nss
--, openssl
--, pango
--, rpmextract
--, stdenv
--, systemd
--, trash-cli
--, vulkan-loader
--, wrapGAppsHook3
--, xdg-utils
--, xorg
-+{
-+  alsa-lib,
-+  at-spi2-atk,
-+  autoPatchelfHook,
-+  cairo,
-+  cups,
-+  dbus,
-+  desktop-file-utils,
-+  expat,
-+  fetchurl,
-+  gdk-pixbuf,
-+  gtk3,
-+  gvfs,
-+  hicolor-icon-theme,
-+  lib,
-+  libdrm,
-+  libglvnd,
-+  libnotify,
-+  libsForQt5,
-+  libxkbcommon,
-+  mesa,
-+  nspr,
-+  nss,
-+  openssl,
-+  pango,
-+  rpmextract,
-+  stdenv,
-+  systemd,
-+  trash-cli,
-+  vulkan-loader,
-+  wrapGAppsHook3,
-+  xdg-utils,
-+  xorg,
- }:
--stdenv.mkDerivation rec  {
-+stdenv.mkDerivation rec {
-   pname = "plasticity";
-   version = "24.2.6";
- 
-@@ -42,7 +43,12 @@ stdenv.mkDerivation rec  {
- 
-   passthru.updateScript = ./update.sh;
- 
--  nativeBuildInputs = [ wrapGAppsHook3 autoPatchelfHook rpmextract mesa ];
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    autoPatchelfHook
-+    rpmextract
-+    mesa
-+  ];
- 
-   buildInputs = [
-     alsa-lib
-@@ -72,7 +78,7 @@ stdenv.mkDerivation rec  {
-   runtimeDependencies = [
-     systemd
-     libglvnd
--    vulkan-loader #may help with nvidia users
-+    vulkan-loader # may help with nvidia users
-     xorg.libX11
-     xorg.libxcb
-     xorg.libXcomposite
-@@ -96,19 +102,19 @@ stdenv.mkDerivation rec  {
-     "TD_DbEntities.tx"
-     "TD_DbIO.tx"
-     "WipeOut.tx"
--   ];
-+  ];
- 
--installPhase = ''
--  runHook preInstall
-+  installPhase = ''
-+    runHook preInstall
- 
--  mkdir $out
--  cd $out
--  rpmextract $src
--  mv $out/usr/* $out
--  rm -r $out/usr
-+    mkdir $out
-+    cd $out
-+    rpmextract $src
-+    mv $out/usr/* $out
-+    rm -r $out/usr
- 
--  runHook postInstall
--'';
-+    runHook postInstall
-+  '';
- 
-   #--use-gl=egl for it to use hardware rendering it seems. Otherwise there are terrible framerates
-   postInstall = ''
+Is there a way to keep the hashes closer to this version number?
+
+Theres *two* places with hashes in `releases.nix`, pretty far apart and it's probably only a matter of time until some are forgotten to be updated.

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: 1.2 -> 1.3
+Subject: Re: [PATCH 0/1] elfutils: 0.191 -> 0.192
 Date: Tue, 19 Nov 2024 21:55:33 +0000
-Message-ID: <349697.c2486832430@nixpkgs.nixlore.dev>
-In-Reply-To: <349697@nixpkgs.nixlore.dev>
-References: <349697@nixpkgs.nixlore.dev>
+Message-ID: <349708.c2486832459@nixpkgs.nixlore.dev>
+In-Reply-To: <349708@nixpkgs.nixlore.dev>
+References: <349708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349697#issuecomment-2486832430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349708#issuecomment-2486832459
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

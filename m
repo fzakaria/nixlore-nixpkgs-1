@@ -1,15 +1,15 @@
-From: "ilovethensa" <ilovethensa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python Package Shiboken6 Requires apple-sdk-15.0 on non-darwin setups
-Date: Tue, 19 Nov 2024 14:38:41 +0000
-Message-ID: <357046.c2485898656@nixpkgs.nixlore.dev>
-In-Reply-To: <357046@nixpkgs.nixlore.dev>
-References: <357046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixd: 2.5.0 -> 2.5.1
+Date: Tue, 19 Nov 2024 14:44:16 +0000
+Message-ID: <357007.merged.1732027456@nixpkgs.nixlore.dev>
+In-Reply-To: <357007@nixpkgs.nixlore.dev>
+References: <357007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357046#issuecomment-2485898656
-X-GitHub-Login: ilovethensa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im encountering this too, im gonna pin nixpkgs until its resolved
+Merged into release-24.11 as 9e6794e9cb18ba8451e562691f389ab614534abb.

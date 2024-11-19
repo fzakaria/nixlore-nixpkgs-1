@@ -1,15 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mealie_1.12.0_=E2=86=92_2.1.0?=
-Date: Mon, 18 Nov 2024 19:53:09 +0000
-Message-ID: <353395.closed.1731959589@nixpkgs.nixlore.dev>
-In-Reply-To: <353395@nixpkgs.nixlore.dev>
-References: <353395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kimai, nixos/kimai: init at 2.24.0
+Date: Tue, 19 Nov 2024 00:05:30 +0000
+Message-ID: <353187.r2444026337@nixpkgs.nixlore.dev>
+In-Reply-To: <353187@nixpkgs.nixlore.dev>
+References: <353187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353395
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353187#pullrequestreview-2444026337
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM!
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

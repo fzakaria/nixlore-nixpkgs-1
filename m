@@ -1,139 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoVendor: retry fetching tarballs
+Subject: [PATCH 1/1] strace: 6.11 -> 6.12
 Date: Tue, 19 Nov 2024 14:42:49 +0000
-Message-ID: <357262.c2485909485@nixpkgs.nixlore.dev>
-In-Reply-To: <357262@nixpkgs.nixlore.dev>
-References: <357262@nixpkgs.nixlore.dev>
+Message-ID: <357289.patch.ea9712aad861@nixpkgs.nixlore.dev>
+In-Reply-To: <357289@nixpkgs.nixlore.dev>
+References: <357289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357262#issuecomment-2485909485
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357289/commits/ea9712aad861885c08adf00539affc4d22180b96
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357262`
-
+ChangeLog: https://github.com/strace/strace/releases/tag/v6.12
+(cherry picked from commit b27623aebee265f93fd2565a47717cae9b28a34c)
 ---
-### `x86_64-linux`
+ pkgs/development/tools/misc/strace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 35 packages built:
-
-- cargo-shuttle
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-files
-- cosmic-greeter
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-randr
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- hieroglyphic
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- nix-init
-- popsicle
-- python311Packages.json-stream
-- python311Packages.json-stream-rs-tokenizer
-- python311Packages.json-stream-rs-tokenizer.dist
-- python311Packages.json-stream.dist
-- python312Packages.json-stream
-- python312Packages.json-stream-rs-tokenizer
-- python312Packages.json-stream-rs-tokenizer.dist
-- python312Packages.json-stream.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 35 packages built:
-
-- cargo-shuttle
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-files
-- cosmic-greeter
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-randr
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-- hieroglyphic
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- nix-init
-- popsicle
-- python311Packages.json-stream
-- python311Packages.json-stream-rs-tokenizer
-- python311Packages.json-stream-rs-tokenizer.dist
-- python311Packages.json-stream.dist
-- python312Packages.json-stream
-- python312Packages.json-stream-rs-tokenizer
-- python312Packages.json-stream-rs-tokenizer.dist
-- python312Packages.json-stream.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 13 packages built:
-
-- cargo-shuttle
-- hieroglyphic
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- nix-init
-- python311Packages.json-stream
-- python311Packages.json-stream-rs-tokenizer
-- python311Packages.json-stream-rs-tokenizer.dist
-- python311Packages.json-stream.dist
-- python312Packages.json-stream
-- python312Packages.json-stream-rs-tokenizer
-- python312Packages.json-stream-rs-tokenizer.dist
-- python312Packages.json-stream.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 13 packages built:
-
-- cargo-shuttle
-- hieroglyphic
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- nix-init
-- python311Packages.json-stream
-- python311Packages.json-stream-rs-tokenizer
-- python311Packages.json-stream-rs-tokenizer.dist
-- python311Packages.json-stream.dist
-- python312Packages.json-stream
-- python312Packages.json-stream-rs-tokenizer
-- python312Packages.json-stream-rs-tokenizer.dist
-- python312Packages.json-stream.dist
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 032938bf58e2..a3926c7077ec 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "6.11";
++  version = "6.12";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-gyYlg6NSnwLDUBqouKx3K0y8A9yTTpi6tuSINibig6U=";
++    hash = "sha256-xH2pO+RbYFX03HQdfyDvr1DKEBYKWxAMEJspT9nAvf4=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivy: 0.57.0 -> 0.57.1
-Date: Tue, 19 Nov 2024 07:10:38 +0000
-Message-ID: <357171.patch.b2d20baecb52@nixpkgs.nixlore.dev>
-In-Reply-To: <357171@nixpkgs.nixlore.dev>
-References: <357171@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.avro (test timeout)
+Date: Tue, 19 Nov 2024 07:13:50 +0000
+Message-ID: <357172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357171/commits/b2d20baecb525a423db7ecefb287b9f515a9a68e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357172
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trivy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Labeled as "reproducible builds" because this is a timing/performance dependent bug. Builds must reproduce on CPUs of any speed.
 
-diff --git a/pkgs/by-name/tr/trivy/package.nix b/pkgs/by-name/tr/trivy/package.nix
-index ac34affce1c8..e4aa3377dcdf 100644
---- a/pkgs/by-name/tr/trivy/package.nix
-+++ b/pkgs/by-name/tr/trivy/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "trivy";
--  version = "0.57.0";
-+  version = "0.57.1";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = "trivy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-al8hxVNyDoGQaoqa0fmA7Bn7M1twwlS4I5+XZnETXyc=";
-+    hash = "sha256-ivxMH/oyLBGIDNraSAPFcD78S1AJ5O8OvLb2UYwZnAc=";
-   };
- 
-   # Hash mismatch on across Linux and Darwin
+## Steps To Reproduce
+
+1. build `python312Packages.avro`
+
+## Build log
+
+Build Log
+```
+=================================== FAILURES ===================================
+[31m[1m_________________________ TestBench.test_minimum_speed _________________________[0m
+
+self = <avro.test.test_bench.TestBench testMethod=test_minimum_speed>
+
+    def test_minimum_speed(self) -> None:
+        with tempfile.NamedTemporaryFile(suffix="avr") as temp_:
+            pass
+        temp = Path(temp_.name)
+>       self.assertLess(
+            time_writes(temp, NUMBER_OF_TESTS),
+            MAX_WRITE_SECONDS,
+            f"Took longer than {MAX_WRITE_SECONDS} second(s) to write the test file with {NUMBER_OF_TESTS} values.",
+        )
+[1m[31mE       AssertionError: 3.3789629240054637 not less than 3 : Took longer than 3 second(s) to write the test file with 10000 values.[0m
+
+[1m[31mavro/test/test_bench.py[0m:66: AssertionError
+```
+## Metadata
+
+doesn't matter
+
+## Notify maintainers
+
+@zimbatm
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357172

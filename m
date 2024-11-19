@@ -1,29 +1,17 @@
-From: "euxane" <euxane.trangirard@euxane.net>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enscript: add meta.mainProgram
-Date: Tue, 19 Nov 2024 08:16:16 +0000
-Message-ID: <357189.patch.27df1baaf14b@nixpkgs.nixlore.dev>
-In-Reply-To: <357189@nixpkgs.nixlore.dev>
-References: <357189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixStatic: mark as broken on darwin
+Date: Tue, 19 Nov 2024 08:19:07 +0000
+Message-ID: <357185.r2444683111@nixpkgs.nixlore.dev>
+In-Reply-To: <357185@nixpkgs.nixlore.dev>
+References: <357185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357189/commits/27df1baaf14b8a0240b6c3df02074115342a4d8f
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357185#pullrequestreview-2444683111
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enscript/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/en/enscript/package.nix b/pkgs/by-name/en/enscript/package.nix
-index e0bf73af04d8..5908b9fd529a 100644
---- a/pkgs/by-name/en/enscript/package.nix
-+++ b/pkgs/by-name/en/enscript/package.nix
-@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
- 
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-+    mainProgram = "enscript";
-   };
- }
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

@@ -1,51 +1,144 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/93] libretro: refactor infrastructure
-Date: Tue, 19 Nov 2024 11:22:18 +0000
-Message-ID: <357228@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/93] libretro: make it a scope
+Date: Tue, 19 Nov 2024 11:22:19 +0000
+Message-ID: <357228.patch.205b85c7dee8@nixpkgs.nixlore.dev>
+In-Reply-To: <357228@nixpkgs.nixlore.dev>
+References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/205b85c7dee809b1880cf3400ff577e55d96a8ce
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a full refactor on how we package Libretro cores inside `nixpkgs`. The idea is to remove all our custom infrastructure (e.g.: `update_cores.py`) in favor of just having each core in their own file calling the `mkLibretroCore` function. This has lots of advantages:
-- We don't need a custom update script anymore, we can simple use the existing update scripts
-- Much easier to reason about each core, instead of looking at 3 different files
-
-All cores are in their own scope (this is the reason we can't move the cores to `pkgs/by-name` though, since they have their own scope), making it much easier to override dependencies cross packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/retroarch/cores.nix | 17 +++++++----------
+ .../emulators/retroarch/mkLibretroCore.nix      |  6 +++---
+ pkgs/top-level/all-packages.nix                 |  9 +++------
+ 3 files changed, 13 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357228
-base-commit: 1f8150661e78f70bda0b51893344326fc2ca264c
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index f30d55ee4395..b113dbd9f666 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -1,4 +1,5 @@
+ { lib
++, newScope
+ , stdenv
+ , gcc12Stdenv
+ , alsa-lib
+@@ -30,7 +31,6 @@
+ , libxml2
+ , libxmp
+ , libzip
+-, makeWrapper
+ , mpg123
+ , nasm
+ , openssl
+@@ -40,7 +40,6 @@
+ , pkg-config
+ , portaudio
+ , python3
+-, retroarch
+ , sfml
+ , snappy
+ , speexdsp
+@@ -49,7 +48,6 @@
+ , xorg
+ , xxd
+ , xz
+-, zlib
+ }:
+ 
+ let
+@@ -67,7 +65,8 @@ let
+     fetcherFn src;
+ 
+   getCoreVersion = repo: (getCore repo).version;
+-
++in
++lib.makeScope newScope (self: rec {
+   mkLibretroCore =
+     # Sometimes core name != repo name, so you may need to set them differently
+     # when necessary:
+@@ -82,12 +81,10 @@ let
+     , version ? (getCoreVersion repo)
+     , ...
+     }@args:
+-    import ./mkLibretroCore.nix ({
+-      inherit lib stdenv core repo src version makeWrapper retroarch zlib;
++    self.callPackage ./mkLibretroCore.nix ({
++      inherit core repo src version;
++      retroarch = self.retroarchBare;
+     } // args);
+-in
+-{
+-  inherit mkLibretroCore;
+ 
+   atari800 = mkLibretroCore {
+     core = "atari800";
+@@ -1168,4 +1165,4 @@ in
+       license = lib.licenses.gpl2Only;
+     };
+   };
+-}
++})
+diff --git a/pkgs/applications/emulators/retroarch/mkLibretroCore.nix b/pkgs/applications/emulators/retroarch/mkLibretroCore.nix
+index bf933bf70159..1d4a6ade42d3 100644
+--- a/pkgs/applications/emulators/retroarch/mkLibretroCore.nix
++++ b/pkgs/applications/emulators/retroarch/mkLibretroCore.nix
+@@ -3,7 +3,7 @@
+ , core
+ , repo
+ , makeWrapper
+-, retroarch
++, retroarchBare
+ , zlib
+ , makefile ? "Makefile.libretro"
+ , extraBuildInputs ? [ ]
+@@ -63,7 +63,7 @@ stdenv.mkDerivation ({
+     runHook preInstall
+ 
+     install -Dt ${coreDir} ${coreFilename}
+-    makeWrapper ${retroarch}/bin/retroarch $out/bin/${mainProgram} \
++    makeWrapper ${retroarchBare}/bin/retroarch $out/bin/${mainProgram} \
+       --add-flags "-L ${coreDir}/${coreFilename}"
+ 
+     runHook postInstall
+@@ -78,7 +78,7 @@ stdenv.mkDerivation ({
+ 
+   meta = with lib; {
+     inherit mainProgram;
+-    inherit (retroarch.meta) platforms;
++    inherit (retroarchBare.meta) platforms;
+     homepage = "https://www.libretro.com/";
+     maintainers = with maintainers; teams.libretro.members ++ [ hrdinka ];
+   } // (args.meta or { });
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3aa1e178d9e..a0d1954f1a1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1480,12 +1480,7 @@ with pkgs;
+ 
+   retroarch-joypad-autoconfig = callPackage ../applications/emulators/retroarch/retroarch-joypad-autoconfig.nix { };
+ 
+-  libretranslate = with python3.pkgs; toPythonApplication libretranslate;
+-
+-  libretro = recurseIntoAttrs
+-    (callPackage ../applications/emulators/retroarch/cores.nix {
+-      retroarch = retroarchBare;
+-    });
++  libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
+ 
+   libretro-core-info = callPackage ../applications/emulators/retroarch/libretro-core-info.nix { };
+ 
+@@ -10020,6 +10015,8 @@ with pkgs;
+     python = python3;
+   };
+ 
++  libretranslate = with python3.pkgs; toPythonApplication libretranslate;
++
+   librsb = callPackage ../development/libraries/librsb {
+     # Taken from https://build.opensuse.org/package/view_file/science/librsb/librsb.spec
+     memHierarchy = "L3:16/64/8192K,L2:16/64/2048K,L1:8/64/16K";

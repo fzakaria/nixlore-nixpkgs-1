@@ -1,42 +1,32 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prismlauncher-unwrapped: adopt new darwin SDK pattern
-Date: Tue, 19 Nov 2024 16:10:45 +0000
-Message-ID: <357318.patch.0f5022706ba3@nixpkgs.nixlore.dev>
-In-Reply-To: <357318@nixpkgs.nixlore.dev>
-References: <357318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go9p: init at 0.25.0
+Date: Tue, 19 Nov 2024 16:11:00 +0000
+Message-ID: <357312.r2445948892@nixpkgs.nixlore.dev>
+In-Reply-To: <357312@nixpkgs.nixlore.dev>
+References: <357312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357318/commits/0f5022706ba3edb779030160f0170670e6c8683c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357312#pullrequestreview-2445948892
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit f407e86350d66f2e7c862bec83419658676a08ea)
----
- pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-index 19dc354aee92..dffc73ff16d6 100644
---- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   cmark,
--  darwin,
-+  apple-sdk_11,
-   extra-cmake-modules,
-   gamemode,
-   ghc_filesystem,
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
-       tomlplusplus
-       zlib
-     ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ]
-     ++ lib.optional gamemodeSupport gamemode;
- 
-   hardeningEnable = lib.optionals stdenv.hostPlatform.isLinux [ "pie" ];
+Build on aarch64-darwin
+
+```
+-bash-5.2$ nix-build -A go9p
+/nix/store/gar3x974jwsa4csbyfn0cammdyla6dnw-go9p-0.25.0
+-bash-5.2$ ./result/bin/9cert -h
+Usage of ./result/bin/9cert:
+  -authority string
+        The authority file to use. One will be generated if not present.
+  -certfile string
+        The PEM-encoded certificate and private key for a server or client
+  -user string
+        The username associated with the certificate. This will allow someone with this certificate to login as this user.
+```
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

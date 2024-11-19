@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vimPlugins.compe-latex-symbols: deprecate
-Date: Tue, 19 Nov 2024 18:07:11 +0000
-Message-ID: <357347.patch.b6b65d0cdabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vimPlugins.compe-tabnine: deprecate
+Date: Tue, 19 Nov 2024 18:07:12 +0000
+Message-ID: <357347.patch.d737d9acce6d@nixpkgs.nixlore.dev>
 In-Reply-To: <357347@nixpkgs.nixlore.dev>
 References: <357347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357347/commits/b6b65d0cdabb4067fe0f0b80fa118fd7640b5f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357347/commits/d737d9acce6d93443b733b7f044a6d84b3dc778f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,72 +16,78 @@ nvim-compe has been replaced with nvim-cmp
 ---
  .../applications/editors/vim/plugins/deprecated.json |  4 ++++
  pkgs/applications/editors/vim/plugins/generated.nix  | 12 ------------
- pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ----
+ pkgs/applications/editors/vim/plugins/overrides.nix  | 10 ----------
  .../editors/vim/plugins/vim-plugin-names             |  1 -
- 4 files changed, 4 insertions(+), 17 deletions(-)
+ 4 files changed, 4 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
-index aad41914a483..f6b9065f206b 100644
+index f6b9065f206b..0a0896c827e9 100644
 --- a/pkgs/applications/editors/vim/plugins/deprecated.json
 +++ b/pkgs/applications/editors/vim/plugins/deprecated.json
-@@ -11,6 +11,10 @@
+@@ -15,6 +15,10 @@
          "date": "2024-11-19",
-         "new": "cmp-conjure"
+         "new": "cmp-latex-symbols"
      },
-+    "compe-latex-symbols": {
++    "compe-tabnine": {
 +        "date": "2024-11-19",
-+        "new": "cmp-latex-symbols"
++        "new": "cmp-tabnine"
 +    },
      "fern-vim": {
          "date": "2024-05-12",
          "new": "vim-fern"
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 2e00feeef5f2..3529d211858f 100644
+index 3529d211858f..cbe1bb4559c7 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
 @@ -2561,18 +2561,6 @@ final: prev:
      meta.homepage = "https://github.com/rhysd/committia.vim/";
    };
  
--  compe-latex-symbols = buildVimPlugin {
--    pname = "compe-latex-symbols";
--    version = "2021-05-14";
+-  compe-tabnine = buildVimPlugin {
+-    pname = "compe-tabnine";
+-    version = "2021-09-14";
 -    src = fetchFromGitHub {
--      owner = "GoldsteinE";
--      repo = "compe-latex-symbols";
--      rev = "70f58e53e142e3c59fe0f673dd54ce690ae57367";
--      sha256 = "0p4xss3zyp6002hsa6dx989zhp672mc30b57w5cjhcgbknw0iy1l";
+-      owner = "tzachar";
+-      repo = "compe-tabnine";
+-      rev = "33e4af509c27da9ef2c9c3002c01e3ec031797d4";
+-      sha256 = "1lzyia2s66kcxpr6d3db4rcgxlcddfg6gpz8rbg333hdasly383w";
 -    };
--    meta.homepage = "https://github.com/GoldsteinE/compe-latex-symbols/";
+-    meta.homepage = "https://github.com/tzachar/compe-tabnine/";
 -  };
 -
-   compe-tabnine = buildVimPlugin {
-     pname = "compe-tabnine";
-     version = "2021-09-14";
+   compe-zsh = buildVimPlugin {
+     pname = "compe-zsh";
+     version = "2021-04-03";
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index b58fd4d30e15..2425f257b3a7 100644
+index 2425f257b3a7..94bef748faa8 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -752,10 +752,6 @@ in
+@@ -752,16 +752,6 @@ in
      nvimRequireCheck = "competitest";
    };
  
--  compe-latex-symbols = super.compe-latex-symbols.overrideAttrs {
+-  compe-tabnine = super.compe-tabnine.overrideAttrs {
 -    dependencies = [ self.nvim-compe ];
+-    buildInputs = [ tabnine ];
+-
+-    postFixup = ''
+-      mkdir -p $target/binaries/${tabnine.version}
+-      ln -s ${tabnine}/bin/ $target/binaries/${tabnine.version}/${tabnine.passthru.platform}
+-    '';
 -  };
 -
-   compe-tabnine = super.compe-tabnine.overrideAttrs {
-     dependencies = [ self.nvim-compe ];
-     buildInputs = [ tabnine ];
+   compe-zsh = super.compe-zsh.overrideAttrs {
+     dependencies = with self; [
+       nvim-compe
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 1ccdcd466a70..d0df8e7db2eb 100644
+index d0df8e7db2eb..ea2c538b7b3e 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
 @@ -212,7 +212,6 @@ https://github.com/wincent/command-t/,,
  https://github.com/LudoPinelli/comment-box.nvim/,HEAD,
  https://github.com/numtostr/comment.nvim/,,
  https://github.com/rhysd/committia.vim/,,
--https://github.com/GoldsteinE/compe-latex-symbols/,,
- https://github.com/tzachar/compe-tabnine/,,
+-https://github.com/tzachar/compe-tabnine/,,
  https://github.com/tamago324/compe-zsh/,,
  https://github.com/xeluxee/competitest.nvim/,HEAD,
+ https://github.com/krady21/compiler-explorer.nvim/,HEAD,

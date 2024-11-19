@@ -1,151 +1,49 @@
-From: "FlyingWombat" <25214020+FlyingWombat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cantata: use nullobsi fork, update v2.5.0 -> 3.3.0
-Date: Tue, 19 Nov 2024 17:42:24 +0000
-Message-ID: <357341.patch.a769bee3539e@nixpkgs.nixlore.dev>
-In-Reply-To: <357341@nixpkgs.nixlore.dev>
-References: <357341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] re2c: 3.1 -> 4.0.1
+Date: Tue, 19 Nov 2024 17:43:05 +0000
+Message-ID: <357342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357341/commits/a769bee3539e4dc46c3a72ff01ca2dd2321fe258
-X-GitHub-Login: FlyingWombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357342
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cantata now based on Qt6.
-Requires taglib 2.x
+Changes:
+- https://re2c.org/releases/release_notes.html#release-4-0
+- https://re2c.org/releases/release_notes.html#release-4-0-1
 
-Based on PR #317834
-closes #315695
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../cantata/dont-check-for-perl-in-PATH.diff  | 21 ++++++++---------
- pkgs/by-name/ca/cantata/package.nix           | 23 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  4 ----
- 3 files changed, 22 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff b/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff
-index effb0f3b502c..3e1f1b83d0c8 100644
---- a/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff
-+++ b/pkgs/by-name/ca/cantata/dont-check-for-perl-in-PATH.diff
-@@ -1,17 +1,16 @@
- diff --git a/playlists/dynamicplaylists.cpp b/playlists/dynamicplaylists.cpp
--index 07b6dce3..6a3f97c9 100644
-+index b85e93b5..3c29f775 100644
- --- a/playlists/dynamicplaylists.cpp
- +++ b/playlists/dynamicplaylists.cpp
--@@ -211,11 +211,6 @@ void DynamicPlaylists::start(const QString &name)
--         return;
--     }
-+@@ -205,11 +205,6 @@ void DynamicPlaylists::start(const QString& name)
-+ 		return;
-+ 	}
-  
---    if (Utils::findExe("perl").isEmpty()) {
---        emit error(tr("You need to install \"perl\" on your system in order for Cantata's dynamic mode to function."));
---        return;
---    }
-+-	if (Utils::findExe("perl").isEmpty()) {
-+-		emit error(tr("You need to install \"perl\" on your system in order for Cantata's dynamic mode to function."));
-+-		return;
-+-	}
- -
--     QString fName(Utils::dataDir(rulesDir, false)+name+constExtension);
-+ 	QString fName(Utils::dataDir(rulesDir, false) + name + constExtension);
-  
--     if (!QFile::exists(fName)) {
--
-+ 	if (!QFile::exists(fName)) {
-diff --git a/pkgs/by-name/ca/cantata/package.nix b/pkgs/by-name/ca/cantata/package.nix
-index 7bb809dae7ee..c071f3059b61 100644
---- a/pkgs/by-name/ca/cantata/package.nix
-+++ b/pkgs/by-name/ca/cantata/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   pkg-config,
--  qt5,
-+  qt6,
-   perl,
- 
-   # Cantata doesn't build with cdparanoia enabled so we disable that
-@@ -19,7 +19,7 @@
-   libmusicbrainz5,
- 
-   withTaglib ? true,
--  taglib,
-+  taglib2,
-   taglib_extras,
-   withHttpStream ? true,
-   withReplaygain ? true,
-@@ -100,7 +100,7 @@ let
-     {
-       names = [ "HTTP_STREAM_PLAYBACK" ];
-       enable = withHttpStream;
--      pkgs = [ qt5.qtmultimedia ];
-+      pkgs = [ qt6.qtmultimedia ];
-     }
-     {
-       names = [ "LAME" ];
-@@ -139,7 +139,7 @@ let
-       ];
-       enable = withTaglib;
-       pkgs = [
--        taglib
-+        taglib2
-         taglib_extras
-       ];
-     }
-@@ -153,13 +153,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cantata";
--  version = "2.5.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
--    owner = "CDrummond";
-+    owner = "nullobsi";
-     repo = "cantata";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UaZEKZvCA50WsdQSSJQQ11KTK6rM4ouCHDX7pn3NlQw=";
-+    hash = "sha256-dx0XkMUrxg3+c3fxhXjYK36x5M8xbX+IyVAalvib2iY=";
-   };
- 
-   patches = [
-@@ -174,16 +174,17 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   buildInputs = [
--    qt5.qtbase
--    qt5.qtsvg
-+    qt6.qtbase
-+    qt6.qtsvg
-+    qt6.qtwayland
-     (perl.withPackages (ppkgs: with ppkgs; [ URI ]))
-   ] ++ lib.flatten (builtins.catAttrs "pkgs" (builtins.filter (e: e.enable) options));
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
--    qt5.qttools
--    qt5.wrapQtAppsHook
-+    qt6.qttools
-+    qt6.wrapQtAppsHook
-   ];
- 
-   cmakeFlags = lib.flatten (map (e: map (f: fstat e.enable f) e.names) options);
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index face5174a59b..835be746d51c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19217,10 +19217,6 @@ with pkgs;
-     fltk = fltk13;
-   };
- 
--  cantata = callPackage ../by-name/ca/cantata/package.nix {
--    ffmpeg = ffmpeg_6;
--  };
--
-   tree-from-tags = callPackage ../by-name/tr/tree-from-tags/package.nix {
-     ruby = ruby_3_1;
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357342
+base-commit: bf1a2b2ba67d59d4a155e52002258fbb02577baf

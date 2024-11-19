@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "znd4" <znd4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feat: add completions to spacectl
-Date: Tue, 19 Nov 2024 17:11:41 +0000
-Message-ID: <357298.rc1848748096@nixpkgs.nixlore.dev>
-In-Reply-To: <357298.patch.7a1656b23006@nixpkgs.nixlore.dev>
-References: <357298@nixpkgs.nixlore.dev> <357298.patch.7a1656b23006@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 17:24:26 +0000
+Message-ID: <357298.rc1848770161@nixpkgs.nixlore.dev>
+In-Reply-To: <357298.rc1848748096@nixpkgs.nixlore.dev>
+References: <357298@nixpkgs.nixlore.dev> <357298.rc1848748096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357298#discussion_r1848748096
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357298#discussion_r1848770161
+X-GitHub-Login: znd4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --zsh <($out/bin/spacectl completion zsh) \
 > +  '';
 
-More cross-compilation friendly:
-```suggestion
-  postInstall = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
-    installShellCompletion --cmd spacectl \
-      --bash <(${emulator} $out/bin/spacectl completion bash) \
-      --fish <(${emulator} $out/bin/spacectl completion fish) \
-      --zsh <(${emulator} $out/bin/spacectl completion zsh) \
-  '';
-```
+🤔 I don't understand this, but I see that it's used in a lot of other places, so I'll just go along with it

@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.avro (test timeout)
-Date: Tue, 19 Nov 2024 21:44:32 +0000
-Message-ID: <357172.c2486814646@nixpkgs.nixlore.dev>
-In-Reply-To: <357172@nixpkgs.nixlore.dev>
-References: <357172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
+Date: Tue, 19 Nov 2024 21:53:42 +0000
+Message-ID: <357261.r2446730707@nixpkgs.nixlore.dev>
+In-Reply-To: <357261@nixpkgs.nixlore.dev>
+References: <357261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357172#issuecomment-2486814646
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#pullrequestreview-2446730707
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose it depends on the load of the builder.
+Approved.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>

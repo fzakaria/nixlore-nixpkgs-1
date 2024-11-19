@@ -1,17 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unifi-controller: use hash and remove blank knownVulnerabilities
-Date: Tue, 19 Nov 2024 07:51:24 +0000
-Message-ID: <356993.r2444583029@nixpkgs.nixlore.dev>
-In-Reply-To: <356993@nixpkgs.nixlore.dev>
-References: <356993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.7.6 -> 1.7.7
+Date: Tue, 19 Nov 2024 08:00:21 +0000
+Message-ID: <357028.r2444629077@nixpkgs.nixlore.dev>
+In-Reply-To: <357028@nixpkgs.nixlore.dev>
+References: <357028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356993#pullrequestreview-2444583029
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357028#pullrequestreview-2444629077
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

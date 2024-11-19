@@ -1,8 +1,8 @@
 From: "deng232" <deng232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: python312Packages.vllm
-Date: Tue, 19 Nov 2024 23:02:50 +0000
-Message-ID: <341748.closed.1732057370@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 23:04:34 +0000
+Message-ID: <341748.closed.1732057474@nixpkgs.nixlore.dev>
 In-Reply-To: <341748@nixpkgs.nixlore.dev>
 References: <341748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

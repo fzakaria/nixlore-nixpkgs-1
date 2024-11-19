@@ -1,15 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmpwn: init at 0.97b
-Date: Mon, 18 Nov 2024 13:57:49 +0000
-Message-ID: <265630.r2442702630@nixpkgs.nixlore.dev>
-In-Reply-To: <265630@nixpkgs.nixlore.dev>
-References: <265630@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Tue, 19 Nov 2024 06:20:23 +0000
+Message-ID: <265771.rc1847704846@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.patch.2f51cb1f8f65@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.patch.2f51cb1f8f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265630#pullrequestreview-2442702630
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1847704846
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,168 @@
+> [...]
+> +    libayatana-appindicator
+>    ];
+>  
+> -  installPhase = ''
+> -    runHook preInstall
+> +  runtimeDependencies = [
+> +    libayatana-appindicator
+> +  ];
+
+```suggestion
+```

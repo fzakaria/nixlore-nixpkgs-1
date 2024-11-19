@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: move the vim plugin to another output
-Date: Tue, 19 Nov 2024 21:07:48 +0000
-Message-ID: <353500.r2446656935@nixpkgs.nixlore.dev>
-In-Reply-To: <353500@nixpkgs.nixlore.dev>
-References: <353500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-render-docs: init redirects system
+Date: Tue, 19 Nov 2024 21:14:02 +0000
+Message-ID: <353513.c2486765750@nixpkgs.nixlore.dev>
+In-Reply-To: <353513@nixpkgs.nixlore.dev>
+References: <353513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353500#pullrequestreview-2446656935
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353513#issuecomment-2486765750
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/69

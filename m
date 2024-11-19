@@ -1,27 +1,21 @@
-From: "summersamara" <summersamara@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] visual-hexdiff: init at 0.0.53
-Date: Tue, 19 Nov 2024 00:40:53 +0000
-Message-ID: <327172.rc1847483095@nixpkgs.nixlore.dev>
-In-Reply-To: <327172.rc1840529354@nixpkgs.nixlore.dev>
-References: <327172@nixpkgs.nixlore.dev> <327172.rc1840529354@nixpkgs.nixlore.dev>
+Subject: Re: `Cargo.lock` considered harmful
+Date: Tue, 19 Nov 2024 08:39:02 +0000
+Message-ID: <327063.c2485041390@nixpkgs.nixlore.dev>
+In-Reply-To: <327063@nixpkgs.nixlore.dev>
+References: <327063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327172#discussion_r1847483095
-X-GitHub-Login: summersamara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2485041390
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/visual-hexdiff/package.nix b/pkgs/by-name/vi/visual-hexdiff/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +# Fix compiler error that wants a string literal as format string for `wprintw`
-> +  prePatch = ''
-> +    substituteInPlace sel_file.c \
-> +      --replace 'wprintw(win, txt_aide_fs[foo]);' 'wprintw(win, "%s", txt_aide_fs[foo]);'
-> +  '';
-> +
-> +  patches = [
-> +    # Some changes the debian/ubuntu developers made over the original source code
+With https://github.com/NixOS/nixpkgs/pull/349360 merged, we should now have a sustainable solution which covers all uses-cases that previously needed to resort to `importCargoLock`.
 
-added a link to the associated changelog
+While it'd be great to see, we don't necessarily need mass-migration of packages to this pattern to solve the core of this issue. If even just the newly added packages were to use `fetchCargoVendor` instead of `importCargoLock`, the unsustainable growth we've seen until now would stop and that's what this issue concerns itself with.
+
+Thank you to @TomaSajt and everyone else involved in making this happen.
+
+If you're interested in this topic, I'd also like to direct your attention at https://github.com/NixOS/nixpkgs/issues/327064 which concerns itself with the 1/3 of lockfile bloat that is not caused by `Cargo.lock` aswell as a few other sources of tarball size that could be avoided.

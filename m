@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/93] libretro.beetle-supafaust: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:29 +0000
-Message-ID: <357228.patch.ba415c8b021f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/93] libretro.beetle-supergrafx: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:30 +0000
+Message-ID: <357228.patch.72140b806d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/ba415c8b021fb97c93a6ba74de6ac6d05b49929c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/72140b806d9d211572679fc1a1707ed17fdff437
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../emulators/retroarch/cores.nix             | 10 +-------
- .../retroarch/cores/beetle-supafaust.nix      | 24 +++++++++++++++++++
+ .../retroarch/cores/beetle-supergrafx.nix     | 24 +++++++++++++++++++
  2 files changed, 25 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/beetle-supafaust.nix
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index cd49e0d1a88c..d4c83678d224 100644
+index d4c83678d224..df4098717e9f 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -105,15 +105,7 @@ lib.makeScope newScope (self: rec {
+@@ -107,15 +107,7 @@ lib.makeScope newScope (self: rec {
  
-   beetle-saturn = self.callPackage ./cores/beetle-saturn.nix { };
+   beetle-supafaust = self.callPackage ./cores/beetle-supafaust.nix { };
  
--  beetle-supafaust = mkLibretroCore {
--    core = "mednafen-supafaust";
--    repo = "beetle-supafaust";
+-  beetle-supergrafx = mkLibretroCore {
+-    core = "mednafen-supergrafx";
+-    repo = "beetle-supergrafx";
 -    makefile = "Makefile";
 -    meta = {
--      description = "Port of Mednafen's experimental snes_faust core to libretro";
--      license = lib.licenses.gpl2Plus;
+-      description = "Port of Mednafen's SuperGrafx core to libretro";
+-      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  beetle-supafaust = self.callPackage ./cores/beetle-supafaust.nix { };
++  beetle-supergrafx = self.callPackage ./cores/beetle-supergrafx.nix { };
  
-   beetle-supergrafx = mkLibretroCore {
-     core = "mednafen-supergrafx";
-diff --git a/pkgs/applications/emulators/retroarch/cores/beetle-supafaust.nix b/pkgs/applications/emulators/retroarch/cores/beetle-supafaust.nix
+   beetle-vb = mkLibretroCore {
+     core = "mednafen-vb";
+diff --git a/pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix b/pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix
 new file mode 100644
-index 000000000000..6f3f9537a00f
+index 000000000000..8737d5a824b2
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/beetle-supafaust.nix
++++ b/pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -51,21 +51,21 @@ index 000000000000..6f3f9537a00f
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "mednafen-supafaust";
-+  version = "unstable-2024-10-01";
++  core = "mednafen-supergrafx";
++  version = "unstable-2024-11-15";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "supafaust";
-+    rev = "e25f66765938d33f9ad5850e8d6cd597e55b7299";
-+    hash = "sha256-ZgOXHhEHt54J2B1q6uA8v6uOK53g7idJlgoC4guTGow=";
++    repo = "beetle-supergrafx-libretro";
++    rev = "a776133c34ae8da5daf7d9ccb43e3e292e2b07b0";
++    hash = "sha256-FemWW4EPQCwhrS7YEytf6fEeimdTTfzaDdyRNDIBQyk=";
 +  };
 +
 +  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Port of Mednafen's experimental snes_faust core to libretro";
-+    homepage = "https://github.com/libretro/supafaust";
++    description = "Port of Mednafen's SuperGrafx core to libretro";
++    homepage = "https://github.com/libretro/beetle-supergrafx-libretro";
 +    license = lib.licenses.gpl2Only;
 +  };
 +}

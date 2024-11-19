@@ -1,29 +1,19 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] task-keeper: init at 0.27.0
-Date: Mon, 18 Nov 2024 22:49:25 +0000
-Message-ID: <352935.rc1847381149@nixpkgs.nixlore.dev>
-In-Reply-To: <352935.rc1847022092@nixpkgs.nixlore.dev>
-References: <352935@nixpkgs.nixlore.dev> <352935.rc1847022092@nixpkgs.nixlore.dev>
+Subject: Re: `fpc` in a derivation bypasses the linker wrapper on macOS when `sandbox = false`, resulting in link errors
+Date: Tue, 19 Nov 2024 01:38:47 +0000
+Message-ID: <352655.c2484526915@nixpkgs.nixlore.dev>
+In-Reply-To: <352655@nixpkgs.nixlore.dev>
+References: <352655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352935#discussion_r1847381149
-X-GitHub-Login: tennox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352655#issuecomment-2484526915
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/task-keeper/package.nix b/pkgs/by-name/ta/task-keeper/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +rustPlatform.buildRustPackage {
-> +  pname = "task-keeper";
-> +  version = "0.25.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "linux-china";
-> +    repo = "task-keeper";
-> +    rev = "8b6d5432289dcb90f21b5d2a5d0a0338aa4c95b1";
+This also seems to affect the binary version of `fpc` when building the main one from source. (`fpc` doesn't seem to be in the official `cache.nixos.org` for Darwin after some recent change, so my workflow ends up trying to build it too, and getting those same link errors.)
 
-Great idea!
+**Edit**: Or maybe not - it seems to have gotten the same link errors with `sandbox = true` somehow. I'll have to investigate.
 
-[Applied & updated to 0.27.0](https://github.com/NixOS/nixpkgs/pull/352935/commits/75f426b89d340913bb09ce7a2999149b701c9c67) (also had to figure out how to add openssl crate :roll_eyes:)
+**Edit 2**: Yeah, the `fpc` derivation seems to be [getting the exact same link error](https://hydra.nixos.org/build/278531725) on hydra.nixos.org now. Which would explain why it wasn't cached, but on the other hand, it seems like it's getting that error for a different reason, since `sandbox = true` doesn't fix it here.

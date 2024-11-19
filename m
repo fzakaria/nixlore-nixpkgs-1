@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/93] libretro.beetle-supergrafx: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:30 +0000
-Message-ID: <357228.patch.72140b806d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/93] libretro.beetle-vb: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:31 +0000
+Message-ID: <357228.patch.8a29897d5f88@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/72140b806d9d211572679fc1a1707ed17fdff437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/8a29897d5f88279461eaf45f9ae38451c9a6d3c1
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../emulators/retroarch/cores.nix             | 10 +-------
- .../retroarch/cores/beetle-supergrafx.nix     | 24 +++++++++++++++++++
+ .../emulators/retroarch/cores/beetle-vb.nix   | 24 +++++++++++++++++++
  2 files changed, 25 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/beetle-vb.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index d4c83678d224..df4098717e9f 100644
+index df4098717e9f..a6e4edd22ddd 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -107,15 +107,7 @@ lib.makeScope newScope (self: rec {
+@@ -109,15 +109,7 @@ lib.makeScope newScope (self: rec {
  
-   beetle-supafaust = self.callPackage ./cores/beetle-supafaust.nix { };
+   beetle-supergrafx = self.callPackage ./cores/beetle-supergrafx.nix { };
  
--  beetle-supergrafx = mkLibretroCore {
--    core = "mednafen-supergrafx";
--    repo = "beetle-supergrafx";
+-  beetle-vb = mkLibretroCore {
+-    core = "mednafen-vb";
+-    repo = "beetle-vb";
 -    makefile = "Makefile";
 -    meta = {
--      description = "Port of Mednafen's SuperGrafx core to libretro";
+-      description = "Port of Mednafen's VirtualBoy core to libretro";
 -      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  beetle-supergrafx = self.callPackage ./cores/beetle-supergrafx.nix { };
++  beetle-vb = self.callPackage ./cores/beetle-vb.nix { };
  
-   beetle-vb = mkLibretroCore {
-     core = "mednafen-vb";
-diff --git a/pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix b/pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix
+   beetle-wswan = mkLibretroCore {
+     core = "mednafen-wswan";
+diff --git a/pkgs/applications/emulators/retroarch/cores/beetle-vb.nix b/pkgs/applications/emulators/retroarch/cores/beetle-vb.nix
 new file mode 100644
-index 000000000000..8737d5a824b2
+index 000000000000..1262b40854c7
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/beetle-supergrafx.nix
++++ b/pkgs/applications/emulators/retroarch/cores/beetle-vb.nix
 @@ -0,0 +1,24 @@
 +{
 +  lib,
@@ -51,21 +51,21 @@ index 000000000000..8737d5a824b2
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "mednafen-supergrafx";
-+  version = "unstable-2024-11-15";
++  core = "mednafen-vb";
++  version = "unstable-2024-10-21";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "beetle-supergrafx-libretro";
-+    rev = "a776133c34ae8da5daf7d9ccb43e3e292e2b07b0";
-+    hash = "sha256-FemWW4EPQCwhrS7YEytf6fEeimdTTfzaDdyRNDIBQyk=";
++    repo = "beetle-vb-libretro";
++    rev = "8f837ebc077afdd6652efb2827fd8308a07113ca";
++    hash = "sha256-eAnBubNhj78G4r8OHVqwFXGOSA9wEYI6ZwNyiwDW8W8=";
 +  };
 +
 +  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Port of Mednafen's SuperGrafx core to libretro";
-+    homepage = "https://github.com/libretro/beetle-supergrafx-libretro";
++    description = "Port of Mednafen's VirtualBoy core to libretro";
++    homepage = "https://github.com/libretro/beetle-vb-libretro";
 +    license = lib.licenses.gpl2Only;
 +  };
 +}

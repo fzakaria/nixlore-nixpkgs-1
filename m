@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libarchive: add patch to fix .pc file
-Date: Tue, 19 Nov 2024 16:03:36 +0000
-Message-ID: <357284.c2486124662@nixpkgs.nixlore.dev>
-In-Reply-To: <357284@nixpkgs.nixlore.dev>
-References: <357284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add vimPlugins.{nvzone-menu,nvzone-minty,nvzone-volt}
+Date: Tue, 19 Nov 2024 16:06:23 +0000
+Message-ID: <357120.r2445936720@nixpkgs.nixlore.dev>
+In-Reply-To: <357120@nixpkgs.nixlore.dev>
+References: <357120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357284#issuecomment-2486124662
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357120#pullrequestreview-2445936720
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #357317
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

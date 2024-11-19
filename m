@@ -1,51 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ollama does not use gpu acceleration on 7900xtx
-Date: Tue, 19 Nov 2024 18:00:48 +0000
-Message-ID: <357345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/systems: use a shell script for native `emulator`
+Date: Tue, 19 Nov 2024 18:02:43 +0000
+Message-ID: <357309.c2486400261@nixpkgs.nixlore.dev>
+In-Reply-To: <357309@nixpkgs.nixlore.dev>
+References: <357309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357345
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357309#issuecomment-2486400261
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. I removed all overrides from my 5700xt
-2. rebuilt still with `config.rocmSupport = true;`
-3. see in btop that my cpu is being pegged
-
-## Expected behavior
-
-For acceleration to just work because this is an officially supported card by amd.
-
-## Screenshots
-
-## Additional context
-`ollama version is 0.1.38`
-Using nixos 24.11 to my knowledge.
-
-## Metadata
-
-## Notify maintainers
-
-@abysssol @dit7ya  @elohmeier
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357345
+Yeah, discussion on previous PRs imply to me that moving the emulator stuff out of `lib` is meant to happen and it seems like a good idea to me, but not a job I feel like taking on right now. Really the systems stuff as a whole should not be in there. Agreed that the `__bootPackages` stuff is unpleasant.

@@ -1,18 +1,15 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird: fix port conflict on metrics endpoint
-Date: Tue, 19 Nov 2024 18:14:39 +0000
-Message-ID: <357105.c2486423652@nixpkgs.nixlore.dev>
-In-Reply-To: <357105@nixpkgs.nixlore.dev>
-References: <357105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Tue, 19 Nov 2024 18:16:27 +0000
+Message-ID: <357162.c2486427389@nixpkgs.nixlore.dev>
+In-Reply-To: <357162@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357105#issuecomment-2486423652
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-2486427389
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you mean? Assuming you mean the issue is not present in 0.31.1 then I guess we won't have to backport at all
-
-Both 0.31.1 and 0.32.0 are affected by the port clash. I realized after I created the PR that the 0.32.0 update PR didn't make it into the branch off.
-This only really matters because of the release notes, since theres a link in there pointing to the 0.32.0 release notes. My question was whether or not I should change the link to point at 0.31.1, or if we should backport the 0.32.0 PR as well.
+I removed the inline documentation to avoid duplicating content. A comment at the top of the hook now directs the user to the manual.

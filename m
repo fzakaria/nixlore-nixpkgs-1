@@ -1,95 +1,54 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gurobi: 11.0.3 -> 12.0.0
-Date: Tue, 19 Nov 2024 23:16:31 +0000
-Message-ID: <357427.patch.41cbe1fe2724@nixpkgs.nixlore.dev>
-In-Reply-To: <357427@nixpkgs.nixlore.dev>
-References: <357427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qdigidoc: fix TSL loading
+Date: Tue, 19 Nov 2024 23:38:44 +0000
+Message-ID: <357428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357427/commits/41cbe1fe27244a26567012f9aa367ff8c16f113e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357428
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gurobi/package.nix | 38 +++++++++++++++++++++++-------
- 1 file changed, 29 insertions(+), 9 deletions(-)
+These are what's used to regularly push new certificate fingerprints to clients, so we need to keep the original URL configured.
 
-diff --git a/pkgs/by-name/gu/gurobi/package.nix b/pkgs/by-name/gu/gurobi/package.nix
-index 0a6374907e57..4d7afdb86083 100644
---- a/pkgs/by-name/gu/gurobi/package.nix
-+++ b/pkgs/by-name/gu/gurobi/package.nix
-@@ -6,16 +6,29 @@
-   python3,
- }:
- 
-+let
-+  platform =
-+    {
-+      aarch64-linux = "armlinux64";
-+      x86_64-linux = "linux64";
-+    }
-+    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
- stdenv.mkDerivation rec {
-   pname = "gurobi";
--  version = "11.0.3";
-+  version = "12.0.0";
- 
-   src = fetchurl {
--    url = "https://packages.gurobi.com/${lib.versions.majorMinor version}/gurobi${version}_linux64.tar.gz";
--    hash = "sha256-gqLIZxwjS7qp3GTaIrGVGr9BxiBH/fdwBOZfJKkd/RM=";
-+    url = "https://packages.gurobi.com/${lib.versions.majorMinor version}/gurobi${version}_${platform}.tar.gz";
-+    hash =
-+      {
-+        aarch64-linux = "sha256-jhICy/CGahb6eMPkvg+jKIjskS+N3zM8KVYdBXlk74Y=";
-+        x86_64-linux = "sha256-or3Jwda/jrTlUaGErxzo17BDXqjn0ZoBfMfVP9Xv2hI=";
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
--  sourceRoot = "gurobi${builtins.replaceStrings [ "." ] [ "" ] version}/linux64";
-+  sourceRoot = "gurobi${builtins.replaceStrings [ "." ] [ "" ] version}/${platform}";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
-@@ -32,6 +45,8 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "--directory=src/build" ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir -p $out/bin
-     cp bin/* $out/bin/
-     rm $out/bin/gurobi.sh
-@@ -52,19 +67,24 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/share/java
-     ln -s $out/lib/gurobi.jar $out/share/java/
-     ln -s $out/lib/gurobi-javadoc.jar $out/share/java/
-+
-+    runHook postInstall
-   '';
- 
-   passthru.libSuffix = lib.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor version);
- 
--  meta = with lib; {
-+  meta = {
-     description = "Optimization solver for mathematical programming";
-     homepage = "https://www.gurobi.com";
--    sourceProvenance = with sourceTypes; [
-+    sourceProvenance = with lib.sourceTypes; [
-       binaryBytecode
-       binaryNativeCode
-     ];
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ wegank ];
-+    license = lib.licenses.unfree;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-+    maintainers = with lib.maintainers; [ wegank ];
-   };
- }
+Use the same approach as fedora, ship an "initial" TSL as a patch, and also patch out the downloading part during the build phase.
+
+This seems to reliably get ID Card and SmartID signing to work again.
+
+Fixes #334397.
+Fixes #307927.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357428
+base-commit: e973c8a041befe448467e95119603362d4dea35b

@@ -1,39 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] mvfst: remove `with lib;`
-Date: Tue, 19 Nov 2024 15:14:00 +0000
-Message-ID: <357299.patch.b439b1b7f3cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] mvfst: use `refs/tags/`
+Date: Tue, 19 Nov 2024 15:14:01 +0000
+Message-ID: <357299.patch.c2912d100b17@nixpkgs.nixlore.dev>
 In-Reply-To: <357299@nixpkgs.nixlore.dev>
 References: <357299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/b439b1b7f3cfb1295076b9a01976f6f2fe0bb5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/c2912d100b1762d0b7fb8a84620519cfbca97bbc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5848ed9bfbec76ed225ffb9519584c0d945851e2)
+(cherry picked from commit 40d409e3dbd6da712dafe2ecf8c1f9d1ecbf138f)
 ---
- pkgs/by-name/mv/mvfst/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/mv/mvfst/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
-index 66df107ba399..d50fcb14efc8 100644
+index d50fcb14efc8..c1eb7036f5fd 100644
 --- a/pkgs/by-name/mv/mvfst/package.nix
 +++ b/pkgs/by-name/mv/mvfst/package.nix
-@@ -36,11 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
-       (darwinMinVersionHook "11.0")
-     ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Implementation of the QUIC transport protocol";
-     homepage = "https://github.com/facebook/mvfst";
--    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ ris ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ ris ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "mvfst";
+-    rev = "v${finalAttrs.version}";
++    rev = "refs/tags/v${finalAttrs.version}";
+     sha256 = "sha256-KjNTDgpiR9EG42Agl2JFJoPo5+8GlS27oPMWpdLq2v8=";
    };
- })
+ 

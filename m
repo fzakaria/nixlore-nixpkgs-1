@@ -1,21 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: drop unused args, refactor darwin sdks
-Date: Tue, 19 Nov 2024 17:12:49 +0000
-Message-ID: <349052.c2486292085@nixpkgs.nixlore.dev>
-In-Reply-To: <349052@nixpkgs.nixlore.dev>
-References: <349052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monado: add forceDefaultRuntime option
+Date: Tue, 19 Nov 2024 17:37:33 +0000
+Message-ID: <348815.rc1848789464@nixpkgs.nixlore.dev>
+In-Reply-To: <348815.patch.91fee431005a@nixpkgs.nixlore.dev>
+References: <348815@nixpkgs.nixlore.dev> <348815.patch.91fee431005a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349052#issuecomment-2486292085
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348815#discussion_r1848789464
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested again with `Phi-3.5-mini-instruct-Q4_0.gguf`, everything works as expected
+> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+> @@ -68,6 +82,16 @@ in
+> [...]
+> +        preStart = mkIf cfg.forceDefaultRuntime ''
+> +          XDG_CONFIG_HOME="''${XDG_CONFIG_HOME:-$HOME/.config}"
+> +          targetDir="$XDG_CONFIG_HOME/openxr/1"
+> +          activeRuntimePath="$targetDir/active_runtime.json"
+> +
+> +          echo "Note: Replacing active runtime at '$activeRuntimePath'"
+> +          mkdir -p "$targetDir"
+> +          cp -f ${runtimeManifest} "$activeRuntimePath"
 
-Video:
-
-https://github.com/user-attachments/assets/6cb3c0cb-e54d-4235-8db5-a6f229dcb27e
-
-As seen in the video, the GPU gets utilized when generating text
+Would a symlink make more sense?

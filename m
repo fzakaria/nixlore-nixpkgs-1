@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.11.0 -> 0.11.1
-Date: Tue, 19 Nov 2024 09:53:23 +0000
-Message-ID: <357087.merged.1732010003@nixpkgs.nixlore.dev>
-In-Reply-To: <357087@nixpkgs.nixlore.dev>
-References: <357087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] mautrix-whatsapp: 0.11.0 -> 0.11.1
+Date: Tue, 19 Nov 2024 09:53:49 +0000
+Message-ID: <357211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357087
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357211
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb20bcb4a55eb98106b6681cb51e66d1e6f5fd9.
+Bot-based backport to `release-24.11`, triggered by a label in #357087.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357211
+base-commit: bdb84ef77dc83966becca7497b30275e08bce266

@@ -1,27 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
-Date: Mon, 18 Nov 2024 12:45:19 +0000
-Message-ID: <349714.rc1846523466@nixpkgs.nixlore.dev>
-In-Reply-To: <349714.patch.250ac961c138@nixpkgs.nixlore.dev>
-References: <349714@nixpkgs.nixlore.dev> <349714.patch.250ac961c138@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 08:27:18 +0000
+Message-ID: <349714.c2485017340@nixpkgs.nixlore.dev>
+In-Reply-To: <349714@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1846523466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#issuecomment-2485017340
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
-> @@ -1,25 +1,55 @@
-> [...]
-> -  version = "3.14.0";
-> +  version = "3.16.2";
->  
->    src = fetchurl {
->      url = "https://github.com/HenriWahl/Nagstamon/archive/refs/tags/v${version}.tar.gz";
-> -    sha256 = "sha256-9RxQ/rfvoyjSUsY4tmAkBdVQqZYi3X6PBzQYFIeenzA=";
-> +    sha256 = "sha256-QuXs0muY0CvEJFB7ehMhvcQG4MByp3ySEmr7qB1enEk=";
->    };
-
-Why not using `fetchFromGitHub` ?
+Ideally, the formatting changes should be isolated in a separate commit.

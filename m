@@ -1,45 +1,68 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libdeltachat: use fetchCargoVendor
-Date: Tue, 19 Nov 2024 18:48:33 +0000
-Message-ID: <357358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rustPlatform.buildRustPackage: allow specifying cargoDeps
+Date: Tue, 19 Nov 2024 18:48:34 +0000
+Message-ID: <357358.patch.6c4d710b9452@nixpkgs.nixlore.dev>
+In-Reply-To: <357358@nixpkgs.nixlore.dev>
+References: <357358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357358/commits/6c4d710b94524c2b2c55adf79b571a8a42964a06
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../rust/build-rust-package/default.nix             | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357358
-base-commit: a254cdb551a3c095229a314a075bfcd9593b365e
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 0b77df55ba72..0498161a7a62 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -38,6 +38,7 @@
+ , buildType ? "release"
+ , meta ? {}
+ , useFetchCargoVendor ? false
++, cargoDeps ? null
+ , cargoLock ? null
+ , cargoVendorDir ? null
+ , checkType ? buildType
+@@ -60,14 +61,15 @@
+ , buildAndTestSubdir ? null
+ , ... } @ args:
+ 
+-assert cargoVendorDir == null && cargoLock == null
++assert cargoVendorDir == null && cargoDeps == null && cargoLock == null
+     -> !(args ? cargoSha256 && args.cargoSha256 != null) && !(args ? cargoHash && args.cargoHash != null)
+-    -> throw "cargoHash, cargoVendorDir, or cargoLock must be set";
++    -> throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set";
+ 
+ let
+ 
+-  cargoDeps =
++  cargoDeps' =
+     if cargoVendorDir != null then null
++    else if cargoDeps != null then cargoDeps
+     else if cargoLock != null then importCargoLock cargoLock
+     else if useFetchCargoVendor then (fetchCargoVendor {
+       inherit src srcs sourceRoot preUnpack unpackPhase postUnpack;
+@@ -102,7 +104,7 @@ in
+ # See https://os.phil-opp.com/testing/ for more information.
+ assert useSysroot -> !(args.doCheck or true);
+ 
+-stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoLock" ]) // lib.optionalAttrs useSysroot {
++stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoDeps" "cargoLock" ]) // lib.optionalAttrs useSysroot {
+   RUSTFLAGS = "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
+ } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && buildType == "debug") {
+   RUSTFLAGS =
+@@ -110,7 +112,8 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+     + lib.optionalString useSysroot "--sysroot ${sysroot} "
+     + (args.RUSTFLAGS or "");
+ } // {
+-  inherit buildAndTestSubdir cargoDeps;
++  cargoDeps = cargoDeps';
++  inherit buildAndTestSubdir;
+ 
+   cargoBuildType = buildType;
+ 

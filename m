@@ -1,88 +1,71 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/93] libretro.flycast: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:49 +0000
-Message-ID: <357228.patch.f66bd675c48a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/93] libretro.fmsx: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:50 +0000
+Message-ID: <357228.patch.4724ea1666cd@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/f66bd675c48a8f178cc7c6b766281f31a704c0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/4724ea1666cd8e444d5c0e797feeba5eb2bbc29f
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 13 +------
- .../emulators/retroarch/cores/flycast.nix     | 38 +++++++++++++++++++
- 2 files changed, 39 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/flycast.nix
+ .../emulators/retroarch/cores.nix             | 10 +-------
+ .../emulators/retroarch/cores/fmsx.nix        | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/fmsx.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 0e25640d9dd2..1dfb91867049 100644
+index 1dfb91867049..7e597889c956 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -149,18 +149,7 @@ lib.makeScope newScope (self: rec {
+@@ -151,15 +151,7 @@ lib.makeScope newScope (self: rec {
  
-   fceumm = self.callPackage ./cores/fceumm.nix {  };
+   flycast = self.callPackage ./cores/flycast.nix {  };
  
--  flycast = mkLibretroCore {
--    core = "flycast";
--    extraNativeBuildInputs = [ cmake ];
--    extraBuildInputs = [ libGL libGLU ];
--    cmakeFlags = [ "-DLIBRETRO=ON" ];
+-  fmsx = mkLibretroCore {
+-    core = "fmsx";
 -    makefile = "Makefile";
 -    meta = {
--      description = "Flycast libretro port";
--      license = lib.licenses.gpl2Only;
--      platforms = [ "aarch64-linux" "x86_64-linux" ];
+-      description = "FMSX libretro port";
+-      # Non-commercial clause
+-      license = lib.licenses.unfreeRedistributable;
 -    };
 -  };
-+  flycast = self.callPackage ./cores/flycast.nix {  };
++  fmsx = self.callPackage ./cores/fmsx.nix {  };
  
-   fmsx = mkLibretroCore {
-     core = "fmsx";
-diff --git a/pkgs/applications/emulators/retroarch/cores/flycast.nix b/pkgs/applications/emulators/retroarch/cores/flycast.nix
+   freeintv = mkLibretroCore {
+     core = "freeintv";
+diff --git a/pkgs/applications/emulators/retroarch/cores/fmsx.nix b/pkgs/applications/emulators/retroarch/cores/fmsx.nix
 new file mode 100644
-index 000000000000..43982c818d2d
+index 000000000000..e888ef1e0693
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/flycast.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/applications/emulators/retroarch/cores/fmsx.nix
+@@ -0,0 +1,24 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
-+  cmake,
-+  libGL,
-+  libGLU,
 +}:
 +mkLibretroCore {
-+  core = "flycast";
-+  version = "unstable-2024-10-05";
++  core = "fmsx";
++  version = "unstable-2024-06-28";
 +
 +  src = fetchFromGitHub {
-+    owner = "flyinghead";
-+    repo = "flycast";
-+    rev = "d689c50e21bf956913ac607933cd4082eaedc06b";
-+    hash = "sha256-XIe1JrKVY4ba5WnKrVofWNpJU5pcwUyDd14ZzaGcf+k=";
-+    fetchSubmodules = true;
++    owner = "libretro";
++    repo = "fmsx-libretro";
++    rev = "cf97a3c6da07d5f8e98c90c907ad987ffea432e0";
++    hash = "sha256-mPgmt05XDnB+eIWtOpBfZ37Cz24VBei1lLLaYsJNeAA=";
 +  };
 +
-+  extraNativeBuildInputs = [ cmake ];
-+  extraBuildInputs = [
-+    libGL
-+    libGLU
-+  ];
-+  cmakeFlags = [ "-DLIBRETRO=ON" ];
 +  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Flycast libretro port";
-+    homepage = "https://github.com/flyinghead/flycast";
-+    license = lib.licenses.gpl2Only;
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
++    description = "FMSX libretro port";
++    homepage = "https://github.com/libretro/fmsx-libretro";
++    license = lib.licenses.unfreeRedistributable;
 +  };
 +}

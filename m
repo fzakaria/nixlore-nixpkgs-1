@@ -1,47 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zellij: 0.41.1 -> 0.41.2
-Date: Tue, 19 Nov 2024 15:12:24 +0000
-Message-ID: <357261.c2485989936@nixpkgs.nixlore.dev>
-In-Reply-To: <357261@nixpkgs.nixlore.dev>
-References: <357261@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.billiard (test timeout)
+Date: Tue, 19 Nov 2024 15:14:32 +0000
+Message-ID: <357170.c2485995703@nixpkgs.nixlore.dev>
+In-Reply-To: <357170@nixpkgs.nixlore.dev>
+References: <357170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357261#issuecomment-2485989936
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357170#issuecomment-2485995703
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357261`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zellij
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zellij
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zellij
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zellij
+Isn't it based on staging? (inferred from the branch name)

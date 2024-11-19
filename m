@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
-Date: Tue, 19 Nov 2024 18:15:34 +0000
-Message-ID: <356763.c2486425578@nixpkgs.nixlore.dev>
-In-Reply-To: <356763@nixpkgs.nixlore.dev>
-References: <356763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Imager: 1.019 -> 1.025
+Date: Tue, 19 Nov 2024 18:16:44 +0000
+Message-ID: <356833.r2446258863@nixpkgs.nixlore.dev>
+In-Reply-To: <356833@nixpkgs.nixlore.dev>
+References: <356833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#issuecomment-2486425578
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356833#pullrequestreview-2446258863
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems okay to me, but maybe it's wiser to add `updateAutotoolsGnuConfigScriptsHook` to `stdenv`'s `extraNativeBuildInputs` by default like we use for Linux? I would expect that this nuclear option would work better overall for a platform with a limited number of maintainers.
+Approved.
+
+Lgtm 😃
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

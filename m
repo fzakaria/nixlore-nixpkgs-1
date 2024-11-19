@@ -1,40 +1,15 @@
-From: "roman3pm" <roman3pm@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: extra features
-Date: Tue, 19 Nov 2024 11:45:58 +0000
-Message-ID: <356339.c2485491079@nixpkgs.nixlore.dev>
-In-Reply-To: <356339@nixpkgs.nixlore.dev>
-References: <356339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotemplate: 3.9.2 -> 3.10.1
+Date: Tue, 19 Nov 2024 12:16:39 +0000
+Message-ID: <356248.c2485557100@nixpkgs.nixlore.dev>
+In-Reply-To: <356248@nixpkgs.nixlore.dev>
+References: <356248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2485491079
-X-GitHub-Login: roman3pm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356248#issuecomment-2485557100
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really interested in ipv6 feature. How can I help to test this? In case of implementation I think we can do something like this:
-```nix
-(lib.mkIf cfg.configureFirewall {
-  networking.firewall.extraCommands =
-    let
-      httpParams = lib.optionalString (
-        cfg.httpMode == "first"
-      ) "-m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6";
-
-      udpPorts = lib.concatStringsSep "," cfg.udpPorts;
-      iptablesCommands = [ "iptables" ] ++ lib.optional (cfg.ipv6) "ip6tables";
-      mkIptablesRules =
-        command:
-        ''
-          ${command} -t mangle -I POSTROUTING -p tcp --dport 443 -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
-        ''
-        + lib.optionalString (cfg.httpSupport) ''
-          ${command} -t mangle -I POSTROUTING -p tcp --dport 80 ${httpParams} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
-        ''
-        + lib.optionalString (cfg.udpSupport) ''
-          ${command} -t mangle -A POSTROUTING -p udp -m multiport --dports ${udpPorts} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
-        '';
-    in
-    lib.concatMapStrings mkIptablesRules iptablesCommands;
-})
-```
+@GaetanLepage @drupol Thanks for reviewing this!

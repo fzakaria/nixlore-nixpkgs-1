@@ -1,16 +1,27 @@
-From: "c31io" <c31io@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuxguitar: fix start script
-Date: Tue, 19 Nov 2024 16:16:12 +0000
-Message-ID: <357246.c2486157921@nixpkgs.nixlore.dev>
-In-Reply-To: <357246@nixpkgs.nixlore.dev>
-References: <357246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morphosis: 1.3 -> 1.4.1
+Date: Tue, 19 Nov 2024 16:16:23 +0000
+Message-ID: <357233.rc1848660907@nixpkgs.nixlore.dev>
+In-Reply-To: <357233.rc1848657382@nixpkgs.nixlore.dev>
+References: <357233@nixpkgs.nixlore.dev> <357233.rc1848657382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357246#issuecomment-2486157921
-X-GitHub-Login: c31io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357233#discussion_r1848660907
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestions😊
-Took me a while to figure out that I need to put warpProgram in postFixup to hook GSettings schemas.
+> diff --git a/pkgs/by-name/mo/morphosis/package.nix b/pkgs/by-name/mo/morphosis/package.nix
+> @@ -47,10 +55,14 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+>    meta = {
+>      description = "Convert your documents";
+>      homepage = "https://gitlab.gnome.org/Monster/morphosis";
+
+Nice catch. Thanks!

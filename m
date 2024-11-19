@@ -1,19 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sentence-transformers: 3.3.0 -> 3.3.1
-Date: Tue, 19 Nov 2024 14:05:12 +0000
-Message-ID: <357102.r2445578086@nixpkgs.nixlore.dev>
-In-Reply-To: <357102@nixpkgs.nixlore.dev>
-References: <357102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-sound: 8.0.0 -> 8.0.1
+Date: Tue, 19 Nov 2024 14:06:08 +0000
+Message-ID: <357273.r2445580560@nixpkgs.nixlore.dev>
+In-Reply-To: <357273@nixpkgs.nixlore.dev>
+References: <357273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357102#pullrequestreview-2445578086
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357273#pullrequestreview-2445580560
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changelog link is broken, otherwise LGTM.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357273`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- pantheon.elementary-greeter
+- pantheon.switchboard-plug-sound
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

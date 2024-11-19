@@ -1,47 +1,98 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] treewide: use new cargo fetcher part 12
-Date: Tue, 19 Nov 2024 14:50:02 +0000
-Message-ID: <357296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] treewide: use new cargo fetcher nixfmt part
+Date: Tue, 19 Nov 2024 14:50:03 +0000
+Message-ID: <357296.patch.24968a7dc125@nixpkgs.nixlore.dev>
+In-Reply-To: <357296@nixpkgs.nixlore.dev>
+References: <357296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357296/commits/24968a7dc1256a20d0eef644fb526ad61f91cdb0
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/357257
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dn/dnspeep/package.nix |  7 +++++-
+ pkgs/by-name/ki/kile-wl/package.nix |  7 +++++-
+ pkgs/by-name/pw/pw-viz/package.nix  | 33 +++++++++++++++++------------
+ 3 files changed, 32 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357296
-base-commit: f959feb88a61d5988053fdb04502da5f924155fd
+diff --git a/pkgs/by-name/dn/dnspeep/package.nix b/pkgs/by-name/dn/dnspeep/package.nix
+index 73edd9724a0a..fbf971c95938 100644
+--- a/pkgs/by-name/dn/dnspeep/package.nix
++++ b/pkgs/by-name/dn/dnspeep/package.nix
+@@ -1,4 +1,9 @@
+-{ lib, rustPlatform, fetchFromGitHub, libpcap }:
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  libpcap,
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dnspeep";
+diff --git a/pkgs/by-name/ki/kile-wl/package.nix b/pkgs/by-name/ki/kile-wl/package.nix
+index a5f05c473f38..0cb0da0c5bf8 100644
+--- a/pkgs/by-name/ki/kile-wl/package.nix
++++ b/pkgs/by-name/ki/kile-wl/package.nix
+@@ -1,4 +1,9 @@
+-{ lib, fetchFromGitLab, unstableGitUpdater, rustPlatform }:
++{
++  lib,
++  fetchFromGitLab,
++  unstableGitUpdater,
++  rustPlatform,
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kile-wl";
+diff --git a/pkgs/by-name/pw/pw-viz/package.nix b/pkgs/by-name/pw/pw-viz/package.nix
+index 25a4978d9885..e48711799b9a 100644
+--- a/pkgs/by-name/pw/pw-viz/package.nix
++++ b/pkgs/by-name/pw/pw-viz/package.nix
+@@ -1,15 +1,16 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, expat
+-, fontconfig
+-, freetype
+-, libGL
+-, libxkbcommon
+-, pipewire
+-, wayland
+-, xorg
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  expat,
++  fontconfig,
++  freetype,
++  libGL,
++  libxkbcommon,
++  pipewire,
++  wayland,
++  xorg,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -49,7 +50,13 @@ rustPlatform.buildRustPackage rec {
+ 
+   postFixup = ''
+     patchelf $out/bin/pw-viz \
+-      --add-rpath ${lib.makeLibraryPath [ libGL libxkbcommon wayland ]}
++      --add-rpath ${
++        lib.makeLibraryPath [
++          libGL
++          libxkbcommon
++          wayland
++        ]
++      }
+   '';
+ 
+   # enables pipewire API deprecated in 0.3.64

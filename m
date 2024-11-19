@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `luarocks-packages-updater` script is flaky
-Date: Mon, 18 Nov 2024 17:26:30 +0000
-Message-ID: <339236.c2483671700@nixpkgs.nixlore.dev>
-In-Reply-To: <339236@nixpkgs.nixlore.dev>
-References: <339236@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TriliumNext-server and TriliumNext-desktop
+Date: Tue, 19 Nov 2024 14:08:28 +0000
+Message-ID: <339237.c2485821591@nixpkgs.nixlore.dev>
+In-Reply-To: <339237@nixpkgs.nixlore.dev>
+References: <339237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339236#issuecomment-2483671700
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339237#issuecomment-2485821591
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @gvvaughan just in case he missed the previous comment
+I created a new PR: #356930

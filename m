@@ -1,41 +1,46 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] wayvnc: 0.9.0 -> 0.9.1
-Date: Tue, 19 Nov 2024 14:30:04 +0000
-Message-ID: <357285.patch.9f47ffcf36c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] weston: add patch allowing neatvnc 0.9.0
+Date: Tue, 19 Nov 2024 14:30:05 +0000
+Message-ID: <357285.patch.95590e9c1e7f@nixpkgs.nixlore.dev>
 In-Reply-To: <357285@nixpkgs.nixlore.dev>
 References: <357285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357285/commits/9f47ffcf36c0367036dd1b3fcdb12d2886fff38d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357285/commits/95590e9c1e7fd28aeb1b7d9c3cb5fa3bf69ebf65
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/wayvnc/compare/v0.9.0...v0.9.1
-
-Changelog: https://github.com/any1/wayvnc/releases/tag/v0.9.1
 ---
- pkgs/by-name/wa/wayvnc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/weston/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/wa/wayvnc/package.nix b/pkgs/by-name/wa/wayvnc/package.nix
-index 6798a75678fa..0da4469f0ed9 100644
---- a/pkgs/by-name/wa/wayvnc/package.nix
-+++ b/pkgs/by-name/wa/wayvnc/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wayvnc";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yZHS8n4eMbWBFM3Y92aLxJpP8CEUk6r8MKLY9yBg7a4=";
-+    hash = "sha256-LINzkC18gitj1a8Giqlt/6LyydOdV+8YXRJmuxT/Nq8=";
+diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
+index 6d3029025e55..38ffb0112b98 100644
+--- a/pkgs/by-name/we/weston/package.nix
++++ b/pkgs/by-name/we/weston/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch2,
+   meson,
+   ninja,
+   pkg-config,
+@@ -55,6 +56,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-qBUFBbEmpZ33gf6MMMjm+H2nAT4XkDnrhEpbu8x8ebM=";
    };
  
-   strictDeps = true;
++  patches = [
++    (fetchpatch2 {
++      # vnc: Allow neatvnc in version 0.9.0
++      # https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1649
++      url = "https://gitlab.freedesktop.org/wayland/weston/-/commit/b4386289d614f26e89e1c6eb17e048826e925ed1.patch";
++      hash = "sha256-mkIOup44C9Kp42tFMXz8Sis4URmPi4t605MQG672nJU=";
++    })
++  ];
++
+   depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [
+     meson

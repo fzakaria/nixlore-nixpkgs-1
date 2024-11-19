@@ -1,17 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.52.1 -> 1.54.5
-Date: Tue, 19 Nov 2024 08:33:14 +0000
-Message-ID: <354068.r2444714455@nixpkgs.nixlore.dev>
-In-Reply-To: <354068@nixpkgs.nixlore.dev>
-References: <354068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible_2_15: drop, ansible: 2.17.5 -> 2.17.6
+Date: Tue, 19 Nov 2024 08:46:55 +0000
+Message-ID: <354258.c2485057952@nixpkgs.nixlore.dev>
+In-Reply-To: <354258@nixpkgs.nixlore.dev>
+References: <354258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354068#pullrequestreview-2444714455
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354258#issuecomment-2485057952
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #357197

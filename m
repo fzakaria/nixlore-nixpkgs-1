@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: 1.28.14+k3s1 -> 1.28.15+k3s1, 1.29.9+k3s1 -> 1.29.10+k3s1
-Date: Tue, 19 Nov 2024 19:55:12 +0000
-Message-ID: <356795.merged.1732046112@nixpkgs.nixlore.dev>
-In-Reply-To: <356795@nixpkgs.nixlore.dev>
-References: <356795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamcontroller: fix 1.5.0-beta.7 hash
+Date: Tue, 19 Nov 2024 20:06:08 +0000
+Message-ID: <356610.c2486644722@nixpkgs.nixlore.dev>
+In-Reply-To: <356610@nixpkgs.nixlore.dev>
+References: <356610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356795
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356610#issuecomment-2486644722
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b22f50b397b6576d5ffc6be4398774251848462.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4859

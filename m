@@ -1,215 +1,45 @@
-From: "dafitt" <dafitt@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: wrong layout order
-Date: Tue, 19 Nov 2024 12:21:44 +0000
-Message-ID: <357216.c2485567824@nixpkgs.nixlore.dev>
-In-Reply-To: <357216@nixpkgs.nixlore.dev>
-References: <357216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rectangle-pro: refactor, 3.0.19 -> 3.0.37
+Date: Tue, 19 Nov 2024 12:23:08 +0000
+Message-ID: <357245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357216#issuecomment-2485567824
-X-GitHub-Login: dafitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357245
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @jnsgruk for your answer. But i think you misunderstood. I am really referring to `services.homepage-dashboard.settings.layout` (see https://gethomepage.dev/configs/settings/#layout) option.
+## Things done
 
-I omitted `services.homepage-dashboard.services` since i thought it is irrelevant for the bug. But here my full `services.homepage-dashboard` including `services.homepage-dashboard.services` if its relevant:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-services.homepage-dashboard
-```nix
-# https://gethomepage.dev/
-services.homepage-dashboard = {
-  enable = true;
-  package = pkgs.homepage-dashboard.overrideAttrs (old: {
-    postInstall = (old.postInstall or "") + ''
-      install -Dm444 ${./background.webp} $out/share/homepage/public/images/background.webp # put background image in place
-    '';
-  });
+---
 
-  listenPort = 8080;
-  openFirewall = true;
+Add a :+1: [reaction] to [pull requests you find important].
 
-  # https://gethomepage.dev/configs/settings/
-  settings = {
-    language = "de";
-    startUrl = "https://${hostConfig.networking.domain}";
-    base = "https://${hostConfig.networking.domain}";
-    target = "_blank";
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-    color = "neutral"; # https://gethomepage.dev/configs/settings/#color-palette
-    headerStyle = "boxed"; # underlined boxed clean boxedWidgets
-    background = {
-      image = "/images/background.webp";
-      opacity = 70; # 0-100
-    };
-    cardBlur = "xl"; # sm md xl
-    iconStyle = "theme";
-
-    layout =
-      let
-        hostLayout = {
-          icon = "mdi-server";
-          style = "row";
-          columns = 3;
-          initiallyCollapsed = true;
-        };
-      in
-      [
-        {
-          "Services" = {
-            icon = "mdi-tools";
-            style = "row";
-            columns = 1;
-          };
-        }
-        {
-          "Network" = {
-            icon = "mdi-network";
-            style = "row";
-            columns = 4;
-            useEqualHeights = true;
-          };
-        }
-        { "barebonej3160" = hostLayout; }
-        { "minisforumhm80" = hostLayout; }
-      ];
-  };
-
-  #bookmarks = [ ];
-  widgets = [
-    # Information Widgets
-    # https://gethomepage.dev/widgets/info/
-    { logo.icon = ""; }
-    {
-      search = {
-        provider = "custom";
-        url = "https://searx.${hostConfig.networking.domain}/search?q=";
-        focus = true;
-        target = "_blank";
-      };
-    }
-    {
-      datetime = {
-        # https://gethomepage.dev/widgets/info/datetime/
-        text_size = "3xl";
-        format = {
-          dateStyle = "medium";
-          timeStyle = "short";
-          hourCycle = "h23";
-        };
-      };
-    }
-    {
-      openmeteo = {
-        label = "Palling";
-        latitude = "48.00";
-        longitude = "12.63";
-        units = "metric";
-        provider = "openweathermap";
-        cache = 5;
-      };
-    }
-  ];
-  services =
-    let
-      jointlyGlancesWidgetSettings = url: {
-        type = "glances";
-        inherit url;
-        refreshInterval = 5000;
-        #TODO 24.11: version = "4";
-      };
-      hostWidgets = hostGlancesUrl: [
-        { "Information".widget = (jointlyGlancesWidgetSettings hostGlancesUrl) // { metric = "info"; }; }
-        { "Top Processes".widget = (jointlyGlancesWidgetSettings hostGlancesUrl) // { metric = "process"; }; }
-        { "Network Usage".widget = (jointlyGlancesWidgetSettings hostGlancesUrl) // { metric = "network:wan"; }; }
-        { "CPU Usage".widget = (jointlyGlancesWidgetSettings hostGlancesUrl) // { metric = "cpu"; }; }
-        { "Memory Usage".widget = (jointlyGlancesWidgetSettings hostGlancesUrl) // { metric = "memory"; chart = false; }; }
-        { "Disk Usage".widget = (jointlyGlancesWidgetSettings hostGlancesUrl) // { metric = "fs:/"; chart = false; }; }
-      ];
-    in
-    [
-      # https://gethomepage.dev/configs/services/
-      # https://gethomepage.dev/configs/services/#icons
-      {
-        "Services" = [
-          {
-            "Bitwarden" = {
-              description = "A secure and convenient password manager.";
-              icon = "si-bitwarden";
-              href = "https://bitwarden.${hostConfig.networking.domain}";
-            };
-          }
-          {
-            "Ntfy" = {
-              description = "Send and receive push notifications to your phone or desktop via scripts or API.";
-              icon = "si-ntfy";
-              href = "https://ntfy.${hostConfig.networking.domain}";
-            };
-          }
-          {
-            "Mail" = {
-              description = "Roundcube Webmail.";
-              icon = "si-roundcube";
-              href = "https://mail.${hostConfig.networking.domain}";
-            };
-          }
-          {
-            "Searx" = {
-              description = "A internet metasearch engine which aggregates results from various search services and databases.";
-              icon = "si-searxng";
-              href = "https://searx.${hostConfig.networking.domain}";
-            };
-          }
-          {
-            "Forgejo" = {
-              description = "A self-hosted lightweight software forge (like github).";
-              icon = "si-forgejo";
-              href = "https://forgejo.${hostConfig.networking.domain}";
-            };
-          }
-        ];
-      }
-      {
-        "Network" = [
-          {
-            "Adguardhome" = {
-              description = "Network-wide ads & trackers blocking DNS server.";
-              icon = "si-adguard";
-              href = "https://adguardhome.${hostConfig.networking.domain}";
-              widget = {
-                type = "adguard";
-                url = "http://[${hostConfig.schallernetz.servers."adguardhome".ip6Address}]";
-                username = "{{HOMEPAGE_VAR_ADGUARD_USER}}";
-                password = "{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}";
-              };
-            };
-          }
-          {
-            "dode" = {
-              description = "Our DNS provider 'Domain Offensive'.";
-              icon = "mdi-domain";
-              href = "https://my.do.de";
-            };
-          }
-          {
-            "Uptime Kuma" = {
-              description = "A fancy self-hosted monitoring tool.";
-              icon = "si-uptimekuma";
-              href = "https://uptimekuma.${hostConfig.networking.domain}";
-            };
-          }
-        ];
-      }
-      {
-        "barebonej3160" = (hostWidgets "http://barebonej3160.${hostConfig.networking.domain}:61209");
-      }
-      {
-        "minisforumhm80" = (hostWidgets "http://minisforumhm80.${hostConfig.networking.domain}:61209");
-      }
-    ];
-
-  environmentFile = config.age.secrets."environmentFile".path;
-  #` HOMEPAGE_VAR_XXX=<xxx>
-};
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357245
+base-commit: 23e89b7da85c3640bbc2173fe04f4bd114342367

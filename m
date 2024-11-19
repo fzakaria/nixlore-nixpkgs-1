@@ -1,17 +1,15 @@
-From: "youwen5" <youwen5@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Mon, 18 Nov 2024 19:24:56 +0000
-Message-ID: <347222.r2443513057@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces-systemd: improve default ethernet network matching
+Date: Tue, 19 Nov 2024 05:18:16 +0000
+Message-ID: <347283.c2484729912@nixpkgs.nixlore.dev>
+In-Reply-To: <347283@nixpkgs.nixlore.dev>
+References: <347283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#pullrequestreview-2443513057
-X-GitHub-Login: youwen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347283#issuecomment-2484729912
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: youwen5 <youwen5@users.noreply.github.com>
+That makes plenty of sense to me. Thanks.

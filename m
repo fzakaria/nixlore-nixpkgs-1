@@ -1,46 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: scipy (test timeout)
-Date: Tue, 19 Nov 2024 07:03:39 +0000
-Message-ID: <357169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypipe: 0.9.1 -> 0.9.2
+Date: Tue, 19 Nov 2024 07:05:11 +0000
+Message-ID: <357168.c2484853932@nixpkgs.nixlore.dev>
+In-Reply-To: <357168@nixpkgs.nixlore.dev>
+References: <357168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357169
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357168#issuecomment-2484853932
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+## `nixpkgs-review` result
 
-1. build `python312Packages.scipy`
-2. observe the test timeout (at least that is what I think it is)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Build log
-
-Build Log
-```
-=========================== short test summary info ============================
-       > FAILED lib/python3.12/site-packages/scipy/optimize/tests/test_milp.py::test_milp_timeout_16545[options0-Time limit reached. (HiGHS Status 13:] - assert None is not None
-       > = 1 failed, 61056 passed, 2980 skipped, 251 xfailed, 14 xpassed, 154 warnings in 7310.92s (2:01:50) =
-```
-## Metadata
-
-doesn't matter
-
-## Notify maintainers
-
-@doronbehar
+Command: `nixpkgs-review pr 357168`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357169
+- waypipe

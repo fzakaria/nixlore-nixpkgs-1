@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
-Date: Tue, 19 Nov 2024 10:07:16 +0000
-Message-ID: <322957.rc1848040134@nixpkgs.nixlore.dev>
-In-Reply-To: <322957.rc1681759802@nixpkgs.nixlore.dev>
-References: <322957@nixpkgs.nixlore.dev> <322957.rc1681759802@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
+Date: Tue, 19 Nov 2024 21:28:36 +0000
+Message-ID: <322970.c2486789560@nixpkgs.nixlore.dev>
+In-Reply-To: <322970@nixpkgs.nixlore.dev>
+References: <322970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#discussion_r1848040134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2486789560
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/friction-graphics/package.nix b/pkgs/by-name/fr/friction-graphics/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +  buildPhase = ''
-> +    export VERBOSE=1
-> +    cmake --build . --config Release
-> +  '';
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp src/app/friction $out/friction
-> +  '';
-
-Upstream should have install targets for those files and then they should be installed automatically by make install which gets generated from the cmake files.
+Apparently the most recent version of zoom fixes this:
+https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222
+So after the next package update, it should work.

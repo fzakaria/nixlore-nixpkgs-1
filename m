@@ -1,79 +1,97 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/93] libretro.sameboy: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:29 +0000
-Message-ID: <357228.patch.5674d17def50@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/93] libretro.same_cdi: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:30 +0000
+Message-ID: <357228.patch.ba77247b37f6@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/5674d17def505b7ec06e116ab19ca2f778901f3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/ba77247b37f615083cfa807852b3dd19aa878c90
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 11 +------
- .../emulators/retroarch/cores/sameboy.nix     | 31 +++++++++++++++++++
- 2 files changed, 32 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/sameboy.nix
+ .../emulators/retroarch/cores.nix             | 15 +------
+ .../emulators/retroarch/cores/same_cdi.nix    | 44 +++++++++++++++++++
+ 2 files changed, 46 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/same_cdi.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 8229512e8a56..c8cf4d96ecd4 100644
+index c8cf4d96ecd4..c0a09e891259 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -230,16 +230,7 @@ lib.makeScope newScope (self: rec {
+@@ -230,20 +230,9 @@ lib.makeScope newScope (self: rec {
  
    quicknes = self.callPackage ./cores/quicknes.nix {  };
  
--  sameboy = mkLibretroCore {
--    core = "sameboy";
--    extraNativeBuildInputs = [ which hexdump ];
--    preBuild = "cd libretro";
--    makefile = "Makefile";
+-  sameboy = self.callPackage ./cores/sameboy.nix {  };
++  same_cdi = self.callPackage ./cores/same_cdi.nix {  }; # the name is not a typo
+ 
+-  same_cdi = mkLibretroCore {
+-    core = "same_cdi";
+-    extraNativeBuildInputs = [ python3 ];
+-    extraBuildInputs = [ alsa-lib libGLU libGL portaudio xorg.libX11 ];
+-    # FIXME: build fail with GCC13:
+-    # error: 'uint8_t' in namespace 'std' does not name a type; did you mean 'wint_t'?
+-    stdenv = gcc12Stdenv;
 -    meta = {
--      description = "SameBoy libretro port";
--      license = lib.licenses.mit;
+-      description = "SAME_CDI is a libretro core to play CD-i games";
+-      license = with lib.licenses; [ bsd3 gpl2Plus ];
 -    };
 -  };
 +  sameboy = self.callPackage ./cores/sameboy.nix {  };
  
-   same_cdi = mkLibretroCore {
-     core = "same_cdi";
-diff --git a/pkgs/applications/emulators/retroarch/cores/sameboy.nix b/pkgs/applications/emulators/retroarch/cores/sameboy.nix
+   scummvm = mkLibretroCore {
+     core = "scummvm";
+diff --git a/pkgs/applications/emulators/retroarch/cores/same_cdi.nix b/pkgs/applications/emulators/retroarch/cores/same_cdi.nix
 new file mode 100644
-index 000000000000..53ffa7b2fe4b
+index 000000000000..365b2c5cefc0
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/sameboy.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/applications/emulators/retroarch/cores/same_cdi.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
++  alsa-lib,
 +  fetchFromGitHub,
-+  hexdump,
++  gcc12Stdenv,
++  libGL,
++  libGLU,
 +  mkLibretroCore,
-+  which,
++  portaudio,
++  python3,
++  xorg,
 +}:
 +mkLibretroCore {
-+  core = "sameboy";
-+  version = "unstable-2024-06-28";
++  core = "same_cdi";
++  version = "unstable-2023-02-28";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "sameboy";
-+    rev = "51433012a871a44555492273fd22f29867d12655";
-+    hash = "sha256-vPT2uRGbXmJ62yig/yk485/TxEEKHJeWdNrM2c0IjKw=";
++    repo = "same_cdi";
++    rev = "54cf493c2dee4c46666059c452f8aaaa0bd7c8e0";
++    hash = "sha256-/+4coMzj/o82Q04Z65DQiPaykK6N56W6PRQLtyJOd8E=";
 +  };
 +
-+  extraNativeBuildInputs = [
-+    which
-+    hexdump
++  extraNativeBuildInputs = [ python3 ];
++  extraBuildInputs = [
++    alsa-lib
++    libGL
++    libGLU
++    portaudio
++    xorg.libX11
 +  ];
-+  preBuild = "cd libretro";
-+  makefile = "Makefile";
++  # FIXME = build fail with GCC13:
++  # error = 'uint8_t' in namespace 'std' does not name a type; did you mean 'wint_t'?
++  stdenv = gcc12Stdenv;
 +
 +  meta = {
-+    description = "QuickNES libretro port";
-+    homepage = "https://github.com/libretro/QuickNES_Core";
-+    license = lib.licenses.mit;
++    description = "SAME_CDI is a libretro core to play CD-i games";
++    homepage = "https://github.com/libretro/same_cdi";
++    license = with lib.licenses; [
++      bsd3
++      gpl2Plus
++    ];
 +  };
 +}

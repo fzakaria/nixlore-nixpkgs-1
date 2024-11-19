@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] treewide: use new cargo fetcher part 7
-Date: Tue, 19 Nov 2024 13:59:04 +0000
-Message-ID: <357272.r2445561202@nixpkgs.nixlore.dev>
-In-Reply-To: <357272@nixpkgs.nixlore.dev>
-References: <357272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: use new cargo fetcher part 8
+Date: Tue, 19 Nov 2024 13:59:12 +0000
+Message-ID: <357274.r2445561560@nixpkgs.nixlore.dev>
+In-Reply-To: <357274@nixpkgs.nixlore.dev>
+References: <357274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357272#pullrequestreview-2445561202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357274#pullrequestreview-2445561560
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

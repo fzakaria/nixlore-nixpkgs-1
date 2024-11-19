@@ -1,137 +1,70 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/93] libretro.dolphin: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:41 +0000
-Message-ID: <357228.patch.41a7b6c5a85d@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/93] libretro.dosbox: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:42 +0000
+Message-ID: <357228.patch.61c780f7b83c@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/41a7b6c5a85df48d9950a5941955cc5d7a585414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/61c780f7b83cf978d3ed6a6348ac3f911cf8d489
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 29 +-------
- .../emulators/retroarch/cores/dolphin.nix     | 71 +++++++++++++++++++
- 2 files changed, 72 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/dolphin.nix
+ .../emulators/retroarch/cores.nix             |  9 +------
+ .../emulators/retroarch/cores/dosbox.nix      | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/dosbox.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 5e48a73e9ca1..beb5c8393f68 100644
+index beb5c8393f68..5910a24dabe3 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -133,34 +133,7 @@ lib.makeScope newScope (self: rec {
+@@ -135,14 +135,7 @@ lib.makeScope newScope (self: rec {
  
-   desmume2015 = self.callPackage ./cores/desmume2015.nix {  };
+   dolphin = self.callPackage ./cores/dolphin.nix {  };
  
--  dolphin = mkLibretroCore {
--    core = "dolphin";
--    extraNativeBuildInputs = [ cmake curl pkg-config ];
--    extraBuildInputs = [
--      libGLU
--      libGL
--      pcre
--      sfml
--      gettext
--      hidapi
--      libevdev
--      udev
--    ] ++ (with xorg; [ libSM libX11 libXi libpthreadstubs libxcb xcbutil libXext libXrandr libXinerama libXxf86vm ]);
--    makefile = "Makefile";
--    cmakeFlags = [
--      "-DLIBRETRO=ON"
--      "-DLIBRETRO_STATIC=1"
--      "-DENABLE_QT=OFF"
--      "-DENABLE_LTO=OFF"
--      "-DUSE_UPNP=OFF"
--      "-DUSE_DISCORD_PRESENCE=OFF"
--    ];
--    dontUseCmakeBuildDir = true;
+-  dosbox = mkLibretroCore {
+-    core = "dosbox";
+-    CXXFLAGS = "-std=gnu++11";
 -    meta = {
--      description = "Port of Dolphin to libretro";
--      license = lib.licenses.gpl2Plus;
+-      description = "Port of DOSBox to libretro";
+-      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  dolphin = self.callPackage ./cores/dolphin.nix {  };
++  dosbox = self.callPackage ./cores/dosbox.nix {  };
  
-   dosbox = mkLibretroCore {
-     core = "dosbox";
-diff --git a/pkgs/applications/emulators/retroarch/cores/dolphin.nix b/pkgs/applications/emulators/retroarch/cores/dolphin.nix
+   dosbox-pure = mkLibretroCore {
+     core = "dosbox-pure";
+diff --git a/pkgs/applications/emulators/retroarch/cores/dosbox.nix b/pkgs/applications/emulators/retroarch/cores/dosbox.nix
 new file mode 100644
-index 000000000000..f73ecff6c673
+index 000000000000..50eb9ab55e9f
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/dolphin.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/applications/emulators/retroarch/cores/dosbox.nix
+@@ -0,0 +1,24 @@
 +{
 +  lib,
 +  fetchFromGitHub,
-+  cmake,
-+  curl,
-+  gettext,
-+  hidapi,
-+  libGL,
-+  libGLU,
-+  libevdev,
 +  mkLibretroCore,
-+  pcre,
-+  pkg-config,
-+  sfml,
-+  udev,
-+  xorg,
 +}:
 +mkLibretroCore {
-+  core = "dolphin";
-+  version = "unstable-2024-04-19";
++  core = "dosbox";
++  version = "unstable-2022-07-18";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "dolphin";
-+    rev = "89a4df725d4eb24537728f7d655cddb1add25c18";
-+    hash = "sha256-f9O3//EuoCSPQC7GWmf0EzAEpjoKof30kIDBCDw0dbs=";
++    repo = "dosbox-libretro";
++    rev = "b7b24262c282c0caef2368c87323ff8c381b3102";
++    hash = "sha256-PG2eElenlEpu0U/NIh53p0uLqewnEdaq6Aoak5E1P3I=";
 +  };
 +
-+  extraNativeBuildInputs = [
-+    cmake
-+    curl
-+    pkg-config
-+  ];
-+  extraBuildInputs = [
-+    gettext
-+    hidapi
-+    libGL
-+    libGLU
-+    libevdev
-+    pcre
-+    sfml
-+    udev
-+    xorg.libSM
-+    xorg.libX11
-+    xorg.libXext
-+    xorg.libXi
-+    xorg.libXinerama
-+    xorg.libXrandr
-+    xorg.libXxf86vm
-+    xorg.libpthreadstubs
-+    xorg.libxcb
-+    xorg.xcbutil
-+  ];
-+
-+  makefile = "Makefile";
-+  cmakeFlags = [
-+    "-DLIBRETRO=ON"
-+    "-DLIBRETRO_STATIC=1"
-+    "-DENABLE_QT=OFF"
-+    "-DENABLE_LTO=OFF"
-+    "-DUSE_UPNP=OFF"
-+    "-DUSE_DISCORD_PRESENCE=OFF"
-+  ];
-+  dontUseCmakeBuildDir = true;
++  env.CXXFLAGS = "-std=gnu++11";
 +
 +  meta = {
-+    description = "Port of Dolphin to libretro";
-+    homepage = "https://github.com/libretro/dolphin";
-+    license = lib.licenses.gpl2Plus;
++    description = "Port of DOSBox to libretro";
++    homepage = "https://github.com/libretro/dosbox-libretro";
++    license = lib.licenses.gpl2Only;
 +  };
 +}

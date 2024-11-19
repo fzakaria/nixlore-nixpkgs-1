@@ -1,78 +1,49 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] doc/java: add tip about hooks, make example generic
-Date: Tue, 19 Nov 2024 05:55:28 +0000
-Message-ID: <357162.patch.c84c439e5ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] openrocket: migrate to ant setup hook
+Date: Tue, 19 Nov 2024 05:55:29 +0000
+Message-ID: <357162.patch.40347a679573@nixpkgs.nixlore.dev>
 In-Reply-To: <357162@nixpkgs.nixlore.dev>
 References: <357162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162/commits/c84c439e5ebb6c854d048ffb70061b1a18764cc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162/commits/40347a679573eac976eb3ad931bab41ff1ccf79b
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/java.section.md | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/openrocket/package.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/doc/languages-frameworks/java.section.md b/doc/languages-frameworks/java.section.md
-index a69f7a16f268..f2a97f0e92ea 100644
---- a/doc/languages-frameworks/java.section.md
-+++ b/doc/languages-frameworks/java.section.md
-@@ -1,6 +1,6 @@
- # Java {#sec-language-java}
- 
--Ant-based Java packages are typically built from source as follows:
-+Java packages are typically built from source as follows:
- 
- ```nix
- stdenv.mkDerivation {
-@@ -12,14 +12,17 @@ stdenv.mkDerivation {
-   };
+diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
+index 0d888e0490c9..19cf23ed1c1c 100644
+--- a/pkgs/by-name/op/openrocket/package.nix
++++ b/pkgs/by-name/op/openrocket/package.nix
+@@ -25,24 +25,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
    nativeBuildInputs = [
--    ant
+     ant
++    ant.hook
      jdk
-     stripJavaArchivesHook # removes timestamp metadata from jar files
+     makeWrapper
+     stripJavaArchivesHook
    ];
  
-+  # IMPORTANT: See the tip below if your project uses a build system
-   buildPhase = ''
-     runHook preBuild
--    ant # build the project using ant
-+
-+    javac com/example/MyProject/*.java
-+    jar cf MyProject.jar com/example/MyProject/*.class
-+
-     runHook postBuild
-   '';
+-  buildPhase = ''
+-    runHook preBuild
+-    ant
+-    runHook postBuild
+-  '';
+-
+   doCheck = true;
  
-@@ -27,13 +30,26 @@ stdenv.mkDerivation {
+-  checkPhase = ''
+-    runHook preCheck
+-    ant unittest
+-    runHook postCheck
+-  '';
++  antCheckFlags = [ "unittest" ];
+ 
+   installPhase = ''
      runHook preInstall
- 
-     # copy generated jar file(s) to an appropriate location in $out
--    install -Dm644 build/foo.jar $out/share/java/foo.jar
-+    install -Dm644 MyProject.jar $out/share/java/MyProject.jar
- 
-     runHook postInstall
-   '';
- }
- ```
- 
-+::: {.tip}
-+Many build systems, such as Ant, Gradle, and Maven, have
-+[setup hooks](#ssec-setup-hooks) or builders to make building packages
-+easier by automatically setting [the build phase](#build-phase)
-+and other phases to common values as appropriate.
-+
-+For more information about setup hooks for Java build systems, see
-+the following sections in the manual:
-+* [Gradle](#gradle)
-+* [Maven](#maven)
-+* [Ant](#ant)
-+:::
-+
- Note that `jdk` is an alias for the OpenJDK (self-built where available,
- or pre-built via Zulu).
- 

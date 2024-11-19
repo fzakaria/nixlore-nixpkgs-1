@@ -1,38 +1,20 @@
-From: "UnixJunkie" <UnixJunkie@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: wmstickynotes
-Date: Tue, 19 Nov 2024 10:17:31 +0000
-Message-ID: <357217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] handheld-daemon-ui: init at 3.2.3
+Date: Tue, 19 Nov 2024 10:18:37 +0000
+Message-ID: <357218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357217
-X-GitHub-Login: UnixJunkie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357218
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.05`, triggered by a label in #305027.
 
-A sticky note application; pretty handy to label each virtual desktop.
-Cf.
-https://manpages.ubuntu.com/manpages/focal/man1/wmstickynotes.1.html
-
-## Metadata
-
-* homepage URL: https://sourceforge.net/projects/wmstickynotes/
-* source URL: https://sourceforge.net/projects/wmstickynotes/files/wmstickynotes/wmstickynotes-0.7.tar.gz/download
-* license: GNU General Public License version 2.0 (GPLv2)
-* platforms: Linux, at least
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357217
+GitHub: https://github.com/NixOS/nixpkgs/pull/357218
+base-commit: f55ecea2fa63140749fa01c5746c877a578a20e9

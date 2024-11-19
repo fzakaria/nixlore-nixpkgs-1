@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltatouch: 1.6.0 -> 1.8.0
-Date: Tue, 19 Nov 2024 23:53:07 +0000
-Message-ID: <357429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltatouch: 1.6.0 -> 1.8.0
+Date: Tue, 19 Nov 2024 23:53:08 +0000
+Message-ID: <357429.patch.0503d76d61f7@nixpkgs.nixlore.dev>
+In-Reply-To: <357429@nixpkgs.nixlore.dev>
+References: <357429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357429/commits/0503d76d61f7afa8a521443400a228a569bce710
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://codeberg.org/lk108/deltatouch.git/compare/v1.6.0...v1.8.0
 
 Changelog: https://codeberg.org/lk108/deltatouch/src/tag/v1.8.0/CHANGELOG
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @link2xt
-
 ---
+ pkgs/by-name/de/deltatouch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357429
-base-commit: c331ca2f35b1f9be65141cbfb12b434c5b7eb1b5
+diff --git a/pkgs/by-name/de/deltatouch/package.nix b/pkgs/by-name/de/deltatouch/package.nix
+index 3c78eeb75b31..f22a776f93db 100644
+--- a/pkgs/by-name/de/deltatouch/package.nix
++++ b/pkgs/by-name/de/deltatouch/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "deltatouch";
+-  version = "1.6.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "lk108";
+     repo = "deltatouch";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-mOs5WlWOkH9A+BZK6hvKq/JKS4k8tzvvov4CYFHyMfA=";
++    hash = "sha256-HVq6eiy2ufFg96oXwnSpv7fMDL1haWyIelBzFd7pfk0=";
+     fetchSubmodules = true;
+   };
+ 

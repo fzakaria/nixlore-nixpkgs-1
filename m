@@ -1,21 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos-option: cleanup and linting
-Date: Tue, 19 Nov 2024 07:25:33 +0000
-Message-ID: <355748.c2484884228@nixpkgs.nixlore.dev>
-In-Reply-To: <355748@nixpkgs.nixlore.dev>
-References: <355748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wget: 1.24.5 -> 1.25.0
+Date: Tue, 19 Nov 2024 08:07:11 +0000
+Message-ID: <355837.c2484979272@nixpkgs.nixlore.dev>
+In-Reply-To: <355837@nixpkgs.nixlore.dev>
+References: <355837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355748#issuecomment-2484884228
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355837#issuecomment-2484979272
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe nothing in this pull request complicates the completion of the other pull request. Therefore, I don't see a strong justification for delaying these maintenance fixes to the current implementation while waiting for a rewrite that hasn't yet been widely tested.
+Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
 
-If it's really just a matter of an hour, I would suggest just finishing it, especially since the actual reason for you being against it is the dependency of nix rather the content of this pull request. 
-
-With that in mind, I propose moving forward with merging this pull request within the next two weeks unless there are strong objections from NixOS maintainer or the other pull requests gets merged first.
-
-cc @NixOS/nix-team
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.05
+git worktree add -d .worktree/backport-355837-to-staging-24.05 origin/staging-24.05
+cd .worktree/backport-355837-to-staging-24.05
+git switch --create backport-355837-to-staging-24.05
+git cherry-pick -x 1830f82831dd49ddfe3b323e60fe98cb90d00b7c a9b6686b4faa0a0b79b408bcaa67232344abab8b 0d59db6c85d9a142aacbe16816ecc611f7e41a14
+```

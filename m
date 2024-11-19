@@ -1,17 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openslide: unable to cross-compile (24.11)
-Date: Tue, 19 Nov 2024 19:30:08 +0000
-Message-ID: <357338.c2486577978@nixpkgs.nixlore.dev>
-In-Reply-To: <357338@nixpkgs.nixlore.dev>
-References: <357338@nixpkgs.nixlore.dev>
+Subject: Re: Error: EACCES: Permission Denied (Cypress 13.13.2) - Macos darwin-arm64 (24.0.0)
+Date: Tue, 19 Nov 2024 19:30:21 +0000
+Message-ID: <357366.c2486578336@nixpkgs.nixlore.dev>
+In-Reply-To: <357366@nixpkgs.nixlore.dev>
+References: <357366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357338#issuecomment-2486577978
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357366#issuecomment-2486578336
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! I'll see what I can do.
-
-I opened #357339 to fix
+Pinging maintainers @thorstenweber83 @mmahut @Craftzman7

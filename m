@@ -1,15 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] dotnet: november 2024 upgrades and infrastructure changes
-Date: Tue, 19 Nov 2024 00:24:48 +0000
-Message-ID: <355753.c2484450987@nixpkgs.nixlore.dev>
-In-Reply-To: <355753@nixpkgs.nixlore.dev>
-References: <355753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2024.2.4 -> 2024.3
+Date: Tue, 19 Nov 2024 00:26:06 +0000
+Message-ID: <355697.c2484452820@nixpkgs.nixlore.dev>
+In-Reply-To: <355697@nixpkgs.nixlore.dev>
+References: <355697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355753#issuecomment-2484450987
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355697#issuecomment-2484452820
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the thing is I usually delete that after I run it and everything passes it, but I can't remember if I did it or not. Will check though, thanks for reminding me 😅
+@JohnRTitor @jamesward is this going to go into 24.11?

@@ -1,19 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Imager: 1.019 -> 1.025
-Date: Tue, 19 Nov 2024 18:16:44 +0000
-Message-ID: <356833.r2446258863@nixpkgs.nixlore.dev>
-In-Reply-To: <356833@nixpkgs.nixlore.dev>
-References: <356833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] walker: 0.7.7 -> 0.8.12
+Date: Tue, 19 Nov 2024 18:34:02 +0000
+Message-ID: <357049.merged.1732041242@nixpkgs.nixlore.dev>
+In-Reply-To: <357049@nixpkgs.nixlore.dev>
+References: <357049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356833#pullrequestreview-2446258863
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357049
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm 😃
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Merged into master as a254cdb551a3c095229a314a075bfcd9593b365e.

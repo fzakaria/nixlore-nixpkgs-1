@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.16.2 -> 2.17.1
-Date: Tue, 19 Nov 2024 21:53:44 +0000
-Message-ID: <357085.merged.1732053224@nixpkgs.nixlore.dev>
-In-Reply-To: <357085@nixpkgs.nixlore.dev>
-References: <357085@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: scipy (test timeout)
+Date: Tue, 19 Nov 2024 21:59:20 +0000
+Message-ID: <357169.c2486838342@nixpkgs.nixlore.dev>
+In-Reply-To: <357169@nixpkgs.nixlore.dev>
+References: <357169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357169#issuecomment-2486838342
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4310011ecd445313349c575cae1b771c4f1a5a41.
+It seems upstream is aware of the issue and disabled the test: https://github.com/scipy/scipy/pull/19255#issuecomment-1778438888
+
+Meaning it will not be an issue in scipy > 1.14.1

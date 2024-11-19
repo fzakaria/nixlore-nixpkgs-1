@@ -1,13 +1,13 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] home-assistant-custom-components.xiaomi_miot: 0.7.21 -> 0.7.23
-Date: Tue, 19 Nov 2024 02:58:24 +0000
-Message-ID: <356947.rc1847571246@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 03:03:16 +0000
+Message-ID: <356947.rc1847574297@nixpkgs.nixlore.dev>
 In-Reply-To: <356947.rc1847564176@nixpkgs.nixlore.dev>
 References: <356947@nixpkgs.nixlore.dev> <356947.rc1847564176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356947#discussion_r1847571246
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356947#discussion_r1847574297
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  #    from pyhap import util as pyhap_util
 > +  # ModuleNotFoundError: No module named 'pyhap'
 
-Maybe ` "after_dependencies": ["homekit"],` https://github.com/al-one/hass-xiaomi-miot/blob/c23fcd8e9b22ebcf8f7ae41b7f6afc5a5c174257/custom_components/xiaomi_miot/manifest.json#L4
+Means you need to configure `services.home-assistant.extraComponents = [ "homekit" ]` to provide the dependencies for the component.

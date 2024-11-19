@@ -1,42 +1,53 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencomposite: add meta.platforms
-Date: Tue, 19 Nov 2024 08:48:27 +0000
-Message-ID: <357198.patch.704efbd9aa34@nixpkgs.nixlore.dev>
-In-Reply-To: <357198@nixpkgs.nixlore.dev>
-References: <357198@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] nzportable: 2.0.0-indev+20241012190425 -> 2.0.0-indev+20241103095414 & refactorings
+Date: Tue, 19 Nov 2024 08:49:57 +0000
+Message-ID: <357199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357198/commits/704efbd9aa3494cf4f762737274c13e9e90ca393
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357199
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenComposite can't work on macOS as openxr-loader doesn't work on
-darwin.
+* nzportable.fteqw: remove unused plugins
+	(Silence some missing plugin errors on first launch)
+* nzportable: passthrough override graphics flags
+* **nzportable: separate run script & make it more rigorous**
+	(Depends on #361114)
+* nzportable: add desktop item & icons
+* nzportable.quakec: 0-unstable-2024-10-12-12-03-59 -> 0-unstable-2024-11-03-09-54-14
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/op/opencomposite/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index 30a18084aa32..dec0433ff336 100644
---- a/pkgs/by-name/op/opencomposite/package.nix
-+++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -11,6 +11,7 @@
-   vulkan-headers,
-   vulkan-loader,
-   xorg,
-+  openxr-loader,
- }:
- 
- stdenv.mkDerivation {
-@@ -61,5 +62,7 @@ stdenv.mkDerivation {
-     homepage = "https://gitlab.com/znixian/OpenOVR";
-     license = with lib.licenses; [ gpl3Only ];
-     maintainers = with lib.maintainers; [ Scrumplex ];
-+    # This can realistically only work on systems that support OpenXR Loader
-+    inherit (openxr-loader.meta) platforms;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357199
+base-commit: 2f9d395f057a50f8076f633c10519035fce8d773

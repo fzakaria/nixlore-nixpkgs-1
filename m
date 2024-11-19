@@ -1,27 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] falkor: init at 0.0.92
-Date: Tue, 19 Nov 2024 02:55:18 +0000
-Message-ID: <357021.rc1847569292@nixpkgs.nixlore.dev>
-In-Reply-To: <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
-References: <357021@nixpkgs.nixlore.dev> <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.xiaomi_miot: 0.7.21 -> 0.7.23
+Date: Tue, 19 Nov 2024 02:58:24 +0000
+Message-ID: <356947.rc1847571246@nixpkgs.nixlore.dev>
+In-Reply-To: <356947.rc1847564176@nixpkgs.nixlore.dev>
+References: <356947@nixpkgs.nixlore.dev> <356947.rc1847564176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357021#discussion_r1847569292
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356947#discussion_r1847571246
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/falkor/package.nix b/pkgs/by-name/fa/falkor/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_miot/package.nix
+> @@ -2,29 +2,33 @@
 > [...]
-> +
-> +  meta = {
-> +    description = "Electron-based gaming hub";
-> +    homepage = "https://github.com/Team-Falkor/app";
-> +    license = with lib.licenses; [ mit ];
-> +    maintainers = with lib.maintainers; [ icedborn ];
-> +    platforms = [ "x86_64-linux" ];
-> +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+> +    hash = "sha256-PTjkKuK+DAOmKREr0AHjFXzy4ktguD4ZOHcWuLedLH0=";
+>    };
+> 
+> -  propagatedBuildInputs = [
+> +  # Need `hap-python` or:
+> +  #   File "/nix/store/...-homeassistant-2024.11.1/lib/python3.12/site-packages/homeassistant/components/homekit/__init__.py", line 16, in <module>
+> +  #    from pyhap import util as pyhap_util
+> +  # ModuleNotFoundError: No module named 'pyhap'
 
-set hydraPlatforms = [ ]; here
+Maybe ` "after_dependencies": ["homekit"],` https://github.com/al-one/hass-xiaomi-miot/blob/c23fcd8e9b22ebcf8f7ae41b7f6afc5a5c174257/custom_components/xiaomi_miot/manifest.json#L4

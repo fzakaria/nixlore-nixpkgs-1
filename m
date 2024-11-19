@@ -1,17 +1,24 @@
-From: "roman3pm" <roman3pm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: extra features
-Date: Tue, 19 Nov 2024 16:14:02 +0000
-Message-ID: <356339.c2486151932@nixpkgs.nixlore.dev>
-In-Reply-To: <356339@nixpkgs.nixlore.dev>
-References: <356339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.320.0 -> 2.321.0
+Date: Tue, 19 Nov 2024 17:38:46 +0000
+Message-ID: <356300.c2486350513@nixpkgs.nixlore.dev>
+In-Reply-To: <356300@nixpkgs.nixlore.dev>
+References: <356300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2486151932
-X-GitHub-Login: roman3pm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356300#issuecomment-2486350513
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is replacing `iptables` with `ip6tables` is the only requirement for zapret? If so, this should be easy. I'll try to draft it within a day, could you test it, please? I'll ping you on GH.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Not a replacement, but an addition of exactly the same rule using `ip6tables`. Sure I can test this, but do not know exactly how) Any guides are welcome here
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-356300-to-release-24.05 origin/release-24.05
+cd .worktree/backport-356300-to-release-24.05
+git switch --create backport-356300-to-release-24.05
+git cherry-pick -x db1d5cf76b0bf02854eb950abe3dc0642642162e
+```

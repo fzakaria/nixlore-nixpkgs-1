@@ -1,69 +1,67 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/93] libretro.blastem: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:22:33 +0000
-Message-ID: <357228.patch.573e6d71af33@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/93] libretro.bluemsx: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:22:34 +0000
+Message-ID: <357228.patch.ee8af6d04a6f@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/573e6d71af33a6e84813dd338030491b9c9b8f30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/ee8af6d04a6f635424f88da317c025444e23bb97
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +-------
- .../emulators/retroarch/cores/blastem.nix     | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/blastem.nix
+ .../emulators/retroarch/cores.nix             |  8 +------
+ .../emulators/retroarch/cores/bluemsx.nix     | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/bluemsx.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 6a6c6abc8ae1..ed2066a7ba62 100644
+index ed2066a7ba62..948c0b35fff8 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -113,14 +113,7 @@ lib.makeScope newScope (self: rec {
+@@ -115,13 +115,7 @@ lib.makeScope newScope (self: rec {
  
-   beetle-wswan = self.callPackage ./cores/beetle-wswan.nix { };
+   blastem = self.callPackage ./cores/blastem.nix { };
  
--  blastem = mkLibretroCore {
--    core = "blastem";
+-  bluemsx = mkLibretroCore {
+-    core = "bluemsx";
 -    meta = {
--      description = "Port of BlastEm to libretro";
--      license = lib.licenses.gpl3Only;
--      platforms = lib.platforms.x86;
+-      description = "Port of BlueMSX to libretro";
+-      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  blastem = self.callPackage ./cores/blastem.nix { };
++  bluemsx = self.callPackage ./cores/bluemsx.nix { };
  
-   bluemsx = mkLibretroCore {
-     core = "bluemsx";
-diff --git a/pkgs/applications/emulators/retroarch/cores/blastem.nix b/pkgs/applications/emulators/retroarch/cores/blastem.nix
+   bsnes = mkLibretroCore {
+     core = "bsnes";
+diff --git a/pkgs/applications/emulators/retroarch/cores/bluemsx.nix b/pkgs/applications/emulators/retroarch/cores/bluemsx.nix
 new file mode 100644
-index 000000000000..395d568540ac
+index 000000000000..f3be7a2d1ca5
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/blastem.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/applications/emulators/retroarch/cores/bluemsx.nix
+@@ -0,0 +1,22 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "blastem";
-+  version = "unstable-2022-07-26";
++  core = "bluemsx";
++  version = "unstable-2024-10-22";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "blastem";
-+    rev = "277e4a62668597d4f59cadda1cbafb844f981d45";
-+    hash = "sha256-EHvKElPw8V5Z6LnMaQXBCdM4niLIlF3aBm8dRbeYXHs=";
++    repo = "bluemsx-libretro";
++    rev = "01ce142ccb85c302420cb962d1b6e6a68a6ce076";
++    hash = "sha256-h3Zpv+h6CbM1pdSOXsjN0pFUjXLn5T/R5W55VZXpMVM=";
 +  };
 +
 +  meta = {
-+    description = "Port of BlastEm to libretro";
-+    homepage = "https://github.com/libretro/blastem";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.x86;
++    description = "Port of BlueMSX to libretro";
++    homepage = "https://github.com/libretro/blueMSX-libretro";
++    license = lib.licenses.gpl2Only;
 +  };
 +}

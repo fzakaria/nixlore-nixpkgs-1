@@ -1,27 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] space-cadet-pinball: Improve packaging
-Date: Tue, 19 Nov 2024 10:44:57 +0000
-Message-ID: <354555.rc1848101828@nixpkgs.nixlore.dev>
-In-Reply-To: <354555.rc1848074808@nixpkgs.nixlore.dev>
-References: <354555@nixpkgs.nixlore.dev> <354555.rc1848074808@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 10:45:23 +0000
+Message-ID: <354555.merged.1732013123@nixpkgs.nixlore.dev>
+In-Reply-To: <354555@nixpkgs.nixlore.dev>
+References: <354555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555#discussion_r1848101828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354555
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/space-cadet-pinball/package.nix b/pkgs/by-name/sp/space-cadet-pinball/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    runHook preInstall
-> +    install -D ../bin/SpaceCadetPinball -t ${darwinApp}/MacOS
-> +    install -Dm644 ../Platform/macOS/SpaceCadetPinball.icns -t ${darwinApp}/Resources
-> +    substitute ../Platform/macOS/Info.plist ${darwinApp}/Info.plist \
-> +      --replace-fail CHANGEME_SW_VERSION ${version}
-> +    echo -n "APPL????" > ${darwinApp}/PkgInfo
-> +    runHook postInstall
-> +  '';
-
-Ah, indeed that appears to work these days. Neat.
+Merged into master as 8a312b121e3097f2410c5c48a79acf9c22e4f65e.

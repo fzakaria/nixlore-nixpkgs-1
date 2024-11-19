@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpress: 6.6.2 -> 6.7
-Date: Tue, 19 Nov 2024 21:44:51 +0000
-Message-ID: <356449.merged.1732052691@nixpkgs.nixlore.dev>
-In-Reply-To: <356449@nixpkgs.nixlore.dev>
-References: <356449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.138.0 -> 3.139.0
+Date: Tue, 19 Nov 2024 21:47:06 +0000
+Message-ID: <356448.c2486818603@nixpkgs.nixlore.dev>
+In-Reply-To: <356448@nixpkgs.nixlore.dev>
+References: <356448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356449
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356448#issuecomment-2486818603
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bdc0862bfc8ea79a34df837f977f6021e1df8d1.
+Closed in favor of #357404

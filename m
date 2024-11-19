@@ -1,17 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] desk-exec: init at 1.0.2
-Date: Tue, 19 Nov 2024 18:21:24 +0000
-Message-ID: <356280.c2486436679@nixpkgs.nixlore.dev>
-In-Reply-To: <356280@nixpkgs.nixlore.dev>
-References: <356280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Tue, 19 Nov 2024 19:32:41 +0000
+Message-ID: <356339.c2486582423@nixpkgs.nixlore.dev>
+In-Reply-To: <356339@nixpkgs.nixlore.dev>
+References: <356339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356280#issuecomment-2486436679
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2486582423
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM
-
-Thanks again!
+@voronind-com
+Maybe something like this?
+```nix
+let
+  ...
+  tables = if cfg.ipv6Support then "ip46tables" else "iptables";
+in
+  ...
+  networking.firewall.extraCommands = "${tables} -t mangle -I POSTROUTING -p tcp --dport 443 -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass";
+```

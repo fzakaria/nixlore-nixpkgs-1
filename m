@@ -1,106 +1,113 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/93] libretro.play: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:23 +0000
-Message-ID: <357228.patch.46ab30c61f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/93] libretro.ppsspp: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:24 +0000
+Message-ID: <357228.patch.215e0d401257@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/46ab30c61f7bf51f5b1446498684b78c4e21178f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/215e0d401257baf045fe9b08d6ba7bc0fc985fd8
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             | 16 +-----
- .../emulators/retroarch/cores/play.nix        | 53 +++++++++++++++++++
- 2 files changed, 54 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/play.nix
+ .../emulators/retroarch/cores.nix             | 21 +------
+ .../emulators/retroarch/cores/ppsspp.nix      | 55 +++++++++++++++++++
+ 2 files changed, 56 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/ppsspp.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index dfd2b2f76a06..41dc9c278ce3 100644
+index 41dc9c278ce3..2fc6b82c5e65 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -218,21 +218,7 @@ lib.makeScope newScope (self: rec {
+@@ -220,26 +220,7 @@ lib.makeScope newScope (self: rec {
  
-   picodrive = self.callPackage ./cores/picodrive.nix {  };
+   play = self.callPackage ./cores/play.nix {  };
  
--  play = mkLibretroCore {
--    core = "play";
--    extraBuildInputs = [ boost bzip2 curl openssl icu libGL libGLU xorg.libX11 ];
--    extraNativeBuildInputs = [ cmake ];
+-  ppsspp = mkLibretroCore {
+-    core = "ppsspp";
+-    extraNativeBuildInputs = [ cmake pkg-config python3 ];
+-    extraBuildInputs = [ libGLU libGL libzip snappy xorg.libX11 ];
 -    makefile = "Makefile";
--    cmakeFlags = [ "-DBUILD_PLAY=OFF" "-DBUILD_LIBRETRO_CORE=ON" ];
--    postBuild = "cd Source/ui_libretro";
--    # FIXME: workaround the following GCC 13 error:
--    # error: 'printf' was not declared in this scop
--    CXXFLAGS = "-include cstdio";
+-    cmakeFlags = [
+-      "-DLIBRETRO=ON"
+-      # USE_SYSTEM_FFMPEG=ON causes several glitches during video playback
+-      # See: https://github.com/NixOS/nixpkgs/issues/304616
+-      "-DUSE_SYSTEM_FFMPEG=OFF"
+-      "-DUSE_SYSTEM_SNAPPY=ON"
+-      "-DUSE_SYSTEM_LIBZIP=ON"
+-      "-DOpenGL_GL_PREFERENCE=GLVND"
+-    ];
+-    postBuild = "cd lib";
 -    meta = {
--      description = "Port of Play! to libretro";
--      license = lib.licenses.bsd2;
+-      description = "ppsspp libretro port";
+-      license = lib.licenses.gpl2Plus;
 -    };
 -  };
-+  play = self.callPackage ./cores/play.nix {  };
++  ppsspp = self.callPackage ./cores/ppsspp.nix {  };
  
-   ppsspp = mkLibretroCore {
-     core = "ppsspp";
-diff --git a/pkgs/applications/emulators/retroarch/cores/play.nix b/pkgs/applications/emulators/retroarch/cores/play.nix
+   prboom = mkLibretroCore {
+     core = "prboom";
+diff --git a/pkgs/applications/emulators/retroarch/cores/ppsspp.nix b/pkgs/applications/emulators/retroarch/cores/ppsspp.nix
 new file mode 100644
-index 000000000000..12b3ac2d6ba6
+index 000000000000..78db8a8db409
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/play.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/applications/emulators/retroarch/cores/ppsspp.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  boost,
-+  bzip2,
 +  cmake,
-+  curl,
 +  fetchFromGitHub,
-+  icu,
 +  libGL,
 +  libGLU,
++  libzip,
 +  mkLibretroCore,
-+  openssl,
++  pkg-config,
++  python3,
++  snappy,
 +  xorg,
 +}:
 +mkLibretroCore {
-+  core = "play";
-+  version = "unstable-2024-10-19";
++  core = "ppsspp";
++  version = "unstable-2024-11-15";
 +
 +  src = fetchFromGitHub {
-+    owner = "jpd002";
-+    repo = "Play-";
-+    rev = "c3cba5418b4e5618befd9c2790498cf3cf88372a";
-+    hash = "sha256-xO2Pgl1E0JFEsthTmG+Ka+NqOTWG/JeeAIa6wBWXJyc=";
++    owner = "hrydgard";
++    repo = "ppsspp";
++    rev = "2402eea4b16908ad59079bcf3fab06ba63531a3c";
++    hash = "sha256-bpeiZdcXkGWLFZOsxTGuVmo4xAiUb9v5Wf6pWkt5JV0=";
 +    fetchSubmodules = true;
 +  };
 +
++  extraNativeBuildInputs = [
++    cmake
++    pkg-config
++    python3
++  ];
 +  extraBuildInputs = [
-+    boost
-+    bzip2
-+    curl
-+    openssl
-+    icu
-+    libGL
 +    libGLU
++    libGL
++    libzip
++    snappy
 +    xorg.libX11
 +  ];
-+  extraNativeBuildInputs = [ cmake ];
 +  makefile = "Makefile";
 +  cmakeFlags = [
-+    "-DBUILD_PLAY=OFF"
-+    "-DBUILD_LIBRETRO_CORE=ON"
++    "-DLIBRETRO=ON"
++    # USE_SYSTEM_FFMPEG=ON causes several glitches during video playback
++    # See: https://github.com/NixOS/nixpkgs/issues/304616
++    "-DUSE_SYSTEM_FFMPEG=OFF"
++    "-DUSE_SYSTEM_SNAPPY=ON"
++    "-DUSE_SYSTEM_LIBZIP=ON"
++    "-DOpenGL_GL_PREFERENCE=GLVND"
 +  ];
-+  postBuild = "cd Source/ui_libretro";
-+  # FIXME: workaround the following GCC 13 error:
-+  # error: 'printf' was not declared in this scop
-+  env.CXXFLAGS = "-include cstdio";
++  postBuild = "cd lib";
 +
 +  meta = {
-+    description = "Port of Play! to libretro";
-+    homepage = "https://github.com/jpd002/Play-";
-+    license = lib.licenses.bsd2;
++    description = "PPSSPP libretro port";
++    homepage = "https://github.com/hrydgard/ppsspp";
++    license = lib.licenses.gpl2Plus;
 +  };
 +}

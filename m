@@ -1,43 +1,49 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Keyruu" <Keyruu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python311Packages.pytensor
-Date: Tue, 19 Nov 2024 19:32:55 +0000
-Message-ID: <357369@nixpkgs.nixlore.dev>
+Subject: Kanidm can't read secrets from /run/secrets
+Date: Tue, 19 Nov 2024 19:36:17 +0000
+Message-ID: <357370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357369
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357370
+X-GitHub-Login: Keyruu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+## Describe the bug
+
+`services.kanidm` can't read from /run/secrets. This is an issue when you try to use `services.kanidm.provision` and specify `adminPasswordFile`, `idmAdminPasswordFile` or any OAuth2 `basicSecretFile`. The systemd service will throw a `No such file or directory` error.
 
 ## Steps To Reproduce
 
 Steps to reproduce the behavior:
 
-1. `nix build .#python311Packages.pytensor`, where `.` contains the current nixpkgs master.
+1. Enable `services.kanidm.enableServer` and configure it
+2. Enable `services.kanidm.provision.enable` and provide `services.kanidm.provision.adminPasswordFile` and/or `services.kanidm.provision.idmAdminPasswordFile` with a file from `/run/secrets` like with sops-nix.
+3. The service can't start now.
 
-## Build log
+## Expected behavior
 
-Build Log
-```
-evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
-error: hash mismatch in fixed-output derivation '/nix/store/yqb9jx0gc7ii6hvf3alyhh3i46y1c4qd-source.drv':
-         specified: sha256-+YdUZj5Edbm+jm6s/0RflQVVQg3enBwlmBwpLrk3534=
-            got:    sha256-RhicZSVkaDtIngIOvzyEQ+VMZwdV45wDk7e7bThTIh8=
-error: 1 dependencies of derivation '/nix/store/n11gaglhkvwh7lv6il18746r6yay833d-python3.11-pytensor-2.26.3.drv' failed to build
-```
+The service should start and be able to read from the provided file paths
+
+## Additional context
+
+The service should either provide an option to let the user provide addition `BindReadOnlyPaths` or should automatically add the paths you provide in the config.
+
 ## Metadata
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.19700101.dirty`
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.7.1`
  - multi-user?: `yes`
- - sandbox: `yes`
+ - sandbox: `no`
  - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/1b3nl1m5dgb1866c6nvwvwk2i5kjs27z-source`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/hfz1qqd0z8amlgn8qwich1dvkmldik36-source`
 
 ## Notify maintainers
 
-@bcdarwin, @ferrine
+@Flakebi 
+@oddlama 
 
 ---
 
@@ -51,4 +57,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/357369
+GitHub: https://github.com/NixOS/nixpkgs/issues/357370

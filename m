@@ -1,32 +1,38 @@
-From: "Florian Agbuya" <fa@m-labs.ph>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flarum: fix 'mysql' has been renamed to/replaced by 'mariadb'
-Date: Tue, 19 Nov 2024 01:25:43 +0000
-Message-ID: <357130.patch.99e26dd556a9@nixpkgs.nixlore.dev>
-In-Reply-To: <357130@nixpkgs.nixlore.dev>
-References: <357130@nixpkgs.nixlore.dev>
+Subject: Package request: passepartui
+Date: Tue, 19 Nov 2024 01:38:36 +0000
+Message-ID: <357131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357130/commits/99e26dd556a9855863230568beddf7a88352feea
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357131
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75a6be16843c6bb8e173d5be765b04c6f56f4537)
----
- nixos/modules/services/web-apps/flarum.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Project description
 
-diff --git a/nixos/modules/services/web-apps/flarum.nix b/nixos/modules/services/web-apps/flarum.nix
-index 129f5a282681..219fd713fa5c 100644
---- a/nixos/modules/services/web-apps/flarum.nix
-+++ b/nixos/modules/services/web-apps/flarum.nix
-@@ -163,7 +163,7 @@ in {
- 
-     services.mysql = mkIf cfg.enable {
-       enable = true;
--      package = pkgs.mysql;
-+      package = pkgs.mariadb;
-       ensureDatabases = [cfg.database.database];
-       ensureUsers = [
-         {
+A TUI for pass
+
+## Metadata
+
+* homepage URL: https://github.com/kardwen/passepartui
+* source URL: https://github.com/kardwen/passepartui
+* license: gpl3+ 
+* platforms: unix, linux, darwin, ...
+
+![image](https://github.com/user-attachments/assets/e4745173-6ffe-431c-98cb-ac36d3f7fce0)
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357131

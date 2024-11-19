@@ -1,16 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] gnuradio3_8: remove
-Date: Tue, 19 Nov 2024 08:47:57 +0000
-Message-ID: <356976.c2485060236@nixpkgs.nixlore.dev>
-In-Reply-To: <356976@nixpkgs.nixlore.dev>
-References: <356976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
+Date: Tue, 19 Nov 2024 08:50:34 +0000
+Message-ID: <356862.c2485065855@nixpkgs.nixlore.dev>
+In-Reply-To: <356862@nixpkgs.nixlore.dev>
+References: <356862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356976#issuecomment-2485060236
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#issuecomment-2485065855
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not have time to take a closer look, but there seems to be a branch of qradiolink that is compatible with gr-3.10:
-https://github.com/qradiolink/qradiolink/tree/gr_3.10
+Please squash this into a single `tree-wide` commit. Switching the entire tree is one logical step; we don't need one commit per file changed.

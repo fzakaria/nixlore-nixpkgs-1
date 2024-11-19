@@ -1,67 +1,67 @@
-From: "ShawnToubeau" <shawntoubeau@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-alloy-db-auth-proxy: init at 1.11.3
-Date: Tue, 19 Nov 2024 22:35:14 +0000
-Message-ID: <357420.patch.93382b5e83e7@nixpkgs.nixlore.dev>
-In-Reply-To: <357420@nixpkgs.nixlore.dev>
-References: <357420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
+Date: Tue, 19 Nov 2024 22:38:45 +0000
+Message-ID: <357390.c2486895216@nixpkgs.nixlore.dev>
+In-Reply-To: <357390@nixpkgs.nixlore.dev>
+References: <357390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357420/commits/93382b5e83e762432dbce263c21ba79dc6553dcc
-X-GitHub-Login: sage-toubeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357390#issuecomment-2486895216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../go/google-alloydb-auth-proxy/package.nix  | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-new file mode 100644
-index 000000000000..74853ac87bec
---- /dev/null
-+++ b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "google-alloydb-auth-proxy";
-+  version = "1.11.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "GoogleCloudPlatform";
-+    repo = "alloydb-auth-proxy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MjLnGsZ4xoZpyjJQbBd3vihIA2sZ7AAhnW8Xtu7Au+U=";
-+  };
-+
-+  subPackages = [ "." ];
-+
-+  vendorHash = "sha256-uUv/PqfuMAAwfcD2Sk36NcDoVWTrIVNxfoKM7cpFG5A=";
-+
-+  checkFlags = [
-+    "-short"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Utility for connecting securely to your AlloyDB instances";
-+    longDescription = ''
-+      The AlloyDB Auth Proxy is a binary that provides IAM-based authorization and encryption when connecting to an AlloyDB instance.
-+
-+      See the Connecting Overview page for more information on connecting to an AlloyDB instance, or the About the proxy page for details on how the AlloyDB Auth Proxy works.
-+    '';
-+    homepage = "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy";
-+    changelog = "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ShawnToubeau ];
-+    mainProgram = "alloydb-auth-proxy";
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357390`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 42 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-appconfig
+- python311Packages.mypy-boto3-appconfig.dist
+- python311Packages.mypy-boto3-autoscaling
+- python311Packages.mypy-boto3-autoscaling.dist
+- python311Packages.mypy-boto3-cloudformation
+- python311Packages.mypy-boto3-cloudformation.dist
+- python311Packages.mypy-boto3-connect
+- python311Packages.mypy-boto3-connect.dist
+- python311Packages.mypy-boto3-customer-profiles
+- python311Packages.mypy-boto3-customer-profiles.dist
+- python311Packages.mypy-boto3-ec2
+- python311Packages.mypy-boto3-ec2.dist
+- python311Packages.mypy-boto3-ecs
+- python311Packages.mypy-boto3-ecs.dist
+- python311Packages.mypy-boto3-iotsitewise
+- python311Packages.mypy-boto3-iotsitewise.dist
+- python311Packages.mypy-boto3-rds
+- python311Packages.mypy-boto3-rds-data
+- python311Packages.mypy-boto3-rds-data.dist
+- python311Packages.mypy-boto3-rds.dist
+- python312Packages.mypy-boto3-appconfig
+- python312Packages.mypy-boto3-appconfig.dist
+- python312Packages.mypy-boto3-autoscaling
+- python312Packages.mypy-boto3-autoscaling.dist
+- python312Packages.mypy-boto3-cloudformation
+- python312Packages.mypy-boto3-cloudformation.dist
+- python312Packages.mypy-boto3-connect
+- python312Packages.mypy-boto3-connect.dist
+- python312Packages.mypy-boto3-customer-profiles
+- python312Packages.mypy-boto3-customer-profiles.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-ecs
+- python312Packages.mypy-boto3-ecs.dist
+- python312Packages.mypy-boto3-iotsitewise
+- python312Packages.mypy-boto3-iotsitewise.dist
+- python312Packages.mypy-boto3-rds
+- python312Packages.mypy-boto3-rds-data
+- python312Packages.mypy-boto3-rds-data.dist
+- python312Packages.mypy-boto3-rds.dist

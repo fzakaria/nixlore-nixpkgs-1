@@ -1,26 +1,64 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waypipe: 0.9.1 -> 0.9.2
-Date: Tue, 19 Nov 2024 07:05:11 +0000
-Message-ID: <357168.c2484853932@nixpkgs.nixlore.dev>
-In-Reply-To: <357168@nixpkgs.nixlore.dev>
-References: <357168@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.billiard (test timeout)
+Date: Tue, 19 Nov 2024 07:10:35 +0000
+Message-ID: <357170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357168#issuecomment-2484853932
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357170
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Steps To Reproduce
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. build `python3Packages.billiard`
 
-Command: `nixpkgs-review pr 357168`
+## Build log
+
+Build Log
+```
+=================================== FAILURES ===================================
+_______________ test_pool.test_on_ready_counter_is_synchronized ________________
+
+self = <t.unit.test_pool.test_pool object at 0x7ffff5bfa9f0>
+
+    def test_on_ready_counter_is_synchronized(self):
+        for ctx in ('spawn', 'fork', 'forkserver'):
+            pool = billiard.pool.Pool(processes=1, context=get_context(ctx))
+>           pool.apply_async(func, (1,)).get(1)
+
+t/unit/test_pool.py:53:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <ApplyResult: 7 ack:False ready:False>, timeout = 1
+
+    def get(self, timeout=None):
+        self.wait(timeout)
+        if not self.ready():
+>           raise TimeoutError
+E           multiprocessing.context.TimeoutError
+
+billiard/pool.py:1785: TimeoutError
+```
+## Metadata
+
+doesn't matter
+
+## Notify maintainers
+
+@NickCao
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- waypipe
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357170

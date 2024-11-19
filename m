@@ -1,96 +1,17 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.outlines: 0.0.46 -> 0.1.13
-Date: Tue, 19 Nov 2024 15:52:57 +0000
-Message-ID: <357313.patch.5671da528ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <357313@nixpkgs.nixlore.dev>
-References: <357313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.eventlet: disable flaky test
+Date: Tue, 19 Nov 2024 15:55:43 +0000
+Message-ID: <357311.r2445906139@nixpkgs.nixlore.dev>
+In-Reply-To: <357311@nixpkgs.nixlore.dev>
+References: <357311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313/commits/5671da528ce770e2bf17f881d239625025495712
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357311#pullrequestreview-2445906139
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/outlines/default.nix       | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
-index 82128f2383cb..f29fdac01667 100644
---- a/pkgs/development/python-modules/outlines/default.nix
-+++ b/pkgs/development/python-modules/outlines/default.nix
-@@ -4,56 +4,60 @@
-   fetchFromGitHub,
-   setuptools,
-   setuptools-scm,
-+  airportsdata,
-   interegular,
-   cloudpickle,
-   datasets,
-   diskcache,
--  joblib,
-+  jinja2,
-   jsonschema,
--  pyairports,
-+  numpy,
-+  outlines-core,
-   pycountry,
-   pydantic,
-   lark,
-   nest-asyncio,
--  numba,
--  scipy,
-+  referencing,
-+  requests,
-   torch,
-   transformers,
- }:
- 
- buildPythonPackage rec {
-   pname = "outlines";
--  version = "0.0.46";
-+  version = "0.1.13";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "outlines-dev";
--    repo = pname;
-+    repo = "outlines";
-     tag = version;
--    hash = "sha256-6VH9BcMRVRf2xvLcK3GNA1pGgAOs95UOlFQ6KxHXwKo=";
-+    hash = "sha256-HuJqLbBHyoyY5ChQQi+9ftvPjLuh63Guk2w6KSZxq6s=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-+    airportsdata
-     interegular
-     cloudpickle
-     datasets
-     diskcache
--    joblib
-+    jinja2
-     jsonschema
-+    outlines-core
-     pydantic
-     lark
-     nest-asyncio
--    numba
--    scipy
-+    numpy
-+    referencing
-+    requests
-     torch
-     transformers
-     pycountry
--    pyairports
-   ];
- 
-   checkPhase = ''
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

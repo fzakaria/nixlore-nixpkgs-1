@@ -1,15 +1,17 @@
-From: "jljox" <jljox@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add jljox
-Date: Tue, 19 Nov 2024 06:08:43 +0000
-Message-ID: <357163.c2484783669@nixpkgs.nixlore.dev>
-In-Reply-To: <357163@nixpkgs.nixlore.dev>
-References: <357163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oggvideotools: fix compilation with clang
+Date: Tue, 19 Nov 2024 06:24:31 +0000
+Message-ID: <357139.r2444382441@nixpkgs.nixlore.dev>
+In-Reply-To: <357139@nixpkgs.nixlore.dev>
+References: <357139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357163#issuecomment-2484783669
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357139#pullrequestreview-2444382441
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@superherointj Please review when you have time. Related to PR review comment https://github.com/NixOS/nixpkgs/pull/355668#issuecomment-2481637337
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

@@ -1,39 +1,49 @@
-From: "Emily" <vcs@emily.moe>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] fb303: remove `with lib;`
-Date: Tue, 19 Nov 2024 15:14:53 +0000
-Message-ID: <357299.patch.96a8b82093f2@nixpkgs.nixlore.dev>
-In-Reply-To: <357299@nixpkgs.nixlore.dev>
-References: <357299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pkgs.openvino: unpin gcc12Stdenv
+Date: Tue, 19 Nov 2024 15:25:05 +0000
+Message-ID: <357302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/96a8b82093f2194b2052ee2b2b4b78a591d8cd90
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357302
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa9cad876b6bfbfcf50974a9f5deafa267abf532)
----
- pkgs/by-name/fb/fb303/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Pinning stdenv for openvino is not required. Furthermore, pinning caused unexpected problems with linking the openvino build with liblevel-zero due to older libc++ got loaded before new got requested. See
+- https://github.com/NixOS/nixpkgs/issues/348739
+- https://github.com/NixOS/nixpkgs/issues/356681
 
-diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index bac97c6ec253..a87d0a5a7fd1 100644
---- a/pkgs/by-name/fb/fb303/package.nix
-+++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -43,11 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
-       (darwinMinVersionHook "11.0")
-     ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Base Thrift service and a common set of functionality for querying stats, options, and other information from a service";
-     homepage = "https://github.com/facebook/fb303";
--    license = licenses.asl20;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ kylesferrazza ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ kylesferrazza ];
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357302
+base-commit: 17840289bd67af6bb488e41b956a5711240ebe93

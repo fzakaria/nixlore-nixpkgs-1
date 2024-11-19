@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPypi: passthru pname, version and format
-Date: Tue, 19 Nov 2024 14:23:14 +0000
-Message-ID: <357204.closed.1732026194@nixpkgs.nixlore.dev>
-In-Reply-To: <357204@nixpkgs.nixlore.dev>
-References: <357204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbuild: find system toolchain on macOS Sonoma and earlier
+Date: Tue, 19 Nov 2024 14:24:49 +0000
+Message-ID: <357132.rc1848461340@nixpkgs.nixlore.dev>
+In-Reply-To: <357132.patch.82a00b78e4e5@nixpkgs.nixlore.dev>
+References: <357132@nixpkgs.nixlore.dev> <357132.patch.82a00b78e4e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357204
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357132#discussion_r1848461340
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
+> @@ -12,12 +11,17 @@ index 9d6d4576d7..73aabc3d42 100644
+> [...]
+> 
+> -+#define SYSTEM_DEVELOPER_DIR "/private/var/select/developer_dir"
+> ++namespace {
+> ++  const std::vector<const std::string> kSystemDeveloperDirs = {
+> ++    "/private/var/select/developer_dir",
+> ++    "/private/var/db/xcode_select_link"
+> ++  };
+> ++}
+
+I wonder whether we could get away with (ab)using `__builtin_available` to do the check based on the runtime version, but this is also fine (especially if the old link could remain and continue working after an upgrade).

@@ -1,17 +1,17 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit: 3.0.3 -> 3.0.4
-Date: Tue, 19 Nov 2024 06:16:19 +0000
-Message-ID: <357016.r2444372104@nixpkgs.nixlore.dev>
-In-Reply-To: <357016@nixpkgs.nixlore.dev>
-References: <357016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
+Date: Tue, 19 Nov 2024 06:43:17 +0000
+Message-ID: <356826.r2444408559@nixpkgs.nixlore.dev>
+In-Reply-To: <356826@nixpkgs.nixlore.dev>
+References: <356826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357016#pullrequestreview-2444372104
-X-GitHub-Login: kraanzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#pullrequestreview-2444408559
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: kraanzu <kraanzu@users.noreply.github.com>
+A meta attribute is required

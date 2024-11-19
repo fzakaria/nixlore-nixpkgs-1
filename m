@@ -1,72 +1,36 @@
-From: "Sander" <hey@sandydoo.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: migrate to the new macOS SDK
-Date: Tue, 19 Nov 2024 16:57:32 +0000
-Message-ID: <357333.patch.e7e3755d3502@nixpkgs.nixlore.dev>
-In-Reply-To: <357333@nixpkgs.nixlore.dev>
-References: <357333@nixpkgs.nixlore.dev>
+Subject: Package request: afusion
+Date: Tue, 19 Nov 2024 16:59:54 +0000
+Message-ID: <357334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357333/commits/e7e3755d350284d9fd09c173e464ed56b4eed0e7
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357334
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/amqp/rabbitmq-server/default.nix | 23 ++++++-------------
- pkgs/top-level/all-packages.nix               |  1 -
- 2 files changed, 7 insertions(+), 17 deletions(-)
+## Project description
 
-diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
-index 383ab5af129f..35fb42ed8ec2 100644
---- a/pkgs/servers/amqp/rabbitmq-server/default.nix
-+++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
-@@ -20,9 +20,6 @@
-   gnused,
-   systemd,
-   glibcLocales,
--  AppKit,
--  Carbon,
--  Cocoa,
-   nixosTests,
-   which,
- }:
-@@ -62,19 +59,13 @@ stdenv.mkDerivation rec {
-     which
-   ];
- 
--  buildInputs =
--    [
--      erlang
--      elixir
--      libxml2
--      libxslt
--      glibcLocales
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      AppKit
--      Carbon
--      Cocoa
--    ];
-+  buildInputs = [
-+    erlang
-+    elixir
-+    libxml2
-+    libxslt
-+    glibcLocales
-+  ];
- 
-   outputs = [
-     "out"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba67980dc0d3..4b1626cc964b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12240,7 +12240,6 @@ with pkgs;
-   qremotecontrol-server = libsForQt5.callPackage ../servers/misc/qremotecontrol-server { };
- 
-   rabbitmq-server = callPackage ../servers/amqp/rabbitmq-server {
--    inherit (darwin.apple_sdk.frameworks) AppKit Carbon Cocoa;
-     erlang = erlang_26;
-   };
- 
+AFusion is a user-friendly graphical interface designed to simplify the process of AlphaFold 3 predictions, making it accessible to users who prefer a GUI over command-line interactions.
+
+## Metadata
+
+* homepage URL: https://alphafold3-gui.readthedocs.io/
+* source URL: https://github.com/Hanziwww/AlphaFold3-GUI
+* license: gpl-3.0
+* platforms: linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357334

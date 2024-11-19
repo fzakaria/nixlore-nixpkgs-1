@@ -1,27 +1,38 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draupnir: init at 2.0.0-beta.6
-Date: Tue, 19 Nov 2024 23:29:38 +0000
-Message-ID: <342893.rc1849275295@nixpkgs.nixlore.dev>
-In-Reply-To: <342893.rc1765829600@nixpkgs.nixlore.dev>
-References: <342893@nixpkgs.nixlore.dev> <342893.rc1765829600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poac: 0.5.1 -> 0.10.1
+Date: Tue, 19 Nov 2024 23:37:34 +0000
+Message-ID: <342790.c2486986276@nixpkgs.nixlore.dev>
+In-Reply-To: <342790@nixpkgs.nixlore.dev>
+References: <342790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342893#discussion_r1849275295
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342790#issuecomment-2486986276
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  npmRebuildFlags = [ "--build-from-source" ];
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ sqlite ];
-> +
-> +  # TODO: move to preNpmRebuild
-> +  preBuild = ''
-> +    rm -r node_modules/better-sqlite3/{build,deps/common.gypi,deps/sqlite3.gyp,deps/sqlite3}
+> Does not build for me on x86-64-linux
+> 
+> ```
+> these 2 derivations will be built:
+>   /nix/store/j233j3wjp48bmaa3drlvcgin8yqqwsrm-source.drv
+>   /nix/store/rqkxj3fvxycwfihldxacqygrsnq5jr7k-poac-0.10.1.drv
+> building '/nix/store/j233j3wjp48bmaa3drlvcgin8yqqwsrm-source.drv'...
+> exporting https://github.com/poac-dev/poac.git (rev refs/tags/v0.10.1) into /nix/store/lv14b5dvzrbydr0xxxk2s4nqq6kn7f32-source
+> Initialized empty Git repository in /nix/store/lv14b5dvzrbydr0xxxk2s4nqq6kn7f32-source/.git/
+> fatal: couldn't find remote ref refs/tags/v0.10.1
+> remote: Enumerating objects: 156, done.
+> remote: Counting objects: 100% (156/156), done.
+> remote: Compressing objects: 100% (143/143), done.
+> remote: Total 156 (delta 8), reused 80 (delta 6), pack-reused 0 (from 0)
+> Receiving objects: 100% (156/156), 126.76 KiB | 3.96 MiB/s, done.
+> Resolving deltas: 100% (8/8), done.
+> From https://github.com/poac-dev/poac
+>  * branch            HEAD       -> FETCH_HEAD
+> fatal: Not a valid object name 
+> Unrecognized git object type: 
+> Unable to checkout refs/tags/v0.10.1 from https://github.com/poac-dev/poac.git.
+> ```
 
-Correct.
+Thank you very much. I had fixed that.

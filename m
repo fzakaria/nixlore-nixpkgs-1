@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.orange3: setup direct dependencies to fetch from GitHub + bump
-Date: Tue, 19 Nov 2024 08:31:50 +0000
-Message-ID: <354279.r2444707637@nixpkgs.nixlore.dev>
-In-Reply-To: <354279@nixpkgs.nixlore.dev>
-References: <354279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apfsprogs: 0-unstable-2024-09-27 -> 0.2.0
+Date: Tue, 19 Nov 2024 08:31:55 +0000
+Message-ID: <354191.c2485026337@nixpkgs.nixlore.dev>
+In-Reply-To: <354191@nixpkgs.nixlore.dev>
+References: <354191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354279#pullrequestreview-2444707637
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354191#issuecomment-2485026337
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg build apfsprogs

@@ -1,93 +1,45 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylua: 0.20.0 -> 2.0.1
-Date: Tue, 19 Nov 2024 02:41:14 +0000
-Message-ID: <357129.c2484588339@nixpkgs.nixlore.dev>
-In-Reply-To: <357129@nixpkgs.nixlore.dev>
-References: <357129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] oggvideotools: fix compilation with clang
+Date: Tue, 19 Nov 2024 02:47:20 +0000
+Message-ID: <357139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357129#issuecomment-2484588339
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357139
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357129`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- sile
-- sile.dev
-- sile.doc
-- sile.man
-- stylua
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- sile
-- sile.dev
-- sile.doc
-- sile.man
-
-  :white_check_mark: 1 package built:
-
-- stylua
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- sile
-- sile.dev
-- sile.doc
-- sile.man
-
-  :white_check_mark: 1 package built:
-
-- stylua
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Error log in x86_64-darwin
-```
-error: builder for '/nix/store/3d3a87fh7vxp9yzw61yxddjy0j6d7wv5-sile-0.15.6.drv' failed with exit code 2;
-       last 25 log lines:
-       >                 ...
-       >             "_lua_typename", referenced from:
-       >                 mlua::util::to_string::hd2ada0accf1a0f56 in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.15.rcgu.o)
-       >                 mlua::state::raw::RawLua::get_userdata_type_id::h16202276768eed50 in libsile-1248fd9c84a44daa.rlib(sile-1248fd9c84a44daa.sile.fc8ba726b3d62b50-cgu.04.rcgu.o)
-       >                 mlua_sys::lua52::compat::luaL_tolstring::h6d757582c691b372 in libmlua_sys-6d6bcabcd53faafb.rlib(mlua_sys-6d6bcabcd53faafb.mlua_sys.b647151f90a13d81-cgu.0.rcgu.o)
-       >             "_lua_xmove", referenced from:
-       >                 mlua::state::raw::RawLua::create_table_with_capacity::h77102513d2c9aadb in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.03.rcgu.o)
-       >                 mlua::state::raw::RawLua::push_value::h6fd413bb9d9c29a3 in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.03.rcgu.o)
-       >                 mlua::state::raw::RawLua::stack_value::h1b9bf19a3e7e8afe in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.03.rcgu.o)
-       >                 mlua::state::raw::RawLua::create_callback::h232c9887c454666e in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.03.rcgu.o)
-       >                 mlua::state::util::callback_error_ext::PreallocatedFailure::use::h8115ee39dd96558e in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.13.rcgu.o)
-       >                 mlua::state::util::callback_error_ext::PreallocatedFailure::release::h2cc5717dd500e94e in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.13.rcgu.o)
-       >                 mlua::state::Lua::coerce_string::h5c9a44cb6587b72e in libmlua-ca364491aa9b1beb.rlib(mlua-ca364491aa9b1beb.mlua.89b56ef6b6e8dc5f-cgu.07.rcgu.o)
-       >                 ...
-       >           ld: symbol(s) not found for architecture x86_64
-       >           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
-       >           
-       >
-       > error: could not compile `rusile` (lib) due to 1 previous error
-       > install: cannot stat './target/release/librusile.so': No such file or directory
-       > make[2]: *** [Makefile:1946: rusile.so] Error 1
-       > make[2]: Leaving directory '/private/tmp/nix-build-sile-0.15.6.drv-0/sile-0.15.6'
-       > make[1]: *** [Makefile:1152: all-recursive] Error 1
-       > make[1]: Leaving directory '/private/tmp/nix-build-sile-0.15.6.drv-0/sile-0.15.6'
-       > make: *** [Makefile:738: all] Error 2
-       For full logs, run 'nix log /nix/store/3d3a87fh7vxp9yzw61yxddjy0j6d7wv5-sile-0.15.6.drv'.
-error: 1 dependencies of derivation '/nix/store/nsq834lyv8bg0bxkc87ldrgqrnxngq91-review-shell.drv' failed to build
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357139
+base-commit: d0607c01b32939ecdd044c409fa98805d4c4ba7c

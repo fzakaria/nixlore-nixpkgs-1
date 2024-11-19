@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "evris99" <evris99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] convert-to-import-cargo-lock: convert to callPackage style and wrap program
-Date: Tue, 19 Nov 2024 14:18:42 +0000
-Message-ID: <327018.closed.1732025922@nixpkgs.nixlore.dev>
-In-Reply-To: <327018@nixpkgs.nixlore.dev>
-References: <327018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
+Date: Tue, 19 Nov 2024 22:16:18 +0000
+Message-ID: <326945.c2486863702@nixpkgs.nixlore.dev>
+In-Reply-To: <326945@nixpkgs.nixlore.dev>
+References: <326945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327018
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#issuecomment-2486863702
+X-GitHub-Login: evris99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you @errnoh for your helpful suggestions!
+
+I incorporated them into the PR.

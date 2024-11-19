@@ -1,12 +1,12 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/93] libretro.mame2003: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:01 +0000
-Message-ID: <357228.patch.2aff23484753@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/93] libretro.mame2003-plus: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:02 +0000
+Message-ID: <357228.patch.5dab5710c5c1@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/2aff2348475301282b5572a8ed3ad7e6e5015faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/5dab5710c5c11fbab7bef13c3291cbdc86e28118
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../emulators/retroarch/cores.nix             | 10 +-------
- .../emulators/retroarch/cores/mame2003.nix    | 25 +++++++++++++++++++
+ .../retroarch/cores/mame2003-plus.nix         | 25 +++++++++++++++++++
  2 files changed, 26 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/mame2003.nix
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index ed809ceaa73d..27e6feed4d96 100644
+index 27e6feed4d96..aaec6a7f9d89 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -173,15 +173,7 @@ lib.makeScope newScope (self: rec {
+@@ -175,15 +175,7 @@ lib.makeScope newScope (self: rec {
  
-   mame2000 = self.callPackage ./cores/mame2000.nix {  };
+   mame2003 = self.callPackage ./cores/mame2003.nix {  };
  
--  mame2003 = mkLibretroCore {
--    core = "mame2003";
+-  mame2003-plus = mkLibretroCore {
+-    core = "mame2003-plus";
 -    makefile = "Makefile";
 -    meta = {
--      description = "Port of MAME ~2003 to libretro, compatible with MAME 0.78 sets";
+-      description = "Port of MAME ~2003+ to libretro, compatible with MAME 0.78 sets";
 -      # MAME license, non-commercial clause
 -      license = lib.licenses.unfreeRedistributable;
 -    };
 -  };
-+  mame2003 = self.callPackage ./cores/mame2003.nix {  };
++  mame2003-plus = self.callPackage ./cores/mame2003-plus.nix {  };
  
-   mame2003-plus = mkLibretroCore {
-     core = "mame2003-plus";
-diff --git a/pkgs/applications/emulators/retroarch/cores/mame2003.nix b/pkgs/applications/emulators/retroarch/cores/mame2003.nix
+   mame2010 = mkLibretroCore {
+     core = "mame2010";
+diff --git a/pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix b/pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix
 new file mode 100644
-index 000000000000..96786a4c1a0e
+index 000000000000..048211d985c3
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/mame2003.nix
++++ b/pkgs/applications/emulators/retroarch/cores/mame2003-plus.nix
 @@ -0,0 +1,25 @@
 +{
 +  lib,
@@ -51,21 +51,21 @@ index 000000000000..96786a4c1a0e
 +  mkLibretroCore,
 +}:
 +mkLibretroCore {
-+  core = "mame2003";
++  core = "mame2003-plus";
 +  version = "unstable-2024-11-01";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "mame2003-libretro";
-+    rev = "6d543115531fc96422b73c989a628600cacbea50";
-+    hash = "sha256-jFzFQVB0uiSRa82sq1fiMEXyzzDJqRANNgq5hj/ZAl4=";
++    repo = "mame2003-plus-libretro";
++    rev = "b00ea1c9574126d75ae7b80c3b41e1186421fc1d";
++    hash = "sha256-Zq4P5UsZh3p9/zasfTC+pzWiLAo7T2qAgZw4bJ4ADdM=";
 +  };
 +
 +  makefile = "Makefile";
 +
 +  meta = {
-+    description = "Port of MAME ~2003 to libretro, compatible with MAME 0.78 sets";
-+    homepage = "https://github.com/libretro/mame2003-libretro";
++    description = "Port of MAME ~2003+ to libretro, compatible with MAME 0.78 sets";
++    homepage = "https://github.com/libretro/mame2003-plus-libretro";
 +    # MAME license, non-commercial clause
 +    license = lib.licenses.unfreeRedistributable;
 +  };

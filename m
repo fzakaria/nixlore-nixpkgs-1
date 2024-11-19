@@ -1,59 +1,54 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-kde: 2022-05-01-unstable-2024-11-01 -> 2024-11-18
-Date: Tue, 19 Nov 2024 19:31:54 +0000
-Message-ID: <357368.patch.db29b761820c@nixpkgs.nixlore.dev>
-In-Reply-To: <357368@nixpkgs.nixlore.dev>
-References: <357368@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.pytensor
+Date: Tue, 19 Nov 2024 19:32:55 +0000
+Message-ID: <357369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357368/commits/db29b761820cfde69a6f5a154ab3dc766bec608d
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357369
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vinceliuice/whitesur-kde/compare/efba411e11f8f4d3219bffb393d25afae62eacf2...2024-11-18
----
- pkgs/data/themes/whitesur-kde/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/data/themes/whitesur-kde/default.nix b/pkgs/data/themes/whitesur-kde/default.nix
-index 2a7cada3a46a..b85767e631b3 100644
---- a/pkgs/data/themes/whitesur-kde/default.nix
-+++ b/pkgs/data/themes/whitesur-kde/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenvNoCC
- , fetchFromGitHub
--, unstableGitUpdater
-+, gitUpdater
- }:
- 
- # NOTE:
-@@ -25,14 +25,14 @@
- #     ];
- # };
- 
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation rec {
-   pname = "whitesur-kde";
--  version = "2022-05-01-unstable-2024-11-01";
-+  version = "2024-11-18";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = "whitesur-kde";
--    rev = "efba411e11f8f4d3219bffb393d25afae62eacf2";
-+    rev = version;
-     hash = "sha256-052mKpf8e5pSecMzaWB3McOZ/uAqp/XGJjcVWnlKPLE=";
-   };
- 
-@@ -65,7 +65,7 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = gitUpdater { };
- 
-   meta = {
-     description = "MacOS big sur like theme for KDE Plasma desktop";
+Steps to reproduce the behavior:
+
+1. `nix build .#python311Packages.pytensor`, where `.` contains the current nixpkgs master.
+
+## Build log
+
+Build Log
+```
+evaluation warning: CUDA versions older than 12.0 will be removed in Nixpkgs 25.05; see the 24.11 release notes for more information
+error: hash mismatch in fixed-output derivation '/nix/store/yqb9jx0gc7ii6hvf3alyhh3i46y1c4qd-source.drv':
+         specified: sha256-+YdUZj5Edbm+jm6s/0RflQVVQg3enBwlmBwpLrk3534=
+            got:    sha256-RhicZSVkaDtIngIOvzyEQ+VMZwdV45wDk7e7bThTIh8=
+error: 1 dependencies of derivation '/nix/store/n11gaglhkvwh7lv6il18746r6yay833d-python3.11-pytensor-2.26.3.drv' failed to build
+```
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/1b3nl1m5dgb1866c6nvwvwk2i5kjs27z-source`
+
+## Notify maintainers
+
+@bcdarwin, @ferrine
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357369

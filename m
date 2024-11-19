@@ -1,19 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "summersamara" <summersamara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Cargo.lock` considered harmful
-Date: Sat, 16 Nov 2024 18:57:22 +0000
-Message-ID: <327063.c2480736771@nixpkgs.nixlore.dev>
-In-Reply-To: <327063@nixpkgs.nixlore.dev>
-References: <327063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] visual-hexdiff: init at 0.0.53
+Date: Tue, 19 Nov 2024 00:40:53 +0000
+Message-ID: <327172.rc1847483095@nixpkgs.nixlore.dev>
+In-Reply-To: <327172.rc1840529354@nixpkgs.nixlore.dev>
+References: <327172@nixpkgs.nixlore.dev> <327172.rc1840529354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2480736771
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327172#discussion_r1847483095
+X-GitHub-Login: summersamara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/NixOS/nixpkgs/pull/349360 got merged, I believe we can start removing these Cargo.locks from our tarballs
+> diff --git a/pkgs/by-name/vi/visual-hexdiff/package.nix b/pkgs/by-name/vi/visual-hexdiff/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +# Fix compiler error that wants a string literal as format string for `wprintw`
+> +  prePatch = ''
+> +    substituteInPlace sel_file.c \
+> +      --replace 'wprintw(win, txt_aide_fs[foo]);' 'wprintw(win, "%s", txt_aide_fs[foo]);'
+> +  '';
+> +
+> +  patches = [
+> +    # Some changes the debian/ubuntu developers made over the original source code
 
-Started with https://github.com/NixOS/nixpkgs/pull/356385 https://github.com/NixOS/nixpkgs/pull/356539
-
-Though we probably need a script to migrate all of them
+added a link to the associated changelog

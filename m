@@ -1,39 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] path-of-building.data: 2.49.0 -> 2.49.2
-Date: Tue, 19 Nov 2024 16:28:17 +0000
-Message-ID: <357324.patch.d7fa8356942c@nixpkgs.nixlore.dev>
-In-Reply-To: <357324@nixpkgs.nixlore.dev>
-References: <357324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] showtime: 46.3 -> 47.0
+Date: Tue, 19 Nov 2024 16:28:40 +0000
+Message-ID: <357325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357324/commits/d7fa8356942c5ed8d9cd2f483b3367e1b4d9f304
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357325
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PathOfBuildingCommunity/PathOfBuilding/compare/v2.49.0...v2.49.2
----
- pkgs/games/path-of-building/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357248.
 
-diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
-index ba10c5effb13..3c946a1548b3 100644
---- a/pkgs/games/path-of-building/default.nix
-+++ b/pkgs/games/path-of-building/default.nix
-@@ -17,13 +17,13 @@
- let
-   data = stdenv.mkDerivation (finalAttrs: {
-     pname = "path-of-building-data";
--    version = "2.49.0";
-+    version = "2.49.2";
- 
-     src = fetchFromGitHub {
-       owner = "PathOfBuildingCommunity";
-       repo = "PathOfBuilding";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-UfDue+VhdOtSxtGa5Mt6k4gZGyy2KyEiPiBqGVVOGsI=";
-+      hash = "sha256-rxvReL2ofdaQdKmIg2lMDT0thN1IkeJMf1B7+HWlQaI=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357325
+base-commit: 0283be4a99478fef4f6d5d3526965e74f956fa34

@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `buildGoPackage`: remove
-Date: Tue, 19 Nov 2024 14:24:27 +0000
-Message-ID: <349478.c2485861145@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 14:41:30 +0000
+Message-ID: <349478.r2445686707@nixpkgs.nixlore.dev>
 In-Reply-To: <349478@nixpkgs.nixlore.dev>
 References: <349478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349478#issuecomment-2485861145
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349478#pullrequestreview-2445686707
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can someone merge/ give their final approval?
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

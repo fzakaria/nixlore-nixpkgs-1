@@ -1,89 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wget: use nuke-refs to avoid runtime depeneds
-Date: Tue, 19 Nov 2024 09:06:46 +0000
-Message-ID: <357202.patch.dda07e7f3cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <357202@nixpkgs.nixlore.dev>
-References: <357202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icloudpd: 1.24.3 -> 1.24.4
+Date: Tue, 19 Nov 2024 09:08:10 +0000
+Message-ID: <357203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357202/commits/dda07e7f3cbc646daf0ac635290cda6c5787bd02
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357203
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That way we still preserve the compilation flags but don't retain
-development headers in final closure.
+Update to latest release: https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases/tag/v1.24.4
 
-(cherry picked from commit 0d59db6c85d9a142aacbe16816ecc611f7e41a14)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/wg/wget/package.nix                | 14 ++++++++------
- .../remove-runtime-dep-on-openssl-headers.patch | 17 -----------------
- 2 files changed, 8 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/by-name/wg/wget/remove-runtime-dep-on-openssl-headers.patch
 
-diff --git a/pkgs/by-name/wg/wget/package.nix b/pkgs/by-name/wg/wget/package.nix
-index 6b625571dc12..e96bcd22fd8b 100644
---- a/pkgs/by-name/wg/wget/package.nix
-+++ b/pkgs/by-name/wg/wget/package.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, gettext, pkg-config, perlPackages
- , libidn2, zlib, pcre, libuuid, libiconv, libintl
--, python3, lzip, darwin
-+, nukeReferences, python3, lzip, darwin
- , withLibpsl ? false, libpsl
- , withOpenssl ? true, openssl
- }:
-@@ -14,15 +14,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-GSJcx1awoIj8gRSNxqQKDI8ymvf9hIPxx7L+UPTgih8=";
-   };
- 
--  patches = [
--    ./remove-runtime-dep-on-openssl-headers.patch
--  ];
--
-   preConfigure = ''
-     patchShebangs doc
-   '';
- 
--  nativeBuildInputs = [ gettext pkg-config perlPackages.perl lzip libiconv libintl ];
-+  nativeBuildInputs = [ gettext pkg-config perlPackages.perl lzip libiconv libintl nukeReferences ];
-   buildInputs = [ libidn2 zlib pcre libuuid ]
-     ++ lib.optional withOpenssl openssl
-     ++ lib.optional withLibpsl libpsl
-@@ -35,6 +31,12 @@ stdenv.mkDerivation rec {
-     "--without-included-regex"
-   ];
- 
-+  preBuild = ''
-+    # avoid runtime references to build-only depends
-+    make -C src version.c
-+    nuke-refs src/version.c
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   __darwinAllowLocalNetworking = true;
-diff --git a/pkgs/by-name/wg/wget/remove-runtime-dep-on-openssl-headers.patch b/pkgs/by-name/wg/wget/remove-runtime-dep-on-openssl-headers.patch
-deleted file mode 100644
-index a6a1fcfcb37b..000000000000
---- a/pkgs/by-name/wg/wget/remove-runtime-dep-on-openssl-headers.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/src/Makefile.in b/src/Makefile.in
--index 1a36a9b..e279c84 100644
----- a/src/Makefile.in
--+++ b/src/Makefile.in
--@@ -2211,10 +2211,9 @@ version.c:  $(wget_SOURCES) ../lib/libgnu.a
-- 	echo '' >> $@
-- 	echo '#include "version.h"' >> $@
-- 	echo 'const char *version_string = "@VERSION@";' >> $@
---	echo 'const char *compilation_string = "'$(COMPILE)'";' \
--+	echo 'const char *compilation_string = 0;' \
-- 	    | $(ESCAPEQUOTE) >> $@
---	echo 'const char *link_string = "'$(CCLD) $(AM_CFLAGS) $(CFLAGS) \
---	$(AM_LDFLAGS) $(LDFLAGS) $(LIBS) $(wget_LDADD)'";' \
--+	echo 'const char *link_string = 0;' \
-- 	    | $(ESCAPEQUOTE) >> $@
-- 
-- css.c: $(srcdir)/css.l
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357203
+base-commit: 0705964c881cea8896474610188905ba41b59b08

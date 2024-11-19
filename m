@@ -1,16 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
-Date: Tue, 19 Nov 2024 12:56:58 +0000
-Message-ID: <356023.c2485645921@nixpkgs.nixlore.dev>
-In-Reply-To: <356023@nixpkgs.nixlore.dev>
-References: <356023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libpwquality: fix build
+Date: Tue, 19 Nov 2024 13:25:22 +0000
+Message-ID: <355674.c2485709328@nixpkgs.nixlore.dev>
+In-Reply-To: <355674@nixpkgs.nixlore.dev>
+References: <355674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#issuecomment-2485645921
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355674#issuecomment-2485709328
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixpkgs-review counterpart is being worked on here: https://github.com/Mic92/nixpkgs-review/pull/429
-This will bring both worlds closer together.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4856

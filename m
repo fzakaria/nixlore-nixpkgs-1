@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] easyeffects: fix bug 'missing spectrum analyzer'
-Date: Tue, 19 Nov 2024 15:46:03 +0000
-Message-ID: <344971.merged.1732031163@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 15:46:33 +0000
+Message-ID: <344971.c2486080064@nixpkgs.nixlore.dev>
 In-Reply-To: <344971@nixpkgs.nixlore.dev>
 References: <344971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344971
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344971#issuecomment-2486080064
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 262b6bfde05bc8bec0eda392ee930053522d6a80.
+Successfully created backport PR for `release-24.11`:
+- #357310

@@ -1,21 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
-Date: Tue, 19 Nov 2024 12:26:07 +0000
-Message-ID: <356862.r2445315410@nixpkgs.nixlore.dev>
-In-Reply-To: <356862@nixpkgs.nixlore.dev>
-References: <356862@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 12:28:15 +0000
+Message-ID: <356862.rc1848263220@nixpkgs.nixlore.dev>
+In-Reply-To: <356862.patch.ec62e62c7eaf@nixpkgs.nixlore.dev>
+References: <356862@nixpkgs.nixlore.dev> <356862.patch.ec62e62c7eaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#pullrequestreview-2445315410
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#discussion_r1848263220
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/psst/default.nix b/pkgs/applications/audio/psst/default.nix
+> @@ -1,4 +1,18 @@
+> -{ lib, fetchFromGitHub, rustPlatform, alsa-lib, atk, cairo, dbus, gdk-pixbuf, glib, gtk3, pango, pkg-config, makeDesktopItem }:
 
-Mixing substantive changes and formatting changes in the same commits in a treewide PR this huge is not acceptable.
+Please do not include formatting changes in this PR.
 
-Also, treewide replacements of opaque FOD hashes are among the most dangerous changes that can be made in Nixpkgs, given the existence of FOD injection attacks; just building packages doesn’t avoid that risk. I’d really like to see someone do an automated comparison of the resulting vendor directories, or at least write a script that can locally reproduce the hashes here.
-
-Edit: Okay, it seems like the steps in the PR description may be sufficient to reproduce these commits? In that case I would really like to see someone do a full review of the script’s source code and confirm that they obtained the exact same tree after running it from a pristine state. This is the kind of change that would make it extremely easy to insert backdoors into Nixpkgs.
+Keep only the new fetcher related changes.

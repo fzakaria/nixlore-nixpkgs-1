@@ -1,15 +1,29 @@
-From: "ilyagr" <ilyagr@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `stdenvAdapters.useMoldLinker` and `mold` is not working on Darwin
-Date: Sat, 16 Nov 2024 05:28:53 +0000
-Message-ID: <338970.c2480414014@nixpkgs.nixlore.dev>
-In-Reply-To: <338970@nixpkgs.nixlore.dev>
-References: <338970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
+Date: Tue, 19 Nov 2024 18:02:42 +0000
+Message-ID: <338744.rc1848822434@nixpkgs.nixlore.dev>
+In-Reply-To: <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
+References: <338744@nixpkgs.nixlore.dev> <338744.patch.1e44a426213f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338970#issuecomment-2480414014
-X-GitHub-Login: ilyagr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744#discussion_r1848822434
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that https://github.com/bluewhalesystems/sold , the version of mold that works on MacOS, is now MIT-licensed and free.
+> diff --git a/pkgs/by-name/gi/gitify/package.nix b/pkgs/by-name/gi/gitify/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    ${
+> +      if stdenv.isDarwin then
+
+```suggestion
+      if stdenv.hostPlatform.isDarwin then
+```

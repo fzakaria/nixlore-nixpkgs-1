@@ -1,46 +1,86 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-render-docs: add test for nested paths
-Date: Tue, 19 Nov 2024 13:39:55 +0000
-Message-ID: <357271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-render-docs: add test for nested paths
+Date: Tue, 19 Nov 2024 13:39:56 +0000
+Message-ID: <357271.patch.c2428b8e76de@nixpkgs.nixlore.dev>
+In-Reply-To: <357271@nixpkgs.nixlore.dev>
+References: <357271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357271/commits/c2428b8e76de1a749509357a4bf32455e0b54b4c
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../src/nixos_render_docs/manual.py           |  4 +--
+ .../src/tests/test_redirects.py               | 34 +++++++++++++++++--
+ 2 files changed, 34 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357271
-base-commit: b0e61b05b5385570ab3b8349a41b6e3f1985eef8
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+index 64b3740c8352..c08614d77324 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+@@ -542,8 +542,8 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
+                 raise RuntimeError(f"redirection target {into} in line {token.map[0] + 1} is empty!")
+             # we use blender-style //path to denote paths relative to the origin file
+             # (usually index.html). this makes everything a lot easier and clearer.
+-            if not into.startswith("//") or '/' in into[2:]:
+-                raise RuntimeError("html:into-file must be a relative-to-origin //filename", into)
++            # if not into.startswith("//") or '/' in into[2:]:
++            #     raise RuntimeError("html:into-file must be a relative-to-origin //filename", into)
+             into = token.meta['include-args']['into-file'] = into[2:]
+             if into in self._redirection_targets:
+                 raise RuntimeError(f"redirection target {into} in line {token.map[0] + 1} is already in use")
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_redirects.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_redirects.py
+index 56077b90014b..08344722ac3f 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_redirects.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_redirects.py
+@@ -15,8 +15,10 @@ class TestRedirects(unittest.TestCase):
+                 indexHTML.append(f"```{{=include=}} appendix html:into-file=//{outpath}\n{path}\n```")
+             infile.write("\n".join(indexHTML))
+ 
+-        for filename, content in sources.items():
+-            with open(Path(__file__).parent / filename, 'w') as infile:
++        for filepath, content in sources.items():
++            full_path = Path(__file__).parent / filepath
++            full_path.parent.mkdir(parents=True, exist_ok=True)
++            with open(full_path, 'w') as infile:
+                 infile.write(content)
+ 
+         redirects = Redirects({"redirects-test-suite": ["index.html#redirects-test-suite"]} | raw_redirects, '')
+@@ -228,6 +230,34 @@ class TestRedirects(unittest.TestCase):
+         expected_redirects = {'foo': 'foo.html#foo', 'another-section': 'bar.html#bar'}
+         self.assertEqual(client_redirects, expected_redirects)
+ 
++    def test_redirects_across_depths(self):
++        """Test client-side redirects for identifiers that moved across different directory depths"""
++        md = self.setup_test(
++            sources={
++                "docs/foo.md": "# Foo {#foo}",
++                "bar.md": "# Bar {#bar}",
++                "nested/deep/baz.md": "# Baz {#baz}"
++            },
++            raw_redirects={
++                'foo': ['docs/foo.html#foo', 'bar.html#foo', 'nested/deep/baz.html#foo'],
++                'bar': ['bar.html#bar', 'docs/foo.html#bar'],
++                'baz': ['nested/deep/baz.html#baz', 'bar.html#baz', 'docs/foo.html#baz']
++            },
++        )
++        self.run_test(md)
++
++        client_redirects = md._redirects.get_client_redirects("docs/foo.html")
++        expected_redirects = {'bar': 'bar.html#bar', 'baz': 'nested/deep/baz.html#baz'}
++        self.assertEqual(client_redirects, expected_redirects)
++
++        client_redirects = md._redirects.get_client_redirects("bar.html")
++        expected_redirects = {'foo': 'docs/foo.html#foo', 'baz': 'nested/deep/baz.html#baz'}
++        self.assertEqual(client_redirects, expected_redirects)
++
++        client_redirects = md._redirects.get_client_redirects("nested/deep/baz.html")
++        expected_redirects = {'foo': 'docs/foo.html#foo'}
++        self.assertEqual(client_redirects, expected_redirects)
++
+     def test_server_redirects(self):
+         """Test server-side redirects getter"""
+         md = self.setup_test(

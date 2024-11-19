@@ -1,13 +1,13 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.{gdsfactory,kfactory,klayout,rectangle-packer,rectpack,ruamel-yaml-string}: init
-Date: Tue, 19 Nov 2024 08:16:10 +0000
-Message-ID: <355506.rc1847869608@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 08:26:24 +0000
+Message-ID: <355506.rc1847883340@nixpkgs.nixlore.dev>
 In-Reply-To: <355506.rc1839097492@nixpkgs.nixlore.dev>
 References: <355506@nixpkgs.nixlore.dev> <355506.rc1839097492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1847869608
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355506#discussion_r1847883340
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    ln -s "${klayout}/lib/pymod/klayout" "$out/lib/python$(python -V | sed -E 's/Python ([0-9]+\.[0-9]+).*/\1/')/site-packages/klayout"
 > +  '';
 
-https://www.klayout.de/
+It is common for applications to have python bindings.
+For example, kicad is a similar application.

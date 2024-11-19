@@ -1,70 +1,74 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/93] libretro.snes9x2010: move to retroarch/cores
-Date: Tue, 19 Nov 2024 11:23:36 +0000
-Message-ID: <357228.patch.5819c9c742a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/93] libretro/stella: move to retroarch/cores
+Date: Tue, 19 Nov 2024 11:23:37 +0000
+Message-ID: <357228.patch.5d49f432a20a@nixpkgs.nixlore.dev>
 In-Reply-To: <357228@nixpkgs.nixlore.dev>
 References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/5819c9c742a81aebedbbd8c16f5e27e47f2873fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228/commits/5d49f432a20a89094edd88778ee48fd937a59df9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  9 +------
- .../emulators/retroarch/cores/snes9x2010.nix  | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/applications/emulators/retroarch/cores/snes9x2010.nix
+ .../emulators/retroarch/cores.nix             | 11 +-------
+ .../emulators/retroarch/cores/stella.nix      | 26 +++++++++++++++++++
+ 2 files changed, 27 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/emulators/retroarch/cores/stella.nix
 
 diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 94e992b46776..e88262b29a25 100644
+index e88262b29a25..f4b238f4c0bb 100644
 --- a/pkgs/applications/emulators/retroarch/cores.nix
 +++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -246,14 +246,7 @@ lib.makeScope newScope (self: rec {
+@@ -248,16 +248,7 @@ lib.makeScope newScope (self: rec {
  
-   snes9x2005-plus = self.snes9x2005.override { withBlarggAPU = true; };
+   snes9x2010 = self.callPackage ./cores/snes9x2010.nix {  };
  
--  snes9x2010 = mkLibretroCore {
--    core = "snes9x2010";
+-  stella = mkLibretroCore {
+-    core = "stella";
+-    makefile = "Makefile";
+-    preBuild = "cd src/os/libretro";
+-    dontConfigure = true;
 -    meta = {
--      description = "Optimized port/rewrite of SNES9x 1.52+ to Libretro";
--      # Non-commercial clause
--      license = lib.licenses.unfreeRedistributable;
+-      description = "Port of Stella to libretro";
+-      license = lib.licenses.gpl2Only;
 -    };
 -  };
-+  snes9x2010 = self.callPackage ./cores/snes9x2010.nix {  };
++  stella = self.callPackage ./cores/stella.nix {  };
  
-   stella = mkLibretroCore {
-     core = "stella";
-diff --git a/pkgs/applications/emulators/retroarch/cores/snes9x2010.nix b/pkgs/applications/emulators/retroarch/cores/snes9x2010.nix
+   stella2014 = mkLibretroCore {
+     core = "stella2014";
+diff --git a/pkgs/applications/emulators/retroarch/cores/stella.nix b/pkgs/applications/emulators/retroarch/cores/stella.nix
 new file mode 100644
-index 000000000000..8b913e7fa4a4
+index 000000000000..891127b278fa
 --- /dev/null
-+++ b/pkgs/applications/emulators/retroarch/cores/snes9x2010.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/applications/emulators/retroarch/cores/stella.nix
+@@ -0,0 +1,26 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  mkLibretroCore,
 +}:
-+mkLibretroCore rec {
-+  core = "snes9x2010";
-+  version = "unstable-2024-11-18";
++mkLibretroCore {
++  core = "stella";
++  version = "unstable-2024-11-17";
 +
 +  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "snes9x2010";
-+    rev = "f9ae8fd28b13070a945a829ccf41cbf90a21d0f7";
-+    hash = "sha256-nsExAYnzDenPvXzeN60jGykRTrCGMi/mRPV+vgS8ZtE=";
++    owner = "stella-emu";
++    repo = "stella";
++    rev = "0e2ce2771c7d0c9b2dd5c06e3a4746738d3c9e47";
++    hash = "sha256-axt5wvH7WENh1ALPYc+f5XpCv2xPm5jYx26zMhLEt3E=";
 +  };
 +
-+  makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
++  makefile = "Makefile";
++  preBuild = "cd src/os/libretro";
++  dontConfigure = true;
 +
 +  meta = {
-+    description = "Optimized port/rewrite of SNES9x 1.52+ to Libretro";
-+    homepage = "https://github.com/libretro/snes9x2010";
-+    license = lib.licenses.unfreeRedistributable;
++    description = "Port of Stella to libretro";
++    homepage = "https://github.com/stella-emu/stella";
++    license = lib.licenses.gpl2Only;
 +  };
 +}

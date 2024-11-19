@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.term-image: fix build
-Date: Tue, 19 Nov 2024 09:32:21 +0000
-Message-ID: <356680.c2485162986@nixpkgs.nixlore.dev>
-In-Reply-To: <356680@nixpkgs.nixlore.dev>
-References: <356680@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: timeout in python312Packages.eventlet (0.37.0)
+Date: Tue, 19 Nov 2024 09:40:24 +0000
+Message-ID: <356996.c2485181370@nixpkgs.nixlore.dev>
+In-Reply-To: <356996@nixpkgs.nixlore.dev>
+References: <356996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356680#issuecomment-2485162986
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356996#issuecomment-2485181370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357209
+I cannot reproduce that locally or on hydra but the test seems to depend on the load of the machine. Can you see if fixes your problem when you ignore it?

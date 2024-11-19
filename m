@@ -1,46 +1,39 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] fb303: use `finalAttrs`
-Date: Tue, 19 Nov 2024 15:14:52 +0000
-Message-ID: <357299.patch.b7a013ff3c86@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] fb303: remove `with lib;`
+Date: Tue, 19 Nov 2024 15:14:53 +0000
+Message-ID: <357299.patch.96a8b82093f2@nixpkgs.nixlore.dev>
 In-Reply-To: <357299@nixpkgs.nixlore.dev>
 References: <357299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/b7a013ff3c86db1d85761d5ed7c70495e2f92ef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357299/commits/96a8b82093f2194b2052ee2b2b4b78a591d8cd90
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c20ddd66d335c2186a229d233c462d2c568435d)
+(cherry picked from commit fa9cad876b6bfbfcf50974a9f5deafa267abf532)
 ---
- pkgs/by-name/fb/fb303/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fb/fb303/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/fb/fb303/package.nix b/pkgs/by-name/fb/fb303/package.nix
-index 14353bc4b5ee..bac97c6ec253 100644
+index bac97c6ec253..a87d0a5a7fd1 100644
 --- a/pkgs/by-name/fb/fb303/package.nix
 +++ b/pkgs/by-name/fb/fb303/package.nix
-@@ -13,14 +13,14 @@
-   darwinMinVersionHook,
- }:
+@@ -43,11 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
+       (darwinMinVersionHook "11.0")
+     ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fb303";
-   version = "2024.03.11.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "fb303";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "sha256-Jtztb8CTqvRdRjUa3jaouP5PFAwoM4rKLIfgvOyXUIg=";
+-  meta = with lib; {
++  meta = {
+     description = "Base Thrift service and a common set of functionality for querying stats, options, and other information from a service";
+     homepage = "https://github.com/facebook/fb303";
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ kylesferrazza ];
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ kylesferrazza ];
    };
- 
-@@ -50,4 +50,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ kylesferrazza ];
-   };
--}
-+})
+ })

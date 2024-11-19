@@ -1,28 +1,34 @@
-From: "gustavomedeiross" <gustavomedeiross@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
-Date: Mon, 18 Nov 2024 23:25:19 +0000
-Message-ID: <355486.c2484375893@nixpkgs.nixlore.dev>
+Date: Tue, 19 Nov 2024 00:19:58 +0000
+Message-ID: <355486.c2484444109@nixpkgs.nixlore.dev>
 In-Reply-To: <355486@nixpkgs.nixlore.dev>
 References: <355486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2484375893
-X-GitHub-Login: gustavomedeiross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2484444109
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this issue really fixed? After updating my flake.lock (rev `5e4fbfb6b3de1aa2872b76d49fafc942626e2add`) I still see `error: tool 'git' not found`, but this time without the warnings, e.g. `warning: unhandled Target key DefaultVariant [...]`. 
+That commit should have `xcrun` with the fix. If you’re seeing those warnings, you still have the old version somewhere. I made a flake pinned that that commit, and it works for me.
 
-Now the output looks like this:
+```shell
+$ cat flake.nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs?ref=5e4fbfb6b3de1aa2872b76d49fafc942626e2add";
 
-```
-$ git st
-error: tool 'git' not found
-
+  outputs = { self, nixpkgs }:
+  {
+    devShells.aarch64-darwin.default = nixpkgs.legacyPackages.aarch64-darwin.mkShell { };
+  };
+}
+$ nix develop
+$ command -v xcrun
+/nix/store/3a99nvsn1jh7h3vklnd8py5jplls9q41-xcbuild-0.1.1-unstable-2019-11-20-xcrun/bin/xcrun
+$ git --version
+git version 2.39.5 (Apple Git-154)
 $ xcrun --find git
-error: tool 'git' not found
-
-$ xcrun --find clang
-/nix/store/v39c0h6xv6hvki2k1bsyp5n090q8y2bp-clang-wrapper-16.0.6/bin/clang
+/Applications/Xcode.app/Contents/Developer/usr/bin/git
 ```

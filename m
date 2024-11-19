@@ -1,54 +1,36 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qdigidoc: fix TSL loading
-Date: Tue, 19 Nov 2024 23:38:44 +0000
-Message-ID: <357428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qdigidoc: fix TSL loading
+Date: Tue, 19 Nov 2024 23:38:45 +0000
+Message-ID: <357428.patch.0e29f0060834@nixpkgs.nixlore.dev>
+In-Reply-To: <357428@nixpkgs.nixlore.dev>
+References: <357428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357428/commits/0e29f0060834cbeefce408bfcf9ca37eb33b99aa
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are what's used to regularly push new certificate fingerprints to clients, so we need to keep the original URL configured.
+These are what's used to regularly push new certificate fingerprints to
+clients, so we need to keep the original URL configured.
 
-Use the same approach as fedora, ship an "initial" TSL as a patch, and also patch out the downloading part during the build phase.
+Use the same approach as fedora, ship an "initial" TSL as a patch, and
+also patch out the downloading part during the build phase.
 
 This seems to reliably get ID Card and SmartID signing to work again.
 
 Fixes #334397.
 Fixes #307927.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/qdigidoc/default.nix   |    16 +-
+ pkgs/tools/security/qdigidoc/sandbox.patch | 11123 +++++++++++++++++++
+ 2 files changed, 11128 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/tools/security/qdigidoc/sandbox.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 1896818 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
+diff --git a/pkgs/tools/security/qdigidoc/sandbox.patch b/pkgs/tools/security/qdigidoc/sandbox.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357428
-base-commit: e973c8a041befe448467e95119603362d4dea35b
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0e29f0060834cbeefce408bfcf9ca37eb33b99aa.patch

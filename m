@@ -1,15 +1,21 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.9.0 -> 7.10.0
-Date: Tue, 19 Nov 2024 09:54:07 +0000
-Message-ID: <357039.merged.1732010047@nixpkgs.nixlore.dev>
-In-Reply-To: <357039@nixpkgs.nixlore.dev>
-References: <357039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: use new cargo fetcher
+Date: Tue, 19 Nov 2024 10:00:46 +0000
+Message-ID: <356862.r2444936025@nixpkgs.nixlore.dev>
+In-Reply-To: <356862@nixpkgs.nixlore.dev>
+References: <356862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357039
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356862#pullrequestreview-2444936025
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d525336e769c99e06dc340fa371292f4b1434d54.
+Someone needs to run nixpkgs-review to check if it all builds. 
+
+I am also seeing an issue with the fetcher, when ran with Nixpkgs-review. https://github.com/NixOS/nixpkgs/pull/356385#issuecomment-2484753957 (https://termbin.com/3mz8)
+
+Would like to get that resolved before merging this. 
+
+PS: If all is fine, please remove this stale review!

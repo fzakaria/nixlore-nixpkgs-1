@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2024.03.11.00 -> 2024.11.18.00, refactor
-Date: Tue, 19 Nov 2024 15:13:15 +0000
-Message-ID: <356219.c2485992111@nixpkgs.nixlore.dev>
-In-Reply-To: <356219@nixpkgs.nixlore.dev>
-References: <356219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotemplate: 3.9.2 -> 3.10.1
+Date: Tue, 19 Nov 2024 15:25:05 +0000
+Message-ID: <356248.merged.1732029905@nixpkgs.nixlore.dev>
+In-Reply-To: <356248@nixpkgs.nixlore.dev>
+References: <356248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356219#issuecomment-2485992111
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356248
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #357299
+Merged into master as 64b5366ca540777bd811695a7bac44815c29b8fd.

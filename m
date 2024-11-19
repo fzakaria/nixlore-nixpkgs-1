@@ -1,45 +1,34 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keypunch: 3.1 -> 4.0
-Date: Tue, 19 Nov 2024 10:55:43 +0000
-Message-ID: <357221.patch.3b9f89bf4988@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] keypunch: add getchoo to maintainers
+Date: Tue, 19 Nov 2024 10:55:44 +0000
+Message-ID: <357221.patch.fa47863e66c9@nixpkgs.nixlore.dev>
 In-Reply-To: <357221@nixpkgs.nixlore.dev>
 References: <357221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357221/commits/3b9f89bf4988c5200e14f8848606089dea2a5596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357221/commits/fa47863e66c9deb8c49123ee3795489994bc328a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bragefuglseth/keypunch/compare/refs/tags/v3.1...v4.0
 ---
- pkgs/by-name/ke/keypunch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ke/keypunch/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
-index 420b7ff0de6a..c545cc7a3d24 100644
+index c545cc7a3d24..6ac38bbe0c2a 100644
 --- a/pkgs/by-name/ke/keypunch/package.nix
 +++ b/pkgs/by-name/ke/keypunch/package.nix
-@@ -18,18 +18,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keypunch";
--  version = "3.1";
-+  version = "4.0";
- 
-   src = fetchFromGitHub {
-     owner = "bragefuglseth";
-     repo = "keypunch";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-2S5S7SvMYdEOOrF3SiwpbijsgHcSIyWEVJB41jbrn1A=";
-+    hash = "sha256-Xd4fzreComOUnoJ6l2ncMWn6DlUeRCM+YwApilhFd/8=";
+@@ -58,7 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/bragefuglseth/keypunch";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "keypunch";
+-    maintainers = with lib.maintainers; [ tomasajt ];
++    maintainers = with lib.maintainers; [
++      tomasajt
++      getchoo
++    ];
+     platforms = lib.platforms.linux;
    };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-sD+wy1D6nl333PxlDz73YtnfBEmDzb+kNZkZI8JbfSg=";
-+    hash = "sha256-agFOxSZBi8f0zEPd+ha5c3IAbSH2jHfUx2iNeHFs9jI=";
-   };
- 
-   strictDeps = true;
+ })

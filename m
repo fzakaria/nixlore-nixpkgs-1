@@ -1,27 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyobjc-core: init at 10.3.1
-Date: Tue, 19 Nov 2024 17:57:34 +0000
-Message-ID: <336801.rc1848816125@nixpkgs.nixlore.dev>
-In-Reply-To: <336801.patch.2ddb668beb79@nixpkgs.nixlore.dev>
-References: <336801@nixpkgs.nixlore.dev> <336801.patch.2ddb668beb79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg: add avs2/3 options
+Date: Wed, 20 Nov 2024 09:45:43 +0000
+Message-ID: <337010.rc1849974083@nixpkgs.nixlore.dev>
+In-Reply-To: <337010.patch.3ec64f388b4a@nixpkgs.nixlore.dev>
+References: <337010@nixpkgs.nixlore.dev> <337010.patch.3ec64f388b4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336801#discussion_r1848816125
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337010#discussion_r1849974083
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyobjc-core/default.nix b/pkgs/development/python-modules/pyobjc-core/default.nix
-> @@ -0,0 +1,86 @@
+> diff --git a/pkgs/by-name/da/davs2/package.nix b/pkgs/by-name/da/davs2/package.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +    # Force it to target our ‘darwinMinVersion’, it’s not recognized correctly:
-> +    grep -RF -- '-DPyObjC_BUILD_RELEASE=%02d%02d' | cut -d: -f1 | while IFS= read -r file ; do
-> +      sed -r '/-DPyObjC_BUILD_RELEASE=%02d%02d/{s/%02d%02d/${
-> +        lib.concatMapStrings (lib.fixedWidthString 2 "0") (
-> +          lib.splitString "." stdenv.targetPlatform.darwinMinVersion
-> +        )
-> +      }/;n;d;}' -i "$file"
-> +    done
+> +
+> +  preConfigure = ''
+> +    # Generate version.h
+> +    ./version.sh
+> +    cd build/linux
+> +
+> +    # When setting this over `env.AS` it gets ignored
+> +    export AS=${lib.getExe buildPackages.nasm}
 
-This is also likely unnecessary.
+I think we should add `nasm` to `nativeBuildInputs` instead, and then unset `AS` here. This worked in my local testing.
+
+Note that nasm will probably only work for x86/x86_64 systems, so perhaps guard this behind `stdenv.hostPlatform.isx86`
+
+The reason why `env.AS` didn't work, is that stdenv sets its own value during build/

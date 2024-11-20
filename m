@@ -1,16 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.24.3.4754 -> 1.25.4.4818
-Date: Wed, 20 Nov 2024 08:58:23 +0000
-Message-ID: <355016.c2487940681@nixpkgs.nixlore.dev>
-In-Reply-To: <355016@nixpkgs.nixlore.dev>
-References: <355016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
+Date: Wed, 20 Nov 2024 11:45:44 +0000
+Message-ID: <355053.rc1850177060@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1849847398@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1849847398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355016#issuecomment-2487940681
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1850177060
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357507
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-berry-config-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-berry-config-hook.sh
+> @@ -0,0 +1,30 @@
+> +yarnBerryConfigHook(){
+> +    echo "Executing yarnBerryConfigHook"
+> +
+> +    # Use a constant HOME directory
+> +    mkdir -p /tmp/home
+> +    export HOME=/tmp/home
+
+Should be constant on Linux, but not necessarily on darwin because darwin doesn't have linux's filesystem namespaces / chroot, so there's no way to ensure the same build dir is free.
+
+I'm not sure about the nix shell issue though. It feels like a bug in nix shell tbh. It should set these env vars appropriately, but I get that might be difficult to fix right now, so happy to keep it /tmp if this is an issue.
+
+I'd still leave a comment linking to the github issue though.

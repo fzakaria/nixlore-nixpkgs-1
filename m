@@ -1,39 +1,49 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20241106-1 -> 20241119
-Date: Wed, 20 Nov 2024 00:17:55 +0000
-Message-ID: <357436.patch.2e32c0cb683b@nixpkgs.nixlore.dev>
-In-Reply-To: <357436@nixpkgs.nixlore.dev>
-References: <357436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ssh-tpm-agent: init
+Date: Wed, 20 Nov 2024 00:22:16 +0000
+Message-ID: <357437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357436/commits/2e32c0cb683b9b6d7f47273e55411c3619d79a76
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357437
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20241106-1...20241119
----
- pkgs/by-name/si/signalbackup-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As discussed in #353096, this PR adds an `ssh-tpm-agent` module similar to/inspired by the [`yubikey-agent`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/security/yubikey-agent.nix) module.
 
-diff --git a/pkgs/by-name/si/signalbackup-tools/package.nix b/pkgs/by-name/si/signalbackup-tools/package.nix
-index b7aacf1b70ee..8541b9fd668a 100644
---- a/pkgs/by-name/si/signalbackup-tools/package.nix
-+++ b/pkgs/by-name/si/signalbackup-tools/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20241106-1";
-+  version = "20241119";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = "signalbackup-tools";
-     rev = version;
--    hash = "sha256-klIkNt3AlT/msZl7pYPQaFMl/pdI7rcaeLDZekmTIzY=";
-+    hash = "sha256-HZNjkOuJOoOSPmJHu6QTYzyxgS4dSC6lWB++xF4rRnI=";
-   };
- 
-   nativeBuildInputs = [
+I will keep the PR as a draft until we gather additional feedback!
+
+P.S. This is my first module PR, and my second in total PR to nixpkgs. If I make some mistakes, feel free to point them out so I can learn from them!
+
+##### Reviewed points
+
+- [ ] module path fits the guidelines
+- [ ] module tests, if any, succeed on ARCHITECTURE
+- [ ] module tests, if any, are added to package `passthru.tests`
+- [x] options have appropriate types
+- [x] options have default
+- [ ] options have example
+- [x] options have descriptions
+- [x] No unneeded package is added to `environment.systemPackages`
+- [x] `meta.maintainers` is set
+- [ ] module documentation is declared in `meta.doc`
+
+##### Possible improvements
+
+Tests need to be added using vTPM in VMs as per [stigtsp comment](https://github.com/NixOS/nixpkgs/issues/353096#issuecomment-2486467376).
+
+##### Comments
+
+Since the "first" programming language I learned was C++, I got used to writing out all of my `std::` to make clear where the functions were coming from. That is also why I usually avoid writing `with lib;` but if the consensus is to do it like that, I can implement it. 
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357437
+base-commit: 1cbb18a94ad1c9066343b098edcbfd165f5fad1d

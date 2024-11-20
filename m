@@ -1,23 +1,59 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git fails to fetch via curl 8.11.0
-Date: Wed, 20 Nov 2024 13:53:58 +0000
-Message-ID: <356114.c2488646405@nixpkgs.nixlore.dev>
-In-Reply-To: <356114@nixpkgs.nixlore.dev>
-References: <356114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.captum: init at 0.7.0
+Date: Wed, 20 Nov 2024 13:56:35 +0000
+Message-ID: <356087.c2488652945@nixpkgs.nixlore.dev>
+In-Reply-To: <356087@nixpkgs.nixlore.dev>
+References: <356087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356114#issuecomment-2488646405
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087#issuecomment-2488652945
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scrumplex seems like commit https://github.com/curl/curl/commit/0cdde0fdfbeb8c35420f6d03fa4b77ed73497694 should also be added to `patches` of the curl package, since it fixes the same error for longer passwords (e.g., JWT tokens which are pretty long), just like @vcunat mentioned.
+## `nixpkgs-review` result
 
-I've tested locally with just `curl` and I can validate that both patches are needed for the error to go away (with my netrc file).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-See https://github.com/curl/curl/issues/15513
+Command: `nixpkgs-review pr 356087`
 
 ---
+### `x86_64-linux`
 
-Also, I've applied an overlay to my config which appears to fix the issue while it doesn't land on the stable channel (haven't tested extensively yet), feel free to copy: https://github.com/diogotcorreia/dotfiles/commit/b68234101b62b52226a6b8c286bda282602db24f
+  :white_check_mark: 4 packages built:
+
+- python311Packages.captum
+- python311Packages.captum.dist
+- python312Packages.captum
+- python312Packages.captum.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.captum
+- python311Packages.captum.dist
+- python312Packages.captum
+- python312Packages.captum.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.captum
+- python311Packages.captum.dist
+- python312Packages.captum
+- python312Packages.captum.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python311Packages.captum
+- python311Packages.captum.dist
+- python312Packages.captum
+- python312Packages.captum.dist

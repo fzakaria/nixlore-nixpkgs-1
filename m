@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: 2.3.6 -> 2.3.7
-Date: Tue, 19 Nov 2024 21:55:35 +0000
-Message-ID: <350150.c2486832521@nixpkgs.nixlore.dev>
-In-Reply-To: <350150@nixpkgs.nixlore.dev>
-References: <350150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bat: init bat module
+Date: Wed, 20 Nov 2024 02:28:11 +0000
+Message-ID: <350079.c2487198217@nixpkgs.nixlore.dev>
+In-Reply-To: <350079@nixpkgs.nixlore.dev>
+References: <350079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350150#issuecomment-2486832521
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350079#issuecomment-2487198217
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4862
+I went with `pkgs.formats.keyValue` and `mapAttrs'` instead. The home-manager setup is stupidly complex and pretty unnecessary, considering almost all options that don't have a value are aliases of options that do.

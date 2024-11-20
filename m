@@ -1,19 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pure-maps: 3.3.0 -> 3.4.0
-Date: Wed, 20 Nov 2024 09:42:41 +0000
-Message-ID: <351558.r2448081015@nixpkgs.nixlore.dev>
-In-Reply-To: <351558@nixpkgs.nixlore.dev>
-References: <351558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldef: 0.17.20 -> 0.17.23
+Date: Wed, 20 Nov 2024 17:47:02 +0000
+Message-ID: <352019.merged.1732124822@nixpkgs.nixlore.dev>
+In-Reply-To: <352019@nixpkgs.nixlore.dev>
+References: <352019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351558#pullrequestreview-2448081015
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352019
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not sure what caused the segfault before. Seems to work now
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as a81a1ca20ce97c283e2588bbaecd142b7261ec84.

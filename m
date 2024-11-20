@@ -1,15 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_19: 19.1.3 -> 19.1.4
-Date: Wed, 20 Nov 2024 06:16:24 +0000
-Message-ID: <357453.c2487589481@nixpkgs.nixlore.dev>
-In-Reply-To: <357453@nixpkgs.nixlore.dev>
-References: <357453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: python3 -> python311
+Date: Wed, 20 Nov 2024 06:33:35 +0000
+Message-ID: <357355.c2487615582@nixpkgs.nixlore.dev>
+In-Reply-To: <357355@nixpkgs.nixlore.dev>
+References: <357355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357453#issuecomment-2487589481
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357355#issuecomment-2487615582
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`llvmPackages_19.clang` has built for me.
+Seems gsutil still don't support python 3.12:
+https://github.com/GoogleCloudPlatform/gsutil/blob/master/gsutil.py

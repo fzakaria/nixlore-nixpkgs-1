@@ -1,19 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.curl: fixed build on darwin
-Date: Wed, 20 Nov 2024 15:12:04 +0000
-Message-ID: <356101.c2488842822@nixpkgs.nixlore.dev>
-In-Reply-To: <356101@nixpkgs.nixlore.dev>
-References: <356101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.captum: init at 0.7.0
+Date: Wed, 20 Nov 2024 16:19:42 +0000
+Message-ID: <356087.r2449113454@nixpkgs.nixlore.dev>
+In-Reply-To: <356087@nixpkgs.nixlore.dev>
+References: <356087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356101#issuecomment-2488842822
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087#pullrequestreview-2449113454
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > the current version of the package on CRAN handles this, so I backported the code while we wait for the r tree bump.
-> 
-> Can the json can be bumped instead of introducing a patch to the repo?
+Approved.
 
-Sorry I don't understand what you mean with bumping the json
+LGTM
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,27 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] libretro: refactor infrastructure
-Date: Wed, 20 Nov 2024 21:29:01 +0000
-Message-ID: <357228.rc1851003990@nixpkgs.nixlore.dev>
-In-Reply-To: <357228.rc1850953831@nixpkgs.nixlore.dev>
-References: <357228@nixpkgs.nixlore.dev> <357228.rc1850953831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
+Date: Wed, 20 Nov 2024 21:34:31 +0000
+Message-ID: <357119.r2449744358@nixpkgs.nixlore.dev>
+In-Reply-To: <357119@nixpkgs.nixlore.dev>
+References: <357119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228#discussion_r1851003990
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#pullrequestreview-2449744358
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/libretro/cores/easyrpg.nix b/pkgs/applications/emulators/libretro/cores/easyrpg.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    pcre
-> +    pixman
-> +    speexdsp
-> +  ];
-> +  patches = [
-> +    # The following patch is shared with easyrpg-player.
-> +    # Update when new versions of liblcf and easyrpg-player are released.
-> +    # See pkgs/games/easyrpg-player/default.nix for details.
+Approved.
 
-Done.
+LGTM
+
+Reviewed-by: midischwarz12 <midischwarz12@users.noreply.github.com>

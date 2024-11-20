@@ -1,27 +1,15 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-kcp: init at 0.26.0
-Date: Wed, 20 Nov 2024 13:48:42 +0000
-Message-ID: <357444.rc1850349759@nixpkgs.nixlore.dev>
-In-Reply-To: <357444.r2448675309@nixpkgs.nixlore.dev>
-References: <357444@nixpkgs.nixlore.dev> <357444.r2448675309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] brave: 1.71.123 -> 1.73.89
+Date: Wed, 20 Nov 2024 13:48:58 +0000
+Message-ID: <357380.merged.1732110538@nixpkgs.nixlore.dev>
+In-Reply-To: <357380@nixpkgs.nixlore.dev>
+References: <357380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357444#discussion_r1850349759
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357380
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kcp/default.nix b/pkgs/applications/networking/cluster/kcp/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    # package = kubernetes-kcp;
-> +    command = "kcp --version";
-> +    # NOTE: Once the go.mod version is pulled in, the version info here needs
-> +    # to be also updated.
-> +    version = "v${version}";
-> +  };
-> +
-> +  meta = with lib; {
-
-`with lib` is deprecated #208242
+Merged into release-24.11 as 434e6fb2df17cd56291d6dc0bd32c3fbd67cd9b2.

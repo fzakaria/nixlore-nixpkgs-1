@@ -1,17 +1,17 @@
-From: "myclevorname" <myclevorname@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cemu-ti: platform changes
-Date: Wed, 20 Nov 2024 11:31:12 +0000
-Message-ID: <356874.c2488335798@nixpkgs.nixlore.dev>
-In-Reply-To: <356874@nixpkgs.nixlore.dev>
-References: <356874@nixpkgs.nixlore.dev>
+Subject: Re: Update request: rquickshare build from source
+Date: Wed, 20 Nov 2024 11:32:25 +0000
+Message-ID: <357017.c2488338239@nixpkgs.nixlore.dev>
+In-Reply-To: <357017@nixpkgs.nixlore.dev>
+References: <357017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356874#issuecomment-2488335798
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357017#issuecomment-2488338239
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I’ve installed just Nix on MacOS now, and cemu-ti fails to build (MacOS). I’m not entirely sure if it’s related to aarch64 or it being unable to build with Nix.
+i would glady move my work over from the upstream flake, but i'm a little bit hesitant to just duplicate all the logic, is there guidance on how to downstream flakes to nixpkgs?
 
-Can you send the logs? I do not have a Mac to test it on.
+as i also asked in discourse (next message):

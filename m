@@ -1,41 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.homematicip_local: 1.69.0 -> 1.71.0
-Date: Wed, 20 Nov 2024 21:20:39 +0000
-Message-ID: <357666.patch.eb364e3146d2@nixpkgs.nixlore.dev>
-In-Reply-To: <357666@nixpkgs.nixlore.dev>
-References: <357666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dcgm: 3.3.5 -> 3.3.9; cudaPackages_10{,_0,_1,_2}: drop
+Date: Wed, 20 Nov 2024 21:21:33 +0000
+Message-ID: <357655.r2449723393@nixpkgs.nixlore.dev>
+In-Reply-To: <357655@nixpkgs.nixlore.dev>
+References: <357655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357666/commits/eb364e3146d29c91aab8871e071570d995acde29
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357655#pullrequestreview-2449723393
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/custom_homematic/compare/refs/tags/1.69.0...1.71.0
+Approved.
 
-Changelog: https://github.com/danielperna84/custom_homematic/blob/1.71.0/changelog.md
----
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index ffdd4f185840..40b99c6301f9 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "danielperna84";
-   domain = "homematicip_local";
--  version = "1.69.0";
-+  version = "1.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielperna84";
-     repo = "custom_homematic";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WDppel1nbl35oKiJfudhdU9LU9ZATwju1nALtDBefYk=";
-+    hash = "sha256-KJ9sckKOWHY2E1V/BmBxrg/1oStQ3h7iwQJ4fnV5yuc=";
-   };
- 
-   dependencies = [
+Reviewed-by: de11n <de11n@users.noreply.github.com>

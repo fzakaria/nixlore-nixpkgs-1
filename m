@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.vpsadmin: 1.0.0 -> 1.1.0
-Date: Wed, 20 Nov 2024 13:13:13 +0000
-Message-ID: <357525.merged.1732108393@nixpkgs.nixlore.dev>
-In-Reply-To: <357525@nixpkgs.nixlore.dev>
-References: <357525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-dock-hyprland: 0.3.2 -> 0.3.3
+Date: Wed, 20 Nov 2024 13:13:47 +0000
+Message-ID: <357524.r2448585292@nixpkgs.nixlore.dev>
+In-Reply-To: <357524@nixpkgs.nixlore.dev>
+References: <357524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357524#pullrequestreview-2448585292
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 119e78041be3a7ea81e9bb1ca378de6ecc108e76.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

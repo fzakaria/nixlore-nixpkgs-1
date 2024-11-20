@@ -1,17 +1,26 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: 0.4.0 -> 0.4.1
+Subject: Re: [PATCH 0/1] ferdium: 6.7.7 -> 7.0.0
 Date: Wed, 20 Nov 2024 10:45:45 +0000
-Message-ID: <357476.r2448240021@nixpkgs.nixlore.dev>
-In-Reply-To: <357476@nixpkgs.nixlore.dev>
-References: <357476@nixpkgs.nixlore.dev>
+Message-ID: <357526.c2488234399@nixpkgs.nixlore.dev>
+In-Reply-To: <357526@nixpkgs.nixlore.dev>
+References: <357526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357476#pullrequestreview-2448240021
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357526#issuecomment-2488234399
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: nydragon <nydragon@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357526`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferdium

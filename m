@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvise: use current llvm-18, not pinned llvm-14
-Date: Tue, 19 Nov 2024 21:55:37 +0000
-Message-ID: <351224.c2486832558@nixpkgs.nixlore.dev>
-In-Reply-To: <351224@nixpkgs.nixlore.dev>
-References: <351224@nixpkgs.nixlore.dev>
+Subject: Re: datadog-agent: incompatible with Go > 1.21, needs update
+Date: Wed, 20 Nov 2024 07:26:27 +0000
+Message-ID: <351119.c2487710357@nixpkgs.nixlore.dev>
+In-Reply-To: <351119@nixpkgs.nixlore.dev>
+References: <351119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351224#issuecomment-2486832558
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351119#issuecomment-2487710357
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4862
+I have 7.56.2 working with Go 1.22 and with a few existing issues fixed [here](https://github.com/NixOS/nixpkgs/compare/master...Smona:nixpkgs-upstream:upgrade-datadog?expand=1), I just need to do a little more testing and fix the commits then i can put it up.

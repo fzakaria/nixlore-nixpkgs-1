@@ -1,38 +1,47 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasmusic-toolbar: 2.0.0 -> 2.1.1
-Date: Wed, 20 Nov 2024 12:22:48 +0000
-Message-ID: <357549.patch.9586958e380a@nixpkgs.nixlore.dev>
-In-Reply-To: <357549@nixpkgs.nixlore.dev>
-References: <357549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 7.0.3495.6 -> 7.0.3495.15
+Date: Wed, 20 Nov 2024 12:25:46 +0000
+Message-ID: <357550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357549/commits/9586958e380aee9fe8a354d61c244594bcc838d2
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357550
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasmusic-toolbar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated Vivaldi Browser to latest version (which is 7.0.3495.15)
 
-diff --git a/pkgs/by-name/pl/plasmusic-toolbar/package.nix b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-index 151527ff3c2e..87f349ac10e0 100644
---- a/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-+++ b/pkgs/by-name/pl/plasmusic-toolbar/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "plasmusic-toolbar";
--  version = "2.0.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "ccatterina";
-     repo = "plasmusic-toolbar";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-geT3QfZi0jNHxRcsGavcj5fnlPms1QgMgM4nAf/d2UI=";
-+    hash = "sha256-dQG6YOILsTsxbMfdrThodokixM2PrXPd5nB7+NWxFXg=";
-   };
- 
-   installPhase = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357550
+base-commit: b413874cd06e5eb85be5fe7dcb5b52ee0457c969

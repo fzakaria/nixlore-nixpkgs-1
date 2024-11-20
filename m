@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "joshuata" <joshuata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-im: aligning a selection of cells cause crash
-Date: Sun, 17 Nov 2024 19:42:40 +0000
-Message-ID: <335133.c2481493017@nixpkgs.nixlore.dev>
-In-Reply-To: <335133@nixpkgs.nixlore.dev>
-References: <335133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oracle-instantclient: support aarch64-darwin
+Date: Wed, 20 Nov 2024 21:15:39 +0000
+Message-ID: <335529.c2489556334@nixpkgs.nixlore.dev>
+In-Reply-To: <335529@nixpkgs.nixlore.dev>
+References: <335529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335133#issuecomment-2481493017
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335529#issuecomment-2489556334
+X-GitHub-Login: joshuata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mipmip please rebase to handle merge conflicts.
+I believe the merge conflict in this PR is just in the maintainer list. Is there anything I can do to help get the changes made and this PR merged?

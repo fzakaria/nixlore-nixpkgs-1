@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libresprite: 1.0 -> 1.1
-Date: Wed, 20 Nov 2024 21:19:06 +0000
-Message-ID: <356557.c2489561894@nixpkgs.nixlore.dev>
-In-Reply-To: <356557@nixpkgs.nixlore.dev>
-References: <356557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.textual: 0.82.0 -> 0.86.1, harlequin: 1.25.0 -> 1.25.2
+Date: Wed, 20 Nov 2024 21:27:06 +0000
+Message-ID: <356997.c2489574042@nixpkgs.nixlore.dev>
+In-Reply-To: <356997@nixpkgs.nixlore.dev>
+References: <356997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356557#issuecomment-2489561894
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356997#issuecomment-2489574042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...fine, I'll backport manually
+I will take a look at `memray` later...

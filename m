@@ -1,27 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shogun: disable hanging tests on aarch64-darwin
-Date: Wed, 20 Nov 2024 02:37:43 +0000
-Message-ID: <356715.rc1849420120@nixpkgs.nixlore.dev>
-In-Reply-To: <356715.patch.32aaefba0d6a@nixpkgs.nixlore.dev>
-References: <356715@nixpkgs.nixlore.dev> <356715.patch.32aaefba0d6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] febio: 4.7 -> 4.8; febio-studio: 2.7 -> 2.8.1
+Date: Wed, 20 Nov 2024 02:44:32 +0000
+Message-ID: <357044.merged.1732070672@nixpkgs.nixlore.dev>
+In-Reply-To: <357044@nixpkgs.nixlore.dev>
+References: <357044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356715#discussion_r1849420120
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357044
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
-> @@ -162,7 +162,9 @@ stdenv.mkDerivation rec {
->  
->    CXXFLAGS = "-faligned-new";
->  
-> -  doCheck = true;
-> +  # The make process hangs when executing the last test case on aarch64-darwin,
-> +  # needs more investigation
-> +  doCheck = if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then false else true;
-
-```suggestion
-  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
-```
+Merged into master as 1a32ccd82ff277c5f1a90bb447ccfae6b9ac62d2.

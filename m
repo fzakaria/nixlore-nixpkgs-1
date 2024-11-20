@@ -1,15 +1,29 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remind: 05.00.07 -> 05.01.01
-Date: Wed, 20 Nov 2024 08:08:49 +0000
-Message-ID: <356987.c2487831454@nixpkgs.nixlore.dev>
-In-Reply-To: <356987@nixpkgs.nixlore.dev>
-References: <356987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
+Date: Wed, 20 Nov 2024 08:15:04 +0000
+Message-ID: <356826.rc1849815012@nixpkgs.nixlore.dev>
+In-Reply-To: <356826.patch.b44c88317a57@nixpkgs.nixlore.dev>
+References: <356826@nixpkgs.nixlore.dev> <356826.patch.b44c88317a57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356987#issuecomment-2487831454
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#discussion_r1849815012
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging @7c6f434c, much appreciated 🙂
+> diff --git a/pkgs/by-name/ne/neohtop/package.nix b/pkgs/by-name/ne/neohtop/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  '';
+> +  npmConfigHook = npmHooks.npmConfigHook;
+> +  checkPhase = "true"; # idk why checks fail, todo
+> +  installPhase =
+> +    let
+> +      path = "${cargoRoot}/target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/bundle";
+> +    in
+> +    if stdenv.isDarwin then
+
+```suggestion
+    if stdenv.hostPlatform.isDarwin then
+```

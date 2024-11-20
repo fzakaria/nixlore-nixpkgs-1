@@ -1,54 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.mail-parser: 4.0.0 -> 4.1.2
-Date: Wed, 20 Nov 2024 19:51:05 +0000
-Message-ID: <357642.patch.2c6c67a61d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.mailsuite: 1.9.16 -> 1.9.18
+Date: Wed, 20 Nov 2024 19:51:06 +0000
+Message-ID: <357642.patch.c532371d8423@nixpkgs.nixlore.dev>
 In-Reply-To: <357642@nixpkgs.nixlore.dev>
 References: <357642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642/commits/2c6c67a61d8889e4ef2a9e6a354eb4e0c6d2b255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642/commits/c532371d8423fb13baaa7c5a41790b7be0a0de17
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/mail-parser/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/mailsuite/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
-index 226fe1878de2..807c97f6adde 100644
---- a/pkgs/development/python-modules/mail-parser/default.nix
-+++ b/pkgs/development/python-modules/mail-parser/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
+index f6cb1a2a2330..a58dfba8dbea 100644
+--- a/pkgs/development/python-modules/mailsuite/default.nix
++++ b/pkgs/development/python-modules/mailsuite/default.nix
+@@ -16,18 +16,22 @@
  
  buildPythonPackage rec {
-   pname = "mail-parser";
--  version = "4.0.0";
-+  version = "4.1.2";
-   pyproject = true;
+   pname = "mailsuite";
+-  version = "1.9.16";
++  version = "1.9.18";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "SpamScope";
-     repo = "mail-parser";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WpV1WJFwzAquPXimew86YpEp++dnkIiBe5E4lMBDl7w=";
-+    hash = "sha256-AXMfb+9POEaosCc+dv1xenhvBbpVkllMjftMoADUPXE=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rfavOOivttXXmdA/Nl3jUmXIUQrjxDDZ8cHcNIJQL6U=";
++    hash = "sha256-3rK5PgcAOKVvZbFT7PaZX9lhU8yKpPQozvh2F8mTkfA=";
    };
  
-   LC_ALL = "en_US.utf-8";
-@@ -49,11 +49,11 @@ buildPythonPackage rec {
-     cat tests/mails/mail_malformed_3 | ${python.interpreter} -m mailparser -k -j
-   '';
+   nativeBuildInputs = [ hatchling ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Mail parser for python 2 and 3";
-     mainProgram = "mailparser";
-     homepage = "https://github.com/SpamScope/mail-parser";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ psyanticy ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ psyanticy ];
-   };
- }
++  pythonRelaxDeps = [
++    "mail-parser"
++  ];
++
+   propagatedBuildInputs = [
+     dnspython
+     expiringdict

@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-socks: 2.5.2 -> 2.5.3
-Date: Wed, 20 Nov 2024 03:49:56 +0000
-Message-ID: <357461.patch.d028ee002899@nixpkgs.nixlore.dev>
-In-Reply-To: <357461@nixpkgs.nixlore.dev>
-References: <357461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email for cloudripper
+Date: Wed, 20 Nov 2024 03:56:24 +0000
+Message-ID: <357459.r2447308523@nixpkgs.nixlore.dev>
+In-Reply-To: <357459@nixpkgs.nixlore.dev>
+References: <357459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357461/commits/d028ee002899753157579ef60d0e58531b7effd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357459#pullrequestreview-2447308523
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-socks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-socks/default.nix b/pkgs/development/python-modules/python-socks/default.nix
-index 41664ad7d9eb..5091b4b45207 100644
---- a/pkgs/development/python-modules/python-socks/default.nix
-+++ b/pkgs/development/python-modules/python-socks/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-socks";
--  version = "2.5.2";
-+  version = "2.5.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6.2";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "romis2012";
-     repo = "python-socks";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8qh7ohErK10RlVh4Zi1jBVmafWkGmLcGZsTDqE3dldY=";
-+    hash = "sha256-KpL3MAPbeKQh/NZyXlAAB6O7ljx1bVMBRO8fGJT2Zvo=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

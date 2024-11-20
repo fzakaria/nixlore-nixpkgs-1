@@ -1,15 +1,22 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.ipu6-drivers: fix build on Linux >= 6.12, bump
-Date: Wed, 20 Nov 2024 07:52:04 +0000
-Message-ID: <357050.r2447749978@nixpkgs.nixlore.dev>
-In-Reply-To: <357050@nixpkgs.nixlore.dev>
-References: <357050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
+Date: Wed, 20 Nov 2024 07:52:08 +0000
+Message-ID: <356763.rc1849767172@nixpkgs.nixlore.dev>
+In-Reply-To: <356763.patch.05dc4b5ac8bb@nixpkgs.nixlore.dev>
+References: <356763@nixpkgs.nixlore.dev> <356763.patch.05dc4b5ac8bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357050#pullrequestreview-2447749978
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#discussion_r1849767172
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -24,6 +24,8 @@
+>  , which
+>  , sysctl
+>  , buildLlvmTools
+> +, buildPackages
+
+Unused argument.

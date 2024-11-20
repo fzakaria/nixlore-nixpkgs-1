@@ -1,46 +1,38 @@
 From: "Seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] curl: add hyper support
-Date: Wed, 20 Nov 2024 12:40:38 +0000
-Message-ID: <357552.patch.8bee89004ccd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libhyper: add curl build to `passthru.tests`
+Date: Wed, 20 Nov 2024 12:40:39 +0000
+Message-ID: <357552.patch.97a7d87cdeea@nixpkgs.nixlore.dev>
 In-Reply-To: <357552@nixpkgs.nixlore.dev>
 References: <357552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357552/commits/8bee89004ccd265c38147270690052dd48a6639c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357552/commits/97a7d87cdeea5df1745f35f342b3309d225e8609
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 3 +++
+ pkgs/by-name/li/libhyper/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 3e2c4fc8ed83..c869be94ed73 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -24,6 +24,7 @@
- , scpSupport ? zlibSupport && !stdenv.hostPlatform.isSunOS && !stdenv.hostPlatform.isCygwin, libssh2
- , wolfsslSupport ? false, wolfssl
- , rustlsSupport ? false, rustls-ffi
-+, hyperSupport ? false, libhyper
- , zlibSupport ? true, zlib
- , zstdSupport ? false, zstd
+diff --git a/pkgs/by-name/li/libhyper/package.nix b/pkgs/by-name/li/libhyper/package.nix
+index 473e09552dc3..98ee847a4be7 100644
+--- a/pkgs/by-name/li/libhyper/package.nix
++++ b/pkgs/by-name/li/libhyper/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  curl,
+   fetchFromGitHub,
+   nix-update-script,
+   rustPlatform,
+@@ -66,6 +67,8 @@ rustPlatform.buildRustPackage rec {
  
-@@ -108,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-     lib.optional scpSupport libssh2 ++
-     lib.optional wolfsslSupport wolfssl ++
-     lib.optional rustlsSupport rustls-ffi ++
-+    lib.optional hyperSupport libhyper ++
-     lib.optional zlibSupport zlib ++
-     lib.optional zstdSupport zstd ++
-     lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; [
-@@ -140,6 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.withFeature http3Support "nghttp3")
-       (lib.withFeature http3Support "ngtcp2")
-       (lib.withFeature rtmpSupport "librtmp")
-+      (lib.withFeatureAs hyperSupport "hyper" (toString libhyper))
-       (lib.withFeature rustlsSupport "rustls")
-       (lib.withFeature zstdSupport "zstd")
-       (lib.withFeature pslSupport "libpsl")
+   passthru = {
+     updateScript = nix-update-script { };
++
++    tests.curl = curl.override { hyperSupport = true; };
+   };
+ 
+   meta = {

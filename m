@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.panel: 1.5.1 -> 1.5.5
-Date: Wed, 20 Nov 2024 08:44:34 +0000
-Message-ID: <357505.patch.0fc370504fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <357505@nixpkgs.nixlore.dev>
-References: <357505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuisky: 0.1.3 -> 0.1.5
+Date: Wed, 20 Nov 2024 08:49:47 +0000
+Message-ID: <357492.r2447901941@nixpkgs.nixlore.dev>
+In-Reply-To: <357492@nixpkgs.nixlore.dev>
+References: <357492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357505/commits/0fc370504fd21c2866551ce8d7f31fb80d61422d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357492#pullrequestreview-2447901941
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-index ab7927abbc28..a2b34a52dcb7 100644
---- a/pkgs/development/python-modules/panel/default.nix
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "panel";
--  version = "1.5.1";
-+  version = "1.5.5";
- 
-   format = "wheel";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   # tries to fetch even more artifacts
-   src = fetchPypi {
-     inherit pname version format;
--    hash = "sha256-cglT8X3x6tb5ewWluKdTNDi4lFUQqeJQIBSmHGAGDmI=";
-+    hash = "sha256-MfdvzTr+OoawjPGstBAhK7XpkqgVxk/CMApYsllRVv0=";
-     dist = "py3";
-     python = "py3";
-   };
+Reviewed-by: drupol <drupol@users.noreply.github.com>

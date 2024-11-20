@@ -1,12 +1,12 @@
 From: "Coda-Coda" <Coda-Coda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.10.0 -> 4.11.0
-Date: Wed, 20 Nov 2024 00:46:32 +0000
-Message-ID: <354669.c2487066586@nixpkgs.nixlore.dev>
-In-Reply-To: <354669@nixpkgs.nixlore.dev>
-References: <354669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.11.0 -> 4.12.0
+Date: Wed, 20 Nov 2024 02:35:14 +0000
+Message-ID: <354670.c2487217653@nixpkgs.nixlore.dev>
+In-Reply-To: <354670@nixpkgs.nixlore.dev>
+References: <354670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354669#issuecomment-2487066586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354670#issuecomment-2487217653
 X-GitHub-Login: Coda-Coda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

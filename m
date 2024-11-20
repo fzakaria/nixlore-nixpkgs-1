@@ -1,15 +1,15 @@
-From: "skeet70" <skeet70@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opensc
-Date: Wed, 20 Nov 2024 20:29:21 +0000
-Message-ID: <357432.c2489485422@nixpkgs.nixlore.dev>
-In-Reply-To: <357432@nixpkgs.nixlore.dev>
-References: <357432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockbench: 4.11.1 -> 4.11.2
+Date: Wed, 20 Nov 2024 20:29:37 +0000
+Message-ID: <357384.merged.1732134577@nixpkgs.nixlore.dev>
+In-Reply-To: <357384@nixpkgs.nixlore.dev>
+References: <357384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357432#issuecomment-2489485422
-X-GitHub-Login: skeet70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357384
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed locally that https://github.com/NixOS/nixpkgs/pull/357494 fixes the build in my case.
+Merged into master as 47f800bf1e8d4eb4543148d4c1d4572309b14ca4.

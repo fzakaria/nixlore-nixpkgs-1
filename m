@@ -1,27 +1,20 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copacetic: init at 0.9.0
-Date: Wed, 20 Nov 2024 09:01:45 +0000
-Message-ID: <357407.rc1849891538@nixpkgs.nixlore.dev>
-In-Reply-To: <357407.patch.08239ae70716@nixpkgs.nixlore.dev>
-References: <357407@nixpkgs.nixlore.dev> <357407.patch.08239ae70716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] mission-center: use RUSTFLAGS to link libGL and libvulkan; adopt
+Date: Wed, 20 Nov 2024 09:06:33 +0000
+Message-ID: <357509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357407#discussion_r1849891538
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357509
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copacetic/package.nix b/pkgs/by-name/co/copacetic/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      --fish <($out/bin/copa completion fish) \
-> +      --zsh <($out/bin/copa completion zsh)
-> +  '';
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +  passthru.tests.version = testers.testVersion {
-> +    package = copacetic;
-> +    command = "copa --version";
+Bot-based backport to `release-24.11`, triggered by a label in #357219.
 
-This is not needed, as it's the default behaviour for `testVersion`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357509
+base-commit: ae92632da91f6380ba84ad809df60327765ea6de

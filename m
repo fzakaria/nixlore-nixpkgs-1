@@ -1,27 +1,17 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
-Date: Wed, 20 Nov 2024 07:35:32 +0000
-Message-ID: <297096.rc1849703651@nixpkgs.nixlore.dev>
-In-Reply-To: <297096.rc1845548341@nixpkgs.nixlore.dev>
-References: <297096@nixpkgs.nixlore.dev> <297096.rc1845548341@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fahcontrol-7.6.2
+Date: Wed, 20 Nov 2024 15:57:06 +0000
+Message-ID: <297435.c2488964793@nixpkgs.nixlore.dev>
+In-Reply-To: <297435@nixpkgs.nixlore.dev>
+References: <297435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#discussion_r1849703651
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297435#issuecomment-2488964793
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdlauncher-carbon/package.nix b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/share/gdlauncher-carbon/resources
-> +    cp -r $src/resources/{binaries,app.asar} $out/share/gdlauncher-carbon/resources/
-> +
-> +    # The provided icon is a bit large for some systems, so make smaller ones
+The [fah-control](https://github.com/FoldingAtHome/fah-control) repository is also archived and won't be maintained. Starting with NixOS 24.11, it won't be a part of nixpkgs anymore.
 
-Perhaps I can try again; last time I checked, it didn't seem to work on KDE Plasma.
+And alternative to this would maybe be the [fah-web-client](https://github.com/FoldingAtHome/fah-web-client-bastet). But I am not sure, gotta try it out :)

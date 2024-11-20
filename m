@@ -1,33 +1,37 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scx: 1.0.5 -> 1.0.6
-Date: Wed, 20 Nov 2024 14:47:03 +0000
-Message-ID: <357571.c2488780468@nixpkgs.nixlore.dev>
-In-Reply-To: <357571@nixpkgs.nixlore.dev>
-References: <357571@nixpkgs.nixlore.dev>
+Subject: Add Helix as NixOS Module
+Date: Wed, 20 Nov 2024 14:55:27 +0000
+Message-ID: <357573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357571#issuecomment-2488780468
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357573
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Several programs are available as a NixOS [default editor](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=defaultEditor), and I think it would be really neat to have a configuration option like `programs.helix.defaultEditor = true;`.
 
-Command: `nixpkgs-review`
+Using a NixOS Module would also make it possible to declaratively bundle LSPs or other optional dependencies directly with the editor, à la  `programs.neovim.withRuby`.
+
+## Notify maintainers
+
+- @danth
+- @yusdacra
+- @zowoq
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- scx.bpfland
-- scx.cscheds
-- scx.full
-- scx.lavd
-- scx.layered
-- scx.rlfifo
-- scx.rustland
-- scx.rusty
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357573

@@ -1,17 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chat-linux: init at 5.29.23-1
-Date: Tue, 19 Nov 2024 15:04:35 +0000
-Message-ID: <346729.r2445755598@nixpkgs.nixlore.dev>
-In-Reply-To: <346729@nixpkgs.nixlore.dev>
-References: <346729@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.hypothesis: elapsed real time driven reproducibility issue
+Date: Wed, 20 Nov 2024 17:15:00 +0000
+Message-ID: <346728.c2489150473@nixpkgs.nixlore.dev>
+In-Reply-To: <346728@nixpkgs.nixlore.dev>
+References: <346728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346729#pullrequestreview-2445755598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346728#issuecomment-2489150473
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+PR to disable the test: #357601

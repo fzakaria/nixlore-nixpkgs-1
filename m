@@ -1,47 +1,115 @@
-From: "dsluijk" <dsluijk@users.noreply.github.com>
+From: "Dany Sluijk" <me@dany.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] inputmodule-control: init at 0.2.0-unstable-2024-11-17
-Date: Wed, 20 Nov 2024 15:24:25 +0000
-Message-ID: <357581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] inputmodule-control: init at 0.2.0-unstable-2024-11-17
+Date: Wed, 20 Nov 2024 15:24:26 +0000
+Message-ID: <357581.patch.f9b427f95d22@nixpkgs.nixlore.dev>
+In-Reply-To: <357581@nixpkgs.nixlore.dev>
+References: <357581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357581/commits/f9b427f95d223f4bb49fb7621d9f510e7a577847
 X-GitHub-Login: dsluijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the [inputmodule-control](https://github.com/FrameworkComputer/inputmodule-rs) program for the Framework 16's [LED Matrix module](https://frame.work/nl/en/products/16-led-matrix). I also added a module in hardware for the framework which sets the udev rules correctly. This is scoped under the (otherwise empty) framework option for futureproofing. Tested locally to make sure it actually works. Uses the unstable version from the main branch as the last release is almost a year old.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +
+ nixos/modules/hardware/framework.nix          | 16 ++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ .../in/inputmodule-control/package.nix        | 39 +++++++++++++++++++
+ 4 files changed, 58 insertions(+)
+ create mode 100644 nixos/modules/hardware/framework.nix
+ create mode 100644 pkgs/by-name/in/inputmodule-control/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357581
-base-commit: c55ed74608a4c0192ab73522321033611e3a3ccb
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index b18dbef5fe7f..1a297ed31c7f 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -14,6 +14,8 @@
+ 
+ - [Kimai](https://www.kimai.org/), a web-based multi-user time-tracking application. Available as [services.kimai](option.html#opt-services.kimai).
+ 
++- [Framework Inputmodule](https://github.com/FrameworkComputer/inputmodule-rs), a tool to control Framework 16 input modules such as the LED Matrix. Available as [hardware.framework.inputmodule.enable](options.html#opt-hardware.framework.inputmodule.enable).
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## Backward Incompatibilities {#sec-release-25.05-incompatibilities}
+diff --git a/nixos/modules/hardware/framework.nix b/nixos/modules/hardware/framework.nix
+new file mode 100644
+index 000000000000..571374f51cac
+--- /dev/null
++++ b/nixos/modules/hardware/framework.nix
+@@ -0,0 +1,16 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++{
++  options.hardware.framework = {
++    inputmodule.enable = lib.mkEnableOption "control software for the Framework 16 input modules";
++  };
++
++  config = lib.mkIf config.hardware.framework.inputmodule.enable {
++    environment.systemPackages = [ pkgs.inputmodule-control ];
++    services.udev.packages = [ pkgs.inputmodule-control ];
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e7a898f51af4..35f50ec662d3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -64,6 +64,7 @@
+   ./hardware/digitalbitbox.nix
+   ./hardware/flipperzero.nix
+   ./hardware/flirc.nix
++  ./hardware/framework.nix
+   ./hardware/gkraken.nix
+   ./hardware/glasgow.nix
+   ./hardware/gpgsmartcards.nix
+diff --git a/pkgs/by-name/in/inputmodule-control/package.nix b/pkgs/by-name/in/inputmodule-control/package.nix
+new file mode 100644
+index 000000000000..32e61a9badd2
+--- /dev/null
++++ b/pkgs/by-name/in/inputmodule-control/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  pkg-config,
++  rustPlatform,
++  systemd,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "inputmodule-control";
++  version = "0.2.0-unstable-2024-11-17";
++
++  src = fetchFromGitHub {
++    owner = "FrameworkComputer";
++    repo = "inputmodule-rs";
++    rev = "262edffd35ad6aa7976aee38632f6b75695bc0a8";
++    hash = "sha256-d9Tvxch9VZbaWzwe69oQMqlCRcirkrtoFJd2SaXh+wY=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-iqB0JxRlIwdjTh+dPa3W5bwYVOFGWObmBXUETZC6Rk8=";
++  buildAndTestSubdir = "inputmodule-control";
++
++  buildInputs = [ systemd ];
++  nativeBuildInputs = [ pkg-config ];
++
++  postInstall = ''
++    mkdir -p $out/lib/udev/rules.d
++    cp release/50-framework-inputmodule.rules $out/lib/udev/rules.d/50-framework-inputmodule.rules
++  '';
++
++  meta = with lib; {
++    description = "Framework Laptop 16 Input Module";
++    homepage = "https://github.com/FrameworkComputer/inputmodule-rs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dsluijk ];
++    mainProgram = "inputmodule-control";
++    platforms = platforms.linux;
++  };
++}

@@ -1,79 +1,42 @@
 From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Need to export NIX_XDG_DESKTOP_PORTAL_DIR to user systemd environment under sway too
-Date: Wed, 20 Nov 2024 14:27:35 +0000
-Message-ID: <357464.c2488731165@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 14:33:49 +0000
+Message-ID: <357464.c2488746643@nixpkgs.nixlore.dev>
 In-Reply-To: <357464@nixpkgs.nixlore.dev>
 References: <357464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2488731165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2488746643
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For sure. Thank for checking this out!
-
+The key difference that you see when you set it to run `xdg-desktop-portal` with the `-v` option is that with out `NIX_XDG_PORTAL_DIR` set it says
 ```
-$ cat ~/.config/sway/config
-# Default config for sway
-#
-# Copy this to ~/.config/sway/config and edit it to your liking.
-#
-# Read `man 5 sway` for a complete reference.
-include /etc/sway/config.d/*
-
-...
+XDP: load portals from /nix/store/yhf8h0pqdabwpl4gjg66bnj7j7bprylq-xdg-desktop-portal-1.18.4/share/xdg-desktop-portal/portals
 ```
-and
+vs with it set
 ```
-$ cat /etc/sway/config.d/*
-# Import the most important environment variables into the D-Bus and systemd
-# user environments (e.g. required for screen sharing and Pinentry prompts):
-exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
+XDP: load portals from /run/current-system/sw/share/xdg-desktop-portal/portals
 ```
 
-The indicator that there is a problem is if
+Inspecting these two directories I see
 ```
-$ busctl --user introspect org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop
-NAME                                       TYPE      SIGNATURE RESULT/VALUE FLAGS
-...
-org.freedesktop.portal.Realtime            interface -         -            -
-.MakeThreadHighPriorityWithPID             method    tti       -            -
-.MakeThreadRealtimeWithPID                 method    ttu       -            -
-.MaxRealtimePriority                       property  i         20           emits-change
-.MinNiceLevel                              property  i         -15          emits-change
-.RTTimeUSecMax                             property  x         200000       emits-change
-.version                                   property  u         1            emits-change
-org.freedesktop.portal.Trash               interface -         -            -
-.TrashFile                                 method    h         u            -
-.version                                   property  u         1            emits-change
+$ ls -l /nix/store/yhf8h0pqdabwpl4gjg66bnj7j7bprylq-xdg-desktop-portal-1.18.4/share/xdg-desktop-portal/portals
+ls: cannot access '/nix/store/yhf8h0pqdabwpl4gjg66bnj7j7bprylq-xdg-desktop-portal-1.18.4/share/xdg-desktop-portal/portals': No such file or directory
 ```
-doesn't list `org.freedesktop.portal.ScreenCast`.
-
-You can manually set the environment variable into you systemd user environment and restart the service to see the difference
+vs
 ```
-$ systemctl --user import-environment NIX_XDG_DESKTOP_PORTAL_DIR
-$ systemctl --user stop xdg-desktop-portal
-$ busctl --user introspect org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop
-NAME                                       TYPE      SIGNATURE RESULT/VALUE FLAGS
-...
-org.freedesktop.portal.Realtime            interface -         -            -
-.MakeThreadHighPriorityWithPID             method    tti       -            -
-.MakeThreadRealtimeWithPID                 method    ttu       -            -
-.MaxRealtimePriority                       property  i         20           emits-change
-.MinNiceLevel                              property  i         -15          emits-change
-.RTTimeUSecMax                             property  x         200000       emits-change
-.version                                   property  u         1            emits-change
-org.freedesktop.portal.ScreenCast          interface -         -            -
-.CreateSession                             method    a{sv}     o            -
-.OpenPipeWireRemote                        method    oa{sv}    h            -
-.SelectSources                             method    oa{sv}    o            -
-.Start                                     method    osa{sv}   o            -
-.AvailableCursorModes                      property  u         3            emits-change
-.AvailableSourceTypes                      property  u         1            emits-change
-.version                                   property  u         5            emits-change
-org.freedesktop.portal.Trash               interface -         -            -
-.TrashFile                                 method    h         u            -
-.version                                   property  u         1            emits-change
+$ ls -l /run/current-system/sw/share/xdg-desktop-portal/portals/
+total 8
+lrwxrwxrwx 2 root root 118 Dec 31  1969 kde.portal -> /nix/store/9bv8adrhk0qm55jrm2hh0qqd3xka6v2q-xdg-desktop-portal-kde-5.27.11/share/xdg-desktop-portal/portals/kde.portal
+lrwxrwxrwx 2 root root 116 Dec 31  1969 wlr.portal -> /nix/store/5ylrgc8iy6lqn35nkglpnfl6pzxrdwir-xdg-desktop-portal-wlr-0.7.1/share/xdg-desktop-portal/portals/wlr.portal
+```
+```
+$ cat /run/current-system/sw/share/xdg-desktop-portal/portals/wlr.portal
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.wlr
+Interfaces=org.freedesktop.impl.portal.Screenshot;org.freedesktop.impl.portal.ScreenCast;
+UseIn=wlroots;sway;Wayfire;river;phosh;Hyprland;
 ```

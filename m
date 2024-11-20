@@ -1,15 +1,15 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "salem-karim" <salem-karim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: add news app
-Date: Wed, 20 Nov 2024 20:20:08 +0000
-Message-ID: <357640.c2489470819@nixpkgs.nixlore.dev>
-In-Reply-To: <357640@nixpkgs.nixlore.dev>
-References: <357640@nixpkgs.nixlore.dev>
+Subject: Re: Cannot update system due to apple-sdk not being available in x86_64
+Date: Wed, 20 Nov 2024 20:21:45 +0000
+Message-ID: <357646.c2489473869@nixpkgs.nixlore.dev>
+In-Reply-To: <357646@nixpkgs.nixlore.dev>
+References: <357646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357640#issuecomment-2489470819
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357646#issuecomment-2489473869
+X-GitHub-Login: salem-karim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schneefux @bachp @globin @Ma27 WDYT?
+Had the same Issue I could update by downgrade the catppuccin cursors package from nixpkgs-stable(24.05).

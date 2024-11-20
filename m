@@ -1,36 +1,20 @@
-From: "athyfr" <athyfr@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pied
-Date: Wed, 20 Nov 2024 21:30:16 +0000
-Message-ID: <357671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] clash-rs: 0.7.0 -> 0.7.1
+Date: Wed, 20 Nov 2024 21:30:37 +0000
+Message-ID: <357672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357671
-X-GitHub-Login: athyfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357672
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #354419.
 
-Pied makes it simple to install and manage text-to-speech Piper voices for use with Speech Dispatcher. Pied installs and configures the Piper neural text-to-speech engine to work with Speech Dispatcher. It can then be used to download and manage different voices. _(description taken from homepage)_
-
-## Metadata
-
-* homepage URL: https://pied.mikeasoft.com/
-* source URL:https://github.com/Elleo/pied
-* license: gpl3
-* platforms: linux
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357671
+GitHub: https://github.com/NixOS/nixpkgs/pull/357672
+base-commit: f9b758017c32fa79ada0b10fb42eb1ad684c8d44

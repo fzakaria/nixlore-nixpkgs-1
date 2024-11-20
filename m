@@ -1,63 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] linuxPackages_latest.gasket: fix build with 6.12
-Date: Wed, 20 Nov 2024 23:59:45 +0000
-Message-ID: <357717.patch.81001625a7a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nixos/frigate: inherit required functions from lib
+Date: Wed, 20 Nov 2024 23:59:46 +0000
+Message-ID: <357717.patch.a810c07ff275@nixpkgs.nixlore.dev>
 In-Reply-To: <357717@nixpkgs.nixlore.dev>
 References: <357717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717/commits/81001625a7a756dbfc50fbe5ae75d52b26c93e3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717/commits/a810c07ff275612177aa5aed5bf37ec7658577de
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/gasket/default.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ nixos/modules/services/video/frigate.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/gasket/default.nix b/pkgs/os-specific/linux/gasket/default.nix
-index a25bbeee4033..65516be7dcd1 100644
---- a/pkgs/os-specific/linux/gasket/default.nix
-+++ b/pkgs/os-specific/linux/gasket/default.nix
-@@ -1,4 +1,10 @@
--{ stdenv, lib, fetchFromGitHub, kernel }:
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  fetchpatch2,
-+  kernel
-+}:
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 1f4a6ee96cba..0d93ae1eec8c 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -8,6 +8,9 @@ let
+   inherit (lib)
+     any
+     attrValues
++    converge
++    elem
++    filterAttrsRecursive
+     hasPrefix
+     makeLibraryPath
+     match
+@@ -24,7 +27,7 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "gasket";
-@@ -11,6 +17,20 @@ stdenv.mkDerivation rec {
-     sha256 = "O17+msok1fY5tdX1DvqYVw6plkUDF25i8sqwd6mxYf8=";
-   };
+   format = pkgs.formats.yaml { };
  
-+  patches = [
-+    (fetchpatch2 {
-+      # https://github.com/google/gasket-driver/issues/36
-+      # https://github.com/google/gasket-driver/pull/35
-+      name = "linux-6.12-compat.patch";
-+      url = "https://github.com/google/gasket-driver/commit/4b2a1464f3b619daaf0f6c664c954a42c4b7ce00.patch";
-+      hash = "sha256-UOoOSEnpUMa4QXWVFpGFxBoF5szXaLEfcWtfKatO5XY=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    cd src
-+  '';
-+
-   makeFlags = kernel.makeFlags ++ [
-     "-C"
-     "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-@@ -21,7 +41,6 @@ stdenv.mkDerivation rec {
-   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-   installTargets = [ "modules_install" ];
+-  filteredConfig = lib.converge (lib.filterAttrsRecursive (_: v: ! lib.elem v [ null ])) cfg.settings;
++  filteredConfig = converge (filterAttrsRecursive (_: v: ! elem v [ null ])) cfg.settings;
  
--  sourceRoot = "${src.name}/src";
-   hardeningDisable = [ "pic" "format" ];
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
+   cameraFormat = with types; submodule {
+     freeformType = format.type;
+@@ -549,7 +552,7 @@ in
+         libva-utils
+         procps
+         radeontop
+-      ] ++ lib.optionals (!stdenv.hostPlatform.isAarch64) [
++      ] ++ optionals (!stdenv.hostPlatform.isAarch64) [
+         # not available on aarch64-linux
+         intel-gpu-tools
+       ];

@@ -1,75 +1,33 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linuxKernel.packages.linux_6_11.evdi: autoformat with nixfmt
-Date: Wed, 20 Nov 2024 18:48:51 +0000
-Message-ID: <357624.patch.3b2787f1aa80@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxKernel.packages.linux_6_11.evdi: set broken for kernel >= 6.12
+Date: Wed, 20 Nov 2024 18:48:52 +0000
+Message-ID: <357624.patch.7e6a62051ed6@nixpkgs.nixlore.dev>
 In-Reply-To: <357624@nixpkgs.nixlore.dev>
 References: <357624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357624/commits/3b2787f1aa804da7da1ddee6f148c3d9760f65a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357624/commits/7e6a62051ed61a16904144f3593fe706bfad5999
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/evdi/default.nix | 32 ++++++++++++++++---------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/evdi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index fb664e92cf17..e088246ff3de 100644
+index e088246ff3de..e865b25ae9a3 100644
 --- a/pkgs/os-specific/linux/evdi/default.nix
 +++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -1,15 +1,18 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, kernel
--, libdrm
--, python3
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kernel,
-+  libdrm,
-+  python3,
- }:
+@@ -59,8 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
  
- let
--  python3WithLibs = python3.withPackages (ps: with ps; [
--    pybind11
--  ]);
-+  python3WithLibs = python3.withPackages (
-+    ps: with ps; [
-+      pybind11
-+    ]
-+  );
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "evdi";
-@@ -41,7 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-   ];
+   enableParallelBuilding = true;
  
--  hardeningDisable = [ "format" "pic" "fortify" ];
-+  hardeningDisable = [
-+    "format"
-+    "pic"
-+    "fortify"
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -57,7 +64,10 @@ stdenv.mkDerivation (finalAttrs: {
+-  meta = with lib; {
+-    broken = kernel.kernelOlder "4.19";
++  meta = {
++    broken = kernel.kernelOlder "4.19" || kernel.kernelAtLeast "6.12";
      changelog = "https://github.com/DisplayLink/evdi/releases/tag/v${finalAttrs.version}";
      description = "Extensible Virtual Display Interface";
      homepage = "https://www.displaylink.com/";
--    license = with licenses; [ lgpl21Only gpl2Only ];
-+    license = with licenses; [
-+      lgpl21Only
-+      gpl2Only
-+    ];
-     maintainers = [ ];
-     platforms = platforms.linux;
-   };

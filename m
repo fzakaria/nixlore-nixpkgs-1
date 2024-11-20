@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wipeout-rewrite: nixfmt, modernise, bump
-Date: Wed, 20 Nov 2024 22:05:30 +0000
-Message-ID: <354647.merged.1732140330@nixpkgs.nixlore.dev>
-In-Reply-To: <354647@nixpkgs.nixlore.dev>
-References: <354647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.3.0-rc2 -> 2.3.0-rc3
+Date: Wed, 20 Nov 2024 22:11:02 +0000
+Message-ID: <354712.c2489640275@nixpkgs.nixlore.dev>
+In-Reply-To: <354712@nixpkgs.nixlore.dev>
+References: <354712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354647
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354712#issuecomment-2489640275
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 644c1802f09914c4a0a0da32db4232e189bb86a2.
+@nilp0inter we already had a pull request for this.

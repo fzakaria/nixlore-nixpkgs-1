@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inject: init at 5.2.1
-Date: Wed, 20 Nov 2024 13:49:53 +0000
-Message-ID: <356609.c2488637222@nixpkgs.nixlore.dev>
-In-Reply-To: <356609@nixpkgs.nixlore.dev>
-References: <356609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] replibyte: fix build by updating lockfile
+Date: Wed, 20 Nov 2024 13:51:50 +0000
+Message-ID: <356752.merged.1732110710@nixpkgs.nixlore.dev>
+In-Reply-To: <356752@nixpkgs.nixlore.dev>
+References: <356752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356609#issuecomment-2488637222
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356752
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2123
+Merged into release-24.11 as 7024a7c208c7274f1810423fe5971f221b4b7a38.

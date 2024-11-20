@@ -1,54 +1,87 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ungoogled-chromium: 131.0.6778.69-1 -> 131.0.6778.85-1
-Date: Wed, 20 Nov 2024 22:30:05 +0000
-Message-ID: <357691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: use cached dependencies from other attributes in update script
+Date: Wed, 20 Nov 2024 22:30:06 +0000
+Message-ID: <357691.patch.68d51619a279@nixpkgs.nixlore.dev>
+In-Reply-To: <357691@nixpkgs.nixlore.dev>
+References: <357691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357691/commits/68d51619a279eea68df7a656a7276877412e6347
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/11/stable-channel-update-for-desktop_19.html
+This patch extends the caching mechanism of the chromium
+update scripts to use cached dependencies of all attributes
+in the lockfile.
 
-This update includes 3 security fixes.
-
-CVEs:
-CVE-2024-11395
-
-Updating to the same version as chromium in #357371
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When updating ungoogled-chromium for example, the update script
+will now use cached dependencies from vanilla chromium, usually
+meaning that no additional fetching has to be done.
 ---
+ .../networking/browsers/chromium/update.mjs   | 36 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357691
-base-commit: f959feb88a61d5988053fdb04502da5f924155fd
+diff --git a/pkgs/applications/networking/browsers/chromium/update.mjs b/pkgs/applications/networking/browsers/chromium/update.mjs
+index 6a596c354a4c..7bbb7794c356 100755
+--- a/pkgs/applications/networking/browsers/chromium/update.mjs
++++ b/pkgs/applications/networking/browsers/chromium/update.mjs
+@@ -38,7 +38,7 @@ for (const attr_path of Object.keys(lockfile)) {
+   }
+ 
+   const ungoogled = attr_path === 'ungoogled-chromium'
+-  const version_nixpkgs = !ungoogled ? lockfile[attr_path].version : lockfile[attr_path].deps["ungoogled-patches"].rev
++  const version_nixpkgs = !ungoogled ? lockfile[attr_path].version : lockfile[attr_path].deps['ungoogled-patches'].rev
+   const version_upstream = !ungoogled ? await get_latest_chromium_release() : await get_latest_ungoogled_release()
+ 
+   console.log(`[${attr_path}] ${chalk.red(version_nixpkgs)} (nixpkgs)`)
+@@ -56,7 +56,7 @@ for (const attr_path of Object.keys(lockfile)) {
+       deps: {
+         depot_tools: {},
+         gn: {},
+-        "ungoogled-patches": ungoogled ? await fetch_ungoogled(version_upstream) : undefined,
++        'ungoogled-patches': ungoogled ? await fetch_ungoogled(version_upstream) : undefined,
+         npmHash: dummy_hash,
+       },
+       DEPS: {},
+@@ -84,18 +84,28 @@ for (const attr_path of Object.keys(lockfile)) {
+         value.recompress = true
+       }
+ 
+-      const cache = lockfile_initial[attr_path].DEPS[path]
+-      const cache_hit =
+-        cache !== undefined &&
+-        value.url === cache.url &&
+-        value.rev === cache.rev &&
+-        value.recompress === cache.recompress &&
+-        cache.hash !== undefined &&
+-        cache.hash !== '' &&
+-        cache.hash !== dummy_hash
++      const cache_hit = (() => {
++        for (const attr_path in lockfile_initial) {
++          const cache = lockfile_initial[attr_path].DEPS[path]
++          const hits_cache =
++            cache !== undefined &&
++            value.url === cache.url &&
++            value.rev === cache.rev &&
++            value.recompress === cache.recompress &&
++            cache.hash !== undefined &&
++            cache.hash !== '' &&
++            cache.hash !== dummy_hash
++
++          if (hits_cache) {
++            cache.attr_path = attr_path
++            return cache;
++          }
++        }
++      })();
++
+       if (cache_hit) {
+-        console.log(`[${chalk.green(path)}] Reusing hash from previous info.json for ${cache.url}@${cache.rev}`)
+-        value.hash = cache.hash
++        console.log(`[${chalk.green(path)}] Reusing hash from previous info.json for ${cache_hit.url}@${cache_hit.rev} from ${cache_hit.attr_path}`)
++        value.hash = cache_hit.hash
+         continue
+       }
+ 

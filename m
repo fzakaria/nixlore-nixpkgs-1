@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/scx: init module
-Date: Wed, 20 Nov 2024 18:40:45 +0000
-Message-ID: <352300.merged.1732128045@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 18:41:15 +0000
+Message-ID: <352300.c2489303779@nixpkgs.nixlore.dev>
 In-Reply-To: <352300@nixpkgs.nixlore.dev>
 References: <352300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#issuecomment-2489303779
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d834b054f4f63852e74b1951f091942815c4b7dd.
+Successfully created backport PR for `release-24.11`:
+- #357622

@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-11-17
-Date: Wed, 20 Nov 2024 13:48:22 +0000
-Message-ID: <356262.c2488633925@nixpkgs.nixlore.dev>
-In-Reply-To: <356262@nixpkgs.nixlore.dev>
-References: <356262@nixpkgs.nixlore.dev>
+Subject: Re: git fails to fetch via curl 8.11.0
+Date: Wed, 20 Nov 2024 13:53:58 +0000
+Message-ID: <356114.c2488646405@nixpkgs.nixlore.dev>
+In-Reply-To: <356114@nixpkgs.nixlore.dev>
+References: <356114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356262#issuecomment-2488633925
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356114#issuecomment-2488646405
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357564
+@Scrumplex seems like commit https://github.com/curl/curl/commit/0cdde0fdfbeb8c35420f6d03fa4b77ed73497694 should also be added to `patches` of the curl package, since it fixes the same error for longer passwords (e.g., JWT tokens which are pretty long), just like @vcunat mentioned.
+
+I've tested locally with just `curl` and I can validate that both patches are needed for the error to go away (with my netrc file).
+
+See https://github.com/curl/curl/issues/15513
+
+---
+
+Also, I've applied an overlay to my config which appears to fix the issue while it doesn't land on the stable channel (haven't tested extensively yet), feel free to copy: https://github.com/diogotcorreia/dotfiles/commit/b68234101b62b52226a6b8c286bda282602db24f

@@ -1,38 +1,28 @@
-From: "wxt" <3264117476@qq.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecapture: 0.8.9 -> 0.8.10
-Date: Wed, 20 Nov 2024 23:38:14 +0000
-Message-ID: <357714.patch.95fc06c95944@nixpkgs.nixlore.dev>
-In-Reply-To: <357714@nixpkgs.nixlore.dev>
-References: <357714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add defaultTo
+Date: Wed, 20 Nov 2024 23:38:34 +0000
+Message-ID: <357681.c2489758786@nixpkgs.nixlore.dev>
+In-Reply-To: <357681@nixpkgs.nixlore.dev>
+References: <357681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357714/commits/95fc06c959446938021835bd5054bdae64347611
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357681#issuecomment-2489758786
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecapture/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As a Haskeller, this function confused me briefly, as its `either :: (a -> r) -> (b -> r) -> Either a b -> r` function is also typically called with two arguments, but does something very different.
+While Haskell isn't Nix, Nix does have an attrset shape close to Rust's `Err` type, which is isomorphic to `Either`, which sees similar use. This would be the shape of the return value of `tryEval`.
 
-diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-index 379a7d5061d8..bd29649bfb5f 100644
---- a/pkgs/by-name/ec/ecapture/package.nix
-+++ b/pkgs/by-name/ec/ecapture/package.nix
-@@ -21,13 +21,13 @@
- 
- buildGoModule rec {
-   pname = "ecapture";
--  version = "0.8.9";
-+  version = "0.8.10";
- 
-   src = fetchFromGitHub {
-     owner = "gojue";
-     repo = "ecapture";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-snq6ypEEyIVxD19pdc2qw/j6FPgmRS9l6lmdDcUljKw=";
-+    hash = "sha256-vaksl9Bt7Yu62MDGtgkFB4nhH0zdZ29JhE0ypQkuv74=";
-     fetchSubmodules = true;
-   };
- 
+A problem with the name "either" is that in natural language use, it does not convey a bias towards the one or the other. (And also the Haskell type suffers from this, coincidentally)
+
+These two reasons lead me to believe that a better name could be found for this function.
+I'd be ok with `coalesce` from SQL (only objection being that variable arity could be thought of as a list, which I would not advocate for, but marks a difference).
+Other ideas would be
+- `fallback` (suffering from the same lack of "bias")
+- `otherwise`, requiring that you imagine the function name between the arguments, which is not too uncommon I think
+  - `orElse`
+- `orNullable` (hinting at the "nullable" family of functions; this would be the 3rd member)
+
+Definitiely a :+1: for adding a function that performs this pretty fundamental operation

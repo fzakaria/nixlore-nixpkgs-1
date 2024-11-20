@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_19: 19.1.3 -> 19.1.4
-Date: Wed, 20 Nov 2024 13:21:30 +0000
-Message-ID: <357453.c2488568612@nixpkgs.nixlore.dev>
-In-Reply-To: <357453@nixpkgs.nixlore.dev>
-References: <357453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpdirfs: 1.2.6 -> 1.2.7
+Date: Wed, 20 Nov 2024 13:21:57 +0000
+Message-ID: <357474.r2448604781@nixpkgs.nixlore.dev>
+In-Reply-To: <357474@nixpkgs.nixlore.dev>
+References: <357474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357453#issuecomment-2488568612
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357474#pullrequestreview-2448604781
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357560
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kubkon" <kubkon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `buildGoPackage`: remove
-Date: Tue, 19 Nov 2024 21:32:03 +0000
-Message-ID: <349478.c2486795292@nixpkgs.nixlore.dev>
-In-Reply-To: <349478@nixpkgs.nixlore.dev>
-References: <349478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: download browsers for darwin
+Date: Wed, 20 Nov 2024 11:08:25 +0000
+Message-ID: <349469.c2488289168@nixpkgs.nixlore.dev>
+In-Reply-To: <349469@nixpkgs.nixlore.dev>
+References: <349469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349478#issuecomment-2486795292
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349469#issuecomment-2488289168
+X-GitHub-Login: kubkon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/splitting-the-nixpkgs-and-nixos-manuals-into-pages/55466/9
+Hi y'all! I would very much like  to see `1.47.0` -> `1.48.1` available in the unstable channel, any chance we could expedite merging of this PR, or extract 5e94d14 into a separate PR?

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fltk: do not propagate fontconfig
-Date: Wed, 20 Nov 2024 14:01:55 +0000
-Message-ID: <357470.c2488665663@nixpkgs.nixlore.dev>
-In-Reply-To: <357470@nixpkgs.nixlore.dev>
-References: <357470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curl: add hyper support
+Date: Wed, 20 Nov 2024 14:02:43 +0000
+Message-ID: <357552.rc1850373634@nixpkgs.nixlore.dev>
+In-Reply-To: <357552.patch.97a7d87cdeea@nixpkgs.nixlore.dev>
+References: <357552@nixpkgs.nixlore.dev> <357552.patch.97a7d87cdeea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357470#issuecomment-2488665663
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357552#discussion_r1850373634
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/li/libhyper/package.nix b/pkgs/by-name/li/libhyper/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +      "hyper_unstable_ffi"
+> +    ];
+> +  };
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4865
+You could test curl compiled against hyper here as a `passthru.test`.

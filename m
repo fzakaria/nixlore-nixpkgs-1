@@ -1,49 +1,82 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.pyhanko: 0.25.1 -> 0.25.3
-Date: Wed, 20 Nov 2024 23:35:45 +0000
-Message-ID: <357713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.pyhanko-certvalidator: 0.26.3 -> 0.26.5
+Date: Wed, 20 Nov 2024 23:35:46 +0000
+Message-ID: <357713.patch.1563ad1a619b@nixpkgs.nixlore.dev>
+In-Reply-To: <357713@nixpkgs.nixlore.dev>
+References: <357713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713/commits/1563ad1a619b7af35872c310adbaf8e6677c346f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthiasValvekens/pyHanko/compare/refs/tags/v0.25.1...v0.25.3
+Diff: https://github.com/MatthiasValvekens/certvalidator/compare/refs/tags/v0.26.3...v0.26.5
 
-Changelog: https://github.com/MatthiasValvekens/pyHanko/blob/v0.25.3/docs/changelog.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/MatthiasValvekens/certvalidator/blob/v0.26.5/changelog.md
 ---
+ .../pyhanko-certvalidator/default.nix         | 33 +++----------------
+ 1 file changed, 4 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357713
-base-commit: f959feb88a61d5988053fdb04502da5f924155fd
+diff --git a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
+index d721bb46d2a6..4d8fa08d8e0c 100644
+--- a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
++++ b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyhanko-certvalidator";
+-  version = "0.26.3";
++  version = "0.26.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -26,17 +26,12 @@ buildPythonPackage rec {
+     owner = "MatthiasValvekens";
+     repo = "certvalidator";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uUmsWiN182g+kxrCny7UNLDHdAdqKk64w6vnjmGBNjM=";
++    hash = "sha256-+/3n+v/8Tpqt7UoOrBi4S84N6Jioay7e2j+SvKJeoLA=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace ', "pytest-runner",' ""
+-  '';
++  build-system = [ setuptools ];
+ 
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     asn1crypto
+     cryptography
+     oscrypto
+@@ -51,26 +46,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = [
+-    # Requests
+-    "tests/test_crl_client.py"
+-  ];
+-
+-  disabledTests = [
+-    # Look for nonexisting certificates
+-    "test_basic_certificate_validator_tls"
+-    # Failed to fetch OCSP response from http://ocsp.digicert.com
+-    "test_fetch_ocsp_aiohttp"
+-    "test_fetch_ocsp_requests"
+-    "test_fetch_ocsp_err_requests"
+-    # Unable to build a validation path for the certificate "%s" - no issuer matching "%s" was found
+-    "test_revocation_mode_hard_aiohttp_autofetch"
+-    # The path could not be validated because no revocation information could be found for intermediate certificate 1
+-    "test_revocation_mode_hard"
+-    # ValueError: Hash algorithm not known for ed448
+-    "test_ed"
+-  ];
+-
+   pythonImportsCheck = [ "pyhanko_certvalidator" ];
+ 
+   meta = with lib; {

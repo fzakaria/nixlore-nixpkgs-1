@@ -1,17 +1,22 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
-Date: Wed, 20 Nov 2024 08:33:14 +0000
-Message-ID: <356763.c2487884916@nixpkgs.nixlore.dev>
-In-Reply-To: <356763@nixpkgs.nixlore.dev>
-References: <356763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.ipu6-drivers: fix build on Linux >= 6.12, bump
+Date: Wed, 20 Nov 2024 08:35:56 +0000
+Message-ID: <357050.rc1849846225@nixpkgs.nixlore.dev>
+In-Reply-To: <357050.rc1849766315@nixpkgs.nixlore.dev>
+References: <357050@nixpkgs.nixlore.dev> <357050.rc1849766315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#issuecomment-2487884916
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357050#discussion_r1849846225
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/311760#issuecomment-2122287845
+> diff --git a/pkgs/os-specific/linux/ipu6-drivers/default.nix b/pkgs/os-specific/linux/ipu6-drivers/default.nix
+> @@ -1,22 +1,25 @@
+>  { lib
+>  , stdenv
+>  , fetchFromGitHub
+> +, fetchpatch
 
-The logic is that it will be impossible to remove later.
+done

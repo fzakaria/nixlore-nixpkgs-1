@@ -1,47 +1,84 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dayon: 14.0.2 -> 15.0.0
-Date: Wed, 20 Nov 2024 21:21:47 +0000
-Message-ID: <357668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dayon: 14.0.2 -> 15.0.0
+Date: Wed, 20 Nov 2024 21:21:48 +0000
+Message-ID: <357668.patch.ab1d853cc9f1@nixpkgs.nixlore.dev>
+In-Reply-To: <357668@nixpkgs.nixlore.dev>
+References: <357668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357668/commits/ab1d853cc9f12223aeef90e546cbfd11db542396
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/RetGal/Dayon/releases/tag/v15.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/dayon/package.nix | 27 +++++++++++----------------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357668
-base-commit: e766b67731b9e3297fbfc3e6f90e9b499fd00923
+diff --git a/pkgs/by-name/da/dayon/package.nix b/pkgs/by-name/da/dayon/package.nix
+index d183a9256730..722bc175d3df 100644
+--- a/pkgs/by-name/da/dayon/package.nix
++++ b/pkgs/by-name/da/dayon/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dayon";
+-  version = "14.0.2";
++  version = "15.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RetGal";
+     repo = "dayon";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-nRNqubR44ydZwwuQG3q6TRm+MHTRgRbeLI9dsk83wq4=";
++    hash = "sha256-Tnw1Tr+iRxvHFzSICwOcf4mErNx+imD7/WxVspiR7yo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -39,13 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     install -Dm644 build/dayon.jar $out/share/dayon/dayon.jar
+     # jre is in PATH because dayon needs keytool to generate certificates
+-    makeWrapper ${jre}/bin/java $out/bin/dayon \
++    makeWrapper ${lib.getExe jre} $out/bin/dayon \
+       --prefix PATH : "${lib.makeBinPath [ jre ]}" \
+       --add-flags "-jar $out/share/dayon/dayon.jar"
+-    makeWrapper ${jre}/bin/java $out/bin/dayon_assisted \
++    makeWrapper ${lib.getExe jre} $out/bin/dayon_assisted \
+       --prefix PATH : "${lib.makeBinPath [ jre ]}" \
+       --add-flags "-cp $out/share/dayon/dayon.jar mpo.dayon.assisted.AssistedRunner"
+-    makeWrapper ${jre}/bin/java $out/bin/dayon_assistant \
++    makeWrapper ${lib.getExe jre} $out/bin/dayon_assistant \
+       --prefix PATH : "${lib.makeBinPath [ jre ]}" \
+       --add-flags "-cp $out/share/dayon/dayon.jar mpo.dayon.assistant.AssistantRunner"
+     install -Dm644 resources/dayon.png $out/share/icons/hicolor/128x128/apps/dayon.png
+@@ -54,21 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   desktopItems = [
+-    "resources/deb/dayon_assisted.desktop"
+-    "resources/deb/dayon_assistant.desktop"
++    "debian/dayon_assisted.desktop"
++    "debian/dayon_assistant.desktop"
+   ];
+ 
+-  postFixup = ''
+-    substituteInPlace $out/share/applications/*.desktop \
+-        --replace "/usr/bin/dayon/dayon.png" "dayon"
+-  '';
+-
+-  meta = with lib; {
++  meta = {
+     description = "Easy to use, cross-platform remote desktop assistance solution";
+     homepage = "https://retgal.github.io/Dayon/index.html";
+-    license = licenses.gpl3Plus; # https://github.com/RetGal/Dayon/issues/59
++    license = lib.licenses.gpl3Plus; # https://github.com/RetGal/Dayon/issues/59
+     mainProgram = "dayon";
+-    maintainers = with maintainers; [ fgaz ];
+-    platforms = platforms.all;
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.all;
+   };
+ })

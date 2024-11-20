@@ -1,38 +1,20 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qdigidoc: fix TSL loading
-Date: Wed, 20 Nov 2024 13:19:31 +0000
-Message-ID: <357559.patch.670866ad2239@nixpkgs.nixlore.dev>
-In-Reply-To: <357559@nixpkgs.nixlore.dev>
-References: <357559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] llvmPackages_19: 19.1.3 -> 19.1.4
+Date: Wed, 20 Nov 2024 13:21:29 +0000
+Message-ID: <357560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357559/commits/670866ad22399feb93845d9de29cc9431869f0dc
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357560
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are what's used to regularly push new certificate fingerprints to
-clients, so we need to keep the original URL configured.
+Bot-based backport to `release-24.11`, triggered by a label in #357453.
 
-Use the same approach as fedora, ship an "initial" TSL as a patch, and
-also patch out the downloading part during the build phase.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-This seems to reliably get ID Card and SmartID signing to work again.
-
-Fixes #334397.
-Fixes #307927.
-
-(cherry picked from commit 0e29f0060834cbeefce408bfcf9ca37eb33b99aa)
 ---
- pkgs/tools/security/qdigidoc/default.nix   |    16 +-
- pkgs/tools/security/qdigidoc/sandbox.patch | 11123 +++++++++++++++++++
- 2 files changed, 11128 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/tools/security/qdigidoc/sandbox.patch
-
-[nixlore: this patch is 1896888 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
-diff --git a/pkgs/tools/security/qdigidoc/sandbox.patch b/pkgs/tools/security/qdigidoc/sandbox.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/670866ad22399feb93845d9de29cc9431869f0dc.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/357560
+base-commit: 650f1903a6937610a037d594fd9d32592b08b9dd

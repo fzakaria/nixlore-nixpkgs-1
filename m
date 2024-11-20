@@ -1,17 +1,29 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mautrix-discord: init
-Date: Wed, 20 Nov 2024 01:01:03 +0000
-Message-ID: <355025.r2447108279@nixpkgs.nixlore.dev>
-In-Reply-To: <355025@nixpkgs.nixlore.dev>
-References: <355025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
+Date: Wed, 20 Nov 2024 08:15:15 +0000
+Message-ID: <355053.rc1849815264@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1847064860@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1847064860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#pullrequestreview-2447108279
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1849815264
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -594,6 +594,24 @@ To install the package `yarnInstallHook` uses both `npm` and `yarn` to cleanup p
+> [...]
+> +The above works well with `yarn` version 1. However, `yarn-berry` introduced a new version of lockfiles, which will not work with classic `yarn`. To still be able to use `fetchYarnDeps` with `yarn-berry`, you will need to supply the source folder containing the `yarn.lock`  and the corresponding project files, and the version of the lockfile:
+> +
+> +```nix
+> +yarnOfflineCache = fetchYarnDeps {
+> +    src = "${src}/web";
+> +    yarnVersion = 3;
+> +    hash = "...";
+> +  };
 
-Please adhere to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+> I added a TODO above the function signature
+
+OK this is good enough in the meantime.

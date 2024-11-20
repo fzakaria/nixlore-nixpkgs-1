@@ -1,86 +1,20 @@
-From: "Daru" <mica.tui@proton.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elia: init at 1.10.0
-Date: Wed, 20 Nov 2024 15:45:44 +0000
-Message-ID: <357585.patch.090219b410de@nixpkgs.nixlore.dev>
-In-Reply-To: <357585@nixpkgs.nixlore.dev>
-References: <357585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: switch to latest ffmpeg
+Date: Wed, 20 Nov 2024 15:45:50 +0000
+Message-ID: <357575.c2488936289@nixpkgs.nixlore.dev>
+In-Reply-To: <357575@nixpkgs.nixlore.dev>
+References: <357575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357585/commits/090219b410de903d44a7f074a4b2c1939b0b4a69
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357575#issuecomment-2488936289
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elia/package.nix | 61 ++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/el/elia/package.nix
+We are trying to move away from these old FFmpeg versions entirely. Arch, for instance, ships FFmpeg 4 for compatibility with a few (mostly binary) packages, and FFmpeg 7, but no FFmpeg 6. Old versions should only be pinned where there is a compatibility issue and it is not possible to get a patch from upstream or another distro; please see the advice in `pkgs/development/libraries/ffmpeg/default.nix`. If it builds with just unversioned `ffmpeg`, that’s what it should use.
 
-diff --git a/pkgs/by-name/el/elia/package.nix b/pkgs/by-name/el/elia/package.nix
-new file mode 100644
-index 000000000000..667b8930b8b8
---- /dev/null
-+++ b/pkgs/by-name/el/elia/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+let
-+  textual = python3Packages.textual.overrideAttrs rec {
-+    version = "0.79.1";
-+    src = fetchFromGitHub {
-+      owner = "Textualize";
-+      repo = "textual";
-+      rev = "v${version}";
-+      hash = "sha256-laGhjlsFWcSgDnTjLSJMdfM6BRZTezIzFSsyVUhpr3Q=";
-+    };
-+  };
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "elia";
-+  version = "1.10.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "darrenburns";
-+    repo = "elia";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-2CKArTo/frYLTI8qFWpkMZzpDoLDPttmMy6ZQpBDXkY=";
-+  };
-+
-+  pythonRelaxDeps = [
-+    "textual"
-+  ];
-+
-+  build-system = [ python3Packages.hatchling ];
-+
-+  dependencies =
-+    [ textual ]
-+    ++ (with python3Packages; [
-+      aiosqlite
-+      click
-+      click-default-group
-+      google-generativeai
-+      greenlet
-+      pydantic
-+      humanize
-+      litellm
-+      pyperclip
-+      sqlmodel
-+      xdg-base-dirs
-+    ]);
-+
-+  pythonImportsCheck = [ "elia_chat" ];
-+
-+  meta = {
-+    description = "Snappy, keyboard-centric terminal user interface for interacting with large language models";
-+    homepage = "https://github.com/darrenburns/elia";
-+    changelog = "https://github.com/darrenburns/elia/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ daru-san ];
-+    mainProgram = "elia";
-+  };
-+}
+See also the prior work:
+
+* https://github.com/NixOS/nixpkgs/pull/326618
+* https://github.com/NixOS/nixpkgs/pull/336401

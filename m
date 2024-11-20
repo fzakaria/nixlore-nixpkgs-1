@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-rebuild-ng: improve developer experience
-Date: Wed, 20 Nov 2024 20:33:47 +0000
-Message-ID: <356468.rc1850947729@nixpkgs.nixlore.dev>
-In-Reply-To: <356468.rc1850917817@nixpkgs.nixlore.dev>
-References: <356468@nixpkgs.nixlore.dev> <356468.rc1850917817@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 20:33:48 +0000
+Message-ID: <356468.rc1850947748@nixpkgs.nixlore.dev>
+In-Reply-To: <356468.rc1850915429@nixpkgs.nixlore.dev>
+References: <356468@nixpkgs.nixlore.dev> <356468.rc1850915429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356468#discussion_r1850947729
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356468#discussion_r1850947748
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
-> @@ -96,4 +128,10 @@ And use `nixos-rebuild-ng` instead of `nixos-rebuild`.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
+> @@ -53,22 +56,55 @@ python3.pkgs.buildPythonApplication {
 > [...]
->  - [ ] `nix` build/bootstrap
-> -- [ ] Reduce build closure
-> +- [ ] Generate tab completion via [`shtab`](https://docs.iterative.ai/shtab/)
-> +- [x] Reduce build closure
-> +
-> +## TODON'T
-> +
-> +- Reimplement `system-run` logic (will be moved to the new
+> +          cd pkgs/by-name/ni/nixos-rebuild-ng/src || true
+> +        '';
+> +      };
+> +      tests.ci =
+> +        runCommand "${pname}-ci"
+> +          {
+> +            nativeBuildInputs = [
+> +              nixos-rebuild-ng # to trigger build
 
-Done.
+You could always build both attributes at once too. (i.e. `nix build -f . nixos-rebuild-ng nixos-rebuild-ng.tests.ci` / `nix-build -A nixos-rebuild-ng -A nixos-rebuild-ng.tests.ci`)

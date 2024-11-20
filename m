@@ -1,58 +1,17 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ente-auth: disable updates
-Date: Wed, 20 Nov 2024 08:30:37 +0000
-Message-ID: <357503.patch.6afcee95735c@nixpkgs.nixlore.dev>
-In-Reply-To: <357503@nixpkgs.nixlore.dev>
-References: <357503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.2.5 -> 0.2.6
+Date: Wed, 20 Nov 2024 08:37:08 +0000
+Message-ID: <357465.r2447871282@nixpkgs.nixlore.dev>
+In-Reply-To: <357465@nixpkgs.nixlore.dev>
+References: <357465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357503/commits/6afcee95735c77f3fe99e4c013abfbc5c859aa8e
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357465#pullrequestreview-2447871282
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../en/ente-auth/0001-disable-updates.patch       | 15 +++++++++++++++
- pkgs/by-name/en/ente-auth/package.nix             |  5 +++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/en/ente-auth/0001-disable-updates.patch
+Approved.
 
-diff --git a/pkgs/by-name/en/ente-auth/0001-disable-updates.patch b/pkgs/by-name/en/ente-auth/0001-disable-updates.patch
-new file mode 100644
-index 000000000000..512106f8d853
---- /dev/null
-+++ b/pkgs/by-name/en/ente-auth/0001-disable-updates.patch
-@@ -0,0 +1,15 @@
-+diff --git a/auth/lib/services/update_service.dart b/auth/lib/services/update_service.dart
-+index 716d553f1b..3946d87a7d 100644
-+--- a/lib/services/update_service.dart
-++++ b/lib/services/update_service.dart
-+@@ -134,9 +134,7 @@ class UpdateService {
-+   }
-+ 
-+   bool isIndependent() {
-+-    return flavor == "independent" ||
-+-        _packageInfo.packageName.endsWith("independent") ||
-+-        PlatformUtil.isDesktop();
-++    return false;
-+   }
-+ }
-+ 
-\ No newline at end of file
-diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
-index 05ff15e07291..c3265538a209 100644
---- a/pkgs/by-name/en/ente-auth/package.nix
-+++ b/pkgs/by-name/en/ente-auth/package.nix
-@@ -31,6 +31,11 @@ flutter324.buildFlutterApplication rec {
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
- 
-+  patches = [
-+    # Disable update notifications and auto-update functionality
-+    ./0001-disable-updates.patch
-+  ];
-+
-   postPatch = ''
-     rmdir assets/simple-icons
-     ln -s ${simple-icons} assets/simple-icons
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

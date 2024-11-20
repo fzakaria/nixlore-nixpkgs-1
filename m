@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teal-language-server: dev-1 -> 0.0.5.1
-Date: Wed, 20 Nov 2024 14:02:02 +0000
-Message-ID: <356677.c2488666017@nixpkgs.nixlore.dev>
-In-Reply-To: <356677@nixpkgs.nixlore.dev>
-References: <356677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/arp-scan: init, nixos/tcpdump: init
+Date: Wed, 20 Nov 2024 15:10:16 +0000
+Message-ID: <356994.c2488838245@nixpkgs.nixlore.dev>
+In-Reply-To: <356994@nixpkgs.nixlore.dev>
+References: <356994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677#issuecomment-2488666017
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356994#issuecomment-2488838245
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@barsoosayque thanks for the bump. I am curious how you use teal and why ? notably luarocks has been rewritten in teal recently, would you be interested in trying to bump the luarocks package (later in another PR)?
+Git push to origin failed for release-24.11 with exitcode 1

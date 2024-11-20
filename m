@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "bmanuel" <bmanuel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceVars: allow exemptions
-Date: Wed, 20 Nov 2024 19:00:43 +0000
-Message-ID: <357395.c2489336260@nixpkgs.nixlore.dev>
-In-Reply-To: <357395@nixpkgs.nixlore.dev>
-References: <357395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copacetic: init at 0.9.0
+Date: Wed, 20 Nov 2024 19:12:38 +0000
+Message-ID: <357407.rc1850850255@nixpkgs.nixlore.dev>
+In-Reply-To: <357407.rc1849891538@nixpkgs.nixlore.dev>
+References: <357407@nixpkgs.nixlore.dev> <357407.rc1849891538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357395#issuecomment-2489336260
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357407#discussion_r1850850255
+X-GitHub-Login: bmanuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd leave that for a future improvement once it becomes necessary.
+> diff --git a/pkgs/by-name/co/copacetic/package.nix b/pkgs/by-name/co/copacetic/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +      --fish <($out/bin/copa completion fish) \
+> +      --zsh <($out/bin/copa completion zsh)
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +  passthru.tests.version = testers.testVersion {
+> +    package = copacetic;
+> +    command = "copa --version";
 
-FWIW, I don‘t think that will be possible: avoiding the pitfalls of `null` would involve rejecting it, which would be a breaking change, which is not really something we can do for infrastructure like this. So we do have to decide on whether want a sentinel value or not now. I am fine with either choice; I lean slightly towards out‐of‐band signalling as being safer albeit clunkier, but I will defer to your judgement.
+Updated. Thanks.

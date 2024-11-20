@@ -1,22 +1,15 @@
-From: "gustavomedeiross" <gustavomedeiross@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
-Date: Wed, 20 Nov 2024 11:28:05 +0000
-Message-ID: <355486.c2488329223@nixpkgs.nixlore.dev>
-In-Reply-To: <355486@nixpkgs.nixlore.dev>
-References: <355486@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tree-sitter:_0.24.3_=E2=86=92_0.24.4?=
+Date: Wed, 20 Nov 2024 11:48:38 +0000
+Message-ID: <355429.merged.1732103318@nixpkgs.nixlore.dev>
+In-Reply-To: <355429@nixpkgs.nixlore.dev>
+References: <355429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2488329223
-X-GitHub-Login: gustavomedeiross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355429
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running
-
-```
-sudo xcode-select --reset
-sudo xcode-select --switch /Library/Developer/CommandLineTools
-```
-
-fixed the issue for me. Now I have both `/private/var/select/developer_dir` and `/private/var/db/xcode_select_link` on my system, and git is back to normal on my devShells :)
+Merged into staging as 3bbd38caa21b3a688af79856a203950056d80628.

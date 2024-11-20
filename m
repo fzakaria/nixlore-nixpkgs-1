@@ -1,103 +1,32 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rundeck: init at 5.8.0
-Date: Wed, 20 Nov 2024 11:04:39 +0000
-Message-ID: <357533.patch.1766e85bdee0@nixpkgs.nixlore.dev>
-In-Reply-To: <357533@nixpkgs.nixlore.dev>
-References: <357533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
+Date: Wed, 20 Nov 2024 11:04:50 +0000
+Message-ID: <357383.rc1850112744@nixpkgs.nixlore.dev>
+In-Reply-To: <357383.rc1849826857@nixpkgs.nixlore.dev>
+References: <357383@nixpkgs.nixlore.dev> <357383.rc1849826857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357533/commits/1766e85bdee0696cfdbed4ae3509a23e9c57635d
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1850112744
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rundeck/package.nix | 78 +++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/ru/rundeck/package.nix
+> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
+> @@ -0,0 +1,86 @@
+> [...]
+> +    redirects[new_anchor].insert(0, f"{new_path}#{new_anchor}")
+> +    return redirects
+> +
+> +
+> +def main():
+> +    parser = argparse.ArgumentParser(description="redirects manipulation for nixos manuals")
+> +    parser.add_argument("-f", "--file", type=Path)
+> +    commands = parser.add_subparsers(dest="command", required=True)
 
-diff --git a/pkgs/by-name/ru/rundeck/package.nix b/pkgs/by-name/ru/rundeck/package.nix
-new file mode 100644
-index 000000000000..d1dc4e16a62e
---- /dev/null
-+++ b/pkgs/by-name/ru/rundeck/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  makeWrapper,
-+  jdk17,
-+  which,
-+  coreutils,
-+  openssh,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "rundeck";
-+  version = "5.8.0-20241205";
-+
-+  src = fetchurl {
-+    url = "https://packagecloud.io/pagerduty/rundeck/packages/java/org.rundeck/rundeck-${finalAttrs.version}.war/artifacts/rundeck-${finalAttrs.version}.war/download?distro_version_id=167";
-+    hash = "sha256-fqmRYzmBteiZjCmBj30J6RLBzgZgwLcFzUKNFIsH2MQ=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ jdk17 ];
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/rundeck
-+    cp $src $out/share/rundeck/rundeck.war
-+
-+    mkdir -p $out/bin
-+    # Main rundeck executable
-+    makeWrapper ${lib.getExe jdk17} $out/bin/rundeck \
-+      --set RDECK_BASE "/var/lib/rundeck" \
-+      --add-flags "-Xmx4g" \
-+      --add-flags "-Drdeck.base=/var/lib/rundeck" \
-+      --add-flags "-Drundeck.config.location=/etc/rundeck" \
-+      --add-flags "-jar $out/share/rundeck/rundeck.war" \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          which
-+          coreutils
-+          openssh
-+        ]
-+      }
-+
-+    # Installation helper script
-+    makeWrapper ${lib.getExe jdk17} $out/bin/rundeck-install \
-+      --set RDECK_BASE "/var/lib/rundeck" \
-+      --add-flags "-jar $out/share/rundeck/rundeck.war" \
-+      --add-flags "--installonly" \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          which
-+          coreutils
-+          openssh
-+        ]
-+      }
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Job scheduler and runbook automation";
-+    longDescription = ''
-+      Rundeck is an open source automation service with a web console,
-+      command line tools and a WebAPI. It lets you easily run automation tasks
-+      across a set of nodes.
-+    '';
-+    homepage = "https://www.rundeck.com/";
-+    changelog = "https://docs.rundeck.com/docs/history/";
-+    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.liberodark ];
-+  };
-+})
+> Unless it's needed for testing, I'd wish the user wouldn't have to bother with specifying the redirects file. It could be hard-coded in the repo's development shell for instance
+
+We have 2 redirects files, which means a single hard coded value won't work. I think there are 3 options (from what I can gather):
+- Accept a file path (current approach)
+- Accept a flag nixos/nixpkgs and it uses the hardcoded path based on this.
+- Read the current working directory of the user, and if it's `doc/` or `nixos/doc/manual`, we have our answer and just fall back to either of the 2 options above otherwise. (I don't think this is a good approach)

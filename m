@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] febio: 4.7 -> 4.8; febio-studio: 2.7 -> 2.8.1
-Date: Wed, 20 Nov 2024 02:44:32 +0000
-Message-ID: <357044.merged.1732070672@nixpkgs.nixlore.dev>
-In-Reply-To: <357044@nixpkgs.nixlore.dev>
-References: <357044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_dart:_fix_nativeBuildInputs,_buildInputs_and_en?= =?utf-8?q?v_are_not_accesible_in=E2=80=A6?=
+Date: Wed, 20 Nov 2024 03:13:20 +0000
+Message-ID: <356777.c2487256672@nixpkgs.nixlore.dev>
+In-Reply-To: <356777@nixpkgs.nixlore.dev>
+References: <356777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357044
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356777#issuecomment-2487256672
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a32ccd82ff277c5f1a90bb447ccfae6b9ac62d2.
+I'm just skeptical if this PR changes things correctly. I have opened a PR to fix the hashes + updater.

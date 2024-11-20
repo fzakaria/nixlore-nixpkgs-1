@@ -1,17 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden-desktop: work with firefox.nativeMessagingHosts
-Date: Wed, 20 Nov 2024 03:34:56 +0000
-Message-ID: <347350.c2487279467@nixpkgs.nixlore.dev>
-In-Reply-To: <347350@nixpkgs.nixlore.dev>
-References: <347350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Wed, 20 Nov 2024 08:46:09 +0000
+Message-ID: <347222.rc1849860495@nixpkgs.nixlore.dev>
+In-Reply-To: <347222.patch.f946c505ed28@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev> <347222.patch.f946c505ed28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347350#issuecomment-2487279467
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1849860495
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS, the workaround isn't needed, since we can  override the `nativeMessagingHosts` parameter in the derivation; at least, that is the proper way to install the native messaging host if you want it located at the equivalent of `/usr/lib`
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+> @@ -0,0 +1,436 @@
+> [...]
+> +  # HEAD commit, `git apply`, and likely a few other operations.
+> +  preConfigure = ''
+> +    export HOME="$TMPDIR"
+> +    git config --global user.email "nixbld@localhost"
+> +    git config --global user.name "nixbld"
+> +    git init
+> +    git add --all
+> +    git commit -m 'nixpkgs'
 
-PS with my testing, I don't need the symlink. It seems that librewolf has changed it so that they look at `.mozilla` too.
+Isn't this not reproducible as well? git commit will create a commit with different hash everytime.

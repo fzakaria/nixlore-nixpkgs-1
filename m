@@ -1,33 +1,55 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "artemklevtsov" <artemklevtsov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcbuild: const can't desctruct. fix build
-Date: Wed, 20 Nov 2024 05:20:57 +0000
-Message-ID: <357472.patch.ab5898375927@nixpkgs.nixlore.dev>
-In-Reply-To: <357472@nixpkgs.nixlore.dev>
-References: <357472@nixpkgs.nixlore.dev>
+Subject: Missing connectors in benthos 4.40.0
+Date: Wed, 20 Nov 2024 05:29:26 +0000
+Message-ID: <357473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357472/commits/ab5898375927bd0b63403d35b41c76fb5c49f210
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357473
+X-GitHub-Login: artemklevtsov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failed on clang-19
-fixes 82a00b78e4e5b17f163cb9d4587ddd0b12504820
----
- .../xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
-index f1b5a38fbcf0..d617b4206c1b 100644
---- a/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
-+++ b/pkgs/by-name/xc/xcbuild/patches/Use-system-toolchain-for-usr-bin.patch
-@@ -12,7 +12,7 @@ diff -Naur a/Libraries/xcsdk/Tools/xcrun.cpp b/Libraries/xcsdk/Tools/xcrun.cpp
-  using libutil::FSUtil;
-  
- +namespace {
--+  const std::vector<const std::string> kSystemDeveloperDirs = {
-++  const std::vector<std::string> kSystemDeveloperDirs = {
- +    "/private/var/select/developer_dir",
- +    "/private/var/db/xcode_select_link"
- +  };
+benthos does not have many connectors.
+
+## Steps To Reproduce
+```bash
+❯ benthos --version                         
+Version: 4.40.0
+Date: unknown
+❯ benthos list --format json inputs
+{"inputs":["batched","broker","csv","dynamic","file","generate","http_client","http_server","inproc","read_until","resource","sequence","socket","socket_server","stdin","subprocess","websocket"]}
+```
+## Expected behavior
+```bash
+❯ redpanda-connect --version                
+Version: 4.39.0
+Date: 2024-11-07T18:58:48Z
+❯ redpanda-connect list --format json inputs 
+{"inputs":["amqp_0_9","amqp_1","aws_kinesis","aws_s3","aws_sqs","azure_blob_storage","azure_cosmosdb","azure_queue_storage","azure_table_storage","batched","beanstalkd","broker","cassandra","cockroachdb_changefeed","csv","discord","dynamic","file","gcp_bigquery_select","gcp_cloud_storage","gcp_pubsub","generate","hdfs","http_client","http_server","inproc","kafka","kafka_franz","mongodb","mqtt","nanomsg","nats","nats_jetstream","nats_kv","nats_stream","nsq","ockam_kafka","parquet","pulsar","read_until","redis_list","redis_pubsub","redis_scan","redis_streams","redpanda","redpanda_common","redpanda_migrator","redpanda_migrator_bundle","resource","schema_registry","sequence","sftp","socket","socket_server","spicedb_watch","splunk","sql_raw","sql_select","stdin","subprocess","timeplus","twitter_search","websocket"]}
+```
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@sagikazarmark
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357473

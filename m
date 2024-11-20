@@ -1,27 +1,67 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
-Date: Wed, 20 Nov 2024 08:23:52 +0000
-Message-ID: <357383.rc1849827996@nixpkgs.nixlore.dev>
-In-Reply-To: <357383.patch.ae8024214522@nixpkgs.nixlore.dev>
-References: <357383@nixpkgs.nixlore.dev> <357383.patch.ae8024214522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.{pytensor,pymc}: fix hash
+Date: Wed, 20 Nov 2024 08:24:33 +0000
+Message-ID: <357486.c2487864665@nixpkgs.nixlore.dev>
+In-Reply-To: <357486@nixpkgs.nixlore.dev>
+References: <357486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1849827996
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357486#issuecomment-2487864665
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +
-> +def redirect_to_new_path(
-> +    redirects: dict[str, list[str]],
-> +    old_path: str,
-> +    old_anchor: str,
-> +    new_path: str,
-> +    new_anchor: str
+## `nixpkgs-review` result
 
-Do we really need the old path here? if we specify the identifier, all we would to supply is the new location
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357486`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

@@ -1,41 +1,39 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreboot-utils: add attribute to exclude utils
-Date: Wed, 20 Nov 2024 10:57:26 +0000
-Message-ID: <357530.patch.5743a9985136@nixpkgs.nixlore.dev>
-In-Reply-To: <357530@nixpkgs.nixlore.dev>
-References: <357530@nixpkgs.nixlore.dev>
+Subject: Package request: Desktop app for Ente Photos
+Date: Wed, 20 Nov 2024 10:59:19 +0000
+Message-ID: <357531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357530/commits/5743a99851367daef04afa42a6645f63a8aee0ec
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357531
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreboot-utils/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Project description
 
-diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
-index 82c0acd63f12..275a25cf7a63 100644
---- a/pkgs/tools/misc/coreboot-utils/default.nix
-+++ b/pkgs/tools/misc/coreboot-utils/default.nix
-@@ -13,6 +13,7 @@
-   gnused,
-   file,
-   buildEnv,
-+  excludeUtils ? [ ],
- }:
- 
- let
-@@ -189,7 +190,9 @@ utils
-   coreboot-utils =
-     (buildEnv {
-       name = "coreboot-utils-${version}";
--      paths = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (lib.attrValues utils);
-+      paths = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (
-+        lib.attrValues (builtins.removeAttrs utils excludeUtils)
-+      );
-       postBuild = "rm -rf $out/sbin";
-     })
-     // {
+Ente is according to their github:
+> Fully open source, End to End Encrypted alternative to Google Photos and Apple Photos
+
+They've open-sourced their entire stack 8 months ago. 
+
+## Metadata
+
+* homepage URL: https://ente.io/
+* source URL: https://github.com/ente-io/ente/tree/main/desktop
+* license: AGPL-3.0
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357531

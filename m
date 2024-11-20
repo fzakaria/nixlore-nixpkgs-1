@@ -1,8 +1,8 @@
 From: "KamWithK" <KamWithK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/navidrome: add credentials file option
-Date: Wed, 20 Nov 2024 10:20:43 +0000
-Message-ID: <356919.closed.1732098043@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 10:22:52 +0000
+Message-ID: <356919.reopened.1732098172@nixpkgs.nixlore.dev>
 In-Reply-To: <356919@nixpkgs.nixlore.dev>
 References: <356919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

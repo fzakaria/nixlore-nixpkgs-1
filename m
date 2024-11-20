@@ -1,17 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
-Date: Wed, 20 Nov 2024 01:17:40 +0000
-Message-ID: <350601.r2447135992@nixpkgs.nixlore.dev>
-In-Reply-To: <350601@nixpkgs.nixlore.dev>
-References: <350601@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 01:47:58 +0000
+Message-ID: <350601.rc1849386928@nixpkgs.nixlore.dev>
+In-Reply-To: <350601.rc1849365958@nixpkgs.nixlore.dev>
+References: <350601@nixpkgs.nixlore.dev> <350601.rc1849365958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601#pullrequestreview-2447135992
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601#discussion_r1849386928
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
+> @@ -28,7 +28,7 @@ buildNpmPackage rec {
+>  
+>    nodejs = nodejs_20;
+>  
+> -  npmDepsHash = "sha256-L7/frKCNlq0xr6T+aSqyEQ44yrIXwcpdU/djrhCJNNk=";
+> +  npmDepsHash = "sha256-YzhCyNMvfXGmgOpl3qWj1Pqd1hY8CJ9QLwQds5ZMnqg=";
+>  
+>    nativeBuildInputs = [
+>      (python3.withPackages (ps: with ps; [ setuptools ]))
 
-Builds and tested it on x86_64-linux, other than this LGTM
+> even without python3
+
+Why's that? Do they ship a Python binary?

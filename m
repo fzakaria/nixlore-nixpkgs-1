@@ -1,17 +1,15 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean4: 4.10.0 -> 4.11.0
-Date: Wed, 20 Nov 2024 21:19:45 +0000
-Message-ID: <354669.r2449720613@nixpkgs.nixlore.dev>
-In-Reply-To: <354669@nixpkgs.nixlore.dev>
-References: <354669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wipeout-rewrite: nixfmt, modernise, bump
+Date: Wed, 20 Nov 2024 22:05:30 +0000
+Message-ID: <354647.merged.1732140330@nixpkgs.nixlore.dev>
+In-Reply-To: <354647@nixpkgs.nixlore.dev>
+References: <354647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354669#pullrequestreview-2449720613
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354647
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jthulhu <jthulhu@users.noreply.github.com>
+Merged into master as 644c1802f09914c4a0a0da32db4232e189bb86a2.

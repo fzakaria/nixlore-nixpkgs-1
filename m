@@ -1,39 +1,19 @@
-From: "Dominic" <email@dwrege.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: 132.0.1-1 -> 132.0.2-1
-Date: Wed, 20 Nov 2024 19:36:40 +0000
-Message-ID: <357638.patch.51a1c9eab08f@nixpkgs.nixlore.dev>
-In-Reply-To: <357638@nixpkgs.nixlore.dev>
-References: <357638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.stdenv: use native Clang as a cross-compiler
+Date: Wed, 20 Nov 2024 19:37:40 +0000
+Message-ID: <357633.r2449537264@nixpkgs.nixlore.dev>
+In-Reply-To: <357633@nixpkgs.nixlore.dev>
+References: <357633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357638/commits/51a1c9eab08f8ec7f2fa1c327204f6076829e1f2
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357633#pullrequestreview-2449537264
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 31127855da56..6b0dbdde7a83 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "132.0.1-1",
-+  "packageVersion": "132.0.2-1",
-   "source": {
--    "rev": "132.0.1-1",
--    "sha256": "qqwuqEw5wfUvOukdhUivTLbER0R7Ohscix791vAt73E="
-+    "rev": "132.0.2-1",
-+    "sha256": "7DB0QSQHNRw991yRR5+/Oo4fpXCR/Zklxb7ILRIH0WM="
-   },
-   "firefox": {
--    "version": "132.0.1",
--    "sha512": "ENWwX2Fijeuaacs0ss88dbtrh2j1pxjO8hV9X+sWce3g1YNDlWLhwSIZFOtu03/fQV3WUbFGXAVr4XQTbNgLnQ=="
-+    "version": "132.0.2",
-+    "sha512": "nqldn7GpQaxaW1DaZ+Ik88z4xAHybLYbt0rX9OHocG1GnEtjJXFPLLnN9QwycQN31ryhjdZbVdssOe8rJ6V/rg=="
-   }
- }
+Looks good. Ship it.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,45 +1,108 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [wip] add github action to build packages
-Date: Wed, 20 Nov 2024 22:28:49 +0000
-Message-ID: <357690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add github action to build packages
+Date: Wed, 20 Nov 2024 22:28:50 +0000
+Message-ID: <357690.patch.e409bfa8e0f4@nixpkgs.nixlore.dev>
+In-Reply-To: <357690@nixpkgs.nixlore.dev>
+References: <357690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357690/commits/e409bfa8e0f454eb9777da02657fc5775c7f92df
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/workflows/build.yml | 83 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 .github/workflows/build.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357690
-base-commit: 68b1892ad61ac0ab81ffd43ae0c7a8574ea45384
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+new file mode 100644
+index 000000000000..ab4b280f4e1d
+--- /dev/null
++++ b/.github/workflows/build.yml
+@@ -0,0 +1,83 @@
++name: "Build packages"
++on:
++  workflow_dispatch:
++    inputs:
++      packages:
++        description: "Comma-separated attributes to build"
++        type: string
++permissions:
++  issues: write
++jobs:
++  test:
++    strategy:
++      fail-fast: false
++      matrix:
++        os:
++          - ubuntu-latest
++          - macos-latest
++    runs-on: ${{ matrix.os }}
++    steps:
++      - name: Check out the PR at the test merge commit
++        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++      - name: Install Nix
++        uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
++      - uses: DeterminateSystems/magic-nix-cache-action@v8
++      - name: Build package
++        run: |
++           nix build -L --impure --expr '{ packages }:
++             let
++               pkgs = import ./. {
++                 config = {
++                   allowUnfree = true;
++                   allowInsecurePredicate = x: true;
++                   allowAliases = false;
++                 };
++               };
++               lib = pkgs.lib;
++               packageList = lib.strings.splitString "," packages;
++               packageAttrs = map (package: lib.splitString "." package) packageList;
++               pkgsAndTests = map (packageAttr:
++                 let
++                   pkg = lib.attrByPath packageAttr null pkgs;
++                   tests = lib.attrByPath (packageAttr ++ ["tests"]) null pkgs;
++                   evalResult = builtins.tryEval "${pkg}";
++                 in if evalResult.success then [ pkg tests ] else []
++               ) packageAttrs;
++             in pkgsAndTests' --argstr packages '${{ inputs.packages }}'
++
++      - name: Post build status comment if part of a pull request
++        uses: actions/github-script@4020e461acd7a80762cdfff123a1fde368246fa4
++        if: always()
++        with:
++          github-token: ${{ secrets.PAT_FOR_COMMENTS }}
++          script: |
++            console.log(context);
++            console.log(context.payload.repository.owner);
++            const branch = context.payload.ref.replace('refs/heads/', '');
++            const owner = context.payload.repository.owner.login;
++            const repo = context.payload.repository.name;
++            const data = {
++              owner: "NixOS",
++              repo: "nixpkgs",
++              head: `${context.payload.repository.owner.login}:${branch}`
++            };
++            console.log(data);
++            const { data: pulls } = await github.rest.pulls.list(data);
++            console.log(pulls);
++            const pr = pulls.length > 0 ? pulls[0] : null;
++            if (pr) {
++              const status = context.conclusion;
++              const run_id = context.runId;
++              const build_url = `https://github.com/${owner}/${repo}/actions/runs/${run_id}`;
++              const packages = context.payload.inputs.packages;
++              const os = "${{ matrix.os }}";
++              const comment = `Build status: ${status}\nOS: ${os}\nPackages: ${packages}\n[Build logs](${build_url})`;
++              const issue_number = pr.number;
++              const res = await github.rest.issues.createComment({
++                owner: "NixOS",
++                repo: "nixpkgs",
++                issue_number: issue_number,
++                body: comment
++              });
++              console.log(res);
++            }

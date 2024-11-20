@@ -1,48 +1,50 @@
-From: "Jairo Llopis" <yajo.sk8@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-web: enable element call
-Date: Wed, 20 Nov 2024 09:17:31 +0000
-Message-ID: <357511.patch.d32d59ac450e@nixpkgs.nixlore.dev>
-In-Reply-To: <357511@nixpkgs.nixlore.dev>
-References: <357511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishnet: 2.9.3 -> 2.9.4
+Date: Wed, 20 Nov 2024 09:25:19 +0000
+Message-ID: <357512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357511/commits/d32d59ac450e36743ae45215068d5d87cd3a333d
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357512
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/element-hq/element-web/pull/28491 and https://discourse.nixos.org/t/element-call-not-enabled-in-element-desktop/56077/3?u=yajo
----
- .../instant-messengers/element/element-web.nix         | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Changes: https://github.com/lichess-org/fishnet/compare/v2.9.3...v2.9.4
+nnue `31337bea577c` -> `1111cefa1111`: https://github.com/official-stockfish/Stockfish/commit/5d81071953bd304e57613140b694b03a8241eac9
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-index 1bfea7162dde..a03b9263aee2 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
-@@ -12,8 +12,14 @@
- let
-   pinData = import ./pin.nix;
-   inherit (pinData.hashes) webSrcHash webYarnHash;
--  noPhoningHome = {
-+  extraConfig = {
-     disable_guests = true; # disable automatic guest account registration at matrix.org
-+    features = {
-+      # HACK https://github.com/element-hq/element-web/pull/28491
-+      feature_video_rooms = true;
-+      feature_group_calls = true;
-+      feature_element_call_video_rooms = true;
-+    };
-   };
- in
- stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
-@@ -69,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
-     cp -R webapp $out
-     tar --extract --to-stdout --file ${jitsi-meet.src} jitsi-meet/libs/external_api.min.js > $out/jitsi_external_api.min.js
-     echo "${finalAttrs.version}" > "$out/version"
--    jq -s '.[0] * $conf' "config.sample.json" --argjson "conf" '${builtins.toJSON noPhoningHome}' > "$out/config.json"
-+    jq -s '.[0] * $conf' "config.sample.json" --argjson "conf" '${builtins.toJSON extraConfig}' > "$out/config.json"
- 
-     runHook postInstall
-   '';
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc: @ornicar (I cannot request you as a reviewer with GitHub Web UI.)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357512
+base-commit: bf2dfaa7c788045039aeb544d36015601126b848

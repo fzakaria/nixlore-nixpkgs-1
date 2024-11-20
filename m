@@ -1,15 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] ansible_2_15: drop, ansible: 2.17.5 -> 2.17.6
-Date: Wed, 20 Nov 2024 13:12:00 +0000
-Message-ID: <357197.merged.1732108320@nixpkgs.nixlore.dev>
-In-Reply-To: <357197@nixpkgs.nixlore.dev>
-References: <357197@nixpkgs.nixlore.dev>
+Subject: Re: FreeCAD cannot install its dependencies on startup
+Date: Wed, 20 Nov 2024 13:16:35 +0000
+Message-ID: <357182.c2488558593@nixpkgs.nixlore.dev>
+In-Reply-To: <357182@nixpkgs.nixlore.dev>
+References: <357182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357197
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357182#issuecomment-2488558593
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 650f1903a6937610a037d594fd9d32592b08b9dd.
+It's good to note and I'm sure it'll help someone, it wasn't a waste of time :slightly_smiling_face: 
+This is one of the risks of tools dropping scripts into folders at runtime.
+
+I think it's safe to close the issue. It's always possible to re-open

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.billiard (test timeout)
-Date: Wed, 20 Nov 2024 13:31:56 +0000
-Message-ID: <357170.c2488598489@nixpkgs.nixlore.dev>
-In-Reply-To: <357170@nixpkgs.nixlore.dev>
-References: <357170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] trivy: 0.57.0 -> 0.57.1
+Date: Wed, 20 Nov 2024 13:32:12 +0000
+Message-ID: <357282.merged.1732109532@nixpkgs.nixlore.dev>
+In-Reply-To: <357282@nixpkgs.nixlore.dev>
+References: <357282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357170#issuecomment-2488598489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357282
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It was based on staging some time ago, so I would expect most of that to be in master by now.
-
-I tried building from the commit, the amount of rebuilds disagrees.
+Merged into release-24.11 as b9ad78adcacce8cd491d46ee3f29adf996d7b8d7.

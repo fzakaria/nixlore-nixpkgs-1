@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `tensoflow-bin: unsupported configuration: x86_64-darwin_312` / `beets-2.0.0` evaluation error
-Date: Wed, 20 Nov 2024 11:06:29 +0000
-Message-ID: <356030.c2488285267@nixpkgs.nixlore.dev>
-In-Reply-To: <356030@nixpkgs.nixlore.dev>
-References: <356030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] linuxPackages_6_11.nvidia_x11_legacy470: compatible with kernel 6.11
+Date: Wed, 20 Nov 2024 11:37:55 +0000
+Message-ID: <355997.closed.1732102675@nixpkgs.nixlore.dev>
+In-Reply-To: <355997@nixpkgs.nixlore.dev>
+References: <355997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356030#issuecomment-2488285267
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355997
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I was thinking of leaving it on 2.16 on x86_64-darwin but use the latest version on other platforms.
+Closed without merging.

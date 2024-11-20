@@ -1,27 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
-Date: Wed, 20 Nov 2024 09:11:38 +0000
-Message-ID: <356023.rc1849907099@nixpkgs.nixlore.dev>
-In-Reply-To: <356023.rc1849841349@nixpkgs.nixlore.dev>
-References: <356023@nixpkgs.nixlore.dev> <356023.rc1849841349@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 09:12:20 +0000
+Message-ID: <356023.rc1849908105@nixpkgs.nixlore.dev>
+In-Reply-To: <356023.rc1849840351@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev> <356023.rc1849840351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1849907099
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1849908105
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-> @@ -163,19 +163,26 @@ let
-> [...]
->        if isDerivation value then
-> -        value.meta.hydraPlatforms
-> -          or (subtractLists (value.meta.badPlatforms or [])
-> -               (value.meta.platforms or supportedSystems))
-> +        f value
->        else if value.recurseForDerivations or false || value.recurseForRelease or false then
-> -        packagePlatforms value
-> +        recursiveMapPackages f value
+> diff --git a/ci/supportedSystems.nix b/ci/supportedSystems.nix
+> @@ -0,0 +1,7 @@
+> +[
+> +  "aarch64-linux"
+> +  "aarch64-darwin"
+> +  #"i686-linux"  # !!!
 
-It's a bit confusing, but `recursiveMapPackages` takes two arguments, because it's defined like `recursiveMapPackages f = mapAttrs (...)`, which is the same as `recursiveMapPackages f attrs = mapAttrs (...) attrs`. So here it's called recursively with the same `f` but a different `attrs`.
+When building graphics drivers, we need to build the corresponding 32 bit package as well. Since eval is not as "costly" anymore, can we restore this?

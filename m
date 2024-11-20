@@ -1,27 +1,15 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio_achievement_enabler_linux: init at 1.3
-Date: Wed, 20 Nov 2024 13:50:14 +0000
-Message-ID: <357431.rc1850352525@nixpkgs.nixlore.dev>
-In-Reply-To: <357431.r2448679264@nixpkgs.nixlore.dev>
-References: <357431@nixpkgs.nixlore.dev> <357431.r2448679264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] spotifyd: 0.3.5-unstable-2024-09-05 -> 0.3.5-unstable-2024-10-21
+Date: Wed, 20 Nov 2024 13:51:20 +0000
+Message-ID: <357320.merged.1732110680@nixpkgs.nixlore.dev>
+In-Reply-To: <357320@nixpkgs.nixlore.dev>
+References: <357320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357431#discussion_r1850352525
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357320
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/factorio_achievement_enabler/default.nix b/pkgs/by-name/fa/factorio_achievement_enabler/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "FAE_Linux";
-> +  version = "v0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "UnlegitSenpaii";
-> +    repo = "FAE_Linux";
-> +    rev = "v1.3";
-
-`refs/tags/v${version}` is slightly safer
+Merged into release-24.11 as 59679f0fb637bb55d08246aa64b3e0b4cd5471f8.

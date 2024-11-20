@@ -1,44 +1,117 @@
-From: "nicoo" <nicoo@mur.at>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: fix `updateScript` definition
-Date: Wed, 20 Nov 2024 22:26:08 +0000
-Message-ID: <357689.patch.afa66f475581@nixpkgs.nixlore.dev>
-In-Reply-To: <357689@nixpkgs.nixlore.dev>
-References: <357689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.opensearch-py: fix build
+Date: Wed, 20 Nov 2024 22:27:20 +0000
+Message-ID: <357642.c2489663111@nixpkgs.nixlore.dev>
+In-Reply-To: <357642@nixpkgs.nixlore.dev>
+References: <357642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357689/commits/afa66f475581570610d399839623f125f7e5bad8
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642#issuecomment-2489663111
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script does not take `username` and `token` parameters anymore,
-since 44754ac517ceecf2a8b95318c45e28192e813a8b (thanks Luke!)
+## `nixpkgs-review` result
 
-As a side-effect, R. RyanTM should now keep `factorio` up-to-date
-like the good bot it is.  <3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357642`
+
 ---
- pkgs/by-name/fa/factorio/package.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fa/factorio/package.nix b/pkgs/by-name/fa/factorio/package.nix
-index ebeb71d4e245..82952186d86e 100644
---- a/pkgs/by-name/fa/factorio/package.nix
-+++ b/pkgs/by-name/fa/factorio/package.nix
-@@ -201,15 +201,7 @@ let
-         $out/bin/factorio
-     '';
- 
--    passthru.updateScript =
--      if (username != "" && token != "") then
--        [
--          ./update.py
--          "--username=${username}"
--          "--token=${token}"
--        ]
--      else
--        null;
-+    passthru.updateScript = ./update.py;
- 
-     meta = {
-       description = "Game in which you build and maintain factories";
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :x: 2 packages failed to build:
+
+- parsedmarc
+- parsedmarc.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.opensearch-py
+- python311Packages.opensearch-py.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.opensearch-py
+- python312Packages.opensearch-py.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :x: 2 packages failed to build:
+
+- parsedmarc
+- parsedmarc.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.opensearch-py
+- python311Packages.opensearch-py.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.opensearch-py
+- python312Packages.opensearch-py.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :x: 10 packages failed to build:
+
+- parsedmarc
+- parsedmarc.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.opensearch-py
+- python311Packages.opensearch-py.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.opensearch-py
+- python312Packages.opensearch-py.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :x: 10 packages failed to build:
+
+- parsedmarc
+- parsedmarc.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.opensearch-py
+- python311Packages.opensearch-py.dist
+- python312Packages.awswrangler
+- python312Packages.awswrangler.dist
+- python312Packages.opensearch-py
+- python312Packages.opensearch-py.dist

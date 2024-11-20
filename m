@@ -1,17 +1,18 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need to export NIX_XDG_DESKTOP_PORTAL_DIR to user systemd environment under sway too
-Date: Wed, 20 Nov 2024 15:34:58 +0000
-Message-ID: <357464.c2488909156@nixpkgs.nixlore.dev>
-In-Reply-To: <357464@nixpkgs.nixlore.dev>
-References: <357464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: fix darwin build
+Date: Wed, 20 Nov 2024 15:36:25 +0000
+Message-ID: <357494.c2488913494@nixpkgs.nixlore.dev>
+In-Reply-To: <357494@nixpkgs.nixlore.dev>
+References: <357494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2488909156
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357494#issuecomment-2488913494
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `NIX_XDG_DESKTOP_PORTAL_DIR` thing was introduced back in Februray by @jtojnar in 3b2f55e89f8233333b191bb7b4c9d6448a4a2d74.
+should fix https://hydra.nixos.org/build/278538297
+zhf https://github.com/NixOS/nixpkgs/issues/352882
 
-Not sure how things worked (or not) before then.
+waiting for ci

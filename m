@@ -1,15 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-11-17
-Date: Wed, 20 Nov 2024 13:47:38 +0000
-Message-ID: <356262.merged.1732110458@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 13:48:08 +0000
+Message-ID: <356262.c2488633377@nixpkgs.nixlore.dev>
 In-Reply-To: <356262@nixpkgs.nixlore.dev>
 References: <356262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356262
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356262#issuecomment-2488633377
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbad0b97db46916f0379bca496fb8334d0e87692.
+Successfully created backport PR for `release-24.05`:
+- #357563

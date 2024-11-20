@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melodeon: 0.4.2 -> 0.4.3
-Date: Wed, 20 Nov 2024 21:06:06 +0000
-Message-ID: <356931.merged.1732136766@nixpkgs.nixlore.dev>
-In-Reply-To: <356931@nixpkgs.nixlore.dev>
-References: <356931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresprite: 1.0 -> 1.1
+Date: Wed, 20 Nov 2024 21:18:40 +0000
+Message-ID: <356557.c2489561288@nixpkgs.nixlore.dev>
+In-Reply-To: <356557@nixpkgs.nixlore.dev>
+References: <356557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356931
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356557#issuecomment-2489561288
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e35b0f3f9787cfe51f406f7dd5a4446a858bfdb2.
+Git push to origin failed for release-24.11 with exitcode 1

@@ -1,15 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilitePlugins: init at 3.5.19
-Date: Wed, 20 Nov 2024 13:12:47 +0000
-Message-ID: <355505.r2448582358@nixpkgs.nixlore.dev>
-In-Reply-To: <355505@nixpkgs.nixlore.dev>
-References: <355505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-abbr: 5.8.3 -> 6.0.0
+Date: Wed, 20 Nov 2024 13:13:07 +0000
+Message-ID: <355512.c2488550578@nixpkgs.nixlore.dev>
+In-Reply-To: <355512@nixpkgs.nixlore.dev>
+References: <355512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355505#pullrequestreview-2448582358
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355512#issuecomment-2488550578
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+On a second thought, commenting the hash and adding `fetchSubmodules = true;` seems to pull the right repository. But I somehow keep seeing the same error. :shrug: 
+
+```
+dr-xr-xr-x  4.0 KB root root  54 years ago   zsh-job-queue
+```

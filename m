@@ -1,37 +1,15 @@
-From: "johnhamelink" <johnhamelink@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pds (Bluesky Personal Data Server)
-Date: Wed, 20 Nov 2024 04:52:36 +0000
-Message-ID: <357466@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cinny-desktop
+Date: Wed, 20 Nov 2024 04:53:31 +0000
+Message-ID: <357406.c2487448331@nixpkgs.nixlore.dev>
+In-Reply-To: <357406@nixpkgs.nixlore.dev>
+References: <357406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357466
-X-GitHub-Login: johnhamelink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357406#issuecomment-2487448331
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-> Bluesky is a social media application built on AT Protocol.
-> Please visit the [Bluesky website](https://bsky.social/) for more information.
-
-## Metadata
-
-* homepage URL: https://bsky.social/
-* source URL: https://github.com/bluesky-social/pds/tree/main
-* license: MIT
-* platforms: unix
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357466
+I'm actually trying out a patchelf approach right now.

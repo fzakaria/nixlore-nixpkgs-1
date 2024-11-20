@@ -1,27 +1,27 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "decromo" <decromo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
-Date: Wed, 20 Nov 2024 15:12:02 +0000
-Message-ID: <357383.rc1850495470@nixpkgs.nixlore.dev>
-In-Reply-To: <357383.rc1850487996@nixpkgs.nixlore.dev>
-References: <357383@nixpkgs.nixlore.dev> <357383.rc1850487996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gf: unstable-2023-08-09 -> 0-unstable-2024-08-21; include extensions and add plugin support
+Date: Wed, 20 Nov 2024 15:14:45 +0000
+Message-ID: <357435.rc1850500233@nixpkgs.nixlore.dev>
+In-Reply-To: <357435.rc1849639165@nixpkgs.nixlore.dev>
+References: <357435@nixpkgs.nixlore.dev> <357435.rc1849639165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1850495470
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357435#discussion_r1850500233
+X-GitHub-Login: decromo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/tests/test_redirects.py
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
+> @@ -1,45 +1,58 @@
 > [...]
-> +    def test_add_content(self):
-> +        initial_redirects = {}
-> +        final_redirects = {"foo": ["path/to/foo.html#foo"]}
-> +
-> +        result = add_content(initial_redirects, "foo", "path/to/foo.html")
-> +        self.assertEqual(result, final_redirects)
-> +
-> +        with self.assertRaises(SystemExit):
+> +  extraFlags ? "",
+> +  pluginsFile ? null,
+>  }:
+>  
+>  stdenv.mkDerivation {
+>    pname = "gf";
+> -  version = "unstable-2023-08-09";
+> +  version = "unstable-2024-08-21";
 
-Sounds good; I'll add this.
+Done

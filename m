@@ -1,64 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.certomancer: 0.12.0 -> 0.12.3
-Date: Wed, 20 Nov 2024 23:35:47 +0000
-Message-ID: <357713.patch.af5177004d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pyhanko: 0.25.1 -> 0.25.3
+Date: Wed, 20 Nov 2024 23:35:48 +0000
+Message-ID: <357713.patch.18ceb0aadbc1@nixpkgs.nixlore.dev>
 In-Reply-To: <357713@nixpkgs.nixlore.dev>
 References: <357713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713/commits/af5177004d0c765e40dc54bdaf9ffa587d515cb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713/commits/18ceb0aadbc18e6d93b423ee94d22d9fb0738c80
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthiasValvekens/certomancer/compare/refs/tags/v0.12.0...v0.12.3
----
- .../python-modules/certomancer/default.nix          | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Diff: https://github.com/MatthiasValvekens/pyHanko/compare/refs/tags/v0.25.1...v0.25.3
 
-diff --git a/pkgs/development/python-modules/certomancer/default.nix b/pkgs/development/python-modules/certomancer/default.nix
-index b04866a54607..5e70f24eedda 100644
---- a/pkgs/development/python-modules/certomancer/default.nix
-+++ b/pkgs/development/python-modules/certomancer/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   pythonOlder,
--  pythonAtLeast,
-   fetchFromGitHub,
-   # build-system
-   setuptools,
-@@ -30,17 +29,16 @@
+Changelog: https://github.com/MatthiasValvekens/pyHanko/blob/v0.25.3/docs/changelog.rst
+---
+ pkgs/development/python-modules/pyhanko/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
+index 30b7533e7de4..ab7898a73fd9 100644
+--- a/pkgs/development/python-modules/pyhanko/default.nix
++++ b/pkgs/development/python-modules/pyhanko/default.nix
+@@ -39,18 +39,22 @@
  
  buildPythonPackage rec {
-   pname = "certomancer";
--  version = "0.12.0";
-+  version = "0.12.3";
+   pname = "pyhanko";
+-  version = "0.25.1";
++  version = "0.25.3";
    pyproject = true;
- 
--  # https://github.com/MatthiasValvekens/certomancer/issues/12
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
-+  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "MatthiasValvekens";
-     repo = "certomancer";
+     repo = "pyHanko";
      rev = "refs/tags/v${version}";
--    hash = "sha256-c2Fq4YTHQvhxuZrpKQYZvqHIMfubbkeKV4rctELLeJU=";
-+    hash = "sha256-2BjLoGUWU0RaWVI9JA3s/Hf5aVtmv8hn+fB2jkWdQNY=";
+-    hash = "sha256-keWAiqwaMZYh92B0mlR4+jjxBKLOAJ9Kgc0l0GiIQbc=";
++    hash = "sha256-HJkCQ5YDVr17gtY4PW89ep7GwFdP21/ruBEKm7j3+Qo=";
    };
  
-   build-system = [
-@@ -75,11 +73,6 @@ buildPythonPackage rec {
-     requests
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+   build-system = [ setuptools ];
  
--  disabledTests = [
--    # pyhanko_certvalidator.errors.DisallowedAlgorithmError
--    "test_validate"
--  ];
--
-   pythonImportsCheck = [ "certomancer" ];
- 
-   meta = {
++  pythonRelaxDeps = [
++    "cryptography"
++  ];
++
+   dependencies = [
+     asn1crypto
+     click

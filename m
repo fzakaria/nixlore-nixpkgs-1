@@ -1,27 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curl: add hyper support
-Date: Wed, 20 Nov 2024 13:29:52 +0000
-Message-ID: <357552.rc1850320758@nixpkgs.nixlore.dev>
-In-Reply-To: <357552.rc1850278864@nixpkgs.nixlore.dev>
-References: <357552@nixpkgs.nixlore.dev> <357552.rc1850278864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lightning-utilities: 0.11.8 -> 0.11.9
+Date: Wed, 20 Nov 2024 13:30:38 +0000
+Message-ID: <357488.r2448628342@nixpkgs.nixlore.dev>
+In-Reply-To: <357488@nixpkgs.nixlore.dev>
+References: <357488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357552#discussion_r1850320758
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357488#pullrequestreview-2448628342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libhyper/package.nix b/pkgs/by-name/li/libhyper/package.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    hash = "sha256-neFCZfMWm+FV+VlSXpvrxaGj+wF+exVDZv3JG4wiX7o=";
-> +  };
-> +
-> +  # Add a Cargo.lock
-> +  #
-> +  # Make sure rustc always emits cdylib artifacts
-> +  postPatch = ''
-> +    ln -sf ${./Cargo.lock} Cargo.lock
+Approved.
 
-Opened https://github.com/hyperium/hyper/issues/3788
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

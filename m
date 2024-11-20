@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goimports-reviser: 3.6.5 -> 3.7.4
+Subject: Re: [PATCH 0/1] terraform-providers.vpsadmin: 1.0.0 -> 1.1.0
 Date: Wed, 20 Nov 2024 13:13:13 +0000
-Message-ID: <357321.c2488550798@nixpkgs.nixlore.dev>
-In-Reply-To: <357321@nixpkgs.nixlore.dev>
-References: <357321@nixpkgs.nixlore.dev>
+Message-ID: <357525.merged.1732108393@nixpkgs.nixlore.dev>
+In-Reply-To: <357525@nixpkgs.nixlore.dev>
+References: <357525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357321#issuecomment-2488550798
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357525
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357558
+Merged into master as 119e78041be3a7ea81e9bb1ca378de6ecc108e76.

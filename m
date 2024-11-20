@@ -1,17 +1,33 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passepartui: init at 0.1.3
-Date: Wed, 20 Nov 2024 22:12:48 +0000
-Message-ID: <357156.r2449799777@nixpkgs.nixlore.dev>
-In-Reply-To: <357156@nixpkgs.nixlore.dev>
-References: <357156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wayvnc: 0.8.0 -> 0.9.1
+Date: Wed, 20 Nov 2024 22:17:24 +0000
+Message-ID: <357285.c2489649452@nixpkgs.nixlore.dev>
+In-Reply-To: <357285@nixpkgs.nixlore.dev>
+References: <357285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357156#pullrequestreview-2449799777
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357285#issuecomment-2489649452
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Aight, with the update here already, it doesn't make sense to put 0.1.3 into repos, we should go straight for 0.1.4. Especially considering this drops the cargo patch, so the update script doesn't just automagically work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357285`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- weston
+- xwayland-run
+- xwayland-run.man
+
+  :white_check_mark: 2 packages built:
+
+- neatvnc
+- wayvnc

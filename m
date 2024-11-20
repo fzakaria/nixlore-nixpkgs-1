@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] nixos/frigate: use shellscript to clear frigate cache
-Date: Wed, 20 Nov 2024 23:59:47 +0000
-Message-ID: <357717.patch.2b56a916ca59@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] nixos/frigate: allow GPU use for video acceleration
+Date: Wed, 20 Nov 2024 23:59:48 +0000
+Message-ID: <357717.patch.7411b8562915@nixpkgs.nixlore.dev>
 In-Reply-To: <357717@nixpkgs.nixlore.dev>
 References: <357717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717/commits/2b56a916ca59813eb73fd12ba42d8c335f21b4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717/commits/7411b8562915f37d5dec7127b89cf34aabcc1424
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shell expansions apparently do not work correctly in systemd command
-lines.
+The `render` group is required to acces the graphic cards decoding,
+encoding and transcoding capabilities.
 
-Co-Authored-By: Joshua Manchester <JManch@protonmail.com>
+It is required for using fancy `ffmpeg.hwaccel-args` values, like
+`preset-vaapi`.
 ---
- nixos/modules/services/video/frigate.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/services/video/frigate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 0d93ae1eec8c..43faa3a19ded 100644
+index 43faa3a19ded..f04aed08f99a 100644
 --- a/nixos/modules/services/video/frigate.nix
 +++ b/nixos/modules/services/video/frigate.nix
-@@ -557,7 +557,9 @@ in
-         intel-gpu-tools
-       ];
-       serviceConfig = {
--        ExecStartPre = "-rm /var/cache/frigate/*.mp4";
-+        ExecStartPre = pkgs.writeShellScript "frigate-clear-cache" ''
-+          rm --recursive --force /var/cache/frigate/*
-+        '';
-         ExecStart = "${cfg.package.python.interpreter} -m frigate";
-         Restart = "on-failure";
-         SyslogIdentifier = "frigate";
+@@ -566,7 +566,7 @@ in
+ 
+         User = "frigate";
+         Group = "frigate";
+-        SupplementaryGroups = optionals withCoral [ "coral" ];
++        SupplementaryGroups = [ "render" ] ++ optionals withCoral [ "coral" ];
+ 
+         UMask = "0027";
+ 

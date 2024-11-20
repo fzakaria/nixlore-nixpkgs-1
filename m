@@ -1,19 +1,27 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dcgm: 3.3.5 -> 3.3.9; cudaPackages_10{,_0,_1,_2}: drop
-Date: Wed, 20 Nov 2024 21:10:16 +0000
-Message-ID: <357655.r2449704152@nixpkgs.nixlore.dev>
-In-Reply-To: <357655@nixpkgs.nixlore.dev>
-References: <357655@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 21:14:22 +0000
+Message-ID: <357655.rc1850988753@nixpkgs.nixlore.dev>
+In-Reply-To: <357655.patch.9d1d584c177f@nixpkgs.nixlore.dev>
+References: <357655@nixpkgs.nixlore.dev> <357655.patch.9d1d584c177f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357655#pullrequestreview-2449704152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357655#discussion_r1850988753
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dc/dcgm/package.nix b/pkgs/by-name/dc/dcgm/package.nix
+> @@ -54,44 +39,43 @@ let
+> [...]
+> +      (lib.cmakeFeature "CUDA${version}_STATIC_CUBLAS_LIBS" (lib.concatStringsSep ";" [
+> +        "${lib.getLib cudaPackages.libcublas}/lib/libcublas.so"
+> +        "${lib.getLib cudaPackages.libcublas}/lib/libcublasLt.so"
+> +      ]))
+> +    ];
+>  
+>  # gcc11 is required by DCGM's very particular build system
+>  # C.f. https://github.com/NVIDIA/DCGM/blob/7e1012302679e4bb7496483b32dcffb56e528c92/dcgmbuild/build.sh#L22
 
-Wow, thank you for cleaning up and fixing DCGM. I had poked at it a while ago and didn't have time to push it forward. This is a great improvement.
-
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+I guess `gcc11` is no longer strictly required?

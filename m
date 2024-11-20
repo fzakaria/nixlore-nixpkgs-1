@@ -1,66 +1,51 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.craft-providers: 2.0.3 -> 2.0.4
-Date: Wed, 20 Nov 2024 09:49:07 +0000
-Message-ID: <357518.patch.78757d400f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] snapcraft: 8.4.1 -> 8.5.0
+Date: Wed, 20 Nov 2024 09:49:08 +0000
+Message-ID: <357518.patch.4f0776b19ae5@nixpkgs.nixlore.dev>
 In-Reply-To: <357518@nixpkgs.nixlore.dev>
 References: <357518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357518/commits/78757d400f17932f2664ac3cc18c94a032910c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357518/commits/4f0776b19ae58db5f7cce33670ab5c4052b0f970
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Latest upstream release:
+https://github.com/canonical/snapcraft/releases/tag/8.5.0
 ---
- .../python-modules/craft-providers/default.nix           | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/sn/snapcraft/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
-index 7dcf2fff8b52..52ecfa0e6c23 100644
---- a/pkgs/development/python-modules/craft-providers/default.nix
-+++ b/pkgs/development/python-modules/craft-providers/default.nix
-@@ -9,7 +9,6 @@
-   pyyaml,
-   requests-unixsocket,
-   setuptools-scm,
--  urllib3,
-   pytest-check,
-   pytest-mock,
-   pytestCheckHook,
-@@ -21,7 +20,7 @@
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index fc17c32a46bd..93469dd546ef 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -12,7 +12,7 @@
  
- buildPythonPackage rec {
-   pname = "craft-providers";
--  version = "2.0.3";
-+  version = "2.0.4";
+ python3Packages.buildPythonApplication rec {
+   pname = "snapcraft";
+-  version = "8.4.1";
++  version = "8.5.0";
  
    pyproject = true;
  
-@@ -29,7 +28,7 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
      owner = "canonical";
-     repo = "craft-providers";
+     repo = "snapcraft";
      rev = "refs/tags/${version}";
--    hash = "sha256-DTUXT5vFIDI06oxka3diWJ5E5oqiX6GXB4ivq6+VrDk=";
-+    hash = "sha256-f+0AEoVUFL/+v4sRYirc6OD5dYH4dlLk8h7im+CLuhM=";
+-    hash = "sha256-34LtQ0CV5Ov0RJvN2eNFYEvtccHebpqjaYlhExE/z4c=";
++    hash = "sha256-u5LO29LnAJrU8fafa1EA4ii5g8sO8REfuf/7lzI7x5k=";
    };
  
    patches = [
-@@ -51,8 +50,7 @@ buildPythonPackage rec {
-     # The urllib3 incompat: https://github.com/msabramo/requests-unixsocket/pull/69
-     # This is already patched in nixpkgs.
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==73.0.1" "setuptools" \
--      --replace-fail "urllib3<2" "urllib3"
-+      --replace-fail "setuptools==73.0.1" "setuptools"
-   '';
- 
-   pythonRelaxDeps = [ "requests" ];
-@@ -65,7 +63,6 @@ buildPythonPackage rec {
-     pydantic
+@@ -103,7 +103,7 @@ python3Packages.buildPythonApplication rec {
      pyyaml
-     requests-unixsocket
--    urllib3
-   ];
- 
-   pythonImportsCheck = [ "craft_providers" ];
+     raven
+     requests-toolbelt
+-    requests-unixsocket
++    requests-unixsocket2
+     simplejson
+     snap-helpers
+     tabulate

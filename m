@@ -1,47 +1,39 @@
-From: "Julius-Babies" <Julius-Babies@users.noreply.github.com>
+From: "Julius Babies" <julius@familie-babies.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] android-studio 2024.2.1.9 > 2024.2.1.11 (stable); 2024.2.1.8 > 2024.2.2.10 (beta)
-Date: Wed, 20 Nov 2024 09:57:32 +0000
-Message-ID: <357521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update default.nix
+Date: Wed, 20 Nov 2024 09:57:33 +0000
+Message-ID: <357521.patch.43b5e043f9ba@nixpkgs.nixlore.dev>
+In-Reply-To: <357521@nixpkgs.nixlore.dev>
+References: <357521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357521/commits/43b5e043f9bac67d03f0193b09a3d534aa3238a9
 X-GitHub-Login: Julius-Babies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Update was done by running the `update.sh` in the directory
-
 ---
+ pkgs/applications/editors/android-studio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357521
-base-commit: c06dd23aad5eb9e4314b4ed2104cff49d7466ff5
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index fef5ecbc3730..a294fe935cb7 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -9,12 +9,12 @@ let
+     inherit tiling_wm;
+   };
+   stableVersion = {
+-    version = "2024.2.1.9"; # "Android Studio Ladybug | 2024.2.1"
+-    sha256Hash = "sha256-18ppVeAvxx6kNBOjSKcZjbEMNt8khKmohMq3JErX7pY=";
++    version = "2024.2.1.11"; # "Android Studio Ladybug | 2024.2.1 Patch 2"
++    sha256Hash = "sha256-gfL6XacqtvavrMpKUyfeUZHhM60CcG4+5EDchli4zcM=";
+   };
+   betaVersion = {
+-    version = "2024.2.1.8"; # "Android Studio Ladybug | 2024.2.1 RC 1"
+-    sha256Hash = "sha256-Kb/1+g9rIuU/pAO1ue5h0+BU7OCE09QqV9XFoiJxBL4=";
++    version = "2024.2.2.10"; # "Android Studio Ladybug Feature Drop | 2024.2.2 Beta 1"
++    sha256Hash = "sha256-cDNM+23RmU5f7egCy78WtQ0xVi9Wz/s2mMi+/s7YIWM=";
+   };
+   latestVersion = {
+     version = "2024.3.1.2"; # "Android Studio Meerkat | 2024.3.1 Canary 2"

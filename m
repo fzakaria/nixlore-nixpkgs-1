@@ -1,202 +1,49 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ssh-tpm-agent: init
-Date: Wed, 20 Nov 2024 00:22:17 +0000
-Message-ID: <357437.patch.3ce46736ee43@nixpkgs.nixlore.dev>
-In-Reply-To: <357437@nixpkgs.nixlore.dev>
-References: <357437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.forecast-solar: 3.1.0 -> 4.0.0
+Date: Wed, 20 Nov 2024 00:28:30 +0000
+Message-ID: <357438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357437/commits/3ce46736ee4371e46c4a79eaade85f835c18fd70
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357438
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |   1 +
- .../services/security/ssh-tpm-agent.nix       | 164 ++++++++++++++++++
- 2 files changed, 165 insertions(+)
- create mode 100644 nixos/modules/services/security/ssh-tpm-agent.nix
+Diff: https://github.com/home-assistant-libs/forecast_solar/compare/refs/tags/v3.1.0...v4.0.0
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 98340036f7b6..79198c2dbd0c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1332,6 +1332,7 @@
-   ./services/security/physlock.nix
-   ./services/security/shibboleth-sp.nix
-   ./services/security/sks.nix
-+  ./services/security/ssh-tpm-agent.nix
-   ./services/security/sshguard.nix
-   ./services/security/sslmate-agent.nix
-   ./services/security/step-ca.nix
-diff --git a/nixos/modules/services/security/ssh-tpm-agent.nix b/nixos/modules/services/security/ssh-tpm-agent.nix
-new file mode 100644
-index 000000000000..86518035b9d0
---- /dev/null
-+++ b/nixos/modules/services/security/ssh-tpm-agent.nix
-@@ -0,0 +1,164 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+{
-+  meta.maintainers = with lib.maintainers; [ arunoruto ];
-+
-+  options.services.ssh-tpm-agent = {
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Start the SSH TPM agent on login.
-+      '';
-+    };
-+
-+    package = lib.mkPackageOption pkgs "ssh-tpm-agent" { };
-+
-+    hostSocket = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/var/tmp/ssh-tpm-agent.sock";
-+      description = ''
-+        Location of the ssh-tpm-agent socket.
-+      '';
-+    };
-+
-+    userProxyPath = lib.mkOption {
-+      type = lib.types.str;
-+      default = if config.services.gnome.gnome-keyring.enable then "keyring/ssh" else "";
-+      description = "Path relative to the runtime root (`$XDG_RUNTIME_DIR`) to be proxied to";
-+    };
-+  };
-+
-+  config =
-+    let
-+      cfg = config.services.ssh-tpm-agent;
-+      proxy-set = lib.stringLength cfg.userProxyPath > 0;
-+    in
-+    lib.mkIf cfg.enable {
-+      security.tpm2 = {
-+        enable = lib.mkDefault true;
-+        pkcs11.enable = lib.mkDefault true;
-+      };
-+
-+      environment = {
-+        systemPackages = [ cfg.package ];
-+        # Set variable for POSIX complient shells
-+        extraInit = lib.optionalString proxy-set ''
-+          export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-tpm-agent.sock"
-+        '';
-+      };
-+
-+      systemd = {
-+        packages = [ cfg.package ];
-+
-+        # System services
-+        services = {
-+          ssh-tpm-genkeys = rec {
-+            description = "SSH TPM Key Generation";
-+            unitConfig = {
-+              Description = description;
-+              ConditionPathExists = [
-+                "|!/etc/ssh/ssh_tpm_host_ecdsa_key.tpm"
-+                "|!/etc/ssh/ssh_tpm_host_ecdsa_key.pub"
-+                "|!/etc/ssh/ssh_tpm_host_rsa_key.tpm"
-+                "|!/etc/ssh/ssh_tpm_host_rsa_key.pub"
-+              ];
-+            };
-+            serviceConfig = {
-+              Type = "oneshot";
-+              ExecStart = ''${cfg.package}/bin/ssh-tpm-keygen -A'';
-+              RemainAfterExit = "yes";
-+            };
-+          };
-+
-+          ssh-tpm-agent = {
-+            unitConfig = {
-+              ConditionEnvironment = "!SSH_AGENT_PID";
-+              Description = "ssh-tpm-agent service";
-+              Documentation = "man:ssh-agent(1) man:ssh-add(1) man:ssh(1)";
-+              Wants = "ssh-tpm-genkeys.service";
-+              After = [
-+                "ssh-tpm-genkeys.service"
-+                "network.target"
-+                "sshd.target"
-+              ];
-+              Requires = "ssh-tpm-agent.socket";
-+            };
-+
-+            serviceConfig = {
-+              ExecStart = "${cfg.package}/bin/ssh-tpm-agent -d -l ${cfg.hostSocket} --key-dir /etc/ssh";
-+              PassEnvironment = "SSH_AGENT_PID";
-+              KillMode = "process";
-+              Restart = "always";
-+            };
-+
-+            wantedBy = [ "multi-user.target" ];
-+          };
-+        };
-+        sockets = {
-+          ssh-tpm-agent = {
-+            unitConfig = {
-+              Description = "SSH TPM agent socket";
-+              Documentation = "man:ssh-agent(1) man:ssh-add(1) man:ssh(1)";
-+            };
-+
-+            socketConfig = {
-+              ListenStream = cfg.hostSocket;
-+              SocketMode = "0600";
-+              Service = "ssh-tpm-agent.service";
-+            };
-+
-+            wantedBy = [ "sockets.target" ];
-+          };
-+        };
-+
-+        # User services
-+        user = {
-+          services.ssh-tpm-agent = {
-+            unitConfig = {
-+              ConditionEnvironment = "!SSH_AGENT_PID";
-+              Description = "ssh-tpm-agent service";
-+              Documentation = "man:ssh-agent(1) man:ssh-add(1) man:ssh(1)";
-+              Requires = "ssh-tpm-agent.socket";
-+            };
-+
-+            serviceConfig = {
-+              Environment = "SSH_AUTH_SOCK=%t/ssh-tpm-agent.sock";
-+              ExecStart =
-+                "${cfg.package}/bin/ssh-tpm-agent -d" + lib.optionalString proxy-set " -A %t/${cfg.userProxyPath}";
-+              PassEnvironment = "SSH_AGENT_PID";
-+              SuccessExitStatus = "2";
-+              Type = "simple";
-+            };
-+
-+            wantedBy = [ "default.target" ];
-+          };
-+
-+          sockets.ssh-tpm-agent = {
-+            unitConfig = {
-+              Description = "SSH TPM agent socket";
-+              Documentation = "man:ssh-agent(1) man:ssh-add(1) man:ssh(1)";
-+            };
-+
-+            socketConfig = {
-+              ListenStream = "%t/ssh-tpm-agent.sock";
-+              SocketMode = "0600";
-+              Service = "ssh-tpm-agent.service";
-+            };
-+
-+            wantedBy = [ "sockets.target" ];
-+          };
-+        };
-+      };
-+
-+      services.openssh.extraConfig = ''
-+        HostKeyAgent ${cfg.hostSocket}
-+        HostKey /etc/ssh/ssh_tpm_host_ecdsa_key.pub
-+        HostKey /etc/ssh/ssh_tpm_host_rsa_key.pub
-+      '';
-+    };
-+}
+Changelog: https://github.com/home-assistant-libs/forecast_solar/releases/tag/v4.0.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357438
+base-commit: 1cbb18a94ad1c9066343b098edcbfd165f5fad1d

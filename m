@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immich: 1.120.1 -> 1.121.0
-Date: Wed, 20 Nov 2024 22:10:44 +0000
-Message-ID: <357683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immich: 1.120.1 -> 1.121.0
+Date: Wed, 20 Nov 2024 22:10:45 +0000
+Message-ID: <357683.patch.a5c5f98a5aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <357683@nixpkgs.nixlore.dev>
+References: <357683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357683/commits/a5c5f98a5aeb0c59dc4b53b63c377577cfe28a6c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/immich-app/immich/releases/tag/v1.120.2
 https://github.com/immich-app/immich/releases/tag/v1.121.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../im/immich-machine-learning/package.nix    |  4 ----
+ pkgs/by-name/im/immich/package.nix            |  2 +-
+ pkgs/by-name/im/immich/sources.json           | 20 +++++++++----------
+ 3 files changed, 11 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357683
-base-commit: 644c1802f09914c4a0a0da32db4232e189bb86a2
+diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
+index 31149ea2c7cf..e7bf36be8182 100644
+--- a/pkgs/by-name/im/immich-machine-learning/package.nix
++++ b/pkgs/by-name/im/immich-machine-learning/package.nix
+@@ -17,10 +17,6 @@ python.pkgs.buildPythonApplication rec {
+   src = "${immich.src}/machine-learning";
+   pyproject = true;
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace-fail 'fastapi-slim' 'fastapi'
+-  '';
+-
+   pythonRelaxDeps = [
+     "pillow"
+     "pydantic-settings"
+diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+index eb0d2395ab3e..dc0b2aa4d296 100644
+--- a/pkgs/by-name/im/immich/package.nix
++++ b/pkgs/by-name/im/immich/package.nix
+@@ -152,7 +152,7 @@ buildNpmPackage' {
+     # pg_dumpall fails without database root access
+     # see https://github.com/immich-app/immich/issues/13971
+     substituteInPlace src/services/backup.service.ts \
+-      --replace-fail '`pg_dumpall`' '`pg_dump`'
++      --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/pg_dumpall`' '`pg_dump`'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
+index f58bc75177a1..ae1b7e68e009 100644
+--- a/pkgs/by-name/im/immich/sources.json
++++ b/pkgs/by-name/im/immich/sources.json
+@@ -1,22 +1,22 @@
+ {
+-  "version": "1.120.1",
+-  "hash": "sha256-FKPs6BHOXmqnHh2yH+PPBFQoK5ykP716dNvES/45t4g=",
++  "version": "1.121.0",
++  "hash": "sha256-3Rk/0LtbRIrtnPBhG6TzYFcPlZqlkZoyO01jIL4gzC8=",
+   "components": {
+     "cli": {
+-      "npmDepsHash": "sha256-5JmcDjLAVXhF3TH0M88dKLYPDsSctcOGPz9nV1n3k9c=",
+-      "version": "2.2.30"
++      "npmDepsHash": "sha256-LsStgf6iJMpqCYZoZoP7cNnHbuzawTQ02wvJ5q/2RyU=",
++      "version": "2.2.32"
+     },
+     "server": {
+-      "npmDepsHash": "sha256-u2ZQv+z8uyn7z52V+7hNRWgnHVm4xMdhjspPqsLHYek=",
+-      "version": "1.120.1"
++      "npmDepsHash": "sha256-9xyl+8YItzHSHcgUi1X9MwNtmZpdDGtg4DUa2YZv08I=",
++      "version": "1.121.0"
+     },
+     "web": {
+-      "npmDepsHash": "sha256-EAFUOhcmE1TfUBN0uxzuNkHibdaDRn8Lxvma70UJqDE=",
+-      "version": "1.120.1"
++      "npmDepsHash": "sha256-vHmiNWVLl4len6SnJ/NmiRVLLc4uUUWF/25LiOMnvf0=",
++      "version": "1.121.0"
+     },
+     "open-api/typescript-sdk": {
+-      "npmDepsHash": "sha256-AJcK5NE+ZNAK2FJblY32jtYxY0Z9npH92A3htcPes4A=",
+-      "version": "1.120.1"
++      "npmDepsHash": "sha256-jiwUoWrMH/mDO+GPi13Q+Z87NAtDx95h6igI0NuPhnc=",
++      "version": "1.121.0"
+     }
+   }
+ }

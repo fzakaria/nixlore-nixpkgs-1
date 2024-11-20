@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ocrmypdf: 16.5.0 -> 16.6.2
-Date: Wed, 20 Nov 2024 00:32:41 +0000
-Message-ID: <352270.c2487046341@nixpkgs.nixlore.dev>
-In-Reply-To: <352270@nixpkgs.nixlore.dev>
-References: <352270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx: init module
+Date: Wed, 20 Nov 2024 14:40:27 +0000
+Message-ID: <352300.c2488763625@nixpkgs.nixlore.dev>
+In-Reply-To: <352300@nixpkgs.nixlore.dev>
+References: <352300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352270#issuecomment-2487046341
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352300#issuecomment-2488763625
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Paperless-ngx updated ocrmypdf in https://github.com/paperless-ngx/paperless-ngx/commit/d1f255a22ea53712cb9101277ec57ea1976f9c02. Should we patch it or wait for a release?
+Tested with my configuration. It is now properly able to detect whether we are running the correct kernel version.
+
+Fails with this assert if boot.kernelPackages is set to any kernel older than 6.12.
+```
+SCX is only supported on kernel version >= 6.12.
+```

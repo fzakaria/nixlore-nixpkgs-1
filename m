@@ -1,15 +1,32 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: python3 -> python311
-Date: Wed, 20 Nov 2024 09:54:32 +0000
-Message-ID: <357355.c2488115025@nixpkgs.nixlore.dev>
-In-Reply-To: <357355@nixpkgs.nixlore.dev>
-References: <357355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.9.3 -> 2.9.4
+Date: Wed, 20 Nov 2024 09:54:59 +0000
+Message-ID: <357512.c2488116067@nixpkgs.nixlore.dev>
+In-Reply-To: <357512@nixpkgs.nixlore.dev>
+References: <357512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357355#issuecomment-2488115025
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357512#issuecomment-2488116067
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if this check is actually faulty https://github.com/GoogleCloudPlatform/gsutil/issues/1808 - Maybe we can patch out the check in gustily.py instead of reverting the sdk to an older python?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357512`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fishnet
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

@@ -1,49 +1,286 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] json2cdn: init at 0.1.0 and add to pkgs.formats
-Date: Wed, 20 Nov 2024 13:02:42 +0000
-Message-ID: <357556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] json2cdn: init at 0.1.0
+Date: Wed, 20 Nov 2024 13:02:43 +0000
+Message-ID: <357556.patch.127ea1b5a85c@nixpkgs.nixlore.dev>
+In-Reply-To: <357556@nixpkgs.nixlore.dev>
+References: <357556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357556/commits/127ea1b5a85c61097976b5aaa1a3682672bed172
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second PR to prepare for the addition of a nixos/reposilite module.
-
-This simply adds a json2cdn app I wrote to generate [CDN](https://github.com/dzikoysk/cdn) files. I feel like this approach is better than a bash/python script since it allows to always conform to what's expected by the cdn library itself, since there is no spec for the format whatsoever.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/js/json2cdn/deps.json   | 196 +++++++++++++++++++++++++++
+ pkgs/by-name/js/json2cdn/package.nix |  57 ++++++++
+ 2 files changed, 253 insertions(+)
+ create mode 100644 pkgs/by-name/js/json2cdn/deps.json
+ create mode 100644 pkgs/by-name/js/json2cdn/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357556
-base-commit: 0018055bc1a013f5e39281a1ea7c26bbf88bf534
+diff --git a/pkgs/by-name/js/json2cdn/deps.json b/pkgs/by-name/js/json2cdn/deps.json
+new file mode 100644
+index 000000000000..bcfbadfa09a2
+--- /dev/null
++++ b/pkgs/by-name/js/json2cdn/deps.json
+@@ -0,0 +1,196 @@
++{
++  "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
++  "!version": 1,
++  "https://plugins.gradle.org/m2": {
++    "com/fasterxml#oss-parent/38": {
++      "pom": "sha256-yD+PRd/cqNC2s2YcYLP4R4D2cbEuBvka1dHBodH5Zug="
++    },
++    "com/fasterxml#oss-parent/50": {
++      "pom": "sha256-9dpV3XuI+xcMRoAdF3dKZS+y9FgftbHQpfyGqhgrhXc="
++    },
++    "com/fasterxml#oss-parent/58": {
++      "pom": "sha256-VnDmrBxN3MnUE8+HmXpdou+qTSq+Q5Njr57xAqCgnkA="
++    },
++    "com/fasterxml/jackson#jackson-bom/2.17.2": {
++      "pom": "sha256-H0crC8IATVz0IaxIhxQX+EGJ5481wElxg4f9i0T7nzI="
++    },
++    "com/fasterxml/jackson#jackson-parent/2.17": {
++      "pom": "sha256-rubeSpcoOwQOQ/Ta1XXnt0eWzZhNiSdvfsdWc4DIop0="
++    },
++    "com/fasterxml/woodstox#woodstox-core/6.5.1": {
++      "jar": "sha256-ySjWBmXGQV+xw5d1z5XPxE9/RYDPWrAbHDgOv/12iH8=",
++      "pom": "sha256-SDllThaxcU509Rq8s3jYNWgUq49NUnPR3S8c6KOQrdw="
++    },
++    "com/gradleup/shadow#com.gradleup.shadow.gradle.plugin/8.3.5": {
++      "pom": "sha256-bc9S5Y+1rG4aD6CVCbfashy3iqlLV3opZThgchAXjKY="
++    },
++    "com/gradleup/shadow#shadow-gradle-plugin/8.3.5": {
++      "jar": "sha256-VOCN0gqCd14zF6RyWhpeTsixscDzRt5wKknZ7UgVtzU=",
++      "module": "sha256-+kwoQEsU00woznA078s3q513u//7O6xbyLf7BGqtliI=",
++      "pom": "sha256-cIF5r4UBl3extKmnI2gPYIX67YERrJFJYeZ1S0lEG6k="
++    },
++    "commons-io#commons-io/2.17.0": {
++      "jar": "sha256-SqTKSPPf0wt4Igt4gdjLk+rECT7JQ2G2vvqUh5mKVQs=",
++      "pom": "sha256-SEqTn/9TELjLXGuQKcLc8VXT+TuLjWKF8/VrsroJ/Ek="
++    },
++    "jakarta/platform#jakarta.jakartaee-bom/9.1.0": {
++      "pom": "sha256-35jgJmIZ/buCVigm15o6IHdqi6Aqp4fw8HZaU4ZUyKQ="
++    },
++    "jakarta/platform#jakartaee-api-parent/9.1.0": {
++      "pom": "sha256-p3AsSHAmgCeEtXl7YjMKi41lkr8PRzeyXGel6sgmWcA="
++    },
++    "org/apache#apache/31": {
++      "pom": "sha256-VV0MnqppwEKv+SSSe5OB6PgXQTbTVe6tRFIkRS5ikcw="
++    },
++    "org/apache#apache/33": {
++      "pom": "sha256-14vYUkxfg4ChkKZSVoZimpXf5RLfIRETg6bYwJI6RBU="
++    },
++    "org/apache/ant#ant-launcher/1.10.15": {
++      "jar": "sha256-XIVRmQMHoDIzbZjdrtVJo5ponwfU1Ma5UGAb8is9ahs=",
++      "pom": "sha256-ea+EKil53F/gAivAc8SYgQ7q2DvGKD7t803E3+MNrJU="
++    },
++    "org/apache/ant#ant-parent/1.10.15": {
++      "pom": "sha256-SYhPGHPFEHzCN/QoXER3R5uwgEvwc3OUgBsI114rvrA="
++    },
++    "org/apache/ant#ant/1.10.15": {
++      "jar": "sha256-djrNpKaViMnqiBepUoUf8ML8S/+h0IHCVl3EB/KdV5Q=",
++      "pom": "sha256-R4DmHoeBbu4fIdGE7Jl7Zfk9tfS5BCwXitsp4j50JdY="
++    },
++    "org/apache/commons#commons-parent/74": {
++      "pom": "sha256-gOthsMh/3YJqBpMTsotnLaPxiFgy2kR7Uebophl+fss="
++    },
++    "org/apache/groovy#groovy-bom/4.0.22": {
++      "module": "sha256-Ul0/SGvArfFvN+YAL9RlqygCpb2l9MZWf778copo5mY=",
++      "pom": "sha256-Hh9rQiKue/1jMgA+33AgGDWZDb1GEGsWzduopT4832U="
++    },
++    "org/apache/logging#logging-parent/11.3.0": {
++      "pom": "sha256-pcmFtW/hxYQzOTtQkabznlufeFGN2PySE0aQWZtk19A="
++    },
++    "org/apache/logging/log4j#log4j-api/2.24.1": {
++      "jar": "sha256-bne7Ip/I3K8JA4vutekDCyLp4BtRtFiwGDzmaevMku8=",
++      "pom": "sha256-IzAaISnUEAiZJfSvQa7LUlhKPcxFJoI+EyNOyst+c+M="
++    },
++    "org/apache/logging/log4j#log4j-bom/2.24.1": {
++      "pom": "sha256-vGPPsrS5bbS9cwyWLoJPtpKMuEkCwUFuR3q1y3KwsNM="
++    },
++    "org/apache/logging/log4j#log4j-core/2.24.1": {
++      "jar": "sha256-ALzziEcsqApocBQYF2O2bXdxd/Isu/F5/WDhsaybybA=",
++      "pom": "sha256-JyQstBek3xl47t/GlYtFyJgg+WzH9NFtH0gr/CN24M0="
++    },
++    "org/apache/logging/log4j#log4j/2.24.1": {
++      "pom": "sha256-+NcAm1Rl2KhT0QuEG8Bve3JnXwza71OoDprNFDMkfto="
++    },
++    "org/apache/maven#maven-api-meta/4.0.0-alpha-9": {
++      "jar": "sha256-MsT1yturaAw0lS+ctXBFehODzOxMmlewOSYH1xkcaUk=",
++      "pom": "sha256-2ePDXW/aysuNGLn2QoYJDH/65yjWbLJq9aJmgZUNvnk="
++    },
++    "org/apache/maven#maven-api-xml/4.0.0-alpha-9": {
++      "jar": "sha256-KbJijQ8CgRlxWRaEnBnu1FsyzcZ+sTVReYxzr6SqI9Y=",
++      "pom": "sha256-N2bjAzOTTJIvUlj6M0uHXyi7ABJ/8D3vANl/KlOnrps="
++    },
++    "org/apache/maven#maven-api/4.0.0-alpha-9": {
++      "pom": "sha256-ZYvglXcymzX5TemWdb8O/HI26ZYbXHhfMyqkfyKUcfA="
++    },
++    "org/apache/maven#maven-bom/4.0.0-alpha-9": {
++      "pom": "sha256-4EfSnTUI/yd6Wsk1u5J/NUkQLMbTec5a4p4pYzeE0Rw="
++    },
++    "org/apache/maven#maven-parent/41": {
++      "pom": "sha256-di/N1M6GIcX6Ciz2SVrSaXKoCT60Mqo+QCvC1OJQDFM="
++    },
++    "org/apache/maven#maven-xml-impl/4.0.0-alpha-9": {
++      "jar": "sha256-JucCuIHVeuTuiNAsAJQLpkBjcF7mkgWuiVi/g5qLBrE=",
++      "pom": "sha256-us0USYVzbUMmuuRChHM78eMTKX3NolNGTkYpsddoGPc="
++    },
++    "org/apache/maven#maven/4.0.0-alpha-9": {
++      "pom": "sha256-5QzZ/zefQ3H3/ywsrFF5YfPS9n7fgJCHU8e9UGuRPX4="
++    },
++    "org/codehaus/plexus#plexus-utils/4.0.2": {
++      "jar": "sha256-iVcnTnX+LCeLFCjdFqDa7uHdOBUstu/4Fhd6wo/Mtpc=",
++      "pom": "sha256-UVHBO918w6VWlYOn9CZzkvAT/9MRXquNtfht5CCjZq8="
++    },
++    "org/codehaus/plexus#plexus-xml/4.0.4": {
++      "jar": "sha256-Bp54tTcQjcYSSmcHP8mYJkeR9rZJnpVaOOcrs+T+Gt8=",
++      "pom": "sha256-Ohb3yn7CRzFFtGHgpylREI1H4SThjIRMCFsaY3jGEVE="
++    },
++    "org/codehaus/plexus#plexus/18": {
++      "pom": "sha256-tD7onIiQueW8SNB5/LTETwgrUTklM1bcRVgGozw92P0="
++    },
++    "org/codehaus/woodstox#stax2-api/4.2.1": {
++      "jar": "sha256-Z4Vn5ItRpCxlxpnyZlOa09Z21LGlsK19iezoudV3JXk=",
++      "pom": "sha256-edpBDIwPRqP46K2zDWwkzNYGW272v96HvZfpiB6gouc="
++    },
++    "org/eclipse/ee4j#project/1.0.7": {
++      "pom": "sha256-IFwDmkLLrjVW776wSkg+s6PPlVC9db+EJg3I8oIY8QU="
++    },
++    "org/jdom#jdom2/2.0.6.1": {
++      "jar": "sha256-CyD0XjoP2PDRLNxTFrBndukCsTZdsAEYh2+RdcYPMCw=",
++      "pom": "sha256-VXleEBi4rmR7k3lnz4EKmbCFgsI3TnhzwShzTIyRS/M="
++    },
++    "org/junit#junit-bom/5.10.1": {
++      "module": "sha256-IbCvz//i7LN3D16wCuehn+rulOdx+jkYFzhQ2ueAZ7c=",
++      "pom": "sha256-IcSwKG9LIAaVd/9LIJeKhcEArIpGtvHIZy+6qzN7w/I="
++    },
++    "org/junit#junit-bom/5.10.2": {
++      "module": "sha256-3iOxFLPkEZqP5usXvtWjhSgWaYus5nBxV51tkn67CAo=",
++      "pom": "sha256-Fp3ZBKSw9lIM/+ZYzGIpK/6fPBSpifqSEgckzeQ6mWg="
++    },
++    "org/junit#junit-bom/5.10.3": {
++      "module": "sha256-qnlAydaDEuOdiaZShaqa9F8U2PQ02FDujZPbalbRZ7s=",
++      "pom": "sha256-EJN9RMQlmEy4c5Il00cS4aMUVkHKk6w/fvGG+iX2urw="
++    },
++    "org/junit#junit-bom/5.11.0": {
++      "module": "sha256-9+2+Z/IgQnCMQQq8VHQI5cR29An1ViNqEXkiEnSi7S0=",
++      "pom": "sha256-5nRZ1IgkJKxjdPQNscj0ouiJRrNAugcsgL6TKivkZE0="
++    },
++    "org/mockito#mockito-bom/4.11.0": {
++      "pom": "sha256-2FMadGyYj39o7V8YjN6pRQBq6pk+xd+eUk4NJ9YUkdo="
++    },
++    "org/mockito#mockito-bom/5.7.0": {
++      "pom": "sha256-dlcAW89JAw1nzF1S3rxm3xj0jVTbs+1GZ/1yWwZ5+6A="
++    },
++    "org/ow2#ow2/1.5.1": {
++      "pom": "sha256-Mh3bt+5v5PU96mtM1tt0FU1r+kI5HB92OzYbn0hazwU="
++    },
++    "org/ow2/asm#asm-commons/9.7.1": {
++      "jar": "sha256-mlebVNKSrZvhcdQxP9RznGNVksK1rDpFm70QSc3exqA=",
++      "pom": "sha256-C/HTHaDJ+djtwvJ9u/279z8acVtyzS+ijz8ZWZTXStE="
++    },
++    "org/ow2/asm#asm-tree/9.7.1": {
++      "jar": "sha256-mSmIH1nra4QOhtVFcMd7Wc5yHRBObf16QJeJkcLTtB8=",
++      "pom": "sha256-E7kF9l5/1DynZ09Azao3Z5ukhYxsnZ+48Xp6/ZuqvJ4="
++    },
++    "org/ow2/asm#asm/9.7.1": {
++      "jar": "sha256-jK3UOsXrbQneBfrsyji5F6BAu5E5x+3rTMgcdAtxMoE=",
++      "pom": "sha256-cimwOzCnPukQCActnkVppR2FR/roxQ9SeEGu9MGwuqg="
++    },
++    "org/springframework#spring-framework-bom/5.3.39": {
++      "module": "sha256-+ItA4qUDM7QLQvGB7uJyt17HXdhmbLFFvZCxW5fhg+M=",
++      "pom": "sha256-9tSBCT51dny6Gsfh2zj49pLL4+OHRGkzcada6yHGFIs="
++    },
++    "org/vafer#jdependency/2.11": {
++      "jar": "sha256-zdoDAD+pVRMVpMw/wWPxhJXxkbSaj3CjquIy8Emn/dA=",
++      "pom": "sha256-2mymcCFlPxUMHVNDLKxApzkH0tkqjzR65eRAHk+iJ+c="
++    }
++  },
++  "https://repo.maven.apache.org/maven2": {
++    "net/dzikoysk#cdn/1.14.5": {
++      "jar": "sha256-b6UUnYLuivwmm7smUNf640+AlL9lqwAICy/9/2jPVSQ=",
++      "module": "sha256-UsikplDNlyOU1/kC+he0WhKRygBXeXbdV54TzyuYEdE=",
++      "pom": "sha256-5A7plAKWPAECL6CzHPirlqCFF90zbQyDnT8QIkqUcWM="
++    },
++    "org/jetbrains#annotations/24.0.0": {
++      "jar": "sha256-/xEvVM6HS4romc/WjwMV2WyfQGozi47KgMdtEOLlovc=",
++      "pom": "sha256-q4eN2sP6teB48NqVHqvWf77d09KvFzn+t/lHFgJ1Xws="
++    },
++    "org/panda-lang#expressible/1.3.0": {
++      "jar": "sha256-gTSJ4Qw1ZLhKDz7/9PFquzQEvm4Q57sNV0VR4x17zy8=",
++      "module": "sha256-A0rSBhKjKa4hZwBB4XGvrA7CW9TIe7AM9PC2PQr9wYU=",
++      "pom": "sha256-esOPx5+wqc/E4fC8crQokrZY9xGBiBIz8D5xlxLqlQA="
++    },
++    "org/panda-lang#panda-utilities/0.5.3-alpha": {
++      "jar": "sha256-cFc+CXSX74ATKBCJWK6Y/+FjoxsztrtluF1yoRQ9wBk=",
++      "module": "sha256-jurn7hW9iI+bP4zjiVolcYEdufYA5OVm3aqe0o4OPBI=",
++      "pom": "sha256-LwKg1mw25wyVN2y/JwxGyDNLvedgarSOtuRAJdKjJVc="
++    }
++  }
++}
+diff --git a/pkgs/by-name/js/json2cdn/package.nix b/pkgs/by-name/js/json2cdn/package.nix
+new file mode 100644
+index 000000000000..08fe7deb843e
+--- /dev/null
++++ b/pkgs/by-name/js/json2cdn/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gradle_8,
++  jre_headless,
++  makeBinaryWrapper,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "json2cdn";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "uku3lig";
++    repo = "json2cdn";
++    tag = finalAttrs.version;
++    hash = "sha256-pHmzeZHZyr3FyfkXwrdPk+lcHQKH6t4pnDD9ImMgSV8=";
++  };
++
++  nativeBuildInputs = [
++    gradle_8
++    makeBinaryWrapper
++  ];
++
++  mitmCache = gradle_8.fetchDeps {
++    inherit (finalAttrs) pname;
++    data = ./deps.json;
++  };
++
++  # this is required for using mitm-cache on Darwin
++  __darwinAllowLocalNetworking = true;
++
++  gradleBuildTask = "shadowJar";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 build/libs/json2cdn-${finalAttrs.version}-all.jar $out/lib/json2cdn.jar
++
++    makeWrapper ${lib.getExe jre_headless} $out/bin/json2cdn --add-flags "-jar $out/lib/json2cdn.jar"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Converts a JSON file to dzikoysk's CDN format";
++    homepage = "https://github.com/uku3lig/json2cdn";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryBytecode
++    ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ uku3lig ];
++    inherit (jre_headless.meta) platforms;
++    mainProgram = "json2cdn";
++  };
++})

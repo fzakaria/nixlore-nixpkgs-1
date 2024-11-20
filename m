@@ -1,27 +1,40 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
-Date: Wed, 20 Nov 2024 08:18:12 +0000
-Message-ID: <357383.rc1849819225@nixpkgs.nixlore.dev>
-In-Reply-To: <357383.rc1849041502@nixpkgs.nixlore.dev>
-References: <357383@nixpkgs.nixlore.dev> <357383.rc1849041502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bfg-repo-cleaner: 1.13.0 -> 1.14.0
+Date: Wed, 20 Nov 2024 08:19:13 +0000
+Message-ID: <357490.c2487852358@nixpkgs.nixlore.dev>
+In-Reply-To: <357490@nixpkgs.nixlore.dev>
+References: <357490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1849819225
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357490#issuecomment-2487852358
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
-> @@ -0,0 +1,86 @@
-> [...]
-> +    commands = parser.add_subparsers(dest="command", required=True)
-> +
-> +    add_command = commands.add_parser("add")
-> +    add_command.add_argument("element", type=str)
-> +
-> +    redirect_command = commands.add_parser("redirect")
-> +    redirect_command.add_argument("old_path", type=str)
-> +    redirect_command.add_argument("new_path", type=str)
+## `nixpkgs-review` result
 
-Yeah just issue multiple commands
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357490`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bfg-repo-cleaner
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bfg-repo-cleaner
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bfg-repo-cleaner

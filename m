@@ -1,23 +1,41 @@
-From: "dafitt" <dafitt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: wrong layout order
-Date: Wed, 20 Nov 2024 16:35:34 +0000
-Message-ID: <357216.c2489063832@nixpkgs.nixlore.dev>
-In-Reply-To: <357216@nixpkgs.nixlore.dev>
-References: <357216@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.billiard (test timeout)
+Date: Wed, 20 Nov 2024 16:42:43 +0000
+Message-ID: <357170.c2489081177@nixpkgs.nixlore.dev>
+In-Reply-To: <357170@nixpkgs.nixlore.dev>
+References: <357170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357216#issuecomment-2489063832
-X-GitHub-Login: dafitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357170#issuecomment-2489081177
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First, a huge thank you to both of you.
+The same occurs on c3f9d32635e9a96570619922ed6e9cfa3417e668.
+```
+=================================== FAILURES ===================================
+_______________ test_pool.test_on_ready_counter_is_synchronized ________________
 
-With your help @06kellyjac and after some testing, i was able to confirm that the `settings.yaml` file is valid. There are also no yaml errors in the log, even with `systemd.services.homepage-dashboard.environment.LOG_LEVEL = "debug";`.
+self = <t.unit.test_pool.test_pool object at 0x7ffff5bfaa20>
 
-Also, the website is shown correctly directly after a `nixos-rebuild`. But when i do a `systemctl restart homepage-dashboard.service` or after a full system restart the website gets broken. And that with both layouts. But again without any error messages in the logs.
+    def test_on_ready_counter_is_synchronized(self):
+        for ctx in ('spawn', 'fork', 'forkserver'):
+            pool = billiard.pool.Pool(processes=1, context=get_context(ctx))
+>           pool.apply_async(func, (1,)).get(1)
 
-I am not sure why this happens and what the cause is. Something must be so that the `/etc/homepage-dashboard/settings.yaml` file cannot be read (correctly) after a shutdown of `homepage-dashboard.service`.
+t/unit/test_pool.py:53:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-I am currently on version `homepage-dashboard 0.8.13` on nixos-24.05. I will upgrade to nixos-24.11 soon with `homepage-dashboard 0.9.10`. I hope it will be fixed then.
+self = <ApplyResult: 7 ack:False ready:False>, timeout = 1
+
+    def get(self, timeout=None):
+        self.wait(timeout)
+        if not self.ready():
+>           raise TimeoutError
+E           multiprocessing.context.TimeoutError
+
+billiard/pool.py:1785: TimeoutError
+```
+Then I did `for i in $(seq 1 32); do killall -s SIGSTOP -u nixbld$i; done` (pausing all other builds), and the tests finished successfully.
+So it really does depend on the load of the build machine.

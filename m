@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpt: 3.1.1 -> 3.1.2
-Date: Wed, 20 Nov 2024 22:20:12 +0000
-Message-ID: <351982.r2449813672@nixpkgs.nixlore.dev>
-In-Reply-To: <351982@nixpkgs.nixlore.dev>
-References: <351982@nixpkgs.nixlore.dev>
+Subject: Re: anydesk fails to start
+Date: Wed, 20 Nov 2024 23:47:29 +0000
+Message-ID: <351891.c2489771809@nixpkgs.nixlore.dev>
+In-Reply-To: <351891@nixpkgs.nixlore.dev>
+References: <351891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351982#pullrequestreview-2449813672
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351891#issuecomment-2489771809
+X-GitHub-Login: ReLoneR1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+it seems to work in 24.11

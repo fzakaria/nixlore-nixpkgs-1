@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.flow-record: 3.17 -> 3.18
-Date: Wed, 20 Nov 2024 13:28:21 +0000
-Message-ID: <357352.merged.1732109301@nixpkgs.nixlore.dev>
-In-Reply-To: <357352@nixpkgs.nixlore.dev>
-References: <357352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curl: add hyper support
+Date: Wed, 20 Nov 2024 13:29:52 +0000
+Message-ID: <357552.rc1850320758@nixpkgs.nixlore.dev>
+In-Reply-To: <357552.rc1850278864@nixpkgs.nixlore.dev>
+References: <357552@nixpkgs.nixlore.dev> <357552.rc1850278864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357352
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357552#discussion_r1850320758
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5111283e20716f0b12539c3929ef5ecdef0606e.
+> diff --git a/pkgs/by-name/li/libhyper/package.nix b/pkgs/by-name/li/libhyper/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    hash = "sha256-neFCZfMWm+FV+VlSXpvrxaGj+wF+exVDZv3JG4wiX7o=";
+> +  };
+> +
+> +  # Add a Cargo.lock
+> +  #
+> +  # Make sure rustc always emits cdylib artifacts
+> +  postPatch = ''
+> +    ln -sf ${./Cargo.lock} Cargo.lock
+
+Opened https://github.com/hyperium/hyper/issues/3788

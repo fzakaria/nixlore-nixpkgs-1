@@ -1,34 +1,19 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop(aarch64-linux): 7.23.0 -> 7.33.0
-Date: Wed, 20 Nov 2024 15:31:10 +0000
-Message-ID: <357583.patch.be27a2f54ac5@nixpkgs.nixlore.dev>
-In-Reply-To: <357583@nixpkgs.nixlore.dev>
-References: <357583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtscrcpy: switch to latest ffmpeg
+Date: Wed, 20 Nov 2024 15:31:39 +0000
+Message-ID: <357575.r2448984269@nixpkgs.nixlore.dev>
+In-Reply-To: <357575@nixpkgs.nixlore.dev>
+References: <357575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357583/commits/be27a2f54ac5baab95cf0634186f1bb7fa82fc64
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357575#pullrequestreview-2448984269
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/0mniteck/Signal-Desktop-Mobian/compare/7.23.0...7.33.1
-(cherry picked from commit c48022dee9719505df436c6048d4ff7b959a89a3)
----
- .../signal-desktop/signal-desktop-aarch64.nix                 | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
-index 8f3eabb7bc27..7a047df74241 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-aarch64.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop";
-   dir = "Signal";
--  version = "7.23.0";
-+  version = "7.33.0";
-   url = "https://github.com/0mniteck/Signal-Desktop-Mobian/raw/${version}/builds/release/signal-desktop_${version}_arm64.deb";
--  hash = "sha256-fQb2nYE1+q6DNcMF0z5NadGlffYaCFNgcu8IIGVUtf8=";
-+  hash = "sha256-2PwEPwQkoNrnSI00CVeTjF7QvxQb9NxQqrcOVisWwFU=";
- }
+Thanks. I take it FFmpeg 7 fails? Do you have the error message?
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

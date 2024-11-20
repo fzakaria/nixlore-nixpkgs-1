@@ -1,49 +1,119 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] u-config: wrap with pkg-config-wrapper and update to 0.33.3
-Date: Wed, 20 Nov 2024 20:12:00 +0000
-Message-ID: <357648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] u-config: rename to u-config-unwrapped
+Date: Wed, 20 Nov 2024 20:12:01 +0000
+Message-ID: <357648.patch.b932c3e202db@nixpkgs.nixlore.dev>
+In-Reply-To: <357648@nixpkgs.nixlore.dev>
+References: <357648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357648/commits/b932c3e202db108762289ca000ab87daae38afa5
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrap u-config with pkg-config-wrapper to set the PKG_CONFIG_PATH correctly in dev shells utilising it.
-
-Don't use `Makefile` for building to avoid `pkg-config` dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/u-/u-config-unwrapped/package.nix | 43 +++++++++++++++++++
+ pkgs/by-name/u-/u-config/package.nix          | 43 -------------------
+ 2 files changed, 43 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/u-/u-config-unwrapped/package.nix
+ delete mode 100644 pkgs/by-name/u-/u-config/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357648
-base-commit: ed66199c40483d2fb904fda897bb94104aaecd2b
+diff --git a/pkgs/by-name/u-/u-config-unwrapped/package.nix b/pkgs/by-name/u-/u-config-unwrapped/package.nix
+new file mode 100644
+index 000000000000..578c2990cda2
+--- /dev/null
++++ b/pkgs/by-name/u-/u-config-unwrapped/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "u-config";
++  version = "0.33.1";
++
++  src = fetchFromGitHub {
++    owner = "skeeto";
++    repo = "u-config";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r1zcXKLqw/gK+9k3SX7OCBaZhvV2ya5VC9O3h+WdkyY=";
++  };
++
++  makeFlags = [
++    "CROSS=${stdenv.cc.targetPrefix}"
++    "CC=${lib.getExe stdenv.cc}"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildFlags = [ "pkg-config" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 pkg-config -t $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Smaller, simpler, portable pkg-config clone";
++    homepage = "https://github.com/skeeto/u-config";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
+deleted file mode 100644
+index 578c2990cda2..000000000000
+--- a/pkgs/by-name/u-/u-config/package.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  pkg-config,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "u-config";
+-  version = "0.33.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "skeeto";
+-    repo = "u-config";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-r1zcXKLqw/gK+9k3SX7OCBaZhvV2ya5VC9O3h+WdkyY=";
+-  };
+-
+-  makeFlags = [
+-    "CROSS=${stdenv.cc.targetPrefix}"
+-    "CC=${lib.getExe stdenv.cc}"
+-  ];
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildFlags = [ "pkg-config" ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 pkg-config -t $out/bin
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Smaller, simpler, portable pkg-config clone";
+-    homepage = "https://github.com/skeeto/u-config";
+-    license = lib.licenses.unlicense;
+-    maintainers = with lib.maintainers; [ sigmanificient ];
+-    platforms = lib.platforms.all;
+-  };
+-})

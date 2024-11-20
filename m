@@ -1,31 +1,23 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alembic: fix hash
-Date: Wed, 20 Nov 2024 19:03:25 +0000
-Message-ID: <357627.patch.408404d8fec0@nixpkgs.nixlore.dev>
-In-Reply-To: <357627@nixpkgs.nixlore.dev>
-References: <357627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libselinux: fix build with swig 4.3.0
+Date: Wed, 20 Nov 2024 19:04:30 +0000
+Message-ID: <357628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357627/commits/408404d8fec02b0d2bdbe6f4d5142f9bbed258c6
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357628
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/alembic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+See https://github.com/SELinuxProject/selinux/issues/447
 
-diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
-index efe5a38c6263..103b480b5899 100644
---- a/pkgs/development/libraries/alembic/default.nix
-+++ b/pkgs/development/libraries/alembic/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec
-     owner = "alembic";
-     repo = "alembic";
-     rev = version;
--    sha256 = "sha256-PuVN5Ytls58G2BmwCHUHiMQ0rolH98Hlw/pp7cvpiAg=";
-+    hash = "sha256-EJZvbaGP9aea/UvcXmFbI3Y2/xTkdqORdzyz5ch931A=";
-   };
- 
-   # note: out is unused (but required for outputDoc anyway)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357628
+base-commit: c4c7cbaf86a792d32cc3b192675db11a03523d5e

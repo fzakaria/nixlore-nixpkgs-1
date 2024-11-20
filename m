@@ -1,63 +1,48 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] qdigidoc: 4.5.1 -> 4.6.0
-Date: Wed, 20 Nov 2024 13:19:29 +0000
-Message-ID: <357559.patch.31c83511de55@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qdigidoc: bump TSL list
+Date: Wed, 20 Nov 2024 13:19:30 +0000
+Message-ID: <357559.patch.e0bb1530f76e@nixpkgs.nixlore.dev>
 In-Reply-To: <357559@nixpkgs.nixlore.dev>
 References: <357559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357559/commits/31c83511de555228c90003b98736751a58e053f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357559/commits/e0bb1530f76e6baaad38e8493599ae804ef2862e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://github.com/open-eid/DigiDoc4-Client/releases/tag/v4.6.0
+Also add a link on where to find the latest number.
 
-(cherry picked from commit fdd3d0aede0d675953aea9ba461eb55b5256f711)
+qdigidoc still complains about the signature being invalid:
+
+```
+2024-10-23T09:52:36Z E [TSL.cpp:302] - TSL eu-lotl.xml signature is invalid
+2024-10-23T09:52:37Z E [TSL.cpp:302] - TSL EE.xml signature is invalid
+2024-10-23T09:52:38Z I [X509CertStore.cpp:63] - Loaded 60 certificates into TSL certificate store.
+```
+
+… but then still loads them into the certificate store?
+
+(cherry picked from commit afb354a242581f833161ab2098a68cd061e1dde3)
 ---
- pkgs/tools/security/qdigidoc/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/tools/security/qdigidoc/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
-index 7e90eca61939..fedacb708170 100644
+index fedacb708170..1f084801fdb0 100644
 --- a/pkgs/tools/security/qdigidoc/default.nix
 +++ b/pkgs/tools/security/qdigidoc/default.nix
-@@ -18,27 +18,26 @@
- 
- mkDerivation rec {
-   pname = "qdigidoc";
--  version = "4.5.1";
-+  version = "4.6.0";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/open-eid/DigiDoc4-Client/releases/download/v${version}/qdigidoc4-${version}.tar.gz";
--    hash = "sha256-grhSuexp5yd/s8h5AdmdSLBmQY85l9HKZ15oTTvC6PI=";
--  };
--
--  tsl = fetchurl {
--    url = "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml";
--    sha256 = "1cikz36w9phgczcqnwk4k3mx3kk919wy2327jksmfa4cjfjq4a8d";
-+    hash = "sha256-szFLY9PpZMMYhfV5joueShfu92YDVmcCC3MOWIOAKVg=";
-   };
- 
-   patches = [
--    # https://github.com/open-eid/DigiDoc4-Client/pull/1251
-     (fetchpatch {
--      url = "https://github.com/open-eid/DigiDoc4-Client/commit/30281d14c5fb5582832eafbc254b56f8d685227d.patch";
--      hash = "sha256-nv23NbPUogOhS8No3SMIrAcPChl+d1HkxnePpCKIoUw=";
-+      url = "https://github.com/open-eid/DigiDoc4-Client/commit/bb324d18f0452c2ab1b360ff6c42bb7f11ea60d7.patch";
-+      hash = "sha256-JpaU9inupSDsZKhHk+sp5g+oUynVFxR7lshjTXoFIbU=";
+@@ -33,9 +33,10 @@ mkDerivation rec {
      })
    ];
  
-+  tsl = fetchurl {
-+    url = "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml";
-+    sha256 = "1cikz36w9phgczcqnwk4k3mx3kk919wy2327jksmfa4cjfjq4a8d";
-+  };
-+
-   nativeBuildInputs = [ cmake gettext pkg-config qttools ];
++  # Check https://dss.nowina.lu/tl-info, "Pivots loaded" section
+   tsl = fetchurl {
+-    url = "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-300.xml";
+-    sha256 = "1cikz36w9phgczcqnwk4k3mx3kk919wy2327jksmfa4cjfjq4a8d";
++    url = "https://ec.europa.eu/tools/lotl/eu-lotl-pivot-341.xml";
++    hash = "sha256-/TI8qYxXzourjGFPBpsQzi9Depi7lLQ2JaV+FyP0FtE=";
+   };
  
-   postPatch = ''
+   nativeBuildInputs = [ cmake gettext pkg-config qttools ];

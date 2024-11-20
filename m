@@ -1,15 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ollama does not use gpu acceleration on 7900xtx
-Date: Wed, 20 Nov 2024 17:13:13 +0000
-Message-ID: <357345.closed.1732122793@nixpkgs.nixlore.dev>
-In-Reply-To: <357345@nixpkgs.nixlore.dev>
-References: <357345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreoffice-fresh: fix failing tests, update
+Date: Wed, 20 Nov 2024 17:14:21 +0000
+Message-ID: <357555.merged.1732122861@nixpkgs.nixlore.dev>
+In-Reply-To: <357555@nixpkgs.nixlore.dev>
+References: <357555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357345
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357555
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7b97b0732cab44ad0a4188015cca7199cf6d2769.

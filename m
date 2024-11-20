@@ -1,29 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild-ng: improve developer experience
-Date: Wed, 20 Nov 2024 20:09:48 +0000
-Message-ID: <356468.rc1850917817@nixpkgs.nixlore.dev>
-In-Reply-To: <356468.patch.a8b2af2a1201@nixpkgs.nixlore.dev>
-References: <356468@nixpkgs.nixlore.dev> <356468.patch.a8b2af2a1201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: add patches to fix parallel-os test
+Date: Wed, 20 Nov 2024 20:22:25 +0000
+Message-ID: <356257.c2489474866@nixpkgs.nixlore.dev>
+In-Reply-To: <356257@nixpkgs.nixlore.dev>
+References: <356257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356468#discussion_r1850917817
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356257#issuecomment-2489474866
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
-> @@ -96,4 +128,10 @@ And use `nixos-rebuild-ng` instead of `nixos-rebuild`.
-> [...]
->  - [ ] `nix` build/bootstrap
-> -- [ ] Reduce build closure
-> +- [ ] Generate tab completion via [`shtab`](https://docs.iterative.ai/shtab/)
-> +- [x] Reduce build closure
-> +
-> +## TODON'T
-> +
-> +- Reimplement `system-run` logic (will be moved to the new
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-- Reimplement `systemd-run` logic (will be moved to the new
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-356257-to-release-24.05 origin/release-24.05
+cd .worktree/backport-356257-to-release-24.05
+git switch --create backport-356257-to-release-24.05
+git cherry-pick -x 28bcb4477dfeddda89e0c61e6d1e78379a66d29f
 ```

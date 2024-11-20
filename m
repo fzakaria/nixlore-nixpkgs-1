@@ -1,78 +1,50 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fltk: do not propagate fontconfig
-Date: Wed, 20 Nov 2024 05:04:42 +0000
-Message-ID: <357470.c2487459718@nixpkgs.nixlore.dev>
-In-Reply-To: <357470@nixpkgs.nixlore.dev>
-References: <357470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] util-linux: fix FreeBSD build
+Date: Wed, 20 Nov 2024 05:07:38 +0000
+Message-ID: <357471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357470#issuecomment-2487459718
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357471
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell the build failure is unrelated.
+- disable some feature flags
+- a needed header is included guarded by `__APPLE__`. Change it for the FreeBSD build.
+- the explicit definition of `_POSIX_C_SOURCE` and `_XOPEN_SOURCE` to rather old versions in-source masks some needed declarations. Remove them.
 
-`logs/octavePackages.fits-x86_64-linux.log`
-```
-Sourcing write-required-octave-packages-hook.sh
-Using writeRequiredOctavePackagesPhase
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/vxfmb12gnn2l03cmhs2aam1ldw4z33kg-fits-1.0.7.tar.gz
-source root is fits-1.0.7
-setting SOURCE_DATE_EPOCH to timestamp 1434021578 of file fits-1.0.7/src/save_fits_image_multi_ext.cc
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: buildPhase
-@nix { "action": "setPhase", "phase": "buildPhase" }
-save_fits_image_multi_ext.cc: In function 'octave_value_list Fsave_fits_image_multi_ext(const octave_value_list&, int)':
-save_fits_image_multi_ext.cc:140:60: error: passing 'const NDArray' as 'this' argument discards qualifiers [-fpermissive]
-  140 |     double * datap = const_cast<double*>( image.fortran_vec() );
-      |                                           ~~~~~~~~~~~~~~~~~^~
-In file included from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/Array-util.h:31,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/MSparse.h:31,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/MatrixType.h:33,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/mx-base.h:33,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/Matrix.h:34,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/oct.h:33,
-                 from save_fits_image_multi_ext.cc:19:
-/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/Array.h:666:20: note:   in call to 'T* Array<T, Alloc>::fortran_vec() [with T = double; Alloc = std::allocator<double>]'
-  666 |   OCTARRAY_API T * fortran_vec ();
-      |                    ^~~~~~~~~~~
-save_fits_image.cc: In function 'octave_value_list Fsave_fits_image(const octave_value_list&, int)':
-save_fits_image.cc:132:58: error: passing 'const NDArray' as 'this' argument discards qualifiers [-fpermissive]
-  132 |   double * datap = const_cast<double*>( image.fortran_vec() );
-      |                                         ~~~~~~~~~~~~~~~~~^~
-In file included from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/Array-util.h:31,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/MSparse.h:31,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/MatrixType.h:33,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/mx-base.h:33,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/Matrix.h:34,
-                 from /nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/oct.h:33,
-                 from save_fits_image.cc:19:
-/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/../octave/Array.h:666:20: note:   in call to 'T* Array<T, Alloc>::fortran_vec() [with T = double; Alloc = std::allocator<double>]'
-  666 |   OCTARRAY_API T * fortran_vec ();
-      |                    ^~~~~~~~~~~
-make: *** [Makefile:9: save_fits_image_multi_ext.oct] Error 1
-make: *** Waiting for unfinished jobs....
-make: *** [Makefile:9: save_fits_image.oct] Error 1
-make: Entering directory '/nix/store/glafhb9rjhjaqw2rsvgy5ixf6rsa5dr0-octave-9.2.0-fits-1.0.7/fits-1.0.7/src'
-mkoctfile --verbose -Wall -I/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/include -L/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/lib -lcfitsio read_fits_image.cc
-mkoctfile --verbose -Wall -I/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/include -L/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/lib -lcfitsio save_fits_image.cc
-g++ -c  -fPIC -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/.. -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include  -pthread -fopenmp -g -O2  -Wall  -I/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/include  read_fits_image.cc -o /build/oct-U1UdgV.o
-g++ -c  -fPIC -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/.. -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include  -pthread -fopenmp -g -O2  -Wall  -I/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/include  save_fits_image.cc -o /build/oct-SQ6FyX.o
-mkoctfile --verbose -Wall -I/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/include -L/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/lib -lcfitsio save_fits_image_multi_ext.cc
-g++ -c  -fPIC -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/.. -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include  -pthread -fopenmp -g -O2  -Wall  -I/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/include  save_fits_image_multi_ext.cc -o /build/oct-JVCuLW.o
-g++ -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave/.. -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include/octave-9.2.0/octave -I/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/include  -pthread -fopenmp -g -O2  -Wall -o read_fits_image.oct  /build/oct-U1UdgV.o   -L/nix/store/4wxzzyxdd8spr7frzkm64i94qbnlqpcx-cfitsio-4.4.1/lib -lcfitsio -shared -Wl,-Bsymbolic  -L/nix/store/kbq045vksc38ks3m16vf6qhi8kmaw3bv-octave-9.2.0/lib -shared -Wl,-Bsymbolic   
-make: Leaving directory '/nix/store/glafhb9rjhjaqw2rsvgy5ixf6rsa5dr0-octave-9.2.0-fits-1.0.7/fits-1.0.7/src'
+## Things done
 
-error: pkg: error running 'make' for the fits package
-error: called from
-    configure_make at line 117 column 9
-    build at line 79 column 7
-    pkg at line 744 column 7
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd (cross)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357471
+base-commit: 5a27cc051d111db0b33537d80cc2f8b8d2e687f2

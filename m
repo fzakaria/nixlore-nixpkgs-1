@@ -1,36 +1,17 @@
-From: "unhitched9271" <unhitched9271@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: television
-Date: Wed, 20 Nov 2024 03:42:10 +0000
-Message-ID: <357460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] havn: 0.1.13 -> 0.1.16
+Date: Wed, 20 Nov 2024 03:42:33 +0000
+Message-ID: <357446.r2447281102@nixpkgs.nixlore.dev>
+In-Reply-To: <357446@nixpkgs.nixlore.dev>
+References: <357446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357460
-X-GitHub-Login: unhitched9271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357446#pullrequestreview-2447281102
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Approved.
 
-A blazingly fast general purpose fuzzy finder for your terminal written in Rust.
-It is inspired by the neovim [telescope](https://github.com/nvim-telescope/telescope.nvim) plugin and is designed to be fast, efficient, simple to use and easily extensible. It is built on top of [tokio](https://github.com/tokio-rs/tokio), [ratatui](https://github.com/ratatui/ratatui) and the nucleo matcher used by the [helix](https://github.com/helix-editor/helix) editor.
-## Metadata
-
-* homepage URL: https://github.com/alexpasmantier/television
-* source URL: https://github.com/alexpasmantier/television
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357460
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

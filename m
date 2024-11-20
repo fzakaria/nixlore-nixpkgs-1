@@ -1,59 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.captum: init at 0.7.0
-Date: Wed, 20 Nov 2024 15:11:40 +0000
-Message-ID: <356087.c2488841538@nixpkgs.nixlore.dev>
-In-Reply-To: <356087@nixpkgs.nixlore.dev>
-References: <356087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.curl: fixed build on darwin
+Date: Wed, 20 Nov 2024 15:12:04 +0000
+Message-ID: <356101.c2488842822@nixpkgs.nixlore.dev>
+In-Reply-To: <356101@nixpkgs.nixlore.dev>
+References: <356101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356087#issuecomment-2488841538
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356101#issuecomment-2488842822
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > the current version of the package on CRAN handles this, so I backported the code while we wait for the r tree bump.
+> 
+> Can the json can be bumped instead of introducing a patch to the repo?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356087`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.captum
-- python311Packages.captum.dist
-- python312Packages.captum
-- python312Packages.captum.dist
+Sorry I don't understand what you mean with bumping the json

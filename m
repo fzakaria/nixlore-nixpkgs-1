@@ -1,42 +1,26 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fishnet: add passthru.tests.version
-Date: Wed, 20 Nov 2024 09:31:08 +0000
-Message-ID: <357516.patch.bbaf0abf9ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <357516@nixpkgs.nixlore.dev>
-References: <357516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: fix build failure
+Date: Wed, 20 Nov 2024 09:41:14 +0000
+Message-ID: <357482.rc1849966041@nixpkgs.nixlore.dev>
+In-Reply-To: <357482.rc1849673823@nixpkgs.nixlore.dev>
+References: <357482@nixpkgs.nixlore.dev> <357482.rc1849673823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357516/commits/bbaf0abf9ce813abc09697349c73feb2cb62e453
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357482#discussion_r1849966041
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fishnet/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+> @@ -67,12 +69,19 @@ rustPlatform.buildRustPackage rec {
+>          --set-key="Categories" --set-value="Network;InstantMessaging;" \
+>          $out/share/applications/cinny.desktop
+>      '';
+> +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+> +    wrapProgram "$out/bin/cinny" \
+> +      --inherit-argv0 \
+> +      --set-default WEBKIT_DISABLE_DMABUF_RENDERER "1"
+> +      # --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libayatana-appindicator ]}" \
 
-diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
-index 61e04c267a33..4c72784dbea1 100644
---- a/pkgs/by-name/fi/fishnet/package.nix
-+++ b/pkgs/by-name/fi/fishnet/package.nix
-@@ -3,6 +3,8 @@
-   rustPlatform,
-   fetchFromGitHub,
-   fetchurl,
-+  testers,
-+  fishnet,
- }:
- 
- let
-@@ -39,6 +41,10 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-Fb28XNhCt88PFnJ4s0I80L/rLJtBTEZ8Xd/68MYFoLs=";
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = fishnet;
-+  };
-+
-   meta = with lib; {
-     description = "Distributed Stockfish analysis for lichess.org";
-     homepage = "https://github.com/lichess-org/fishnet";
+I tested this already, which is why it's commented out. I'll just remove the commented parts.

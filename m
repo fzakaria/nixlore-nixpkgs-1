@@ -1,52 +1,27 @@
-From: "chkpwd" <chkpwd@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ghostscript-10.04.0
-Date: Wed, 20 Nov 2024 20:13:11 +0000
-Message-ID: <355377.c2489458754@nixpkgs.nixlore.dev>
-In-Reply-To: <355377@nixpkgs.nixlore.dev>
-References: <355377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilitePlugins: init at 3.5.19
+Date: Wed, 20 Nov 2024 22:06:03 +0000
+Message-ID: <355505.rc1851041580@nixpkgs.nixlore.dev>
+In-Reply-To: <355505.rc1850293668@nixpkgs.nixlore.dev>
+References: <355505@nixpkgs.nixlore.dev> <355505.rc1850293668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355377#issuecomment-2489458754
-X-GitHub-Login: chkpwd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355505#discussion_r1851041580
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elsbrock @carlocab I'm sorry, but I'm failing to understand how we should approach this. 
+> diff --git a/pkgs/by-name/re/reposilite/plugins.nix b/pkgs/by-name/re/reposilite/plugins.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      self.callPackage (
+> +        { fetchurl }:
+> +        fetchurl {
+> +          url = "https://maven.reposilite.com/releases/com/reposilite/plugin/${name}-plugin/${version}/${name}-plugin-${version}-all.jar";
+> +          inherit version hash;
+> +
+> +          meta = {
+> +            description = "${name} plugin for Reposilite.";
 
-Below is a snippet of the problematic nix code. If I'm not supposed to pass the env to the command, what am I supposed to do?
-
-Do I create an overlay instead?
-
-Example:
-
-```nix
-{
-  lib,
-  pkgs,
-  config,
-  ...
-}:
-let
-  inherit (lib) mkEnableOption mkIf;
-  cfg = config.local.packages;
-in
-{
-  options.local.packages = {
-    enableDevTools = mkEnableOption "Enable dev tools";
-  };
-
-  config = mkIf cfg.enableDevTools {
-    environment.systemPackages = with pkgs; [...];
-
-    users.users.${config.crossSystem.username}.packages = with pkgs; [
-      terraform
-      (python312.withPackages (ps: [
-        ps.pip
-        ps.ansible-core
-      ]))
-      ansible-lint # Fails because of this
-    ];
-  };
-}
-```
+hopefully resolved by the ugly thing i wrote

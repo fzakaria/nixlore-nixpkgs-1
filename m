@@ -1,25 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] freecad: make customizable
-Date: Wed, 20 Nov 2024 10:45:07 +0000
-Message-ID: <347776.c2488231394@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 13:05:55 +0000
+Message-ID: <347776.c2488535818@nixpkgs.nixlore.dev>
 In-Reply-To: <347776@nixpkgs.nixlore.dev>
 References: <347776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776#issuecomment-2488231394
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347776#issuecomment-2488535818
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't.
-> 
-> Fill a post in this thread:
-> 
-> https://discourse.nixos.org/t/prs-already-reviewed/2617/2116
-> 
-> Then wait.
+I was a committer a long time ago, but I abused the button - by sending a systemd refactor to master branch.
 
-Wait, how come that you are not a committer? @AndersonTorres 
-
-I want to drop a comment in a #347776, but maybe there's more to it and you don't want to?
+Since then I am in a penance period. I will not even try to ask for commit privileges anytime soon.

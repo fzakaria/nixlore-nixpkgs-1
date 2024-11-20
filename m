@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "pxlman" <pxlman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-insta: 1.40.0 -> 1.41.1
-Date: Wed, 20 Nov 2024 20:57:45 +0000
-Message-ID: <357662.c2489528858@nixpkgs.nixlore.dev>
-In-Reply-To: <357662@nixpkgs.nixlore.dev>
-References: <357662@nixpkgs.nixlore.dev>
+Subject: Old example in a NixOS option.
+Date: Wed, 20 Nov 2024 21:01:43 +0000
+Message-ID: <357663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357662#issuecomment-2489528858
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357663
+X-GitHub-Login: pxlman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has two minor test failures, but I'll look at it when I get a chance.
+## Problem
+
+nixos/modules/services/x11/desktop-managers/retroarch.nix
+In this file you put a wrong example that it's name is changed now from `retroarch-full` to `retroarchFull` please check it
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357663

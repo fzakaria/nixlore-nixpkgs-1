@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.161.2 -> 0.162.3
-Date: Wed, 20 Nov 2024 20:47:47 +0000
-Message-ID: <357630.merged.1732135667@nixpkgs.nixlore.dev>
-In-Reply-To: <357630@nixpkgs.nixlore.dev>
-References: <357630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 2024.10.3 -> 2024.11.0
+Date: Wed, 20 Nov 2024 20:49:08 +0000
+Message-ID: <357617.merged.1732135748@nixpkgs.nixlore.dev>
+In-Reply-To: <357617@nixpkgs.nixlore.dev>
+References: <357617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357630
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357617
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c84609cac17d1893ebc6214abd704e049426a24f.
+Merged into master as 6216c3555f9e4756980080f993b972884c79f055.

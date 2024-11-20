@@ -1,29 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] libretro: refactor infrastructure
-Date: Wed, 20 Nov 2024 20:38:30 +0000
-Message-ID: <357228.rc1850952180@nixpkgs.nixlore.dev>
-In-Reply-To: <357228@nixpkgs.nixlore.dev>
-References: <357228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wchisp: remove overuse of with lib
+Date: Wed, 20 Nov 2024 20:39:17 +0000
+Message-ID: <357239.r2449654833@nixpkgs.nixlore.dev>
+In-Reply-To: <357239@nixpkgs.nixlore.dev>
+References: <357239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228#discussion_r1850952180
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357239#pullrequestreview-2449654833
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/libretro/cores/dosbox.nix b/pkgs/applications/emulators/libretro/cores/dosbox.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "libretro";
-> +    repo = "dosbox-libretro";
-> +    rev = "b7b24262c282c0caef2368c87323ff8c381b3102";
-> +    hash = "sha256-PG2eElenlEpu0U/NIh53p0uLqewnEdaq6Aoak5E1P3I=";
-> +  };
-> +
-> +  CXXFLAGS = "-std=gnu++11";
+Approved.
 
-```suggestion
-  env.CXXFLAGS = "-std=gnu++11";
-```
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

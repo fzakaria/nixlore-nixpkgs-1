@@ -1,17 +1,20 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dcgm: 3.3.5 -> 3.3.9; cudaPackages_10{,_0,_1,_2}: drop
-Date: Wed, 20 Nov 2024 21:21:33 +0000
-Message-ID: <357655.r2449723393@nixpkgs.nixlore.dev>
-In-Reply-To: <357655@nixpkgs.nixlore.dev>
-References: <357655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] evdi: 1.14.6 -> 1.14.7
+Date: Wed, 20 Nov 2024 21:21:44 +0000
+Message-ID: <357667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357655#pullrequestreview-2449723393
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357667
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #344700.
 
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357667
+base-commit: 4a3fd1d5848cbafda40d497998c5b1589462786d

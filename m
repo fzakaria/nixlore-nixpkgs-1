@@ -1,28 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.9.0 -> 2024.11.0
-Date: Wed, 20 Nov 2024 01:47:58 +0000
-Message-ID: <350601.rc1849386928@nixpkgs.nixlore.dev>
-In-Reply-To: <350601.rc1849365958@nixpkgs.nixlore.dev>
-References: <350601@nixpkgs.nixlore.dev> <350601.rc1849365958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 1.1.2 -> 1.1.3
+Date: Wed, 20 Nov 2024 07:45:51 +0000
+Message-ID: <350646.c2487763827@nixpkgs.nixlore.dev>
+In-Reply-To: <350646@nixpkgs.nixlore.dev>
+References: <350646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350601#discussion_r1849386928
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350646#issuecomment-2487763827
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-> @@ -28,7 +28,7 @@ buildNpmPackage rec {
->  
->    nodejs = nodejs_20;
->  
-> -  npmDepsHash = "sha256-L7/frKCNlq0xr6T+aSqyEQ44yrIXwcpdU/djrhCJNNk=";
-> +  npmDepsHash = "sha256-YzhCyNMvfXGmgOpl3qWj1Pqd1hY8CJ9QLwQds5ZMnqg=";
->  
->    nativeBuildInputs = [
->      (python3.withPackages (ps: with ps; [ setuptools ]))
+Result of `nixpkgs-review pr 350646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> even without python3
+  1 package built:
 
-Why's that? Do they ship a Python binary?
+- fheroes2

@@ -1,23 +1,27 @@
-From: "jimmythedog" <jimmythedog@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FreeCAD cannot install its dependencies on startup
-Date: Wed, 20 Nov 2024 10:49:10 +0000
-Message-ID: <357182.c2488243167@nixpkgs.nixlore.dev>
-In-Reply-To: <357182@nixpkgs.nixlore.dev>
-References: <357182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat: add completions to spacectl
+Date: Wed, 20 Nov 2024 10:49:48 +0000
+Message-ID: <357298.rc1850077929@nixpkgs.nixlore.dev>
+In-Reply-To: <357298.rc1848748096@nixpkgs.nixlore.dev>
+References: <357298@nixpkgs.nixlore.dev> <357298.rc1848748096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357182#issuecomment-2488243167
-X-GitHub-Login: jimmythedog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357298#discussion_r1850077929
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've uninstalled `FreeCAD`, deleted the entire `~/.local/share/FreeCAD` directory, and it now works!
+> diff --git a/pkgs/by-name/sp/spacectl/package.nix b/pkgs/by-name/sp/spacectl/package.nix
+> @@ -17,6 +19,15 @@ buildGoModule rec {
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    installShellCompletion --cmd spacectl \
+> +      --bash <($out/bin/spacectl completion bash) \
+> +      --fish <($out/bin/spacectl completion fish) \
+> +      --zsh <($out/bin/spacectl completion zsh) \
+> +  '';
 
-The offending python scripts **does not** exist in the `~/.local/share/FreeCAD` tree, so I'm wondering if there were files left over from a previous version of `FreeCAD`? :thinking:
-
-Anyway, I'm happy now, and I'd just like to apologise for wasting peoples' time
-
-Thanks again to everyone involved
-
-P.S. I won't close this issue as I'm unsure as to what the workflow is
+When cross-compiling, you might not always be able to execute the compiled code (e.g: linux-aarch64 on linux-x86_64). We can use `qemu`, `wine`, `wasmi` etc... to run code for the target platform on the host platform. That's what `stdenv.hostPlatform.emulator` does: it selects the appropriate package for emulating the target platform, given the set of packages that can run on the build host.

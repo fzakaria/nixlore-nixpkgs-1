@@ -1,23 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpitPlugins.cockpit-machines: init at 323
-Date: Wed, 20 Nov 2024 13:17:57 +0000
-Message-ID: <357323.rc1850301802@nixpkgs.nixlore.dev>
-In-Reply-To: <357323.patch.709ce890ae0f@nixpkgs.nixlore.dev>
-References: <357323@nixpkgs.nixlore.dev> <357323.patch.709ce890ae0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microfetch: 0.4.0 -> 0.4.1
+Date: Wed, 20 Nov 2024 13:17:58 +0000
+Message-ID: <357476.r2448595633@nixpkgs.nixlore.dev>
+In-Reply-To: <357476@nixpkgs.nixlore.dev>
+References: <357476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357323#discussion_r1850301802
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357476#pullrequestreview-2448595633
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cockpit-plugins.nix b/pkgs/top-level/cockpit-plugins.nix
-> @@ -0,0 +1,13 @@
-> +{
-> +  lib,
-> +  newScope,
-> +  pkgs,
-> +  config,
+Approved.
 
-Unused.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

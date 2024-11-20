@@ -1,15 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gustavomedeiross" <gustavomedeiross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.optree: 0.13.0 -> 0.13.1
-Date: Wed, 20 Nov 2024 10:03:58 +0000
-Message-ID: <355478.merged.1732097038@nixpkgs.nixlore.dev>
-In-Reply-To: <355478@nixpkgs.nixlore.dev>
-References: <355478@nixpkgs.nixlore.dev>
+Subject: Re: apple_sdk's setup hook breaks /usr/bin/git in devshells
+Date: Wed, 20 Nov 2024 11:28:05 +0000
+Message-ID: <355486.c2488329223@nixpkgs.nixlore.dev>
+In-Reply-To: <355486@nixpkgs.nixlore.dev>
+References: <355486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355478
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355486#issuecomment-2488329223
+X-GitHub-Login: gustavomedeiross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c06dd23aad5eb9e4314b4ed2104cff49d7466ff5.
+Running
+
+```
+sudo xcode-select --reset
+sudo xcode-select --switch /Library/Developer/CommandLineTools
+```
+
+fixed the issue for me. Now I have both `/private/var/select/developer_dir` and `/private/var/db/xcode_select_link` on my system, and git is back to normal on my devShells :)

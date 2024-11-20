@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eclib: 20240408 -> 20250122
-Date: Wed, 20 Nov 2024 22:06:18 +0000
-Message-ID: <355572.c2489633444@nixpkgs.nixlore.dev>
-In-Reply-To: <355572@nixpkgs.nixlore.dev>
-References: <355572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slimevr: init at 0.13.2
+Date: Wed, 20 Nov 2024 22:16:09 +0000
+Message-ID: <355597.c2489647726@nixpkgs.nixlore.dev>
+In-Reply-To: <355597@nixpkgs.nixlore.dev>
+References: <355597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355572#issuecomment-2489633444
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355597#issuecomment-2489647726
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sagemath/sage/pull/38962
+i guess a fully-source compiled codebase is better than a mixed one, will leave this open but anyone with permissions may close it.

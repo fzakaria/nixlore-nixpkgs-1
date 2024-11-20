@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badger: 4.3.0 -> 4.4.0
-Date: Wed, 20 Nov 2024 13:12:21 +0000
-Message-ID: <357539.merged.1732108341@nixpkgs.nixlore.dev>
-In-Reply-To: <357539@nixpkgs.nixlore.dev>
-References: <357539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimports-reviser: 3.6.5 -> 3.7.4
+Date: Wed, 20 Nov 2024 13:12:22 +0000
+Message-ID: <357321.c2488549076@nixpkgs.nixlore.dev>
+In-Reply-To: <357321@nixpkgs.nixlore.dev>
+References: <357321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357539
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357321#issuecomment-2488549076
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a261fc505b394a52c43ba80a3a7868a152422b35.
+@NixOS/nixpkgs-merge-bot merge

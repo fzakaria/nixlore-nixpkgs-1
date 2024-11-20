@@ -1,27 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] snapcraft: 8.4.1 -> 8.5.0
-Date: Wed, 20 Nov 2024 09:53:32 +0000
-Message-ID: <357518.c2488112819@nixpkgs.nixlore.dev>
-In-Reply-To: <357518@nixpkgs.nixlore.dev>
-References: <357518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: python3 -> python311
+Date: Wed, 20 Nov 2024 09:54:32 +0000
+Message-ID: <357355.c2488115025@nixpkgs.nixlore.dev>
+In-Reply-To: <357355@nixpkgs.nixlore.dev>
+References: <357355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357518#issuecomment-2488112819
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357355#issuecomment-2488115025
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357518`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- snapcraft
-- snapcraft.dist
+I'm wondering if this check is actually faulty https://github.com/GoogleCloudPlatform/gsutil/issues/1808 - Maybe we can patch out the check in gustily.py instead of reverting the sdk to an older python?

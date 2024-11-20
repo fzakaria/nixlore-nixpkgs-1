@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plasma6: add qtimageformats to the requiredPackages
-Date: Fri, 15 Nov 2024 10:20:59 +0000
-Message-ID: <306227.merged.1731666059@nixpkgs.nixlore.dev>
-In-Reply-To: <306227@nixpkgs.nixlore.dev>
-References: <306227@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.qiskit
+Date: Wed, 20 Nov 2024 14:51:38 +0000
+Message-ID: <306328.c2488791709@nixpkgs.nixlore.dev>
+In-Reply-To: <306328@nixpkgs.nixlore.dev>
+References: <306328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306227
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306328#issuecomment-2488791709
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc481ce8759219519f6cfbe497fbebfe4ac62c1.
+I’ve opened #357208 to update qiskit and fix the build issues. I’ve also removed all qiskit-related packages that have been deprecated upstream.

@@ -1,15 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-sound: 8.0.0 -> 8.0.1
-Date: Wed, 20 Nov 2024 15:46:10 +0000
-Message-ID: <357273.c2488937114@nixpkgs.nixlore.dev>
-In-Reply-To: <357273@nixpkgs.nixlore.dev>
-References: <357273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: use new cargo fetcher part 12
+Date: Wed, 20 Nov 2024 15:46:47 +0000
+Message-ID: <357296.r2449024985@nixpkgs.nixlore.dev>
+In-Reply-To: <357296@nixpkgs.nixlore.dev>
+References: <357296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357273#issuecomment-2488937114
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357296#pullrequestreview-2449024985
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357296`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- chroot-realpath
+
+  :white_check_mark: 4 packages built:
+
+- dnspeep
+- kile-wl
+- pw-viz
+- spade
+
+---
+
+I tested spade which i maintain.

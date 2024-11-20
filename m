@@ -1,25 +1,19 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
-Date: Wed, 20 Nov 2024 08:03:35 +0000
-Message-ID: <356763.rc1849796770@nixpkgs.nixlore.dev>
-In-Reply-To: <356763.patch.d77191f776ca@nixpkgs.nixlore.dev>
-References: <356763@nixpkgs.nixlore.dev> <356763.patch.d77191f776ca@nixpkgs.nixlore.dev>
+Date: Wed, 20 Nov 2024 08:04:44 +0000
+Message-ID: <356763.c2487822949@nixpkgs.nixlore.dev>
+In-Reply-To: <356763@nixpkgs.nixlore.dev>
+References: <356763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#discussion_r1849796770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#issuecomment-2487822949
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libiberty/package.nix b/pkgs/by-name/li/libiberty/package.nix
-> @@ -14,6 +14,12 @@ stdenv.mkDerivation {
->  
->    postUnpack = "sourceRoot=\${sourceRoot}/libiberty";
->  
-> +  # needed until config scripts are updated to not use /usr/bin/uname on FreeBSD native
-> +  # updateAutotoolsGnuConfigScriptsHook doesn't seem to work here
+> That would be really excellent! I was told explicitly to not do that when I submitted my first draft of the FreeBSD stdenv rewrite :)
 
-updateAutotoolsGnuConfigScriptsHook only looks in `.`, so instead of using `sourceRoot` to change directory after `unpackPhase` we would need to `cd` in `preConfigure` to make it work…
+Interesting, what was the reasoning given? FTR, #237968 added it for Linux. I think the inclusion in the Linux stdenv also actively reduces the amount of packages that explicitly request it.
 
-Alternatively we could make the directory configurable in the setup hook 🤔
+ I also don't necessarily like running the hook by default, but given that we do it for Linux already…

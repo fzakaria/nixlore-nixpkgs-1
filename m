@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ray: 2.38.0 -> 2.39.0
-Date: Wed, 20 Nov 2024 12:31:43 +0000
-Message-ID: <357548.c2488465126@nixpkgs.nixlore.dev>
-In-Reply-To: <357548@nixpkgs.nixlore.dev>
-References: <357548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium: 0.27.2 -> 0.28.0
+Date: Wed, 20 Nov 2024 12:32:07 +0000
+Message-ID: <357536.c2488465886@nixpkgs.nixlore.dev>
+In-Reply-To: <357536@nixpkgs.nixlore.dev>
+References: <357536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357548#issuecomment-2488465126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357536#issuecomment-2488465886
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,34 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 357548`
+Command: `nixpkgs-review pr 357536`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.vllm
-- python312Packages.vllm.dist
-
-  :white_check_mark: 8 packages built:
-
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.ray
-- python312Packages.ray.dist
-
----
-### `aarch64-linux`
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+- pomerium

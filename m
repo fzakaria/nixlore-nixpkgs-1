@@ -1,45 +1,109 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pop-wallpapers: init at 1.0.5
-Date: Wed, 20 Nov 2024 23:33:46 +0000
-Message-ID: <357710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pop-wallpapers: init at 1.0.5
+Date: Wed, 20 Nov 2024 23:33:47 +0000
+Message-ID: <357710.patch.3304b3464463@nixpkgs.nixlore.dev>
+In-Reply-To: <357710@nixpkgs.nixlore.dev>
+References: <357710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357710/commits/3304b34644632347204064d80b9fb1c6d697e5ac
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/pop-wallpapers/package.nix | 84 ++++++++++++++++++++++
+ 1 file changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/po/pop-wallpapers/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357710
-base-commit: 68b1892ad61ac0ab81ffd43ae0c7a8574ea45384
+diff --git a/pkgs/by-name/po/pop-wallpapers/package.nix b/pkgs/by-name/po/pop-wallpapers/package.nix
+new file mode 100644
+index 000000000000..22c520fba3c3
+--- /dev/null
++++ b/pkgs/by-name/po/pop-wallpapers/package.nix
+@@ -0,0 +1,84 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchpatch,
++  imagemagick,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "pop-wallpapers";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "pop-os";
++    repo = "wallpapers";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-JST5Rt4Ec1lRu62PUt98S2G1vKthAyOSpyCpuCnkGmw=";
++  };
++
++  nativeBuildInputs = [ imagemagick ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Wallpapers for Pop!_OS";
++    homepage = "https://pop.system76.com/";
++    license = with lib.licenses; [
++      #
++      # Kate Hazen:
++      #
++      # kate-hazen-fractal-mountains.png
++      # kate-hazen-mort1mer.png
++      # kate-hazen-pop-m3lvin.png
++      # kate-hazen-pop-retro1.png
++      # kate-hazen-pop-retro2.png
++      # kate-hazen-pop-space.png
++      # kate-hazen-unleash-your-robot.png
++      # kate-hazen-unleash-your-robot-blue.png
++      # kate-hazen-COSMIC-desktop-wallpaper.png
++      #
++      # Nick Nazzaro:
++      #
++      # nick-nazzaro-bedroom.png
++      # nick-nazzaro-desert.png
++      # nick-nazzaro-ice-cave.png
++      # nick-nazzaro-jungle-green.png
++      # nick-nazzaro-jungle-red.png
++      # nick-nazzaro-space-blue.png
++      # nick-nazzaro-space-red.png
++      # nick-nazzaro-underwater.png
++      cc-by-sa-40
++
++      # Unsplash:
++      #
++      # ahmadreza-sajadi-10140-edit.jpg
++      # benjamin-voros-250200.jpg
++      # ferdinand-stohr-149422.jpg
++      # galen-crout-175291.jpg
++      # jad-limcaco-183877.jpg
++      # jake-hills-36605.jpg
++      # jared-evans-119758.jpg
++      # jasper-van-der-meij-97274-edit.jpg
++      # kait-herzog-8242.jpg
++      # nasa-45068.jpg
++      # nasa-53884.jpg
++      # nasa-89125.jpg
++      # nasa-89127.jpg
++      # ng-32703.jpg
++      # ricardo-gomez-angel-180819-blue.jpg
++      # samuel-zeller-337041.jpg
++      # sean-afnan-244576.jpg
++      # sebastien-gabriel-232361.jpg
++      # spacex-81773.jpg
++      # tim-mccartney-39907.jpg
++      # tony-webster-97532.jpg
++      publicDomain
++    ];
++    maintainers = with lib.maintainers; [ pandapip1 ];
++    platforms = lib.platforms.all;
++  };
++})

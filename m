@@ -1,15 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodePackages_latest.nodejs
-Date: Wed, 20 Nov 2024 19:44:48 +0000
-Message-ID: <355919.closed.1732131888@nixpkgs.nixlore.dev>
-In-Reply-To: <355919@nixpkgs.nixlore.dev>
-References: <355919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Wed, 20 Nov 2024 20:24:30 +0000
+Message-ID: <356023.c2489478013@nixpkgs.nixlore.dev>
+In-Reply-To: <356023@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355919
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#issuecomment-2489478013
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-24.11`:
+- #357652

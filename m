@@ -2,14 +2,14 @@ From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gap: 4.12.2 -> 4.13.1
 Date: Wed, 20 Nov 2024 12:08:29 +0000
-Message-ID: <319946.c2488416389@nixpkgs.nixlore.dev>
+Message-ID: <319946.closed.1732104509@nixpkgs.nixlore.dev>
 In-Reply-To: <319946@nixpkgs.nixlore.dev>
 References: <319946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319946#issuecomment-2488416389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319946
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #357335.
+Closed without merging.

@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decktape: init at 3.14.0
-Date: Wed, 20 Nov 2024 21:10:06 +0000
-Message-ID: <357118.c2489547657@nixpkgs.nixlore.dev>
-In-Reply-To: <357118@nixpkgs.nixlore.dev>
-References: <357118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rat-king-adventure: 2.0.1 -> 2.0.2
+Date: Wed, 20 Nov 2024 21:17:32 +0000
+Message-ID: <357166.r2449716872@nixpkgs.nixlore.dev>
+In-Reply-To: <357166@nixpkgs.nixlore.dev>
+References: <357166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357118#issuecomment-2489547657
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357166#pullrequestreview-2449716872
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: ofborg currently fails to build this package
+Approved.
+
+works on x86_64 linux
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

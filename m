@@ -1,19 +1,31 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] cargo-gra: 0.6.0 -> 0.6.2; karlender: 0.10.4 -> 0.10.11
-Date: Wed, 20 Nov 2024 23:32:05 +0000
-Message-ID: <357708.r2449917937@nixpkgs.nixlore.dev>
-In-Reply-To: <357708@nixpkgs.nixlore.dev>
-References: <357708@nixpkgs.nixlore.dev>
+Subject: Jitsi-Meet option ` services.jitsi-meet.interfaceConfig` is deprecated in upstream.
+Date: Wed, 20 Nov 2024 23:32:56 +0000
+Message-ID: <357709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357708#pullrequestreview-2449917937
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357709
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Describe the bug
 
-LGTM
+The Jitsi-Meet option `services.jitsi-meet.interfaceConfig` is now outdated as per upstream located here: https://github.com/jitsi/jitsi-meet/blob/master/interface_config.js
 
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+It would seem to be a bit better form to combine this into `services.jitsi-meet.config`?
+
+Thank You!
+
+## Notify maintainers
+
+@cleeyv @ryantm @Lassulus @yayayayaka 
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357709

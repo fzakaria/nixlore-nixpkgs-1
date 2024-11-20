@@ -1,53 +1,27 @@
-From: "x86pup" <x86pup@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/conduwuit: init
-Date: Wed, 20 Nov 2024 18:06:52 +0000
-Message-ID: <353651.rc1850772774@nixpkgs.nixlore.dev>
-In-Reply-To: <353651.rc1828347906@nixpkgs.nixlore.dev>
-References: <353651@nixpkgs.nixlore.dev> <353651.rc1828347906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-desktop: init at 2.44
+Date: Wed, 20 Nov 2024 18:48:57 +0000
+Message-ID: <353864.rc1850822174@nixpkgs.nixlore.dev>
+In-Reply-To: <353864.patch.e9f84d2f01bd@nixpkgs.nixlore.dev>
+References: <353864@nixpkgs.nixlore.dev> <353864.patch.e9f84d2f01bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1850772774
-X-GitHub-Login: x86pup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353864#discussion_r1850822174
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/conduwuit.nix b/nixos/modules/services/matrix/conduwuit.nix
-> @@ -0,0 +1,165 @@
+> diff --git a/pkgs/by-name/di/discordchatexporter-desktop/package.nix b/pkgs/by-name/di/discordchatexporter-desktop/package.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = [
-> +          "@system-service"
-> +          "~@privileged"
-> +        ];
-> +        StateDirectory = "conduwuit";
+> +
+> +  projectFile = "DiscordChatExporter.Gui/DiscordChatExporter.Gui.csproj";
+> +  nugetDeps = ./deps.nix;
+> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> +  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+> +
+> +  # I hate this. Gladly suggest improvements... dotnet format doesn't want to do it
+> +  postPatch = ''
 
-> or to statically allocate the conduwuit user/group if they wish to put the unix socket in RuntimeDirectory.
-
-This is how we recommend the usage of UNIX sockets in conduwuit, and technically the proper way to use them. The default `unix_socket_perms` config option in conduwuit is `660` and our example config documentation tells you to add the necessary `conduwuit` group to your reverse proxy.
-
-https://conduwuit.puppyirl.gay/configuration/examples.html#example-configuration
-
-```
-# Uncomment unix_socket_path to listen on a UNIX socket at the specified
-# path. If listening on a UNIX socket, you MUST remove/comment the
-# 'address' key if definedm AND add your reverse proxy to the 'conduwuit'
-# group, unless world RW permissions are specified with unix_socket_perms
-# (666 minimum).
-#
-# example: "/run/conduwuit/conduwuit.sock"
-#
-#unix_socket_path =
-
-# The default permissions (in octal) to create the UNIX socket with.
-#
-#unix_socket_perms = 660
-```
-
-Our example systemd unit also has this set: https://conduwuit.puppyirl.gay/configuration/examples.html#debian-systemd-unit-file
-
-If users choose to use UNIX sockets differently, they're welcome to, but the more secure and proper way to use them is confining them.
-
-I don't think the module should deviate from conduwuit's default and recommendations here.
+Please use a patch instead

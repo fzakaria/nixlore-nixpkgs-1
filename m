@@ -1,27 +1,29 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: init at 2.6.30
-Date: Wed, 20 Nov 2024 15:59:26 +0000
-Message-ID: <353724.rc1850584908@nixpkgs.nixlore.dev>
-In-Reply-To: <353724.rc1849134164@nixpkgs.nixlore.dev>
-References: <353724@nixpkgs.nixlore.dev> <353724.rc1849134164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/conduwuit: init
+Date: Wed, 20 Nov 2024 16:07:00 +0000
+Message-ID: <353651.rc1850597037@nixpkgs.nixlore.dev>
+In-Reply-To: <353651.patch.5161dce85569@nixpkgs.nixlore.dev>
+References: <353651@nixpkgs.nixlore.dev> <353651.patch.5161dce85569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353724#discussion_r1850584908
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1850597037
+X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apidog/package.nix b/pkgs/by-name/ap/apidog/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/nixos/modules/services/matrix/conduwuit.nix b/nixos/modules/services/matrix/conduwuit.nix
+> @@ -0,0 +1,245 @@
 > [...]
+> +              Currently, conduwuit doesn't support inbound batched key requests, so
+> +              this list should only contain other Synapse servers.
 > +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${name} $out/bin/${pname}
-> +    source "${makeWrapper}/nix-support/setup-hook"
-> +    wrapProgram $out/bin/${pname} \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --use-gl=desktop}}"
-> +
-> +    # Install desktop file if it exists
+> +              Example: `[ "matrix.org" "constellatory.net" "tchncs.de" ]`
+> +            '';
+> +          };
+> +          global.database_path = lib.mkOption {
+> +            type = lib.types.str;
 
-Before I wasn't handling that case, if it happened. So I just refactored the code to Install the desktop file, if it isn't available it's going to create a new one and store it in ```$out/share/applications/${pname}.desktop```. For the logo If apidog.png is missing, the script generates a fallback icon dynamically with a plain white background and the word "Apidog" in bold black text. Do you think this is a good approach?
+```suggestion
+            type = lib.types.path;
+```

@@ -1,18 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TheGiraffe3" <TheGiraffe3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `tensoflow-bin: unsupported configuration: x86_64-darwin_312` / `beets-2.0.0` evaluation error
-Date: Wed, 20 Nov 2024 10:02:13 +0000
-Message-ID: <356030.c2488132972@nixpkgs.nixlore.dev>
-In-Reply-To: <356030@nixpkgs.nixlore.dev>
-References: <356030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
+Date: Wed, 20 Nov 2024 10:59:17 +0000
+Message-ID: <356023.rc1850100928@nixpkgs.nixlore.dev>
+In-Reply-To: <356023.rc1849838925@nixpkgs.nixlore.dev>
+References: <356023@nixpkgs.nixlore.dev> <356023.rc1849838925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356030#issuecomment-2488132972
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#discussion_r1850100928
+X-GitHub-Login: TheGiraffe3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage Should we keep tensorflow at 2.16 on x86_64-darwin?
+> diff --git a/ci/eval/README.md b/ci/eval/README.md
+> @@ -0,0 +1,19 @@
+> +# Nixpkgs CI evaluation
+> +
+> +The code in this directory is used by the [eval.yml](../../.github/workflows/eval.yml) GitHub Actions workflow to evaluate the majority of Nixpkgs for all PRs, effectively making sure that when the development branches are processed by Hydra, it doesn't encounter any evaluation failures.
 
-Well, I would argue that we shouldn't really bother with pinning `tensorflow` for the sole purpose of preserving `x86_64-darwin` compatibility. Is that what you were suggesting @dotlambda ?
-If upstream drop supports for a platform, I think that we should simply acknowledge it and update `meta.platforms` accordingly.
+Yep, your suggestion looks good to me.

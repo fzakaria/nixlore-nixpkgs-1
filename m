@@ -1,42 +1,15 @@
-From: "rytswd" <rytswd@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kcp
-Date: Wed, 20 Nov 2024 00:09:44 +0000
-Message-ID: <357434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scikit-hep-testdata: 0.5.0 -> 0.5.2
+Date: Wed, 20 Nov 2024 00:12:08 +0000
+Message-ID: <357350.c2487022763@nixpkgs.nixlore.dev>
+In-Reply-To: <357350@nixpkgs.nixlore.dev>
+References: <357350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357434
-X-GitHub-Login: rytswd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357350#issuecomment-2487022763
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-kcp is a Kubernetes-like control plane focusing on:
-
-- A control plane for many independent, isolated “clusters” known as workspaces
-- Enabling API service providers to offer APIs centrally using multi-tenant operators
-- Easy API consumption for users in their workspaces
-
-kcp can be a building block for SaaS service providers who need a massively multi-tenant platform to offer services to a large number of fully isolated tenants using Kubernetes-native APIs. The goal is to be useful to cloud providers as well as enterprise IT departments offering APIs within their company.
-
-## Metadata
-
-* homepage URL: https://www.kcp.io
-* source URL: https://github.com/kcp-dev/kcp
-* license: Apache License 2.0
-* platforms: linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/357434
+@GrahamcOfBorg build python3Packages.uproot

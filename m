@@ -1,31 +1,47 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.hypothesis: disable flaky test
-Date: Wed, 20 Nov 2024 17:14:27 +0000
-Message-ID: <357601.patch.1f787f659f44@nixpkgs.nixlore.dev>
-In-Reply-To: <357601@nixpkgs.nixlore.dev>
-References: <357601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylyzer: 0.0.70 -> 0.0.71
+Date: Wed, 20 Nov 2024 17:14:38 +0000
+Message-ID: <357602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357601/commits/1f787f659f44c9b9f805c3fca0ab3d0be4ef17cc
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357602
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hypothesis/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index efada0d391d0..e5a1bc9e443f 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -77,6 +77,8 @@ buildPythonPackage rec {
-       # racy, fails to find a file sometimes
-       "test_recreate_charmap"
-       "test_uses_cached_charmap"
-+      # fails if builder is too slow
-+      "test_can_run_with_no_db"
-     ]
-     ++ lib.optionals (pythonOlder "3.10") [
-       # not sure why these tests fail with only 3.9
+Changelog: https://github.com/mtshiba/pylyzer/releases/tag/v0.0.71
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357602
+base-commit: 7b97b0732cab44ad0a4188015cca7199cf6d2769

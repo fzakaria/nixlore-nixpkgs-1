@@ -1,15 +1,24 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: fix build failure
-Date: Wed, 20 Nov 2024 09:50:48 +0000
-Message-ID: <357482.c2488106448@nixpkgs.nixlore.dev>
-In-Reply-To: <357482@nixpkgs.nixlore.dev>
-References: <357482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.25.4.4818 -> 1.26.1.4844
+Date: Wed, 20 Nov 2024 09:50:56 +0000
+Message-ID: <357362.c2488106800@nixpkgs.nixlore.dev>
+In-Reply-To: <357362@nixpkgs.nixlore.dev>
+References: <357362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357482#issuecomment-2488106448
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357362#issuecomment-2488106800
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it'd be a good idea to get approval from the maintainer @ryand56
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-357362-to-release-24.05 origin/release-24.05
+cd .worktree/backport-357362-to-release-24.05
+git switch --create backport-357362-to-release-24.05
+git cherry-pick -x e65ba64c2920d4cc69b5af1cbfa211149948e711
+```

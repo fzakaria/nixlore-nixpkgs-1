@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Hisui02" <Hisui02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Parallel GH actions workflow for Nixpkgs eval
-Date: Wed, 20 Nov 2024 20:24:30 +0000
-Message-ID: <356023.c2489478013@nixpkgs.nixlore.dev>
-In-Reply-To: <356023@nixpkgs.nixlore.dev>
-References: <356023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoconf-archive: fix quoting of m4_fatal
+Date: Wed, 20 Nov 2024 20:59:46 +0000
+Message-ID: <355948.c2489531817@nixpkgs.nixlore.dev>
+In-Reply-To: <355948@nixpkgs.nixlore.dev>
+References: <355948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356023#issuecomment-2489478013
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355948#issuecomment-2489531817
+X-GitHub-Login: Hisui02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357652
+When is this going to be available in unstable branch?

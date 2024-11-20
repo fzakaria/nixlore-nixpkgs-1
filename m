@@ -1,38 +1,22 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "ehamberg" <ehamberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bfg-repo-cleaner: 1.13.0 -> 1.14.0
-Date: Wed, 20 Nov 2024 07:50:02 +0000
-Message-ID: <357490.patch.20a29cb94fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <357490@nixpkgs.nixlore.dev>
-References: <357490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meli: 0.8.7 -> 0.8.8
+Date: Wed, 20 Nov 2024 07:51:02 +0000
+Message-ID: <357356.c2487782307@nixpkgs.nixlore.dev>
+In-Reply-To: <357356@nixpkgs.nixlore.dev>
+References: <357356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357490/commits/20a29cb94fbca9648260ac4016c8991aeef881ae
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357356#issuecomment-2487782307
+X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bf/bfg-repo-cleaner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The following test fails on Darwin, so I removed Darwin from the `platforms` list again for now, since a test failure in fd locking sounds a bit scary.
+```
+---- utils::tests::test_fd_locks stdout ----
+thread 'utils::tests::test_fd_locks' panicked at melib/src/utils/tests.rs:309:10:
+called `Result::unwrap_err()` on an `Ok` value: FileLock(File { fd: 11, path: "/private/tmp/nix-build-meli-0.8.8.drv-0/.tmpbQ6yBc/test.txt", read: true, write: true })
+```
 
-diff --git a/pkgs/by-name/bf/bfg-repo-cleaner/package.nix b/pkgs/by-name/bf/bfg-repo-cleaner/package.nix
-index a759c1e86005..447f9e7d84dc 100644
---- a/pkgs/by-name/bf/bfg-repo-cleaner/package.nix
-+++ b/pkgs/by-name/bf/bfg-repo-cleaner/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bfg-repo-cleaner";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   jarName = "bfg-${version}.jar";
- 
-   src = fetchurl {
-     url = "mirror://maven/com/madgag/bfg/${version}/${jarName}";
--    sha256 = "1kn84rsvms1v5l1j2xgrk7dc7mnsmxkc6sqd94mnim22vnwvl8mz";
-+    hash = "sha256-GnXpOQVB9LVdnAElazYbgVweCiY+L7PQcrVcKRHq0Lc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+(Reported here: https://git.meli-email.org/meli/meli/issues/522)

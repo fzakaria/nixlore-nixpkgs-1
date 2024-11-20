@@ -1,50 +1,74 @@
 From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cue: format with nixfmt
-Date: Wed, 20 Nov 2024 02:18:59 +0000
-Message-ID: <357449.patch.bbeed35f79aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cue: 0.10.1 -> 0.11.0
+Date: Wed, 20 Nov 2024 02:19:00 +0000
+Message-ID: <357449.patch.f995dcd4d7c8@nixpkgs.nixlore.dev>
 In-Reply-To: <357449@nixpkgs.nixlore.dev>
 References: <357449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357449/commits/bbeed35f79aa254d20f9657d47c0b2f600cd0599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357449/commits/f995dcd4d7c86b002ba0bb7ae662338d911f8fc8
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cue/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/cu/cue/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/cu/cue/package.nix b/pkgs/by-name/cu/cue/package.nix
-index 7e69d57af88f..defd088b5bab 100644
+index defd088b5bab..1459b58af045 100644
 --- a/pkgs/by-name/cu/cue/package.nix
 +++ b/pkgs/by-name/cu/cue/package.nix
-@@ -1,10 +1,11 @@
--{ buildGoModule
--, fetchFromGitHub
--, lib
--, installShellFiles
--, testers
--, cue
--, callPackage
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+  installShellFiles,
-+  testers,
-+  cue,
-+  callPackage,
- }:
+@@ -2,6 +2,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
++  stdenv,
+   installShellFiles,
+   testers,
+   cue,
+@@ -10,16 +11,16 @@
  
  buildGoModule rec {
-@@ -49,7 +50,7 @@ buildGoModule rec {
+   pname = "cue";
+-  version = "0.10.1";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cue-lang";
+     repo = "cue";
+     rev = "v${version}";
+-    hash = "sha256-CwPD+JUoKcs0HqWuZYH2c8AdwK6X0SS3aNGpkcPZ4C4=";
++    hash = "sha256-OneL29/d+OtOgcbCzl7B+sVsxF/gN2jA/36HthYXiQ0=";
+   };
+ 
+-  vendorHash = "sha256-sLTpra7JwgF4l1UCrUtzQA4xrP4OqxBcZ1qEssBdFtk=";
++  vendorHash = "sha256-jl8TR1kxame30l7DkfOEioWA9wK/ACTNofiTi++vjuI=";
+ 
+   subPackages = [ "cmd/*" ];
+ 
+@@ -31,7 +32,7 @@ buildGoModule rec {
+     "-X cuelang.org/go/cmd/cue/cmd.version=v${version}"
+   ];
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd cue \
+       --bash <($out/bin/cue completion bash) \
+       --fish <($out/bin/cue completion fish) \
+@@ -50,11 +51,11 @@ buildGoModule rec {
      };
    };
  
--  meta = with lib;  {
-+  meta = with lib; {
+-  meta = with lib; {
++  meta = {
      description = "Data constraint language which aims to simplify tasks involving defining and using data";
      homepage = "https://cuelang.org/";
-     license = licenses.asl20;
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ aaronjheng ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ aaronjheng ];
+     mainProgram = "cue";
+   };
+ }

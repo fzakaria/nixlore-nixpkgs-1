@@ -1,15 +1,15 @@
-From: "Julius-Babies" <Julius-Babies@users.noreply.github.com>
+From: "unhitched9271" <unhitched9271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android-studio 2024.2.1.9 > 2024.2.1.11 (stable); 2024.2.1.8 > 2024.2.2.10 (beta)
-Date: Wed, 20 Nov 2024 11:03:44 +0000
-Message-ID: <357521.c2488279158@nixpkgs.nixlore.dev>
-In-Reply-To: <357521@nixpkgs.nixlore.dev>
-References: <357521@nixpkgs.nixlore.dev>
+Subject: Re: Package request: television
+Date: Wed, 20 Nov 2024 11:04:10 +0000
+Message-ID: <357460.c2488280048@nixpkgs.nixlore.dev>
+In-Reply-To: <357460@nixpkgs.nixlore.dev>
+References: <357460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357521#issuecomment-2488279158
-X-GitHub-Login: Julius-Babies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357460#issuecomment-2488280048
+X-GitHub-Login: unhitched9271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to build it right now on my machine since I need the newer version. This was my command for starting the build: `nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'` (note for me for later)
+Thank you!

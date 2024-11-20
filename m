@@ -1,33 +1,37 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxKernel.packages.linux_6_11.evdi: set broken for kernel >= 6.12
-Date: Wed, 20 Nov 2024 18:48:52 +0000
-Message-ID: <357624.patch.7e6a62051ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linuxKernel.packages.linux_6_11.evdi: adopt maintenance
+Date: Wed, 20 Nov 2024 18:48:53 +0000
+Message-ID: <357624.patch.63e45baa95b5@nixpkgs.nixlore.dev>
 In-Reply-To: <357624@nixpkgs.nixlore.dev>
 References: <357624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357624/commits/7e6a62051ed61a16904144f3593fe706bfad5999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357624/commits/63e45baa95b5300c3ee2463f1797a9dac3766931
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/evdi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/evdi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index e088246ff3de..e865b25ae9a3 100644
+index e865b25ae9a3..e65790ef2608 100644
 --- a/pkgs/os-specific/linux/evdi/default.nix
 +++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -59,8 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
--    broken = kernel.kernelOlder "4.19";
-+  meta = {
-+    broken = kernel.kernelOlder "4.19" || kernel.kernelAtLeast "6.12";
+@@ -64,11 +64,11 @@ stdenv.mkDerivation (finalAttrs: {
      changelog = "https://github.com/DisplayLink/evdi/releases/tag/v${finalAttrs.version}";
      description = "Extensible Virtual Display Interface";
      homepage = "https://www.displaylink.com/";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       lgpl21Only
+       gpl2Only
+     ];
+-    maintainers = [ ];
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ drupol ];
++    platforms = lib.platforms.linux;
+   };
+ })

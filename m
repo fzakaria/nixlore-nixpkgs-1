@@ -1,26 +1,15 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nph: fix build with nim-2.0
-Date: Wed, 20 Nov 2024 23:24:50 +0000
-Message-ID: <357703.c2489741253@nixpkgs.nixlore.dev>
-In-Reply-To: <357703@nixpkgs.nixlore.dev>
-References: <357703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpp-fcl: 2.4.5 -> 3.0.0
+Date: Wed, 20 Nov 2024 23:25:57 +0000
+Message-ID: <357650.c2489742606@nixpkgs.nixlore.dev>
+In-Reply-To: <357650@nixpkgs.nixlore.dev>
+References: <357650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357703#issuecomment-2489741253
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357650#issuecomment-2489742606
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357703`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nph
+ref. #357705

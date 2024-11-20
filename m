@@ -1,29 +1,37 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-net-utils: init at 2.5.4
-Date: Tue, 19 Nov 2024 19:35:57 +0000
-Message-ID: <355111.rc1848957829@nixpkgs.nixlore.dev>
-In-Reply-To: <355111.rc1837045051@nixpkgs.nixlore.dev>
-References: <355111@nixpkgs.nixlore.dev> <355111.rc1837045051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mighty-mike: init at 3.0.2-unstable
+Date: Wed, 20 Nov 2024 13:43:17 +0000
+Message-ID: <355139.rc1850341279@nixpkgs.nixlore.dev>
+In-Reply-To: <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
+References: <355139@nixpkgs.nixlore.dev> <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355111#discussion_r1848957829
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#discussion_r1850341279
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/amazon-ec2-net-utils.nix b/nixos/modules/services/networking/amazon-ec2-net-utils.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +          };
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +          "policy-routes@" = {
-> +            description = "Set up policy routes for %I";
-> +            startLimitIntervalSec = 10;
-> +            startLimitBurst = 5;
-> +            wants = [ "refresh-policy-routes@%i.timer" ];
-> +            # TODO: Need [Install] for Also = "refresh-policy-routes@%i.timer". systemd.services.<name> has no installConfig attribute.
+> +  nativeBuildInputs = [
+> +    cmake
+> +    makeWrapper
+> +  ];
+> +  buildInputs = [ SDL2 ];
 
-Opened an issue upstream requesting a swap to systemd device units.
+```suggestion
+  nativeBuildInputs = [
+    SDL2
+    cmake
+    makeWrapper
+  ];
 
-https://github.com/amazonlinux/amazon-ec2-net-utils/issues/112
+  buildInputs = [ SDL2 ];
+
+  strictDeps = true;
+```

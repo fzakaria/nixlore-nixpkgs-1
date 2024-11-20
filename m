@@ -1,16 +1,15 @@
-From: "artemklevtsov" <artemklevtsov@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing connectors in benthos 4.40.0
-Date: Wed, 20 Nov 2024 16:54:57 +0000
-Message-ID: <357473.c2489108163@nixpkgs.nixlore.dev>
-In-Reply-To: <357473@nixpkgs.nixlore.dev>
-References: <357473@nixpkgs.nixlore.dev>
+Subject: Re: Ollama does not use gpu acceleration on 7900xtx
+Date: Wed, 20 Nov 2024 17:13:13 +0000
+Message-ID: <357345.closed.1732122793@nixpkgs.nixlore.dev>
+In-Reply-To: <357345@nixpkgs.nixlore.dev>
+References: <357345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357473#issuecomment-2489108163
-X-GitHub-Login: artemklevtsov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357345
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I posted issue about redpanda-connect: #325717
-I think this will solve the current issue.
+Closed.

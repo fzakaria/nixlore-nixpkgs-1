@@ -1,27 +1,21 @@
-From: "rytswd" <rytswd@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-kcp: init at 0.26.0
-Date: Wed, 20 Nov 2024 14:48:48 +0000
-Message-ID: <357444.rc1850453261@nixpkgs.nixlore.dev>
-In-Reply-To: <357444.rc1850349759@nixpkgs.nixlore.dev>
-References: <357444@nixpkgs.nixlore.dev> <357444.rc1850349759@nixpkgs.nixlore.dev>
+Subject: Re: Need to export NIX_XDG_DESKTOP_PORTAL_DIR to user systemd environment under sway too
+Date: Wed, 20 Nov 2024 14:51:38 +0000
+Message-ID: <357464.c2488791694@nixpkgs.nixlore.dev>
+In-Reply-To: <357464@nixpkgs.nixlore.dev>
+References: <357464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357444#discussion_r1850453261
-X-GitHub-Login: rytswd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2488791694
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kcp/default.nix b/pkgs/applications/networking/cluster/kcp/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    # package = kubernetes-kcp;
-> +    command = "kcp --version";
-> +    # NOTE: Once the go.mod version is pulled in, the version info here needs
-> +    # to be also updated.
-> +    version = "v${version}";
-> +  };
-> +
-> +  meta = with lib; {
-
-Ah thanks for the catch, I checked out other Kubernetes related package and got it over here. This is fixed in the latest commit (squashed / force-pushed).
+I have no custom systemd services. I have 
+```
+programs.sway.enable = true;
+services.xserver.desktopManager.plasma5.enable = true;
+services.displayManager.sddm.enable = true;
+```
+when I boot I get an sddm login screen. At the bottom I can pick between sway (wayland) and kde (x11) and kde (wayland). I pick sway (wayland) and login to get sway.

@@ -1,15 +1,27 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow: add passthru.binlore for passwd
-Date: Tue, 19 Nov 2024 17:14:47 +0000
-Message-ID: <342536.c2486296444@nixpkgs.nixlore.dev>
-In-Reply-To: <342536@nixpkgs.nixlore.dev>
-References: <342536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: init at 0.2.4
+Date: Wed, 20 Nov 2024 02:01:26 +0000
+Message-ID: <342487.rc1849397087@nixpkgs.nixlore.dev>
+In-Reply-To: <342487.rc1771271230@nixpkgs.nixlore.dev>
+References: <342487@nixpkgs.nixlore.dev> <342487.rc1771271230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342536#issuecomment-2486296444
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342487#discussion_r1849397087
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed a new version of this pull request that resolves the merge conflicts.
+> diff --git a/pkgs/by-name/ra/rainfrog/package.nix b/pkgs/by-name/ra/rainfrog/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = "rainfrog";
+> +    rev = "v${version}";
+> +    hash = "sha256-2eadWYQbCRd9HkTvzwMo6qeCoFB6359TUpLFY5wkl7s=";
+> +  };
+> +
+> +  cargoHash = "sha256-PVSnooNPzaM96iX7BkYI2r9ZtK19plonzbC8RW/jcNU=";
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+How about specifying `RAINFROG_DATA`? https://github.com/NixOS/nixpkgs/pull/357443

@@ -1,15 +1,31 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wchisp: remove overuse of with lib
-Date: Wed, 20 Nov 2024 20:39:38 +0000
-Message-ID: <357239.merged.1732135178@nixpkgs.nixlore.dev>
-In-Reply-To: <357239@nixpkgs.nixlore.dev>
-References: <357239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/93] libretro: refactor infrastructure
+Date: Wed, 20 Nov 2024 20:40:02 +0000
+Message-ID: <357228.rc1850953831@nixpkgs.nixlore.dev>
+In-Reply-To: <357228@nixpkgs.nixlore.dev>
+References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357239
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228#discussion_r1850953831
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c1afd1c35623781b39a6aa1e84f3e4a77b4e4af.
+> diff --git a/pkgs/applications/emulators/libretro/cores/easyrpg.nix b/pkgs/applications/emulators/libretro/cores/easyrpg.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    pcre
+> +    pixman
+> +    speexdsp
+> +  ];
+> +  patches = [
+> +    # The following patch is shared with easyrpg-player.
+> +    # Update when new versions of liblcf and easyrpg-player are released.
+> +    # See pkgs/games/easyrpg-player/default.nix for details.
+
+```suggestion
+    # See easyrpg-player expression for details.
+```
+
+given that it will be migrated to by-name

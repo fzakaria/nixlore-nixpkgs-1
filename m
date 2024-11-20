@@ -1,17 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wchisp: remove overuse of with lib
-Date: Wed, 20 Nov 2024 20:39:17 +0000
-Message-ID: <357239.r2449654833@nixpkgs.nixlore.dev>
-In-Reply-To: <357239@nixpkgs.nixlore.dev>
-References: <357239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: init at 0.5.0
+Date: Wed, 20 Nov 2024 20:39:23 +0000
+Message-ID: <357237.r2449654958@nixpkgs.nixlore.dev>
+In-Reply-To: <357237@nixpkgs.nixlore.dev>
+References: <357237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357239#pullrequestreview-2449654833
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357237#pullrequestreview-2449654958
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

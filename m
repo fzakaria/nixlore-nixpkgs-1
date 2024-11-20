@@ -1,127 +1,51 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] system76-wallpapers: init at 0-unstable-2024-04-26
-Date: Wed, 20 Nov 2024 23:33:49 +0000
-Message-ID: <357710.patch.2565eb3c62ad@nixpkgs.nixlore.dev>
-In-Reply-To: <357710@nixpkgs.nixlore.dev>
-References: <357710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nim: fix nim mangling patch
+Date: Wed, 20 Nov 2024 23:34:27 +0000
+Message-ID: <357711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357710/commits/2565eb3c62ad0e149ab782beafef46cf24a372a9
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357711
+X-GitHub-Login: daylinmorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/system76-wallpapers/Makefile  | 52 +++++++++++++++++++
- .../sy/system76-wallpapers/package.nix        | 42 +++++++++++++++
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/sy/system76-wallpapers/Makefile
- create mode 100644 pkgs/by-name/sy/system76-wallpapers/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/sy/system76-wallpapers/Makefile b/pkgs/by-name/sy/system76-wallpapers/Makefile
-new file mode 100644
-index 000000000000..b76543b5698f
---- /dev/null
-+++ b/pkgs/by-name/sy/system76-wallpapers/Makefile
-@@ -0,0 +1,52 @@
-+BACKGROUNDS=$(wildcard backgrounds/*)
-+SCALED=$(sort $(patsubst backgrounds/%, scaled/%, $(BACKGROUNDS)))
-+
-+prefix ?= /usr
-+datarootdir = $(prefix)/share
-+datadir = $(datarootdir)
-+
-+.PHONY: all clean install uninstall
-+
-+all: $(SCALED) scaled/info.xml
-+
-+clean:
-+	rm -rf build scaled
-+
-+install: all
-+	for file in $(SCALED); do \
-+		install -D -m 0644 "$$file" "$(DESTDIR)$(datadir)/backgrounds/system76/$$(basename "$$file")"; \
-+	done
-+	install -D -m 0644 "scaled/info.xml" "$(DESTDIR)$(datadir)/gnome-background-properties/system76-wallpapers.xml"
-+
-+uninstall:
-+	for file in $(SCALED); do \
-+		rm -f "$(DESTDIR)$(datadir)/backgrounds/system76/$$(basename "$$file")"; \
-+	done
-+	rmdir --ignore-fail-on-non-empty "$(DESTDIR)$(datadir)/backgrounds/system76/"
-+	rm -f "$(DESTDIR)$(datadir)/gnome-background-properties/system76-wallpapers.xml"
-+	rmdir --ignore-fail-on-non-empty "$(DESTDIR)$(datadir)/gnome-background-properties/"
-+
-+scaled/%: backgrounds/%
-+	@mkdir -p build scaled
-+	magick "$<" -resize "3840x2160^" "build/$*"
-+	mv "build/$*" "$@"
-+
-+scaled/info.xml: $(SCALED)
-+	@mkdir -p build scaled
-+	echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" > "build/info.xml"
-+	echo "<!DOCTYPE wallpapers SYSTEM \"gnome-wp-list.dtd\">" >> "build/info.xml"
-+	echo "<wallpapers>" >> "build/info.xml"
-+	for file in $(SCALED); do \
-+		filename="$$(basename "$$file")"; \
-+		name="$${filename%.*}"; \
-+		echo "    <wallpaper>" >> "build/info.xml"; \
-+		echo "        <name>$$name</name>" >> "build/info.xml"; \
-+		echo "        <filename>/usr/share/backgrounds/system76/$$(basename "$$file")</filename>" >> "build/info.xml"; \
-+		echo "        <options>zoom</options>" >> "build/info.xml"; \
-+		echo "        <pcolor>#000000</pcolor>" >> "build/info.xml"; \
-+		echo "        <scolor>#000000</scolor>" >> "build/info.xml"; \
-+		echo "        <shade_type>solid</shade_type>" >> "build/info.xml"; \
-+		echo "    </wallpaper>" >> "build/info.xml"; \
-+	done
-+	echo "</wallpapers>" >> "build/info.xml"
-+	mv "build/info.xml" "$@"
-diff --git a/pkgs/by-name/sy/system76-wallpapers/package.nix b/pkgs/by-name/sy/system76-wallpapers/package.nix
-new file mode 100644
-index 000000000000..59ec7e3b6833
---- /dev/null
-+++ b/pkgs/by-name/sy/system76-wallpapers/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  imagemagick,
-+  nix-update-script,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "system76-wallpapers";
-+  version = "0-unstable-2024-04-26";
-+
-+  src = fetchFromGitHub {
-+    owner = "pop-os";
-+    repo = "system76-wallpapers";
-+    rev = "ff1e25c79d10c699dfb695374d5ae7b3f8031b2b";
-+    forceFetchGit = true;
-+    fetchLFS = true;
-+    hash = "sha256-5rddxbi/hRPy93DqswG54HzWK33Y5TteGB8SKjLXJZk=";
-+  };
-+
-+  prePatch = ''
-+    cp ${./Makefile} Makefile
-+  '';
-+
-+  nativeBuildInputs = [ imagemagick ];
-+
-+  makeFlags = [ "prefix=$(out)" ];
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Wallpapers for System76 products";
-+    homepage = "https://system76.com/";
-+    license = with lib.licenses; [
-+      unfree # No license specified
-+    ];
-+    maintainers = with lib.maintainers; [ pandapip1 ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+The extra mangling of modules added by `extra-mangling.patch` and `extra-mangling-2.patch` was also mangling the extension which means when `nim` did a lookup for the file name to generate the compile cmd there was a mismatch with the mangled extension being `avz` instead of `nim`.
+
+To fix this, I modified the `rot13` proc to only mangle up to the `.nim`.
+
+Closes #356524
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357711
+base-commit: f959feb88a61d5988053fdb04502da5f924155fd

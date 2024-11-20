@@ -1,51 +1,62 @@
-From: "Sw3d15h-F1s4" <Sw3d15h-F1s4@users.noreply.github.com>
+From: "Sw3d15h-F1s4" <samjt36@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qucs-s: 24.1.0 -> 24.4.1
-Date: Wed, 20 Nov 2024 22:37:02 +0000
-Message-ID: <357694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qucs-s: 24.1.0 -> 24.4.1
+Date: Wed, 20 Nov 2024 22:37:03 +0000
+Message-ID: <357694.patch.fa5fec5cd20c@nixpkgs.nixlore.dev>
+In-Reply-To: <357694@nixpkgs.nixlore.dev>
+References: <357694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357694/commits/fa5fec5cd20c71b1c32c62a801e3b8473153ed92
 X-GitHub-Login: Sw3d15h-F1s4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated Qucs-s from 24.1.0 to 24.4.1. The new version now supports Qt 6.8.0, which fixes a bug I was having where text wouldn't render on version 24.1.0.
-
-Here's a changelog: https://github.com/ra3xdh/qucs_s/compare/24.4.0...24.4.1
-
-This is my first pull request to nixpkgs, so please tell me if I'm doing something wrong.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Updated qucs-s to the latest release
 ---
+ .../science/electronics/qucs-s/default.nix            | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357694
-base-commit: 323b64d759c55cfd8fb044a1df125d39b1a8065b
+diff --git a/pkgs/applications/science/electronics/qucs-s/default.nix b/pkgs/applications/science/electronics/qucs-s/default.nix
+index 4117638a1fda..aaab7bb1b027 100644
+--- a/pkgs/applications/science/electronics/qucs-s/default.nix
++++ b/pkgs/applications/science/electronics/qucs-s/default.nix
+@@ -7,6 +7,7 @@
+ , qttools
+ , qtsvg
+ , qtwayland
++, qtcharts
+ , wrapQtAppsHook
+ , libX11
+ , cmake
+@@ -18,23 +19,27 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qucs-s";
+-  version = "24.1.0";
++  version = "24.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ra3xdh";
+     repo = "qucs_s";
+     rev = version;
+-    sha256 = "sha256-ei9CPlJg+Kfjh7vu5VnT6DNLmmnA8wZ2A1jXnm//Fgo=";
++    sha256 = "sha256-ll5P8cqJBzoieExElggn5tRbDcmH7L3yvcbtAQ0BBww=";
+   };
+ 
+   nativeBuildInputs = [ flex bison wrapQtAppsHook cmake ];
+-  buildInputs = [ qtbase qttools qtsvg qtwayland libX11 gperf adms ] ++ kernels;
++  buildInputs = [ qtbase qttools qtsvg qtwayland libX11 gperf adms qtcharts ] ++ kernels;
+ 
+   # Make custom kernels avaible from qucs-s
+   qtWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath kernels) ];
+ 
+   QTDIR = qtbase.dev;
+ 
++  cmakeFlags = [
++    "-DWITH_QT6=ON"
++  ];
++
+   doInstallCheck = true;
+   installCheck = ''
+     $out/bin/qucs-s --version

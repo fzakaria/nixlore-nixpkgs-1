@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu-primehack: 1.0.6a -> 1.0.7a
-Date: Sun, 10 Nov 2024 04:36:48 +0000
-Message-ID: <307984.closed.1731213408@nixpkgs.nixlore.dev>
-In-Reply-To: <307984@nixpkgs.nixlore.dev>
-References: <307984@nixpkgs.nixlore.dev>
+Subject: Re: Package qdigidoc: cannot sign with SmartID
+Date: Wed, 20 Nov 2024 11:05:27 +0000
+Message-ID: <307927.closed.1732100727@nixpkgs.nixlore.dev>
+In-Reply-To: <307927@nixpkgs.nixlore.dev>
+References: <307927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307984
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307927
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

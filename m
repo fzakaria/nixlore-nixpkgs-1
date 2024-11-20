@@ -1,132 +1,55 @@
-From: "uku" <hi@uku.moe>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs.formats: add cdn
-Date: Wed, 20 Nov 2024 13:02:44 +0000
-Message-ID: <357556.patch.141f581d6f64@nixpkgs.nixlore.dev>
-In-Reply-To: <357556@nixpkgs.nixlore.dev>
-References: <357556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update aardvark-dns to version 1.13.1
+Date: Wed, 20 Nov 2024 13:05:44 +0000
+Message-ID: <357557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357556/commits/141f581d6f6416fa4af72093e0c837b36de27089
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357557
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/json2cdn/package.nix |  5 ++++
- pkgs/pkgs-lib/formats.nix            | 33 +++++++++++++++++++++++++++
- pkgs/pkgs-lib/tests/formats.nix      | 34 ++++++++++++++++++++++++++++
- 3 files changed, 72 insertions(+)
+This fixes #354757.
 
-diff --git a/pkgs/by-name/js/json2cdn/package.nix b/pkgs/by-name/js/json2cdn/package.nix
-index 08fe7deb843e..0628d91ed482 100644
---- a/pkgs/by-name/js/json2cdn/package.nix
-+++ b/pkgs/by-name/js/json2cdn/package.nix
-@@ -5,6 +5,7 @@
-   gradle_8,
-   jre_headless,
-   makeBinaryWrapper,
-+  tests,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "json2cdn";
-@@ -42,6 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    tests.formats-cdn = tests.pkgs-lib.formats.passthru.entries.pass-cdnAtoms;
-+  };
-+
-   meta = {
-     description = "Converts a JSON file to dzikoysk's CDN format";
-     homepage = "https://github.com/uku3lig/json2cdn";
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 5bf51a7e6fe6..e02a5803ae0e 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -310,6 +310,39 @@ rec {
- 
-   };
- 
-+  /* dzikoysk's CDN format, see https://github.com/dzikoysk/cdn
-+
-+    The result is almost identical to YAML when there are no nested properties,
-+    but differs enough in the other case to warrant a separate format.
-+    (see https://github.com/dzikoysk/cdn#supported-formats)
-+
-+    Currently used by Panda, Reposilite, and FunnyGuilds (as per the repo's readme).
-+  */
-+  cdn = {}: json {} // {
-+    type = let
-+      valueType = nullOr (oneOf [
-+        bool
-+        int
-+        float
-+        str
-+        path
-+        (attrsOf valueType)
-+        (listOf valueType)
-+      ]) // {
-+        description = "CDN value";
-+      };
-+    in valueType;
-+
-+    generate = name: value: pkgs.callPackage ({ runCommand, json2cdn }: runCommand name {
-+      nativeBuildInputs = [ json2cdn ];
-+      value = builtins.toJSON value;
-+      passAsFile = [ "value" ];
-+      preferLocalBuild = true;
-+    } ''
-+      json2cdn "$valuePath" > $out
-+    '') {};
-+  };
-+
-   /* For configurations of Elixir project, like config.exs or runtime.exs
- 
-     Most Elixir project are configured using the [Config] Elixir DSL
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 1c6f741353fa..2576c11b6687 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -533,6 +533,40 @@ in runBuildTests {
-     '';
-   };
- 
-+  cdnAtoms = shouldPass {
-+    format = formats.cdn { };
-+    input = {
-+      null = null;
-+      false = false;
-+      true = true;
-+      int = 10;
-+      float = 3.141;
-+      str = "foo";
-+      attrs.foo = null;
-+      list = [
-+        1
-+        null
-+      ];
-+      path = ./formats.nix;
-+    };
-+    expected = ''
-+      attrs {
-+        "foo": null
-+      }
-+      "false": false
-+      "float": 3.141
-+      "int": 10
-+      list [
-+        1,
-+        null
-+      ]
-+      "null": null
-+      "path": "${./formats.nix}"
-+      "str": "foo"
-+      "true": true
-+    '';
-+  };
-+
-   # This test is responsible for
-   #   1. testing type coercions
-   #   2. providing a more readable example test
+The PR simply updates `aardvark-dns` from version `1.13.0` to version `1.13.1`, nothing more.
+
+I am rather new to the whole nixpkgs so my apologies if this is insufficiently detailed or tested.
+As a newcomer, I must say that the contributing guidelines feel, at least for me, daunting (even if I totally understand that it is needed for such a large project).
+It could be perhaps less intimidating if there were simpler guidelines for simple tasks like this one.
+
+I have tested this on my platform in combination with podman 5.3.0.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357557
+base-commit: 8f28bd7f1bb16e51be6688ae1bdc0c9bfe4af717

@@ -1,17 +1,39 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: snapweb: fails to cross build (NixOS 24.11)
-Date: Wed, 20 Nov 2024 15:40:26 +0000
-Message-ID: <357377.c2488923078@nixpkgs.nixlore.dev>
-In-Reply-To: <357377@nixpkgs.nixlore.dev>
-References: <357377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rundeck: init at 5.8.0
+Date: Wed, 20 Nov 2024 15:44:58 +0000
+Message-ID: <357533.c2488933993@nixpkgs.nixlore.dev>
+In-Reply-To: <357533@nixpkgs.nixlore.dev>
+References: <357533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357377#issuecomment-2488923078
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357533#issuecomment-2488933993
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you push your branch with the changes of step 1?
+How to use : 
 
-Yeah, I've made the branch `snapweb-cross-issue-357377` that incorporates those changes.
+```
+  services.rundeck = {
+    enable = true;
+    javaOpts = [ "-Xmx4g" ];
+    properties = {
+      "server.address" = "0.0.0.0";
+      "server.port" = "4440";
+      "grails.serverURL" = "http://localhost:4440";
+    };
+
+    # Optional 
+    # SSL
+    ssl = {
+      enable = true;
+      keyStore = "/etc/rundeck/ssl/keystore";
+      keyStorePassword = "your_pwd";
+      keyPassword = "your_pwd";
+    };
+
+    # Env
+    environmentFile = "/etc/rundeck/rundeck.env";
+  };
+```

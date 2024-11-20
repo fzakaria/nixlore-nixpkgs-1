@@ -1,22 +1,27 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "willbou1" <willbou1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Wed, 20 Nov 2024 15:49:17 +0000
-Message-ID: <355053.rc1850568060@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1849863680@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1849863680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-discord: init
+Date: Wed, 20 Nov 2024 17:04:34 +0000
+Message-ID: <355025.rc1850694744@nixpkgs.nixlore.dev>
+In-Reply-To: <355025.rc1849352904@nixpkgs.nixlore.dev>
+References: <355025@nixpkgs.nixlore.dev> <355025.rc1849352904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1850568060
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#discussion_r1850694744
+X-GitHub-Login: willbou1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-> @@ -174,6 +210,28 @@ in
->      };
->    } ./yarn-config-hook.sh;
->  
-> +  yarnBerry3ConfigHook = makeSetupHook {
+> diff --git a/nixos/modules/services/matrix/mautrix-discord.nix b/nixos/modules/services/matrix/mautrix-discord.nix
+> @@ -0,0 +1,469 @@
+> [...]
+> +            };
+> +
+> +            bot = {
+> +              username = "";
+> +            };
+> +
+> +            hostname = "localhost";
+> +            port = 29319;
 
-I mean we could easily just make these as aliases. But agree that this couls be done in another PR.
+I had forgotten to replace the port everywhere. Thank you

@@ -1,25 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/darkhttpd: change listening address default to ::1
-Date: Tue, 19 Nov 2024 22:07:22 +0000
-Message-ID: <353402.rc1849116521@nixpkgs.nixlore.dev>
-In-Reply-To: <353402.rc1849099829@nixpkgs.nixlore.dev>
-References: <353402@nixpkgs.nixlore.dev> <353402.rc1849099829@nixpkgs.nixlore.dev>
+Subject: Re: Add a system service for ssh-tpm-agent
+Date: Wed, 20 Nov 2024 00:24:55 +0000
+Message-ID: <353096.c2487037424@nixpkgs.nixlore.dev>
+In-Reply-To: <353096@nixpkgs.nixlore.dev>
+References: <353096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353402#discussion_r1849116521
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353096#issuecomment-2487037424
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
-> @@ -27,11 +27,11 @@ in {
->      };
->  
->      address = mkOption {
-> -      default = "127.0.0.1";
-> +      default = "::1";
-
-Then we would also have to adjust:
-
-> We unconditionally pass --ipv6 to the binary
+I made a draft with my config as a baseline with some minor alterations. Any feedback is appreciated!

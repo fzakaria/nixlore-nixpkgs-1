@@ -1,47 +1,20 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
-Date: Wed, 20 Nov 2024 08:29:11 +0000
-Message-ID: <357383.rc1849836826@nixpkgs.nixlore.dev>
-In-Reply-To: <357383.rc1849826857@nixpkgs.nixlore.dev>
-References: <357383@nixpkgs.nixlore.dev> <357383.rc1849826857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] openmpi: 5.0.5 -> 5.0.6
+Date: Wed, 20 Nov 2024 08:29:29 +0000
+Message-ID: <357502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1849836826
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357502
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
-> @@ -0,0 +1,86 @@
-> [...]
-> +    redirects[new_anchor].insert(0, f"{new_path}#{new_anchor}")
-> +    return redirects
-> +
-> +
-> +def main():
-> +    parser = argparse.ArgumentParser(description="redirects manipulation for nixos manuals")
-> +    parser.add_argument("-f", "--file", type=Path)
-> +    commands = parser.add_subparsers(dest="command", required=True)
+Bot-based backport to `release-24.11`, triggered by a label in #357194.
 
-Currently (actually only internally relevant) identifiers and anchors are the same, which is a trade-off for syntactic simplicity. We *could* leverage that to simplify even further and make it something like this:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-An identifier `foo` was added, and will render in output file `index.html`:
-```bash
-add-content foo index.html
-```
-An identifier `bar` rendered somewhere else before, but will now move to `hello.html`:
-```bash
-move-content bar hello.html
-```
-An identifier `x` was rendering to `<something>#x` but is now renamed to `y` and will thus render to `<something>#y`, which requires a client-side redirect.
-```bash
-rename-identifier x y
-```
-There's a composition of `move-content` and `rename-identifier`, which we may or may not want as a unit for convenience.
-
-Another thing we've already seen happening is removing an identifier and redirecting its old locations to a new identifier:
-```
-remove-and-redirect p q
-```
-This would take all locations of `p` and prepend them to `q`'s locations, and remove the entry for `p`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357502
+base-commit: e03aa5c659f5d8cb797887c636a3f131ac3e5bf1

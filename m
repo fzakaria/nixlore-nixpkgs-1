@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keypunch: 3.1 -> 4.0; adopt
+Subject: Re: [PATCH 0/1] Don't mark tk as broken on Darwin
 Date: Wed, 20 Nov 2024 20:46:01 +0000
-Message-ID: <357221.merged.1732135561@nixpkgs.nixlore.dev>
-In-Reply-To: <357221@nixpkgs.nixlore.dev>
-References: <357221@nixpkgs.nixlore.dev>
+Message-ID: <357222.c2489511268@nixpkgs.nixlore.dev>
+In-Reply-To: <357222@nixpkgs.nixlore.dev>
+References: <357222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357221
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357222#issuecomment-2489511268
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c08263bc9b8759fe376bc87cabcae36063071c95.
+Adding `lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ]` to `buildInputs` will fix the `x86_64-darwin` build (assuming the `aarch64-darwin` one goes through).

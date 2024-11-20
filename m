@@ -1,19 +1,17 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvsp: init at 3.41.0
-Date: Wed, 20 Nov 2024 14:34:58 +0000
-Message-ID: <353536.c2488749437@nixpkgs.nixlore.dev>
-In-Reply-To: <353536@nixpkgs.nixlore.dev>
-References: <353536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] portmod: 2.6.2 -> 2.8.0
+Date: Wed, 20 Nov 2024 17:48:27 +0000
+Message-ID: <353324.c2489212536@nixpkgs.nixlore.dev>
+In-Reply-To: <353324@nixpkgs.nixlore.dev>
+References: <353324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353536#issuecomment-2488749437
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353324#issuecomment-2489212536
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ramcdona I appreciate your effort to explain and help us out very much, and I'm sure it's gonna be of help in packaging this, although I do not have the time currently to take care of t his.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It does build as of now, and that satisfies my requirements for this PR. If anyone else like @luzpaz is willing to improve this, then gladly PR to the fork and i'll check and merge it.
-
-Otherwise, please review again.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4866

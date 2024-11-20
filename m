@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: 4.3.2p16 -> 4.4.0p6
-Date: Wed, 20 Nov 2024 22:04:20 +0000
-Message-ID: <357545.c2489630582@nixpkgs.nixlore.dev>
-In-Reply-To: <357545@nixpkgs.nixlore.dev>
-References: <357545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.9.3 -> 2.9.4
+Date: Wed, 20 Nov 2024 22:08:19 +0000
+Message-ID: <357512.r2449796364@nixpkgs.nixlore.dev>
+In-Reply-To: <357512@nixpkgs.nixlore.dev>
+References: <357512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357545#issuecomment-2489630582
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357512#pullrequestreview-2449796364
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh-oh! A timeout I've never seen before, but only on aarch64. Not sure how to proceed.
+Approved.
+
+Reviewed-by: tu-maurice <tu-maurice@users.noreply.github.com>

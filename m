@@ -1,328 +1,554 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] collision: move to by-name
-Date: Thu, 21 Nov 2024 07:28:15 +0000
-Message-ID: <357786.patch.b31ad9e49ed8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] coltrane: move to by-name
+Date: Thu, 21 Nov 2024 07:28:16 +0000
+Message-ID: <357786.patch.9ac7dfaaee3e@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/b31ad9e49ed89cf0be280f2f74a8b9a3ffd5b642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/9ac7dfaaee3ed9e4deb44b429d3d3f5b31ec8fbc
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/collision/default.nix | 91 --------------------
- pkgs/applications/misc/collision/shards.nix  | 42 ---------
- pkgs/by-name/co/collision/package.nix        | 91 ++++++++++++++++++++
- pkgs/by-name/co/collision/shards.nix         | 42 +++++++++
- pkgs/top-level/all-packages.nix              |  1 -
- 5 files changed, 133 insertions(+), 134 deletions(-)
- delete mode 100644 pkgs/applications/misc/collision/default.nix
- delete mode 100644 pkgs/applications/misc/collision/shards.nix
- create mode 100644 pkgs/by-name/co/collision/package.nix
- create mode 100644 pkgs/by-name/co/collision/shards.nix
+ pkgs/applications/misc/coltrane/Gemfile      |   2 -
+ pkgs/applications/misc/coltrane/Gemfile.lock |  45 ------
+ pkgs/applications/misc/coltrane/default.nix  |  24 ---
+ pkgs/applications/misc/coltrane/gemset.nix   | 159 -------------------
+ pkgs/by-name/co/coltrane/Gemfile             |   2 +
+ pkgs/by-name/co/coltrane/Gemfile.lock        |  45 ++++++
+ pkgs/by-name/co/coltrane/gemset.nix          | 159 +++++++++++++++++++
+ pkgs/by-name/co/coltrane/package.nix         |  24 +++
+ pkgs/top-level/all-packages.nix              |   1 -
+ 9 files changed, 230 insertions(+), 231 deletions(-)
+ delete mode 100644 pkgs/applications/misc/coltrane/Gemfile
+ delete mode 100644 pkgs/applications/misc/coltrane/Gemfile.lock
+ delete mode 100644 pkgs/applications/misc/coltrane/default.nix
+ delete mode 100644 pkgs/applications/misc/coltrane/gemset.nix
+ create mode 100644 pkgs/by-name/co/coltrane/Gemfile
+ create mode 100644 pkgs/by-name/co/coltrane/Gemfile.lock
+ create mode 100644 pkgs/by-name/co/coltrane/gemset.nix
+ create mode 100644 pkgs/by-name/co/coltrane/package.nix
 
-diff --git a/pkgs/applications/misc/collision/default.nix b/pkgs/applications/misc/collision/default.nix
+diff --git a/pkgs/applications/misc/coltrane/Gemfile b/pkgs/applications/misc/coltrane/Gemfile
 deleted file mode 100644
-index 1f05eb614f0d..000000000000
---- a/pkgs/applications/misc/collision/default.nix
+index 58f66b02a9a7..000000000000
+--- a/pkgs/applications/misc/coltrane/Gemfile
 +++ /dev/null
-@@ -1,91 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, crystal
--, wrapGAppsHook4
--, desktopToDarwinBundle
--, gobject-introspection
--, nautilus-python
--, python3
--, libadwaita
--, openssl
--, libxml2
--, pkg-config
--, gitUpdater
--, _experimental-update-script-combinators
--, runCommand
--, crystal2nix
--, writeShellScript
+@@ -1,2 +0,0 @@
+-source 'https://rubygems.org'
+-gem 'coltrane'
+diff --git a/pkgs/applications/misc/coltrane/Gemfile.lock b/pkgs/applications/misc/coltrane/Gemfile.lock
+deleted file mode 100644
+index bb733f54288c..000000000000
+--- a/pkgs/applications/misc/coltrane/Gemfile.lock
++++ /dev/null
+@@ -1,45 +0,0 @@
+-GEM
+-  remote: https://rubygems.org/
+-  specs:
+-    activesupport (7.0.4.2)
+-      concurrent-ruby (~> 1.0, >= 1.0.2)
+-      i18n (>= 1.6, < 2)
+-      minitest (>= 5.1)
+-      tzinfo (~> 2.0)
+-    cli-ui (1.5.1)
+-    color (1.8)
+-    coltrane (4.1.1)
+-      activesupport (> 5.2)
+-      color (~> 1.8)
+-      dry-monads (~> 0.4)
+-      gambiarra (~> 0)
+-      paint (~> 2.0)
+-    concurrent-ruby (1.2.2)
+-    dry-core (0.9.1)
+-      concurrent-ruby (~> 1.0)
+-      zeitwerk (~> 2.6)
+-    dry-equalizer (0.3.0)
+-    dry-monads (0.4.0)
+-      dry-core (~> 0.3, >= 0.3.3)
+-      dry-equalizer
+-    gambiarra (0.0.5)
+-      activesupport (> 5.2)
+-      cli-ui (~> 1.1)
+-      thor (~> 1.1.0)
+-    i18n (1.12.0)
+-      concurrent-ruby (~> 1.0)
+-    minitest (5.18.0)
+-    paint (2.3.0)
+-    thor (1.1.0)
+-    tzinfo (2.0.6)
+-      concurrent-ruby (~> 1.0)
+-    zeitwerk (2.6.7)
+-
+-PLATFORMS
+-  x86_64-linux
+-
+-DEPENDENCIES
+-  coltrane
+-
+-BUNDLED WITH
+-   2.3.26
+diff --git a/pkgs/applications/misc/coltrane/default.nix b/pkgs/applications/misc/coltrane/default.nix
+deleted file mode 100644
+index f4c1ccb41e9a..000000000000
+--- a/pkgs/applications/misc/coltrane/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ lib
+-, bundlerApp
+-, bundlerUpdateScript
 -}:
 -
--crystal.buildCrystalPackage rec {
--  pname = "Collision";
--  version = "3.9.0";
+-bundlerApp rec {
+-  pname = "coltrane";
+-  gemdir = ./.;
+-  exes = [ "coltrane" ];
 -
--  src = fetchFromGitHub {
--    owner = "GeopJr";
--    repo = "Collision";
--    rev = "v${version}";
--    hash = "sha256-c/74LzDM63w5zW8z2T8o4Efvuzj791/zTSKEDN32uak=";
--  };
--
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace-fail 'gtk-update-icon-cache $(PREFIX)/share/icons/hicolor' 'true'
--  '';
--
--  shardsFile = ./shards.nix;
--  copyShardDeps = true;
--
--  preBuild = ''
--    cd lib/gi-crystal && shards build -Dpreview_mt --release --no-debug
--    cd ../.. && mkdir bin/ && cp lib/gi-crystal/bin/gi-crystal bin/
--  '';
--
--  # Crystal compiler has a strange issue with OpenSSL. The project will not compile due to
--  # main_module:(.text+0x6f0): undefined reference to `SSL_library_init'
--  # There is an explanation for this https://danilafe.com/blog/crystal_nix_revisited/
--  # Shortly, adding pkg-config to buildInputs along with openssl fixes the issue.
--
--  nativeBuildInputs = [ wrapGAppsHook4 pkg-config gobject-introspection ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
--
--  buildInputs = [
--    libadwaita
--    openssl
--    libxml2
--    nautilus-python
--    python3.pkgs.pygobject3
--  ];
--
--  buildTargets = ["bindings" "build"];
--
--  doCheck = false;
--  doInstallCheck = false;
--
--  installTargets = ["desktop" "install"];
--
--  postInstall = ''
--      install -Dm555 ./nautilus-extension/collision-extension.py -t $out/share/nautilus-python/extensions
--  '';
--
--  passthru = {
--    updateScript = _experimental-update-script-combinators.sequence [
--      (gitUpdater { rev-prefix = "v"; })
--      (_experimental-update-script-combinators.copyAttrOutputToFile "collision.shardLock" ./shard.lock)
--      { command = [ (writeShellScript "update-lock" "cd $1; ${lib.getExe crystal2nix}") ./. ]; supportedFeatures = [ "silent" ]; }
--      { command = [ "rm" ./shard.lock ]; supportedFeatures = [ "silent" ]; }
--    ];
--    shardLock = runCommand "shard.lock" { inherit src; } ''
--      cp $src/shard.lock $out
--    '';
--  };
+-  passthru.updateScript = bundlerUpdateScript pname;
 -
 -  meta = with lib; {
--    description = "Check hashes for your files";
--    homepage = "https://github.com/GeopJr/Collision";
--    license = licenses.bsd2;
--    mainProgram = "collision";
--    maintainers = with maintainers; [ sund3RRR ];
+-    homepage = "https://github.com/pedrozath/coltrane";
+-    description = "Music calculation library/CLI";
+-    longDescription = ''
+-      coltrane allows to search for Notes, Chords, Scales for
+-      guitar, bass, piano and ukelele
+-    '';
+-    license = licenses.mit;
+-    maintainers = [ maintainers.panaeon ];
+-    mainProgram = "coltrane";
 -  };
 -}
-diff --git a/pkgs/applications/misc/collision/shards.nix b/pkgs/applications/misc/collision/shards.nix
+diff --git a/pkgs/applications/misc/coltrane/gemset.nix b/pkgs/applications/misc/coltrane/gemset.nix
 deleted file mode 100644
-index 92de6b8655b2..000000000000
---- a/pkgs/applications/misc/collision/shards.nix
+index 3463fc8d66d9..000000000000
+--- a/pkgs/applications/misc/coltrane/gemset.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,159 +0,0 @@
 -{
--  blake3 = {
--    url = "https://github.com/geopjr/blake3.cr.git";
--    rev = "v1.3.0";
--    sha256 = "0pc3h7b5gfkmxlw708qaqjfzjvv5ig3iwxxainq6pwfhpff4a5wd";
+-  activesupport = {
+-    dependencies = ["concurrent-ruby" "i18n" "minitest" "tzinfo"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0dmywys50074vj5rivpx188b00qimlc4jn84xzqlialrgp3ckq5f";
+-      type = "gem";
+-    };
+-    version = "7.0.4.2";
 -  };
--  gettext = {
--    url = "https://github.com/geopjr/gettext.cr.git";
--    rev = "v1.0.0";
--    sha256 = "1y27m4170rr4532j56grzhwbz8hj6z7j3zfkd0jnfwnsxclks1kc";
+-  cli-ui = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1aghiy4qrh6y6q421lcpal81c98zypj8jki4wymqnc8vjvqsyiv4";
+-      type = "gem";
+-    };
+-    version = "1.5.1";
 -  };
--  gi-crystal = {
--    url = "https://github.com/hugopl/gi-crystal.git";
--    rev = "v0.24.0";
--    sha256 = "0x356xn35008l573qhyl1sdddc9cc5i3bsa4c7865kgq9521ifyh";
+-  color = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "10kgsdy86p72q6cf2k92larmbjc0crvd5xq7hy919zm8yvn1518a";
+-      type = "gem";
+-    };
+-    version = "1.8";
 -  };
--  gtk4 = {
--    url = "https://github.com/hugopl/gtk4.cr.git";
--    rev = "v0.17.0";
--    sha256 = "0lv3nvsanxi4g2322zvkf1jxx5zgzaapk228vcw2cl0ja1drm06d";
+-  coltrane = {
+-    dependencies = ["activesupport" "color" "dry-monads" "gambiarra" "paint"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0hchdllbbx2n2fl3ydidl17rsl18mb9953c8k1r6rw1ibzw8sm7f";
+-      type = "gem";
+-    };
+-    version = "4.1.1";
 -  };
--  harfbuzz = {
--    url = "https://github.com/hugopl/harfbuzz.cr.git";
--    rev = "v0.2.0";
--    sha256 = "06wgqxwyib5416yp53j2iwcbr3bl4jjxb1flm7z103l365par694";
+-  concurrent-ruby = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0krcwb6mn0iklajwngwsg850nk8k9b35dhmc2qkbdqvmifdi2y9q";
+-      type = "gem";
+-    };
+-    version = "1.2.2";
 -  };
--  libadwaita = {
--    url = "https://github.com/geopjr/libadwaita.cr.git";
--    rev = "cffabb56e911d2a90c53c2fd14d6bd08bf5ac446";
--    sha256 = "0gcq04vgxg0vff9fcalgzq9phq0y76diihkzhlfn91bdxwkx7rl3";
+-  dry-core = {
+-    dependencies = ["concurrent-ruby" "zeitwerk"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1dpm9dk11x2zcjsymkl5jcz5nxhffsg7qqy5p6h92cppzbwmm656";
+-      type = "gem";
+-    };
+-    version = "0.9.1";
 -  };
--  non-blocking-spawn = {
--    url = "https://github.com/geopjr/non-blocking-spawn.git";
--    rev = "v1.1.0";
--    sha256 = "1h43gskannylaai4dz2sjb6rds2h6slm1krg88inan12silhp66c";
+-  dry-equalizer = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0rsqpk0gjja6j6pjm0whx2px06cxr3h197vrwxp6k042p52r4v46";
+-      type = "gem";
+-    };
+-    version = "0.3.0";
 -  };
--  pango = {
--    url = "https://github.com/hugopl/pango.cr.git";
--    rev = "v0.3.1";
--    sha256 = "0xlf127flimnll875mcq92q7xsi975rrgdpcpmnrwllhdhfx9qmv";
+-  dry-monads = {
+-    dependencies = ["dry-core" "dry-equalizer"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1fbji6crgqh88j0p4j1qlfpjnhyf8h1b991dh5wypib0xwzlc5an";
+-      type = "gem";
+-    };
+-    version = "0.4.0";
+-  };
+-  gambiarra = {
+-    dependencies = ["activesupport" "cli-ui" "thor"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "19kpbqp27fy6w990ciw3vx0z0bdmrcf14fr6dlfcn3r8xqpq56fr";
+-      type = "gem";
+-    };
+-    version = "0.0.5";
+-  };
+-  i18n = {
+-    dependencies = ["concurrent-ruby"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1vdcchz7jli1p0gnc669a7bj3q1fv09y9ppf0y3k0vb1jwdwrqwi";
+-      type = "gem";
+-    };
+-    version = "1.12.0";
+-  };
+-  minitest = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0ic7i5z88zcaqnpzprf7saimq2f6sad57g5mkkqsrqrcd6h3mx06";
+-      type = "gem";
+-    };
+-    version = "5.18.0";
+-  };
+-  paint = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1r9vx3wcx0x2xqlh6zqc81wcsn9qjw3xprcsv5drsq9q80z64z9j";
+-      type = "gem";
+-    };
+-    version = "2.3.0";
+-  };
+-  thor = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "18yhlvmfya23cs3pvhr1qy38y41b6mhr5q9vwv5lrgk16wmf3jna";
+-      type = "gem";
+-    };
+-    version = "1.1.0";
+-  };
+-  tzinfo = {
+-    dependencies = ["concurrent-ruby"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "16w2g84dzaf3z13gxyzlzbf748kylk5bdgg3n1ipvkvvqy685bwd";
+-      type = "gem";
+-    };
+-    version = "2.0.6";
+-  };
+-  zeitwerk = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "028ld9qmgdllxrl7d0qkl65s58wb1n3gv8yjs28g43a8b1hplxk1";
+-      type = "gem";
+-    };
+-    version = "2.6.7";
 -  };
 -}
-diff --git a/pkgs/by-name/co/collision/package.nix b/pkgs/by-name/co/collision/package.nix
+diff --git a/pkgs/by-name/co/coltrane/Gemfile b/pkgs/by-name/co/coltrane/Gemfile
 new file mode 100644
-index 000000000000..1f05eb614f0d
+index 000000000000..58f66b02a9a7
 --- /dev/null
-+++ b/pkgs/by-name/co/collision/package.nix
-@@ -0,0 +1,91 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, crystal
-+, wrapGAppsHook4
-+, desktopToDarwinBundle
-+, gobject-introspection
-+, nautilus-python
-+, python3
-+, libadwaita
-+, openssl
-+, libxml2
-+, pkg-config
-+, gitUpdater
-+, _experimental-update-script-combinators
-+, runCommand
-+, crystal2nix
-+, writeShellScript
-+}:
++++ b/pkgs/by-name/co/coltrane/Gemfile
+@@ -0,0 +1,2 @@
++source 'https://rubygems.org'
++gem 'coltrane'
+diff --git a/pkgs/by-name/co/coltrane/Gemfile.lock b/pkgs/by-name/co/coltrane/Gemfile.lock
+new file mode 100644
+index 000000000000..bb733f54288c
+--- /dev/null
++++ b/pkgs/by-name/co/coltrane/Gemfile.lock
+@@ -0,0 +1,45 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    activesupport (7.0.4.2)
++      concurrent-ruby (~> 1.0, >= 1.0.2)
++      i18n (>= 1.6, < 2)
++      minitest (>= 5.1)
++      tzinfo (~> 2.0)
++    cli-ui (1.5.1)
++    color (1.8)
++    coltrane (4.1.1)
++      activesupport (> 5.2)
++      color (~> 1.8)
++      dry-monads (~> 0.4)
++      gambiarra (~> 0)
++      paint (~> 2.0)
++    concurrent-ruby (1.2.2)
++    dry-core (0.9.1)
++      concurrent-ruby (~> 1.0)
++      zeitwerk (~> 2.6)
++    dry-equalizer (0.3.0)
++    dry-monads (0.4.0)
++      dry-core (~> 0.3, >= 0.3.3)
++      dry-equalizer
++    gambiarra (0.0.5)
++      activesupport (> 5.2)
++      cli-ui (~> 1.1)
++      thor (~> 1.1.0)
++    i18n (1.12.0)
++      concurrent-ruby (~> 1.0)
++    minitest (5.18.0)
++    paint (2.3.0)
++    thor (1.1.0)
++    tzinfo (2.0.6)
++      concurrent-ruby (~> 1.0)
++    zeitwerk (2.6.7)
 +
-+crystal.buildCrystalPackage rec {
-+  pname = "Collision";
-+  version = "3.9.0";
++PLATFORMS
++  x86_64-linux
 +
-+  src = fetchFromGitHub {
-+    owner = "GeopJr";
-+    repo = "Collision";
-+    rev = "v${version}";
-+    hash = "sha256-c/74LzDM63w5zW8z2T8o4Efvuzj791/zTSKEDN32uak=";
++DEPENDENCIES
++  coltrane
++
++BUNDLED WITH
++   2.3.26
+diff --git a/pkgs/by-name/co/coltrane/gemset.nix b/pkgs/by-name/co/coltrane/gemset.nix
+new file mode 100644
+index 000000000000..3463fc8d66d9
+--- /dev/null
++++ b/pkgs/by-name/co/coltrane/gemset.nix
+@@ -0,0 +1,159 @@
++{
++  activesupport = {
++    dependencies = ["concurrent-ruby" "i18n" "minitest" "tzinfo"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0dmywys50074vj5rivpx188b00qimlc4jn84xzqlialrgp3ckq5f";
++      type = "gem";
++    };
++    version = "7.0.4.2";
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace-fail 'gtk-update-icon-cache $(PREFIX)/share/icons/hicolor' 'true'
-+  '';
-+
-+  shardsFile = ./shards.nix;
-+  copyShardDeps = true;
-+
-+  preBuild = ''
-+    cd lib/gi-crystal && shards build -Dpreview_mt --release --no-debug
-+    cd ../.. && mkdir bin/ && cp lib/gi-crystal/bin/gi-crystal bin/
-+  '';
-+
-+  # Crystal compiler has a strange issue with OpenSSL. The project will not compile due to
-+  # main_module:(.text+0x6f0): undefined reference to `SSL_library_init'
-+  # There is an explanation for this https://danilafe.com/blog/crystal_nix_revisited/
-+  # Shortly, adding pkg-config to buildInputs along with openssl fixes the issue.
-+
-+  nativeBuildInputs = [ wrapGAppsHook4 pkg-config gobject-introspection ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
-+
-+  buildInputs = [
-+    libadwaita
-+    openssl
-+    libxml2
-+    nautilus-python
-+    python3.pkgs.pygobject3
-+  ];
-+
-+  buildTargets = ["bindings" "build"];
-+
-+  doCheck = false;
-+  doInstallCheck = false;
-+
-+  installTargets = ["desktop" "install"];
-+
-+  postInstall = ''
-+      install -Dm555 ./nautilus-extension/collision-extension.py -t $out/share/nautilus-python/extensions
-+  '';
-+
-+  passthru = {
-+    updateScript = _experimental-update-script-combinators.sequence [
-+      (gitUpdater { rev-prefix = "v"; })
-+      (_experimental-update-script-combinators.copyAttrOutputToFile "collision.shardLock" ./shard.lock)
-+      { command = [ (writeShellScript "update-lock" "cd $1; ${lib.getExe crystal2nix}") ./. ]; supportedFeatures = [ "silent" ]; }
-+      { command = [ "rm" ./shard.lock ]; supportedFeatures = [ "silent" ]; }
-+    ];
-+    shardLock = runCommand "shard.lock" { inherit src; } ''
-+      cp $src/shard.lock $out
-+    '';
++  cli-ui = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1aghiy4qrh6y6q421lcpal81c98zypj8jki4wymqnc8vjvqsyiv4";
++      type = "gem";
++    };
++    version = "1.5.1";
 +  };
-+
-+  meta = with lib; {
-+    description = "Check hashes for your files";
-+    homepage = "https://github.com/GeopJr/Collision";
-+    license = licenses.bsd2;
-+    mainProgram = "collision";
-+    maintainers = with maintainers; [ sund3RRR ];
++  color = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "10kgsdy86p72q6cf2k92larmbjc0crvd5xq7hy919zm8yvn1518a";
++      type = "gem";
++    };
++    version = "1.8";
++  };
++  coltrane = {
++    dependencies = ["activesupport" "color" "dry-monads" "gambiarra" "paint"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0hchdllbbx2n2fl3ydidl17rsl18mb9953c8k1r6rw1ibzw8sm7f";
++      type = "gem";
++    };
++    version = "4.1.1";
++  };
++  concurrent-ruby = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0krcwb6mn0iklajwngwsg850nk8k9b35dhmc2qkbdqvmifdi2y9q";
++      type = "gem";
++    };
++    version = "1.2.2";
++  };
++  dry-core = {
++    dependencies = ["concurrent-ruby" "zeitwerk"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1dpm9dk11x2zcjsymkl5jcz5nxhffsg7qqy5p6h92cppzbwmm656";
++      type = "gem";
++    };
++    version = "0.9.1";
++  };
++  dry-equalizer = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0rsqpk0gjja6j6pjm0whx2px06cxr3h197vrwxp6k042p52r4v46";
++      type = "gem";
++    };
++    version = "0.3.0";
++  };
++  dry-monads = {
++    dependencies = ["dry-core" "dry-equalizer"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1fbji6crgqh88j0p4j1qlfpjnhyf8h1b991dh5wypib0xwzlc5an";
++      type = "gem";
++    };
++    version = "0.4.0";
++  };
++  gambiarra = {
++    dependencies = ["activesupport" "cli-ui" "thor"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "19kpbqp27fy6w990ciw3vx0z0bdmrcf14fr6dlfcn3r8xqpq56fr";
++      type = "gem";
++    };
++    version = "0.0.5";
++  };
++  i18n = {
++    dependencies = ["concurrent-ruby"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1vdcchz7jli1p0gnc669a7bj3q1fv09y9ppf0y3k0vb1jwdwrqwi";
++      type = "gem";
++    };
++    version = "1.12.0";
++  };
++  minitest = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0ic7i5z88zcaqnpzprf7saimq2f6sad57g5mkkqsrqrcd6h3mx06";
++      type = "gem";
++    };
++    version = "5.18.0";
++  };
++  paint = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1r9vx3wcx0x2xqlh6zqc81wcsn9qjw3xprcsv5drsq9q80z64z9j";
++      type = "gem";
++    };
++    version = "2.3.0";
++  };
++  thor = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "18yhlvmfya23cs3pvhr1qy38y41b6mhr5q9vwv5lrgk16wmf3jna";
++      type = "gem";
++    };
++    version = "1.1.0";
++  };
++  tzinfo = {
++    dependencies = ["concurrent-ruby"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "16w2g84dzaf3z13gxyzlzbf748kylk5bdgg3n1ipvkvvqy685bwd";
++      type = "gem";
++    };
++    version = "2.0.6";
++  };
++  zeitwerk = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "028ld9qmgdllxrl7d0qkl65s58wb1n3gv8yjs28g43a8b1hplxk1";
++      type = "gem";
++    };
++    version = "2.6.7";
 +  };
 +}
-diff --git a/pkgs/by-name/co/collision/shards.nix b/pkgs/by-name/co/collision/shards.nix
+diff --git a/pkgs/by-name/co/coltrane/package.nix b/pkgs/by-name/co/coltrane/package.nix
 new file mode 100644
-index 000000000000..92de6b8655b2
+index 000000000000..f4c1ccb41e9a
 --- /dev/null
-+++ b/pkgs/by-name/co/collision/shards.nix
-@@ -0,0 +1,42 @@
-+{
-+  blake3 = {
-+    url = "https://github.com/geopjr/blake3.cr.git";
-+    rev = "v1.3.0";
-+    sha256 = "0pc3h7b5gfkmxlw708qaqjfzjvv5ig3iwxxainq6pwfhpff4a5wd";
-+  };
-+  gettext = {
-+    url = "https://github.com/geopjr/gettext.cr.git";
-+    rev = "v1.0.0";
-+    sha256 = "1y27m4170rr4532j56grzhwbz8hj6z7j3zfkd0jnfwnsxclks1kc";
-+  };
-+  gi-crystal = {
-+    url = "https://github.com/hugopl/gi-crystal.git";
-+    rev = "v0.24.0";
-+    sha256 = "0x356xn35008l573qhyl1sdddc9cc5i3bsa4c7865kgq9521ifyh";
-+  };
-+  gtk4 = {
-+    url = "https://github.com/hugopl/gtk4.cr.git";
-+    rev = "v0.17.0";
-+    sha256 = "0lv3nvsanxi4g2322zvkf1jxx5zgzaapk228vcw2cl0ja1drm06d";
-+  };
-+  harfbuzz = {
-+    url = "https://github.com/hugopl/harfbuzz.cr.git";
-+    rev = "v0.2.0";
-+    sha256 = "06wgqxwyib5416yp53j2iwcbr3bl4jjxb1flm7z103l365par694";
-+  };
-+  libadwaita = {
-+    url = "https://github.com/geopjr/libadwaita.cr.git";
-+    rev = "cffabb56e911d2a90c53c2fd14d6bd08bf5ac446";
-+    sha256 = "0gcq04vgxg0vff9fcalgzq9phq0y76diihkzhlfn91bdxwkx7rl3";
-+  };
-+  non-blocking-spawn = {
-+    url = "https://github.com/geopjr/non-blocking-spawn.git";
-+    rev = "v1.1.0";
-+    sha256 = "1h43gskannylaai4dz2sjb6rds2h6slm1krg88inan12silhp66c";
-+  };
-+  pango = {
-+    url = "https://github.com/hugopl/pango.cr.git";
-+    rev = "v0.3.1";
-+    sha256 = "0xlf127flimnll875mcq92q7xsi975rrgdpcpmnrwllhdhfx9qmv";
++++ b/pkgs/by-name/co/coltrane/package.nix
+@@ -0,0 +1,24 @@
++{ lib
++, bundlerApp
++, bundlerUpdateScript
++}:
++
++bundlerApp rec {
++  pname = "coltrane";
++  gemdir = ./.;
++  exes = [ "coltrane" ];
++
++  passthru.updateScript = bundlerUpdateScript pname;
++
++  meta = with lib; {
++    homepage = "https://github.com/pedrozath/coltrane";
++    description = "Music calculation library/CLI";
++    longDescription = ''
++      coltrane allows to search for Notes, Chords, Scales for
++      guitar, bass, piano and ukelele
++    '';
++    license = licenses.mit;
++    maintainers = [ maintainers.panaeon ];
++    mainProgram = "coltrane";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af30ad35f7c6..802bbff800ad 100644
+index 802bbff800ad..2bb5c4652053 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -301,7 +301,6 @@ with pkgs;
+@@ -1353,7 +1353,6 @@ with pkgs;
  
-   coldsnap = callPackage ../tools/admin/coldsnap { };
+   cdemu-daemon = callPackage ../applications/emulators/cdemu/daemon.nix { };
  
--  collision = callPackage ../applications/misc/collision { };
+-  coltrane = callPackage ../applications/misc/coltrane { };
  
-   coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
- 
+   dosbox = callPackage ../applications/emulators/dosbox {
+     inherit (darwin.apple_sdk.frameworks ) OpenGL;

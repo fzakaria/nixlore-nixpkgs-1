@@ -1,96 +1,190 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.schematics: init at 2.1.1
-Date: Thu, 21 Nov 2024 16:58:11 +0000
-Message-ID: <357939.patch.c0230c6c5c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] wizarr: init at 4.1.1
+Date: Thu, 21 Nov 2024 16:58:12 +0000
+Message-ID: <357939.patch.3bcc819adedc@nixpkgs.nixlore.dev>
 In-Reply-To: <357939@nixpkgs.nixlore.dev>
 References: <357939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939/commits/c0230c6c5c091f84b5dfadcf9b95a9e2fd3e2539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939/commits/3bcc819adedcc2d4cbb9e39e1187bd3153b1937c
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/schematics/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/schematics/default.nix
+ pkgs/by-name/wi/wizarr/package.nix | 165 +++++++++++++++++++++++++++++
+ 1 file changed, 165 insertions(+)
+ create mode 100644 pkgs/by-name/wi/wizarr/package.nix
 
-diff --git a/pkgs/development/python-modules/schematics/default.nix b/pkgs/development/python-modules/schematics/default.nix
+diff --git a/pkgs/by-name/wi/wizarr/package.nix b/pkgs/by-name/wi/wizarr/package.nix
 new file mode 100644
-index 000000000000..fbef7daab49b
+index 000000000000..aa4b76718957
 --- /dev/null
-+++ b/pkgs/development/python-modules/schematics/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/wi/wizarr/package.nix
+@@ -0,0 +1,165 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
-+
-+  setuptools,
-+  mo-installer,
-+
-+  pytestCheckHook,
-+  python-dateutil,
-+  mock,
-+  pymongo,
-+  coverage,
++  buildNpmPackage,
++  nodejs,
++  pkg-config,
++  faketty,
++  vips,
 +}:
 +let
-+  version = "2.1.1";
++  version = "4.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "schematics";
-+    repo = "schematics";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-jclKcX/4QbRCuWKdKq97Wo3q10Rbkt7/R8AJQTwnwVk=";
++    owner = "wizarrrr";
++    repo = "wizarr";
++    rev = "refs/tags/v4.1.1";
++    hash = "sha256-a5rqrN5wxK7YwO4vsJg9KJx9LckF/g5Z0YGf1K05/Ns=";
 +  };
 +in
-+buildPythonPackage {
-+  pname = "schematics";
++python3.pkgs.buildPythonApplication {
++  pname = "wizarr";
 +  inherit version src;
 +  pyproject = true;
 +
++  sourceRoot = "${src.name}/apps/wizarr-backend";
++
++  # Remove arbitrary limitation of the server only being accessible via 127.0.0.1:5000
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "'pytest-runner'," ""
++    sed -i '/"127.0.0.1:5000"$/d' wizarr_backend/app/config.py
 +  '';
 +
-+  build-system = [
-+    setuptools
-+    mo-installer
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++    wrapPython
 +  ];
 +
-+  pythonImportsCheck = [ "schematics" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    python-dateutil
-+    mock
-+    pymongo
-+    coverage
++  build-system = with python3.pkgs; [
++    poetry-core
 +  ];
++
++  dependencies = with python3.pkgs; [
++    apscheduler
++    coloredlogs
++    cryptography
++    python-dotenv
++    flask
++    flask-caching
++    flask-jwt-extended
++    flask-restx
++    flask-session
++    flask-socketio
++    python-nmap
++    packaging
++    peewee
++    plexapi
++    psutil
++    pytz
++    requests
++    schematics
++    tabulate
++    termcolor
++    webauthn
++    werkzeug
++    sentry-sdk
++    gunicorn
++    gevent
++    gevent-websocket
++    pydantic
++    requests-cache
++    flask-apscheduler
++    password-strength
++  ];
++
++  # Needs to be added to the PYTHONPATH for gunicorn
++  propagatedBuildInputs = with python3.pkgs; [ gevent-websocket ];
++
++  pythonRemoveDeps = [
++    # Unmaintained and unused
++    "flask-oauthlib"
++  ];
++
++  pythonRelaxDeps = [
++    "cryptography"
++    "flask"
++    "flask-session"
++    "gevent"
++    "gunicorn"
++    "packaging"
++    "psutil"
++    "pydantic"
++    "pytz"
++    "webauthn"
++    "password-strength"
++  ];
++
++  postInstall = ''
++    install -Dm644 ${src}/latest -t $out/share/wizarr
++
++    # The backend scripts expect modules like app, api, etc. to be on the *top-level* instead of
++    # being under wizarr_backend. (i.e. imports look like `from app` instead of `from wizarr_backend.app`).
++    # Instead of patching every file, we just move them out to be directly underneath site packages.
++    (cd $out/${python3.sitePackages}; mv wizarr_backend/* .)
++  '';
++
++  # Test points at nonexistent module
++  doCheck = false;
++
++  postFixup = ''
++    mkdir -p $out/bin
++
++    makeWrapper ${lib.getExe python3.pkgs.gunicorn} $out/bin/wizarr \
++      --prefix PATH : "$program_PATH" \
++      --set PYTHONPATH "$program_PYTHONPATH" \
++      --set LATEST_FILE "$out/share/wizarr/latest" \
++      --add-flags "-k geventwebsocket.gunicorn.workers.GeventWebSocketWorker" \
++      --add-flags "-m 007 run:app"
++  '';
++
++  pythonImportsCheck = [ "wizarr_backend" ];
++
++  passthru.frontend = buildNpmPackage {
++    pname = "wizarr-frontend";
++    inherit version src;
++
++    npmDepsHash = "sha256-IV/xzBrgisbMRCE1cDNoBjRAbHq3Wz2D1UFQl0EPbW0=";
++
++    makeCacheWritable = true;
++
++    nativeBuildInputs = [
++      nodejs
++      pkg-config
++      faketty
++    ];
++
++    buildInputs = [ vips ];
++
++    # Avoid running postinstall which calls `nx run wizarr-backend:install`
++    npmFlags = [ "--ignore-script" ];
++
++    env.CYPRESS_INSTALL_BINARY = "0";
++
++    buildPhase = ''
++      runHook preBuild
++      faketty npm run build -w @wizarrrr/wizarr-frontend
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      cp -r dist/apps/wizarr-frontend $out
++      runHook postInstall
++    '';
++  };
 +
 +  meta = {
-+    description = "Python Data Structures for Humans";
-+    homepage = "https://schematics.readthedocs.io/";
-+    changelog = "https://github.com/s-ball/mo_installer/blob/${src.rev}/HISTORY.rst";
-+    license = with lib.licenses; [ bsd3 ];
++    description = "Advanced user invitation and management system for Jellyfin, Plex, Emby etc.";
++    homepage = "https://wizarr.dev/";
++    changelog = "https://github.com/wizarrrr/wizarr/blob/${src.rev}/CHANGELOG.md";
++    license = with lib.licenses; [ mit ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
++    platforms = with lib.platforms; linux ++ darwin ++ windows;
++    mainProgram = "wizarr";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ee06dd91bc14..7b60728aa9d8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14228,6 +14228,8 @@ self: super: with self; {
- 
-   schema-salad = callPackage ../development/python-modules/schema-salad { };
- 
-+  schematics = callPackage ../development/python-modules/schematics { };
-+
-   schemdraw = callPackage ../development/python-modules/schemdraw { };
- 
-   schiene = callPackage ../development/python-modules/schiene { };

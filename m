@@ -1,33 +1,26 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] matlab: init at R2024b
-Date: Thu, 21 Nov 2024 22:53:24 +0000
-Message-ID: <356831.rc1853053907@nixpkgs.nixlore.dev>
-In-Reply-To: <356831.rc1848923759@nixpkgs.nixlore.dev>
-References: <356831@nixpkgs.nixlore.dev> <356831.rc1848923759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf_data_converter: fix fixed derivation hash.
+Date: Thu, 21 Nov 2024 23:12:02 +0000
+Message-ID: <356599.c2492541691@nixpkgs.nixlore.dev>
+In-Reply-To: <356599@nixpkgs.nixlore.dev>
+References: <356599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356831#discussion_r1853053907
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356599#issuecomment-2492541691
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/matlab/fetcher.nix b/pkgs/applications/science/math/matlab/fetcher.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pname = "matlab-download";
-> +  inherit version;
-> +
-> +  dontUnpack = true;
-> +
-> +  installPhase = ''
-> +    # As mpm is bubblewrapped, it cannot write to $out directly
-> +    ${mpm}/bin/mpm download --release ${version} --platforms glnxa64 --destination matlab --products ${lib.escapeShellArgs products}
+## `nixpkgs-review` result
 
-Ah! I got it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-How about
+Command: `nixpkgs-review pr 356599`
 
-```suggestion
-    ${mpm}/bin/mpm download --release "$version" --platforms glnxa64 --destination matlab --products "$products"
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- perf_data_converter

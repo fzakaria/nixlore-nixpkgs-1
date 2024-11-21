@@ -1,45 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.82.13 -> 3.84.0
-Date: Thu, 21 Nov 2024 08:18:06 +0000
-Message-ID: <357808.patch.aeb56c6e8d14@nixpkgs.nixlore.dev>
-In-Reply-To: <357808@nixpkgs.nixlore.dev>
-References: <357808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.10.0 -> 2024.11.0
+Date: Thu, 21 Nov 2024 08:18:26 +0000
+Message-ID: <357794.c2490348821@nixpkgs.nixlore.dev>
+In-Reply-To: <357794@nixpkgs.nixlore.dev>
+References: <357794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357808/commits/aeb56c6e8d14c989bd634500a1701e71a3320c3d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357794#issuecomment-2490348821
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/trufflesecurity/trufflehog/compare/refs/tags/v3.82.13...v3.84.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/trufflesecurity/trufflehog/releases/tag/v3.84.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357794`
+
 ---
- pkgs/tools/security/trufflehog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 3d4824d77135..49cfbb338f30 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.82.13";
-+  version = "3.84.0";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QAo6BvkqG0EklyKLRMExNv+AZZeuTELYY0FdP8LDbZs=";
-+    hash = "sha256-r/7mpq5yQCcPoNr4d/3ShR6V+cyX8p2vFcGkiza1WLk=";
-   };
- 
--  vendorHash = "sha256-P/Kt/ZLdjiULcRIXRVfUT9nkDGpl46VHRkeqt0mwaWc=";
-+  vendorHash = "sha256-SNhWDGvLAT2vP43x0chvzyjvpku7YGDvA7P+V175gIg=";
- 
-   proxyVendor = true;
- 
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

@@ -1,19 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drop gnome aliases
-Date: Thu, 21 Nov 2024 21:12:11 +0000
-Message-ID: <357818.r2452755133@nixpkgs.nixlore.dev>
-In-Reply-To: <357818@nixpkgs.nixlore.dev>
-References: <357818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pied: init at 0.3.0
+Date: Thu, 21 Nov 2024 21:12:27 +0000
+Message-ID: <357976.rc1852913673@nixpkgs.nixlore.dev>
+In-Reply-To: <357976.rc1852875830@nixpkgs.nixlore.dev>
+References: <357976@nixpkgs.nixlore.dev> <357976.rc1852875830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357818#pullrequestreview-2452755133
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357976#discussion_r1852913673
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  pubspecLock = lib.importJSON ./pubspec.lock.json;
+> +
+> +  nativeBuildInputs = [
+> +    libunwind
+> +    gst_all_1.gstreamermm
+> +    orc
+> +  ];
 
-Might be nice to bump timestamps too but since these are the last ones, git blame will probably be enough.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+What is the downside of assigning the dependencies to `nativeBuildInputs`?

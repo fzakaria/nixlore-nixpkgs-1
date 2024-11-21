@@ -1,37 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
-Date: Thu, 21 Nov 2024 20:08:37 +0000
-Message-ID: <349714.rc1852800820@nixpkgs.nixlore.dev>
-In-Reply-To: <349714.rc1852580655@nixpkgs.nixlore.dev>
-References: <349714@nixpkgs.nixlore.dev> <349714.rc1852580655@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 23:38:50 +0000
+Message-ID: <349714.c2492571827@nixpkgs.nixlore.dev>
+In-Reply-To: <349714@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1852800820
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#issuecomment-2492571827
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nagstamon/package.nix b/pkgs/by-name/na/nagstamon/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    qt6Packages.qtmultimedia
-> +    qt6Packages.qtbase
-> +    qt6Packages.qtsvg
-> +  ];
-> +
-> +  nativeBuildInputs = [ qt6Packages.wrapQtAppsHook ];
-
-I think the issue is that both the Python wrapper and the Qt wrapper will apply.
-
-Therefore you should add
+I was not able to launch the application successfully on wayland:
 ```
-  dontWrapQtApps = true;
+❯ /nix/store/vd1d202vlfxhagxsx4hh6pfwlmafzd5i-nagstamon-3.16.2/bin/nagstamon.py 
+[Errno 2] No such file or directory: '/home/gaetan/.nagstamon/nagstamon.pid'
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-  preFixup = ''
-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-  '';
+Available platform plugins are: linuxfb, xcb, minimal, offscreen, minimalegl, vkkhrdisplay, vnc, eglfs.
+
+fish: Job 1, '/nix/store/vd1d202vlfxhagxsx4hh…' terminated by signal SIGABRT (Abort)
 ```
-to make sure it is only wrapped once.

@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ufetch: init at 0.3
-Date: Thu, 21 Nov 2024 09:32:56 +0000
-Message-ID: <266274.rc1851679058@nixpkgs.nixlore.dev>
-In-Reply-To: <266274.patch.5177bf330e11@nixpkgs.nixlore.dev>
-References: <266274@nixpkgs.nixlore.dev> <266274.patch.5177bf330e11@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 09:46:30 +0000
+Message-ID: <266274.rc1851701011@nixpkgs.nixlore.dev>
+In-Reply-To: <266274.rc1851679058@nixpkgs.nixlore.dev>
+References: <266274@nixpkgs.nixlore.dev> <266274.rc1851679058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266274#discussion_r1851679058
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266274#discussion_r1851701011
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preInstall
 > +    install -Dm755 ufetch-nixos $out/bin/ufetch
 
-I think it would be good to install the other variants too. nixpkgs can also be used on other distros.
+maybe have a `nixos ?  false` or opposite `full  ?  true` argument on the top. If true do the current installPhase else do the normal full installation.
+
+This allows using `pkgs.ufetch.override` so people can choose to not install the full package.
+
+edit: sent a pr to your fork https://github.com/mrtnvgr/nixpkgs/pull/1

@@ -1,43 +1,31 @@
-From: "ProxyVT" <tikit.us@outlook.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.nvidiaPackages.legacy_470: add patches for compatibility with kernel 6.12 or older
-Date: Thu, 21 Nov 2024 16:55:33 +0000
-Message-ID: <357937.patch.11b2466fcd17@nixpkgs.nixlore.dev>
-In-Reply-To: <357937@nixpkgs.nixlore.dev>
-References: <357937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 16:56:50 +0000
+Message-ID: <357830.rc1852520016@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.rc1852360924@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.rc1852360924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357937/commits/11b2466fcd17d06e217937af76f3bbc3a1251424
-X-GitHub-Login: ProxyVT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852520016
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +            rsync -a --chmod=u=rwX,go=rX "${cfg.package}/share/$dir" "${cfg.dataDir}/"
+> +          fi
+> +        done
+> +      '';
+> +    };
+> +
+> +    # If the service user is not dynamic, a normal group must exist
+> +    users.groups = lib.mkIf ((!isDynamicUser) && (cfg.group == "omnom")) { omnom = { }; };
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index df965b6175fc..319839f43df8 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -151,6 +151,11 @@ rec {
-         hash = "sha256-XcPjyvKRLU5W88szWEqiWfJHFtm1IGr9jBzyt9qtdWQ=";
-       };
-       patchset = [
-+        "0001-Fix-conftest-to-ignore-implicit-function-declaration.patch"
-+        "0002-Fix-conftest-to-use-a-short-wchar_t.patch"
-+        "0003-Fix-conftest-to-use-nv_drm_gem_vmap-which-has-the-se.patch"
-+        "kernel-6.10.patch"
-+        "kernel-6.12.patch"
-       ];
-     in
-     generic {
-@@ -160,6 +165,8 @@ rec {
-       settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
-       persistencedSha256 = "sha256-iYoSib9VEdwjOPBP1+Hx5wCIMhW8q8cCHu9PULWfnyQ=";
- 
-+      prePatch = "pushd kernel";
-+      postPatch = "popd";
-       patches = (map (patch: "${aurPatches}/${patch}") patchset);
-     };
- 
+Currently, you can't register users from the command line if the service is running as a `DynamicUser`. This is because the Omnom CLI tool runs as the user that starts it and it requires that all the files it needs are in its CWD.
+
+As such, you'd need to cd into `dataDir` and run the command, but normal users/groups can't access the `DynamicUser`'s work directory.
+
+Another use-case is if you want to run the service as a normal user in your system.

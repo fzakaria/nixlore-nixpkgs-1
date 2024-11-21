@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] p4: fix darwin build
-Date: Thu, 21 Nov 2024 13:46:12 +0000
-Message-ID: <357910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p4: fix darwin build
+Date: Thu, 21 Nov 2024 13:46:13 +0000
+Message-ID: <357910.patch.8668fe03715c@nixpkgs.nixlore.dev>
+In-Reply-To: <357910@nixpkgs.nixlore.dev>
+References: <357910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357910/commits/8668fe03715ca1f58ec67b3fd7039f9035dcf9cb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357381.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 0a54d674cb3bd708b34c6b76ee6fed2f0dfb19af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357910
-base-commit: 5d0d7069040b3dd4af6df4d3e5a178c834ae6e26
+ pkgs/applications/version-management/p4/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
+index ec01f86a3af0..94bbd7cb0df9 100644
+--- a/pkgs/applications/version-management/p4/default.nix
++++ b/pkgs/applications/version-management/p4/default.nix
+@@ -62,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: rec {
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ "-sOSVER=26" ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       "-sOSVER=1013"
+-      "-sMACOSX_SDK=${emptyDirectory}"
+       "-sLIBC++DIR=${lib.getLib stdenv.cc.libcxx}/lib"
+     ];
+ 
+@@ -81,6 +80,10 @@ stdenv.mkDerivation (finalAttrs: rec {
+       (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.cc.version "11.0.0"))
+       [ "-include" "limits" "-include" "thread" ];
+ 
++  preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export MACOSX_SDK=$SDKROOT
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+     jam $jamFlags -j$NIX_BUILD_CORES p4

@@ -1,23 +1,24 @@
 From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskellPackages: fixes for pkgsCross.ucrt64
-Date: Thu, 21 Nov 2024 02:22:11 +0000
-Message-ID: <357744.rc1851225790@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 02:24:22 +0000
+Message-ID: <357744.rc1851227205@nixpkgs.nixlore.dev>
 In-Reply-To: <357744.patch.13bffd835b74@nixpkgs.nixlore.dev>
 References: <357744@nixpkgs.nixlore.dev> <357744.patch.13bffd835b74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357744#discussion_r1851225790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357744#discussion_r1851227205
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -109,6 +109,7 @@
->          # they seem to lead to `too many sections` errors when building base for
->          # profiling.
->          ++ lib.optionals (!stdenv.targetPlatform.isWindows) [ "split_sections" ]
-> +        ++ lib.optionals stdenv.targetPlatform.isWindows [ "no_split_sections" ]
+> @@ -208,6 +217,10 @@
+>             then ./Cabal-at-least-3.6-paths-fix-cycle-aarch64-darwin.patch
+>             else ./Cabal-3.12-paths-fix-cycle-aarch64-darwin.patch)
+>          ]
+> +        ++ lib.optionals stdenv.targetPlatform.isWindows [
+> +          # https://gitlab.haskell.org/ghc/ghc/-/issues/23688
+> +          ./win32-no-hsc2hs.patch
 
-Couldn't build ghc without this.
-A bit strange that we were merely _not enabling_ split sections on windows when the comment says they are enabled by default on windows and cause issues
+I'm not sure whether this is really the way to go about it, but it does make Win32 build

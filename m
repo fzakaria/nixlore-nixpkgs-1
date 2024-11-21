@@ -1,15 +1,27 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx-greemdev: init at 1.2.76
-Date: Thu, 21 Nov 2024 10:53:19 +0000
-Message-ID: <353897.c2490786357@nixpkgs.nixlore.dev>
-In-Reply-To: <353897@nixpkgs.nixlore.dev>
-References: <353897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/conduwuit: init
+Date: Thu, 21 Nov 2024 12:08:33 +0000
+Message-ID: <353651.rc1851939212@nixpkgs.nixlore.dev>
+In-Reply-To: <353651.rc1828347906@nixpkgs.nixlore.dev>
+References: <353651@nixpkgs.nixlore.dev> <353651.rc1828347906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353897#issuecomment-2490786357
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1851939212
+X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was thinking `ryujinx-qol` at first too, and while I like that name more and think that there's not going to be other comparable projects popping up in the *near* future, I do think that it might be easier to find out more about the GreemDev fork by for example googling the `ryujinx-greemdev` package name or seeing it and making a quicker mental link to what it might be. So i'll just roll with that.
+> diff --git a/nixos/modules/services/matrix/conduwuit.nix b/nixos/modules/services/matrix/conduwuit.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [
+> +          "@system-service"
+> +          "~@privileged"
+> +        ];
+> +        StateDirectory = "conduwuit";
+
+It is actually quite easy I'll just write a suggestion

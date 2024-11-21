@@ -1,27 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/omnom: init module
-Date: Thu, 21 Nov 2024 16:53:25 +0000
-Message-ID: <357830.rc1852514047@nixpkgs.nixlore.dev>
-In-Reply-To: <357830.rc1852359725@nixpkgs.nixlore.dev>
-References: <357830@nixpkgs.nixlore.dev> <357830.rc1852359725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php84: 8.4.0RC4 -> 8.4.1
+Date: Thu, 21 Nov 2024 16:53:50 +0000
+Message-ID: <357904.c2491769829@nixpkgs.nixlore.dev>
+In-Reply-To: <357904@nixpkgs.nixlore.dev>
+References: <357904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852514047
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357904#issuecomment-2491769829
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +      # These need to be present in the working directory
-> +      preStart = ''
-> +        for dir in templates; do
-> +          if [ ! -e "${cfg.dataDir}"/$dir ]; then
-> +            rsync -a --chmod=u=rwX,go=rX "${cfg.package}/share/$dir" "${cfg.dataDir}/"
-> +          fi
-> +        done
-> +      '';
-
-Does it make sense to always rsync the templates (without conditions)? That way, they're always the same as the ones in the package.
+This should also be backported to 24.11

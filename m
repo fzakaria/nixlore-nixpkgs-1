@@ -1,36 +1,19 @@
-From: "ilovethensa" <ilovethensa@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jellyfin hardware acceleration crashes after update
-Date: Wed, 20 Nov 2024 22:03:15 +0000
-Message-ID: <356535.c2489628946@nixpkgs.nixlore.dev>
-In-Reply-To: <356535@nixpkgs.nixlore.dev>
-References: <356535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Thu, 21 Nov 2024 01:02:25 +0000
+Message-ID: <356339.c2489852365@nixpkgs.nixlore.dev>
+In-Reply-To: <356339@nixpkgs.nixlore.dev>
+References: <356339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356535#issuecomment-2489628946
-X-GitHub-Login: ilovethensa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2489852365
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I see mention of a [similar issue here](https://github.com/jellyfin/jellyfin/issues/12076) that seems related to opencl versions, so perhaps other library versions included in your update are responsible for this regression.
-> 
-> This is very possible I think. I'm pretty sure Jellyfin mainly uses OpenCL for certain subtitle operations and hardware accelerated HDR-to-SDR tone mapping. Tone mapping doesn't seem to be the culprit based on the logs given here, but DVDSUB format subtitles do appear to be present. If I recall correctly, DVDSBUB is an image-based format, and Jellyfin may try to use OpenCL to accelerate scaling/conversion/embedding.
-> 
-> Unfortunately it seems like Intel CPUs prior to Gen 12 have been moved to legacy support in `intel-compute-runtime` according to [their repository](https://github.com/intel/compute-runtime/blob/master/LEGACY_PLATFORMS.md), so it seems like the legacy branch may need to be packaged separately as `intel-compute-runtime-legacy` or something? For now I'm pulling in the version of the package from 24.05 and it's working for me on my i5-8500t system, this is obviously not a long-term solution though.
-
-How did you manage to solve it? this is what i currently do, but it doesnt seem to  work
-```nix
-  hardware.opengl = {
-    # hardware.opengl in 24.05 and older
-    enable = true;
-    extraPackages = with inputs.nixpkgs-stable.legacyPackages.x86_64-linux; [
-      intel-media-driver
-      vaapiVdpau
-      intel-media-sdk
-      intel-compute-runtime
-    ];
-  };
-  ```
-```nix
-nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.05";
+@roman3pm It's ready for testing. Actually super easy. All you need to do is add this to your nixos config:
+```text
+disabledModules = [ "services/networking/zapret.nix" ];
 ```
+Then copy-paste https://github.com/NixOS/nixpkgs/blob/2cde9592dfba6ea3a95d6cece22a328927908864/nixos/modules/services/networking/zapret.nix and import it as a regular module. Switch and test.

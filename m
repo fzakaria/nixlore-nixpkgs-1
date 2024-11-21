@@ -1,57 +1,31 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] perlPackages.DBDmysql: 4.050 -> 5.010
-Date: Thu, 21 Nov 2024 07:11:49 +0000
-Message-ID: <357774.patch.6dcdf8a0fe45@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] mariadb-server: use DBDMariaDB insteady of mysql
+Date: Thu, 21 Nov 2024 07:11:50 +0000
+Message-ID: <357774.patch.9f6ea15cc0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <357774@nixpkgs.nixlore.dev>
 References: <357774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774/commits/6dcdf8a0fe45795342dfea9cfe6215de781149d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774/commits/9f6ea15cc0b214dc1215be921d3cd32e81f38a48
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ea5b2e8d78b1..810978657440 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7194,17 +7194,29 @@ with self; {
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index a178e1fa28e4..921510a07f91 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -26,7 +26,7 @@ let
  
-   DBDmysql = buildPerlPackage {
-     pname = "DBD-mysql";
--    version = "4.050";
-+    version = "5.010";
+     libExt = stdenv.hostPlatform.extensions.sharedLibrary;
  
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DV/DVEEDEN/DBD-mysql-4.050.tar.gz";
--      hash = "sha256-T0hUH/FaCnQF92rcEPgWJ8M5lvv1bJXCbAlERMCSjXg=";
-+      url = "mirror://cpan/authors/id/D/DV/DVEEDEN/DBD-mysql-5.010.tar.gz";
-+      hash = "sha256-LKL/Odk+idT3RG5fD68DgF6RZ+6bigS6fLJG4stG7uc=";
-     };
+-    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
++    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDMariaDB DBI TermReadKey ]);
  
--    buildInputs = [ pkgs.libmysqlclient DevelChecklib TestDeep TestDistManifest TestPod ];
-+    nativeBuildInputs = [
-+      pkgs.mysql80 # for mysql_config
-+    ];
-+    buildInputs = [
-+      DevelChecklib
-+      TestDeep
-+      TestDistManifest
-+      TestPod
-+      pkgs.libmysqlconnectorcpp
-+      pkgs.libxcrypt
-+      pkgs.openssl
-+      pkgs.zstd
-+    ];
-     propagatedBuildInputs = [ DBI ];
- 
--    doCheck = false;
-+    doCheck = false; # require running database
- 
-   #  makeMakerFlags = "MYSQL_HOME=${mysql}";
-     meta = {
+     common = rec { # attributes common to both builds
+       inherit version;

@@ -1,49 +1,124 @@
-From: "n-hass" <n-hass@users.noreply.github.com>
+From: "Nicholas Hassan" <nick@hassan.host>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duti: update to new darwin SDK pattern
-Date: Thu, 21 Nov 2024 02:29:16 +0000
-Message-ID: <357745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duti: update to new darwin SDK pattern
+Date: Thu, 21 Nov 2024 02:29:17 +0000
+Message-ID: <357745.patch.ed8e72640cb2@nixpkgs.nixlore.dev>
+In-Reply-To: <357745@nixpkgs.nixlore.dev>
+References: <357745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357745/commits/ed8e72640cb29a8792e99b7aabc740ccd7ebb7fb
 X-GitHub-Login: n-hass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches the configure steps to skip some unnecessary SDK checks, and nixfmt the package file.
+remove old SDK, patch build configure checks
 
-Part of #354146.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Nicholas Hassan <nick@hassan.host>
 ---
+ .../darwin/duti/buildConfigure.patch          | 31 +++++++++++++++++++
+ pkgs/os-specific/darwin/duti/default.nix      | 24 ++++++++------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 3 files changed, 46 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/os-specific/darwin/duti/buildConfigure.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357745
-base-commit: 0d509f76348df0f2ef9c913bbbdec30d2e69f2e3
+diff --git a/pkgs/os-specific/darwin/duti/buildConfigure.patch b/pkgs/os-specific/darwin/duti/buildConfigure.patch
+new file mode 100644
+index 000000000000..e4b29387af06
+--- /dev/null
++++ b/pkgs/os-specific/darwin/duti/buildConfigure.patch
+@@ -0,0 +1,31 @@
++diff --git a/Makefile.in b/Makefile.in
++index d5c9fda..a596462 100644
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -14,10 +14,7 @@ DUTI_BUILD_DATE=@build_date@
++ 
++ CC=		@CC@
++ FRAMEWORKS=	-framework ApplicationServices -framework CoreFoundation
++-OPTOPTS=	-isysroot @macosx_sdk@ \
++-			@macosx_arches@ \
++-			-mmacosx-version-min=@macosx_dep_target@ \
++-			@OPTOPTS@
+++OPTOPTS=	@OPTOPTS@
++ 
++ LIBS=		@LIBS@
++ LDFLAGS=	@LDFLAGS@ ${LIBS}
++diff --git a/configure.ac b/configure.ac
++index 815f395..05caaed 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -15,8 +15,8 @@ AC_PROG_CC
++ AC_PROG_INSTALL
++ 
++ AC_CANONICAL_SYSTEM
++-DUTI_CHECK_SDK
++-DUTI_CHECK_DEPLOYMENT_TARGET
+++#DUTI_CHECK_SDK
+++#DUTI_CHECK_DEPLOYMENT_TARGET
++ 
++ # function checks
++ AC_CHECK_FUNC(strlcpy,have_strlcpy=yes,)
+diff --git a/pkgs/os-specific/darwin/duti/default.nix b/pkgs/os-specific/darwin/duti/default.nix
+index 87af500e98e4..6d46f002ae13 100644
+--- a/pkgs/os-specific/darwin/duti/default.nix
++++ b/pkgs/os-specific/darwin/duti/default.nix
+@@ -1,4 +1,9 @@
+-{stdenv, lib, fetchFromGitHub, autoreconfHook, ApplicationServices}:
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  autoreconfHook,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "duti";
+@@ -10,16 +15,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1pg4i6ghpib2gy1sqpml7dbnhr1vbr43fs2pqkd09i4w3nmgpic9";
+   };
+ 
+-  nativeBuildInputs = [autoreconfHook];
+-  buildInputs = [ApplicationServices];
+-  configureFlags = [
+-    "--with-macosx-sdk=/homeless-shelter"
+-
+-    # needed to prevent duti from trying to guess our sdk
+-    # NOTE: this is different than stdenv.hostPlatform.config!
+-    "--host=x86_64-apple-darwin18"
++  patches = [
++    ./buildConfigure.patch
+   ];
+ 
++  nativeBuildInputs = [ autoreconfHook ];
++
+   meta = with lib; {
+     description = "Command-line tool to select default applications for document types and URL schemes on Mac OS X";
+     longDescription = ''
+@@ -29,7 +30,10 @@ stdenv.mkDerivation rec {
+       a Microsoft Word document has a UTI of com.microsoft.word.doc. Using duti, the
+       user can change which application acts as the default handler for a given UTI.
+     '';
+-    maintainers = with maintainers; [matthewbauer n-hass];
++    maintainers = with maintainers; [
++      matthewbauer
++      n-hass
++    ];
+     platforms = platforms.darwin;
+     license = licenses.publicDomain;
+     homepage = "https://github.com/moretension/duti/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e060ad0a3d77..ab255d872ce1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19010,9 +19010,7 @@ with pkgs;
+ 
+   compressDrvWeb = callPackage ../build-support/compress-drv/web.nix { };
+ 
+-  duti = callPackage ../os-specific/darwin/duti {
+-    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+-  };
++  duti = callPackage ../os-specific/darwin/duti { };
+ 
+   dnstracer = callPackage ../tools/networking/dnstracer {
+     inherit (darwin) libresolv;

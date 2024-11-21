@@ -1,33 +1,68 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Requesting Electron on darwin
-Date: Thu, 21 Nov 2024 01:16:43 +0000
-Message-ID: <357731@nixpkgs.nixlore.dev>
+Subject: glfw: EGL library not found
+Date: Thu, 21 Nov 2024 01:20:40 +0000
+Message-ID: <357732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357731
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357732
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Describe the bug
 
-Since electron build from source pr there is a lot of packages that don't have darwin support like element when electron should in theory work on darwin
-
-### Steps to reproduce
-1. build `element-desktop` on a darwin machine
-2. The unsupported platform warning
-
-## Technical details
+GLFW tries to load libEGL but can't.
 ```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1`
+WARNING: GLFW: Error: 65542 Description: EGL: Library not found
+WARNING: GLFW: Failed to initialize Window
+```
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Run a GLFW application, for example I'm trying to use Raylib
+
+## Expected behavior
+
+GLFW manages to load libEGL, and the application starts properly.
+
+## Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.8, NixOS, 25.05 (Warbler), 25.05.20241117.2b45d4a`
  - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/jfdpyszsgvsnz68y36qi65irx7r6a52q-source`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.92.0-devpre20241109_d0e0969
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/diniamo/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/diniamo/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/diniamo/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/diniamo/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/yrgvc5r60s08ykwrfls47jk1xmqqqrvb-lix-patched-2.92.0-devpre20241109_d0e0969/share`
+ - nixpkgs: `/nix/store/r5kb5jhbzr07ybvkfqx42z63lqnxbq57-source`
 ```
+
+Do note though, that this issue isn't present on my system nixpkgs.
+
+## Notify maintainers
+
+@MarcWeber @Scrumplex @Twey 
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/357731
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357732

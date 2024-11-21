@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/39] python312Packages.llama-index-readers-txtai: 0.2.0 -> 0.3.0
-Date: Thu, 21 Nov 2024 09:27:07 +0000
-Message-ID: <357838.patch.25495a31da44@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/39] python312Packages.llama-index-readers-twitter: 0.2.0 -> 0.3.0
+Date: Thu, 21 Nov 2024 09:27:08 +0000
+Message-ID: <357838.patch.9917a494deec@nixpkgs.nixlore.dev>
 In-Reply-To: <357838@nixpkgs.nixlore.dev>
 References: <357838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357838/commits/25495a31da4475cba467b4ed9cf59154a86de17f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357838/commits/9917a494deec3f0ba24e26b4a1b76e1542bbe324
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-readers-txtai/default.nix      | 4 ++--
+ .../python-modules/llama-index-readers-twitter/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-txtai/default.nix b/pkgs/development/python-modules/llama-index-readers-txtai/default.nix
-index 6cf4a9fb87f4..4024b1c33f95 100644
---- a/pkgs/development/python-modules/llama-index-readers-txtai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-txtai/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-readers-twitter/default.nix b/pkgs/development/python-modules/llama-index-readers-twitter/default.nix
+index 51bc5d549976..6cc9844dcbc3 100644
+--- a/pkgs/development/python-modules/llama-index-readers-twitter/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-twitter/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "llama-index-readers-txtai";
+   pname = "llama-index-readers-twitter";
 -  version = "0.2.0";
 +  version = "0.3.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_readers_txtai";
+     pname = "llama_index_readers_twitter";
      inherit version;
--    hash = "sha256-jaCg3TeMkBKHtZRxpa5KrQb+uGP95qN1nWtrE08Oq98=";
-+    hash = "sha256-N5FiwVZ+KWEQlcfVqHVcHJHzRb6Ct+iR2Dc+Wee7y+M=";
+-    hash = "sha256-1bxg/tbv5NrMezm9OQUojiQGutv+yhWY4gkeUXb4z2o=";
++    hash = "sha256-I7xZQj/Kpwl6D0ltNuKI7TYoQVD9lBiM6I63C23hCwY=";
    };
  
    build-system = [ poetry-core ];

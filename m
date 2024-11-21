@@ -1,19 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.120.1 -> 1.121.0
-Date: Thu, 21 Nov 2024 16:33:31 +0000
-Message-ID: <357683.r2452035446@nixpkgs.nixlore.dev>
-In-Reply-To: <357683@nixpkgs.nixlore.dev>
-References: <357683@nixpkgs.nixlore.dev>
+Subject: Re: Cannot update system due to apple-sdk not being available in x86_64
+Date: Thu, 21 Nov 2024 16:39:39 +0000
+Message-ID: <357646.c2491736461@nixpkgs.nixlore.dev>
+In-Reply-To: <357646@nixpkgs.nixlore.dev>
+References: <357646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357683#pullrequestreview-2452035446
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357646#issuecomment-2491736461
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+My system built with the new commit, thanks!

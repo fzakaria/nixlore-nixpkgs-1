@@ -1,31 +1,20 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mariadb-server: use DBDMariaDB insteady of mysql
-Date: Thu, 21 Nov 2024 07:11:50 +0000
-Message-ID: <357774.patch.9f6ea15cc0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <357774@nixpkgs.nixlore.dev>
-References: <357774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/libreswan: use `environment.etc."ipsec.secrets".text`
+Date: Thu, 21 Nov 2024 07:18:51 +0000
+Message-ID: <357775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774/commits/9f6ea15cc0b214dc1215be921d3cd32e81f38a48
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357775
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357626.
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index a178e1fa28e4..921510a07f91 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -26,7 +26,7 @@ let
- 
-     libExt = stdenv.hostPlatform.extensions.sharedLibrary;
- 
--    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
-+    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDMariaDB DBI TermReadKey ]);
- 
-     common = rec { # attributes common to both builds
-       inherit version;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357775
+base-commit: ed0df4219023059056a0d23d9d5b680d5133b9ca

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: move to `by-name`
-Date: Thu, 21 Nov 2024 23:08:36 +0000
-Message-ID: <357828.reopened.1732230516@nixpkgs.nixlore.dev>
-In-Reply-To: <357828@nixpkgs.nixlore.dev>
-References: <357828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdesvn: init at 2.1
+Date: Thu, 21 Nov 2024 23:10:18 +0000
+Message-ID: <357893.c2492539658@nixpkgs.nixlore.dev>
+In-Reply-To: <357893@nixpkgs.nixlore.dev>
+References: <357893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357893#issuecomment-2492539658
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@SuperSandro2000 I didn't find one.

@@ -1,21 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-alloydb-auth-proxy: init at 1.11.3
-Date: Thu, 21 Nov 2024 18:37:14 +0000
-Message-ID: <357420.r2452332946@nixpkgs.nixlore.dev>
-In-Reply-To: <357420@nixpkgs.nixlore.dev>
-References: <357420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hieroglyphic: 1.1.0 -> 2.1.0
+Date: Thu, 21 Nov 2024 18:39:40 +0000
+Message-ID: <357401.rc1852670357@nixpkgs.nixlore.dev>
+In-Reply-To: <357401.rc1852116097@nixpkgs.nixlore.dev>
+References: <357401@nixpkgs.nixlore.dev> <357401.rc1852116097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357420#pullrequestreview-2452332946
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357401#discussion_r1852670357
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/hi/hieroglyphic/package.nix b/pkgs/by-name/hi/hieroglyphic/package.nix
+> @@ -19,18 +19,18 @@
+> [...]
+> +  version = "2.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "FineFindus";
+>      repo = "Hieroglyphic";
+>      rev = "refs/tags/v${finalAttrs.version}";
+> -    hash = "sha256-8UUFatJwtxqumhHd0aiPk6nKsaaF/jIIqMFxXye0X8U=";
+> +    hash = "sha256-bRxG+NHwHPJ2J/zTFks6M/Uy7XQ0cm8FBzlBC4yORm4=";
 
-Please squash your changes into just two commits:
-* `maintainers: add ShawnToubeau`
-* `google-alloy-db-auth-proxy: init at 1.11.3`
-
-Otherwise LGTM aside from minor nitpicks. Welcome to Nixpkgs!
+Very weird that darwin gets a different hash. Will try to compare the directories.

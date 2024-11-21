@@ -1,131 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.uproot: 5.5.0 -> 5.5.1
-Date: Thu, 21 Nov 2024 16:57:53 +0000
-Message-ID: <357938.patch.2aed365b52a9@nixpkgs.nixlore.dev>
-In-Reply-To: <357938@nixpkgs.nixlore.dev>
-References: <357938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] wizarr: init at 4.1.1
+Date: Thu, 21 Nov 2024 16:58:07 +0000
+Message-ID: <357939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357938/commits/2aed365b52a91562ba2866a63003be1497a48c2d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/uproot5/compare/refs/tags/v5.5.0...v5.5.1
+Closes #357009
 
-Changelog: https://github.com/scikit-hep/uproot5/releases/tag/v5.5.1
+Currently stuck on how to make the service work — I'll probably have to read more systemd docs and how gunicorn launches the server (the server either gets stuck indefinitely or instantly quits with a service inactive error). The server itself works though
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/uproot/default.nix         | 73 ++++++++++---------
- 1 file changed, 39 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
-index 2fea117b29aa..196879d2e17e 100644
---- a/pkgs/development/python-modules/uproot/default.nix
-+++ b/pkgs/development/python-modules/uproot/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -26,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "uproot";
--  version = "5.5.0";
-+  version = "5.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scikit-hep";
-     repo = "uproot5";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-letdC246I9LDqEnLCOTz51cBnQGbkrsR/i7UN6EMcDA=";
-+    hash = "sha256-a5gCsv8iBUUASHCJIpxFbgBXTSm/KJOTt6fvSvP/Lio=";
-   };
- 
-   build-system = [
-@@ -63,45 +64,49 @@ buildPythonPackage rec {
-     export HOME="$(mktemp -d)"
-   '';
- 
--  disabledTests = [
--    # Tests that try to download files
--    "test_descend_into_path_classname_of"
--    "test_fallback"
--    "test_file"
--    "test_fsspec_cache_http"
--    "test_fsspec_cache_http_directory"
--    "test_fsspec_chunks"
--    "test_fsspec_globbing_http"
--    "test_fsspec_writing_http"
--    "test_fsspec_writing_memory"
--    "test_fsspec_writing_ssh"
--    "test_http"
--    "test_http_fallback"
--    "test_http_multipart"
--    "test_http_port"
--    "test_http_size"
--    "test_http_size_port"
--    "test_issue_1054_filename_colons"
--    "test_multiple_page_lists"
--    "test_no_multipart"
--    "test_open_fsspec_github"
--    "test_open_fsspec_http"
--    "test_open_fsspec_ss"
--    "test_pickle_roundtrip_http"
--    "test_split_ranges_if_large_file_in_http"
--    # Cyclic dependency with dask-awkward
--    "test_dask_duplicated_keys"
--    "test_decompression_executor_for_dask"
--    "test_decompression_threadpool_executor_for_dask"
--  ];
-+  disabledTests =
-+    [
-+      # Tests that try to download files
-+      "test_descend_into_path_classname_of"
-+      "test_fallback"
-+      "test_fsspec_cache_http"
-+      "test_fsspec_cache_http_directory"
-+      "test_fsspec_chunks"
-+      "test_fsspec_globbing_http"
-+      "test_http"
-+      "test_http_fallback_workers"
-+      "test_http_multipart"
-+      "test_http_port"
-+      "test_http_size"
-+      "test_http_size_port"
-+      "test_http_workers"
-+      "test_issue176"
-+      "test_issue176_again"
-+      "test_issue_1054_filename_colons"
-+      "test_no_multipart"
-+      "test_open_fsspec_github"
-+      "test_open_fsspec_http"
-+      "test_pickle_roundtrip_http"
-+
-+      # Cyclic dependency with dask-awkward
-+      "test_dask_duplicated_keys"
-+      "test_decompression_executor_for_dask"
-+      "test_decompression_threadpool_executor_for_dask"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Tries to connect to localhost:22
-+      # PermissionError: [Errno 1] Operation not permitted
-+      "test_open_fsspec_ssh"
-+    ];
- 
-   disabledTestPaths = [
-     # Tests that try to download files
-     "tests/test_0066_fix_http_fallback_freeze.py"
--    "tests/test_0088_read_with_http.py"
-     "tests/test_0220_contiguous_byte_ranges_in_http.py"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   pythonImportsCheck = [ "uproot" ];
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357939
+base-commit: 4c79ccf34dd28eefb9920998ab3b621f4eccd71d

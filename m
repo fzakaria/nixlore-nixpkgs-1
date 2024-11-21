@@ -1,44 +1,54 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ladybird: 0-unstable-2024-11-06 -> 0-unstable-2024-11-21
-Date: Thu, 21 Nov 2024 20:53:14 +0000
-Message-ID: <357995.patch.c3c14a9947d6@nixpkgs.nixlore.dev>
-In-Reply-To: <357995@nixpkgs.nixlore.dev>
-References: <357995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pied: init at 0.3.0
+Date: Thu, 21 Nov 2024 20:53:20 +0000
+Message-ID: <357976.rc1852875830@nixpkgs.nixlore.dev>
+In-Reply-To: <357976.patch.f14c946931a6@nixpkgs.nixlore.dev>
+References: <357976@nixpkgs.nixlore.dev> <357976.patch.f14c946931a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357995/commits/c3c14a9947d6c725d54290a735b64dc2160badd3
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357976#discussion_r1852875830
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/networking/browsers/ladybird/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  pubspecLock = lib.importJSON ./pubspec.lock.json;
+> +
+> +  nativeBuildInputs = [
+> +    libunwind
+> +    gst_all_1.gstreamermm
+> +    orc
+> +  ];
 
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index 1a61d7cf77a3..1d80cfc82b67 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -49,17 +49,17 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ladybird";
--  version = "0-unstable-2024-11-06";
-+  version = "0-unstable-2024-11-21";
- 
-   src = fetchFromGitHub {
-     owner = "LadybirdWebBrowser";
-     repo = "ladybird";
--    rev = "ad1ba30b27ff2802b6e743c6b8970e4bd1309dfc";
--    hash = "sha256-vrRkUTWHm+2GTJ3axO2oPJ0gKyMSH8Reh3TjYYze/Io=";
-+    rev = "6dc61f895db424e1ab245a7d4d219c6054a31ce3";
-+    hash = "sha256-lEE2cfnQMSBi7+d34dbiuE5lwiGOzW1384/ohC+cf7I=";
-   };
- 
-   postPatch = ''
--    sed -i '/iconutil/d' Ladybird/CMakeLists.txt
-+    sed -i '/iconutil/d' UI/CMakeLists.txt
- 
-     # Don't set absolute paths in RPATH
-     substituteInPlace Meta/CMake/lagom_install_options.cmake \
+```suggestion
+  strictDeps = true;
+
+  buildInputs = [
+    gst_all_1.gst-plugins-base
+  ];
+```
+
+Using `strictDeps = true;` will reveal that these dependenies do not belong in `nativeBuildInputs`, since they are not build-time-only dependencies.
+
+Also, even though there are warnings about the `libunwind` and `orc` .pc files not being found, they are not errors, so `libunwind` and `orc` doesn't *need* to be added here.
+
+
+Looking in the pkg-config errors you might have seen that these were not found:
+`gstreamer-1.0.pc`
+`gstreamer-app-1.0.pc`
+
+
+
+Using `nix-locate` (from the `nix-index` project) to search nixpkgs outputs, we can find that
+`gstreamer-1.0.pc` is inside `gst_all_1.gstreamer`
+and
+`gstreamer-app-1.0.pc` is inside `gst_all_1.gst-plugins-base` 
+
+`gst_all_1.gst-plugins-base` propagates 
+`gst_all_1.gstreamer` so only using `gst_all_1.gst-plugins-base` is enough.
+
+Your solution of using `gst_all_1.gstreamermm` only worked because it propagates `gst_all_1.gst-plugins-base`

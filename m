@@ -1,47 +1,45 @@
-From: "BarrOff" <58253563+BarrOff@users.noreply.github.com>
+From: "pdietl" <pdietl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autofs5: enable NIS support
-Date: Thu, 21 Nov 2024 09:04:24 +0000
-Message-ID: <357833.patch.94663b45661a@nixpkgs.nixlore.dev>
-In-Reply-To: <357833@nixpkgs.nixlore.dev>
-References: <357833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] Add build-support/elf-utils
+Date: Thu, 21 Nov 2024 09:05:35 +0000
+Message-ID: <357834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357833/commits/94663b45661af92d271220d953b11c57537d5d39
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357834
+X-GitHub-Login: pdietl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current package does not support reading NIS maps of autofs
-templates. Adding the libnsl.dev package to buildInputs lets the
-configure script detect rpcsvc/ypclnt.h which enables support for NIS.
+## Things done
 
-(cherry picked from commit 98df2b0a6703a56470754a21bcf07d6d5ff9aa2d)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/au/autofs5/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/au/autofs5/package.nix b/pkgs/by-name/au/autofs5/package.nix
-index d308ba6594e2..e6595ead5466 100644
---- a/pkgs/by-name/au/autofs5/package.nix
-+++ b/pkgs/by-name/au/autofs5/package.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, flex, bison, linuxHeaders, libtirpc, mount, umount, nfs-utils, e2fsprogs
- , libxml2, libkrb5, kmod, openldap, sssd, cyrus_sasl, openssl, rpcsvc-proto, pkgconf
--, fetchpatch
-+, fetchpatch, libnsl
- }:
- 
- stdenv.mkDerivation rec {
-@@ -48,9 +48,9 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ linuxHeaders libtirpc libxml2 libkrb5 kmod openldap sssd
--                  openssl cyrus_sasl rpcsvc-proto ];
-+                  openssl cyrus_sasl rpcsvc-proto libnsl ];
- 
--  nativeBuildInputs = [ flex bison pkgconf ];
-+  nativeBuildInputs = [ flex bison pkgconf libnsl.dev ];
- 
-   meta = {
-     description = "Kernel-based automounter";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357834
+base-commit: c0451e363899513045f9d63e85ab3d8d88708e33

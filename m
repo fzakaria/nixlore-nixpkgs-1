@@ -1,136 +1,118 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] pdfposter: move to by-name
-Date: Thu, 21 Nov 2024 07:28:22 +0000
-Message-ID: <357786.patch.f3f39d36522d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] acpic: move to by-name
+Date: Thu, 21 Nov 2024 07:28:23 +0000
+Message-ID: <357786.patch.aebed39d0cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/f3f39d36522dd895070caba56371ef056d66542f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/aebed39d0cb6987526361fac5b996e227d096b6c
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pdfposter/default.nix | 45 --------------------
- pkgs/by-name/pd/pdfposter/package.nix        | 45 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  1 -
- 3 files changed, 45 insertions(+), 46 deletions(-)
- delete mode 100644 pkgs/applications/misc/pdfposter/default.nix
- create mode 100644 pkgs/by-name/pd/pdfposter/package.nix
+ pkgs/applications/misc/acpic/default.nix | 36 ------------------------
+ pkgs/by-name/ac/acpic/package.nix        | 36 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  1 -
+ 3 files changed, 36 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/applications/misc/acpic/default.nix
+ create mode 100644 pkgs/by-name/ac/acpic/package.nix
 
-diff --git a/pkgs/applications/misc/pdfposter/default.nix b/pkgs/applications/misc/pdfposter/default.nix
+diff --git a/pkgs/applications/misc/acpic/default.nix b/pkgs/applications/misc/acpic/default.nix
 deleted file mode 100644
-index ff7d97969e43..000000000000
---- a/pkgs/applications/misc/pdfposter/default.nix
+index eeef043f106e..000000000000
+--- a/pkgs/applications/misc/acpic/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{ lib, python3, fetchPypi }:
--let
--  localPython = python3.override {
--    self = localPython;
--    packageOverrides = self: super: {
--      # Can be removed once this is merged
--      # https://gitlab.com/pdftools/pdfposter/-/merge_requests/7
--      pypdf2 = super.pypdf2.overridePythonAttrs (oldAttrs: rec {
--        version = "2.11.1";
--        format = "setuptools";
--        src = fetchPypi {
--          pname = "PyPDF2";
--          inherit version;
--          hash = "sha256-PHut1RLCFxHrF4nC6tv5YnkonA+URS7lSoZHO/vv1zI=";
--        };
--      });
--    };
--  };
--in
--with localPython.pkgs; buildPythonApplication rec {
--  pname = "pdfposter";
--  version = "0.8.1";
--  format = "setuptools";
+@@ -1,36 +0,0 @@
+-{ lib
+-, fetchPypi
+-, python3Packages
+-}:
 -
--  propagatedBuildInputs = [ pypdf2 ];
+-python3Packages.buildPythonApplication rec {
+-  pname = "acpic";
+-  version = "1.0.0";
+-  pyproject = true;
 -
 -  src = fetchPypi {
--    pname = "pdftools.pdfposter";
--    inherit version;
--    hash = "sha256-yWFtHgVKAWs4dRlSk8t8cB2KBJeBOa0Frh3BLR9txS0=";
+-    inherit version pname;
+-    hash = "sha256-vQ9VxCNbOmqHIY3e1wq1wNJl5ywfU2tm62gDg3vKvcg=";
 -  };
 -
--  pythonImportsCheck = [
--    "pdftools.pdfposter"
--    "pdftools.pdfposter.cmd"
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "pbr>=5.8.1,<6" "pbr"
+-  '';
+-
+-  nativeBuildInputs = with python3Packages; [
+-    pbr
+-    setuptools
 -  ];
 -
+-  # no tests
+-  doCheck = false;
+-
 -  meta = with lib; {
--    description = "Split large pages of a PDF into smaller ones for poster printing";
--    mainProgram = "pdfposter";
--    homepage = "https://pdfposter.readthedocs.io";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ wamserma ];
+-    description = "Daemon extending acpid event handling capabilities";
+-    mainProgram = "acpic";
+-    homepage = "https://github.com/psliwka/acpic";
+-    license = licenses.wtfpl;
+-    maintainers = with maintainers; [ aacebedo ];
 -  };
 -}
-diff --git a/pkgs/by-name/pd/pdfposter/package.nix b/pkgs/by-name/pd/pdfposter/package.nix
+diff --git a/pkgs/by-name/ac/acpic/package.nix b/pkgs/by-name/ac/acpic/package.nix
 new file mode 100644
-index 000000000000..ff7d97969e43
+index 000000000000..eeef043f106e
 --- /dev/null
-+++ b/pkgs/by-name/pd/pdfposter/package.nix
-@@ -0,0 +1,45 @@
-+{ lib, python3, fetchPypi }:
-+let
-+  localPython = python3.override {
-+    self = localPython;
-+    packageOverrides = self: super: {
-+      # Can be removed once this is merged
-+      # https://gitlab.com/pdftools/pdfposter/-/merge_requests/7
-+      pypdf2 = super.pypdf2.overridePythonAttrs (oldAttrs: rec {
-+        version = "2.11.1";
-+        format = "setuptools";
-+        src = fetchPypi {
-+          pname = "PyPDF2";
-+          inherit version;
-+          hash = "sha256-PHut1RLCFxHrF4nC6tv5YnkonA+URS7lSoZHO/vv1zI=";
-+        };
-+      });
-+    };
-+  };
-+in
-+with localPython.pkgs; buildPythonApplication rec {
-+  pname = "pdfposter";
-+  version = "0.8.1";
-+  format = "setuptools";
++++ b/pkgs/by-name/ac/acpic/package.nix
+@@ -0,0 +1,36 @@
++{ lib
++, fetchPypi
++, python3Packages
++}:
 +
-+  propagatedBuildInputs = [ pypdf2 ];
++python3Packages.buildPythonApplication rec {
++  pname = "acpic";
++  version = "1.0.0";
++  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "pdftools.pdfposter";
-+    inherit version;
-+    hash = "sha256-yWFtHgVKAWs4dRlSk8t8cB2KBJeBOa0Frh3BLR9txS0=";
++    inherit version pname;
++    hash = "sha256-vQ9VxCNbOmqHIY3e1wq1wNJl5ywfU2tm62gDg3vKvcg=";
 +  };
 +
-+  pythonImportsCheck = [
-+    "pdftools.pdfposter"
-+    "pdftools.pdfposter.cmd"
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pbr>=5.8.1,<6" "pbr"
++  '';
++
++  nativeBuildInputs = with python3Packages; [
++    pbr
++    setuptools
 +  ];
 +
++  # no tests
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Split large pages of a PDF into smaller ones for poster printing";
-+    mainProgram = "pdfposter";
-+    homepage = "https://pdfposter.readthedocs.io";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ wamserma ];
++    description = "Daemon extending acpid event handling capabilities";
++    mainProgram = "acpic";
++    homepage = "https://github.com/psliwka/acpic";
++    license = licenses.wtfpl;
++    maintainers = with maintainers; [ aacebedo ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 677cfb5c758d..4587335cdb7a 100644
+index 4587335cdb7a..6a1b226147f4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4895,7 +4895,6 @@ with pkgs;
+@@ -13387,7 +13387,6 @@ with pkgs;
+     pdfstudioviewer
+     ;
  
-   pdd = python3Packages.callPackage ../tools/misc/pdd { };
+-  acpic = callPackage ../applications/misc/acpic/default.nix { };
  
--  pdfposter = callPackage ../applications/misc/pdfposter { };
- 
-   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
- 
+   aeolus = callPackage ../applications/audio/aeolus { };
+   aeolus-stops = callPackage ../applications/audio/aeolus/stops.nix { };

@@ -1,27 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "fabianhjr-dealengine" <fabianhjr-dealengine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pay-respects: add `runtimeRules` and `aiIntegration` options
-Date: Thu, 21 Nov 2024 20:28:40 +0000
-Message-ID: <357425.rc1852837978@nixpkgs.nixlore.dev>
-In-Reply-To: <357425.rc1852767374@nixpkgs.nixlore.dev>
-References: <357425@nixpkgs.nixlore.dev> <357425.rc1852767374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: python3 -> python311
+Date: Thu, 21 Nov 2024 20:55:03 +0000
+Message-ID: <357355.r2452696261@nixpkgs.nixlore.dev>
+In-Reply-To: <357355@nixpkgs.nixlore.dev>
+References: <357355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357425#discussion_r1852837978
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357355#pullrequestreview-2452696261
+X-GitHub-Login: fabianhjr-dealengine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/pay-respects.nix b/nixos/modules/programs/pay-respects.nix
-> @@ -41,11 +47,49 @@ in
-> [...]
-> +        example = literalExpression ''
-> +          [
-> +            {
-> +              command = "xl";
-> +              match_err = [
-> +                {
-> +                  pattern = [
-> +                    "libxl: error: .* Permission denied"
+Approved.
 
-Thanks, that was my bad. I'm now suggesting `permission denied` in the pattern and and using `err_contains` to restrict it to `libxl` errors.
+Reviewed-by: fabianhjr-dealengine <fabianhjr-dealengine@users.noreply.github.com>

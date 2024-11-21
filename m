@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.asyncwhois: 1.1.5 -> 1.1.9
-Date: Thu, 21 Nov 2024 19:35:10 +0000
-Message-ID: <356900.merged.1732217710@nixpkgs.nixlore.dev>
-In-Reply-To: <356900@nixpkgs.nixlore.dev>
-References: <356900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] telegram-desktop: 5.7.1 -> 5.8.2
+Date: Thu, 21 Nov 2024 19:43:08 +0000
+Message-ID: <356727.r2452473017@nixpkgs.nixlore.dev>
+In-Reply-To: <356727@nixpkgs.nixlore.dev>
+References: <356727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356900
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356727#pullrequestreview-2452473017
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d984c910056b992a4fc75c1589bff530f41a98c.
+Been using this without problems.

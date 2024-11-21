@@ -1,15 +1,17 @@
 From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] containerd: 1.7.23 -> 2.0.0
-Date: Thu, 21 Nov 2024 09:56:50 +0000
-Message-ID: <356618.r2450831260@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 10:10:47 +0000
+Message-ID: <356618.r2450881419@nixpkgs.nixlore.dev>
 In-Reply-To: <356618@nixpkgs.nixlore.dev>
 References: <356618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#pullrequestreview-2450831260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#pullrequestreview-2450881419
 X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Kamillaova <Kamillaova@users.noreply.github.com>

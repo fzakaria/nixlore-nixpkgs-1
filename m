@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-player: init at unstable-2024-03-13
-Date: Thu, 21 Nov 2024 08:23:23 +0000
-Message-ID: <350710.rc1851565291@nixpkgs.nixlore.dev>
-In-Reply-To: <350710.rc1812778952@nixpkgs.nixlore.dev>
-References: <350710@nixpkgs.nixlore.dev> <350710.rc1812778952@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dmd
+Date: Thu, 21 Nov 2024 11:01:14 +0000
+Message-ID: <350898.c2490803000@nixpkgs.nixlore.dev>
+In-Reply-To: <350898@nixpkgs.nixlore.dev>
+References: <350898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350710#discussion_r1851565291
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350898#issuecomment-2490803000
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/pop-os/cosmic-player";
-> +    description = "Media Player for the COSMIC Desktop Environment";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ jh-devv ];
-> +    platforms = lib.platforms.linux;
-
-Not resolved?
+Hi all,
+After updating to nixos 24.11 I'm trying to install dmd but I still get build errors.
+When is supposed for dmd to get these fixes and be installable again?

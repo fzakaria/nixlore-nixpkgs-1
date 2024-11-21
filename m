@@ -1,17 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: avrlibc
-Date: Thu, 21 Nov 2024 21:30:25 +0000
-Message-ID: <357993.c2492377554@nixpkgs.nixlore.dev>
-In-Reply-To: <357993@nixpkgs.nixlore.dev>
-References: <357993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 21:30:30 +0000
+Message-ID: <357830.rc1852933087@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.rc1852369878@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.rc1852369878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357993#issuecomment-2492377554
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852933087
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, using `--impure`:
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +
+> +  # Run the service as a dynamic user if the user and group have not been set
+> +  isDynamicUser = with cfg; (user == "omnom") && (group == "omnom");
+> +in
+> +{
+> +  options = {
+> +    services.omnom = {
+> +      enable = lib.mkEnableOption "the omnom webpage bookmarking and snapshotting service.";
 
-> Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake, then pass `--impure` in order to allow use of environment variables.
+Usually I'd have something like "Omnom, a webpage bookmarking and snapshotting service"

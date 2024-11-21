@@ -1,101 +1,50 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] chromedriver: fix build failure on aarch64-darwin
-Date: Thu, 21 Nov 2024 15:25:12 +0000
-Message-ID: <357925.patch.fa533e193390@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] chromium: use newer rustc 1.77 -> 1.80 in preparation of M131
+Date: Thu, 21 Nov 2024 15:25:13 +0000
+Message-ID: <357925.patch.334e1ca4baea@nixpkgs.nixlore.dev>
 In-Reply-To: <357925@nixpkgs.nixlore.dev>
 References: <357925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357925/commits/fa533e193390d4db1442bb8fe9fb7b7dec63ab5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357925/commits/334e1ca4baeaa8d4411cf4b831cee2714ae5cd2e
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin seems to need `unzip` and chokes on `autoPatchelfHook`. Because
-linux now builds from source, the package has been updated to remove
-references to Linux-specific settings and build options, remove the
-conditionals checking for darwin, and adjust the platforms to reflect
-that the binary chromedriver is darwin-only.
+chromium expects nightly/bleeding edge rustc features which we enable in
+our stable rustc release by setting RUSTC_BOOTSTRAP=1.
 
-Fixes https://github.com/NixOS/nixpkgs/issues/329202
+The default rustc in 24.05 however is too old even with that workaround,
+but thankfully we also have 1.80 as opt-in. So we use that.
 
-(cherry picked from commit dc969616d4bec9af888548330cacd29b6c68404e)
+This is slightly closer to the rustc version we have in unstable (1.82)
+and unbreaks building the upcoming M131.
+
+Previously: bad7d0f1fabaa4dd0dc6a97a51fd2ac1efe5d9dd
 ---
- .../tools/selenium/chromedriver/binary.nix    | 42 ++++++++++---------
- 1 file changed, 23 insertions(+), 19 deletions(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/binary.nix b/pkgs/development/tools/selenium/chromedriver/binary.nix
-index d58dc30e5b15..f1d8413cf6ff 100644
---- a/pkgs/development/tools/selenium/chromedriver/binary.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/binary.nix
-@@ -1,16 +1,19 @@
--{ lib, stdenv, fetchurl, autoPatchelfHook
--, glib, nspr, nss, libxcb
--, testers, chromedriver
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  unzip,
-+  testers,
-+  chromedriver,
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index a9f09f4ebab1..6a2a7f4e78b3 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -23,7 +23,7 @@
  }:
  
  let
--  upstream-info = (import ../../../../applications/networking/browsers/chromium/upstream-info.nix).stable.chromedriver;
--  allSpecs = {
--    x86_64-linux = {
--      system = "linux64";
--      hash = upstream-info.hash_linux;
--    };
-+  upstream-info =
-+    (import ../../../../applications/networking/browsers/chromium/upstream-info.nix)
-+    .stable.chromedriver;
+-  stdenv = pkgs.rustc.llvmPackages.stdenv;
++  stdenv = pkgs.rustPackages_1_80.rustc.llvmPackages.stdenv;
  
-+  # See ./source.nix for Linux
-+  allSpecs = {
-     x86_64-darwin = {
-       system = "mac-x64";
-       hash = upstream-info.hash_darwin;
-@@ -22,21 +25,22 @@ let
-     };
-   };
+   # Helper functions for changes that depend on specific versions:
+   warnObsoleteVersionConditional = min-version: result:
+@@ -60,6 +60,8 @@ let
+         hardeningDisable = [ "format" ];
+       });
+       recompressTarball = callPackage ./recompress-tarball.nix { inherit chromiumVersionAtLeast; };
++      buildPackages = buildPackages // { rustc = buildPackages.rustPackages_1_80.rustc; };
++      pkgsBuildBuild = pkgsBuildBuild // { rustc = pkgsBuildBuild.rustPackages_1_80.rustc; };
+     });
  
--  spec = allSpecs.${stdenv.hostPlatform.system}
--    or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
--in stdenv.mkDerivation rec {
-+  spec =
-+    allSpecs.${stdenv.hostPlatform.system}
-+      or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
-+
-+  inherit (upstream-info) version;
-+in
-+stdenv.mkDerivation {
-   pname = "chromedriver";
--  version = upstream-info.version;
-+  inherit version;
- 
-   src = fetchurl {
-     url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/${spec.system}/chromedriver-${spec.system}.zip";
--    hash = spec.hash;
-+    inherit (spec) hash;
-   };
- 
--  nativeBuildInputs = [ autoPatchelfHook ];
--  buildInputs = lib.optionals (!stdenv.isDarwin) [
--    glib nspr nss libxcb
--  ];
-+  nativeBuildInputs = [ unzip ];
- 
-   installPhase = ''
-     install -m555 -D "chromedriver" $out/bin/chromedriver
-@@ -58,7 +62,7 @@ in stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ goibhniu primeos ];
-     # Note from primeos: By updating Chromium I also update Google Chrome and
-     # ChromeDriver.
--    platforms = attrNames allSpecs;
-+    platforms = platforms.darwin;
-     mainProgram = "chromedriver";
-   };
- }
+     browser = callPackage ./browser.nix {

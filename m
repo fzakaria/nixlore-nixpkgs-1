@@ -1,25 +1,27 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
-Date: Thu, 21 Nov 2024 16:15:26 +0000
-Message-ID: <354823.c2491674698@nixpkgs.nixlore.dev>
-In-Reply-To: <354823@nixpkgs.nixlore.dev>
-References: <354823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-discord: init
+Date: Thu, 21 Nov 2024 16:41:22 +0000
+Message-ID: <355025.rc1852493451@nixpkgs.nixlore.dev>
+In-Reply-To: <355025.patch.2a4291f2a1a3@nixpkgs.nixlore.dev>
+References: <355025@nixpkgs.nixlore.dev> <355025.patch.2a4291f2a1a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823#issuecomment-2491674698
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#discussion_r1852493451
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These failed builds are due to test cases of `arxiv.py` which establishes
-http connections to arxiv api, which in sandbox fails. 
+> diff --git a/nixos/modules/services/matrix/mautrix-discord.nix b/nixos/modules/services/matrix/mautrix-discord.nix
+> @@ -0,0 +1,469 @@
+> [...]
+> +}:
+> +# This module is an adaptation of the module for mautrix-meta in the same directory
+> +let
+> +  settingsFormat = pkgs.formats.yaml { };
+> +
+> +  upperConfig = config;
+> +  cfg = config.services.mautrix-discord;
+> +  upperCfg = cfg;
 
-I built the package with 
-
-```sh
-$ nix build --option sandbox false .#python3Packages.arxiv
-```
-
-Should I disable these tests on `arxiv.py` derivation or somehow disable
-sandbox on build?
+What's the point of this? Why not just use `cfg` everywhere?

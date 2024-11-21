@@ -1,19 +1,17 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: avoid potential script injection attack
-Date: Thu, 21 Nov 2024 09:45:17 +0000
-Message-ID: <357753.c2490594499@nixpkgs.nixlore.dev>
-In-Reply-To: <357753@nixpkgs.nixlore.dev>
-References: <357753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: 1.27.17 -> 1.27.19
+Date: Thu, 21 Nov 2024 09:46:27 +0000
+Message-ID: <357572.r2450805729@nixpkgs.nixlore.dev>
+In-Reply-To: <357572@nixpkgs.nixlore.dev>
+References: <357572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357753#issuecomment-2490594499
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357572#pullrequestreview-2450805729
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way, any idea why backport PRs are not automatically evaluated? #357821
+Approved.
 
-Github Actions limitation.
-
-Some documentations and workarounds https://github.com/peter-evans/create-pull-request/blob/main/docs/concepts-guidelines.md#triggering-further-workflow-runs
+Reviewed-by: genga898 <genga898@users.noreply.github.com>

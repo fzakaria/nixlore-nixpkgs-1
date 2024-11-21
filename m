@@ -1,102 +1,20 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.streamlit: 1.39.0 -> 1.40.1, cleanup dependencies
-Date: Thu, 21 Nov 2024 20:03:43 +0000
-Message-ID: <357977.patch.45afcc12bebe@nixpkgs.nixlore.dev>
-In-Reply-To: <357977@nixpkgs.nixlore.dev>
-References: <357977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] immich: 1.120.1 -> 1.121.0
+Date: Thu, 21 Nov 2024 20:03:46 +0000
+Message-ID: <357978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357977/commits/45afcc12bebe486693a952f05e9d7a0cead0b898
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357978
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/streamlit/streamlit/releases/tag/1.40.1
----
- .../python-modules/streamlit/default.nix      | 25 ++++---------------
- 1 file changed, 5 insertions(+), 20 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357683.
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index d3862776309a..406e61a05aac 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -8,7 +8,6 @@
-   click,
-   fetchPypi,
-   gitpython,
--  importlib-metadata,
-   numpy,
-   packaging,
-   pandas,
-@@ -16,8 +15,6 @@
-   protobuf,
-   pyarrow,
-   pydeck,
--  pympler,
--  python-dateutil,
-   pythonOlder,
-   setuptools,
-   requests,
-@@ -26,56 +23,44 @@
-   toml,
-   tornado,
-   typing-extensions,
--  tzlocal,
--  validators,
-   watchdog,
- }:
- 
- buildPythonPackage rec {
-   pname = "streamlit";
--  version = "1.39.0";
-+  version = "1.40.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/vneeYPE7mXAjoVgfX/8y1awBIKxBB+mL5DkgV053zo=";
-+    hash = "sha256-HysJ8Etq02aix7TUgQRpfRyLwz9Ivfftk5zATBLTrsY=";
-   };
- 
-   build-system = [
-     setuptools
-   ];
- 
--  pythonRelaxDeps = [
--    "packaging"
--    "tenacity"
--  ];
--
-   dependencies = [
-     altair
-     blinker
-     cachetools
-     click
--    gitpython
--    importlib-metadata
-     numpy
-     packaging
-     pandas
-     pillow
-     protobuf
-     pyarrow
--    pydeck
--    pympler
--    python-dateutil
-     requests
-     rich
-     tenacity
-     toml
--    tornado
-     typing-extensions
--    tzlocal
--    validators
-+    gitpython
-+    pydeck
-+    tornado
-   ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ watchdog ];
- 
-   # pypi package does not include the tests, but cannot be built with fetchFromGitHub
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357978
+base-commit: 89939a8edc7cd503c2339958fe93bd3db4463189

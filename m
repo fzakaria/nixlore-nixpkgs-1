@@ -1,16 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuxguitar: fix start script
-Date: Thu, 21 Nov 2024 12:55:02 +0000
-Message-ID: <357246.c2491067748@nixpkgs.nixlore.dev>
-In-Reply-To: <357246@nixpkgs.nixlore.dev>
-References: <357246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.2 -> 0.10.0
+Date: Thu, 21 Nov 2024 12:56:48 +0000
+Message-ID: <357177.rc1852013027@nixpkgs.nixlore.dev>
+In-Reply-To: <357177.patch.fedd9d123012@nixpkgs.nixlore.dev>
+References: <357177@nixpkgs.nixlore.dev> <357177.patch.fedd9d123012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357246#issuecomment-2491067748
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357177#discussion_r1852013027
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357890
+> diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+> @@ -209,7 +213,10 @@ buildPythonPackage rec {
+>      changelog = "https://github.com/tinygrad/tinygrad/releases/tag/v${version}";
+>      license = lib.licenses.mit;
+>      maintainers = with lib.maintainers; [ GaetanLepage ];
+> -    # Requires unpackaged pyobjc-framework-libdispatch and pyobjc-framework-metal
+> -    broken = stdenv.hostPlatform.isDarwin;
+> +    badPlatforms = [
+
+I don't understand what the advantage of badPlatforms over broken is here.

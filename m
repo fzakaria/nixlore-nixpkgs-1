@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-10-05 -> 0-unstable-2024-11-17
-Date: Thu, 21 Nov 2024 09:32:50 +0000
-Message-ID: <357510.r2450766546@nixpkgs.nixlore.dev>
-In-Reply-To: <357510@nixpkgs.nixlore.dev>
-References: <357510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] urh: add wrapGAppsHook3
+Date: Thu, 21 Nov 2024 09:53:22 +0000
+Message-ID: <357400.r2450823145@nixpkgs.nixlore.dev>
+In-Reply-To: <357400@nixpkgs.nixlore.dev>
+References: <357400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357510#pullrequestreview-2450766546
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357400#pullrequestreview-2450823145
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tabiew: 0.6.2 -> 0.7.1
-Date: Thu, 21 Nov 2024 14:44:51 +0000
-Message-ID: <357788.r2451701419@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 14:44:57 +0000
+Message-ID: <357788.merged.1732200297@nixpkgs.nixlore.dev>
 In-Reply-To: <357788@nixpkgs.nixlore.dev>
 References: <357788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357788#pullrequestreview-2451701419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357788
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5c282155115e0f0067ac0522479291609b595631.

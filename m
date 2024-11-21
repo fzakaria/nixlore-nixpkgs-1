@@ -1,27 +1,17 @@
-From: "emilyalbini" <emilyalbini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lspecho-nvim: init at 2024-10-06
-Date: Thu, 21 Nov 2024 14:21:14 +0000
-Message-ID: <357912.c2491345351@nixpkgs.nixlore.dev>
-In-Reply-To: <357912@nixpkgs.nixlore.dev>
-References: <357912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asdf-astropy: 0.6.1 -> 0.7.0
+Date: Thu, 21 Nov 2024 14:22:28 +0000
+Message-ID: <357792.r2451626071@nixpkgs.nixlore.dev>
+In-Reply-To: <357792@nixpkgs.nixlore.dev>
+References: <357792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357912#issuecomment-2491345351
-X-GitHub-Login: emilyalbini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357792#pullrequestreview-2451626071
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.lspecho-nvim
-- vimPluginsUpdater
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

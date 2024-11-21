@@ -1,13 +1,13 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
-Date: Thu, 21 Nov 2024 06:26:33 +0000
-Message-ID: <331011.rc1851434000@nixpkgs.nixlore.dev>
-In-Reply-To: <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
-References: <331011@nixpkgs.nixlore.dev> <331011.patch.2ca29c56efb8@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 06:29:32 +0000
+Message-ID: <331011.rc1851436565@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.rc1851434000@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.rc1851434000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1851434000
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1851436565
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for tool in ar objcopy; do
 > +      makeWrapper "$zig/bin/zig" "$out/bin/${targetPrefix}-$tool" \
 
-Shouldn't it be `${targetPrefix}$tool` (without the -)?
+Yes, that was a typo.

@@ -1,75 +1,96 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.mo-installer: init at 0.3.0
-Date: Thu, 21 Nov 2024 16:58:10 +0000
-Message-ID: <357939.patch.5d1e2a3dbc51@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.schematics: init at 2.1.1
+Date: Thu, 21 Nov 2024 16:58:11 +0000
+Message-ID: <357939.patch.c0230c6c5c09@nixpkgs.nixlore.dev>
 In-Reply-To: <357939@nixpkgs.nixlore.dev>
 References: <357939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939/commits/5d1e2a3dbc518775226075ff0833bedb62b8a316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939/commits/c0230c6c5c091f84b5dfadcf9b95a9e2fd3e2539
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mo-installer/default.nix   | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/mo-installer/default.nix
+ .../python-modules/schematics/default.nix     | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/schematics/default.nix
 
-diff --git a/pkgs/development/python-modules/mo-installer/default.nix b/pkgs/development/python-modules/mo-installer/default.nix
+diff --git a/pkgs/development/python-modules/schematics/default.nix b/pkgs/development/python-modules/schematics/default.nix
 new file mode 100644
-index 000000000000..2b4988b87e0e
+index 000000000000..fbef7daab49b
 --- /dev/null
-+++ b/pkgs/development/python-modules/mo-installer/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/schematics/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools-scm,
++
++  setuptools,
++  mo-installer,
++
++  pytestCheckHook,
++  python-dateutil,
++  mock,
++  pymongo,
++  coverage,
 +}:
 +let
-+  version = "0.3.0";
++  version = "2.1.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "schematics";
 +    repo = "schematics";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xlA09D2sNN6/XAGGBL8YhuEkCxfty3TU2mosK1H5Zd0=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jclKcX/4QbRCuWKdKq97Wo3q10Rbkt7/R8AJQTwnwVk=";
 +  };
 +in
 +buildPythonPackage {
-+  pname = "mo-installer";
++  pname = "schematics";
 +  inherit version src;
 +  pyproject = true;
 +
-+  build-system = [ setuptools-scm ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "'pytest-runner'," ""
++  '';
 +
-+  pythonImportsCheck = [ "mo_installer" ];
++  build-system = [
++    setuptools
++    mo-installer
++  ];
 +
-+  # Both checks fail and I don't know why
-+  doCheck = false;
++  pythonImportsCheck = [ "schematics" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    python-dateutil
++    mock
++    pymongo
++    coverage
++  ];
 +
 +  meta = {
-+    description = "Help to install gettext mo file in a setuptools package";
-+    homepage = "https://github.com/s-ball/mo_installer";
-+    changelog = "https://github.com/s-ball/mo_installer/blob/${src.rev}/CHANGES.txt";
-+    license = with lib.licenses; [ mit ];
++    description = "Python Data Structures for Humans";
++    homepage = "https://schematics.readthedocs.io/";
++    changelog = "https://github.com/s-ball/mo_installer/blob/${src.rev}/HISTORY.rst";
++    license = with lib.licenses; [ bsd3 ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a79a9ba223fc..ee06dd91bc14 100644
+index ee06dd91bc14..7b60728aa9d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8269,6 +8269,8 @@ self: super: with self; {
+@@ -14228,6 +14228,8 @@ self: super: with self; {
  
-   molbar = callPackage ../development/python-modules/molbar { };
+   schema-salad = callPackage ../development/python-modules/schema-salad { };
  
-+  mo-installer = callPackage ../development/python-modules/mo-installer { };
++  schematics = callPackage ../development/python-modules/schematics { };
 +
-   molecule = callPackage ../development/python-modules/molecule { };
+   schemdraw = callPackage ../development/python-modules/schemdraw { };
  
-   molecule-plugins = callPackage ../development/python-modules/molecule/plugins.nix { };
+   schiene = callPackage ../development/python-modules/schiene { };

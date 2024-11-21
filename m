@@ -1,19 +1,27 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja: 0.24.4 -> 0.24.5
-Date: Thu, 21 Nov 2024 21:33:02 +0000
-Message-ID: <357992.r2452792815@nixpkgs.nixlore.dev>
-In-Reply-To: <357992@nixpkgs.nixlore.dev>
-References: <357992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 21:35:10 +0000
+Message-ID: <357830.rc1852937777@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357992#pullrequestreview-2452792815
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852937777
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +    # If the service user is not dynamic, a normal group must exist
+> +    users.groups = lib.mkIf ((!isDynamicUser) && (cfg.group == "omnom")) { omnom = { }; };
+> +
+> +    systemd.tmpfiles.rules = lib.mkIf (cfg.dataDir != "/var/lib/omnom") (
+> +      [
+> +        "d ${cfg.dataDir}                       0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static                0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static/data           0750 ${cfg.user} ${cfg.group} - -"
 
-LGTM, but haven't built locally (not on a pc right now). Will do that tomorrow but I don't want to block merging this.
-
-Reviewed-by: kolaente <kolaente@users.noreply.github.com>
+a) Try using `systemd.tmpfiles.settings` instead and b) I *think* tmpfiles.d implicitly creates parent directories

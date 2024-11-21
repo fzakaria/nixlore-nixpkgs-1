@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-tastypie: 0.14.7 -> 0.15.0
-Date: Thu, 21 Nov 2024 07:57:05 +0000
-Message-ID: <357789.c2490310084@nixpkgs.nixlore.dev>
-In-Reply-To: <357789@nixpkgs.nixlore.dev>
-References: <357789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 3.0.0 -> 3.0.1
+Date: Thu, 21 Nov 2024 07:57:07 +0000
+Message-ID: <357790.c2490310155@nixpkgs.nixlore.dev>
+In-Reply-To: <357790@nixpkgs.nixlore.dev>
+References: <357790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357789#issuecomment-2490310084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357790#issuecomment-2490310155
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 357789`
+Command: `nixpkgs-review pr 357790`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 4 packages built:
 
-- python311Packages.django-tastypie
-- python311Packages.django-tastypie.dist
-- python311Packages.pylint-django
-- python311Packages.pylint-django.dist
-- python312Packages.django-tastypie
-- python312Packages.django-tastypie.dist
-- python312Packages.pylint-django
-- python312Packages.pylint-django.dist
+- python311Packages.cyclopts
+- python311Packages.cyclopts.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist

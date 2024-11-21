@@ -1,31 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binwalk: 2.4.3 -> 3.1.0
-Date: Thu, 21 Nov 2024 21:10:06 +0000
-Message-ID: <357991.c2492340979@nixpkgs.nixlore.dev>
-In-Reply-To: <357991@nixpkgs.nixlore.dev>
-References: <357991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drop gnome aliases
+Date: Thu, 21 Nov 2024 21:12:11 +0000
+Message-ID: <357818.r2452755133@nixpkgs.nixlore.dev>
+In-Reply-To: <357818@nixpkgs.nixlore.dev>
+References: <357818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357991#issuecomment-2492340979
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357818#pullrequestreview-2452755133
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Might be nice to bump timestamps too but since these are the last ones, git blame will probably be enough.
 
-Command: `nixpkgs-review pr 357991`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- binwalk
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- garble
-- ghidra-extensions.ghidraninja-ghidra-scripts
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

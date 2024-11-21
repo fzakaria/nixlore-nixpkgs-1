@@ -1,27 +1,15 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "erikeah" <erikeah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
-Date: Thu, 21 Nov 2024 10:23:05 +0000
-Message-ID: <356826.rc1851777340@nixpkgs.nixlore.dev>
-In-Reply-To: <356826.rc1847681602@nixpkgs.nixlore.dev>
-References: <356826@nixpkgs.nixlore.dev> <356826.rc1847681602@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_dart:_fix_nativeBuildInputs,_buildInputs_and_en?= =?utf-8?q?v_are_not_accesible_in=E2=80=A6?=
+Date: Thu, 21 Nov 2024 10:23:55 +0000
+Message-ID: <356777.c2490722523@nixpkgs.nixlore.dev>
+In-Reply-To: <356777@nixpkgs.nixlore.dev>
+References: <356777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#discussion_r1851777340
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356777#issuecomment-2490722523
+X-GitHub-Login: erikeah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neohtop/package.nix b/pkgs/by-name/ne/neohtop/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  ];
-> +  cargoRoot = "src-tauri";
-> +  cargoLock.lockFile = ./Cargo.lock;
-> +  npmDeps = fetchNpmDeps {
-> +    inherit src;
-> +    hash = "sha256-6FWowWVVeU7U5aM4WGVWv0WmauLv/F4mtSdjNeeF6eQ=";
-> +  };
-> +  cargoHash = "";
-
-also see https://github.com/NixOS/nixpkgs/pull/354565#issuecomment-2479346612
+@RossComputerGuy Fine, let me know once is merged to rebase changes and remove the hashes changes from my branch :)

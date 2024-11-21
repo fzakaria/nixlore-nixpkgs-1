@@ -1,616 +1,424 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] bottles: move to by-name
-Date: Thu, 21 Nov 2024 07:28:24 +0000
-Message-ID: <357786.patch.df2d3800c5b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] clight: move to by-name
+Date: Thu, 21 Nov 2024 07:28:25 +0000
+Message-ID: <357786.patch.0e1afe966b57@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/df2d3800c5b5675929cccf0b222669e76a6988bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/0e1afe966b57e35625e298c5eb26398296f5f81c
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/bottles/default.nix    | 119 ---------------
- pkgs/applications/misc/bottles/fhsenv.nix     | 135 ------------------
- .../misc/bottles/vulkan_icd.patch             |  15 --
- pkgs/by-name/bo/bottles/fhsenv.nix            | 135 ++++++++++++++++++
- pkgs/by-name/bo/bottles/package.nix           | 119 +++++++++++++++
- pkgs/by-name/bo/bottles/vulkan_icd.patch      |  15 ++
- pkgs/top-level/all-packages.nix               |   1 -
- 7 files changed, 269 insertions(+), 270 deletions(-)
- delete mode 100644 pkgs/applications/misc/bottles/default.nix
- delete mode 100644 pkgs/applications/misc/bottles/fhsenv.nix
- delete mode 100644 pkgs/applications/misc/bottles/vulkan_icd.patch
- create mode 100644 pkgs/by-name/bo/bottles/fhsenv.nix
- create mode 100644 pkgs/by-name/bo/bottles/package.nix
- create mode 100644 pkgs/by-name/bo/bottles/vulkan_icd.patch
+ pkgs/applications/misc/clight/clight-gui.nix | 34 --------
+ pkgs/applications/misc/clight/clightd.nix    | 86 --------------------
+ pkgs/applications/misc/clight/default.nix    | 53 ------------
+ pkgs/by-name/cl/clight/clight-gui.nix        | 34 ++++++++
+ pkgs/by-name/cl/clight/clightd.nix           | 86 ++++++++++++++++++++
+ pkgs/by-name/cl/clight/package.nix           | 53 ++++++++++++
+ pkgs/top-level/all-packages.nix              |  1 -
+ 7 files changed, 173 insertions(+), 174 deletions(-)
+ delete mode 100644 pkgs/applications/misc/clight/clight-gui.nix
+ delete mode 100644 pkgs/applications/misc/clight/clightd.nix
+ delete mode 100644 pkgs/applications/misc/clight/default.nix
+ create mode 100644 pkgs/by-name/cl/clight/clight-gui.nix
+ create mode 100644 pkgs/by-name/cl/clight/clightd.nix
+ create mode 100644 pkgs/by-name/cl/clight/package.nix
 
-diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+diff --git a/pkgs/applications/misc/clight/clight-gui.nix b/pkgs/applications/misc/clight/clight-gui.nix
 deleted file mode 100644
-index bc9d3cb2e444..000000000000
---- a/pkgs/applications/misc/bottles/default.nix
+index da7dd77deeaa..000000000000
+--- a/pkgs/applications/misc/clight/clight-gui.nix
 +++ /dev/null
-@@ -1,119 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  gitUpdater,
--  python3Packages,
--  blueprint-compiler,
--  meson,
--  ninja,
--  pkg-config,
--  wrapGAppsHook4,
--  appstream-glib,
--  desktop-file-utils,
--  librsvg,
--  gtk4,
--  gtksourceview5,
--  libadwaita,
--  cabextract,
--  p7zip,
--  xdpyinfo,
--  imagemagick,
--  lsb-release,
--  pciutils,
--  procps,
--  gamescope,
--  mangohud,
--  vkbasalt-cli,
--  vmtouch,
+@@ -1,34 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, qtbase
+-, qtcharts
+-, wrapQtAppsHook
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "bottles-unwrapped";
--  version = "51.13";
+-stdenv.mkDerivation rec {
+-  pname = "clight-gui";
+-  version = "unstable-2023-02-21";
 -
 -  src = fetchFromGitHub {
--    owner = "bottlesdevs";
--    repo = "bottles";
--    rev = version;
--    hash = "sha256-ZcUevGY81H3ATTk390ojBp/4zBE2Lui7Qa+Qe8B0XL4=";
+-    owner = "nullobsi";
+-    repo = "clight-gui";
+-    rev = "29e7216bfcc68135350a695ce446134bcb0463a6";
+-    hash = "sha256-U4vaMwnVDZnYLc+K3/yD81Q1vyBL8uSrrhOHbjbox5U=";
 -  };
 -
--  patches = [ ./vulkan_icd.patch ];
+-  buildInputs = [ qtbase qtcharts ];
+-  nativeBuildInputs = [ cmake wrapQtAppsHook ];
 -
--  # https://github.com/bottlesdevs/Bottles/wiki/Packaging
--  nativeBuildInputs = [
--    blueprint-compiler
--    meson
--    ninja
+-  sourceRoot = "${src.name}/src";
+-
+-  meta = with lib; {
+-    description = "Qt GUI for clight";
+-    homepage = "https://github.com/nullobsi/clight-gui";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ nickhu ];
+-    mainProgram = "clight-gui";
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/applications/misc/clight/clightd.nix b/pkgs/applications/misc/clight/clightd.nix
+deleted file mode 100644
+index 14fba10232bb..000000000000
+--- a/pkgs/applications/misc/clight/clightd.nix
++++ /dev/null
+@@ -1,86 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, dbus, cmake, pkg-config, wayland-scanner
+-, glib, udev, polkit, libusb1, libjpeg, libmodule
+-, pcre, libXdmcp, util-linux, libpthreadstubs
+-, enableDdc ? true, ddcutil
+-, enableDpms ? true, libXext
+-, enableGamma ? true, libdrm, libXrandr, wayland
+-, enableScreen ? true
+-, enableYoctolight ? true }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "clightd";
+-  version = "5.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "FedeDP";
+-    repo = "Clightd";
+-    rev = version;
+-    hash = "sha256-Lmno/TJVCQVNzfpKNZzuDf2OM6w6rbz+zJTr3zVo/CM=";
+-  };
+-
+-  # dbus-1.pc has datadir=/etc
+-  SYSTEM_BUS_DIR = "${placeholder "out"}/share/dbus-1/system-services";
+-  # polkit-gobject-1.pc has prefix=${polkit.out}
+-  POLKIT_ACTION_DIR = "${placeholder "out"}/share/polkit-1/actions";
+-
+-  postPatch = ''
+-    sed -i "s@pkg_get_variable(SYSTEM_BUS_DIR.*@set(SYSTEM_BUS_DIR $SYSTEM_BUS_DIR)@" CMakeLists.txt
+-    sed -i "s@pkg_get_variable(POLKIT_ACTION_DIR.*@set(POLKIT_ACTION_DIR $POLKIT_ACTION_DIR)@" CMakeLists.txt
+-  '';
+-
+-  cmakeFlags =
+-    [ "-DSYSTEMD_SERVICE_DIR=${placeholder "out"}/lib/systemd/system"
+-      "-DDBUS_CONFIG_DIR=${placeholder "out"}/etc/dbus-1/system.d"
+-      # systemd.pc has prefix=${systemd.out}
+-      "-DMODULE_LOAD_DIR=${placeholder "out"}/lib/modules-load.d"
+-    ] ++ lib.optional enableDdc        "-DENABLE_DDC=1"
+-      ++ lib.optional enableDpms       "-DENABLE_DPMS=1"
+-      ++ lib.optional enableGamma      "-DENABLE_GAMMA=1"
+-      ++ lib.optional enableScreen     "-DENABLE_SCREEN=1"
+-      ++ lib.optional enableYoctolight "-DENABLE_YOCTOLIGHT=1";
+-
+-  depsBuildBuild = [
 -    pkg-config
--    wrapGAppsHook4
--    gtk4 # gtk4-update-icon-cache
--    appstream-glib
--    desktop-file-utils
+-  ];
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wayland-scanner
 -  ];
 -
 -  buildInputs = [
--    librsvg
--    gtk4
--    gtksourceview5
--    libadwaita
--  ];
+-    dbus
+-    glib
+-    udev
+-    polkit
+-    libusb1
+-    libjpeg
+-    libmodule
 -
--  propagatedBuildInputs =
--    with python3Packages;
--    [
--      pathvalidate
--      pycurl
--      pyyaml
--      requests
--      pygobject3
--      patool
--      markdown
--      fvs
--      pefile
--      urllib3
--      chardet
--      certifi
--      idna
--      orjson
--      icoextract
--    ]
--    ++ [
--      cabextract
--      p7zip
--      xdpyinfo
--      imagemagick
--      vkbasalt-cli
+-    pcre
+-    libXdmcp
+-    util-linux
+-    libpthreadstubs
+-  ] ++ lib.optionals enableDdc [ ddcutil ]
+-    ++ lib.optionals enableDpms [ libXext ]
+-    ++ lib.optionals enableGamma [ libXrandr ]
+-    ++ lib.optionals (enableDpms || enableGamma || enableScreen) [ libdrm wayland ];
 -
--      gamescope
--      mangohud
--      vmtouch
--
--      # Undocumented (subprocess.Popen())
--      lsb-release
--      pciutils
--      procps
--    ];
--
--  format = "other";
--  dontWrapGApps = true; # prevent double wrapping
--
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  postInstall = ''
+-    mkdir -p $out/bin
+-    ln -svT $out/libexec/clightd $out/bin/clightd
 -  '';
--
--  passthru.updateScript = gitUpdater { };
 -
 -  meta = with lib; {
--    description = "Easy-to-use wineprefix manager";
--    homepage = "https://usebottles.com/";
--    downloadPage = "https://github.com/bottlesdevs/Bottles/releases";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [
--      psydvl
--      shamilton
--    ];
+-    description = "Linux bus interface that changes screen brightness/temperature";
+-    mainProgram = "clightd";
+-    homepage = "https://github.com/FedeDP/Clightd";
 -    platforms = platforms.linux;
--    mainProgram = "bottles";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [
+-      eadwu
+-    ];
 -  };
 -}
-diff --git a/pkgs/applications/misc/bottles/fhsenv.nix b/pkgs/applications/misc/bottles/fhsenv.nix
+diff --git a/pkgs/applications/misc/clight/default.nix b/pkgs/applications/misc/clight/default.nix
 deleted file mode 100644
-index 1bd476a136c6..000000000000
---- a/pkgs/applications/misc/bottles/fhsenv.nix
+index 3f3ea2416d89..000000000000
+--- a/pkgs/applications/misc/clight/default.nix
 +++ /dev/null
-@@ -1,135 +0,0 @@
--{
--  buildFHSEnv,
--  symlinkJoin,
--  bottles-unwrapped,
--  extraPkgs ? pkgs: [ ],
--  extraLibraries ? pkgs: [ ],
--}:
+@@ -1,53 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, dbus, cmake, pkg-config, bash-completion
+-, gsl, popt, clightd, systemd, libconfig, libmodule
+-, withGeoclue ? true, geoclue2
+-, withUpower ? true, upower }:
 -
--let
--  fhsEnv = {
--    # Many WINE games need 32bit
--    multiArch = true;
+-stdenv.mkDerivation rec {
+-  pname = "clight";
+-  version = "4.11";
 -
--    targetPkgs =
--      pkgs:
--      with pkgs;
--      [
--        bottles-unwrapped
--        # This only allows to enable the toggle, vkBasalt won't work if not installed with environment.systemPackages (or nix-env)
--        # See https://github.com/bottlesdevs/Bottles/issues/2401
--        vkbasalt
--      ]
--      ++ extraPkgs pkgs;
--
--    multiPkgs =
--      let
--        xorgDeps =
--          pkgs: with pkgs.xorg; [
--            libpthreadstubs
--            libSM
--            libX11
--            libXaw
--            libxcb
--            libXcomposite
--            libXcursor
--            libXdmcp
--            libXext
--            libXi
--            libXinerama
--            libXmu
--            libXrandr
--            libXrender
--            libXv
--            libXxf86vm
--          ];
--        gstreamerDeps =
--          pkgs: with pkgs.gst_all_1; [
--            gstreamer
--            gst-plugins-base
--            gst-plugins-good
--            gst-plugins-ugly
--            gst-plugins-bad
--            gst-libav
--          ];
--      in
--      pkgs:
--      with pkgs;
--      [
--        # https://wiki.winehq.org/Building_Wine
--        alsa-lib
--        cups
--        dbus
--        fontconfig
--        freetype
--        glib
--        gnutls
--        libglvnd
--        gsm
--        libgphoto2
--        libjpeg_turbo
--        libkrb5
--        libpcap
--        libpng
--        libpulseaudio
--        libtiff
--        libunwind
--        libusb1
--        libv4l
--        libxml2
--        mpg123
--        ocl-icd
--        openldap
--        samba4
--        sane-backends
--        SDL2
--        udev
--        vulkan-loader
--
--        # https://www.gloriouseggroll.tv/how-to-get-out-of-wine-dependency-hell/
--        alsa-plugins
--        dosbox
--        giflib
--        gtk3
--        libva
--        libxslt
--        ncurses
--        openal
--
--        # Steam runtime
--        libgcrypt
--        libgpg-error
--        p11-kit
--        zlib # Freetype
--      ]
--      ++ xorgDeps pkgs
--      ++ gstreamerDeps pkgs
--      ++ extraLibraries pkgs;
+-  src = fetchFromGitHub {
+-    owner = "FedeDP";
+-    repo = "Clight";
+-    rev = version;
+-    sha256 = "sha256-Fu38HRP83Yn2jsq9xnCWOXNlV/0hJKD1/cOOp3EV45Q=";
 -  };
--in
--symlinkJoin {
--  name = "bottles";
--  paths = [
--    (buildFHSEnv (
--      fhsEnv
--      // {
--        name = "bottles";
--        runScript = "bottles";
--      }
--    ))
--    (buildFHSEnv (
--      fhsEnv
--      // {
--        name = "bottles-cli";
--        runScript = "bottles-cli";
--      }
--    ))
+-
+-  nativeBuildInputs = [
+-    dbus
+-    cmake
+-    pkg-config
+-    bash-completion
 -  ];
--  postBuild = ''
--    mkdir -p $out/share
--    ln -s ${bottles-unwrapped}/share/applications $out/share
--    ln -s ${bottles-unwrapped}/share/icons $out/share
--  '';
 -
--  inherit (bottles-unwrapped) meta;
+-  buildInputs = [
+-    gsl
+-    popt
+-    upower
+-    clightd
+-    systemd
+-    geoclue2
+-    libconfig
+-    libmodule
+-  ] ++ lib.optional withGeoclue geoclue2
+-    ++ lib.optional withUpower upower;
+-
+-  cmakeFlags = [
+-    "-DSESSION_BUS_DIR=${placeholder "out"}/share/dbus-1/services"
+-    "-DBASH_COMPLETIONS_DIR=${placeholder "out"}/share/bash-completions/completions"
+-    "-DZSH_COMPLETIONS_DIR=${placeholder "out"}/share/zsh/site-functions"
+-  ];
+-
+-  meta = with lib; {
+-    description = "C daemon that turns your webcam into a light sensor";
+-    homepage = "https://github.com/FedeDP/Clight";
+-    platforms = platforms.linux;
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [
+-      eadwu
+-    ];
+-    mainProgram = "clight";
+-  };
 -}
-diff --git a/pkgs/applications/misc/bottles/vulkan_icd.patch b/pkgs/applications/misc/bottles/vulkan_icd.patch
-deleted file mode 100644
-index e1c402727d89..000000000000
---- a/pkgs/applications/misc/bottles/vulkan_icd.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/bottles/backend/utils/vulkan.py b/bottles/backend/utils/vulkan.py
--index 6673493..9191004 100644
----- a/bottles/backend/utils/vulkan.py
--+++ b/bottles/backend/utils/vulkan.py
--@@ -28,7 +28,9 @@ class VulkanUtils:
--         "/usr/share/vulkan",
--         "/etc/vulkan",
--         "/usr/local/share/vulkan",
---        "/usr/local/etc/vulkan",
--+        "/usr/local/etc/vulkan",
--+        "/run/opengl-driver/share/vulkan",
--+        "/run/opengl-driver-32/share/vulkan",
--     ]
--     if "FLATPAK_ID" in os.environ:
--         __vk_icd_dirs += [
-diff --git a/pkgs/by-name/bo/bottles/fhsenv.nix b/pkgs/by-name/bo/bottles/fhsenv.nix
+diff --git a/pkgs/by-name/cl/clight/clight-gui.nix b/pkgs/by-name/cl/clight/clight-gui.nix
 new file mode 100644
-index 000000000000..1bd476a136c6
+index 000000000000..da7dd77deeaa
 --- /dev/null
-+++ b/pkgs/by-name/bo/bottles/fhsenv.nix
-@@ -0,0 +1,135 @@
-+{
-+  buildFHSEnv,
-+  symlinkJoin,
-+  bottles-unwrapped,
-+  extraPkgs ? pkgs: [ ],
-+  extraLibraries ? pkgs: [ ],
++++ b/pkgs/by-name/cl/clight/clight-gui.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, qtbase
++, qtcharts
++, wrapQtAppsHook
 +}:
 +
-+let
-+  fhsEnv = {
-+    # Many WINE games need 32bit
-+    multiArch = true;
-+
-+    targetPkgs =
-+      pkgs:
-+      with pkgs;
-+      [
-+        bottles-unwrapped
-+        # This only allows to enable the toggle, vkBasalt won't work if not installed with environment.systemPackages (or nix-env)
-+        # See https://github.com/bottlesdevs/Bottles/issues/2401
-+        vkbasalt
-+      ]
-+      ++ extraPkgs pkgs;
-+
-+    multiPkgs =
-+      let
-+        xorgDeps =
-+          pkgs: with pkgs.xorg; [
-+            libpthreadstubs
-+            libSM
-+            libX11
-+            libXaw
-+            libxcb
-+            libXcomposite
-+            libXcursor
-+            libXdmcp
-+            libXext
-+            libXi
-+            libXinerama
-+            libXmu
-+            libXrandr
-+            libXrender
-+            libXv
-+            libXxf86vm
-+          ];
-+        gstreamerDeps =
-+          pkgs: with pkgs.gst_all_1; [
-+            gstreamer
-+            gst-plugins-base
-+            gst-plugins-good
-+            gst-plugins-ugly
-+            gst-plugins-bad
-+            gst-libav
-+          ];
-+      in
-+      pkgs:
-+      with pkgs;
-+      [
-+        # https://wiki.winehq.org/Building_Wine
-+        alsa-lib
-+        cups
-+        dbus
-+        fontconfig
-+        freetype
-+        glib
-+        gnutls
-+        libglvnd
-+        gsm
-+        libgphoto2
-+        libjpeg_turbo
-+        libkrb5
-+        libpcap
-+        libpng
-+        libpulseaudio
-+        libtiff
-+        libunwind
-+        libusb1
-+        libv4l
-+        libxml2
-+        mpg123
-+        ocl-icd
-+        openldap
-+        samba4
-+        sane-backends
-+        SDL2
-+        udev
-+        vulkan-loader
-+
-+        # https://www.gloriouseggroll.tv/how-to-get-out-of-wine-dependency-hell/
-+        alsa-plugins
-+        dosbox
-+        giflib
-+        gtk3
-+        libva
-+        libxslt
-+        ncurses
-+        openal
-+
-+        # Steam runtime
-+        libgcrypt
-+        libgpg-error
-+        p11-kit
-+        zlib # Freetype
-+      ]
-+      ++ xorgDeps pkgs
-+      ++ gstreamerDeps pkgs
-+      ++ extraLibraries pkgs;
-+  };
-+in
-+symlinkJoin {
-+  name = "bottles";
-+  paths = [
-+    (buildFHSEnv (
-+      fhsEnv
-+      // {
-+        name = "bottles";
-+        runScript = "bottles";
-+      }
-+    ))
-+    (buildFHSEnv (
-+      fhsEnv
-+      // {
-+        name = "bottles-cli";
-+        runScript = "bottles-cli";
-+      }
-+    ))
-+  ];
-+  postBuild = ''
-+    mkdir -p $out/share
-+    ln -s ${bottles-unwrapped}/share/applications $out/share
-+    ln -s ${bottles-unwrapped}/share/icons $out/share
-+  '';
-+
-+  inherit (bottles-unwrapped) meta;
-+}
-diff --git a/pkgs/by-name/bo/bottles/package.nix b/pkgs/by-name/bo/bottles/package.nix
-new file mode 100644
-index 000000000000..bc9d3cb2e444
---- /dev/null
-+++ b/pkgs/by-name/bo/bottles/package.nix
-@@ -0,0 +1,119 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  python3Packages,
-+  blueprint-compiler,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  appstream-glib,
-+  desktop-file-utils,
-+  librsvg,
-+  gtk4,
-+  gtksourceview5,
-+  libadwaita,
-+  cabextract,
-+  p7zip,
-+  xdpyinfo,
-+  imagemagick,
-+  lsb-release,
-+  pciutils,
-+  procps,
-+  gamescope,
-+  mangohud,
-+  vkbasalt-cli,
-+  vmtouch,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "bottles-unwrapped";
-+  version = "51.13";
++stdenv.mkDerivation rec {
++  pname = "clight-gui";
++  version = "unstable-2023-02-21";
 +
 +  src = fetchFromGitHub {
-+    owner = "bottlesdevs";
-+    repo = "bottles";
-+    rev = version;
-+    hash = "sha256-ZcUevGY81H3ATTk390ojBp/4zBE2Lui7Qa+Qe8B0XL4=";
++    owner = "nullobsi";
++    repo = "clight-gui";
++    rev = "29e7216bfcc68135350a695ce446134bcb0463a6";
++    hash = "sha256-U4vaMwnVDZnYLc+K3/yD81Q1vyBL8uSrrhOHbjbox5U=";
 +  };
 +
-+  patches = [ ./vulkan_icd.patch ];
++  buildInputs = [ qtbase qtcharts ];
++  nativeBuildInputs = [ cmake wrapQtAppsHook ];
 +
-+  # https://github.com/bottlesdevs/Bottles/wiki/Packaging
-+  nativeBuildInputs = [
-+    blueprint-compiler
-+    meson
-+    ninja
++  sourceRoot = "${src.name}/src";
++
++  meta = with lib; {
++    description = "Qt GUI for clight";
++    homepage = "https://github.com/nullobsi/clight-gui";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ nickhu ];
++    mainProgram = "clight-gui";
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/cl/clight/clightd.nix b/pkgs/by-name/cl/clight/clightd.nix
+new file mode 100644
+index 000000000000..14fba10232bb
+--- /dev/null
++++ b/pkgs/by-name/cl/clight/clightd.nix
+@@ -0,0 +1,86 @@
++{ lib, stdenv, fetchFromGitHub
++, dbus, cmake, pkg-config, wayland-scanner
++, glib, udev, polkit, libusb1, libjpeg, libmodule
++, pcre, libXdmcp, util-linux, libpthreadstubs
++, enableDdc ? true, ddcutil
++, enableDpms ? true, libXext
++, enableGamma ? true, libdrm, libXrandr, wayland
++, enableScreen ? true
++, enableYoctolight ? true }:
++
++stdenv.mkDerivation rec {
++  pname = "clightd";
++  version = "5.8";
++
++  src = fetchFromGitHub {
++    owner = "FedeDP";
++    repo = "Clightd";
++    rev = version;
++    hash = "sha256-Lmno/TJVCQVNzfpKNZzuDf2OM6w6rbz+zJTr3zVo/CM=";
++  };
++
++  # dbus-1.pc has datadir=/etc
++  SYSTEM_BUS_DIR = "${placeholder "out"}/share/dbus-1/system-services";
++  # polkit-gobject-1.pc has prefix=${polkit.out}
++  POLKIT_ACTION_DIR = "${placeholder "out"}/share/polkit-1/actions";
++
++  postPatch = ''
++    sed -i "s@pkg_get_variable(SYSTEM_BUS_DIR.*@set(SYSTEM_BUS_DIR $SYSTEM_BUS_DIR)@" CMakeLists.txt
++    sed -i "s@pkg_get_variable(POLKIT_ACTION_DIR.*@set(POLKIT_ACTION_DIR $POLKIT_ACTION_DIR)@" CMakeLists.txt
++  '';
++
++  cmakeFlags =
++    [ "-DSYSTEMD_SERVICE_DIR=${placeholder "out"}/lib/systemd/system"
++      "-DDBUS_CONFIG_DIR=${placeholder "out"}/etc/dbus-1/system.d"
++      # systemd.pc has prefix=${systemd.out}
++      "-DMODULE_LOAD_DIR=${placeholder "out"}/lib/modules-load.d"
++    ] ++ lib.optional enableDdc        "-DENABLE_DDC=1"
++      ++ lib.optional enableDpms       "-DENABLE_DPMS=1"
++      ++ lib.optional enableGamma      "-DENABLE_GAMMA=1"
++      ++ lib.optional enableScreen     "-DENABLE_SCREEN=1"
++      ++ lib.optional enableYoctolight "-DENABLE_YOCTOLIGHT=1";
++
++  depsBuildBuild = [
 +    pkg-config
-+    wrapGAppsHook4
-+    gtk4 # gtk4-update-icon-cache
-+    appstream-glib
-+    desktop-file-utils
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wayland-scanner
 +  ];
 +
 +  buildInputs = [
-+    librsvg
-+    gtk4
-+    gtksourceview5
-+    libadwaita
-+  ];
++    dbus
++    glib
++    udev
++    polkit
++    libusb1
++    libjpeg
++    libmodule
 +
-+  propagatedBuildInputs =
-+    with python3Packages;
-+    [
-+      pathvalidate
-+      pycurl
-+      pyyaml
-+      requests
-+      pygobject3
-+      patool
-+      markdown
-+      fvs
-+      pefile
-+      urllib3
-+      chardet
-+      certifi
-+      idna
-+      orjson
-+      icoextract
-+    ]
-+    ++ [
-+      cabextract
-+      p7zip
-+      xdpyinfo
-+      imagemagick
-+      vkbasalt-cli
++    pcre
++    libXdmcp
++    util-linux
++    libpthreadstubs
++  ] ++ lib.optionals enableDdc [ ddcutil ]
++    ++ lib.optionals enableDpms [ libXext ]
++    ++ lib.optionals enableGamma [ libXrandr ]
++    ++ lib.optionals (enableDpms || enableGamma || enableScreen) [ libdrm wayland ];
 +
-+      gamescope
-+      mangohud
-+      vmtouch
-+
-+      # Undocumented (subprocess.Popen())
-+      lsb-release
-+      pciutils
-+      procps
-+    ];
-+
-+  format = "other";
-+  dontWrapGApps = true; # prevent double wrapping
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  postInstall = ''
++    mkdir -p $out/bin
++    ln -svT $out/libexec/clightd $out/bin/clightd
 +  '';
 +
-+  passthru.updateScript = gitUpdater { };
-+
 +  meta = with lib; {
-+    description = "Easy-to-use wineprefix manager";
-+    homepage = "https://usebottles.com/";
-+    downloadPage = "https://github.com/bottlesdevs/Bottles/releases";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [
-+      psydvl
-+      shamilton
-+    ];
++    description = "Linux bus interface that changes screen brightness/temperature";
++    mainProgram = "clightd";
++    homepage = "https://github.com/FedeDP/Clightd";
 +    platforms = platforms.linux;
-+    mainProgram = "bottles";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [
++      eadwu
++    ];
 +  };
 +}
-diff --git a/pkgs/by-name/bo/bottles/vulkan_icd.patch b/pkgs/by-name/bo/bottles/vulkan_icd.patch
+diff --git a/pkgs/by-name/cl/clight/package.nix b/pkgs/by-name/cl/clight/package.nix
 new file mode 100644
-index 000000000000..e1c402727d89
+index 000000000000..3f3ea2416d89
 --- /dev/null
-+++ b/pkgs/by-name/bo/bottles/vulkan_icd.patch
-@@ -0,0 +1,15 @@
-+diff --git a/bottles/backend/utils/vulkan.py b/bottles/backend/utils/vulkan.py
-+index 6673493..9191004 100644
-+--- a/bottles/backend/utils/vulkan.py
-++++ b/bottles/backend/utils/vulkan.py
-+@@ -28,7 +28,9 @@ class VulkanUtils:
-+         "/usr/share/vulkan",
-+         "/etc/vulkan",
-+         "/usr/local/share/vulkan",
-+-        "/usr/local/etc/vulkan",
-++        "/usr/local/etc/vulkan",
-++        "/run/opengl-driver/share/vulkan",
-++        "/run/opengl-driver-32/share/vulkan",
-+     ]
-+     if "FLATPAK_ID" in os.environ:
-+         __vk_icd_dirs += [
++++ b/pkgs/by-name/cl/clight/package.nix
+@@ -0,0 +1,53 @@
++{ lib, stdenv, fetchFromGitHub
++, dbus, cmake, pkg-config, bash-completion
++, gsl, popt, clightd, systemd, libconfig, libmodule
++, withGeoclue ? true, geoclue2
++, withUpower ? true, upower }:
++
++stdenv.mkDerivation rec {
++  pname = "clight";
++  version = "4.11";
++
++  src = fetchFromGitHub {
++    owner = "FedeDP";
++    repo = "Clight";
++    rev = version;
++    sha256 = "sha256-Fu38HRP83Yn2jsq9xnCWOXNlV/0hJKD1/cOOp3EV45Q=";
++  };
++
++  nativeBuildInputs = [
++    dbus
++    cmake
++    pkg-config
++    bash-completion
++  ];
++
++  buildInputs = [
++    gsl
++    popt
++    upower
++    clightd
++    systemd
++    geoclue2
++    libconfig
++    libmodule
++  ] ++ lib.optional withGeoclue geoclue2
++    ++ lib.optional withUpower upower;
++
++  cmakeFlags = [
++    "-DSESSION_BUS_DIR=${placeholder "out"}/share/dbus-1/services"
++    "-DBASH_COMPLETIONS_DIR=${placeholder "out"}/share/bash-completions/completions"
++    "-DZSH_COMPLETIONS_DIR=${placeholder "out"}/share/zsh/site-functions"
++  ];
++
++  meta = with lib; {
++    description = "C daemon that turns your webcam into a light sensor";
++    homepage = "https://github.com/FedeDP/Clight";
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [
++      eadwu
++    ];
++    mainProgram = "clight";
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a1b226147f4..3b5e37858fb9 100644
+index 3b5e37858fb9..2880c96a39f9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13561,7 +13561,6 @@ with pkgs;
+@@ -13622,7 +13622,6 @@ with pkgs;
  
-   bluejeans-gui = callPackage ../applications/networking/instant-messengers/bluejeans { };
+   cligh = python3Packages.callPackage ../development/tools/github/cligh { };
  
--  bottles = callPackage ../applications/misc/bottles/fhsenv.nix { };
+-  clight = callPackage ../applications/misc/clight { };
  
-   bottles-unwrapped = callPackage ../applications/misc/bottles { };
+   clight-gui = libsForQt5.callPackage ../applications/misc/clight/clight-gui.nix { };
  

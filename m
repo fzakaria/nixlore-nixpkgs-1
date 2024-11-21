@@ -1,27 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "roman3pm" <roman3pm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] desk-exec: init at 1.0.2
-Date: Thu, 21 Nov 2024 23:12:09 +0000
-Message-ID: <356280.rc1853068462@nixpkgs.nixlore.dev>
-In-Reply-To: <356280.patch.14201d3a9d46@nixpkgs.nixlore.dev>
-References: <356280@nixpkgs.nixlore.dev> <356280.patch.14201d3a9d46@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Thu, 21 Nov 2024 23:29:47 +0000
+Message-ID: <356339.c2492561317@nixpkgs.nixlore.dev>
+In-Reply-To: <356339@nixpkgs.nixlore.dev>
+References: <356339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356280#discussion_r1853068462
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2492561317
+X-GitHub-Login: roman3pm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/desk-exec/package.nix b/pkgs/by-name/de/desk-exec/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +  cargoHash = "sha256-pK1WDtGkpPZgFwEm59TqoH7EkKPQivNuvsiOG0dbum4=";
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
-> +    pushd target/${stdenv.hostPlatform.config}/release/dist
-> +      installShellCompletion desk-exec.{bash,fish}
-
-Miss zsh? If there's no zsh, ignore it.
+@voronind-com I'm very sorry but I had to go on a business trip til 27th. Is it possible to stay with `ip46tables` and merge if ipv4 works fine? Anyway there is no specific option for ipv6 support. If it doesn't I do not wont to be a blocker for the extra features.

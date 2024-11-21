@@ -1,48 +1,96 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karp: init at 0-unstable-2024-11-20
-Date: Thu, 21 Nov 2024 07:06:07 +0000
-Message-ID: <357773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karp: init at 0-unstable-2024-11-20
+Date: Thu, 21 Nov 2024 07:06:08 +0000
+Message-ID: <357773.patch.94c04ecddbb4@nixpkgs.nixlore.dev>
+In-Reply-To: <357773@nixpkgs.nixlore.dev>
+References: <357773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357773/commits/94c04ecddbb4c0fa19d43805e57f1ed8e3eea7a7
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Fix https://github.com/NixOS/nixpkgs/issues/357680
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/karp/package.nix | 71 ++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/ka/karp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357773
-base-commit: 69934911abbfc313929673110771be7d638e7c94
+diff --git a/pkgs/by-name/ka/karp/package.nix b/pkgs/by-name/ka/karp/package.nix
+new file mode 100644
+index 000000000000..0ff3390dd3ea
+--- /dev/null
++++ b/pkgs/by-name/ka/karp/package.nix
+@@ -0,0 +1,71 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  cmake,
++  qt6,
++  kdePackages,
++  ghostscript,
++  qpdf,
++  ninja,
++}:
++
++stdenv.mkDerivation {
++  pname = "karp";
++  version = "0-unstable-2024-11-20";
++
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "graphics";
++    repo = "karp";
++    rev = "f26d6c43adc2feb2b0569df126f3a7be5d95ac2e";
++    hash = "sha256-w1wrPaqQ6NBtbY5OEtxGlc72mXuLrlefq6A02U9wWHc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    qt6.wrapQtAppsHook
++    kdePackages.extra-cmake-modules
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${
++      lib.makeBinPath [
++        qpdf
++        ghostscript
++      ]
++    }"
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    kdePackages.kirigami
++    kdePackages.kirigami-addons
++    kdePackages.kcoreaddons
++    kdePackages.kconfig
++    kdePackages.ki18n
++    qt6.qtdeclarative
++    qt6.qtwayland
++    qt6.qtsvg
++    qt6.qtwebengine
++  ];
++
++  meta = {
++    homepage = "https://apps.kde.org/karp/";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ bot-wxt1221 ];
++    description = "KDE alternative to PDF arranger";
++    license = with lib.licenses; [
++      bsd3
++      cc-by-sa-40
++      cc0
++      # FSFAP
++      gpl2Only
++      gpl3Only
++      lgpl2Plus
++      # https://invent.kde.org/graphics/karp/-/blob/master/LICENSES/LicenseRef-KDE-Accepted-GPL.txt
++    ];
++    mainProgram = "karp";
++  };
++}

@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
-Date: Thu, 21 Nov 2024 08:08:48 +0000
-Message-ID: <355416.rc1851545903@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 08:19:01 +0000
+Message-ID: <355416.rc1851559549@nixpkgs.nixlore.dev>
 In-Reply-To: <355416.rc1851405902@nixpkgs.nixlore.dev>
 References: <355416@nixpkgs.nixlore.dev> <355416.rc1851405902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#discussion_r1851545903
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#discussion_r1851559549
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        For this service to work properly on Hyprland, you
 > +        need to have `programs.hyprland.withUWSM` enabled.
 
-No, because @fufexan wants it to be compatible with other compositors.
+As it stands right now, it cannot be compatible with other compositors because it depends on the hyprland-uwsm-specific units.
+
+If you wanted to use it with another compositor, you should bring your own hypridle unit.

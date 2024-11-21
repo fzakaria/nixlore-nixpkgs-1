@@ -1,374 +1,500 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] rofi: move to by-name
-Date: Thu, 21 Nov 2024 07:28:32 +0000
-Message-ID: <357786.patch.6560a6f22e0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] taskjuggler: move to by-name
+Date: Thu, 21 Nov 2024 07:28:33 +0000
+Message-ID: <357786.patch.d3c8eab4542a@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/6560a6f22e0fabb43db30c90e7c3210de05c132e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/d3c8eab4542a4bdb31d5d9a16677233fd3c9bac3
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/rofi/default.nix | 72 -------------------------
- pkgs/applications/misc/rofi/wayland.nix | 34 ------------
- pkgs/applications/misc/rofi/wrapper.nix | 42 ---------------
- pkgs/by-name/ro/rofi/package.nix        | 72 +++++++++++++++++++++++++
- pkgs/by-name/ro/rofi/wayland.nix        | 34 ++++++++++++
- pkgs/by-name/ro/rofi/wrapper.nix        | 42 +++++++++++++++
- pkgs/top-level/all-packages.nix         |  1 -
- 7 files changed, 148 insertions(+), 149 deletions(-)
- delete mode 100644 pkgs/applications/misc/rofi/default.nix
- delete mode 100644 pkgs/applications/misc/rofi/wayland.nix
- delete mode 100644 pkgs/applications/misc/rofi/wrapper.nix
- create mode 100644 pkgs/by-name/ro/rofi/package.nix
- create mode 100644 pkgs/by-name/ro/rofi/wayland.nix
- create mode 100644 pkgs/by-name/ro/rofi/wrapper.nix
+ pkgs/applications/misc/taskjuggler/Gemfile    |   3 -
+ .../misc/taskjuggler/Gemfile.lock             |  39 -----
+ .../applications/misc/taskjuggler/default.nix |  21 ---
+ pkgs/applications/misc/taskjuggler/gemset.nix | 140 ------------------
+ pkgs/by-name/ta/taskjuggler/Gemfile           |   3 +
+ pkgs/by-name/ta/taskjuggler/Gemfile.lock      |  39 +++++
+ pkgs/by-name/ta/taskjuggler/gemset.nix        | 140 ++++++++++++++++++
+ pkgs/by-name/ta/taskjuggler/package.nix       |  21 +++
+ pkgs/top-level/all-packages.nix               |   1 -
+ 9 files changed, 203 insertions(+), 204 deletions(-)
+ delete mode 100644 pkgs/applications/misc/taskjuggler/Gemfile
+ delete mode 100644 pkgs/applications/misc/taskjuggler/Gemfile.lock
+ delete mode 100644 pkgs/applications/misc/taskjuggler/default.nix
+ delete mode 100644 pkgs/applications/misc/taskjuggler/gemset.nix
+ create mode 100644 pkgs/by-name/ta/taskjuggler/Gemfile
+ create mode 100644 pkgs/by-name/ta/taskjuggler/Gemfile.lock
+ create mode 100644 pkgs/by-name/ta/taskjuggler/gemset.nix
+ create mode 100644 pkgs/by-name/ta/taskjuggler/package.nix
 
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
+diff --git a/pkgs/applications/misc/taskjuggler/Gemfile b/pkgs/applications/misc/taskjuggler/Gemfile
 deleted file mode 100644
-index cad73779a85e..000000000000
---- a/pkgs/applications/misc/rofi/default.nix
+index f6dec6ebf490..000000000000
+--- a/pkgs/applications/misc/taskjuggler/Gemfile
 +++ /dev/null
-@@ -1,72 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, meson
--, ninja
--, pkg-config
--, libxkbcommon
--, pango
--, which
--, git
--, cairo
--, libxcb
--, xcbutil
--, xcbutilwm
--, xcbutilxrm
--, xcb-util-cursor
--, libstartup_notification
--, bison
--, flex
--, librsvg
--, check
--, glib
--, buildPackages
--}:
+@@ -1,3 +0,0 @@
+-source 'https://rubygems.org'
+-gem 'taskjuggler'
+-gem 'webrick'
+diff --git a/pkgs/applications/misc/taskjuggler/Gemfile.lock b/pkgs/applications/misc/taskjuggler/Gemfile.lock
+deleted file mode 100644
+index d0578a49c759..000000000000
+--- a/pkgs/applications/misc/taskjuggler/Gemfile.lock
++++ /dev/null
+@@ -1,39 +0,0 @@
+-GEM
+-  remote: https://rubygems.org/
+-  specs:
+-    date (3.3.3)
+-    mail (2.8.1)
+-      mini_mime (>= 0.1.1)
+-      net-imap
+-      net-pop
+-      net-smtp
+-    mini_mime (1.1.2)
+-    net-imap (0.3.4)
+-      date
+-      net-protocol
+-    net-pop (0.1.2)
+-      net-protocol
+-    net-protocol (0.2.1)
+-      timeout
+-    net-smtp (0.3.3)
+-      net-protocol
+-    sync (0.5.0)
+-    taskjuggler (3.7.2)
+-      mail (~> 2.7, >= 2.7.1)
+-      term-ansicolor (~> 1.7, >= 1.7.1)
+-    term-ansicolor (1.7.1)
+-      tins (~> 1.0)
+-    timeout (0.3.2)
+-    tins (1.32.1)
+-      sync
+-    webrick (1.8.1)
 -
--stdenv.mkDerivation rec {
--  pname = "rofi-unwrapped";
--  version = "1.7.5";
+-PLATFORMS
+-  x86_64-linux
 -
--  src = fetchFromGitHub {
--    owner = "davatorium";
--    repo = "rofi";
--    rev = version;
--    fetchSubmodules = true;
--    hash = "sha256-3XFusKeckagEPfbLtt1xAVTEfn1Qebdi/Iq1AYbHCR4=";
--  };
+-DEPENDENCIES
+-  taskjuggler
+-  webrick
 -
--  preConfigure = ''
--    patchShebangs "script"
--    # root not present in build /etc/passwd
--    sed -i 's/~root/~nobody/g' test/helper-expand.c
--  '';
+-BUNDLED WITH
+-   2.4.12
+diff --git a/pkgs/applications/misc/taskjuggler/default.nix b/pkgs/applications/misc/taskjuggler/default.nix
+deleted file mode 100644
+index cc2d7218bd4c..000000000000
+--- a/pkgs/applications/misc/taskjuggler/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, bundlerApp, bundlerUpdateScript }:
 -
--  depsBuildBuild = [ buildPackages.stdenv.cc pkg-config glib ];
--  nativeBuildInputs = [ meson ninja pkg-config flex bison ];
--  buildInputs = [
--    libxkbcommon
--    pango
--    cairo
--    git
--    librsvg
--    check
--    libstartup_notification
--    libxcb
--    xcbutil
--    xcbutilwm
--    xcbutilxrm
--    xcb-util-cursor
--    which
+-bundlerApp {
+-  pname = "taskjuggler";
+-  gemdir = ./.;
+-
+-  exes = [
+-    "tj3" "tj3client" "tj3d" "tj3man" "tj3ss_receiver" "tj3ss_sender"
+-    "tj3ts_receiver" "tj3ts_sender" "tj3ts_summary" "tj3webd"
 -  ];
 -
--  doCheck = false;
+-  passthru.updateScript = bundlerUpdateScript "taskjuggler";
 -
 -  meta = with lib; {
--    description = "Window switcher, run dialog and dmenu replacement";
--    homepage = "https://github.com/davatorium/rofi";
--    license = licenses.mit;
--    maintainers = with maintainers; [ bew ];
--    platforms = with platforms; linux;
--    mainProgram = "rofi";
+-    description = "Modern and powerful project management tool";
+-    homepage    = "https://taskjuggler.org/";
+-    license     = licenses.gpl2;
+-    platforms   = platforms.unix;
+-    maintainers = with maintainers; [ manveru nicknovitski ];
 -  };
 -}
-diff --git a/pkgs/applications/misc/rofi/wayland.nix b/pkgs/applications/misc/rofi/wayland.nix
+diff --git a/pkgs/applications/misc/taskjuggler/gemset.nix b/pkgs/applications/misc/taskjuggler/gemset.nix
 deleted file mode 100644
-index ee0a183f6b5d..000000000000
---- a/pkgs/applications/misc/rofi/wayland.nix
+index b782b37705a2..000000000000
+--- a/pkgs/applications/misc/taskjuggler/gemset.nix
 +++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib
--, fetchFromGitHub
--, rofi-unwrapped
--, wayland-scanner
--, pkg-config
--, wayland-protocols
--, wayland
--}:
--
--rofi-unwrapped.overrideAttrs (oldAttrs: rec {
--  pname = "rofi-wayland-unwrapped";
--  version = "1.7.5+wayland3";
--
--  src = fetchFromGitHub {
--    owner = "lbonn";
--    repo = "rofi";
--    rev = version;
--    fetchSubmodules = true;
--    hash = "sha256-pKxraG3fhBh53m+bLPzCigRr6dBcH/A9vbdf67CO2d8=";
+@@ -1,140 +0,0 @@
+-{
+-  date = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
+-      type = "gem";
+-    };
+-    version = "3.3.3";
 -  };
--
--  depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pkg-config ];
--  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ wayland-protocols wayland-scanner ];
--  buildInputs = oldAttrs.buildInputs ++ [ wayland wayland-protocols ];
--
--  meta = with lib; {
--    description = "Window switcher, run dialog and dmenu replacement for Wayland";
--    homepage = "https://github.com/lbonn/rofi";
--    license = licenses.mit;
--    mainProgram = "rofi";
--    maintainers = with maintainers; [ bew ];
--    platforms = with platforms; linux;
+-  mail = {
+-    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
+-      type = "gem";
+-    };
+-    version = "2.8.1";
 -  };
--})
-diff --git a/pkgs/applications/misc/rofi/wrapper.nix b/pkgs/applications/misc/rofi/wrapper.nix
-deleted file mode 100644
-index 3f08a5047590..000000000000
---- a/pkgs/applications/misc/rofi/wrapper.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ symlinkJoin, lib, rofi-unwrapped, makeWrapper, wrapGAppsHook3, gdk-pixbuf, hicolor-icon-theme, theme ? null, plugins ? [], symlink-dmenu ? false }:
--
--symlinkJoin {
--  name = "rofi-${rofi-unwrapped.version}";
--
--  paths = [
--    rofi-unwrapped.out
--  ] ++ (lib.forEach plugins (p: p.out));
--
--  nativeBuildInputs = [ makeWrapper wrapGAppsHook3 ];
--  buildInputs = [ gdk-pixbuf ];
--
--  preferLocalBuild = true;
--  passthru.unwrapped = rofi-unwrapped;
--
--  dontWrapGApps = true;
--
--  postBuild = ''
--    rm -rf $out/bin
--    mkdir $out/bin
--    ln -s ${rofi-unwrapped}/bin/* $out/bin
--    rm $out/bin/rofi
--
--    gappsWrapperArgsHook
--    makeWrapper ${rofi-unwrapped}/bin/rofi $out/bin/rofi \
--      ''${gappsWrapperArgs[@]} \
--      --prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share \
--      ${lib.optionalString (plugins != []) ''--prefix XDG_DATA_DIRS : ${lib.concatStringsSep ":" (lib.forEach plugins (p: "${p.out}/share"))}''} \
--      ${lib.optionalString (theme != null) ''--add-flags "-theme ${theme}"''} \
--      ${lib.optionalString (plugins != []) ''--add-flags "-plugin-path $out/lib/rofi"''}
--
--    ${lib.optionalString symlink-dmenu "ln -s ${rofi-unwrapped}/bin/rofi $out/bin/dmenu"}
--
--    rm $out/bin/rofi-theme-selector
--    makeWrapper ${rofi-unwrapped}/bin/rofi-theme-selector $out/bin/rofi-theme-selector \
--      --prefix XDG_DATA_DIRS : $out/share
--  '';
--
--  meta = rofi-unwrapped.meta // {
--    priority = (rofi-unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
+-  mini_mime = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
+-      type = "gem";
+-    };
+-    version = "1.1.2";
+-  };
+-  net-imap = {
+-    dependencies = ["date" "net-protocol"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
+-      type = "gem";
+-    };
+-    version = "0.3.4";
+-  };
+-  net-pop = {
+-    dependencies = ["net-protocol"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
+-      type = "gem";
+-    };
+-    version = "0.1.2";
+-  };
+-  net-protocol = {
+-    dependencies = ["timeout"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
+-      type = "gem";
+-    };
+-    version = "0.2.1";
+-  };
+-  net-smtp = {
+-    dependencies = ["net-protocol"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
+-      type = "gem";
+-    };
+-    version = "0.3.3";
+-  };
+-  sync = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1z9qlq4icyiv3hz1znvsq1wz2ccqjb1zwd6gkvnwg6n50z65d0v6";
+-      type = "gem";
+-    };
+-    version = "0.5.0";
+-  };
+-  taskjuggler = {
+-    dependencies = ["mail" "term-ansicolor"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "07fagka8nl29xwwzfhxx89gp34m5hih5vnq4sha1z814004md53j";
+-      type = "gem";
+-    };
+-    version = "3.7.2";
+-  };
+-  term-ansicolor = {
+-    dependencies = ["tins"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1xq5kci9215skdh27npyd3y55p812v4qb4x2hv3xsjvwqzz9ycwj";
+-      type = "gem";
+-    };
+-    version = "1.7.1";
+-  };
+-  timeout = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1pfddf51n5fnj4f9ggwj3wbf23ynj0nbxlxqpz12y1gvl9g7d6r6";
+-      type = "gem";
+-    };
+-    version = "0.3.2";
+-  };
+-  tins = {
+-    dependencies = ["sync"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0373zn7zkllcn2q4ylbjgjx9mvm8m73ll3jwjav48dx8myplsp5p";
+-      type = "gem";
+-    };
+-    version = "1.32.1";
+-  };
+-  webrick = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
+-      type = "gem";
+-    };
+-    version = "1.8.1";
 -  };
 -}
-diff --git a/pkgs/by-name/ro/rofi/package.nix b/pkgs/by-name/ro/rofi/package.nix
+diff --git a/pkgs/by-name/ta/taskjuggler/Gemfile b/pkgs/by-name/ta/taskjuggler/Gemfile
 new file mode 100644
-index 000000000000..cad73779a85e
+index 000000000000..f6dec6ebf490
 --- /dev/null
-+++ b/pkgs/by-name/ro/rofi/package.nix
-@@ -0,0 +1,72 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, pkg-config
-+, libxkbcommon
-+, pango
-+, which
-+, git
-+, cairo
-+, libxcb
-+, xcbutil
-+, xcbutilwm
-+, xcbutilxrm
-+, xcb-util-cursor
-+, libstartup_notification
-+, bison
-+, flex
-+, librsvg
-+, check
-+, glib
-+, buildPackages
-+}:
++++ b/pkgs/by-name/ta/taskjuggler/Gemfile
+@@ -0,0 +1,3 @@
++source 'https://rubygems.org'
++gem 'taskjuggler'
++gem 'webrick'
+diff --git a/pkgs/by-name/ta/taskjuggler/Gemfile.lock b/pkgs/by-name/ta/taskjuggler/Gemfile.lock
+new file mode 100644
+index 000000000000..d0578a49c759
+--- /dev/null
++++ b/pkgs/by-name/ta/taskjuggler/Gemfile.lock
+@@ -0,0 +1,39 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    date (3.3.3)
++    mail (2.8.1)
++      mini_mime (>= 0.1.1)
++      net-imap
++      net-pop
++      net-smtp
++    mini_mime (1.1.2)
++    net-imap (0.3.4)
++      date
++      net-protocol
++    net-pop (0.1.2)
++      net-protocol
++    net-protocol (0.2.1)
++      timeout
++    net-smtp (0.3.3)
++      net-protocol
++    sync (0.5.0)
++    taskjuggler (3.7.2)
++      mail (~> 2.7, >= 2.7.1)
++      term-ansicolor (~> 1.7, >= 1.7.1)
++    term-ansicolor (1.7.1)
++      tins (~> 1.0)
++    timeout (0.3.2)
++    tins (1.32.1)
++      sync
++    webrick (1.8.1)
 +
-+stdenv.mkDerivation rec {
-+  pname = "rofi-unwrapped";
-+  version = "1.7.5";
++PLATFORMS
++  x86_64-linux
 +
-+  src = fetchFromGitHub {
-+    owner = "davatorium";
-+    repo = "rofi";
-+    rev = version;
-+    fetchSubmodules = true;
-+    hash = "sha256-3XFusKeckagEPfbLtt1xAVTEfn1Qebdi/Iq1AYbHCR4=";
++DEPENDENCIES
++  taskjuggler
++  webrick
++
++BUNDLED WITH
++   2.4.12
+diff --git a/pkgs/by-name/ta/taskjuggler/gemset.nix b/pkgs/by-name/ta/taskjuggler/gemset.nix
+new file mode 100644
+index 000000000000..b782b37705a2
+--- /dev/null
++++ b/pkgs/by-name/ta/taskjuggler/gemset.nix
+@@ -0,0 +1,140 @@
++{
++  date = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
++      type = "gem";
++    };
++    version = "3.3.3";
 +  };
-+
-+  preConfigure = ''
-+    patchShebangs "script"
-+    # root not present in build /etc/passwd
-+    sed -i 's/~root/~nobody/g' test/helper-expand.c
-+  '';
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc pkg-config glib ];
-+  nativeBuildInputs = [ meson ninja pkg-config flex bison ];
-+  buildInputs = [
-+    libxkbcommon
-+    pango
-+    cairo
-+    git
-+    librsvg
-+    check
-+    libstartup_notification
-+    libxcb
-+    xcbutil
-+    xcbutilwm
-+    xcbutilxrm
-+    xcb-util-cursor
-+    which
-+  ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Window switcher, run dialog and dmenu replacement";
-+    homepage = "https://github.com/davatorium/rofi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bew ];
-+    platforms = with platforms; linux;
-+    mainProgram = "rofi";
++  mail = {
++    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
++      type = "gem";
++    };
++    version = "2.8.1";
++  };
++  mini_mime = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
++      type = "gem";
++    };
++    version = "1.1.2";
++  };
++  net-imap = {
++    dependencies = ["date" "net-protocol"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
++      type = "gem";
++    };
++    version = "0.3.4";
++  };
++  net-pop = {
++    dependencies = ["net-protocol"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
++      type = "gem";
++    };
++    version = "0.1.2";
++  };
++  net-protocol = {
++    dependencies = ["timeout"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
++      type = "gem";
++    };
++    version = "0.2.1";
++  };
++  net-smtp = {
++    dependencies = ["net-protocol"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
++      type = "gem";
++    };
++    version = "0.3.3";
++  };
++  sync = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1z9qlq4icyiv3hz1znvsq1wz2ccqjb1zwd6gkvnwg6n50z65d0v6";
++      type = "gem";
++    };
++    version = "0.5.0";
++  };
++  taskjuggler = {
++    dependencies = ["mail" "term-ansicolor"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "07fagka8nl29xwwzfhxx89gp34m5hih5vnq4sha1z814004md53j";
++      type = "gem";
++    };
++    version = "3.7.2";
++  };
++  term-ansicolor = {
++    dependencies = ["tins"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1xq5kci9215skdh27npyd3y55p812v4qb4x2hv3xsjvwqzz9ycwj";
++      type = "gem";
++    };
++    version = "1.7.1";
++  };
++  timeout = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1pfddf51n5fnj4f9ggwj3wbf23ynj0nbxlxqpz12y1gvl9g7d6r6";
++      type = "gem";
++    };
++    version = "0.3.2";
++  };
++  tins = {
++    dependencies = ["sync"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0373zn7zkllcn2q4ylbjgjx9mvm8m73ll3jwjav48dx8myplsp5p";
++      type = "gem";
++    };
++    version = "1.32.1";
++  };
++  webrick = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
++      type = "gem";
++    };
++    version = "1.8.1";
 +  };
 +}
-diff --git a/pkgs/by-name/ro/rofi/wayland.nix b/pkgs/by-name/ro/rofi/wayland.nix
+diff --git a/pkgs/by-name/ta/taskjuggler/package.nix b/pkgs/by-name/ta/taskjuggler/package.nix
 new file mode 100644
-index 000000000000..ee0a183f6b5d
+index 000000000000..cc2d7218bd4c
 --- /dev/null
-+++ b/pkgs/by-name/ro/rofi/wayland.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, fetchFromGitHub
-+, rofi-unwrapped
-+, wayland-scanner
-+, pkg-config
-+, wayland-protocols
-+, wayland
-+}:
++++ b/pkgs/by-name/ta/taskjuggler/package.nix
+@@ -0,0 +1,21 @@
++{ lib, bundlerApp, bundlerUpdateScript }:
 +
-+rofi-unwrapped.overrideAttrs (oldAttrs: rec {
-+  pname = "rofi-wayland-unwrapped";
-+  version = "1.7.5+wayland3";
++bundlerApp {
++  pname = "taskjuggler";
++  gemdir = ./.;
 +
-+  src = fetchFromGitHub {
-+    owner = "lbonn";
-+    repo = "rofi";
-+    rev = version;
-+    fetchSubmodules = true;
-+    hash = "sha256-pKxraG3fhBh53m+bLPzCigRr6dBcH/A9vbdf67CO2d8=";
-+  };
++  exes = [
++    "tj3" "tj3client" "tj3d" "tj3man" "tj3ss_receiver" "tj3ss_sender"
++    "tj3ts_receiver" "tj3ts_sender" "tj3ts_summary" "tj3webd"
++  ];
 +
-+  depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pkg-config ];
-+  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ wayland-protocols wayland-scanner ];
-+  buildInputs = oldAttrs.buildInputs ++ [ wayland wayland-protocols ];
++  passthru.updateScript = bundlerUpdateScript "taskjuggler";
 +
 +  meta = with lib; {
-+    description = "Window switcher, run dialog and dmenu replacement for Wayland";
-+    homepage = "https://github.com/lbonn/rofi";
-+    license = licenses.mit;
-+    mainProgram = "rofi";
-+    maintainers = with maintainers; [ bew ];
-+    platforms = with platforms; linux;
-+  };
-+})
-diff --git a/pkgs/by-name/ro/rofi/wrapper.nix b/pkgs/by-name/ro/rofi/wrapper.nix
-new file mode 100644
-index 000000000000..3f08a5047590
---- /dev/null
-+++ b/pkgs/by-name/ro/rofi/wrapper.nix
-@@ -0,0 +1,42 @@
-+{ symlinkJoin, lib, rofi-unwrapped, makeWrapper, wrapGAppsHook3, gdk-pixbuf, hicolor-icon-theme, theme ? null, plugins ? [], symlink-dmenu ? false }:
-+
-+symlinkJoin {
-+  name = "rofi-${rofi-unwrapped.version}";
-+
-+  paths = [
-+    rofi-unwrapped.out
-+  ] ++ (lib.forEach plugins (p: p.out));
-+
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook3 ];
-+  buildInputs = [ gdk-pixbuf ];
-+
-+  preferLocalBuild = true;
-+  passthru.unwrapped = rofi-unwrapped;
-+
-+  dontWrapGApps = true;
-+
-+  postBuild = ''
-+    rm -rf $out/bin
-+    mkdir $out/bin
-+    ln -s ${rofi-unwrapped}/bin/* $out/bin
-+    rm $out/bin/rofi
-+
-+    gappsWrapperArgsHook
-+    makeWrapper ${rofi-unwrapped}/bin/rofi $out/bin/rofi \
-+      ''${gappsWrapperArgs[@]} \
-+      --prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share \
-+      ${lib.optionalString (plugins != []) ''--prefix XDG_DATA_DIRS : ${lib.concatStringsSep ":" (lib.forEach plugins (p: "${p.out}/share"))}''} \
-+      ${lib.optionalString (theme != null) ''--add-flags "-theme ${theme}"''} \
-+      ${lib.optionalString (plugins != []) ''--add-flags "-plugin-path $out/lib/rofi"''}
-+
-+    ${lib.optionalString symlink-dmenu "ln -s ${rofi-unwrapped}/bin/rofi $out/bin/dmenu"}
-+
-+    rm $out/bin/rofi-theme-selector
-+    makeWrapper ${rofi-unwrapped}/bin/rofi-theme-selector $out/bin/rofi-theme-selector \
-+      --prefix XDG_DATA_DIRS : $out/share
-+  '';
-+
-+  meta = rofi-unwrapped.meta // {
-+    priority = (rofi-unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
++    description = "Modern and powerful project management tool";
++    homepage    = "https://taskjuggler.org/";
++    license     = licenses.gpl2;
++    platforms   = platforms.unix;
++    maintainers = with maintainers; [ manveru nicknovitski ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 21f4903f166b..9f7cdb158dd2 100644
+index 9f7cdb158dd2..854f3cee8d67 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15693,7 +15693,6 @@ with pkgs;
-   rke2 = rke2_stable;
+@@ -15955,7 +15955,6 @@ with pkgs;
+   teamspeak5_client = callPackage ../applications/networking/instant-messengers/teamspeak/client5.nix { };
+   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
  
-   rofi-unwrapped = callPackage ../applications/misc/rofi { };
--  rofi = callPackage ../applications/misc/rofi/wrapper.nix { };
-   rofi-wayland-unwrapped = callPackage ../applications/misc/rofi/wayland.nix { };
-   rofi-wayland = callPackage ../applications/misc/rofi/wrapper.nix {
-     rofi-unwrapped = rofi-wayland-unwrapped;
+-  taskjuggler = callPackage ../applications/misc/taskjuggler { };
+ 
+   telegram-desktop = kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop {
+     stdenv = if stdenv.hostPlatform.isDarwin

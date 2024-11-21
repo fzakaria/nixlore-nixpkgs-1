@@ -1,29 +1,28 @@
-From: "iffse" <iffse@users.noreply.github.com>
+From: "klausweiss" <klausweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pay-respects: add `runtimeRules` and `aiIntegration` options
-Date: Thu, 21 Nov 2024 19:48:46 +0000
-Message-ID: <357425.rc1852767374@nixpkgs.nixlore.dev>
-In-Reply-To: <357425.patch.0b329e444e09@nixpkgs.nixlore.dev>
-References: <357425@nixpkgs.nixlore.dev> <357425.patch.0b329e444e09@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam-fhsenv-rootfs
+Date: Thu, 21 Nov 2024 20:00:53 +0000
+Message-ID: <357426.c2492150606@nixpkgs.nixlore.dev>
+In-Reply-To: <357426@nixpkgs.nixlore.dev>
+References: <357426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357425#discussion_r1852767374
-X-GitHub-Login: iffse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357426#issuecomment-2492150606
+X-GitHub-Login: klausweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/pay-respects.nix b/nixos/modules/programs/pay-respects.nix
-> @@ -41,11 +47,49 @@ in
-> [...]
-> +        example = literalExpression ''
-> +          [
-> +            {
-> +              command = "xl";
-> +              match_err = [
-> +                {
-> +                  pattern = [
-> +                    "libxl: error: .* Permission denied"
+I'm afraid that's everything:
+```shell
+> find /tmp/nix-build-steam-fhsenv-rootfs.drv-0/
+/tmp/nix-build-steam-fhsenv-rootfs.drv-0/
+/tmp/nix-build-steam-fhsenv-rootfs.drv-0/build
+/tmp/nix-build-steam-fhsenv-rootfs.drv-0/build/env-vars
+/tmp/nix-build-steam-fhsenv-rootfs.drv-0/build/.attrs.json
+/tmp/nix-build-steam-fhsenv-rootfs.drv-0/build/.attrs.sh
+```
 
-Are you tring to use regular expression here?
-
-RegEx isn't used for general pattern matching, as the underlying regex library is regex_lite, which prioritize binary size and have worse performance. Matching only `permission denied` in pattern and match `libxl: error:` in suggest condition (`err_contains`) can achieve the same objective with probably less time complexity `~2n` vs `~n^2`
+For reference, I rebuilt with
+```
+sudo nixos-rebuild -j 14 test --flake /etc/nixos#default --impure --keep-failed
+```

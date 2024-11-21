@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fleeting-plugin-aws: init at 1.0.0
-Date: Thu, 21 Nov 2024 21:19:08 +0000
-Message-ID: <338276.rc1852920903@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 21:24:28 +0000
+Message-ID: <338276.rc1852926953@nixpkgs.nixlore.dev>
 In-Reply-To: <338276.rc1737406078@nixpkgs.nixlore.dev>
 References: <338276@nixpkgs.nixlore.dev> <338276.rc1737406078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338276#discussion_r1852920903
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338276#discussion_r1852926953
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # TODO: Find maintainer(s).
 > +    maintainers = with lib.maintainers; [ ];
 
-Honestly you'd be surprised sometimes how little work maintenance can be, especially with an update script in place. It'd be better if you just put yourself here for now, and you can always ask for package adoption later
+This package is probably low maintenance, but I know of some other packages (e.g. `amazon-cloudwatch-agent`) which will require the maintainer to repeatedly approve a version bump every 1-2 weeks due to how often upstream publishes releases.
+
+Posting a `@NixOS/nixpkgs-merge-bot merge` comment on these update PRs doesn't sound too terrible but it can get annoying if the frequency is too high.

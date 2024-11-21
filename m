@@ -1,15 +1,27 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: disable wxSupport by default
-Date: Thu, 21 Nov 2024 15:44:16 +0000
-Message-ID: <357895.c2491584314@nixpkgs.nixlore.dev>
-In-Reply-To: <357895@nixpkgs.nixlore.dev>
-References: <357895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
+Date: Thu, 21 Nov 2024 15:44:30 +0000
+Message-ID: <357902.rc1852384390@nixpkgs.nixlore.dev>
+In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
+References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357895#issuecomment-2491584314
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852384390
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio I made the requested changes (i hope i understood you correctly).
+> diff --git a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
+> @@ -1,13 +1,23 @@
+> [...]
+>      source = {
+>        remotes = ["https://rubygems.org"];
+> -      sha256 = "1a5adcb7bwan09mqhj3wi9ib52hmdzmqg7q08pggn3adibyn5asr";
+> +      sha256 = "1a5fsgchkpcca4wf3pipbb2jbj523l7fbaq37j10cr0yymwlkc7z";
+>        type = "gem";
+>      };
+> -    version = "1.7.2";
+> +    version = "1.7.5";
+
+Im sure I could do that though but it doesnt seem to matter

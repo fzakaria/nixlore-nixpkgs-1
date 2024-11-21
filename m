@@ -1,27 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
-Date: Thu, 21 Nov 2024 19:21:43 +0000
-Message-ID: <356622.rc1852721313@nixpkgs.nixlore.dev>
-In-Reply-To: <356622.rc1852629187@nixpkgs.nixlore.dev>
-References: <356622@nixpkgs.nixlore.dev> <356622.rc1852629187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phylophlan: init at 3.1.1
+Date: Thu, 21 Nov 2024 19:23:10 +0000
+Message-ID: <356788.c2492075938@nixpkgs.nixlore.dev>
+In-Reply-To: <356788@nixpkgs.nixlore.dev>
+References: <356788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#discussion_r1852721313
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356788#issuecomment-2492075938
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-> @@ -1,28 +1,114 @@
-> [...]
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +
-> +    wrapProgramShell $out/share/pyfa/pyfa \
-> +      ''${gappsWrapperArgs[@]} \
-> +
-> +    runHook postFixup
-> +  '';
+> I'm not the maintainer, so it makes no sense for me to leave an approving review, but looks good to me!
 
-It'd work if a) the file is executable and b) has a python shebang. Lemme try this for myself first
+Actually, everyone is encouraged to leave reviews! See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-review-pull-requests

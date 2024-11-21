@@ -1,49 +1,206 @@
-From: "staticssleever668" <staticssleever668@users.noreply.github.com>
+From: "Yaroslav Chvanov" <yaroslav.chvanov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] strawberry: 1.1.3 -> 1.2.2
-Date: Thu, 21 Nov 2024 23:43:01 +0000
-Message-ID: <358024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] strawberry: format with nixfmt
+Date: Thu, 21 Nov 2024 23:43:02 +0000
+Message-ID: <358024.patch.a2e747664b70@nixpkgs.nixlore.dev>
+In-Reply-To: <358024@nixpkgs.nixlore.dev>
+References: <358024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358024/commits/a2e747664b7005a36a367c8acde256a3a4dfee65
 X-GitHub-Login: staticssleever668
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #343933.
-https://raw.githubusercontent.com/jonaski/strawberry/1.2.2/Changelog
-Does this need a release note entry?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/audio/strawberry/default.nix | 172 +++++++++---------
+ 1 file changed, 91 insertions(+), 81 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358024
-base-commit: 2ba711361fdda54be99a7ad89f202df72a9f6d35
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+index 58ac8f60ff1c..3e30c90b755c 100644
+--- a/pkgs/applications/audio/strawberry/default.nix
++++ b/pkgs/applications/audio/strawberry/default.nix
+@@ -1,41 +1,42 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, wrapQtAppsHook
+-, alsa-lib
+-, boost
+-, chromaprint
+-, fftw
+-, gnutls
+-, libcdio
+-, libebur128
+-, libmtp
+-, libpthreadstubs
+-, libtasn1
+-, libXdmcp
+-, ninja
+-, pcre
+-, protobuf
+-, sqlite
+-, taglib
+-, libgpod
+-, libidn2
+-, libpulseaudio
+-, libselinux
+-, libsepol
+-, p11-kit
+-, util-linux
+-, qtbase
+-, qtx11extras ? null # doesn't exist in qt6
+-, qttools
+-, withGstreamer ? true
+-, glib-networking
+-, gst_all_1
+-, withVlc ? true
+-, libvlc
+-, nix-update-script
++{
++  alsa-lib,
++  boost,
++  chromaprint,
++  cmake,
++  fetchFromGitHub,
++  fftw,
++  glib-networking,
++  gnutls,
++  gst_all_1,
++  lib,
++  libXdmcp,
++  libcdio,
++  libebur128,
++  libgpod,
++  libidn2,
++  libmtp,
++  libpthreadstubs,
++  libpulseaudio,
++  libselinux,
++  libsepol,
++  libtasn1,
++  libvlc,
++  ninja,
++  nix-update-script,
++  p11-kit,
++  pcre,
++  pkg-config,
++  protobuf,
++  qtbase,
++  qttools,
++  qtx11extras ? null, # doesn't exist in qt6
++  sqlite,
++  stdenv,
++  taglib,
++  util-linux,
++  withGstreamer ? true,
++  withVlc ? true,
++  wrapQtAppsHook,
+ }:
+ 
+ let
+@@ -60,50 +61,59 @@ stdenv.mkDerivation rec {
+       --replace pictures/strawberry.png pictures/strawberry-grey.png
+   '';
+ 
+-  buildInputs = [
+-    alsa-lib
+-    boost
+-    chromaprint
+-    fftw
+-    gnutls
+-    libcdio
+-    libebur128
+-    libidn2
+-    libmtp
+-    libpthreadstubs
+-    libtasn1
+-    libXdmcp
+-    pcre
+-    protobuf
+-    sqlite
+-    taglib
+-    qtbase
+-    qtx11extras
+-  ] ++ optionals stdenv.hostPlatform.isLinux [
+-    libgpod
+-    libpulseaudio
+-    libselinux
+-    libsepol
+-    p11-kit
+-  ] ++ optionals withGstreamer (with gst_all_1; [
+-    glib-networking
+-    gstreamer
+-    gst-libav
+-    gst-plugins-base
+-    gst-plugins-good
+-    gst-plugins-bad
+-    gst-plugins-ugly
+-  ]) ++ optionals withVlc [ libvlc ];
++  buildInputs =
++    [
++      alsa-lib
++      boost
++      chromaprint
++      fftw
++      gnutls
++      libXdmcp
++      libcdio
++      libebur128
++      libidn2
++      libmtp
++      libpthreadstubs
++      libtasn1
++      pcre
++      protobuf
++      qtbase
++      qtx11extras
++      sqlite
++      taglib
++    ]
++    ++ optionals stdenv.hostPlatform.isLinux [
++      libgpod
++      libpulseaudio
++      libselinux
++      libsepol
++      p11-kit
++    ]
++    ++ optionals withGstreamer (
++      with gst_all_1;
++      [
++        glib-networking
++        gst-libav
++        gst-plugins-bad
++        gst-plugins-base
++        gst-plugins-good
++        gst-plugins-ugly
++        gstreamer
++      ]
++    )
++    ++ optionals withVlc [ libvlc ];
+ 
+-  nativeBuildInputs = [
+-    cmake
+-    ninja
+-    pkg-config
+-    qttools
+-    wrapQtAppsHook
+-  ] ++ optionals stdenv.hostPlatform.isLinux [
+-    util-linux
+-  ];
++  nativeBuildInputs =
++    [
++      cmake
++      ninja
++      pkg-config
++      qttools
++      wrapQtAppsHook
++    ]
++    ++ optionals stdenv.hostPlatform.isLinux [
++      util-linux
++    ];
+ 
+   postInstall = optionalString withGstreamer ''
+     qtWrapperArgs+=(

@@ -1,22 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
-Date: Thu, 21 Nov 2024 04:09:13 +0000
-Message-ID: <357162.rc1851286240@nixpkgs.nixlore.dev>
-In-Reply-To: <357162.rc1851281575@nixpkgs.nixlore.dev>
-References: <357162@nixpkgs.nixlore.dev> <357162.rc1851281575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netbird: fix port conflict on metrics endpoint
+Date: Thu, 21 Nov 2024 04:42:36 +0000
+Message-ID: <357105.rc1851345684@nixpkgs.nixlore.dev>
+In-Reply-To: <357105.patch.bfc160a84c63@nixpkgs.nixlore.dev>
+References: <357105@nixpkgs.nixlore.dev> <357105.patch.bfc160a84c63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#discussion_r1851286240
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357105#discussion_r1851345684
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -132,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "-DBUILD_JAVA_BINDINGS=OFF"
->    ];
->  
-> +
+> diff --git a/nixos/modules/services/networking/netbird/management.nix b/nixos/modules/services/networking/netbird/management.nix
 
-Oops, thank you ❤️
+Add an assert here, which assumes `port != metricsPort`

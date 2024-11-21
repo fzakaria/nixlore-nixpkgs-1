@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.opensearch-py: fix build
-Date: Thu, 21 Nov 2024 22:38:07 +0000
-Message-ID: <357642.merged.1732228687@nixpkgs.nixlore.dev>
-In-Reply-To: <357642@nixpkgs.nixlore.dev>
-References: <357642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] cargo-gra: 0.6.0 -> 0.6.2; karlender: 0.10.4 -> 0.10.11
+Date: Thu, 21 Nov 2024 23:07:55 +0000
+Message-ID: <357708.r2452981565@nixpkgs.nixlore.dev>
+In-Reply-To: <357708@nixpkgs.nixlore.dev>
+References: <357708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357708#pullrequestreview-2452981565
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 455bf7ad57bed2a12adf753262fd8afe1fcc6e9f.
+Approved.
+
+Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>

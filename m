@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-10-05 -> 0-unstable-2024-11-17
-Date: Thu, 21 Nov 2024 14:53:40 +0000
-Message-ID: <357510.c2491446318@nixpkgs.nixlore.dev>
-In-Reply-To: <357510@nixpkgs.nixlore.dev>
-References: <357510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-binstall: 1.10.7 -> 1.10.13
+Date: Thu, 21 Nov 2024 14:54:35 +0000
+Message-ID: <357450.merged.1732200875@nixpkgs.nixlore.dev>
+In-Reply-To: <357450@nixpkgs.nixlore.dev>
+References: <357450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357510#issuecomment-2491446318
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357450
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357918
+Merged into master as 9cd5d0922a282d949422be92e8565f08ec4f22cd.

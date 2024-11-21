@@ -1,238 +1,320 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] ape: move to by-name
-Date: Thu, 21 Nov 2024 07:28:35 +0000
-Message-ID: <357786.patch.39cd1f343968@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] doing: move to by-name
+Date: Thu, 21 Nov 2024 07:28:36 +0000
+Message-ID: <357786.patch.d8efb6fdb06c@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/39cd1f3439682a03e12cbb10731258ab7d6ae511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/d8efb6fdb06c549c2614f8030e83e5b2232556db
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ape/apeclex.nix |  8 -----
- pkgs/applications/misc/ape/clex.nix    | 25 --------------
- pkgs/applications/misc/ape/default.nix | 47 --------------------------
- pkgs/by-name/ap/ape/apeclex.nix        |  8 +++++
- pkgs/by-name/ap/ape/clex.nix           | 25 ++++++++++++++
- pkgs/by-name/ap/ape/package.nix        | 47 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  1 -
- 7 files changed, 80 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/applications/misc/ape/apeclex.nix
- delete mode 100644 pkgs/applications/misc/ape/clex.nix
- delete mode 100644 pkgs/applications/misc/ape/default.nix
- create mode 100644 pkgs/by-name/ap/ape/apeclex.nix
- create mode 100644 pkgs/by-name/ap/ape/clex.nix
- create mode 100644 pkgs/by-name/ap/ape/package.nix
+ pkgs/applications/misc/doing/Gemfile      |  2 -
+ pkgs/applications/misc/doing/Gemfile.lock | 25 ----------
+ pkgs/applications/misc/doing/default.nix  | 26 ----------
+ pkgs/applications/misc/doing/gemset.nix   | 60 -----------------------
+ pkgs/by-name/do/doing/Gemfile             |  2 +
+ pkgs/by-name/do/doing/Gemfile.lock        | 25 ++++++++++
+ pkgs/by-name/do/doing/gemset.nix          | 60 +++++++++++++++++++++++
+ pkgs/by-name/do/doing/package.nix         | 26 ++++++++++
+ pkgs/top-level/all-packages.nix           |  1 -
+ 9 files changed, 113 insertions(+), 114 deletions(-)
+ delete mode 100644 pkgs/applications/misc/doing/Gemfile
+ delete mode 100644 pkgs/applications/misc/doing/Gemfile.lock
+ delete mode 100644 pkgs/applications/misc/doing/default.nix
+ delete mode 100644 pkgs/applications/misc/doing/gemset.nix
+ create mode 100644 pkgs/by-name/do/doing/Gemfile
+ create mode 100644 pkgs/by-name/do/doing/Gemfile.lock
+ create mode 100644 pkgs/by-name/do/doing/gemset.nix
+ create mode 100644 pkgs/by-name/do/doing/package.nix
 
-diff --git a/pkgs/applications/misc/ape/apeclex.nix b/pkgs/applications/misc/ape/apeclex.nix
+diff --git a/pkgs/applications/misc/doing/Gemfile b/pkgs/applications/misc/doing/Gemfile
 deleted file mode 100644
-index 7f0523270f28..000000000000
---- a/pkgs/applications/misc/ape/apeclex.nix
+index 2706a85e9d89..000000000000
+--- a/pkgs/applications/misc/doing/Gemfile
 +++ /dev/null
-@@ -1,8 +0,0 @@
--{ lib, attemptoClex, callPackage }:
--
--callPackage ./. {
--  pname = "ape-clex";
--  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
--  description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
--  license = with lib.licenses; [ lgpl3 gpl3 ];
--}
-diff --git a/pkgs/applications/misc/ape/clex.nix b/pkgs/applications/misc/ape/clex.nix
+@@ -1,2 +0,0 @@
+-source 'https://rubygems.org'
+-gem 'doing', '1.0.10pre'
+diff --git a/pkgs/applications/misc/doing/Gemfile.lock b/pkgs/applications/misc/doing/Gemfile.lock
 deleted file mode 100644
-index a98695dab682..000000000000
---- a/pkgs/applications/misc/ape/clex.nix
+index 1b969869f76c..000000000000
+--- a/pkgs/applications/misc/doing/Gemfile.lock
 +++ /dev/null
 @@ -1,25 +0,0 @@
--{ lib, stdenv, fetchFromGitHub }:
+-GEM
+-  remote: https://rubygems.org/
+-  specs:
+-    chronic (0.10.2)
+-    deep_merge (1.2.1)
+-    doing (1.0.10pre)
+-      chronic (~> 0.10, >= 0.10.2)
+-      deep_merge
+-      gli (~> 2.17.1)
+-      haml (= 4.0.3)
+-      json (~> 1.8.1)
+-    gli (2.17.1)
+-    haml (4.0.3)
+-      tilt
+-    json (1.8.6)
+-    tilt (2.0.8)
 -
--stdenv.mkDerivation rec {
--  pname = "attempto-clex";
--  version = "5133afe";
+-PLATFORMS
+-  ruby
 -
--  src = fetchFromGitHub {
--     owner = "Attempto";
--     repo = "Clex";
--     rev = version;
--     sha256 = "0p9s64g1jic213bwm6347jqckszgnni9szrrz31qjgaf32kf7nkp";
--  };
+-DEPENDENCIES
+-  doing (= 1.0.10pre)
 -
--  installPhase = ''
--    mkdir -p $out
--    cp clex_lexicon.pl $out
--  '';
--
--  meta = with lib; {
--    description = "Large lexicon for APE (~100,000 entries)";
--    license = licenses.gpl3;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ yrashk ];
--  };
--}
-diff --git a/pkgs/applications/misc/ape/default.nix b/pkgs/applications/misc/ape/default.nix
+-BUNDLED WITH
+-   2.1.4
+diff --git a/pkgs/applications/misc/doing/default.nix b/pkgs/applications/misc/doing/default.nix
 deleted file mode 100644
-index 598ad82c1e35..000000000000
---- a/pkgs/applications/misc/ape/default.nix
+index 2c49361c2bb4..000000000000
+--- a/pkgs/applications/misc/doing/default.nix
 +++ /dev/null
-@@ -1,47 +0,0 @@
--{ lib, stdenv, swi-prolog, makeWrapper,
--  fetchFromGitHub,
--  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
--  pname ? "ape",
--  description ? "Parser for Attempto Controlled English (ACE)",
--  license ? lib.licenses.lgpl3
+@@ -1,26 +0,0 @@
+-{ lib, bundlerEnv, ruby, bundlerUpdateScript
 -}:
 -
--stdenv.mkDerivation rec {
--  inherit pname;
--  version = "2019-08-10";
+-bundlerEnv {
+-  pname = "doing";
+-  version = (import ./gemset.nix).doing.version;
 -
--  nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ swi-prolog ];
+-  inherit ruby;
+-  gemdir = ./.;
 -
--  src = fetchFromGitHub {
--     owner = "Attempto";
--     repo = "APE";
--     rev = "113b81621262d7a395779465cb09397183e6f74c";
--     sha256 = "0xyvna2fbr18hi5yvm0zwh77q02dfna1g4g53z9mn2rmlfn2mhjh";
--  };
--
--  patchPhase = ''
--    # We move the file first to avoid "same file" error in the default case
--    cp ${lexiconPath} new_lexicon.pl
--    rm prolog/lexicon/clex_lexicon.pl
--    cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
--  '';
--
--  buildPhase = ''
--    make SHELL=${stdenv.shell} build
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp ape.exe $out
--    makeWrapper $out/ape.exe $out/bin/ape --add-flags ace
--  '';
+-  passthru.updateScript = bundlerUpdateScript "doing";
 -
 -  meta = with lib; {
--    description = description;
--    license = license;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ yrashk ];
--    mainProgram = "ape";
+-    description = "Command line tool for keeping track of what you’re doing and tracking what you’ve done";
+-    longDescription = ''
+-      doing is a basic CLI for adding and listing "what was I doing" reminders
+-      in a TaskPaper-formatted text file. It allows for multiple
+-      sections/categories and flexible output formatting.
+-    '';
+-    homepage    = "https://brettterpstra.com/projects/doing/";
+-    license     = licenses.mit;
+-    maintainers = with maintainers; [ ktf nicknovitski ];
+-    platforms   = platforms.unix;
+-    mainProgram = "doing";
 -  };
 -}
-diff --git a/pkgs/by-name/ap/ape/apeclex.nix b/pkgs/by-name/ap/ape/apeclex.nix
+diff --git a/pkgs/applications/misc/doing/gemset.nix b/pkgs/applications/misc/doing/gemset.nix
+deleted file mode 100644
+index 1e39123a83ba..000000000000
+--- a/pkgs/applications/misc/doing/gemset.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{
+-  chronic = {
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1hrdkn4g8x7dlzxwb1rfgr8kw3bp4ywg5l4y4i9c2g5cwv62yvvn";
+-      type = "gem";
+-    };
+-    version = "0.10.2";
+-  };
+-  deep_merge = {
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1q3picw7zx1xdkybmrnhmk2hycxzaa0jv4gqrby1s90dy5n7fmsb";
+-      type = "gem";
+-    };
+-    version = "1.2.1";
+-  };
+-  doing = {
+-    dependencies = ["chronic" "deep_merge" "gli" "haml" "json"];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1y42yc7h45sz9hqj3g1dd77ipx58l7v64i7mrsj3is2f5rszd1rv";
+-      type = "gem";
+-    };
+-    version = "1.0.10pre";
+-  };
+-  gli = {
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0g7g3lxhh2b4h4im58zywj9vcfixfgndfsvp84cr3x67b5zm4kaq";
+-      type = "gem";
+-    };
+-    version = "2.17.1";
+-  };
+-  haml = {
+-    dependencies = ["tilt"];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1l9zhfdk9z7xjfdp108r9fw4xa55hflin7hh3lpafbf9bdz96knr";
+-      type = "gem";
+-    };
+-    version = "4.0.3";
+-  };
+-  json = {
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0qmj7fypgb9vag723w1a49qihxrcf5shzars106ynw2zk352gbv5";
+-      type = "gem";
+-    };
+-    version = "1.8.6";
+-  };
+-  tilt = {
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0020mrgdf11q23hm1ddd6fv691l51vi10af00f137ilcdb2ycfra";
+-      type = "gem";
+-    };
+-    version = "2.0.8";
+-  };
+-}
+diff --git a/pkgs/by-name/do/doing/Gemfile b/pkgs/by-name/do/doing/Gemfile
 new file mode 100644
-index 000000000000..7f0523270f28
+index 000000000000..2706a85e9d89
 --- /dev/null
-+++ b/pkgs/by-name/ap/ape/apeclex.nix
-@@ -0,0 +1,8 @@
-+{ lib, attemptoClex, callPackage }:
-+
-+callPackage ./. {
-+  pname = "ape-clex";
-+  lexiconPath = "${attemptoClex}/clex_lexicon.pl";
-+  description = "Parser for Attempto Controlled English (ACE) with a large lexicon (~100,000 entries)";
-+  license = with lib.licenses; [ lgpl3 gpl3 ];
-+}
-diff --git a/pkgs/by-name/ap/ape/clex.nix b/pkgs/by-name/ap/ape/clex.nix
++++ b/pkgs/by-name/do/doing/Gemfile
+@@ -0,0 +1,2 @@
++source 'https://rubygems.org'
++gem 'doing', '1.0.10pre'
+diff --git a/pkgs/by-name/do/doing/Gemfile.lock b/pkgs/by-name/do/doing/Gemfile.lock
 new file mode 100644
-index 000000000000..a98695dab682
+index 000000000000..1b969869f76c
 --- /dev/null
-+++ b/pkgs/by-name/ap/ape/clex.nix
++++ b/pkgs/by-name/do/doing/Gemfile.lock
 @@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchFromGitHub }:
++GEM
++  remote: https://rubygems.org/
++  specs:
++    chronic (0.10.2)
++    deep_merge (1.2.1)
++    doing (1.0.10pre)
++      chronic (~> 0.10, >= 0.10.2)
++      deep_merge
++      gli (~> 2.17.1)
++      haml (= 4.0.3)
++      json (~> 1.8.1)
++    gli (2.17.1)
++    haml (4.0.3)
++      tilt
++    json (1.8.6)
++    tilt (2.0.8)
 +
-+stdenv.mkDerivation rec {
-+  pname = "attempto-clex";
-+  version = "5133afe";
++PLATFORMS
++  ruby
 +
-+  src = fetchFromGitHub {
-+     owner = "Attempto";
-+     repo = "Clex";
-+     rev = version;
-+     sha256 = "0p9s64g1jic213bwm6347jqckszgnni9szrrz31qjgaf32kf7nkp";
++DEPENDENCIES
++  doing (= 1.0.10pre)
++
++BUNDLED WITH
++   2.1.4
+diff --git a/pkgs/by-name/do/doing/gemset.nix b/pkgs/by-name/do/doing/gemset.nix
+new file mode 100644
+index 000000000000..1e39123a83ba
+--- /dev/null
++++ b/pkgs/by-name/do/doing/gemset.nix
+@@ -0,0 +1,60 @@
++{
++  chronic = {
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1hrdkn4g8x7dlzxwb1rfgr8kw3bp4ywg5l4y4i9c2g5cwv62yvvn";
++      type = "gem";
++    };
++    version = "0.10.2";
 +  };
-+
-+  installPhase = ''
-+    mkdir -p $out
-+    cp clex_lexicon.pl $out
-+  '';
-+
-+  meta = with lib; {
-+    description = "Large lexicon for APE (~100,000 entries)";
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ yrashk ];
++  deep_merge = {
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1q3picw7zx1xdkybmrnhmk2hycxzaa0jv4gqrby1s90dy5n7fmsb";
++      type = "gem";
++    };
++    version = "1.2.1";
++  };
++  doing = {
++    dependencies = ["chronic" "deep_merge" "gli" "haml" "json"];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1y42yc7h45sz9hqj3g1dd77ipx58l7v64i7mrsj3is2f5rszd1rv";
++      type = "gem";
++    };
++    version = "1.0.10pre";
++  };
++  gli = {
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0g7g3lxhh2b4h4im58zywj9vcfixfgndfsvp84cr3x67b5zm4kaq";
++      type = "gem";
++    };
++    version = "2.17.1";
++  };
++  haml = {
++    dependencies = ["tilt"];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1l9zhfdk9z7xjfdp108r9fw4xa55hflin7hh3lpafbf9bdz96knr";
++      type = "gem";
++    };
++    version = "4.0.3";
++  };
++  json = {
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0qmj7fypgb9vag723w1a49qihxrcf5shzars106ynw2zk352gbv5";
++      type = "gem";
++    };
++    version = "1.8.6";
++  };
++  tilt = {
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0020mrgdf11q23hm1ddd6fv691l51vi10af00f137ilcdb2ycfra";
++      type = "gem";
++    };
++    version = "2.0.8";
 +  };
 +}
-diff --git a/pkgs/by-name/ap/ape/package.nix b/pkgs/by-name/ap/ape/package.nix
+diff --git a/pkgs/by-name/do/doing/package.nix b/pkgs/by-name/do/doing/package.nix
 new file mode 100644
-index 000000000000..598ad82c1e35
+index 000000000000..2c49361c2bb4
 --- /dev/null
-+++ b/pkgs/by-name/ap/ape/package.nix
-@@ -0,0 +1,47 @@
-+{ lib, stdenv, swi-prolog, makeWrapper,
-+  fetchFromGitHub,
-+  lexiconPath ? "prolog/lexicon/clex_lexicon.pl",
-+  pname ? "ape",
-+  description ? "Parser for Attempto Controlled English (ACE)",
-+  license ? lib.licenses.lgpl3
++++ b/pkgs/by-name/do/doing/package.nix
+@@ -0,0 +1,26 @@
++{ lib, bundlerEnv, ruby, bundlerUpdateScript
 +}:
 +
-+stdenv.mkDerivation rec {
-+  inherit pname;
-+  version = "2019-08-10";
++bundlerEnv {
++  pname = "doing";
++  version = (import ./gemset.nix).doing.version;
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ swi-prolog ];
++  inherit ruby;
++  gemdir = ./.;
 +
-+  src = fetchFromGitHub {
-+     owner = "Attempto";
-+     repo = "APE";
-+     rev = "113b81621262d7a395779465cb09397183e6f74c";
-+     sha256 = "0xyvna2fbr18hi5yvm0zwh77q02dfna1g4g53z9mn2rmlfn2mhjh";
-+  };
-+
-+  patchPhase = ''
-+    # We move the file first to avoid "same file" error in the default case
-+    cp ${lexiconPath} new_lexicon.pl
-+    rm prolog/lexicon/clex_lexicon.pl
-+    cp new_lexicon.pl prolog/lexicon/clex_lexicon.pl
-+  '';
-+
-+  buildPhase = ''
-+    make SHELL=${stdenv.shell} build
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp ape.exe $out
-+    makeWrapper $out/ape.exe $out/bin/ape --add-flags ace
-+  '';
++  passthru.updateScript = bundlerUpdateScript "doing";
 +
 +  meta = with lib; {
-+    description = description;
-+    license = license;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ yrashk ];
-+    mainProgram = "ape";
++    description = "Command line tool for keeping track of what you’re doing and tracking what you’ve done";
++    longDescription = ''
++      doing is a basic CLI for adding and listing "what was I doing" reminders
++      in a TaskPaper-formatted text file. It allows for multiple
++      sections/categories and flexible output formatting.
++    '';
++    homepage    = "https://brettterpstra.com/projects/doing/";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ ktf nicknovitski ];
++    platforms   = platforms.unix;
++    mainProgram = "doing";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 820e2eea4bcc..02142842323b 100644
+index 02142842323b..ae54e48580c7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19060,7 +19060,6 @@ with pkgs;
+@@ -19081,7 +19081,6 @@ with pkgs;
  
-   xml2rfc = with python3Packages; toPythonApplication xml2rfc;
+   openbsd = callPackage ../os-specific/bsd/openbsd { };
  
--  ape = callPackage ../applications/misc/ape { };
-   attemptoClex = callPackage ../applications/misc/ape/clex.nix { };
-   apeClex = callPackage ../applications/misc/ape/apeclex.nix { };
+-  doing = callPackage ../applications/misc/doing  { };
  
+   alibuild = callPackage ../development/tools/build-managers/alibuild {
+     python = python3;

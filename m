@@ -1,15 +1,17 @@
-From: "gkapfham" <gkapfham@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quarto: 1.6.30 -> 1.6.33 and apply patch
-Date: Thu, 21 Nov 2024 03:50:20 +0000
-Message-ID: <354672.c2490010788@nixpkgs.nixlore.dev>
-In-Reply-To: <354672@nixpkgs.nixlore.dev>
-References: <354672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.12.0 -> 4.13.0
+Date: Thu, 21 Nov 2024 07:39:38 +0000
+Message-ID: <354671.r2450499504@nixpkgs.nixlore.dev>
+In-Reply-To: <354671@nixpkgs.nixlore.dev>
+References: <354671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354672#issuecomment-2490010788
-X-GitHub-Login: gkapfham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354671#pullrequestreview-2450499504
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @tjni, thanks, I've tested this approach extensively and it always seems to work correctly.
+Approved.
+
+Reviewed-by: jthulhu <jthulhu@users.noreply.github.com>

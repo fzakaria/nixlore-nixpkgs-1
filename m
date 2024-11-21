@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "p11-kit: conditionalize check flags for now"
-Date: Thu, 21 Nov 2024 07:12:23 +0000
-Message-ID: <355229.closed.1732173143@nixpkgs.nixlore.dev>
-In-Reply-To: <355229@nixpkgs.nixlore.dev>
-References: <355229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
+Date: Thu, 21 Nov 2024 08:08:48 +0000
+Message-ID: <355416.rc1851545903@nixpkgs.nixlore.dev>
+In-Reply-To: <355416.rc1851405902@nixpkgs.nixlore.dev>
+References: <355416@nixpkgs.nixlore.dev> <355416.rc1851405902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355229
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416#discussion_r1851545903
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/wayland/hypridle.nix b/nixos/modules/services/wayland/hypridle.nix
+> @@ -10,17 +10,31 @@ let
+> [...]
+> -    enable = lib.mkEnableOption "hypridle, Hyprland's idle daemon";
+> +    enable = lib.mkEnableOption null // {
+> +      description = ''
+> +        Whether to enable Hypridle, Hyprland's idle daemon.
+> +
+> +        ::: {.note}
+> +        For this service to work properly on Hyprland, you
+> +        need to have `programs.hyprland.withUWSM` enabled.
+
+No, because @fufexan wants it to be compatible with other compositors.

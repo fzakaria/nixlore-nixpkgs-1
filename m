@@ -1,56 +1,20 @@
-From: "Deathraymind" <116578035+Deathraymind@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update maintainer-list.nix
-Date: Thu, 21 Nov 2024 08:35:17 +0000
-Message-ID: <357819.patch.45fc39787eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <357819@nixpkgs.nixlore.dev>
-References: <357819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] google-chrome: 131.0.6778.69 -> 131.0.6778.85
+Date: Thu, 21 Nov 2024 08:35:31 +0000
+Message-ID: <357820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357819/commits/45fc39787eb57c340465caef3a27e13554cb2b6d
-X-GitHub-Login: Deathraymind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357820
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #357763.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dacbda458724..46791a64729f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5167,6 +5167,7 @@
-     github = "deadbaed";
-     githubId = 8809909;
-   };
-+
-   dearrude = {
-     name = "Ebrahim Nejati";
-     email = "dearrude@tfwno.gf";
-@@ -5174,6 +5175,12 @@
-     githubId = 30749142;
-     keys = [ { fingerprint = "4E35 F2E5 2132 D654 E815  A672 DB2C BC24 2868 6000"; } ];
-   };
-+  deathraymind = {
-+    name = "Bowyn Rosch";
-+    email = "deathraymind@gmail.com";
-+    github = "deathraymind";
-+    githubId = 	116578035;
-+  };
-   declan = {
-     name = "Declan Rixon";
-     email = "declan.fraser.rixon@gmail.com";
-@@ -5385,12 +5392,6 @@
-     github = "Detegr";
-     githubId = 724433;
-   };
--  deathraymind = {
--    name = "Bowyn Rosch";
--    email = "deathraymind@gmail.com";
--    github = "deathraymind";
--    githubId = 	116578035;
--  };
-   detroyejr = {
-     name = "Jonathan De Troye";
-     email = "detroyejr@outlook.com";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357820
+base-commit: 910a9704fe1412546c8b62a5f3b4f0198ae9c105

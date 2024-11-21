@@ -1,101 +1,45 @@
-From: "birdee" <birdee@birdee.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 13:21:26 +0000
-Message-ID: <357902.patch.7c2fe325787c@nixpkgs.nixlore.dev>
-In-Reply-To: <357902@nixpkgs.nixlore.dev>
-References: <357902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beets: allow darwin builds
+Date: Thu, 21 Nov 2024 13:26:05 +0000
+Message-ID: <357903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902/commits/7c2fe325787c0f1dd44c7618ab2f0ab8f8c8e7de
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357903
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing this warning from checkhealth
+## Things done
 
-provider.ruby: require("provider.ruby.health").check()
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Ruby provider (optional) ~
-- Ruby: ruby 3.3.5 (2024-09-03 revision ef084cc8f4) [x86_64-linux]
-- Host: /nix/store/l354hgiahcjd81qazlc870104i26lm9b-neovim-0.10.2birdeevim/bin/birdeeVim-ruby
-- OK Latest "neovim" gem is installed: /home/birdee/.local/share/gem/ruby/3.3.0/gems/neovim-0.10.0/lib/neovim/connection.rb:1: warning: logger was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 3.5.0.
-  You can add logger to your Gemfile or gemspec to silence this warning.
-  0.10.0
-
-steps taken:
-
-added `gem 'logger'` to Gemfile
-
-ran the following on the directory
-
-nix run --no-write-lock-file github:BirdeeHub/neovim_ruby_updater
 ---
- .../editors/neovim/ruby_provider/Gemfile           |  1 +
- .../editors/neovim/ruby_provider/Gemfile.lock      |  6 ++++--
- .../editors/neovim/ruby_provider/gemset.nix        | 14 ++++++++++++--
- 3 files changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/ruby_provider/Gemfile b/pkgs/applications/editors/neovim/ruby_provider/Gemfile
-index eebecf2906fb..e59d0636aacc 100644
---- a/pkgs/applications/editors/neovim/ruby_provider/Gemfile
-+++ b/pkgs/applications/editors/neovim/ruby_provider/Gemfile
-@@ -1,3 +1,4 @@
- source 'https://rubygems.org'
- 
- gem 'neovim'
-+gem 'logger'
-diff --git a/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock b/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock
-index dc0140032066..ad005030b00e 100644
---- a/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock
-+++ b/pkgs/applications/editors/neovim/ruby_provider/Gemfile.lock
-@@ -1,7 +1,8 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    msgpack (1.7.2)
-+    logger (1.6.1)
-+    msgpack (1.7.5)
-     multi_json (1.15.0)
-     neovim (0.10.0)
-       msgpack (~> 1.1)
-@@ -11,7 +12,8 @@ PLATFORMS
-   ruby
- 
- DEPENDENCIES
-+  logger
-   neovim
- 
- BUNDLED WITH
--   2.3.27
-+   2.5.16
-diff --git a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
-index e2df8d535c47..75b461a908a3 100644
---- a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
-+++ b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
-@@ -1,13 +1,23 @@
- {
-+  logger = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0lwncq2rf8gm79g2rcnnyzs26ma1f4wnfjm6gs4zf2wlsdz5in9s";
-+      type = "gem";
-+    };
-+    version = "1.6.1";
-+  };
-   msgpack = {
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1a5adcb7bwan09mqhj3wi9ib52hmdzmqg7q08pggn3adibyn5asr";
-+      sha256 = "1a5fsgchkpcca4wf3pipbb2jbj523l7fbaq37j10cr0yymwlkc7z";
-       type = "gem";
-     };
--    version = "1.7.2";
-+    version = "1.7.5";
-   };
-   multi_json = {
-     groups = ["default"];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357903
+base-commit: 279cd3cf9cffb8ff957bb5e8fe714448c7b459cc

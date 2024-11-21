@@ -1,59 +1,49 @@
-From: "nikolaizombie1" <fabio.matos999@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Format packages.nix.
-Date: Thu, 21 Nov 2024 00:34:30 +0000
-Message-ID: <357725.patch.1734587fdf9c@nixpkgs.nixlore.dev>
-In-Reply-To: <357725@nixpkgs.nixlore.dev>
-References: <357725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sunvox: Add back wayback machine fallback src
+Date: Thu, 21 Nov 2024 00:35:13 +0000
+Message-ID: <357726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357725/commits/1734587fdf9c26517807fbd70258b0b5d757129f
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357726
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../co/color-scheme-generator/package.nix       | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+Save Page Now functionality has been restored, we can now back up the `src`.
 
-diff --git a/pkgs/by-name/co/color-scheme-generator/package.nix b/pkgs/by-name/co/color-scheme-generator/package.nix
-index a2af281b70eb..74a66b49d0db 100644
---- a/pkgs/by-name/co/color-scheme-generator/package.nix
-+++ b/pkgs/by-name/co/color-scheme-generator/package.nix
-@@ -1,9 +1,4 @@
--{
--  rustPlatform,
--  fetchFromGitHub,
--  lib,
--  perl
--}:
-+{ rustPlatform, fetchFromGitHub, lib, perl }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "color-scheme-generator";
-@@ -23,20 +18,20 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "Quickly generate color schemes for waybar from an image.";
-     longDescription = ''
--    color_scheme_generator is a command line utility used to analyze images and generate color themes from them given a path to an image.
-+      color_scheme_generator is a command line utility used to analyze images and generate color themes from them given a path to an image.
- 
--    This command line utility behaves like a standard UNIX utility where the path to the image can be either piped in or sent a command line argument.
-+      This command line utility behaves like a standard UNIX utility where the path to the image can be either piped in or sent a command line argument.
- 
--    The intended purpose of this application is to automatically create color themes for Waybar, but it can be used for the bar in AwesomeWM or other applications to theme based on the on an image. This utility has a cache for the image analysis. This means that once an image has been analyzed once, the result will be saved in the cache and when an image is analyzed again, the results will be returned instantly
-+      The intended purpose of this application is to automatically create color themes for Waybar, but it can be used for the bar in AwesomeWM or other applications to theme based on the on an image. This utility has a cache for the image analysis. This means that once an image has been analyzed once, the result will be saved in the cache and when an image is analyzed again, the results will be returned instantly
- 
-     '';
-     homespage = "https://github.com/nikolaizombie1/color_scheme_generator";
-     license = licenses.gpl3;
--    maintainers = [ {
-+    maintainers = [{
-       name = "Fabio J. Matos Nieves";
-       email = "fabio.matos999@gmail.com";
-       githubId = "70602908";
-       github = "nikolaizombie1";
--    } ];
-+    }];
-   };
- }
+Follow-up to the bump in #349298, where the fallback had to be removed due to the Internet Archive being under attack. The functionality is back, so we can now do this.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357726
+base-commit: 68b1892ad61ac0ab81ffd43ae0c7a8574ea45384

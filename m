@@ -1,47 +1,47 @@
-From: "Leon Vack" <dev@lgcl.de>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/alertmanager: add additional docs about envsubst
-Date: Thu, 21 Nov 2024 13:21:18 +0000
-Message-ID: <357901.patch.054691fe548e@nixpkgs.nixlore.dev>
-In-Reply-To: <357901@nixpkgs.nixlore.dev>
-References: <357901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim: fix ruby provider warning
+Date: Thu, 21 Nov 2024 13:21:25 +0000
+Message-ID: <357902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357901/commits/054691fe548e90fccc474b61635b5a84d14fcec7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Environment variables in the alertmanager config are substituted using
-envsubst. It is therefore necessary to escape $ as $$ in the config, if it
-should be preserved.
+Fixing this warning from checkhealth
 
-(cherry picked from commit 11f45c83621f8169f1c0dba8462196903697b0f1)
+```
+provider.ruby: require("provider.ruby.health").check()
+
+Ruby provider (optional) ~
+- Ruby: ruby 3.3.5 (2024-09-03 revision ef084cc8f4) [x86_64-linux]
+- Host: /nix/store/l354hgiahcjd81qazlc870104i26lm9b-neovim-0.10.2birdeevim/bin/birdeeVim-ruby
+- OK Latest "neovim" gem is installed: /home/birdee/.local/share/gem/ruby/3.3.0/gems/neovim-0.10.0/lib/neovim/connection.rb:1: warning: logger was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 3.5.0. You can add logger to your Gemfile or gemspec to silence this warning. 0.10.0
+```
+
+steps taken:
+
+added `gem 'logger'` to Gemfile
+
+ran the following on the directory
+
+nix run --no-write-lock-file github:BirdeeHub/neovim_ruby_updater
+
+https://github.com/BirdeeHub/neovim_ruby_updater
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+Also currently using the same thing in my personal configuration [seen here](https://github.com/BirdeeHub/birdeeSystems/tree/main/common/birdeevim/overlays/ruby_provider) and it works
+
 ---
- .../modules/services/monitoring/prometheus/alertmanager.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-index f40ac3c9138f..7e53ca04cb39 100644
---- a/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-+++ b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-@@ -51,6 +51,9 @@ in {
-         default = null;
-         description = ''
-           Alertmanager configuration as nix attribute set.
-+
-+          The contents of the resulting config file are processed using envsubst.
-+          `$` needs to be escaped as `$$` to be preserved.
-         '';
-       };
- 
-@@ -62,6 +65,9 @@ in {
-           defines the text that is written to alertmanager.yml. If null, the
-           contents of alertmanager.yml is generated from the structured config
-           options.
-+
-+          The contents of the resulting config file are processed using envsubst.
-+          `$` needs to be escaped as `$$` to be preserved.
-         '';
-       };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/357902
+base-commit: c1b9d0ce79b10708808e543c81ca6dbd6532e031

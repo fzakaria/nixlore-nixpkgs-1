@@ -1,53 +1,57 @@
-From: "Marcelo Giles" <marcelogiles@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] add installCheck
-Date: Thu, 21 Nov 2024 00:05:48 +0000
-Message-ID: <357718.patch.d5a20c03aa47@nixpkgs.nixlore.dev>
-In-Reply-To: <357718@nixpkgs.nixlore.dev>
-References: <357718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubports-pdk: init at 0-unstable-2024-08-28
+Date: Thu, 21 Nov 2024 00:10:28 +0000
+Message-ID: <357719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357718/commits/d5a20c03aa4721e8b47a5817566d1861f80826eb
-X-GitHub-Login: mrgiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357719
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudquery/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+https://github.com/ubports/ubports-pdk
 
-diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
-index d1ff8af97edf..92dc2065d7fe 100644
---- a/pkgs/by-name/cl/cloudquery/package.nix
-+++ b/pkgs/by-name/cl/cloudquery/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   stdenvNoCC,
-+  versionCheckHook,
- }:
- 
- buildGoModule rec {
-@@ -27,9 +28,6 @@ buildGoModule rec {
-     installShellFiles
-   ];
- 
--  # Some checks fail to download deps
--  doCheck = false;
--
-   ldflags = [
-     "-s"
-     "-w"
-@@ -48,6 +46,12 @@ buildGoModule rec {
-         --zsh <($out/bin/cloudquery completion zsh)
-     '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Data movement tool to sync data from any source to any destination";
-     mainProgram = "cloudquery";
+Allows launching a VM that is pre-setup for Ubuntu Touch development. Used this afew times to test upstream submissions for Lomiri, to make sure nothing breaks with their setups.
+```sh
+ubuntu-touch-pdk setup
+ubuntu-touch-pdk pull
+ubuntu-touch-pdk run
+```
+![Bildschirmfoto_2024-11-21_01-03-01](https://github.com/user-attachments/assets/8f6fe2d6-a227-4bfe-baa8-8e3a0fbd8a47)
+
+(Requires docker to be enabled, and your user to be in the docker group)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357719
+base-commit: 68b1892ad61ac0ab81ffd43ae0c7a8574ea45384

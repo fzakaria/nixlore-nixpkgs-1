@@ -1,13 +1,13 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 16:08:12 +0000
-Message-ID: <357902.rc1852426879@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 16:08:42 +0000
+Message-ID: <357902.rc1852427969@nixpkgs.nixlore.dev>
 In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
 References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852426879
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852427969
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    version = "1.7.2";
 > +    version = "1.7.5";
 
-or how to use bundle or bundix beyond the command I showed above.
+> I dont know what happens if I manually downgrade it without changing bundled with is the issue XD
 
-The most Ive done in ruby is edit some vagrant files
+Bundled with looks like just metadata for explaining the version the command was run with.

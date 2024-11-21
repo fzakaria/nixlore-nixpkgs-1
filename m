@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support: cc-wrapper.sh not detecting c++ files by extension
-Date: Thu, 21 Nov 2024 05:47:45 +0000
-Message-ID: <357527.r2450319579@nixpkgs.nixlore.dev>
-In-Reply-To: <357527@nixpkgs.nixlore.dev>
-References: <357527@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nimf
+Date: Thu, 21 Nov 2024 06:02:47 +0000
+Message-ID: <357359.c2490148379@nixpkgs.nixlore.dev>
+In-Reply-To: <357359@nixpkgs.nixlore.dev>
+References: <357359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#pullrequestreview-2450319579
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357359#issuecomment-2490148379
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> It's curious how they depend on both Qt versions -- maybe in the midst of a migration?
 
-Please no merge commits, just rebasing is fine. Also, please follow the CONTRIBUTING.md for commit & PR naming.
+I mean they also depend on both GTK 2 and 3, so I think this is purely because they want to build IM modules that can be used by all four of these framework versions

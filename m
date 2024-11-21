@@ -1,57 +1,39 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] omnom: don't wrap binary or patch config
-Date: Thu, 21 Nov 2024 09:10:47 +0000
-Message-ID: <357835.patch.f7729271c847@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] omnom: 0-unstable-2024-10-01 -> 0-unstable-2024-11-20
+Date: Thu, 21 Nov 2024 09:10:48 +0000
+Message-ID: <357835.patch.bb3bf678201f@nixpkgs.nixlore.dev>
 In-Reply-To: <357835@nixpkgs.nixlore.dev>
 References: <357835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357835/commits/f7729271c847d3fd4b96fda10855aa46c8aa4721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357835/commits/bb3bf678201ff12abc2ffc516db77b0addb64487
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is better handled using a service.
 ---
- pkgs/by-name/om/omnom/package.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ pkgs/by-name/om/omnom/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
-index 2006eaaec624..da1a126a4759 100644
+index da1a126a4759..0b651a6451cf 100644
 --- a/pkgs/by-name/om/omnom/package.nix
 +++ b/pkgs/by-name/om/omnom/package.nix
-@@ -32,17 +32,6 @@ buildGoModule rec {
-     "-w"
-   ];
+@@ -11,13 +11,13 @@
  
--  postPatch = ''
--    # For the default config to work, we have to put `static/data` and
--    # `db.sqlite3` in a temporary directory since they need to be writeable.
--    #
--    # NOTE: Currently, `static/data` only holds the snapshots directory.
--    substituteInPlace config.yml_sample \
--      --replace-fail 'root: "./static/data"' 'root: "/tmp/omnom/static/data"' \
--      --replace-fail 'connection: "./db.sqlite3"' 'connection: "/tmp/omnom/db.sqlite3"' \
--      --replace-fail 'debug: true' 'debug: false'
--  '';
--
-   postBuild =
-     let
-       omnom-addons = buildNpmPackage {
-@@ -79,12 +68,10 @@ buildGoModule rec {
-     '';
+ buildGoModule rec {
+   pname = "omnom";
+-  version = "0-unstable-2024-10-01";
++  version = "0-unstable-2024-11-20";
  
-   postInstall = ''
--    mkdir -p $out/share
--    cp -r config.yml_sample static templates $out/share
-+    mkdir -p $out/share/examples
+   src = fetchFromGitHub {
+     owner = "asciimoo";
+     repo = "omnom";
+-    rev = "5e82dd40a36b38572b12fa8cbee6097bb40b499d";
+-    hash = "sha256-IhiiabJZi+UFvtmgfxLBeuUghB64qiaR4zk3Yotld7g=";
++    rev = "dbf40c9c50b74335286faea7c5070bba11dced83";
++    hash = "sha256-dl0jfFwn+Fd8/aQNhXFNEoDIMgMia2MHZntp0EKhimg=";
+     fetchSubmodules = true;
+   };
  
--    wrapProgram $out/bin/omnom \
--      --chdir $out/share \
--      --set-default GIN_MODE release
-+    cp -r static templates $out/share
-+    cp config.yml_sample $out/share/examples/config.yml
-   '';
- 
-   meta = {

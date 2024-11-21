@@ -1,30 +1,29 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ssm-agent: skip additional flaky test
-Date: Thu, 21 Nov 2024 15:24:16 +0000
-Message-ID: <357924.patch.e7b85eaca5c8@nixpkgs.nixlore.dev>
-In-Reply-To: <357924@nixpkgs.nixlore.dev>
-References: <357924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 15:24:30 +0000
+Message-ID: <357830.rc1852349044@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357924/commits/e7b85eaca5c8426cfa2f19e96a93cccdca94f3f5
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852349044
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +        };
+> +        default = { };
+> +      };
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.etc."omnom/config.yml".source = pkgs.writers.writeYAML "omnom-config.yml" cfg.settings;
 
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index 6d12e6e55701..d2e7be030e7b 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -136,6 +136,7 @@ buildGoModule rec {
-   checkFlags = [
-     # Skip time dependent/flaky test
-     "-skip=TestSendStreamDataMessageWithStreamDataSequenceNumberMutexLocked"
-+    "-skip=TestParallelAccessOfQueue"
-   ];
- 
-   postFixup = ''
+```suggestion
+    environment.etc."omnom/config.yml".source = settingsFormat.generate "omnom-config.yml" cfg.settings;
+```

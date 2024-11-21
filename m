@@ -1,43 +1,24 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubo: 0.30.0 -> 0.32.1
-Date: Thu, 21 Nov 2024 18:40:28 +0000
-Message-ID: <357960.patch.fba84616e53e@nixpkgs.nixlore.dev>
-In-Reply-To: <357960@nixpkgs.nixlore.dev>
-References: <357960@nixpkgs.nixlore.dev>
+Subject: Re: Settings commandLineArgs on an overlay for vscode breaks the ability to open files thru the cli with it
+Date: Thu, 21 Nov 2024 18:43:01 +0000
+Message-ID: <357956.c2492001558@nixpkgs.nixlore.dev>
+In-Reply-To: <357956@nixpkgs.nixlore.dev>
+References: <357956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357960/commits/fba84616e53e619f1f5c95dfb4e01d4043f7b59e
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357956#issuecomment-2492001558
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ipfs/kubo/releases/tag/v0.31.0
-https://github.com/ipfs/kubo/releases/tag/v0.32.0
-https://github.com/ipfs/kubo/releases/tag/v0.32.1
----
- pkgs/by-name/ku/kubo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Can't seem to reproduce this with this in `environment.systemPackages`
+> 
+> ```
+>   (pkgs.vscode.override {
+>     # if keyring does not work, try either "libsecret" or "gnome"
+>     commandLineArgs = ''--password-store=gnome-libsecret'';
+>   })
+> ```
 
-diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
-index d2d7008ac617..09d519bc80a2 100644
---- a/pkgs/by-name/ku/kubo/package.nix
-+++ b/pkgs/by-name/ku/kubo/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule rec {
-   pname = "kubo";
--  version = "0.30.0"; # When updating, also check if the repo version changed and adjust repoVersion below
-+  version = "0.32.1"; # When updating, also check if the repo version changed and adjust repoVersion below
-   rev = "v${version}";
- 
-   passthru.repoVersion = "16"; # Also update kubo-migrator when changing the repo version
-@@ -15,7 +15,7 @@ buildGoModule rec {
-   # Kubo makes changes to its source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
--    hash = "sha256-+GO23A9DHIHuKzGNkPLBNvvPzFL3FfQYRYu9TfPii08=";
-+    hash = "sha256-/72omsDZ2+nuPHkZXtR3MSsxWicxC0YnFmKcHF22C+0=";
-   };
- 
-   # tarball contains multiple files/directories
+huh, that's weird. I have an overlay on nixpkgs.overlay for my user with home-manager as a module. how does the script for vscode look like for you? I've no idea what's going on

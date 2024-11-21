@@ -1,30 +1,29 @@
-From: "Deathraymind" <116578035+Deathraymind@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update maintainer-list.nix
-Date: Thu, 21 Nov 2024 08:41:54 +0000
-Message-ID: <357823.patch.e2222ebc9784@nixpkgs.nixlore.dev>
-In-Reply-To: <357823@nixpkgs.nixlore.dev>
-References: <357823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylacus: 1.11.1 -> 1.12.0
+Date: Thu, 21 Nov 2024 08:42:25 +0000
+Message-ID: <357816.c2490393521@nixpkgs.nixlore.dev>
+In-Reply-To: <357816@nixpkgs.nixlore.dev>
+References: <357816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357823/commits/e2222ebc9784d6699dd3eed15cf8a5e76661d854
-X-GitHub-Login: Deathraymind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357816#issuecomment-2490393521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 46791a64729f..ac1d7e9d782e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5180,6 +5180,7 @@
-     email = "deathraymind@gmail.com";
-     github = "deathraymind";
-     githubId = 	116578035;
-+    keys = [ { fingerprint = "7A37 CC92 3266 791A 036C EC19 D909 CCC0 397C E105"; } ];
-   };
-   declan = {
-     name = "Declan Rixon";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357816`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pylacus
+- python311Packages.pylacus.dist
+- python312Packages.pylacus
+- python312Packages.pylacus.dist

@@ -1,49 +1,71 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] glfw3: harden wayland substitutions
-Date: Thu, 21 Nov 2024 22:16:37 +0000
-Message-ID: <358007.patch.fbf94f5a7d3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] glfw3: add missing X11 substitutions
+Date: Thu, 21 Nov 2024 22:16:38 +0000
+Message-ID: <358007.patch.4347d8dee515@nixpkgs.nixlore.dev>
 In-Reply-To: <358007@nixpkgs.nixlore.dev>
 References: <358007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358007/commits/fbf94f5a7d3d77debd3eab96b601df077953ae44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358007/commits/4347d8dee515d4e37588cba0a6ce1afdae074c3a
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Including quotes around the library names should make these
-substitutions stricter.
+libX11-xcb.so.1 and libXxf86vm.so.1 are dlopen-ed at runtime, but are
+not linked by the linker. Let's hardcode their library paths into the
+code.
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/gl/glfw3/package.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/by-name/gl/glfw3/package.nix | 2 ++
+ pkgs/by-name/gl/glfw3/x11.patch   | 7 +++++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gl/glfw3/package.nix b/pkgs/by-name/gl/glfw3/package.nix
-index b098896a9859..d597d79aaa61 100644
+index d597d79aaa61..da53f5dc447e 100644
 --- a/pkgs/by-name/gl/glfw3/package.nix
 +++ b/pkgs/by-name/gl/glfw3/package.nix
-@@ -63,17 +63,13 @@ stdenv.mkDerivation {
+@@ -11,6 +11,7 @@
+ , libX11
+ , libXi
+ , libXext
++, libXxf86vm
+ , darwin
+ , fixDarwinDylibNames
+ , wayland
+@@ -59,6 +60,7 @@ stdenv.mkDerivation {
+       libXcursor
+       libXi
+       libXext
++      libXxf86vm
+     ];
  
    postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace src/wl_init.c \
--      --replace-fail "libxkbcommon.so.0" "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0" \
--      --replace-fail "libdecor-0.so.0" "${lib.getLib libdecor}/lib/libdecor-0.so.0" \
--      --replace-fail "libwayland-client.so.0" "${lib.getLib wayland}/lib/libwayland-client.so.0" \
--      --replace-fail "libwayland-cursor.so.0" "${lib.getLib wayland}/lib/libwayland-cursor.so.0" \
--      --replace-fail "libwayland-egl.so.1" "${lib.getLib wayland}/lib/libwayland-egl.so.1"
-+      --replace-fail '"libdecor-0.so.0"' '"${lib.getLib libdecor}/lib/libdecor-0.so.0"' \
-+      --replace-fail '"libwayland-client.so.0"' '"${lib.getLib wayland}/lib/libwayland-client.so.0"' \
-+      --replace-fail '"libwayland-cursor.so.0"' '"${lib.getLib wayland}/lib/libwayland-cursor.so.0"' \
-+      --replace-fail '"libwayland-egl.so.1"' '"${lib.getLib wayland}/lib/libwayland-egl.so.1"' \
-+      --replace-fail '"libxkbcommon.so.0"' '"${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"'
-   '';
- 
--  # glfw may dlopen libwayland-client.so:
--  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
--    patchelf ''${!outputLib}/lib/libglfw.so --add-rpath ${lib.getLib wayland}/lib
--  '';
- 
-   cmakeFlags = [
-     # Static linking isn't supported
+diff --git a/pkgs/by-name/gl/glfw3/x11.patch b/pkgs/by-name/gl/glfw3/x11.patch
+index 5cadf53bfe70..2471814f219f 100644
+--- a/pkgs/by-name/gl/glfw3/x11.patch
++++ b/pkgs/by-name/gl/glfw3/x11.patch
+@@ -2,17 +2,20 @@ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+ index a0be580e..ba143851 100644
+ --- a/src/CMakeLists.txt
+ +++ b/src/CMakeLists.txt
+-@@ -219,6 +219,13 @@ if (GLFW_BUILD_X11)
++@@ -219,6 +219,16 @@ if (GLFW_BUILD_X11)
+      if (NOT X11_Xshape_INCLUDE_PATH)
+          message(FATAL_ERROR "X Shape headers not found; install libxext development package")
+      endif()
+ +
+ +    target_link_libraries(glfw PRIVATE ${X11_Xrandr_LIB}
+ +                                       ${X11_Xinerama_LIB}
+++                                       ${X11_X11_xcb_LIB}
+++                                       ${X11_Xrender_LIB}
+ +                                       ${X11_Xkb_LIB}
+ +                                       ${X11_Xcursor_LIB}
+ +                                       ${X11_Xi_LIB}
+-+                                       ${X11_Xshape_LIB})
+++                                       ${X11_Xxf86vm_LIB}
+++                                       ${X11_Xext_LIB})
+  endif()
+  
+  if (UNIX AND NOT APPLE)

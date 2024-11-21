@@ -1,21 +1,27 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: prl-tools (Parellel Tools)
-Date: Thu, 21 Nov 2024 16:33:23 +0000
-Message-ID: <357917.c2491718945@nixpkgs.nixlore.dev>
-In-Reply-To: <357917@nixpkgs.nixlore.dev>
-References: <357917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 16:37:26 +0000
+Message-ID: <357830.rc1852486453@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.rc1852342659@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.rc1852342659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357917#issuecomment-2491718945
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852486453
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be an issue that needs to be fixed upstream. You may try LTS kernel version at the moment for mitigation.
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +  # Run the service as a dynamic user if the user and group have not been set
+> +  isDynamicUser = with cfg; (user == "omnom") && (group == "omnom");
+> +in
+> +{
+> +  options = {
+> +    services.omnom = {
+> +      enable = lib.mkEnableOption "the omnom webpage bookmarking and snapshotting service.";
+> +      debug = lib.mkEnableOption "the omnom debug mode.";
 
-Referring to https://kb.parallels.com/129963, 6.8 is the highest officially supported kernel version as of today.
-
----
-
-`SetPageError()` has been removed since 6.11. The developer from Parallels needs to update the implementation of `prlfs_writepage` following similar pattern of https://github.com/torvalds/linux/commit/0c2d140c1f73f610c7e3f71888e1a50d770117e0
+That does seem a bit redundant. What do you think about keeping `cfg.debug` and removing `cfg.settings.app.debug` as the former is easier to set?

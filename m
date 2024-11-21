@@ -1,56 +1,95 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] koboldcpp: drop unused args
-Date: Thu, 21 Nov 2024 18:05:50 +0000
-Message-ID: <357953.patch.86563a9d0f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] koboldcpp: migrate to `apple-sdk_12`
+Date: Thu, 21 Nov 2024 18:05:51 +0000
+Message-ID: <357953.patch.0847c9c98d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <357953@nixpkgs.nixlore.dev>
 References: <357953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357953/commits/86563a9d0f5a99a03f48c48160b3620bc55d6a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357953/commits/0847c9c98d9d5cf817c17efa121962653e481235
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e9650ad5000290fc439e072b022cf44dca341a7)
+(cherry picked from commit 466d4657464a62b8da2df28715918c5f9e66f7ac)
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 38 +++------------------------
+ 1 file changed, 3 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 7a99f2e62392..b5fc31811281 100644
+index b5fc31811281..4a21e9a287d1 100644
 --- a/pkgs/by-name/ko/koboldcpp/package.nix
 +++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -5,7 +5,6 @@
-   makeWrapper,
-   gitUpdater,
-   python3Packages,
--  python311Packages ? null, # Ignored. Kept for compatibility with the release
+@@ -8,7 +8,7 @@
    tk,
    addDriverRunpath,
  
-@@ -31,9 +30,7 @@
+-  darwin,
++  apple-sdk_12,
+ 
+   koboldLiteSupport ? true,
+ 
+@@ -29,8 +29,7 @@
+ 
    vulkanSupport ? true,
    vulkan-loader,
- 
--  metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64,
--  march ? "",
--  mtune ? "",
-+  metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64
+-
+-  metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64
++  metalSupport ? stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64,
  }:
  
  let
-@@ -115,14 +112,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+@@ -40,12 +39,6 @@ let
+     --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}"
+   '';
  
-   env.NIX_LDFLAGS = lib.concatStringsSep " " (finalAttrs.darwinLdFlags ++ finalAttrs.metalLdFlags);
+-  darwinFrameworks =
+-    if (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) then
+-      darwin.apple_sdk.frameworks
+-    else
+-      darwin.apple_sdk_11_0.frameworks;
+-
+   effectiveStdenv = if cublasSupport then cudaPackages.backendStdenv else stdenv;
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+@@ -71,17 +64,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   buildInputs =
+     [ tk ]
+     ++ finalAttrs.pythonInputs
+-    ++ lib.optionals effectiveStdenv.hostPlatform.isDarwin [
+-      darwinFrameworks.Accelerate
+-      darwinFrameworks.CoreVideo
+-      darwinFrameworks.CoreGraphics
+-      darwinFrameworks.CoreServices
+-    ]
+-    ++ lib.optionals metalSupport [
+-      darwinFrameworks.MetalKit
+-      darwinFrameworks.Foundation
+-      darwinFrameworks.MetalPerformanceShaders
+-    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_12 ]
+     ++ lib.optionals openblasSupport [ openblas ]
+     ++ lib.optionals cublasSupport [
+       cudaPackages.libcublas
+@@ -97,21 +80,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
  
--  env.NIX_CFLAGS_COMPILE =
--    lib.optionalString (march != "") (
--      lib.warn "koboldcpp: the march argument is only kept for compatibility; use overrideAttrs intead" "-march=${march}"
--    )
--    + lib.optionalString (mtune != "") (
--      lib.warn "koboldcpp: the mtune argument is only kept for compatibility; use overrideAttrs intead" "-mtune=${mtune}"
--    );
+   pythonPath = finalAttrs.pythonInputs;
+ 
+-  darwinLdFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+-    "-F${darwinFrameworks.CoreServices}/Library/Frameworks"
+-    "-F${darwinFrameworks.Accelerate}/Library/Frameworks"
+-    "-framework CoreServices"
+-    "-framework Accelerate"
+-  ];
+-  metalLdFlags = lib.optionals metalSupport [
+-    "-F${darwinFrameworks.Foundation}/Library/Frameworks"
+-    "-F${darwinFrameworks.Metal}/Library/Frameworks"
+-    "-framework Foundation"
+-    "-framework Metal"
+-  ];
+-
+-  env.NIX_LDFLAGS = lib.concatStringsSep " " (finalAttrs.darwinLdFlags ++ finalAttrs.metalLdFlags);
 -
    makeFlags = [
      (makeBool "LLAMA_OPENBLAS" openblasSupport)

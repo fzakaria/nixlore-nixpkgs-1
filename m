@@ -1,15 +1,15 @@
-From: "GasInfinity" <GasInfinity@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/build-support: cc-wrapper.sh not detecting c++ files by extension
-Date: Thu, 21 Nov 2024 12:00:34 +0000
-Message-ID: <357527.c2490947102@nixpkgs.nixlore.dev>
-In-Reply-To: <357527@nixpkgs.nixlore.dev>
-References: <357527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: fix a typo
+Date: Thu, 21 Nov 2024 12:51:11 +0000
+Message-ID: <357485.merged.1732193471@nixpkgs.nixlore.dev>
+In-Reply-To: <357485@nixpkgs.nixlore.dev>
+References: <357485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#issuecomment-2490947102
-X-GitHub-Login: GasInfinity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357485
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @RossComputerGuy, thanks for checking this. My bad for not reading completely the commit conventions. I've also seen that since this fix causes a mass rebuild, the changes go to staging. Should I change the target branch for the merge?
+Merged into master as c823dcf51ebad28e35cb8c1d876276b42fa55b6d.

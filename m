@@ -1,30 +1,25 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Thu, 21 Nov 2024 23:29:58 +0000
-Message-ID: <357717.rc1853080133@nixpkgs.nixlore.dev>
-In-Reply-To: <357717.patch.1c07d9209955@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev> <357717.patch.1c07d9209955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: use pandoc 3.5
+Date: Thu, 21 Nov 2024 23:33:03 +0000
+Message-ID: <357687.c2492564999@nixpkgs.nixlore.dev>
+In-Reply-To: <357687@nixpkgs.nixlore.dev>
+References: <357687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853080133
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357687#issuecomment-2492564999
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -94,6 +103,15 @@ let
-> [...]
-> +  detectors = attrValues cfg.settings.detectors or {};
-> +  withCoralUSB = any (d: d.type == "edgetpu" && hasPrefix "usb" d.device or "") detectors;
-> +  withCoralPCI =  any (d: d.type == "edgetpu" && hasPrefix "pci" d.device or "") detectors;
-> +  withCoral = withCoralPCI || withCoralUSB;
-> +
-> +  # Provide ffmpeg-full for NVIDIA hardware acceleration
-> +  ffmpegArgs = cfg.settings.ffmpeg.hwaccel_args or "";
-> +  ffmpeg' = if match "/nvidia/" ffmpegArgs != null then pkgs.ffmpeg-full else pkgs.ffmpeg-headless;
+Sorry to keep bikeshedding about this :) as I’m not too familiar with the Haskell packaging infrastructure, but I just realized that this stuff is in `pkgs/by-name/pa/pandoc/package.nix` rather than `haskell-modules` itself, for the main Pandoc.
 
-Which features are actually required here?
-I am asking because of #271863.
+To reduce code duplication, how does this sound?
 
-If #354952 already solves this, this should just block on that PR being merged.
+1. Add `pandoc-cli ? haskellPackages.pandoc-cli` to the argument list of the `pandoc` package; use that instead of its default and use `pandoc-cli.scope.pandoc` instead of `haskellPackages.pandoc`.
+
+2. Add `pandoc_3_5 = callPackage ../by-name/pa/pandoc/package.nix { pandoc-cli = haskellPackages.pandoc-cli_3_5; };` to `pkgs/top-level/all-packages.nix`.
+
+3. Use `pandoc_3_5` in `quarto`.
+
+This avoids any copy‐pasting and keeps the concerns nicely separated.

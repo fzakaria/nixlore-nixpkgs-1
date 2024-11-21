@@ -1,21 +1,24 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
-Date: Thu, 21 Nov 2024 15:14:43 +0000
-Message-ID: <356826.c2491504429@nixpkgs.nixlore.dev>
-In-Reply-To: <356826@nixpkgs.nixlore.dev>
-References: <356826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/meilisearch: fix disabling analytics
+Date: Thu, 21 Nov 2024 16:05:49 +0000
+Message-ID: <356614.r2451950958@nixpkgs.nixlore.dev>
+In-Reply-To: <356614@nixpkgs.nixlore.dev>
+References: <356614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#issuecomment-2491504429
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356614#pullrequestreview-2451950958
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > why? it builds and runs as it currently is
-> 
-> Not on Linux (see ofborg)
+Approved.
 
-~~aight i'll quickly add openssl~~
-is added now ✅
-lets see
+Thanks for fixing!
+
+Side-note:
+Interesting enough, the [doc](https://www.meilisearch.com/docs/learn/self_hosted/configure_meilisearch_at_launch#disable-analytics) says:
+
+> This option does not take any values. Assigning a value will throw an error.
+
+Reviewed-by: bbenno <bbenno@users.noreply.github.com>

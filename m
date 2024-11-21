@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clicking on the weather button on gnome's calendar/notifications dropdown doesn't open Weather
-Date: Thu, 21 Nov 2024 18:15:11 +0000
-Message-ID: <357955@nixpkgs.nixlore.dev>
+Subject: Settings commandLineArgs on an overlay for vscode breaks the ability to open files thru the cli with it
+Date: Thu, 21 Nov 2024 18:26:32 +0000
+Message-ID: <357956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357956
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +12,20 @@ Content-Transfer-Encoding: 8bit
 
 ## Describe the bug
 
-Title
+I sometimes open vscode by doing `code $someFile`, and noticed this doesn't work now. I copied the script that launches vscode, removed the cmd line arg I add thru the overlay, and that way it works normally.
+
 ## Steps To Reproduce
 
 Steps to reproduce the behavior:
 
-1. Open the notifications/calendar dropdown
-2. Click on the weather button/panel
-3. Nothing happens
+1. create an overlay and add something like "--disable-font-subpixel-positioning" on commandLineArgs
+2. try to open file with `code $someFile`
+3. new vscode window opens, but no file is ever loaded. Same behavior with folders.
 
 ## Expected behavior
 
-The weather app opens
+Specified file/folders are opened in vscode
 
-## Additional context
-
-journalctl -e
-```
-nov 21 13:05:15 hostname dbus-daemon[3062]: [session uid=1000 pid=3062] Activating service name='org.gnome.Weather' requested by ':1.11' (uid=1000 pid=3431 comm="/nix/store/36yjhzacpy971k4ahdlbk7ymabdgkkag-gnome-" label="kernel")
-nov 21 13:05:15 hostname dbus-daemon[3062]: [session uid=1000 pid=3062] Activated service 'org.gnome.Weather' failed: Failed to execute program org.gnome.Weather: No such file or directory
-
-```
 ## Metadata
 
  - system: `"x86_64-linux"`
@@ -44,8 +37,7 @@ nov 21 13:05:15 hostname dbus-daemon[3062]: [session uid=1000 pid=3062] Activate
 
 ## Notify maintainers
 
-@jtojnar @bobby285271 @hedning @dasj19 
-
+@eadwu @Synthetica9 @JohnRTitor @bobby285271 
 ---
 
 Note for maintainers: Please tag this issue in your PR.
@@ -58,4 +50,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/357955
+GitHub: https://github.com/NixOS/nixpkgs/issues/357956

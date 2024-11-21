@@ -1,37 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.asai: 0.3.0 -> 0.3.1
-Date: Thu, 21 Nov 2024 10:53:08 +0000
-Message-ID: <357868.patch.88beeeb88ded@nixpkgs.nixlore.dev>
-In-Reply-To: <357868@nixpkgs.nixlore.dev>
-References: <357868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.azure-keyvault-administration: 4.4.0 -> 4.5.0
+Date: Thu, 21 Nov 2024 10:54:02 +0000
+Message-ID: <357863.c2490787779@nixpkgs.nixlore.dev>
+In-Reply-To: <357863@nixpkgs.nixlore.dev>
+References: <357863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357868/commits/88beeeb88dedb7092d233d4e5374a64bc6523f64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357863#issuecomment-2490787779
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/asai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/asai/default.nix b/pkgs/development/ocaml-modules/asai/default.nix
-index 77904b4ceb44..5555194048ce 100644
---- a/pkgs/development/ocaml-modules/asai/default.nix
-+++ b/pkgs/development/ocaml-modules/asai/default.nix
-@@ -5,12 +5,12 @@
- 
- buildDunePackage rec {
-   pname = "asai";
--  version = "0.3.0";
-+  version = "0.3.1";
-   src = fetchFromGitHub {
-     owner = "RedPRL";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Rp4TvSbRz+5+X4XJ1tKUDDgldpLzHHtaF7G7AG6HgKU=";
-+    hash = "sha256-IpRLX7umpmlNt2uV2MB+YvjAvNk0+gl5plbBExVvcdM=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357863`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 36 packages built:
+
+- azure-cli
+- azure-cli.dist
+- prowler
+- prowler.dist
+- python311Packages.azure-keyvault
+- python311Packages.azure-keyvault-administration
+- python311Packages.azure-keyvault-administration.dist
+- python311Packages.azure-keyvault-certificates
+- python311Packages.azure-keyvault-certificates.dist
+- python311Packages.azure-keyvault-keys
+- python311Packages.azure-keyvault-keys.dist
+- python311Packages.azure-keyvault-secrets
+- python311Packages.azure-keyvault-secrets.dist
+- python311Packages.azure-keyvault.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python312Packages.azure-keyvault
+- python312Packages.azure-keyvault-administration
+- python312Packages.azure-keyvault-administration.dist
+- python312Packages.azure-keyvault-certificates
+- python312Packages.azure-keyvault-certificates.dist
+- python312Packages.azure-keyvault-keys
+- python312Packages.azure-keyvault-keys.dist
+- python312Packages.azure-keyvault-secrets
+- python312Packages.azure-keyvault-secrets.dist
+- python312Packages.azure-keyvault.dist
+- python312Packages.securesystemslib
+- python312Packages.securesystemslib.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+- python312Packages.tuf
+- python312Packages.tuf.dist

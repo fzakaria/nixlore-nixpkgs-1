@@ -1,27 +1,21 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 15:52:04 +0000
-Message-ID: <357902.rc1852398403@nixpkgs.nixlore.dev>
-In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
-References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: disable wxSupport by default
+Date: Thu, 21 Nov 2024 15:56:31 +0000
+Message-ID: <357895.c2491618262@nixpkgs.nixlore.dev>
+In-Reply-To: <357895@nixpkgs.nixlore.dev>
+References: <357895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852398403
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357895#issuecomment-2491618262
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
-> @@ -1,13 +1,23 @@
-> [...]
->      source = {
->        remotes = ["https://rubygems.org"];
-> -      sha256 = "1a5adcb7bwan09mqhj3wi9ib52hmdzmqg7q08pggn3adibyn5asr";
-> +      sha256 = "1a5fsgchkpcca4wf3pipbb2jbj523l7fbaq37j10cr0yymwlkc7z";
->        type = "gem";
->      };
-> -    version = "1.7.2";
-> +    version = "1.7.5";
+I might be on the wrong track with this:
 
-I think if using `gem 'logger'` bumps another dependency, then it's fine to be in a single commit.
+I tried out [gleam](gleam.run) and its primary target is erlang/BEAM. So i installed the erlang_27 and rebar3 packages and was annoyed that they have dependencies that i don't want and can't easily disable (wxwidgets for erlang and erlang_25 for rebar3). See https://github.com/NixOS/nixpkgs/issues/357636#issuecomment-2491591268
+
+Ideally, i'd like to be able to install only the packages that are required to compile and run gleam applications without superfluous dependencies. Also, i don't understand why Nixos/nixpkgs defaults to erlang_25 and that there is no Nixos option to change that (at least that i'm aware of).
+
+I can find `erlang_nox` but it's erlang_25 and not erlang_27, right? I can't find `beam_nox`: https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=beam_nox

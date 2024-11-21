@@ -1,52 +1,33 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tk: fix x64 darwin build
-Date: Thu, 21 Nov 2024 05:47:26 +0000
-Message-ID: <357765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tk: fix x64 darwin build
+Date: Thu, 21 Nov 2024 05:47:27 +0000
+Message-ID: <357765.patch.f7c3bbc5c7d0@nixpkgs.nixlore.dev>
+In-Reply-To: <357765@nixpkgs.nixlore.dev>
+References: <357765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357765/commits/f7c3bbc5c7d0fdf4a16e32580e2ee7fdcfeaa55e
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update replace -framework -> -weak_framework to remove reference to UniformTypeIdentifiers
-
-https://hydra.nixos.org/build/279564344
-
-staging doesn't need the fix because x64 darwin is on sdk 11
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+update replace -framework -> -weak_framework to remove reference to
+UniformTypeIdentifiers
 ---
+ pkgs/development/libraries/tk/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-@emilazy
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357765
-base-commit: f85461a870e7fa99a3b744ca2434700e0030b790
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 7a4b0a76d3b4..dfe14f22ec45 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -24,7 +24,7 @@ tcl.mkTclDerivation {
+   ''
+   + lib.optionalString (stdenv.hostPlatform.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11") ''
+     substituteInPlace unix/configure* \
+-      --replace " -framework UniformTypeIdentifiers" ""
++      --replace-fail " -weak_framework UniformTypeIdentifiers" ""
+   '';
+ 
+   postInstall = ''

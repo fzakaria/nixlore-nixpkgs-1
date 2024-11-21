@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] python312Packages.mypy-boto3-workspaces: 1.35.43 -> 1.35.66
-Date: Thu, 21 Nov 2024 07:32:39 +0000
-Message-ID: <357787.patch.ec2510ecc93b@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] python312Packages.mypy-boto3-workspaces-web: 1.35.23 -> 1.35.66
+Date: Thu, 21 Nov 2024 07:32:40 +0000
+Message-ID: <357787.patch.42aa7a0817f2@nixpkgs.nixlore.dev>
 In-Reply-To: <357787@nixpkgs.nixlore.dev>
 References: <357787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357787/commits/ec2510ecc93b0b8251ffc751ec7d9c545164d704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357787/commits/42aa7a0817f265db2838f56429ec2f027df3ceaa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 86e94e560164..cdaa3f47d4a2 100644
+index cdaa3f47d4a2..662399de3c77 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1426,8 +1426,8 @@ rec {
-       "sha256-Om/TFPBZh3xr0inpGzCpvTNij9DTPq8dV1ikX8g4YtE=";
- 
-   mypy-boto3-workspaces =
--    buildMypyBoto3Package "workspaces" "1.35.43"
--      "sha256-l6Jfcb3+7RbUuXBsQvtYGqffbVobjFldwscGSIJR6Cs=";
-+    buildMypyBoto3Package "workspaces" "1.35.66"
-+      "sha256-z5mP/vfVc21NGQ1i5usm+uol9V3aQqDJn0ot1AJxaCI=";
+@@ -1430,8 +1430,8 @@ rec {
+       "sha256-z5mP/vfVc21NGQ1i5usm+uol9V3aQqDJn0ot1AJxaCI=";
  
    mypy-boto3-workspaces-web =
-     buildMypyBoto3Package "workspaces-web" "1.35.23"
+-    buildMypyBoto3Package "workspaces-web" "1.35.23"
+-      "sha256-/uATkqLhOOPKwegWRQOSRGeM2tmq+VbWY3t780IvSek=";
++    buildMypyBoto3Package "workspaces-web" "1.35.66"
++      "sha256-36tsFJx1Q5vVGfdkHflOfd6r2rTqSmQzN+O1JBtJ1iI=";
+ 
+   mypy-boto3-xray =
+     buildMypyBoto3Package "xray" "1.35.0"

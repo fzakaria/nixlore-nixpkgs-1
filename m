@@ -1,12 +1,12 @@
 From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
-Date: Thu, 21 Nov 2024 20:42:28 +0000
-Message-ID: <356826.rc1852860890@nixpkgs.nixlore.dev>
-In-Reply-To: <356826.rc1852647383@nixpkgs.nixlore.dev>
-References: <356826@nixpkgs.nixlore.dev> <356826.rc1852647383@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 20:45:26 +0000
+Message-ID: <356826.rc1852863650@nixpkgs.nixlore.dev>
+In-Reply-To: <356826.rc1852649648@nixpkgs.nixlore.dev>
+References: <356826@nixpkgs.nixlore.dev> <356826.rc1852649648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#discussion_r1852860890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#discussion_r1852863650
 X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ne/neohtop/package.nix b/pkgs/by-name/ne/neohtop/package.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +  npmHooks,
-> +  lib,
-> +  openssl,
-> +}:
-> +
-> +let
-> +  tauri = cargo-tauri;
-> +
+> +  postPatch = ''
+> +    rm ${cargoRoot}/Cargo.lock
+> +    cp ${./Cargo.lock} ${cargoRoot}/Cargo.lock
+> +    chmod 755 ${cargoRoot}/Cargo.lock
+> +  '';
+> +  # remove macOS signing
+> +  postConfigure = ''
+> +    ${lib.getExe jq} 'del(.bundle.macOS.signingIdentity, .bundle.macOS.hardenedRuntime)' src-tauri/tauri.conf.json > tmp.json
 
-thats what `nix run '.#nixfmt-rfc-style'` did..
+unfortunatly jq doesnt have `-i` (or any other inplace functionality i know of)

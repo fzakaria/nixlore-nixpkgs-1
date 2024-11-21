@@ -1,15 +1,15 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyobjc-core: init at 10.3.1
-Date: Wed, 20 Nov 2024 22:13:04 +0000
-Message-ID: <336801.c2489643268@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 00:42:02 +0000
+Message-ID: <336801.c2489831856@nixpkgs.nixlore.dev>
 In-Reply-To: <336801@nixpkgs.nixlore.dev>
 References: <336801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336801#issuecomment-2489643268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336801#issuecomment-2489831856
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this working and just need to figure out how to send the changes
+Ugh. There's a bunch of patches missing. I may have to open a fresh PR and link back to this one.

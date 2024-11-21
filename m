@@ -1,16 +1,28 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evaluated: introduce nixpkgs package list evaluation as a package
-Date: Thu, 21 Nov 2024 21:40:45 +0000
-Message-ID: <357934.c2492394324@nixpkgs.nixlore.dev>
-In-Reply-To: <357934@nixpkgs.nixlore.dev>
-References: <357934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 21:47:59 +0000
+Message-ID: <357830.rc1852953062@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.rc1852937777@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.rc1852937777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#issuecomment-2492394324
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852953062
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the motivation to have this in nixpkgs?
-It feels to me like this is more like something you would define downstream, but maybe I'm missing something?
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +    # If the service user is not dynamic, a normal group must exist
+> +    users.groups = lib.mkIf ((!isDynamicUser) && (cfg.group == "omnom")) { omnom = { }; };
+> +
+> +    systemd.tmpfiles.rules = lib.mkIf (cfg.dataDir != "/var/lib/omnom") (
+> +      [
+> +        "d ${cfg.dataDir}                       0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static                0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static/data           0750 ${cfg.user} ${cfg.group} - -"
+
+a) Is there a reason to prefer `tmpfiles.settings` over `tmpfiles.rules`?
+b) Yeah, I changed it to use `cfg.settings.storage.root` with just `resources` and `snapshots`

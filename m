@@ -1,34 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tartufo: relax cached-property
-Date: Thu, 21 Nov 2024 10:54:17 +0000
-Message-ID: <357869.patch.8ddd87d8e10c@nixpkgs.nixlore.dev>
-In-Reply-To: <357869@nixpkgs.nixlore.dev>
-References: <357869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-storage-file-share: 12.19.0 -> 12.20.0
+Date: Thu, 21 Nov 2024 10:54:48 +0000
+Message-ID: <357865.c2490789355@nixpkgs.nixlore.dev>
+In-Reply-To: <357865@nixpkgs.nixlore.dev>
+References: <357865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357869/commits/8ddd87d8e10c1f34d551839656577bbb437c00b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357865#issuecomment-2490789355
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tartufo/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tartufo/package.nix b/pkgs/by-name/ta/tartufo/package.nix
-index 92cd656bd7e0..3bcf7c106de5 100644
---- a/pkgs/by-name/ta/tartufo/package.nix
-+++ b/pkgs/by-name/ta/tartufo/package.nix
-@@ -16,7 +16,10 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-s7gqGvOnie7lGlpW3wfd8igWfowxwg9mftRjiHnvedc=";
-   };
- 
--  pythonRelaxDeps = [ "tomlkit" ];
-+  pythonRelaxDeps = [
-+    "cached-property"
-+    "tomlkit"
-+  ];
- 
-   build-system = with python3.pkgs; [ poetry-core ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357865`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.azure-storage-file-share
+- python311Packages.azure-storage-file-share.dist
+- python311Packages.kserve
+- python311Packages.kserve.dist
+- python312Packages.azure-storage-file-share
+- python312Packages.azure-storage-file-share.dist
+- python312Packages.kserve
+- python312Packages.kserve.dist

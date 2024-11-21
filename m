@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: add provisioning secret directories to BindReadOnlyPaths
-Date: Thu, 21 Nov 2024 14:47:15 +0000
-Message-ID: <357440.c2491428431@nixpkgs.nixlore.dev>
-In-Reply-To: <357440@nixpkgs.nixlore.dev>
-References: <357440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2024-10-05 -> 0-unstable-2024-11-17
+Date: Thu, 21 Nov 2024 14:53:10 +0000
+Message-ID: <357510.merged.1732200790@nixpkgs.nixlore.dev>
+In-Reply-To: <357510@nixpkgs.nixlore.dev>
+References: <357510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357440#issuecomment-2491428431
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357510
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357915
+Merged into master as 5748684be2654fd96a073c1a344b080b5a817e6f.

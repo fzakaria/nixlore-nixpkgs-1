@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elasticsearchPlugins.analysis-smartcn: init at 7.17.16
-Date: Wed, 20 Nov 2024 21:39:09 +0000
-Message-ID: <343320.c2489593160@nixpkgs.nixlore.dev>
-In-Reply-To: <343320@nixpkgs.nixlore.dev>
-References: <343320@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_SweetHome3D_7.3_=E2=86=92_7.5?=
+Date: Thu, 21 Nov 2024 22:35:21 +0000
+Message-ID: <343279.closed.1732228521@nixpkgs.nixlore.dev>
+In-Reply-To: <343279@nixpkgs.nixlore.dev>
+References: <343279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343320#issuecomment-2489593160
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343279
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Would be good to squash the commits so there is only one.~ First commit message should be like PR title.
-
-Edit: actually, nevermind. There should be two. But both should conform to the guidelines.
+Closed.

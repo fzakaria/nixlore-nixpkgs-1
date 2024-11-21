@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] meilisearch: migrate to the new macOS SDK
-Date: Wed, 20 Nov 2024 23:48:52 +0000
-Message-ID: <357349.merged.1732146532@nixpkgs.nixlore.dev>
-In-Reply-To: <357349@nixpkgs.nixlore.dev>
-References: <357349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] snapcraft: 8.4.1 -> 8.5.0
+Date: Thu, 21 Nov 2024 01:30:27 +0000
+Message-ID: <357518.r2450038447@nixpkgs.nixlore.dev>
+In-Reply-To: <357518@nixpkgs.nixlore.dev>
+References: <357518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357349
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357518#pullrequestreview-2450038447
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8b31f63a2b9870440cd0be820219397139f0fcd9.
+Approved.
+
+LGTM but didn't build or test anything.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

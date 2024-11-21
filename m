@@ -1,52 +1,38 @@
-From: "pawsen" <pawsen@users.noreply.github.com>
+From: =?utf-8?q?Paw_M=C3=B8ller?= <pawsen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] urh: 2.9.6 -> 2.9.8; install desktop file
-Date: Thu, 21 Nov 2024 16:16:14 +0000
-Message-ID: <357930@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] urh: 2.9.6 -> 2.9.8
+Date: Thu, 21 Nov 2024 16:16:15 +0000
+Message-ID: <357930.patch.0b204eee2cfb@nixpkgs.nixlore.dev>
+In-Reply-To: <357930@nixpkgs.nixlore.dev>
+References: <357930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357930/commits/0b204eee2cfbf0d63054d7542529b185cc62cb43
 X-GitHub-Login: pawsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR does three things
-
-- Update `urh` to newest release.
-- fix: prevent double wrapping of the binary, introduced in #357400.
-  See https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-common-issues-double-wrapped
-- install a `urh.desktop` file and re-scale the logo to `48x48x` and `128x128`
-
-## Things done
-
-- Built on platform(s)
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ur/urh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357930
-base-commit: b3ac2f4ead48babc10384a0b06731f837cd36edf
+diff --git a/pkgs/by-name/ur/urh/package.nix b/pkgs/by-name/ur/urh/package.nix
+index bdb6a2efce6d..195a3c4ec0bd 100644
+--- a/pkgs/by-name/ur/urh/package.nix
++++ b/pkgs/by-name/ur/urh/package.nix
+@@ -7,13 +7,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "urh";
+-  version = "2.9.6";
++  version = "2.9.8";
+ 
+   src = fetchFromGitHub {
+     owner = "jopohl";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-4Fe2+BUdnVdNQHqZeftXLabn/vTzgyynOtqy0rAb0Rk=";
++    sha256 = "sha256-r3d80dzGwgf5Tuwt1IWGcmNbblwBNKTKKm+GGx1r2HE=";
+   };
+ 
+   nativeBuildInputs = [ qt5.wrapQtAppsHook wrapGAppsHook3 ];

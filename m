@@ -1,35 +1,41 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zettlr: 3.2.0 -> 3.3.1
-Date: Thu, 21 Nov 2024 04:06:42 +0000
-Message-ID: <357759.patch.32f1b9bdb3ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zettlr: add commandLineArgs for wrapProgram
+Date: Thu, 21 Nov 2024 04:06:43 +0000
+Message-ID: <357759.patch.887364d54d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <357759@nixpkgs.nixlore.dev>
 References: <357759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759/commits/32f1b9bdb3ea19f5c9bfd301dc4d4dcccef8ea8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759/commits/887364d54d3d0bc012e087fde6da2417c5e97356
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Zettlr/Zettlr/compare/v3.2.0...v3.3.1
-
-Bumped to Electron 33 in https://github.com/Zettlr/Zettlr/commit/faa1f1e1d93993f3ed4f1ad49bd98391c18343ce
 ---
- pkgs/applications/misc/zettlr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/zettlr/generic.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
-index 7ac5133d11b9..4054aaf1c37c 100644
---- a/pkgs/applications/misc/zettlr/default.nix
-+++ b/pkgs/applications/misc/zettlr/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/misc/zettlr/generic.nix b/pkgs/applications/misc/zettlr/generic.nix
+index 76c4cf9c7463..e24bc1312c54 100644
+--- a/pkgs/applications/misc/zettlr/generic.nix
++++ b/pkgs/applications/misc/zettlr/generic.nix
+@@ -6,6 +6,8 @@
+   lib,
+   fetchurl,
+   makeWrapper,
++  # command line arguments which are always set e.g ["--wayland-text-input-version=3"]
++  commandLineArgs ? [ ],
+ }:
  
- builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   zettlr = {
--    version = "3.2.0";
--    hash = "sha256-gttDGWFJ/VmOyqgOSKnCqqPtNTKJd1fmDpa0ZAX3xc8=";
-+    version = "3.3.1";
-+    hash = "sha256-jKqe3dEWEtg/SqY2sfgi+AaPOk2fn4tfEMhNDGlJMQw=";
-   };
- }
+ # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
+@@ -30,7 +32,8 @@ appimageTools.wrapType2 rec {
+ 
+   extraInstallCommands = ''
+     wrapProgram $out/bin/zettlr \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
+     install -m 444 -D ${appimageContents}/Zettlr.desktop $out/share/applications/Zettlr.desktop
+     install -m 444 -D ${appimageContents}/Zettlr.png $out/share/icons/hicolor/512x512/apps/Zettlr.png
+     substituteInPlace $out/share/applications/Zettlr.desktop \

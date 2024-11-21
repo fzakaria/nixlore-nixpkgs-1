@@ -1,35 +1,15 @@
-From: "Deathraymind" <116578035+Deathraymind@users.noreply.github.com>
+From: "Deathraymind" <Deathraymind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Update maintainer-list.nix
-Date: Thu, 21 Nov 2024 08:35:15 +0000
-Message-ID: <357819.patch.3581b1db1ac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Merge pull request #1 from Deathraymind/Deathraymind-patch-1
+Date: Thu, 21 Nov 2024 08:35:16 +0000
+Message-ID: <357819.patch.dfc8585839ea@nixpkgs.nixlore.dev>
 In-Reply-To: <357819@nixpkgs.nixlore.dev>
 References: <357819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357819/commits/3581b1db1ac12cf23947b1b05efe51f23c61864f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357819/commits/dfc8585839ea7902a7330dfdf042bb754a3942c9
 X-GitHub-Login: Deathraymind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e4ce300f7cda..dacbda458724 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5385,6 +5385,12 @@
-     github = "Detegr";
-     githubId = 724433;
-   };
-+  deathraymind = {
-+    name = "Bowyn Rosch";
-+    email = "deathraymind@gmail.com";
-+    github = "deathraymind";
-+    githubId = 	116578035;
-+  };
-   detroyejr = {
-     name = "Jonathan De Troye";
-     email = "detroyejr@outlook.com";
+[nixlore: commit dfc8585839ea7902a7330dfdf042bb754a3942c9 is a merge and has no patch of its own.]

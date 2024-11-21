@@ -1,90 +1,47 @@
-From: "347Online | Katie Janzen" <katiejanzen@347online.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: update on 2024-11-21
-Date: Thu, 21 Nov 2024 06:26:46 +0000
-Message-ID: <357769.patch.14eccdfa3535@nixpkgs.nixlore.dev>
-In-Reply-To: <357769@nixpkgs.nixlore.dev>
-References: <357769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: 9.1.1 -> 9.1.2
+Date: Thu, 21 Nov 2024 06:36:03 +0000
+Message-ID: <357770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357769/commits/14eccdfa35357a568c9eed949abc8686509525bf
-X-GitHub-Login: 347Online
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357770
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix |  9 +++++++++
- .../vim/plugins/patches/tsc.nvim/fix-path.patch     | 13 +++++++++++++
- 3 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/editors/vim/plugins/patches/tsc.nvim/fix-path.patch
+Changes: https://gitlab.com/qemu-project/qemu/-/compare/v9.1.1...v9.1.2
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 6974f36caa84..fa5cdaeec87f 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -12811,6 +12811,18 @@ final: prev:
-     meta.homepage = "https://github.com/folke/ts-comments.nvim/";
-   };
- 
-+  tsc-nvim = buildVimPlugin {
-+    pname = "tsc.nvim";
-+    version = "2024-08-14";
-+    src = fetchFromGitHub {
-+      owner = "dmmulroy";
-+      repo = "tsc.nvim";
-+      rev = "82c37ebfe45d30763db6f45b54e18f1e485bb52c";
-+      sha256 = "14fa5w73bxpvwy3jm25mmx08l2v6c1w35ca8gc61mayxja55d4ls";
-+    };
-+    meta.homepage = "https://github.com/dmmulroy/tsc.nvim/";
-+  };
-+
-   tslime-vim = buildVimPlugin {
-     pname = "tslime.vim";
-     version = "2020-09-09";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 4d20f448ec12..2471fd207a57 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -56,6 +56,7 @@
-   taskwarrior3,
-   tmux,
-   tup,
-+  typescript,
-   vim,
-   which,
-   xkb-switch,
-@@ -2602,6 +2603,14 @@ in
-     nvimRequireCheck = "todo-comments";
-   };
- 
-+  tsc-nvim = super.tsc-nvim.overrideAttrs {
-+    patches = [ ./patches/tsc.nvim/fix-path.patch ];
-+
-+    postPatch = ''
-+      substituteInPlace lua/tsc/utils.lua --replace '@tsc@' ${typescript}/bin/tsc
-+    '';
-+  };
-+
-   tssorter-nvim = super.tssorter-nvim.overrideAttrs {
-     dependencies = with self; [ nvim-treesitter ];
-     nvimRequireCheck = "tssorter";
-diff --git a/pkgs/applications/editors/vim/plugins/patches/tsc.nvim/fix-path.patch b/pkgs/applications/editors/vim/plugins/patches/tsc.nvim/fix-path.patch
-new file mode 100644
-index 000000000000..a311d42e4b7d
---- /dev/null
-+++ b/pkgs/applications/editors/vim/plugins/patches/tsc.nvim/fix-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lua/tsc/utils.lua b/lua/tsc/utils.lua
-+index 6433bcb..75760f9 100644
-+--- a/lua/tsc/utils.lua
-++++ b/lua/tsc/utils.lua
-+@@ -16,7 +16,7 @@ M.find_tsc_bin = function()
-+     return node_modules_tsc_binary
-+   end
-+ 
-+-  return "tsc"
-++  return "@tsc@"
-+ end
-+ 
-+ --- @param run_mono_repo boolean
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357770
+base-commit: c8021779cd365b58838ed456a37d9a0858ba6f80

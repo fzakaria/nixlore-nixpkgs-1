@@ -1,190 +1,143 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] wizarr: init at 4.1.1
-Date: Thu, 21 Nov 2024 16:58:12 +0000
-Message-ID: <357939.patch.3bcc819adedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/wizarr: init module
+Date: Thu, 21 Nov 2024 16:58:13 +0000
+Message-ID: <357939.patch.b31628c72648@nixpkgs.nixlore.dev>
 In-Reply-To: <357939@nixpkgs.nixlore.dev>
 References: <357939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939/commits/3bcc819adedcc2d4cbb9e39e1187bd3153b1937c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357939/commits/b31628c72648d3abc343aff585dab69bd89950b2
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wi/wizarr/package.nix | 165 +++++++++++++++++++++++++++++
- 1 file changed, 165 insertions(+)
- create mode 100644 pkgs/by-name/wi/wizarr/package.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/web-apps/wizarr.nix | 105 +++++++++++++++++++++
+ 2 files changed, 106 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/wizarr.nix
 
-diff --git a/pkgs/by-name/wi/wizarr/package.nix b/pkgs/by-name/wi/wizarr/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e7a898f51af4..087abfed1032 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1531,6 +1531,7 @@
+   ./services/web-apps/whitebophir.nix
+   ./services/web-apps/wiki-js.nix
+   ./services/web-apps/windmill.nix
++  ./services/web-apps/wizarr.nix
+   ./services/web-apps/wordpress.nix
+   ./services/web-apps/writefreely.nix
+   ./services/web-apps/your_spotify.nix
+diff --git a/nixos/modules/services/web-apps/wizarr.nix b/nixos/modules/services/web-apps/wizarr.nix
 new file mode 100644
-index 000000000000..aa4b76718957
+index 000000000000..88a5318da9bc
 --- /dev/null
-+++ b/pkgs/by-name/wi/wizarr/package.nix
-@@ -0,0 +1,165 @@
++++ b/nixos/modules/services/web-apps/wizarr.nix
+@@ -0,0 +1,105 @@
 +{
++  config,
 +  lib,
-+  python3,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+  nodejs,
-+  pkg-config,
-+  faketty,
-+  vips,
++  pkgs,
++  ...
 +}:
 +let
-+  version = "4.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "wizarrrr";
-+    repo = "wizarr";
-+    rev = "refs/tags/v4.1.1";
-+    hash = "sha256-a5rqrN5wxK7YwO4vsJg9KJx9LckF/g5Z0YGf1K05/Ns=";
-+  };
++  cfg = config.services.wizarr;
 +in
-+python3.pkgs.buildPythonApplication {
-+  pname = "wizarr";
-+  inherit version src;
-+  pyproject = true;
++{
++  options.services.wizarr = {
++    enable = lib.mkEnableOption "Wizarr, an advanced user invitation and management system for Jellyfin, Plex, Emby etc.";
 +
-+  sourceRoot = "${src.name}/apps/wizarr-backend";
++    host = lib.mkOption {
++      type = lib.types.str;
++      default = "0.0.0.0";
++      description = ''
++        Host to bind Wizarr to.
++      '';
++    };
 +
-+  # Remove arbitrary limitation of the server only being accessible via 127.0.0.1:5000
-+  postPatch = ''
-+    sed -i '/"127.0.0.1:5000"$/d' wizarr_backend/app/config.py
-+  '';
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 5960;
++      description = ''
++        Port to bind Wizarr to.
++      '';
++    };
 +
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+    wrapPython
-+  ];
-+
-+  build-system = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-+    apscheduler
-+    coloredlogs
-+    cryptography
-+    python-dotenv
-+    flask
-+    flask-caching
-+    flask-jwt-extended
-+    flask-restx
-+    flask-session
-+    flask-socketio
-+    python-nmap
-+    packaging
-+    peewee
-+    plexapi
-+    psutil
-+    pytz
-+    requests
-+    schematics
-+    tabulate
-+    termcolor
-+    webauthn
-+    werkzeug
-+    sentry-sdk
-+    gunicorn
-+    gevent
-+    gevent-websocket
-+    pydantic
-+    requests-cache
-+    flask-apscheduler
-+    password-strength
-+  ];
-+
-+  # Needs to be added to the PYTHONPATH for gunicorn
-+  propagatedBuildInputs = with python3.pkgs; [ gevent-websocket ];
-+
-+  pythonRemoveDeps = [
-+    # Unmaintained and unused
-+    "flask-oauthlib"
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "cryptography"
-+    "flask"
-+    "flask-session"
-+    "gevent"
-+    "gunicorn"
-+    "packaging"
-+    "psutil"
-+    "pydantic"
-+    "pytz"
-+    "webauthn"
-+    "password-strength"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 ${src}/latest -t $out/share/wizarr
-+
-+    # The backend scripts expect modules like app, api, etc. to be on the *top-level* instead of
-+    # being under wizarr_backend. (i.e. imports look like `from app` instead of `from wizarr_backend.app`).
-+    # Instead of patching every file, we just move them out to be directly underneath site packages.
-+    (cd $out/${python3.sitePackages}; mv wizarr_backend/* .)
-+  '';
-+
-+  # Test points at nonexistent module
-+  doCheck = false;
-+
-+  postFixup = ''
-+    mkdir -p $out/bin
-+
-+    makeWrapper ${lib.getExe python3.pkgs.gunicorn} $out/bin/wizarr \
-+      --prefix PATH : "$program_PATH" \
-+      --set PYTHONPATH "$program_PYTHONPATH" \
-+      --set LATEST_FILE "$out/share/wizarr/latest" \
-+      --add-flags "-k geventwebsocket.gunicorn.workers.GeventWebSocketWorker" \
-+      --add-flags "-m 007 run:app"
-+  '';
-+
-+  pythonImportsCheck = [ "wizarr_backend" ];
-+
-+  passthru.frontend = buildNpmPackage {
-+    pname = "wizarr-frontend";
-+    inherit version src;
-+
-+    npmDepsHash = "sha256-IV/xzBrgisbMRCE1cDNoBjRAbHq3Wz2D1UFQl0EPbW0=";
-+
-+    makeCacheWritable = true;
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pkg-config
-+      faketty
-+    ];
-+
-+    buildInputs = [ vips ];
-+
-+    # Avoid running postinstall which calls `nx run wizarr-backend:install`
-+    npmFlags = [ "--ignore-script" ];
-+
-+    env.CYPRESS_INSTALL_BINARY = "0";
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      faketty npm run build -w @wizarrrr/wizarr-frontend
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r dist/apps/wizarr-frontend $out
-+      runHook postInstall
-+    '';
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      example = true;
++      description = ''
++        Whether to open the port in the firewall for Wizarr.
++      '';
++    };
 +  };
 +
-+  meta = {
-+    description = "Advanced user invitation and management system for Jellyfin, Plex, Emby etc.";
-+    homepage = "https://wizarr.dev/";
-+    changelog = "https://github.com/wizarrrr/wizarr/blob/${src.rev}/CHANGELOG.md";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    platforms = with lib.platforms; linux ++ darwin ++ windows;
-+    mainProgram = "wizarr";
++  config = lib.mkIf cfg.enable {
++    systemd.services.wizarr = {
++      description = "Wizarr - user invitation and management system";
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      environment.DATABASE_DIR = "/var/lib/wizarr";
++
++      script = ''
++        ${lib.getExe pkgs.wizarr} -D \
++          -b 0.0.0.0:${toString cfg.port} \
++          --workers 3 \
++          --log-level=info
++      '';
++
++      serviceConfig = {
++        Type = "forking";
++
++        DynamicUser = true;
++        User = "wizarr";
++        RuntimeDirectory = "wizarr";
++        StateDirectory = "wizarr";
++
++        # Hardening
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        ProtectHostname = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectHome = true;
++        ProcSubset = "pid";
++
++        PrivateTmp = true;
++        PrivateNetwork = false;
++        PrivateUsers = cfg.port >= 1024;
++        PrivateDevices = true;
++
++        RestrictRealtime = true;
++        RestrictNamespaces = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++        ];
++
++        MemoryDenyWriteExecute = false; # Java does not like w^x :(
++        LockPersonality = true;
++        AmbientCapabilities = lib.optional (cfg.port < 1024) "CAP_NET_BIND_SERVICE";
++        CapabilityBoundingSet = "";
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@resources"
++          "~@privileged"
++        ];
++        UMask = "0027";
++      };
++    };
++
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
 +  };
 +}

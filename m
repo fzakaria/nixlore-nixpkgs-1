@@ -1,27 +1,29 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 15:27:53 +0000
-Message-ID: <357902.rc1852355872@nixpkgs.nixlore.dev>
-In-Reply-To: <357902.patch.7c2fe325787c@nixpkgs.nixlore.dev>
-References: <357902@nixpkgs.nixlore.dev> <357902.patch.7c2fe325787c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 15:30:06 +0000
+Message-ID: <357830.rc1852359725@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852355872
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852359725
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
-> @@ -1,13 +1,23 @@
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
 > [...]
->      source = {
->        remotes = ["https://rubygems.org"];
-> -      sha256 = "1a5adcb7bwan09mqhj3wi9ib52hmdzmqg7q08pggn3adibyn5asr";
-> +      sha256 = "1a5fsgchkpcca4wf3pipbb2jbj523l7fbaq37j10cr0yymwlkc7z";
->        type = "gem";
->      };
-> -    version = "1.7.2";
-> +    version = "1.7.5";
+> +      # These need to be present in the working directory
+> +      preStart = ''
+> +        for dir in templates; do
+> +          if [ ! -e "${cfg.dataDir}"/$dir ]; then
+> +            rsync -a --chmod=u=rwX,go=rX "${cfg.package}/share/$dir" "${cfg.dataDir}/"
+> +          fi
+> +        done
+> +      '';
 
-question: Is this update required for the logger? It looks unrelated.
+Do to changing the mode of the files, it looks like the application changes them? 
+
+Have you thought about how to upgrade the templates later on, e.g. do to an application upgrade?

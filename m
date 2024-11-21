@@ -1,15 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: fix build with GCC 14
-Date: Thu, 21 Nov 2024 17:31:36 +0000
-Message-ID: <357774.c2491857429@nixpkgs.nixlore.dev>
-In-Reply-To: <357774@nixpkgs.nixlore.dev>
-References: <357774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/luksroot: make it harder to accidentially break cryptsetup
+Date: Thu, 21 Nov 2024 17:39:23 +0000
+Message-ID: <357950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#issuecomment-2491857429
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357950
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please check any of these packages can be updated to a new upstream release, or else patched with an upstream change or patch from another GCC 14 distro (e.g. Arch), before we resort to turning off the warnings?
+Bot-based backport to `release-24.11`, triggered by a label in #355464.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357950
+base-commit: 94832940e214a5e21423376a96bf1798c2667348

@@ -1,119 +1,38 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "langfingaz" <langfingaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libresprite: 1.0 -> 1.1
-Date: Thu, 21 Nov 2024 21:02:44 +0000
-Message-ID: <357997.patch.4583f858dec0@nixpkgs.nixlore.dev>
-In-Reply-To: <357997@nixpkgs.nixlore.dev>
-References: <357997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_element-desktop-wayland_=E2=86=92_element-deskt?= =?utf-8?q?op?=
+Date: Thu, 21 Nov 2024 21:04:01 +0000
+Message-ID: <357998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357997/commits/4583f858dec07dc3904025c43a189dcb2bff26ac
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357998
+X-GitHub-Login: langfingaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fa830fc0de2b532b6e54767a1239db1ebf700d5)
----
- nixos/tests/libresprite.nix                   |  2 +-
- .../editors/libresprite/default.nix           | 28 +++++++------------
- 2 files changed, 11 insertions(+), 19 deletions(-)
+**Should we remove element-desktop-wayland?**
 
-diff --git a/nixos/tests/libresprite.nix b/nixos/tests/libresprite.nix
-index 16d272acfa0f..17bdfe7853aa 100644
---- a/nixos/tests/libresprite.nix
-+++ b/nixos/tests/libresprite.nix
-@@ -23,7 +23,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       machine.wait_for_x()
-       machine.succeed("convert -font DejaVu-Sans +antialias label:'IT WORKS' image.png")
-       machine.execute("libresprite image.png >&2 &")
--      machine.wait_for_window("LibreSprite v${pkgs.libresprite.version}")
-+      machine.wait_for_window("LibreSprite ${pkgs.libresprite.version}-dev")
-       machine.wait_for_text("IT WORKS")
-       machine.screenshot("screen")
-     '';
-diff --git a/pkgs/applications/editors/libresprite/default.nix b/pkgs/applications/editors/libresprite/default.nix
-index 7bd09e5defbf..e4e6a1dd3c81 100644
---- a/pkgs/applications/editors/libresprite/default.nix
-+++ b/pkgs/applications/editors/libresprite/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- 
- , cmake
- , pkg-config
-@@ -14,8 +13,9 @@
- , libjpeg
- , libpng
- , libwebp
-+, libarchive
- , pixman
--, tinyxml
-+, tinyxml-2
- , zlib
- , SDL2
- , SDL2_image
-@@ -29,25 +29,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libresprite";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "LibreSprite";
-     repo = "LibreSprite";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-d8GmVHYomDb74iSeEhJEVTHvbiVXggXg7xSqIKCUSzY=";
-+    hash = "sha256-piA/hLQqdfyVH4GPu5ElXZtowQL9AGaK7GhZOME4L0Q=";
-   };
- 
--  # Backport GCC 13 build fix
--  # FIXME: remove in next release
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/LibreSprite/LibreSprite/commit/6ffe8472194bf5d0a73b4b2cd7f6804d3c80aa0c.patch";
--      hash = "sha256-5chXt0H+koofIspYsCJ7/eUxMGcCBVXJcXe3U/7F9Vc=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -62,8 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     libpng
-     libwebp
-+    libarchive
-     pixman
--    tinyxml
-+    tinyxml-2
-     zlib
-     SDL2
-     SDL2_image
-@@ -95,10 +87,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libresprite-can-open-png = nixosTests.libresprite;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://libresprite.github.io/";
-     description = "Animated sprite editor & pixel art tool, fork of Aseprite";
--    license = licenses.gpl2Only;
-+    license = lib.licenses.gpl2Only;
-     longDescription = ''
-         LibreSprite is a program to create animated sprites. Its main features are:
- 
-@@ -113,8 +105,8 @@ stdenv.mkDerivation (finalAttrs: {
-           - Pixel-art specific tools like filled Contour, Polygon, Shading mode, etc.
-           - Onion skinning.
-       '';
--    maintainers = with maintainers; [ fgaz ];
--    platforms = platforms.all;
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    platforms = lib.platforms.all;
-     # https://github.com/LibreSprite/LibreSprite/issues/308
-     broken = stdenv.hostPlatform.isDarwin;
-   };
+The [package search for element-desktop](https://search.nixos.org/packages?channel=unstable&query=element-desktop) returns two packages:
+- `element-desktop`
+- `element-desktop-wayland`
+
+
+
+## Experienced behavior
+
+For a while I was using `element-desktop-wayland` on a GNOME Wayland session as the name suggested that one should use it when on Wayland. If I remember correctly, the other package `element-desktop` used to not start correctly on Wayland.
+
+As I recently had troubles to log into my matrix account with `element-desktop-wayland`, I gave `element-desktop` another try. As of now, it works fine with Wayland and seems to be more up to date.
+
+This leaves the question: **Is the separate package `element-desktop-wayland` still required or can we remove it?**
+
+## No maintainers
+
+On the package search, there are no maintainers assigned to `element-desktop-wayland`. Is it orphaned or do the `element-desktop` maintainers care for it?
+
+## Notify maintainers
+
+At first, let's just notify three: @FriedrichAltheide @Ma27 @mguentner
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357998

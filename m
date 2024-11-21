@@ -1,107 +1,119 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] cotp: move by-name
-Date: Thu, 21 Nov 2024 08:48:25 +0000
-Message-ID: <357828.patch.339478c850e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] acpic: move by-name
+Date: Thu, 21 Nov 2024 08:48:26 +0000
+Message-ID: <357828.patch.22260d7916e4@nixpkgs.nixlore.dev>
 In-Reply-To: <357828@nixpkgs.nixlore.dev>
 References: <357828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/339478c850e90c0d86da082b0f731b3e1bd47563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/22260d7916e476d8a892554494776c8446a5fb76
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cotp/default.nix | 30 -------------------------
- pkgs/by-name/co/cotp/package.nix        | 30 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 --
- 3 files changed, 30 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/applications/misc/cotp/default.nix
- create mode 100644 pkgs/by-name/co/cotp/package.nix
+ pkgs/applications/misc/acpic/default.nix | 36 ------------------------
+ pkgs/by-name/ac/acpic/package.nix        | 36 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/misc/acpic/default.nix
+ create mode 100644 pkgs/by-name/ac/acpic/package.nix
 
-diff --git a/pkgs/applications/misc/cotp/default.nix b/pkgs/applications/misc/cotp/default.nix
+diff --git a/pkgs/applications/misc/acpic/default.nix b/pkgs/applications/misc/acpic/default.nix
 deleted file mode 100644
-index e7880a90412f..000000000000
---- a/pkgs/applications/misc/cotp/default.nix
+index eeef043f106e..000000000000
+--- a/pkgs/applications/misc/acpic/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
+@@ -1,36 +0,0 @@
 -{ lib
--, stdenv
--, rustPlatform
--, fetchFromGitHub
--, libxcb
+-, fetchPypi
+-, python3Packages
 -}:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "cotp";
--  version = "1.9.2";
+-python3Packages.buildPythonApplication rec {
+-  pname = "acpic";
+-  version = "1.0.0";
+-  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "replydev";
--    repo = "cotp";
--    rev = "v${version}";
--    hash = "sha256-5wVIjh16AYwrzjbPgvjsQhihu/vwdQfzU2kZS6eSTWs=";
+-  src = fetchPypi {
+-    inherit version pname;
+-    hash = "sha256-vQ9VxCNbOmqHIY3e1wq1wNJl5ywfU2tm62gDg3vKvcg=";
 -  };
 -
--  cargoHash = "sha256-DMswC+Qp6w7Dcp5YYV4EGWUylv/ouG0ukAdCdDnOA/8=";
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "pbr>=5.8.1,<6" "pbr"
+-  '';
 -
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libxcb ];
+-  nativeBuildInputs = with python3Packages; [
+-    pbr
+-    setuptools
+-  ];
+-
+-  # no tests
+-  doCheck = false;
 -
 -  meta = with lib; {
--    homepage = "https://github.com/replydev/cotp";
--    description = "Trustworthy, encrypted, command-line TOTP/HOTP authenticator app with import functionality";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ davsanchez ];
--    mainProgram = "cotp";
+-    description = "Daemon extending acpid event handling capabilities";
+-    mainProgram = "acpic";
+-    homepage = "https://github.com/psliwka/acpic";
+-    license = licenses.wtfpl;
+-    maintainers = with maintainers; [ aacebedo ];
 -  };
 -}
-diff --git a/pkgs/by-name/co/cotp/package.nix b/pkgs/by-name/co/cotp/package.nix
+diff --git a/pkgs/by-name/ac/acpic/package.nix b/pkgs/by-name/ac/acpic/package.nix
 new file mode 100644
-index 000000000000..e7880a90412f
+index 000000000000..eeef043f106e
 --- /dev/null
-+++ b/pkgs/by-name/co/cotp/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/ac/acpic/package.nix
+@@ -0,0 +1,36 @@
 +{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, libxcb
++, fetchPypi
++, python3Packages
 +}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "cotp";
-+  version = "1.9.2";
++python3Packages.buildPythonApplication rec {
++  pname = "acpic";
++  version = "1.0.0";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "replydev";
-+    repo = "cotp";
-+    rev = "v${version}";
-+    hash = "sha256-5wVIjh16AYwrzjbPgvjsQhihu/vwdQfzU2kZS6eSTWs=";
++  src = fetchPypi {
++    inherit version pname;
++    hash = "sha256-vQ9VxCNbOmqHIY3e1wq1wNJl5ywfU2tm62gDg3vKvcg=";
 +  };
 +
-+  cargoHash = "sha256-DMswC+Qp6w7Dcp5YYV4EGWUylv/ouG0ukAdCdDnOA/8=";
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pbr>=5.8.1,<6" "pbr"
++  '';
 +
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libxcb ];
++  nativeBuildInputs = with python3Packages; [
++    pbr
++    setuptools
++  ];
++
++  # no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/replydev/cotp";
-+    description = "Trustworthy, encrypted, command-line TOTP/HOTP authenticator app with import functionality";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ davsanchez ];
-+    mainProgram = "cotp";
++    description = "Daemon extending acpid event handling capabilities";
++    mainProgram = "acpic";
++    homepage = "https://github.com/psliwka/acpic";
++    license = licenses.wtfpl;
++    maintainers = with maintainers; [ aacebedo ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fb9b96cfbfc..52201cb74e4b 100644
+index 52201cb74e4b..c79407396c02 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -290,8 +290,6 @@ with pkgs;
-     stdenv = clangStdenv;
-   };
+@@ -13393,8 +13393,6 @@ with pkgs;
+     pdfstudioviewer
+     ;
  
--  cotp = callPackage ../applications/misc/cotp { };
+-  acpic = callPackage ../applications/misc/acpic/default.nix { };
 -
-   cope = callPackage ../by-name/co/cope/package.nix {
-     perl = perl538;
-     perlPackages = perl538Packages;
+   aeolus = callPackage ../applications/audio/aeolus { };
+   aeolus-stops = callPackage ../applications/audio/aeolus/stops.nix { };
+ 

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.2 -> 0.10.0
-Date: Thu, 21 Nov 2024 12:56:48 +0000
-Message-ID: <357177.rc1852013027@nixpkgs.nixlore.dev>
-In-Reply-To: <357177.patch.fedd9d123012@nixpkgs.nixlore.dev>
-References: <357177@nixpkgs.nixlore.dev> <357177.patch.fedd9d123012@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 13:17:17 +0000
+Message-ID: <357177.rc1852046351@nixpkgs.nixlore.dev>
+In-Reply-To: <357177.rc1852013027@nixpkgs.nixlore.dev>
+References: <357177@nixpkgs.nixlore.dev> <357177.rc1852013027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357177#discussion_r1852013027
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357177#discussion_r1852046351
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > -    broken = stdenv.hostPlatform.isDarwin;
 > +    badPlatforms = [
 
-I don't understand what the advantage of badPlatforms over broken is here.
+I heard that this was preferred on the Full Time Nix podcast.
+@RossComputerGuy recommended `badPlatforms` over `broken` ([from 45:40 to ~49:00](https://fulltimenix.com/episodes/tristan-ross)).

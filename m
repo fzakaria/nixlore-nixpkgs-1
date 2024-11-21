@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
-Date: Thu, 21 Nov 2024 15:58:43 +0000
-Message-ID: <354543.rc1852410877@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 16:00:00 +0000
+Message-ID: <354543.rc1852413479@nixpkgs.nixlore.dev>
 In-Reply-To: <354543.patch.ee2bb9be3e79@nixpkgs.nixlore.dev>
 References: <354543@nixpkgs.nixlore.dev> <354543.patch.ee2bb9be3e79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#discussion_r1852410877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#discussion_r1852413479
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,10 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  ls = lib.licenses;
 > +in
+> +licenseString:
 
-Make this take a single argument:
+And return a function:
 
 ```suggestion
-ls:
+(licenseString:
 ```

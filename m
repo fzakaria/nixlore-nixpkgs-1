@@ -1,17 +1,24 @@
 From: "zi3m5f" <zi3m5f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ente-auth: 4.0.2 -> 4.1.6
-Date: Thu, 21 Nov 2024 10:49:58 +0000
-Message-ID: <357503.c2490779758@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 10:50:13 +0000
+Message-ID: <357503.c2490780235@nixpkgs.nixlore.dev>
 In-Reply-To: <357503@nixpkgs.nixlore.dev>
 References: <357503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357503#issuecomment-2490779758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357503#issuecomment-2490780235
 X-GitHub-Login: zi3m5f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This update fixes a security issue and should thus be backported to NixOS 24.11.
+> Currently in draft mode as it does not build yet.
 
-I am not sure how urgent ente-io/ente#3545 is but maybe we should try to only backport the fix to 24.11 and decide later if we want to update to 4.1.x?
+```
+error: hash mismatch in fixed-output derivation '/nix/store/ihbvpyw1ammkfxj1jzwyx1vm0vb5z5jb-pub-sqflite-2.3.3+2.drv':
+         specified: sha256-TdvCtEO7KL1R2oOSwGWllmS5kGCIU5CkvvUqUJf3tUc=
+            got:    sha256-+XTVtkFJ94VifwnutvUuAqqiyWwrcEiZ3Uz0H4D9zWA=
+error: hash mismatch in fixed-output derivation '/nix/store/qx291zbh1gvkgbjv5gkkm0507fhb2987-source.drv':
+         specified: sha256-6fJ0OAZ9p8+zanPl39p3VX9xUMGV47klcwfEnwyRX98=
+            got:    sha256-ytKGRsBhKD/GfaWiFvhT0g+UzG7mZI100Ws1GBibsxI=
+```

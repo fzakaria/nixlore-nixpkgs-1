@@ -1,15 +1,15 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
-Date: Wed, 20 Nov 2024 20:50:24 +0000
-Message-ID: <350283.c2489517923@nixpkgs.nixlore.dev>
-In-Reply-To: <350283@nixpkgs.nixlore.dev>
-References: <350283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox: enable darwin builds; also some of its derivatives (thunderbird, librewolf, floorp)
+Date: Thu, 21 Nov 2024 00:40:27 +0000
+Message-ID: <350384.c2489829791@nixpkgs.nixlore.dev>
+In-Reply-To: <350384@nixpkgs.nixlore.dev>
+References: <350384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283#issuecomment-2489517923
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350384#issuecomment-2489829791
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we merge this if it works ?
+I mentioned this in zen broweser as it will have to add support for it.

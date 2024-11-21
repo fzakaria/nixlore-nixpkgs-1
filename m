@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.packages.linux_6_11.evdi: set broken for kernel >= 6.12
-Date: Thu, 21 Nov 2024 09:43:02 +0000
-Message-ID: <357624.c2490589519@nixpkgs.nixlore.dev>
-In-Reply-To: <357624@nixpkgs.nixlore.dev>
-References: <357624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: avoid potential script injection attack
+Date: Thu, 21 Nov 2024 09:45:17 +0000
+Message-ID: <357753.c2490594499@nixpkgs.nixlore.dev>
+In-Reply-To: <357753@nixpkgs.nixlore.dev>
+References: <357753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357624#issuecomment-2490589519
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357753#issuecomment-2490594499
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build linuxKernel.packages.linux_6_11.evdi
+> By the way, any idea why backport PRs are not automatically evaluated? #357821
+
+Github Actions limitation.
+
+Some documentations and workarounds https://github.com/peter-evans/create-pull-request/blob/main/docs/concepts-guidelines.md#triggering-further-workflow-runs

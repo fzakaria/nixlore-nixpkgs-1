@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyswitchbot: 0.51.0 -> 0.53.2
-Date: Thu, 21 Nov 2024 13:42:10 +0000
-Message-ID: <357777.merged.1732196530@nixpkgs.nixlore.dev>
-In-Reply-To: <357777@nixpkgs.nixlore.dev>
-References: <357777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] opensc: fix darwin build
+Date: Thu, 21 Nov 2024 13:42:39 +0000
+Message-ID: <357908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357777
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357908
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376b19bfef1193b7d624a3a96ef32c2eba922d9c.
+Bot-based backport to `release-24.11`, triggered by a label in #357494.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357908
+base-commit: 96dcda230cff852cea170bd23d87e283df70f5a6

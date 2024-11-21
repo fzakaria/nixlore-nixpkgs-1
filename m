@@ -1,15 +1,17 @@
-From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anydesk fails to start
-Date: Wed, 20 Nov 2024 23:47:29 +0000
-Message-ID: <351891.closed.1732146449@nixpkgs.nixlore.dev>
-In-Reply-To: <351891@nixpkgs.nixlore.dev>
-References: <351891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-smash: init at 0.1.1
+Date: Thu, 21 Nov 2024 08:21:33 +0000
+Message-ID: <351949.r2450580112@nixpkgs.nixlore.dev>
+In-Reply-To: <351949@nixpkgs.nixlore.dev>
+References: <351949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351891
-X-GitHub-Login: ReLoneR1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351949#pullrequestreview-2450580112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

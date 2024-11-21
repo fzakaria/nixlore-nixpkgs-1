@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aemet-opendata: 0.5.4 -> 0.5.5
-Date: Thu, 21 Nov 2024 15:34:41 +0000
-Message-ID: <357926.patch.519e0e44cfb5@nixpkgs.nixlore.dev>
-In-Reply-To: <357926@nixpkgs.nixlore.dev>
-References: <357926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 15:35:05 +0000
+Message-ID: <357830.rc1852368328@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.patch.08cf9f301f9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357926/commits/519e0e44cfb5b94577cac42c96c44a25ee8bd4d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852368328
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aemet-opendata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +
+> +    systemd.tmpfiles.rules = lib.mkIf (cfg.dataDir != "/var/lib/omnom") (
+> +      [
+> +        "d ${cfg.dataDir}                       0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static                0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static/data           0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static/data/resources 0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static/data/snapshots 0750 ${cfg.user} ${cfg.group} - -"
 
-diff --git a/pkgs/development/python-modules/aemet-opendata/default.nix b/pkgs/development/python-modules/aemet-opendata/default.nix
-index d356e78976a0..f720809863ab 100644
---- a/pkgs/development/python-modules/aemet-opendata/default.nix
-+++ b/pkgs/development/python-modules/aemet-opendata/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aemet-opendata";
--  version = "0.5.4";
-+  version = "0.5.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Noltari";
-     repo = "AEMET-OpenData";
-     rev = "refs/tags/${version}";
--    hash = "sha256-iy1ptkxc4dh/fwWSi/GgPX5KRulyG0zwWTbCNBirsCo=";
-+    hash = "sha256-RX2FnXUALE4l5RG+L6KUBR57IlhRUSOxNc9JQMDDgvw=";
-   };
- 
-   build-system = [ setuptools ];
+Why don't we create these files when the dataDir isn't `/var/lib/omnom`?

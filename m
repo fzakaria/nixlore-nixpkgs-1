@@ -1,33 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-language-server: 3.13.0 -> 3.13.2
-Date: Thu, 21 Nov 2024 10:30:03 +0000
-Message-ID: <357849.c2490736598@nixpkgs.nixlore.dev>
-In-Reply-To: <357849@nixpkgs.nixlore.dev>
-References: <357849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] ungoogled-chromium: 131.0.6778.69-1 -> 131.0.6778.85-1
+Date: Thu, 21 Nov 2024 10:35:47 +0000
+Message-ID: <357862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357849#issuecomment-2490736598
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357862
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #357691.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357849`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lua-language-server
-- lua51Packages.llscheck
-- lua52Packages.llscheck
-- lua53Packages.llscheck
-- lua54Packages.llscheck
-- luajitPackages.llscheck
-- lunarvim
-- vscode-extensions.sumneko.lua
+GitHub: https://github.com/NixOS/nixpkgs/pull/357862
+base-commit: 28626e01c5bbd636b601e7194512e3166ed2393c

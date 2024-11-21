@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nesting: init at 0.3.0
-Date: Thu, 21 Nov 2024 18:48:14 +0000
-Message-ID: <338281.rc1852681281@nixpkgs.nixlore.dev>
-In-Reply-To: <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
-References: <338281@nixpkgs.nixlore.dev> <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 19:03:34 +0000
+Message-ID: <338281.rc1852699795@nixpkgs.nixlore.dev>
+In-Reply-To: <338281.rc1852681281@nixpkgs.nixlore.dev>
+References: <338281@nixpkgs.nixlore.dev> <338281.rc1852681281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281#discussion_r1852681281
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281#discussion_r1852699795
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitLab {
 > +    owner = "gitlab-org/fleeting";
 
-I think the owner is `gitlab-org` and repo is `fleeting/nesting`
+Hmm I'm actually not sure what the convention is for nested groups in GitLab and how that should be split between the `owner` and `repo` attributes.

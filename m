@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Rahul Rameshbabu" <sergeantsagara@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] gpauth: limit platforms to *-linux
-Date: Thu, 21 Nov 2024 16:25:55 +0000
-Message-ID: <357932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpauth: limit platforms to *-linux
+Date: Thu, 21 Nov 2024 16:25:56 +0000
+Message-ID: <357932.patch.7075f58aec50@nixpkgs.nixlore.dev>
+In-Reply-To: <357932@nixpkgs.nixlore.dev>
+References: <357932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357932/commits/7075f58aec5057a9392ca26e3e7f674eadf446af
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357181.
+Since gpauth depends on webkitgtk, it cannot be trivially built on the
+darwin platform. Even though webkitgtk is explicitly marked as broken for
+darwin, this does not help with showing what platforms gpauth (and
+gpclient) is supported on when doing package searching.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Signed-off-by: Rahul Rameshbabu <sergeantsagara@protonmail.com>
+(cherry picked from commit df5830d01308ba2e9801009d9df1c01a6f3d9a6c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357932
-base-commit: d74abb1d11600684e9f90248efa443b58c022675
+ pkgs/by-name/gp/gpauth/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
+index 102cfe3ddf58..a98459bbc0d1 100644
+--- a/pkgs/by-name/gp/gpauth/package.nix
++++ b/pkgs/by-name/gp/gpauth/package.nix
+@@ -49,5 +49,9 @@ rustPlatform.buildRustPackage rec {
+       binary-eater
+       m1dugh
+     ];
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
+   };
+ }

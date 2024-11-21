@@ -1,76 +1,89 @@
-From: "emilylange" <git@emilylange.de>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] chromium,chromedriver: 131.0.6778.69 -> 131.0.6778.85
-Date: Thu, 21 Nov 2024 15:25:19 +0000
-Message-ID: <357925.patch.b3cd6e4825aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] chromium: use cached dependencies from other attributes in update script
+Date: Thu, 21 Nov 2024 15:25:20 +0000
+Message-ID: <357925.patch.fd26d389195b@nixpkgs.nixlore.dev>
 In-Reply-To: <357925@nixpkgs.nixlore.dev>
 References: <357925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357925/commits/b3cd6e4825aaecd53f0b49aafda1a516784e34aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357925/commits/fd26d389195b6598c3e3ebdddaf9cf9c55f3307b
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/11/stable-channel-update-for-desktop_19.html
+This patch extends the caching mechanism of the chromium
+update scripts to use cached dependencies of all attributes
+in the lockfile.
 
-This update includes 3 security fixes.
+When updating ungoogled-chromium for example, the update script
+will now use cached dependencies from vanilla chromium, usually
+meaning that no additional fetching has to be done.
 
-CVEs:
-CVE-2024-11395
-
-(cherry picked from commit eaa1bb9980eb6444076fce1470c568001c3b4f1f)
+(cherry picked from commit 68d51619a279eea68df7a656a7276877412e6347)
 ---
- .../networking/browsers/chromium/info.json     | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../networking/browsers/chromium/update.mjs   | 36 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 954d4e36628a..7af67049ae44 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,9 +1,9 @@
- {
-   "chromium": {
--    "version": "131.0.6778.69",
-+    "version": "131.0.6778.85",
-     "chromedriver": {
--      "hash_darwin": "sha256-1yOUj6DlHuYTSGGl4mcbYrmsEZBammjfGXoXY/M4lZQ=",
--      "hash_darwin_aarch64": "sha256-GvmZZiDqs3funYoNSV94eyEa6G95YBu0YwLxJi6eKc0="
-+      "hash_darwin": "sha256-li9wQkcgh5ORPu2kjdyfwvvuykRz1gTL3b8UVQs+MY4=",
-+      "hash_darwin_aarch64": "sha256-r/C6QpmkVzovLJKfMTjUome9nL5WoEvPGRFB+AJJFqk="
-     },
-     "deps": {
-       "depot_tools": {
-@@ -19,8 +19,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "131.0.6778.69",
--        "hash": "sha256-GbhiqLRC5Kilo84XwYHnosNUgtZNCwmuzSOkP6if/8s=",
-+        "rev": "131.0.6778.85",
-+        "hash": "sha256-fREToEHVbTD0IVGx/sn7csSju4BYajWZ+LDCiKWV4cI=",
-         "recompress": true
+diff --git a/pkgs/applications/networking/browsers/chromium/update.mjs b/pkgs/applications/networking/browsers/chromium/update.mjs
+index 6a596c354a4c..7bbb7794c356 100755
+--- a/pkgs/applications/networking/browsers/chromium/update.mjs
++++ b/pkgs/applications/networking/browsers/chromium/update.mjs
+@@ -38,7 +38,7 @@ for (const attr_path of Object.keys(lockfile)) {
+   }
+ 
+   const ungoogled = attr_path === 'ungoogled-chromium'
+-  const version_nixpkgs = !ungoogled ? lockfile[attr_path].version : lockfile[attr_path].deps["ungoogled-patches"].rev
++  const version_nixpkgs = !ungoogled ? lockfile[attr_path].version : lockfile[attr_path].deps['ungoogled-patches'].rev
+   const version_upstream = !ungoogled ? await get_latest_chromium_release() : await get_latest_ungoogled_release()
+ 
+   console.log(`[${attr_path}] ${chalk.red(version_nixpkgs)} (nixpkgs)`)
+@@ -56,7 +56,7 @@ for (const attr_path of Object.keys(lockfile)) {
+       deps: {
+         depot_tools: {},
+         gn: {},
+-        "ungoogled-patches": ungoogled ? await fetch_ungoogled(version_upstream) : undefined,
++        'ungoogled-patches': ungoogled ? await fetch_ungoogled(version_upstream) : undefined,
+         npmHash: dummy_hash,
        },
-       "src/third_party/clang-format/script": {
-@@ -120,8 +120,8 @@
-       },
-       "src/third_party/dawn": {
-         "url": "https://dawn.googlesource.com/dawn.git",
--        "rev": "cdc5b4dc1ee1482378b545b6c1efa1a234195ab5",
--        "hash": "sha256-HtLdotDYA0fsUyFkk/nhJ+GPC+GkbwfmyPbJLKAyKdE="
-+        "rev": "7e742cac42c29a14ab7f54b134b2f17592711267",
-+        "hash": "sha256-K2gwKNwonzCIu4hnlYuOaYyKaRV11hwDzF4oykiKsl0="
-       },
-       "src/third_party/dawn/third_party/glfw": {
-         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -760,8 +760,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "7075674f24f09d3b30913710a31e8793c131000a",
--        "hash": "sha256-N6FB/ocU1KIAGoYTnAl42qjrjatuD5fooRu93akPUjM="
-+        "rev": "bd2671b973062afc614b852ec190524b80aaef8a",
-+        "hash": "sha256-uq0CE7Chqzy2d+iifC3hV9RTnDVinpwjl1pOzyNGbSo="
+       DEPS: {},
+@@ -84,18 +84,28 @@ for (const attr_path of Object.keys(lockfile)) {
+         value.recompress = true
        }
-     }
-   },
+ 
+-      const cache = lockfile_initial[attr_path].DEPS[path]
+-      const cache_hit =
+-        cache !== undefined &&
+-        value.url === cache.url &&
+-        value.rev === cache.rev &&
+-        value.recompress === cache.recompress &&
+-        cache.hash !== undefined &&
+-        cache.hash !== '' &&
+-        cache.hash !== dummy_hash
++      const cache_hit = (() => {
++        for (const attr_path in lockfile_initial) {
++          const cache = lockfile_initial[attr_path].DEPS[path]
++          const hits_cache =
++            cache !== undefined &&
++            value.url === cache.url &&
++            value.rev === cache.rev &&
++            value.recompress === cache.recompress &&
++            cache.hash !== undefined &&
++            cache.hash !== '' &&
++            cache.hash !== dummy_hash
++
++          if (hits_cache) {
++            cache.attr_path = attr_path
++            return cache;
++          }
++        }
++      })();
++
+       if (cache_hit) {
+-        console.log(`[${chalk.green(path)}] Reusing hash from previous info.json for ${cache.url}@${cache.rev}`)
+-        value.hash = cache.hash
++        console.log(`[${chalk.green(path)}] Reusing hash from previous info.json for ${cache_hit.url}@${cache_hit.rev} from ${cache_hit.attr_path}`)
++        value.hash = cache_hit.hash
+         continue
+       }
+ 

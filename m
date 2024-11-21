@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.distutils: unbreak on Darwin
-Date: Wed, 20 Nov 2024 23:39:50 +0000
-Message-ID: <357099.merged.1732145990@nixpkgs.nixlore.dev>
-In-Reply-To: <357099@nixpkgs.nixlore.dev>
-References: <357099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Thu, 21 Nov 2024 00:23:27 +0000
+Message-ID: <357162.c2489813245@nixpkgs.nixlore.dev>
+In-Reply-To: <357162@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357099
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-2489813245
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68b1892ad61ac0ab81ffd43ae0c7a8574ea45384.
+The latest push is purely documentation: it updates the Java documentation's example and adds a "tip" about setup hooks. It also adds a note to the release notes, since this is a breaking change.

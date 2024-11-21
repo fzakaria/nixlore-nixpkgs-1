@@ -1,13 +1,13 @@
-From: "C0D3-M4523R" <C0D3-M4523R@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] slimevr, slimevr-server: init at 0.13.2
-Date: Thu, 21 Nov 2024 08:44:56 +0000
-Message-ID: <356873.rc1851597170@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 08:46:31 +0000
+Message-ID: <356873.rc1851599428@nixpkgs.nixlore.dev>
 In-Reply-To: <356873.rc1851035581@nixpkgs.nixlore.dev>
 References: <356873@nixpkgs.nixlore.dev> <356873.rc1851035581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1851597170
-X-GitHub-Login: C0D3-M4523R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1851599428
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          --replace-fail "const versionTag = execSync('git --no-pager tag --sort -taggerdate --points-at HEAD')" 'const versionTag = "v${version}";' \
 > +          --replace-fail "const gitClean = execSync('git status --porcelain').toString() ? false : true;" 'const gitClean = true;'
 
-> wouldnt it make this easier to read in a patch file?
-
-I originally did that, because the version changes with each version upgrade.
-When I did my packaging in https://github.com/C0D3-M4513R/slimevr-nixos/ I was doing replacements like this, so I can more rely on nixos's automated upgrading, without having to edit anything manually (since I was developing with the intent of pr'ing to nix eventually)
+Oops, wrong account.

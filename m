@@ -1,73 +1,70 @@
-From: "dylex" <dylex@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: glibcLocales with trivial replaceStdenv
-Date: Thu, 21 Nov 2024 21:52:31 +0000
-Message-ID: <358004@nixpkgs.nixlore.dev>
+Subject: vesktop: large regular single-core CPU spikes
+Date: Thu, 21 Nov 2024 21:57:15 +0000
+Message-ID: <358005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358004
-X-GitHub-Login: dylex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358005
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Describe the bug
+
+Vesktop regularly spikes single-core CPU usage, even while running in the background. This is likely to be an upstream bug (or even a discord bug), but I'm opening it here to track it.
+
 ## Steps To Reproduce
 
-We've been using a simple formula to modify glibc in stdenv for a while, that looks like this:
-```
-nixpkgs {
-  config = {
-    replaceStdenv = { pkgs }: pkgs.stdenv.override {
-      overrides = self: super: {
-        #glibc = ...
-      };
-    };
-  };
-} 
-```
-This was working in 24.05 but now in 24.11 and master, it fails in building glibcLocales.  We modify various other things in this override, but even with the simplest empty overrides above it fails.
+Steps to reproduce the behavior:
 
-## Build log
+1. Observe per-core CPU usage
+2. Open vesktop
+3. Wait for it to load
+4. (Optional) close vesktop (but leave it open in tray)
+5. Observe per-core CPU usage
 
-Build Log
-```
-make  -C localedata install-locales
-make[2]: Entering directory '/dev/shm/nix-build-glibc-locales-2.40-36.drv-1/glibc-2.40/localedata'
-Makefile:567: target 'install-archive-C.UTF-8/UTF-8' given more than once in the same rule
-Makefile:571: target 'install-files-C.UTF-8/UTF-8' given more than once in the same rule
-.././scripts/mkinstalldirs /mnt/sw/nix/store/62n1s3m08x41zs9jpf64nm3kxvfcgqsr-glibc-locales-2.40-36/lib/locale
-mkdir -p -- /mnt/sw/nix/store/62n1s3m08x41zs9jpf64nm3kxvfcgqsr-glibc-locales-2.40-36/lib/locale
-aa_DJ.UTF-8...cannot create temporary file: /dev/shm/nix-build-glibc-locales-2.40-36.drv-1/mnt/sw/nix/store/x06immnwbfpr7cgl8msn8m273i90b43v-glibc-2.40-36/lib/locale/locale-archive.moyDRP: No such file or directory
-make[2]: *** [Makefile:568: install-archive-aa_DJ.UTF-8/UTF-8] Error 1
-```
+## Expected behavior
+
+No noticeable CPU spiking behavior.
+
+## Screenshots
+
+w/o vesktop:
+
+![image](https://github.com/user-attachments/assets/e7c56ad3-9a0d-4447-a1a4-2cb73da3f22d)
+
+w/ vesktop:
+
+![image](https://github.com/user-attachments/assets/d14a02a5-71fe-46f8-9fda-70f5e1817d72)
+
 ## Additional context
 
-pkgs/development/libraries/glibc/locales.nix does this:
-```
- 42       preBuild =
- 43         (previousAttrs.preBuild or "")
- 44         + ''
- 45           # Awful hack: `localedef' doesn't allow the path to `locale-archive'
- 46           # to be overriden, but you *can* specify a prefix, i.e. it will use
- 47           # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
- 48           # $TMPDIR as a prefix, meaning that the locale-archive is placed in
- 49           # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
- 50           LOCALEDEF_FLAGS+=" --prefix=$TMPDIR"
- 51
- 52           mkdir -p $TMPDIR/"${buildPackages.glibc.out}/lib/locale"
-```
-The `buildPackages.glibc.out` here ends up being a different glibc at some point than this package install is using.  I don't qite unedrstand the details, but the temporary install directory does exist, but with a different hash than the one it's trying to use above.
-
-This is not new code, so something must have changed about how the custom stdenv works.  Do we need to use replaceStdenv differently?
+None
 
 ## Metadata
-```
+
  - system: `"x86_64-linux"`
- - host os: `Linux 6.1.97.1.fi, Rocky Linux, 8.10 (Green Obsidian), nobuild`
- - multi-user?: `no`
+ - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.19700101.dirty`
+ - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
-```
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/1b3nl1m5dgb1866c6nvwvwk2i5kjs27z-source`
+
 ## Notify maintainers
 
+@getchoo, @Scrumplex, @vgskye, @pluiedev
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/358004
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358005

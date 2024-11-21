@@ -1,15 +1,41 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-music: 5.23.2 -> 5.28.4
-Date: Thu, 21 Nov 2024 22:06:11 +0000
-Message-ID: <357844.merged.1732226771@nixpkgs.nixlore.dev>
-In-Reply-To: <357844@nixpkgs.nixlore.dev>
-References: <357844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 22:08:01 +0000
+Message-ID: <357830.rc1852973109@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.rc1852939018@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.rc1852939018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357844
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852973109
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 434c6fadcd959bc0f74f42c083c45f34323c3c0d.
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        ExecStart =
+> +          let
+> +            args = lib.cli.toGNUCommandLineShell { } {
+> +              config = "/etc/omnom/config.yml";
+> +              d = cfg.debug;
+> +            };
+
+I wanted to make things more readable, but I guess it's a bit too much for just two flags.
+
+Which one seems cleaner to you?
+
+```nix
+ExecStart = "${lib.getExe cfg.package} listen --config /etc/omnom/config.yml ${lib.optionalString cfg.debug "-d"}";
+```
+
+or
+
+```nix
+ExecStart =
+  "${lib.getExe cfg.package} listen --config /etc/omnom/config.yml "
+  + (lib.optionalString cfg.debug "-d");
+```

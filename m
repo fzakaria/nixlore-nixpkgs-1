@@ -1,146 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.opensearch-py: fix build
-Date: Thu, 21 Nov 2024 11:02:29 +0000
-Message-ID: <357642.c2490805709@nixpkgs.nixlore.dev>
-In-Reply-To: <357642@nixpkgs.nixlore.dev>
-References: <357642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresqlPackages.pgvecto-rs: 0.3.0 -> 0.4.0
+Date: Thu, 21 Nov 2024 11:03:42 +0000
+Message-ID: <357677.c2490808409@nixpkgs.nixlore.dev>
+In-Reply-To: <357677@nixpkgs.nixlore.dev>
+References: <357677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642#issuecomment-2490805709
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357677#issuecomment-2490808409
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Should I add `pgvecto-rs_0_3_0` and `pgvecto-rs_0_4_0` as well, then?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That would be one way to do it...
+ 
+> I've also opened [immich-app/immich#14280](https://github.com/immich-app/immich/discussions/14280) to track pgvecto-rs 0.4.0 support in Immich.
 
-Command: `nixpkgs-review pr 357642`
+... but maybe we wait for a bit and see whether there are any reactions to this. Maybe Immich can be fixed easily.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 18 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 18 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :x: 6 packages failed to build:
-
-- parsedmarc
-- parsedmarc.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 18 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
+Did you actually test Immich with it, btw? Is it failing to build somehow?

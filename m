@@ -1,29 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] matlab: init at R2024b
-Date: Thu, 21 Nov 2024 22:50:08 +0000
-Message-ID: <356831.rc1853051643@nixpkgs.nixlore.dev>
-In-Reply-To: <356831.rc1848923759@nixpkgs.nixlore.dev>
-References: <356831@nixpkgs.nixlore.dev> <356831.rc1848923759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teal-language-server: dev-1 -> 0.0.5.1
+Date: Thu, 21 Nov 2024 22:53:22 +0000
+Message-ID: <356677.c2492519424@nixpkgs.nixlore.dev>
+In-Reply-To: <356677@nixpkgs.nixlore.dev>
+References: <356677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356831#discussion_r1853051643
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677#issuecomment-2492519424
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/matlab/fetcher.nix b/pkgs/applications/science/math/matlab/fetcher.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pname = "matlab-download";
-> +  inherit version;
-> +
-> +  dontUnpack = true;
-> +
-> +  installPhase = ''
-> +    # As mpm is bubblewrapped, it cannot write to $out directly
-> +    ${mpm}/bin/mpm download --release ${version} --platforms glnxa64 --destination matlab --products ${lib.escapeShellArgs products}
+I was going to squash and merge but it seems to break other packages. Could you fix those please ? it probably means updating them as well
+```
+6 packages failed to build:
+lua51Packages.cyan luaPackages.cyan lua53Packages.cyan lua54Packages.cyan luajitPackages.cyan vimPlugins.nvim-teal-maker
 
-> mpm can't write to $out as it is bubblewrapped and /nix/store is mounted read-only (#239017). It needs to be bubblewrapped as the original downloaded executable unpacks another executable and then runs that.
-
-How is "writing to `$out`" different from "writing to `./matlab` and rename it as `$out/matlab`"?
+15 packages built:
+lua51Packages.lusc_luv lua51Packages.teal-language-server lua51Packages.tl luaPackages.lusc_luv luaPackages.teal-language-server luaPackages.tl lua53Packages.lusc_luv lua53Packages.teal-language-server lua53Packages.tl lua54Packages.lusc_luv lua54Packages.teal-language-server lua54Packages.tl luajitPackages.lusc_luv luajitPackages.teal-language-server luajitPackages.tl
+```

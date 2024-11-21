@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.findlib:_1.9.7_=E2=86=92_1.9.8?=
-Date: Thu, 21 Nov 2024 13:56:07 +0000
-Message-ID: <357589.c2491257143@nixpkgs.nixlore.dev>
-In-Reply-To: <357589@nixpkgs.nixlore.dev>
-References: <357589@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.ibm-cloud-sdk-core
+Date: Thu, 21 Nov 2024 14:32:22 +0000
+Message-ID: <357669.closed.1732199542@nixpkgs.nixlore.dev>
+In-Reply-To: <357669@nixpkgs.nixlore.dev>
+References: <357669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357589#issuecomment-2491257143
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357669
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dune_3
+Closed.

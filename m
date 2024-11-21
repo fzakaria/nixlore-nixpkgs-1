@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kdesvn: init at 2.1
-Date: Thu, 21 Nov 2024 13:10:30 +0000
-Message-ID: <357893.rc1852035815@nixpkgs.nixlore.dev>
-In-Reply-To: <357893.patch.c10dc1d3c07d@nixpkgs.nixlore.dev>
-References: <357893@nixpkgs.nixlore.dev> <357893.patch.c10dc1d3c07d@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 13:11:23 +0000
+Message-ID: <357893.rc1852037436@nixpkgs.nixlore.dev>
+In-Reply-To: <357893.rc1852035815@nixpkgs.nixlore.dev>
+References: <357893@nixpkgs.nixlore.dev> <357893.rc1852035815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357893#discussion_r1852035815
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357893#discussion_r1852037436
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation (finalAttrs: {
 
-```suggestion
-stdenv.mkDerivation {
-```
-
-Unused?
+Yes

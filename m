@@ -1,39 +1,15 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux/hardened/patches/6.6: v6.6.60-hardened1 -> v6.6.62-hardened1
-Date: Thu, 21 Nov 2024 15:12:26 +0000
-Message-ID: <357920.patch.9590e3221f7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Updates for Linux Hardened Kernels 2024-11-21
+Date: Thu, 21 Nov 2024 15:13:01 +0000
+Message-ID: <357920.c2491499800@nixpkgs.nixlore.dev>
 In-Reply-To: <357920@nixpkgs.nixlore.dev>
 References: <357920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357920/commits/9590e3221f7ad2e33d2f288e5d6555f8500bb47d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357920#issuecomment-2491499800
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 67675aa173d6..d9b9efb8838d 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.60-hardened1.patch",
--            "sha256": "090bs6nvc9by5higmxfwmzlqjrhbhqs21gsmpxvm18p9l3s08dq3",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.60-hardened1/linux-hardened-v6.6.60-hardened1.patch"
-+            "name": "linux-hardened-v6.6.62-hardened1.patch",
-+            "sha256": "1rk6plakzwa4bsi0cibl1l3g13bzry65533wk2khbgsikqnyi9fq",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.62-hardened1/linux-hardened-v6.6.62-hardened1.patch"
-         },
--        "sha256": "1vsjb7ifmf6ic6zv16fbrxjvffqc1mkndza76hjr9aw2a0ny7yaj",
--        "version": "6.6.60"
-+        "sha256": "0dlkgph6chvqrask746wjijqp62vmvrp3n2dkldr8d2mfw8mdhz2",
-+        "version": "6.6.62"
-     }
- }
+Built 6.11.9

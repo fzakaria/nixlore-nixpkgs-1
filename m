@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neohtop: init at 1.1.1
-Date: Thu, 21 Nov 2024 18:24:22 +0000
-Message-ID: <356826.rc1852651458@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 18:24:30 +0000
+Message-ID: <356826.rc1852651618@nixpkgs.nixlore.dev>
 In-Reply-To: <356826.patch.b44c88317a57@nixpkgs.nixlore.dev>
 References: <356826@nixpkgs.nixlore.dev> <356826.patch.b44c88317a57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#discussion_r1852651458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356826#discussion_r1852651618
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ne/neohtop/package.nix b/pkgs/by-name/ne/neohtop/package.nix
 > @@ -0,0 +1,78 @@
 > [...]
+> +    chmod 755 ${cargoRoot}/Cargo.lock
 > +  '';
 > +  # remove macOS signing
 > +  postConfigure = ''
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +    mv tmp.json src-tauri/tauri.conf.json
 > +  '';
 > +  npmConfigHook = npmHooks.npmConfigHook;
-> +  checkPhase = "true"; # idk why checks fail, todo
 
-The proper way to disable tests is `doCheck = false;`
+Why is this here?

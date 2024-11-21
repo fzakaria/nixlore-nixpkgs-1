@@ -1,31 +1,20 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.8 -> 0.20.9
-Date: Thu, 21 Nov 2024 13:35:00 +0000
-Message-ID: <357781.r2451403556@nixpkgs.nixlore.dev>
-In-Reply-To: <357781@nixpkgs.nixlore.dev>
-References: <357781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] n8n: 1.61.0 -> 1.64.0, drop maintainer freezeboy
+Date: Thu, 21 Nov 2024 13:35:10 +0000
+Message-ID: <357906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357781#pullrequestreview-2451403556
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357906
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #350101.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357781`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- eza
-- eza.man
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/357906
+base-commit: 96dcda230cff852cea170bd23d87e283df70f5a6

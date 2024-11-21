@@ -1,27 +1,75 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 16:22:11 +0000
-Message-ID: <357902.rc1852460235@nixpkgs.nixlore.dev>
-In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
-References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 16:23:28 +0000
+Message-ID: <357902.c2491695406@nixpkgs.nixlore.dev>
+In-Reply-To: <357902@nixpkgs.nixlore.dev>
+References: <357902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852460235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#issuecomment-2491695406
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/ruby_provider/gemset.nix b/pkgs/applications/editors/neovim/ruby_provider/gemset.nix
-> @@ -1,13 +1,23 @@
-> [...]
->      source = {
->        remotes = ["https://rubygems.org"];
-> -      sha256 = "1a5adcb7bwan09mqhj3wi9ib52hmdzmqg7q08pggn3adibyn5asr";
-> +      sha256 = "1a5fsgchkpcca4wf3pipbb2jbj523l7fbaq37j10cr0yymwlkc7z";
->        type = "gem";
->      };
-> -    version = "1.7.2";
-> +    version = "1.7.5";
+## `nixpkgs-review` result
 
-Never said that mattered, I don't know why it was hung up on.. lol
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357902`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- vim-startuptime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim
+- neovim-qt
+- neovim-remote
+- neovim-remote.dist
+- nvimpager
+- vim-startuptime
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim
+- neovim-qt
+- nvimpager
+- vim-startuptime
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- gnvim
+- lunarvim
+- neovide
+- neovim
+- neovim-qt
+- nvimpager
+- vim-startuptime

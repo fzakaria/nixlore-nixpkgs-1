@@ -1,67 +1,53 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python312Packages.rq: use redisTestHook
-Date: Thu, 21 Nov 2024 12:04:32 +0000
-Message-ID: <357879.patch.3eae37bb919e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] irrd: use redisTestHook
+Date: Thu, 21 Nov 2024 12:04:33 +0000
+Message-ID: <357879.patch.1f4f4cd76910@nixpkgs.nixlore.dev>
 In-Reply-To: <357879@nixpkgs.nixlore.dev>
 References: <357879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879/commits/3eae37bb919e5ab2079d600c52f2f05bc01b9491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879/commits/1f4f4cd76910b90b5fd139e56f39ac100a72632a
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rq/default.nix | 12 ++----------
- pkgs/top-level/python-packages.nix             |  4 +---
- 2 files changed, 3 insertions(+), 13 deletions(-)
+ pkgs/by-name/ir/irrd/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index 45a173bfad46..4cf4b2ef1ec2 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -14,7 +14,7 @@
-   # tests
-   psutil,
-   pytestCheckHook,
--  redis-server,
-+  redisTestHook,
-   sentry-sdk,
+diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
+index d1c7a1903ec0..9f48eaec0700 100644
+--- a/pkgs/by-name/ir/irrd/package.nix
++++ b/pkgs/by-name/ir/irrd/package.nix
+@@ -7,6 +7,7 @@
+ , postgresql
+ , postgresqlTestHook
+ , redis
++, redisTestHook
  }:
  
-@@ -42,18 +42,10 @@ buildPythonPackage rec {
+ let
+@@ -85,6 +86,7 @@ py.pkgs.buildPythonPackage rec {
    nativeCheckInputs = [
-     psutil
-     pytestCheckHook
+     git
+     redis
 +    redisTestHook
-     sentry-sdk
-   ];
+     postgresql
+     postgresqlTestHook
+   ] ++ (with py.pkgs; [
+@@ -141,14 +143,6 @@ py.pkgs.buildPythonPackage rec {
+   ] ++ py.pkgs.uvicorn.optional-dependencies.standard;
  
--  preCheck = ''
--    PATH=$out/bin:$PATH
--    ${redis-server}/bin/redis-server &
--  '';
+   preCheck = ''
+-    redis-server &
+-    REDIS_PID=$!
 -
--  postCheck = ''
--    kill %%
--  '';
+-    while ! redis-cli --scan ; do
+-      echo waiting for redis
+-      sleep 1
+-    done
 -
-   __darwinAllowLocalNetworking = true;
- 
-   disabledTests = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 02e4f1817006..1d045dac0f07 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14655,9 +14655,7 @@ self: super: with self; {
- 
-   rpyc = callPackage ../development/python-modules/rpyc { };
- 
--  rq = callPackage ../development/python-modules/rq {
--    redis-server = pkgs.redis;
--  };
-+  rq = callPackage ../development/python-modules/rq { };
- 
-   rsa = callPackage ../development/python-modules/rsa { };
- 
+     export SMTPD_HOST=127.0.0.1
+     export IRRD_DATABASE_URL="postgres:///$PGDATABASE"
+     export IRRD_REDIS_URL="redis://localhost/1"

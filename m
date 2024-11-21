@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: move to `by-name`
-Date: Thu, 21 Nov 2024 23:07:11 +0000
-Message-ID: <357828.c2492536039@nixpkgs.nixlore.dev>
-In-Reply-To: <357828@nixpkgs.nixlore.dev>
-References: <357828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: fix gsutil
+Date: Thu, 21 Nov 2024 23:07:22 +0000
+Message-ID: <358015.c2492536275@nixpkgs.nixlore.dev>
+In-Reply-To: <358015@nixpkgs.nixlore.dev>
+References: <358015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828#issuecomment-2492536039
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358015#issuecomment-2492536275
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage We updated the guidelines, it's okay to move manually because it empowers people using the merge bot, see https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#manual-migration-guidelines
+Neutral comment (not against or in favour), there is a preference of not including patches in branch (doing fetchPatch instead of embedding the patch directly in nixpkgs)
 
-Oh right ! I was not up-to-date regarding the guidelines indeed. Thanks for the heads-up :)
+As such, I would side with pinning the python version to 3.11 while upstream fixes the versions constraints.

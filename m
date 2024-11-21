@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] python312Packages.mypy-boto3-efs: 1.35.0 -> 1.35.65
-Date: Thu, 21 Nov 2024 07:32:27 +0000
-Message-ID: <357787.patch.af615ff65ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] python312Packages.mypy-boto3-elbv2: 1.35.53 -> 1.35.66
+Date: Thu, 21 Nov 2024 07:32:28 +0000
+Message-ID: <357787.patch.4a3e46a52a80@nixpkgs.nixlore.dev>
 In-Reply-To: <357787@nixpkgs.nixlore.dev>
 References: <357787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357787/commits/af615ff65ebcb9f816ce7449d6437a8fec080e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357787/commits/4a3e46a52a80c73199ab8d97dd00b329ad56344a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e89d73c4e9ba..0edb2a2d6ed4 100644
+index 0edb2a2d6ed4..635d110cd24f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -466,8 +466,8 @@ rec {
-       "sha256-0DmtbDZK4a4BjvhPcFEWIzWF8L+hCRYW+OF+cRhl0Rc=";
+@@ -494,8 +494,8 @@ rec {
+       "sha256-fw/vfzKXXQSG7xj9FolkJgzciHBz4ELlFh2MlEJ6wQI=";
  
-   mypy-boto3-efs =
--    buildMypyBoto3Package "efs" "1.35.0"
--      "sha256-6o825Pz7Vbg/xuFXR7mTLv3zWcLoRIqbFqjRcQtZOJ8=";
-+    buildMypyBoto3Package "efs" "1.35.65"
-+      "sha256-Pf+g7g5cjPoIqAL5sJqqMtPWU0hqGDQnfzwoxNgL5OE=";
+   mypy-boto3-elbv2 =
+-    buildMypyBoto3Package "elbv2" "1.35.53"
+-      "sha256-MQYmmlnrK7sbbO9AiVavD79ImyUZIMavuHz/rn1gTTs=";
++    buildMypyBoto3Package "elbv2" "1.35.66"
++      "sha256-f2o9uGQF2dRZ3xUtAwWcTV+g4VbDphexuW2kn/Ik+9k=";
  
-   mypy-boto3-eks =
-     buildMypyBoto3Package "eks" "1.35.57"
+   mypy-boto3-emr =
+     buildMypyBoto3Package "emr" "1.35.39"

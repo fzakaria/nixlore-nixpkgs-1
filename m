@@ -1,55 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sudachipy: 0.6.8 -> 0.6.9
-Date: Thu, 21 Nov 2024 17:01:27 +0000
-Message-ID: <357614.c2491788302@nixpkgs.nixlore.dev>
-In-Reply-To: <357614@nixpkgs.nixlore.dev>
-References: <357614@nixpkgs.nixlore.dev>
+Subject: Re: openai-whisper-cpp: performance regression after upgrade to 24.11
+Date: Thu, 21 Nov 2024 17:12:19 +0000
+Message-ID: <357736.c2491818279@nixpkgs.nixlore.dev>
+In-Reply-To: <357736@nixpkgs.nixlore.dev>
+References: <357736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357614#issuecomment-2491788302
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357736#issuecomment-2491818279
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+From what I've gathered, it seems that the issue arises because Nix strips `-march=native`, as it's not deterministic. I've been diving deeper into this and believe that a combination of unsetting `GGML_NATIVE` and `GGML_NATIVE_DEFAULT`, or perhaps forcing `CMAKE_CROSSCOMPILING`, could be the solution. However, I haven't quite pinpointed the right combination or the best way to set this up yet. It looks like `cmakeFlags` isn't effective in this case since the package calls cmake from a Makefile
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357614`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python311Packages.sudachipy
-- python312Packages.sudachipy
-- sudachi-rs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python311Packages.sudachipy
-- python312Packages.sudachipy
-- sudachi-rs
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- python311Packages.sudachipy
-- python312Packages.sudachipy
-- sudachi-rs
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- python311Packages.sudachipy
-- python312Packages.sudachipy
-- sudachi-rs
+Do you think it would be helpful to reach out to the upstream to see if they have any insights or recommendations on the best way to ship a portable build with SIMD extensions enabled?

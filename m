@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.redshift-connector: 2.1.3 -> 2.1.5
-Date: Thu, 21 Nov 2024 03:53:49 +0000
-Message-ID: <357757.patch.1fdba131451f@nixpkgs.nixlore.dev>
-In-Reply-To: <357757@nixpkgs.nixlore.dev>
-References: <357757@nixpkgs.nixlore.dev>
+Subject: Split ant-contrib from ant
+Date: Thu, 21 Nov 2024 04:02:38 +0000
+Message-ID: <357758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357757/commits/1fdba131451fc1a98207241b03440d0fa871b81f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357758
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/redshift-connector/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This involves:
+* [x] Identifying which packages depend on the tasks provided by ant-contrib (which probably is very few of the packages which depend on the Ant package) (see "Extras")
+* [ ] Making an `ant-contrib` package (built from source would be ideal, but a binary package would be fine for the short-term) (see "Extras")
+* [x] Rip out ant-contrib from ant
+* [ ] After https://github.com/NixOS/nixpkgs/pull/357162 is merged, add `ant-contrib` in `nativeBuildInputs` of consumers, migrating them to the hook in the process
 
-diff --git a/pkgs/development/python-modules/redshift-connector/default.nix b/pkgs/development/python-modules/redshift-connector/default.nix
-index 6273cd695f39..af6ffede5aed 100644
---- a/pkgs/development/python-modules/redshift-connector/default.nix
-+++ b/pkgs/development/python-modules/redshift-connector/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "redshift-connector";
--  version = "2.1.3";
-+  version = "2.1.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "amazon-redshift-python-driver";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-NjUgmvmy0buBFpXjcEsZU0F2JNeXE3GBpkaxClvo4T0=";
-+    tag = "v${version}";
-+    hash = "sha256-q8OF8osAfnAXL1BSgnhE3vQpLHfD/8vPeU2+wCCGSQs=";
-   };
- 
-   # remove addops as they add test directory and coverage parameters to pytest
+## Rationale
+ant-contrib is distinct from Ant. It shouldn't be included in the stock Ant package.
+
+* It needs to be updated separately.
+* When (infrequent) changes occur, it triggers a rebuild of the Ant package and all of its dependencies (causing around 800 rebuilds at the time of writing), even though the actual number of dependencies on ant-contrib is quite small
+* Included with the default Ant tasks, potentially introducing surprising behavior (would you expect this third-party package to be included in a build system?).
+* It is third-party code that needs to be audited in addition to regular Ant. In its current form, it is an opaque third-party binary blob added in a package for a distinct project.
+* Causes difficulties when trying to make Ant build from source, 
+    * It can't be built from `ant`'s source, but packages expect it
+    * This was encountered in https://github.com/NixOS/nixpkgs/pull/266313#issuecomment-1863349243, and is presumably one of the reasons that the PR was abandoned
+* ant-contrib should be built from source; trying to modify the current derivation to build it from source would be complicated.
+
+## Extras
+
+Here is a list of Ant's dependents which contain the `antcontrib` string in their `src`s: https://gist.github.com/tomodachi94/99ab6c3e1544a89a85df26835313f6dc
+
+And a from-source derivation for `ant-contrib` (not including ripping out `ant-contrib` from `ant`): https://gist.github.com/tomodachi94/209a19660f30637de4bc1aaeb57a7984
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357758

@@ -1,27 +1,17 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pied: init at 0.3.0
-Date: Thu, 21 Nov 2024 21:12:27 +0000
-Message-ID: <357976.rc1852913673@nixpkgs.nixlore.dev>
-In-Reply-To: <357976.rc1852875830@nixpkgs.nixlore.dev>
-References: <357976@nixpkgs.nixlore.dev> <357976.rc1852875830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] various: fix build with GCC 14
+Date: Thu, 21 Nov 2024 21:13:10 +0000
+Message-ID: <357774.c2492346672@nixpkgs.nixlore.dev>
+In-Reply-To: <357774@nixpkgs.nixlore.dev>
+References: <357774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357976#discussion_r1852913673
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#issuecomment-2492346672
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  pubspecLock = lib.importJSON ./pubspec.lock.json;
-> +
-> +  nativeBuildInputs = [
-> +    libunwind
-> +    gst_all_1.gstreamermm
-> +    orc
-> +  ];
+Yay. I’d recommend getting it from their Salsa GitLab which IIRC has stabler URLs. Or maybe we should just fetch the whole thing from Salsa, since Debian were basically always the upstream anyway and the actual tarball is gone.
 
-What is the downside of assigning the dependencies to `nativeBuildInputs`?
+Then we could apply the entire patchset; see e.g. https://github.com/NixOS/nixpkgs/pull/354257.

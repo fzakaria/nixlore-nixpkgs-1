@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: avrlibc
-Date: Thu, 21 Nov 2024 21:13:12 +0000
-Message-ID: <357993.c2492346709@nixpkgs.nixlore.dev>
-In-Reply-To: <357993@nixpkgs.nixlore.dev>
-References: <357993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.systemtap: 5.0a -> 5.2; libsystemtap: 5.1 -> 5.2
+Date: Thu, 21 Nov 2024 21:14:46 +0000
+Message-ID: <357981.c2492350172@nixpkgs.nixlore.dev>
+In-Reply-To: <357981@nixpkgs.nixlore.dev>
+References: <357981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357993#issuecomment-2492346709
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357981#issuecomment-2492350172
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried setting `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` or one of the other quick fixes?
+The test passes with a `master` base; good enough for me.

@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-redis: 2.16.0 -> 2.16.1
-Date: Thu, 21 Nov 2024 11:09:43 +0000
-Message-ID: <357871.c2490824290@nixpkgs.nixlore.dev>
-In-Reply-To: <357871@nixpkgs.nixlore.dev>
-References: <357871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.23.2 -> 5.28.4
+Date: Thu, 21 Nov 2024 11:41:39 +0000
+Message-ID: <357844.c2490894908@nixpkgs.nixlore.dev>
+In-Reply-To: <357844@nixpkgs.nixlore.dev>
+References: <357844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357871#issuecomment-2490824290
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357844#issuecomment-2490894908
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357871`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.google-cloud-redis
-- python311Packages.google-cloud-redis.dist
-- python312Packages.google-cloud-redis
-- python312Packages.google-cloud-redis.dist
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2124

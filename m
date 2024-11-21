@@ -1,13 +1,13 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 15:52:01 +0000
-Message-ID: <357902.rc1852398289@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 15:52:04 +0000
+Message-ID: <357902.rc1852398403@nixpkgs.nixlore.dev>
 In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
 References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852398289
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852398403
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    version = "1.7.2";
 > +    version = "1.7.5";
 
-honestly I dont know what bundled with does either
-
-I kinda would rather just leave it as one because I know it works and I dont wanna break it
+I think if using `gem 'logger'` bumps another dependency, then it's fine to be in a single commit.

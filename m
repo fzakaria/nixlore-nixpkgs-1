@@ -1,53 +1,73 @@
 From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] irrd: use redisTestHook
-Date: Thu, 21 Nov 2024 12:04:33 +0000
-Message-ID: <357879.patch.1f4f4cd76910@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python312Packages.aiocache: use redisTestHook, memcachedTestHook
+Date: Thu, 21 Nov 2024 12:04:34 +0000
+Message-ID: <357879.patch.13e3deeaed09@nixpkgs.nixlore.dev>
 In-Reply-To: <357879@nixpkgs.nixlore.dev>
 References: <357879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879/commits/1f4f4cd76910b90b5fd139e56f39ac100a72632a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357879/commits/13e3deeaed093472b8d438ecd2f3eef16fc2e2de
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ir/irrd/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../python-modules/aiocache/default.nix        | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/ir/irrd/package.nix b/pkgs/by-name/ir/irrd/package.nix
-index d1c7a1903ec0..9f48eaec0700 100644
---- a/pkgs/by-name/ir/irrd/package.nix
-+++ b/pkgs/by-name/ir/irrd/package.nix
-@@ -7,6 +7,7 @@
- , postgresql
- , postgresqlTestHook
- , redis
-+, redisTestHook
+diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
+index d1e7c8b53319..82452e6b1a03 100644
+--- a/pkgs/development/python-modules/aiocache/default.nix
++++ b/pkgs/development/python-modules/aiocache/default.nix
+@@ -5,8 +5,8 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   marshmallow,
++  memcachedTestHook,
+   msgpack,
+-  pkgs,
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytest-mock,
+@@ -14,6 +14,7 @@
+   pythonAtLeast,
+   pythonOlder,
+   redis,
++  redisTestHook,
+   setuptools,
  }:
  
- let
-@@ -85,6 +86,7 @@ py.pkgs.buildPythonPackage rec {
+@@ -42,10 +43,12 @@ buildPythonPackage rec {
    nativeCheckInputs = [
-     git
-     redis
+     aiohttp
+     marshmallow
++    memcachedTestHook
+     pytest-asyncio
+     pytest-cov-stub
+     pytest-mock
+     pytestCheckHook
 +    redisTestHook
-     postgresql
-     postgresqlTestHook
-   ] ++ (with py.pkgs; [
-@@ -141,14 +143,6 @@ py.pkgs.buildPythonPackage rec {
-   ] ++ py.pkgs.uvicorn.optional-dependencies.standard;
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
  
-   preCheck = ''
--    redis-server &
+   pytestFlagsArray = [
+@@ -70,19 +73,6 @@ buildPythonPackage rec {
+     "tests/performance/"
+   ];
+ 
+-  preCheck = ''
+-    ${lib.getBin pkgs.redis}/bin/redis-server &
 -    REDIS_PID=$!
 -
--    while ! redis-cli --scan ; do
--      echo waiting for redis
--      sleep 1
--    done
+-    ${lib.getBin pkgs.memcached}/bin/memcached &
+-    MEMCACHED_PID=$!
+-  '';
 -
-     export SMTPD_HOST=127.0.0.1
-     export IRRD_DATABASE_URL="postgres:///$PGDATABASE"
-     export IRRD_REDIS_URL="redis://localhost/1"
+-  postCheck = ''
+-    kill $REDIS_PID
+-    kill $MEMCACHED_PID
+-  '';
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [ "aiocache" ];

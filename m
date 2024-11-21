@@ -1,696 +1,374 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] lutris: move to by-name
-Date: Thu, 21 Nov 2024 07:28:31 +0000
-Message-ID: <357786.patch.3fbecedae3d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] rofi: move to by-name
+Date: Thu, 21 Nov 2024 07:28:32 +0000
+Message-ID: <357786.patch.6560a6f22e0f@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/3fbecedae3d0222dcf29537447b337e1c19b7713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/6560a6f22e0fabb43db30c90e7c3210de05c132e
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/lutris/default.nix | 152 --------------------
- pkgs/applications/misc/lutris/fhsenv.nix  | 165 ----------------------
- pkgs/by-name/lu/lutris/fhsenv.nix         | 165 ++++++++++++++++++++++
- pkgs/by-name/lu/lutris/package.nix        | 152 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   1 -
- 5 files changed, 317 insertions(+), 318 deletions(-)
- delete mode 100644 pkgs/applications/misc/lutris/default.nix
- delete mode 100644 pkgs/applications/misc/lutris/fhsenv.nix
- create mode 100644 pkgs/by-name/lu/lutris/fhsenv.nix
- create mode 100644 pkgs/by-name/lu/lutris/package.nix
+ pkgs/applications/misc/rofi/default.nix | 72 -------------------------
+ pkgs/applications/misc/rofi/wayland.nix | 34 ------------
+ pkgs/applications/misc/rofi/wrapper.nix | 42 ---------------
+ pkgs/by-name/ro/rofi/package.nix        | 72 +++++++++++++++++++++++++
+ pkgs/by-name/ro/rofi/wayland.nix        | 34 ++++++++++++
+ pkgs/by-name/ro/rofi/wrapper.nix        | 42 +++++++++++++++
+ pkgs/top-level/all-packages.nix         |  1 -
+ 7 files changed, 148 insertions(+), 149 deletions(-)
+ delete mode 100644 pkgs/applications/misc/rofi/default.nix
+ delete mode 100644 pkgs/applications/misc/rofi/wayland.nix
+ delete mode 100644 pkgs/applications/misc/rofi/wrapper.nix
+ create mode 100644 pkgs/by-name/ro/rofi/package.nix
+ create mode 100644 pkgs/by-name/ro/rofi/wayland.nix
+ create mode 100644 pkgs/by-name/ro/rofi/wrapper.nix
 
-diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
 deleted file mode 100644
-index f01be485ae05..000000000000
---- a/pkgs/applications/misc/lutris/default.nix
+index cad73779a85e..000000000000
+--- a/pkgs/applications/misc/rofi/default.nix
 +++ /dev/null
-@@ -1,152 +0,0 @@
--{ buildPythonApplication
+@@ -1,72 +0,0 @@
+-{ stdenv
 -, lib
 -, fetchFromGitHub
--
--  # build inputs
--, atk
--, file
--, gdk-pixbuf
--, glib-networking
--, gnome-desktop
--, gobject-introspection
--, gst_all_1
--, gtk3
--, libnotify
+-, meson
+-, ninja
+-, pkg-config
+-, libxkbcommon
 -, pango
--, webkitgtk_4_0
--, wrapGAppsHook3
--
--  # check inputs
--, xvfb-run
--, nose2
--, flake8
--
--  # python dependencies
--, certifi
--, dbus-python
--, distro
--, evdev
--, lxml
--, pillow
--, pygobject3
--, pypresence
--, pyyaml
--, requests
--, protobuf
--, moddb
--
--  # commands that lutris needs
--, xrandr
--, pciutils
--, psmisc
--, mesa-demos
--, vulkan-tools
--, xboxdrv
--, pulseaudio
--, p7zip
--, xgamma
--, libstrangle
--, fluidsynth
--, xorgserver
--, xorg
--, util-linux
+-, which
+-, git
+-, cairo
+-, libxcb
+-, xcbutil
+-, xcbutilwm
+-, xcbutilxrm
+-, xcb-util-cursor
+-, libstartup_notification
+-, bison
+-, flex
+-, librsvg
+-, check
+-, glib
+-, buildPackages
 -}:
 -
--let
--  # See lutris/util/linux.py
--  requiredTools = [
--    xrandr
--    pciutils
--    psmisc
--    mesa-demos
--    vulkan-tools
--    xboxdrv
--    pulseaudio
--    p7zip
--    xgamma
--    libstrangle
--    fluidsynth
--    xorgserver
--    xorg.setxkbmap
--    xorg.xkbcomp
--    # bypass mount suid wrapper which does not work in fhsenv
--    util-linux
--  ];
--in
--buildPythonApplication rec {
--  pname = "lutris-unwrapped";
--  version = "0.5.17";
+-stdenv.mkDerivation rec {
+-  pname = "rofi-unwrapped";
+-  version = "1.7.5";
 -
 -  src = fetchFromGitHub {
--    owner = "lutris";
--    repo = "lutris";
--    rev = "v${version}";
--    hash = "sha256-Tr5k5LU0s75+1B17oK8tlgA6SlS1SHyyLS6UBKadUmw=";
+-    owner = "davatorium";
+-    repo = "rofi";
+-    rev = version;
+-    fetchSubmodules = true;
+-    hash = "sha256-3XFusKeckagEPfbLtt1xAVTEfn1Qebdi/Iq1AYbHCR4=";
 -  };
 -
--  nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
+-  preConfigure = ''
+-    patchShebangs "script"
+-    # root not present in build /etc/passwd
+-    sed -i 's/~root/~nobody/g' test/helper-expand.c
+-  '';
+-
+-  depsBuildBuild = [ buildPackages.stdenv.cc pkg-config glib ];
+-  nativeBuildInputs = [ meson ninja pkg-config flex bison ];
 -  buildInputs = [
--    atk
--    gdk-pixbuf
--    glib-networking
--    gnome-desktop
--    gtk3
--    libnotify
+-    libxkbcommon
 -    pango
--    webkitgtk_4_0
--  ] ++ (with gst_all_1; [
--    gst-libav
--    gst-plugins-bad
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
--    gstreamer
--  ]);
--
--  # See `install_requires` in https://github.com/lutris/lutris/blob/master/setup.py
--  propagatedBuildInputs = [
--    certifi
--    dbus-python
--    distro
--    evdev
--    lxml
--    pillow
--    pygobject3
--    pypresence
--    pyyaml
--    requests
--    protobuf
--    moddb
+-    cairo
+-    git
+-    librsvg
+-    check
+-    libstartup_notification
+-    libxcb
+-    xcbutil
+-    xcbutilwm
+-    xcbutilxrm
+-    xcb-util-cursor
+-    which
 -  ];
 -
--  postPatch = ''
--    substituteInPlace lutris/util/magic.py \
--      --replace '"libmagic.so.1"' "'${lib.getLib file}/lib/libmagic.so.1'"
--  '';
--
--  nativeCheckInputs = [ xvfb-run nose2 flake8 ] ++ requiredTools;
--  checkPhase = ''
--    runHook preCheck
--
--    export HOME=$PWD
--    xvfb-run -s '-screen 0 800x600x24' make test
--
--    runHook postCheck
--  '';
--
--  # avoid double wrapping
--  dontWrapGApps = true;
--  makeWrapperArgs = [
--    "--prefix PATH : ${lib.makeBinPath requiredTools}"
--    "\${gappsWrapperArgs[@]}"
--  ];
+-  doCheck = false;
 -
 -  meta = with lib; {
--    homepage = "https://lutris.net";
--    description = "Open Source gaming platform for GNU/Linux";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ Madouura ];
--    platforms = platforms.linux;
--    mainProgram = "lutris";
+-    description = "Window switcher, run dialog and dmenu replacement";
+-    homepage = "https://github.com/davatorium/rofi";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bew ];
+-    platforms = with platforms; linux;
+-    mainProgram = "rofi";
 -  };
 -}
-diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
+diff --git a/pkgs/applications/misc/rofi/wayland.nix b/pkgs/applications/misc/rofi/wayland.nix
 deleted file mode 100644
-index 4d894c6eb52c..000000000000
---- a/pkgs/applications/misc/lutris/fhsenv.nix
+index ee0a183f6b5d..000000000000
+--- a/pkgs/applications/misc/rofi/wayland.nix
 +++ /dev/null
-@@ -1,165 +0,0 @@
--{ lib, buildFHSEnv, lutris-unwrapped
--, extraPkgs ? pkgs: [ ]
--, extraLibraries ? pkgs: [ ]
--, steamSupport ? true
+@@ -1,34 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, rofi-unwrapped
+-, wayland-scanner
+-, pkg-config
+-, wayland-protocols
+-, wayland
 -}:
 -
--let
+-rofi-unwrapped.overrideAttrs (oldAttrs: rec {
+-  pname = "rofi-wayland-unwrapped";
+-  version = "1.7.5+wayland3";
 -
--  qt5Deps = pkgs: with pkgs.qt5; [ qtbase qtmultimedia ];
--  gnomeDeps = pkgs: with pkgs; [ zenity gtksourceview gnome-desktop libgnome-keyring webkitgtk_4_0 ];
--  xorgDeps = pkgs: with pkgs.xorg; [
--    libX11 libXrender libXrandr libxcb libXmu libpthreadstubs libXext libXdmcp
--    libXxf86vm libXinerama libSM libXv libXaw libXi libXcursor libXcomposite
--    libXfixes libXtst libXScrnSaver libICE libXt
--  ];
--  gstreamerDeps = pkgs: with pkgs.gst_all_1; [
--    gstreamer
--    gst-plugins-base
--    gst-plugins-good
--    gst-plugins-ugly
--    gst-plugins-bad
--    gst-libav
--  ];
+-  src = fetchFromGitHub {
+-    owner = "lbonn";
+-    repo = "rofi";
+-    rev = version;
+-    fetchSubmodules = true;
+-    hash = "sha256-pKxraG3fhBh53m+bLPzCigRr6dBcH/A9vbdf67CO2d8=";
+-  };
 -
--in buildFHSEnv {
--  name = "lutris";
+-  depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pkg-config ];
+-  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ wayland-protocols wayland-scanner ];
+-  buildInputs = oldAttrs.buildInputs ++ [ wayland wayland-protocols ];
 -
--  runScript = "lutris";
+-  meta = with lib; {
+-    description = "Window switcher, run dialog and dmenu replacement for Wayland";
+-    homepage = "https://github.com/lbonn/rofi";
+-    license = licenses.mit;
+-    mainProgram = "rofi";
+-    maintainers = with maintainers; [ bew ];
+-    platforms = with platforms; linux;
+-  };
+-})
+diff --git a/pkgs/applications/misc/rofi/wrapper.nix b/pkgs/applications/misc/rofi/wrapper.nix
+deleted file mode 100644
+index 3f08a5047590..000000000000
+--- a/pkgs/applications/misc/rofi/wrapper.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ symlinkJoin, lib, rofi-unwrapped, makeWrapper, wrapGAppsHook3, gdk-pixbuf, hicolor-icon-theme, theme ? null, plugins ? [], symlink-dmenu ? false }:
 -
--  # Many native and WINE games need 32bit
--  multiArch = true;
+-symlinkJoin {
+-  name = "rofi-${rofi-unwrapped.version}";
 -
--  targetPkgs = pkgs: with pkgs; [
--    lutris-unwrapped
+-  paths = [
+-    rofi-unwrapped.out
+-  ] ++ (lib.forEach plugins (p: p.out));
 -
--    # Adventure Game Studio
--    allegro dumb
+-  nativeBuildInputs = [ makeWrapper wrapGAppsHook3 ];
+-  buildInputs = [ gdk-pixbuf ];
 -
--    # Battle.net
--    jansson
+-  preferLocalBuild = true;
+-  passthru.unwrapped = rofi-unwrapped;
 -
--    # Curl
--    libnghttp2
+-  dontWrapGApps = true;
 -
--    # Desmume
--    lua agg soundtouch openal desktop-file-utils atk
+-  postBuild = ''
+-    rm -rf $out/bin
+-    mkdir $out/bin
+-    ln -s ${rofi-unwrapped}/bin/* $out/bin
+-    rm $out/bin/rofi
 -
--    # DGen // TODO: libarchive is broken
+-    gappsWrapperArgsHook
+-    makeWrapper ${rofi-unwrapped}/bin/rofi $out/bin/rofi \
+-      ''${gappsWrapperArgs[@]} \
+-      --prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share \
+-      ${lib.optionalString (plugins != []) ''--prefix XDG_DATA_DIRS : ${lib.concatStringsSep ":" (lib.forEach plugins (p: "${p.out}/share"))}''} \
+-      ${lib.optionalString (theme != null) ''--add-flags "-theme ${theme}"''} \
+-      ${lib.optionalString (plugins != []) ''--add-flags "-plugin-path $out/lib/rofi"''}
 -
--    # Dolphin
--    bluez ffmpeg gettext portaudio miniupnpc mbedtls_2 lzo sfml gsm
--    wavpack orc nettle gmp pcre vulkan-loader
+-    ${lib.optionalString symlink-dmenu "ln -s ${rofi-unwrapped}/bin/rofi $out/bin/dmenu"}
 -
--    # DOSBox
--    SDL_net SDL_sound
--
--    # GOG
--    glib-networking
--
--    # Higan // TODO: "higan is not available for the x86_64 architecture"
--
--    # Libretro
--    fluidsynth hidapi mesa libdrm
--
--    # MAME
--    fontconfig SDL2_ttf
--
--    # Mednafen
--    libglut mesa_glu
--
--    # MESS
--    expat
--
--    # Minecraft
--    nss
--
--    # Mupen64Plus
--    boost dash
--
--    # Overwatch 2
--    libunwind
--
--    # PPSSPP
--    glew snappy
--
--    # Redream // "redream is not available for the x86_64 architecture"
--
--
--    # rpcs3 // TODO: "error while loading shared libraries: libz.so.1..."
--    llvm
--
--    # ScummVM
--    nasm sndio
--
--    # ResidualVM is now merged with ScummVM and therefore does not exist anymore
--    flac
--
--    # Snes9x
--    libepoxy minizip
--
--    # Vice
--    bison flex
--
--    # WINE
--    xorg.xrandr perl which p7zip gnused gnugrep psmisc opencl-headers
--
--    # ZDOOM
--    soundfont-fluid bzip2 game-music-emu
--  ] ++ qt5Deps pkgs
--    ++ gnomeDeps pkgs
--    ++ lib.optional steamSupport pkgs.steam
--    ++ extraPkgs pkgs;
--
--  multiPkgs = pkgs: with pkgs; [
--    # Common
--    libsndfile libtheora libogg libvorbis libopus libGLU libpcap libpulseaudio
--    libao libevdev udev libgcrypt libxml2 libusb-compat-0_1 libpng libmpeg2 libv4l
--    libjpeg libxkbcommon libass libcdio libjack2 libsamplerate libzip libmad libaio
--    libcap libtiff libva libgphoto2 libxslt libsndfile giflib zlib glib
--    alsa-lib zziplib bash dbus keyutils zip cabextract freetype unzip coreutils
--    readline gcc SDL SDL2 curl graphite2 gtk2 gtk3 udev ncurses wayland libglvnd
--    vulkan-loader xdg-utils sqlite gnutls p11-kit libbsd harfbuzz
--
--    # PCSX2 // TODO: "libgobject-2.0.so.0: wrong ELF class: ELFCLASS64"
--
--    # WINE
--    cups lcms2 mpg123 cairo unixODBC samba4 sane-backends openldap
--    ocl-icd util-linux libkrb5
--
--    # Proton
--    libselinux
--
--    # Winetricks
--    fribidi pango
--  ] ++ xorgDeps pkgs
--    ++ gstreamerDeps pkgs
--    ++ extraLibraries pkgs;
--
--  extraInstallCommands = ''
--    mkdir -p $out/share
--    ln -sf ${lutris-unwrapped}/share/applications $out/share
--    ln -sf ${lutris-unwrapped}/share/icons $out/share
+-    rm $out/bin/rofi-theme-selector
+-    makeWrapper ${rofi-unwrapped}/bin/rofi-theme-selector $out/bin/rofi-theme-selector \
+-      --prefix XDG_DATA_DIRS : $out/share
 -  '';
 -
--  # allows for some gui applications to share IPC
--  # this fixes certain issues where they don't render correctly
--  unshareIpc = false;
--
--  # Some applications such as Natron need access to MIT-SHM or other
--  # shared memory mechanisms. Unsharing the pid namespace
--  # breaks the ability for application to reference shared memory.
--  unsharePid = false;
--
--  meta = {
--    inherit (lutris-unwrapped.meta)
--      homepage
--      description
--      platforms
--      license
--      maintainers
--      broken;
--
--    mainProgram = "lutris";
+-  meta = rofi-unwrapped.meta // {
+-    priority = (rofi-unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
 -  };
 -}
-diff --git a/pkgs/by-name/lu/lutris/fhsenv.nix b/pkgs/by-name/lu/lutris/fhsenv.nix
+diff --git a/pkgs/by-name/ro/rofi/package.nix b/pkgs/by-name/ro/rofi/package.nix
 new file mode 100644
-index 000000000000..4d894c6eb52c
+index 000000000000..cad73779a85e
 --- /dev/null
-+++ b/pkgs/by-name/lu/lutris/fhsenv.nix
-@@ -0,0 +1,165 @@
-+{ lib, buildFHSEnv, lutris-unwrapped
-+, extraPkgs ? pkgs: [ ]
-+, extraLibraries ? pkgs: [ ]
-+, steamSupport ? true
-+}:
-+
-+let
-+
-+  qt5Deps = pkgs: with pkgs.qt5; [ qtbase qtmultimedia ];
-+  gnomeDeps = pkgs: with pkgs; [ zenity gtksourceview gnome-desktop libgnome-keyring webkitgtk_4_0 ];
-+  xorgDeps = pkgs: with pkgs.xorg; [
-+    libX11 libXrender libXrandr libxcb libXmu libpthreadstubs libXext libXdmcp
-+    libXxf86vm libXinerama libSM libXv libXaw libXi libXcursor libXcomposite
-+    libXfixes libXtst libXScrnSaver libICE libXt
-+  ];
-+  gstreamerDeps = pkgs: with pkgs.gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-ugly
-+    gst-plugins-bad
-+    gst-libav
-+  ];
-+
-+in buildFHSEnv {
-+  name = "lutris";
-+
-+  runScript = "lutris";
-+
-+  # Many native and WINE games need 32bit
-+  multiArch = true;
-+
-+  targetPkgs = pkgs: with pkgs; [
-+    lutris-unwrapped
-+
-+    # Adventure Game Studio
-+    allegro dumb
-+
-+    # Battle.net
-+    jansson
-+
-+    # Curl
-+    libnghttp2
-+
-+    # Desmume
-+    lua agg soundtouch openal desktop-file-utils atk
-+
-+    # DGen // TODO: libarchive is broken
-+
-+    # Dolphin
-+    bluez ffmpeg gettext portaudio miniupnpc mbedtls_2 lzo sfml gsm
-+    wavpack orc nettle gmp pcre vulkan-loader
-+
-+    # DOSBox
-+    SDL_net SDL_sound
-+
-+    # GOG
-+    glib-networking
-+
-+    # Higan // TODO: "higan is not available for the x86_64 architecture"
-+
-+    # Libretro
-+    fluidsynth hidapi mesa libdrm
-+
-+    # MAME
-+    fontconfig SDL2_ttf
-+
-+    # Mednafen
-+    libglut mesa_glu
-+
-+    # MESS
-+    expat
-+
-+    # Minecraft
-+    nss
-+
-+    # Mupen64Plus
-+    boost dash
-+
-+    # Overwatch 2
-+    libunwind
-+
-+    # PPSSPP
-+    glew snappy
-+
-+    # Redream // "redream is not available for the x86_64 architecture"
-+
-+
-+    # rpcs3 // TODO: "error while loading shared libraries: libz.so.1..."
-+    llvm
-+
-+    # ScummVM
-+    nasm sndio
-+
-+    # ResidualVM is now merged with ScummVM and therefore does not exist anymore
-+    flac
-+
-+    # Snes9x
-+    libepoxy minizip
-+
-+    # Vice
-+    bison flex
-+
-+    # WINE
-+    xorg.xrandr perl which p7zip gnused gnugrep psmisc opencl-headers
-+
-+    # ZDOOM
-+    soundfont-fluid bzip2 game-music-emu
-+  ] ++ qt5Deps pkgs
-+    ++ gnomeDeps pkgs
-+    ++ lib.optional steamSupport pkgs.steam
-+    ++ extraPkgs pkgs;
-+
-+  multiPkgs = pkgs: with pkgs; [
-+    # Common
-+    libsndfile libtheora libogg libvorbis libopus libGLU libpcap libpulseaudio
-+    libao libevdev udev libgcrypt libxml2 libusb-compat-0_1 libpng libmpeg2 libv4l
-+    libjpeg libxkbcommon libass libcdio libjack2 libsamplerate libzip libmad libaio
-+    libcap libtiff libva libgphoto2 libxslt libsndfile giflib zlib glib
-+    alsa-lib zziplib bash dbus keyutils zip cabextract freetype unzip coreutils
-+    readline gcc SDL SDL2 curl graphite2 gtk2 gtk3 udev ncurses wayland libglvnd
-+    vulkan-loader xdg-utils sqlite gnutls p11-kit libbsd harfbuzz
-+
-+    # PCSX2 // TODO: "libgobject-2.0.so.0: wrong ELF class: ELFCLASS64"
-+
-+    # WINE
-+    cups lcms2 mpg123 cairo unixODBC samba4 sane-backends openldap
-+    ocl-icd util-linux libkrb5
-+
-+    # Proton
-+    libselinux
-+
-+    # Winetricks
-+    fribidi pango
-+  ] ++ xorgDeps pkgs
-+    ++ gstreamerDeps pkgs
-+    ++ extraLibraries pkgs;
-+
-+  extraInstallCommands = ''
-+    mkdir -p $out/share
-+    ln -sf ${lutris-unwrapped}/share/applications $out/share
-+    ln -sf ${lutris-unwrapped}/share/icons $out/share
-+  '';
-+
-+  # allows for some gui applications to share IPC
-+  # this fixes certain issues where they don't render correctly
-+  unshareIpc = false;
-+
-+  # Some applications such as Natron need access to MIT-SHM or other
-+  # shared memory mechanisms. Unsharing the pid namespace
-+  # breaks the ability for application to reference shared memory.
-+  unsharePid = false;
-+
-+  meta = {
-+    inherit (lutris-unwrapped.meta)
-+      homepage
-+      description
-+      platforms
-+      license
-+      maintainers
-+      broken;
-+
-+    mainProgram = "lutris";
-+  };
-+}
-diff --git a/pkgs/by-name/lu/lutris/package.nix b/pkgs/by-name/lu/lutris/package.nix
-new file mode 100644
-index 000000000000..f01be485ae05
---- /dev/null
-+++ b/pkgs/by-name/lu/lutris/package.nix
-@@ -0,0 +1,152 @@
-+{ buildPythonApplication
++++ b/pkgs/by-name/ro/rofi/package.nix
+@@ -0,0 +1,72 @@
++{ stdenv
 +, lib
 +, fetchFromGitHub
-+
-+  # build inputs
-+, atk
-+, file
-+, gdk-pixbuf
-+, glib-networking
-+, gnome-desktop
-+, gobject-introspection
-+, gst_all_1
-+, gtk3
-+, libnotify
++, meson
++, ninja
++, pkg-config
++, libxkbcommon
 +, pango
-+, webkitgtk_4_0
-+, wrapGAppsHook3
-+
-+  # check inputs
-+, xvfb-run
-+, nose2
-+, flake8
-+
-+  # python dependencies
-+, certifi
-+, dbus-python
-+, distro
-+, evdev
-+, lxml
-+, pillow
-+, pygobject3
-+, pypresence
-+, pyyaml
-+, requests
-+, protobuf
-+, moddb
-+
-+  # commands that lutris needs
-+, xrandr
-+, pciutils
-+, psmisc
-+, mesa-demos
-+, vulkan-tools
-+, xboxdrv
-+, pulseaudio
-+, p7zip
-+, xgamma
-+, libstrangle
-+, fluidsynth
-+, xorgserver
-+, xorg
-+, util-linux
++, which
++, git
++, cairo
++, libxcb
++, xcbutil
++, xcbutilwm
++, xcbutilxrm
++, xcb-util-cursor
++, libstartup_notification
++, bison
++, flex
++, librsvg
++, check
++, glib
++, buildPackages
 +}:
 +
-+let
-+  # See lutris/util/linux.py
-+  requiredTools = [
-+    xrandr
-+    pciutils
-+    psmisc
-+    mesa-demos
-+    vulkan-tools
-+    xboxdrv
-+    pulseaudio
-+    p7zip
-+    xgamma
-+    libstrangle
-+    fluidsynth
-+    xorgserver
-+    xorg.setxkbmap
-+    xorg.xkbcomp
-+    # bypass mount suid wrapper which does not work in fhsenv
-+    util-linux
-+  ];
-+in
-+buildPythonApplication rec {
-+  pname = "lutris-unwrapped";
-+  version = "0.5.17";
++stdenv.mkDerivation rec {
++  pname = "rofi-unwrapped";
++  version = "1.7.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "lutris";
-+    repo = "lutris";
-+    rev = "v${version}";
-+    hash = "sha256-Tr5k5LU0s75+1B17oK8tlgA6SlS1SHyyLS6UBKadUmw=";
++    owner = "davatorium";
++    repo = "rofi";
++    rev = version;
++    fetchSubmodules = true;
++    hash = "sha256-3XFusKeckagEPfbLtt1xAVTEfn1Qebdi/Iq1AYbHCR4=";
 +  };
 +
-+  nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
++  preConfigure = ''
++    patchShebangs "script"
++    # root not present in build /etc/passwd
++    sed -i 's/~root/~nobody/g' test/helper-expand.c
++  '';
++
++  depsBuildBuild = [ buildPackages.stdenv.cc pkg-config glib ];
++  nativeBuildInputs = [ meson ninja pkg-config flex bison ];
 +  buildInputs = [
-+    atk
-+    gdk-pixbuf
-+    glib-networking
-+    gnome-desktop
-+    gtk3
-+    libnotify
++    libxkbcommon
 +    pango
-+    webkitgtk_4_0
-+  ] ++ (with gst_all_1; [
-+    gst-libav
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-ugly
-+    gstreamer
-+  ]);
-+
-+  # See `install_requires` in https://github.com/lutris/lutris/blob/master/setup.py
-+  propagatedBuildInputs = [
-+    certifi
-+    dbus-python
-+    distro
-+    evdev
-+    lxml
-+    pillow
-+    pygobject3
-+    pypresence
-+    pyyaml
-+    requests
-+    protobuf
-+    moddb
++    cairo
++    git
++    librsvg
++    check
++    libstartup_notification
++    libxcb
++    xcbutil
++    xcbutilwm
++    xcbutilxrm
++    xcb-util-cursor
++    which
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace lutris/util/magic.py \
-+      --replace '"libmagic.so.1"' "'${lib.getLib file}/lib/libmagic.so.1'"
-+  '';
-+
-+  nativeCheckInputs = [ xvfb-run nose2 flake8 ] ++ requiredTools;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    export HOME=$PWD
-+    xvfb-run -s '-screen 0 800x600x24' make test
-+
-+    runHook postCheck
-+  '';
-+
-+  # avoid double wrapping
-+  dontWrapGApps = true;
-+  makeWrapperArgs = [
-+    "--prefix PATH : ${lib.makeBinPath requiredTools}"
-+    "\${gappsWrapperArgs[@]}"
-+  ];
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://lutris.net";
-+    description = "Open Source gaming platform for GNU/Linux";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ Madouura ];
-+    platforms = platforms.linux;
-+    mainProgram = "lutris";
++    description = "Window switcher, run dialog and dmenu replacement";
++    homepage = "https://github.com/davatorium/rofi";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bew ];
++    platforms = with platforms; linux;
++    mainProgram = "rofi";
++  };
++}
+diff --git a/pkgs/by-name/ro/rofi/wayland.nix b/pkgs/by-name/ro/rofi/wayland.nix
+new file mode 100644
+index 000000000000..ee0a183f6b5d
+--- /dev/null
++++ b/pkgs/by-name/ro/rofi/wayland.nix
+@@ -0,0 +1,34 @@
++{ lib
++, fetchFromGitHub
++, rofi-unwrapped
++, wayland-scanner
++, pkg-config
++, wayland-protocols
++, wayland
++}:
++
++rofi-unwrapped.overrideAttrs (oldAttrs: rec {
++  pname = "rofi-wayland-unwrapped";
++  version = "1.7.5+wayland3";
++
++  src = fetchFromGitHub {
++    owner = "lbonn";
++    repo = "rofi";
++    rev = version;
++    fetchSubmodules = true;
++    hash = "sha256-pKxraG3fhBh53m+bLPzCigRr6dBcH/A9vbdf67CO2d8=";
++  };
++
++  depsBuildBuild = oldAttrs.depsBuildBuild ++ [ pkg-config ];
++  nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ wayland-protocols wayland-scanner ];
++  buildInputs = oldAttrs.buildInputs ++ [ wayland wayland-protocols ];
++
++  meta = with lib; {
++    description = "Window switcher, run dialog and dmenu replacement for Wayland";
++    homepage = "https://github.com/lbonn/rofi";
++    license = licenses.mit;
++    mainProgram = "rofi";
++    maintainers = with maintainers; [ bew ];
++    platforms = with platforms; linux;
++  };
++})
+diff --git a/pkgs/by-name/ro/rofi/wrapper.nix b/pkgs/by-name/ro/rofi/wrapper.nix
+new file mode 100644
+index 000000000000..3f08a5047590
+--- /dev/null
++++ b/pkgs/by-name/ro/rofi/wrapper.nix
+@@ -0,0 +1,42 @@
++{ symlinkJoin, lib, rofi-unwrapped, makeWrapper, wrapGAppsHook3, gdk-pixbuf, hicolor-icon-theme, theme ? null, plugins ? [], symlink-dmenu ? false }:
++
++symlinkJoin {
++  name = "rofi-${rofi-unwrapped.version}";
++
++  paths = [
++    rofi-unwrapped.out
++  ] ++ (lib.forEach plugins (p: p.out));
++
++  nativeBuildInputs = [ makeWrapper wrapGAppsHook3 ];
++  buildInputs = [ gdk-pixbuf ];
++
++  preferLocalBuild = true;
++  passthru.unwrapped = rofi-unwrapped;
++
++  dontWrapGApps = true;
++
++  postBuild = ''
++    rm -rf $out/bin
++    mkdir $out/bin
++    ln -s ${rofi-unwrapped}/bin/* $out/bin
++    rm $out/bin/rofi
++
++    gappsWrapperArgsHook
++    makeWrapper ${rofi-unwrapped}/bin/rofi $out/bin/rofi \
++      ''${gappsWrapperArgs[@]} \
++      --prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share \
++      ${lib.optionalString (plugins != []) ''--prefix XDG_DATA_DIRS : ${lib.concatStringsSep ":" (lib.forEach plugins (p: "${p.out}/share"))}''} \
++      ${lib.optionalString (theme != null) ''--add-flags "-theme ${theme}"''} \
++      ${lib.optionalString (plugins != []) ''--add-flags "-plugin-path $out/lib/rofi"''}
++
++    ${lib.optionalString symlink-dmenu "ln -s ${rofi-unwrapped}/bin/rofi $out/bin/dmenu"}
++
++    rm $out/bin/rofi-theme-selector
++    makeWrapper ${rofi-unwrapped}/bin/rofi-theme-selector $out/bin/rofi-theme-selector \
++      --prefix XDG_DATA_DIRS : $out/share
++  '';
++
++  meta = rofi-unwrapped.meta // {
++    priority = (rofi-unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 845eb470b14a..21f4903f166b 100644
+index 21f4903f166b..9f7cdb158dd2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14887,7 +14887,6 @@ with pkgs;
-   };
+@@ -15693,7 +15693,6 @@ with pkgs;
+   rke2 = rke2_stable;
  
-   lutris-unwrapped = python3.pkgs.callPackage ../applications/misc/lutris { };
--  lutris = callPackage ../applications/misc/lutris/fhsenv.nix { };
-   lutris-free = lutris.override {
-     steamSupport = false;
-   };
+   rofi-unwrapped = callPackage ../applications/misc/rofi { };
+-  rofi = callPackage ../applications/misc/rofi/wrapper.nix { };
+   rofi-wayland-unwrapped = callPackage ../applications/misc/rofi/wayland.nix { };
+   rofi-wayland = callPackage ../applications/misc/rofi/wrapper.nix {
+     rofi-unwrapped = rofi-wayland-unwrapped;

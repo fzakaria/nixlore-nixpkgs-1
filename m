@@ -1,21 +1,22 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
-Date: Thu, 21 Nov 2024 04:03:51 +0000
-Message-ID: <357162.r2450169335@nixpkgs.nixlore.dev>
-In-Reply-To: <357162@nixpkgs.nixlore.dev>
-References: <357162@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 04:09:13 +0000
+Message-ID: <357162.rc1851286240@nixpkgs.nixlore.dev>
+In-Reply-To: <357162.rc1851281575@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev> <357162.rc1851281575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#pullrequestreview-2450169335
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#discussion_r1851286240
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -132,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DBUILD_JAVA_BINDINGS=OFF"
+>    ];
+>  
+> +
 
-Code looks good to me, apart from an extraneous space change commented on.
-
-Don't use Ant personally, so I hope to see a few reviews from maintainers of ant-dependent packages before this gets merged, but as long as everything builds properly, should be good to go.
-
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+Oops, thank you ❤️

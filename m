@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.32.3 -> 1.32.3
-Date: Thu, 21 Nov 2024 03:18:39 +0000
-Message-ID: <357122.merged.1732159119@nixpkgs.nixlore.dev>
-In-Reply-To: <357122@nixpkgs.nixlore.dev>
-References: <357122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Thu, 21 Nov 2024 04:00:11 +0000
+Message-ID: <357162.rc1851281575@nixpkgs.nixlore.dev>
+In-Reply-To: <357162.r2450169335@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev> <357162.r2450169335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357122
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#discussion_r1851281575
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d723ce4fffad9765a190491e67b7f1c3683e70.
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -132,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DBUILD_JAVA_BINDINGS=OFF"
+>    ];
+>  
+> +
+
+Seems to be an extraneous space change
+```suggestion
+```

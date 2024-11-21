@@ -1,52 +1,57 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] omnom: 0-unstable-2024-08-29 -> 0-unstable-2024-11-20
-Date: Thu, 21 Nov 2024 09:10:44 +0000
-Message-ID: <357835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] omnom: 0-unstable-2024-08-29 -> 0-unstable-2024-10-01
+Date: Thu, 21 Nov 2024 09:10:45 +0000
+Message-ID: <357835.patch.4d5c03fa7fec@nixpkgs.nixlore.dev>
+In-Reply-To: <357835@nixpkgs.nixlore.dev>
+References: <357835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357835/commits/4d5c03fa7fec2b6d9a4d55fe7435d61db2d6ac00
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-- Update Omnom to `0-unstable-2024-11-20`.
-- Package FIrefox and Chrome addons.
-- Copy the default config as an example, but don't modify it.
-- Don't wrap the executable to change the directory and set the debug mode. This is handled better as a systemd service with the [new module](https://github.com/NixOS/nixpkgs/pull/357830).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/om/omnom/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357835
-base-commit: c0451e363899513045f9d63e85ab3d8d88708e33
+diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
+index 6d89e3005b4d..987f6dad7585 100644
+--- a/pkgs/by-name/om/omnom/package.nix
++++ b/pkgs/by-name/om/omnom/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule {
+   pname = "omnom";
+-  version = "0-unstable-2024-08-29";
++  version = "0-unstable-2024-10-01";
+ 
+   src = fetchFromGitHub {
+     owner = "asciimoo";
+     repo = "omnom";
+-    rev = "1fcd7787886503f703bbcd31b193d4c93acc5610";
+-    hash = "sha256-o/n8rgngQkYEn8J0aFpCiD4qrWVFaaa305OxiscU6+8=";
++    rev = "5e82dd40a36b38572b12fa8cbee6097bb40b499d";
++    hash = "sha256-IhiiabJZi+UFvtmgfxLBeuUghB64qiaR4zk3Yotld7g=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -33,7 +33,7 @@ buildGoModule {
+     # `db.sqlite3` in a temporary directory since they need to be writeable.
+     #
+     # NOTE: Currently, `static/data` only holds the snapshots directory.
+-    substituteInPlace config.yml \
++    substituteInPlace config.yml_sample \
+       --replace-fail 'root: "./static/data"' 'root: "/tmp/omnom/static/data"' \
+       --replace-fail 'connection: "./db.sqlite3"' 'connection: "/tmp/omnom/db.sqlite3"' \
+       --replace-fail 'debug: true' 'debug: false'
+@@ -41,7 +41,7 @@ buildGoModule {
+ 
+   postInstall = ''
+     mkdir -p $out/share
+-    cp -r config.yml static templates $out/share
++    cp -r config.yml_sample static templates $out/share
+ 
+     wrapProgram $out/bin/omnom \
+       --chdir $out/share \

@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "51k34" <51k34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 2048-qt: init at 0.1.7
-Date: Sun, 17 Nov 2024 15:53:48 +0000
-Message-ID: <284073.r2441061931@nixpkgs.nixlore.dev>
-In-Reply-To: <284073@nixpkgs.nixlore.dev>
-References: <284073@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ondsel
+Date: Thu, 21 Nov 2024 09:33:20 +0000
+Message-ID: <284524.c2490546214@nixpkgs.nixlore.dev>
+In-Reply-To: <284524@nixpkgs.nixlore.dev>
+References: <284524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284073#pullrequestreview-2441061931
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284524#issuecomment-2490546214
+X-GitHub-Login: 51k34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Should probably be closed as the Ondsel project has been "abandoned"
+
+https://ondsel.com/blog/goodbye/

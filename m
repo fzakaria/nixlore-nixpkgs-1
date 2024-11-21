@@ -1,28 +1,28 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] softmaker-office-nx: init at 1218
-Date: Thu, 21 Nov 2024 16:29:31 +0000
-Message-ID: <357933.patch.68ad97219af0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] softmaker-freeoffice-2021: init at 1054
+Date: Thu, 21 Nov 2024 16:29:32 +0000
+Message-ID: <357933.patch.73db97d93df1@nixpkgs.nixlore.dev>
 In-Reply-To: <357933@nixpkgs.nixlore.dev>
 References: <357933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357933/commits/68ad97219af0d87e5968b8a56dc7262ff21ca807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357933/commits/73db97d93df1c5326f00c4d2929556fd5bc33fb4
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../so/softmaker-office-nx/package.nix        | 257 ++++++++++++++++++
- 1 file changed, 257 insertions(+)
- create mode 100644 pkgs/by-name/so/softmaker-office-nx/package.nix
+ .../so/softmaker-freeoffice-2021/package.nix  | 259 ++++++++++++++++++
+ 1 file changed, 259 insertions(+)
+ create mode 100644 pkgs/by-name/so/softmaker-freeoffice-2021/package.nix
 
-diff --git a/pkgs/by-name/so/softmaker-office-nx/package.nix b/pkgs/by-name/so/softmaker-office-nx/package.nix
+diff --git a/pkgs/by-name/so/softmaker-freeoffice-2021/package.nix b/pkgs/by-name/so/softmaker-freeoffice-2021/package.nix
 new file mode 100644
-index 000000000000..8b50c62aebec
+index 000000000000..679eb127c7cb
 --- /dev/null
-+++ b/pkgs/by-name/so/softmaker-office-nx/package.nix
-@@ -0,0 +1,257 @@
++++ b/pkgs/by-name/so/softmaker-freeoffice-2021/package.nix
+@@ -0,0 +1,259 @@
 +{
 +  lib,
 +  stdenv,
@@ -51,7 +51,9 @@ index 000000000000..8b50c62aebec
 +}:
 +
 +let
-+  version = "1218";
++  version = "2021";
++  subVersion = "1054";
++  fullVersion = "${version}-${subVersion}";
 +
 +  # Common MIME types
 +  mimeTypes = {
@@ -132,12 +134,12 @@ index 000000000000..8b50c62aebec
 +      startupWMClass,
 +    }:
 +    makeDesktopItem {
-+      name = "softmaker-office-nx-${name}";
-+      desktopName = "SoftMaker Office NX ${desktopName}";
-+      icon = "softmaker-office-nx-${icon}";
++      name = "softmaker-freeoffice-${name}";
++      desktopName = "FreeOffice ${desktopName}";
++      icon = "softmaker-freeoffice-${icon}";
 +      categories = [ "Office" ];
-+      exec = "softmaker-office-nx-${name} %F";
-+      tryExec = "softmaker-office-nx-${name}";
++      exec = "softmaker-freeoffice-${name} %F";
++      tryExec = "softmaker-freeoffice-${name}";
 +      mimeTypes = mimeTypeList;
 +      inherit startupWMClass;
 +    };
@@ -178,12 +180,12 @@ index 000000000000..8b50c62aebec
 +
 +in
 +stdenv.mkDerivation rec {
-+  pname = "softmaker-office-nx";
-+  inherit version;
++  pname = "softmaker-freeoffice";
++  version = fullVersion;
 +
 +  src = fetchurl {
-+    url = "https://www.softmaker.net/down/softmaker-office-nx-${version}-amd64.tgz";
-+    hash = "sha256-gsQQvO/hXl79jGhROaUdH2Xyu84rgmZto+WTmW2RjEM=";
++    url = "https://www.softmaker.net/down/softmaker-freeoffice-${version}-amd64.tgz";
++    hash = "sha256-dqmJUm0Qi1/GzGrI4OCHo1LwQ5KxMwZZw5EsYTMF6XU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -216,7 +218,7 @@ index 000000000000..8b50c62aebec
 +    mkdir installer
 +    tar -C installer -xf $src
 +    mkdir ${pname}
-+    tar -C ${pname} -xf installer/officenx.tar.lzma
++    tar -C ${pname} -xf installer/freeoffice2021.tar.lzma
 +    runHook postUnpack
 +  '';
 +
@@ -257,7 +259,7 @@ index 000000000000..8b50c62aebec
 +    find $out -xtype l -ls -exec rm {} \;
 +
 +    # Install mime types
-+    install -D -t $out/share/mime/packages ${pname}/mime/softmaker-office*.xml
++    install -D -t $out/share/mime/packages ${pname}/mime/softmaker-freeoffice*.xml
 +
 +    runHook postInstall
 +  '';
@@ -265,15 +267,15 @@ index 000000000000..8b50c62aebec
 +  desktopItems = builtins.attrValues appDesktopItems;
 +
 +  meta = {
-+    description = "Subscription-based office suite with a word processor, spreadsheet and presentation program";
++    description = "Free office suite with a word processor, spreadsheet and presentation program";
 +    longDescription = ''
-+      SoftMaker Office NX is the subscription version of SoftMaker Office that includes:
-+      - TextMaker NX for word processing
-+      - PlanMaker NX for spreadsheets
-+      - Presentations NX for presentations
-+      This version always provides the latest features and updates through the subscription model.
++      SoftMaker FreeOffice is a free office suite that includes:
++      - TextMaker for word processing
++      - PlanMaker for spreadsheets
++      - Presentations for creating presentations
++      While it's free of charge, it maintains good compatibility with Microsoft Office formats.
 +    '';
-+    homepage = "https://www.softmaker.com/";
++    homepage = "https://www.freeoffice.com/";
 +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
 +    license = lib.licenses.unfree;
 +    platforms = lib.platforms.unix;

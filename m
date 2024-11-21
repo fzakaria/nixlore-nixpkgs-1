@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.streamlit: unbreak by relaxing `pillow` version bounds
-Date: Thu, 21 Nov 2024 22:04:27 +0000
-Message-ID: <357455.closed.1732226667@nixpkgs.nixlore.dev>
-In-Reply-To: <357455@nixpkgs.nixlore.dev>
-References: <357455@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calibre
+Date: Thu, 21 Nov 2024 22:16:27 +0000
+Message-ID: <357463.c2492458436@nixpkgs.nixlore.dev>
+In-Reply-To: <357463@nixpkgs.nixlore.dev>
+References: <357463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357455
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357463#issuecomment-2492458436
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This seems like it's landed in every channel except nixos-24.11; the build succeeds for me. Can this be closed?

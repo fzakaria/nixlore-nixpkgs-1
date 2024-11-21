@@ -1,27 +1,19 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] matlab: init at R2024b
-Date: Thu, 21 Nov 2024 21:51:21 +0000
-Message-ID: <356831.rc1852957148@nixpkgs.nixlore.dev>
-In-Reply-To: <356831.rc1848923759@nixpkgs.nixlore.dev>
-References: <356831@nixpkgs.nixlore.dev> <356831.rc1848923759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teal-language-server: dev-1 -> 0.0.5.1
+Date: Thu, 21 Nov 2024 22:41:13 +0000
+Message-ID: <356677.c2492501715@nixpkgs.nixlore.dev>
+In-Reply-To: <356677@nixpkgs.nixlore.dev>
+References: <356677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356831#discussion_r1852957148
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677#issuecomment-2492501715
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/matlab/fetcher.nix b/pkgs/applications/science/math/matlab/fetcher.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  pname = "matlab-download";
-> +  inherit version;
-> +
-> +  dontUnpack = true;
-> +
-> +  installPhase = ''
-> +    # As mpm is bubblewrapped, it cannot write to $out directly
-> +    ${mpm}/bin/mpm download --release ${version} --platforms glnxa64 --destination matlab --products ${lib.escapeShellArgs products}
+thanks for the answer. My experience with teal was not great and I've seen people trying to use it and give up. I am always curious how people use the ecosystem, it helps knowing if changes in the nix packages are going to affect users.
 
-mpm can't write to $out as it is bubblewrapped and /nix/store is mounted read-only (https://github.com/NixOS/nixpkgs/issues/239017). It needs to be bubblewrapped as the original downloaded executable unpacks another executable and then runs that.
+> I can also probably take a look at bumping luarocks, though the script for updating was broken for me the last time I checked, so it's a pain to update 😔
+
+That would be about luarocks_bootstrap pkgs/development/tools/misc/luarocks/default.nix, which bypasses the plugins updater. I am not excited about dealing with all the teal changes so finding someone versed in teal and interested in contributing to nixpkgs would be the dream. But dont bother if you are not interested ;)

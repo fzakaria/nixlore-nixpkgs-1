@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 15:51:29 +0000
-Message-ID: <357902.rc1852397290@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 15:52:01 +0000
+Message-ID: <357902.rc1852398289@nixpkgs.nixlore.dev>
 In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
 References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852397290
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852398289
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    version = "1.7.2";
 > +    version = "1.7.5";
 
-> Should they be separate PR or separate commits? I can do separate commits easy enough I guess?
+honestly I dont know what bundled with does either
 
-Just separate commits to indicate one is adding a dependency to silence warnings and another to bump the version to latest release.
+I kinda would rather just leave it as one because I know it works and I dont wanna break it

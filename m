@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] doc/stdenv: fix a typo
-Date: Thu, 21 Nov 2024 12:51:50 +0000
-Message-ID: <357888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/stdenv: fix a typo
+Date: Thu, 21 Nov 2024 12:51:51 +0000
+Message-ID: <357888.patch.113c61683b78@nixpkgs.nixlore.dev>
+In-Reply-To: <357888@nixpkgs.nixlore.dev>
+References: <357888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357888/commits/113c61683b78d9956e0091500cdd01401fbe859b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357485.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2d4dfc04b44a5557436895bb8b4795dd7969ee32)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/357888
-base-commit: b8769f901d63cd479006728fe75ba9cc7d529ff3
+ doc/stdenv/platform-notes.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+index 7e06a9bab30f..63511e7e8b21 100644
+--- a/doc/stdenv/platform-notes.chapter.md
++++ b/doc/stdenv/platform-notes.chapter.md
+@@ -165,7 +165,7 @@ These paths will need to be replaced with relative paths and the xcbuild package
+ stdenv.mkDerivation {
+   name = "libfoo-1.2.3";
+   postPatch = ''
+-    subsituteInPlace Makefile \
++    substituteInPlace Makefile \
+       --replace-fail '/usr/bin/xcodebuild' 'xcodebuild' \
+       --replace-fail '/usr/bin/xcrun' 'xcrun' \
+       --replace-fail '/usr/bin/PListBuddy' 'PListBuddy'

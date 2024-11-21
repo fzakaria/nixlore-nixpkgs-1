@@ -1,38 +1,20 @@
-From: "Alessio Caiazza" <code.git@caiazza.info>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: fix dylib loading
-Date: Thu, 21 Nov 2024 17:59:41 +0000
-Message-ID: <357951.patch.61d35fe1ba6e@nixpkgs.nixlore.dev>
-In-Reply-To: <357951@nixpkgs.nixlore.dev>
-References: <357951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] lyra-cursors: init at 0-unstable-2021-12-04
+Date: Thu, 21 Nov 2024 18:01:41 +0000
+Message-ID: <357952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357951/commits/61d35fe1ba6e440cb10fec0c907507c536f60de0
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357952
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ghostscript/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #308515.
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 85c814cd9ba2..a5e94f62de5e 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -140,11 +140,11 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  # dynamic library name only contains maj.min, eg. '9.53'
--  dylib_version = lib.versions.majorMinor version;
-+  # dynamic library name only contains major, eg. '10'
-+  dylib_version = lib.versions.major version;
-   preFixup = lib.optionalString stdenv.isDarwin ''
--    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
--    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gsx
-+    install_name_tool -change libgs.$dylib_version.dylib $out/lib/libgs.$dylib_version.dylib $out/bin/gs
-+    install_name_tool -change libgs.$dylib_version.dylib $out/lib/libgs.$dylib_version.dylib $out/bin/gsx
-   '';
- 
-   # validate dynamic linkage
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357952
+base-commit: 851859ca2db3796b1f81547445e8fd6b36846721

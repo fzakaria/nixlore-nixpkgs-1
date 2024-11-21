@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clprover: move to by-name, windows and aarch compatability
-Date: Thu, 21 Nov 2024 09:36:18 +0000
-Message-ID: <345647.rc1851684723@nixpkgs.nixlore.dev>
-In-Reply-To: <345647.patch.5f735946bebf@nixpkgs.nixlore.dev>
-References: <345647@nixpkgs.nixlore.dev> <345647.patch.5f735946bebf@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 11:16:26 +0000
+Message-ID: <345647.rc1851864172@nixpkgs.nixlore.dev>
+In-Reply-To: <345647.rc1851684723@nixpkgs.nixlore.dev>
+References: <345647@nixpkgs.nixlore.dev> <345647.rc1851684723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345647#discussion_r1851684723
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345647#discussion_r1851864172
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ mgttlinger ];
 > +    platforms = with lib.platforms; linux ++ windows;
 
-Please mark as broken for aarch64 Linux
-> g++: error: unrecognized command-line option '-m64'
+The build got ever more complicated, but now works for 32-bit architectures and aarch.

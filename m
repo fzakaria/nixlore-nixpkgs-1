@@ -1,15 +1,29 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "JManch" <JManch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Thu, 21 Nov 2024 21:15:13 +0000
-Message-ID: <357717.c2492351366@nixpkgs.nixlore.dev>
-In-Reply-To: <357717@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 21:40:58 +0000
+Message-ID: <357717.rc1852943793@nixpkgs.nixlore.dev>
+In-Reply-To: <357717.patch.2b2a669741df@nixpkgs.nixlore.dev>
+References: <357717@nixpkgs.nixlore.dev> <357717.patch.2b2a669741df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#issuecomment-2492351366
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1852943793
+X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks pretty good!  I'll see if I can give it a try later today.  It looks like it should be able to replace what I have already. https://github.com/GoogleBot42/nix-config/blob/eb6a50664cb3efbecde19cb9316a682cf64e983d/machines/storage/s0/frigate.nix#L143
+> diff --git a/nixos/modules/hardware/coral.nix b/nixos/modules/hardware/coral.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    (mkIf (cfg.usb.enable || cfg.pcie.enable) {
+> +      users.groups.coral = { };
+> +    })
+> +    (mkIf cfg.usb.enable {
+> +      services.udev.packages = with pkgs; [ libedgeptu ];
+> +    })
+> +    (mkIf cfg.pcie.enable {
+> +      boot.kernelPackages = with config.boot.kernelPackages; [ gasket ];
+
+```suggestion
+      boot.extraModulePackages = with config.boot.kernelPackages; [ gasket ];
+```

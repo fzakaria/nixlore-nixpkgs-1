@@ -1,37 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eqfae" <eqfae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mighty-mike: init at 3.0.2-unstable
-Date: Wed, 20 Nov 2024 13:43:17 +0000
-Message-ID: <355139.rc1850341279@nixpkgs.nixlore.dev>
-In-Reply-To: <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
-References: <355139@nixpkgs.nixlore.dev> <355139.patch.86014b26f55c@nixpkgs.nixlore.dev>
+Subject: Re: Module request: 1. force fonts 2. zstd b3sum 3. enable compilation optimization
+Date: Thu, 21 Nov 2024 13:19:54 +0000
+Message-ID: <355147.c2491130885@nixpkgs.nixlore.dev>
+In-Reply-To: <355147@nixpkgs.nixlore.dev>
+References: <355147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#discussion_r1850341279
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355147#issuecomment-2491130885
+X-GitHub-Login: eqfae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    makeWrapper
-> +  ];
-> +  buildInputs = [ SDL2 ];
-
-```suggestion
-  nativeBuildInputs = [
-    SDL2
-    cmake
-    makeWrapper
-  ];
-
-  buildInputs = [ SDL2 ];
-
-  strictDeps = true;
-```
+The latter two should both have similar ones, but they're not making any progress
+Mandatory fonts are also difficult. Some software comes with fonts

@@ -1,17 +1,29 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] opentelemetry-collector-releases: init at 0.114.0
-Date: Thu, 21 Nov 2024 13:48:48 +0000
-Message-ID: <357386.c2491224886@nixpkgs.nixlore.dev>
-In-Reply-To: <357386@nixpkgs.nixlore.dev>
-References: <357386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aactivator: init at 2.0.0
+Date: Thu, 21 Nov 2024 13:48:56 +0000
+Message-ID: <357493.rc1852133341@nixpkgs.nixlore.dev>
+In-Reply-To: <357493.patch.6229cb20ccf3@nixpkgs.nixlore.dev>
+References: <357493@nixpkgs.nixlore.dev> <357493.patch.6229cb20ccf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357386#issuecomment-2491224886
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357493#discussion_r1852133341
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also /cc @DavSanchez as the maintainer of ocb for opinion. Are you using the open-collective-builder for anything yet?
+> diff --git a/pkgs/by-name/aa/aactivator/package.nix b/pkgs/by-name/aa/aactivator/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "aactivator";
+> +  version = "2.0.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Yelp";
+> +    repo = pname;
 
-Hello @zimbatm ! Currently I only use `ocb` on private flakes, please feel free to move this PR forward 👌
+```suggestion
+    repo = "aactivator";
+```

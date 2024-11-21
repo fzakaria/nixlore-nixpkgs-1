@@ -1,500 +1,840 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/24] taskjuggler: move to by-name
-Date: Thu, 21 Nov 2024 07:28:33 +0000
-Message-ID: <357786.patch.d3c8eab4542a@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/24] pt: move to by-name
+Date: Thu, 21 Nov 2024 07:28:34 +0000
+Message-ID: <357786.patch.03163eab79f2@nixpkgs.nixlore.dev>
 In-Reply-To: <357786@nixpkgs.nixlore.dev>
 References: <357786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/d3c8eab4542a4bdb31d5d9a16677233fd3c9bac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357786/commits/03163eab79f24370835c352cec691f23558f9855
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/taskjuggler/Gemfile    |   3 -
- .../misc/taskjuggler/Gemfile.lock             |  39 -----
- .../applications/misc/taskjuggler/default.nix |  21 ---
- pkgs/applications/misc/taskjuggler/gemset.nix | 140 ------------------
- pkgs/by-name/ta/taskjuggler/Gemfile           |   3 +
- pkgs/by-name/ta/taskjuggler/Gemfile.lock      |  39 +++++
- pkgs/by-name/ta/taskjuggler/gemset.nix        | 140 ++++++++++++++++++
- pkgs/by-name/ta/taskjuggler/package.nix       |  21 +++
- pkgs/top-level/all-packages.nix               |   1 -
- 9 files changed, 203 insertions(+), 204 deletions(-)
- delete mode 100644 pkgs/applications/misc/taskjuggler/Gemfile
- delete mode 100644 pkgs/applications/misc/taskjuggler/Gemfile.lock
- delete mode 100644 pkgs/applications/misc/taskjuggler/default.nix
- delete mode 100644 pkgs/applications/misc/taskjuggler/gemset.nix
- create mode 100644 pkgs/by-name/ta/taskjuggler/Gemfile
- create mode 100644 pkgs/by-name/ta/taskjuggler/Gemfile.lock
- create mode 100644 pkgs/by-name/ta/taskjuggler/gemset.nix
- create mode 100644 pkgs/by-name/ta/taskjuggler/package.nix
+ pkgs/applications/misc/pt/.bundle/config |   2 -
+ pkgs/applications/misc/pt/Gemfile        |   3 -
+ pkgs/applications/misc/pt/Gemfile.lock   |  69 ------
+ pkgs/applications/misc/pt/default.nix    |  18 --
+ pkgs/applications/misc/pt/gemset.nix     | 273 -----------------------
+ pkgs/by-name/pt/pt/.bundle/config        |   2 +
+ pkgs/by-name/pt/pt/Gemfile               |   3 +
+ pkgs/by-name/pt/pt/Gemfile.lock          |  69 ++++++
+ pkgs/by-name/pt/pt/gemset.nix            | 273 +++++++++++++++++++++++
+ pkgs/by-name/pt/pt/package.nix           |  18 ++
+ pkgs/top-level/all-packages.nix          |   1 -
+ 11 files changed, 365 insertions(+), 366 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pt/.bundle/config
+ delete mode 100644 pkgs/applications/misc/pt/Gemfile
+ delete mode 100644 pkgs/applications/misc/pt/Gemfile.lock
+ delete mode 100644 pkgs/applications/misc/pt/default.nix
+ delete mode 100644 pkgs/applications/misc/pt/gemset.nix
+ create mode 100644 pkgs/by-name/pt/pt/.bundle/config
+ create mode 100644 pkgs/by-name/pt/pt/Gemfile
+ create mode 100644 pkgs/by-name/pt/pt/Gemfile.lock
+ create mode 100644 pkgs/by-name/pt/pt/gemset.nix
+ create mode 100644 pkgs/by-name/pt/pt/package.nix
 
-diff --git a/pkgs/applications/misc/taskjuggler/Gemfile b/pkgs/applications/misc/taskjuggler/Gemfile
+diff --git a/pkgs/applications/misc/pt/.bundle/config b/pkgs/applications/misc/pt/.bundle/config
 deleted file mode 100644
-index f6dec6ebf490..000000000000
---- a/pkgs/applications/misc/taskjuggler/Gemfile
+index 88cb2d529351..000000000000
+--- a/pkgs/applications/misc/pt/.bundle/config
++++ /dev/null
+@@ -1,2 +0,0 @@
+----
+-BUNDLE_NO_INSTALL: true
+diff --git a/pkgs/applications/misc/pt/Gemfile b/pkgs/applications/misc/pt/Gemfile
+deleted file mode 100644
+index ed2136ea5b85..000000000000
+--- a/pkgs/applications/misc/pt/Gemfile
 +++ /dev/null
 @@ -1,3 +0,0 @@
--source 'https://rubygems.org'
--gem 'taskjuggler'
--gem 'webrick'
-diff --git a/pkgs/applications/misc/taskjuggler/Gemfile.lock b/pkgs/applications/misc/taskjuggler/Gemfile.lock
+-source "https://rubygems.org"
+-
+-gem 'pt'
+diff --git a/pkgs/applications/misc/pt/Gemfile.lock b/pkgs/applications/misc/pt/Gemfile.lock
 deleted file mode 100644
-index d0578a49c759..000000000000
---- a/pkgs/applications/misc/taskjuggler/Gemfile.lock
+index dfaa018d3724..000000000000
+--- a/pkgs/applications/misc/pt/Gemfile.lock
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,69 +0,0 @@
 -GEM
 -  remote: https://rubygems.org/
 -  specs:
--    date (3.3.3)
--    mail (2.8.1)
--      mini_mime (>= 0.1.1)
--      net-imap
--      net-pop
--      net-smtp
--    mini_mime (1.1.2)
--    net-imap (0.3.4)
--      date
--      net-protocol
--    net-pop (0.1.2)
--      net-protocol
--    net-protocol (0.2.1)
--      timeout
--    net-smtp (0.3.3)
--      net-protocol
--    sync (0.5.0)
--    taskjuggler (3.7.2)
--      mail (~> 2.7, >= 2.7.1)
--      term-ansicolor (~> 1.7, >= 1.7.1)
--    term-ansicolor (1.7.1)
--      tins (~> 1.0)
--    timeout (0.3.2)
--    tins (1.32.1)
--      sync
--    webrick (1.8.1)
+-    addressable (2.6.0)
+-      public_suffix (>= 2.0.2, < 4.0)
+-    axiom-types (0.1.1)
+-      descendants_tracker (~> 0.0.4)
+-      ice_nine (~> 0.11.0)
+-      thread_safe (~> 0.3, >= 0.3.1)
+-    coercible (1.0.0)
+-      descendants_tracker (~> 0.0.1)
+-    colored (1.2)
+-    declarative (0.0.10)
+-    declarative-option (0.1.0)
+-    descendants_tracker (0.0.4)
+-      thread_safe (~> 0.3, >= 0.3.1)
+-    equalizer (0.0.11)
+-    excon (0.64.0)
+-    faraday (0.9.2)
+-      multipart-post (>= 1.2, < 3)
+-    faraday_middleware (0.13.1)
+-      faraday (>= 0.7.4, < 1.0)
+-    highline (2.0.2)
+-    hirb (0.7.3)
+-    hirb-unicode (0.0.5)
+-      hirb (~> 0.5)
+-      unicode-display_width (~> 0.1.1)
+-    ice_nine (0.11.2)
+-    multi_json (1.13.1)
+-    multipart-post (2.0.0)
+-    pt (0.10.0)
+-      colored (~> 1.2)
+-      highline
+-      hirb (~> 0.7, >= 0.7.3)
+-      hirb-unicode (~> 0.0.5, >= 0.0.5)
+-      thor
+-      tracker_api (~> 1.6.0)
+-    public_suffix (3.0.3)
+-    representable (3.0.4)
+-      declarative (< 0.1.0)
+-      declarative-option (< 0.2.0)
+-      uber (< 0.2.0)
+-    thor (0.20.3)
+-    thread_safe (0.3.6)
+-    tracker_api (1.6.0)
+-      addressable
+-      equalizer
+-      excon
+-      faraday (~> 0.9.0)
+-      faraday_middleware
+-      multi_json
+-      representable
+-      virtus
+-    uber (0.1.0)
+-    unicode-display_width (0.1.1)
+-    virtus (1.0.5)
+-      axiom-types (~> 0.1)
+-      coercible (~> 1.0)
+-      descendants_tracker (~> 0.0, >= 0.0.3)
+-      equalizer (~> 0.0, >= 0.0.9)
 -
 -PLATFORMS
--  x86_64-linux
+-  ruby
 -
 -DEPENDENCIES
--  taskjuggler
--  webrick
+-  pt
 -
 -BUNDLED WITH
--   2.4.12
-diff --git a/pkgs/applications/misc/taskjuggler/default.nix b/pkgs/applications/misc/taskjuggler/default.nix
+-   2.1.4
+diff --git a/pkgs/applications/misc/pt/default.nix b/pkgs/applications/misc/pt/default.nix
 deleted file mode 100644
-index cc2d7218bd4c..000000000000
---- a/pkgs/applications/misc/taskjuggler/default.nix
+index 2cbcbdd7faa0..000000000000
+--- a/pkgs/applications/misc/pt/default.nix
 +++ /dev/null
-@@ -1,21 +0,0 @@
+@@ -1,18 +0,0 @@
 -{ lib, bundlerApp, bundlerUpdateScript }:
 -
 -bundlerApp {
--  pname = "taskjuggler";
+-  pname = "pt";
 -  gemdir = ./.;
+-  exes = [ "pt" ];
 -
--  exes = [
--    "tj3" "tj3client" "tj3d" "tj3man" "tj3ss_receiver" "tj3ss_sender"
--    "tj3ts_receiver" "tj3ts_sender" "tj3ts_summary" "tj3webd"
--  ];
--
--  passthru.updateScript = bundlerUpdateScript "taskjuggler";
+-  passthru.updateScript = bundlerUpdateScript "pt";
 -
 -  meta = with lib; {
--    description = "Modern and powerful project management tool";
--    homepage    = "https://taskjuggler.org/";
--    license     = licenses.gpl2;
+-    description = "Minimalist command-line Pivotal Tracker client";
+-    homepage    = "http://www.github.com/raul/pt";
+-    license     = licenses.mit;
+-    maintainers = with maintainers; [ ebzzry manveru nicknovitski ];
 -    platforms   = platforms.unix;
--    maintainers = with maintainers; [ manveru nicknovitski ];
+-    mainProgram = "pt";
 -  };
 -}
-diff --git a/pkgs/applications/misc/taskjuggler/gemset.nix b/pkgs/applications/misc/taskjuggler/gemset.nix
+diff --git a/pkgs/applications/misc/pt/gemset.nix b/pkgs/applications/misc/pt/gemset.nix
 deleted file mode 100644
-index b782b37705a2..000000000000
---- a/pkgs/applications/misc/taskjuggler/gemset.nix
+index 9cd83a90721d..000000000000
+--- a/pkgs/applications/misc/pt/gemset.nix
 +++ /dev/null
-@@ -1,140 +0,0 @@
+@@ -1,273 +0,0 @@
 -{
--  date = {
+-  addressable = {
+-    dependencies = ["public_suffix"];
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
+-      sha256 = "0bcm2hchn897xjhqj9zzsxf3n9xhddymj4lsclz508f4vw3av46l";
 -      type = "gem";
 -    };
--    version = "3.3.3";
+-    version = "2.6.0";
 -  };
--  mail = {
--    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
+-  axiom-types = {
+-    dependencies = ["descendants_tracker" "ice_nine" "thread_safe"];
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
+-      sha256 = "10q3k04pll041mkgy0m5fn2b1lazm6ly1drdbcczl5p57lzi3zy1";
 -      type = "gem";
 -    };
--    version = "2.8.1";
+-    version = "0.1.1";
 -  };
--  mini_mime = {
+-  coercible = {
+-    dependencies = ["descendants_tracker"];
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
+-      sha256 = "1p5azydlsz0nkxmcq0i1gzmcfq02lgxc4as7wmf47j1c6ljav0ah";
 -      type = "gem";
 -    };
--    version = "1.1.2";
+-    version = "1.0.0";
 -  };
--  net-imap = {
--    dependencies = ["date" "net-protocol"];
+-  colored = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
+-      sha256 = "0b0x5jmsyi0z69bm6sij1k89z7h0laag3cb4mdn7zkl9qmxb90lx";
 -      type = "gem";
 -    };
--    version = "0.3.4";
+-    version = "1.2";
 -  };
--  net-pop = {
--    dependencies = ["net-protocol"];
+-  declarative = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
+-      sha256 = "0642xvwzzbgi3kp1bg467wma4g3xqrrn0sk369hjam7w579gnv5j";
 -      type = "gem";
 -    };
--    version = "0.1.2";
+-    version = "0.0.10";
 -  };
--  net-protocol = {
--    dependencies = ["timeout"];
+-  declarative-option = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
+-      sha256 = "1g4ibxq566f1frnhdymzi9hxxcm4g2gw4n21mpjk2mhwym4q6l0p";
 -      type = "gem";
 -    };
--    version = "0.2.1";
+-    version = "0.1.0";
 -  };
--  net-smtp = {
--    dependencies = ["net-protocol"];
+-  descendants_tracker = {
+-    dependencies = ["thread_safe"];
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
+-      sha256 = "15q8g3fcqyb41qixn6cky0k3p86291y7xsh1jfd851dvrza1vi79";
 -      type = "gem";
 -    };
--    version = "0.3.3";
+-    version = "0.0.4";
 -  };
--  sync = {
+-  equalizer = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1z9qlq4icyiv3hz1znvsq1wz2ccqjb1zwd6gkvnwg6n50z65d0v6";
+-      sha256 = "1kjmx3fygx8njxfrwcmn7clfhjhb6bvv3scy2lyyi0wqyi3brra4";
 -      type = "gem";
 -    };
--    version = "0.5.0";
+-    version = "0.0.11";
 -  };
--  taskjuggler = {
--    dependencies = ["mail" "term-ansicolor"];
+-  excon = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "07fagka8nl29xwwzfhxx89gp34m5hih5vnq4sha1z814004md53j";
+-      sha256 = "0vcplvlykirg2vc56jjxavgpkllzq26xgp7ind7wc5ikaqaz64gn";
 -      type = "gem";
 -    };
--    version = "3.7.2";
+-    version = "0.64.0";
 -  };
--  term-ansicolor = {
--    dependencies = ["tins"];
+-  faraday = {
+-    dependencies = ["multipart-post"];
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1xq5kci9215skdh27npyd3y55p812v4qb4x2hv3xsjvwqzz9ycwj";
+-      sha256 = "1kplqkpn2s2yl3lxdf6h7sfldqvkbkpxwwxhyk7mdhjplb5faqh6";
 -      type = "gem";
 -    };
--    version = "1.7.1";
+-    version = "0.9.2";
 -  };
--  timeout = {
+-  faraday_middleware = {
+-    dependencies = ["faraday"];
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "1pfddf51n5fnj4f9ggwj3wbf23ynj0nbxlxqpz12y1gvl9g7d6r6";
+-      sha256 = "1a93rs58bakqck7bcihasz66a1riy22h2zpwrpmb13gp8mw3wkmr";
 -      type = "gem";
 -    };
--    version = "0.3.2";
+-    version = "0.13.1";
 -  };
--  tins = {
--    dependencies = ["sync"];
+-  highline = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "0373zn7zkllcn2q4ylbjgjx9mvm8m73ll3jwjav48dx8myplsp5p";
+-      sha256 = "1g0zpalfj8wvca86hcnirir5py2zyqrhkgdgv9f87fxkjaw815wr";
 -      type = "gem";
 -    };
--    version = "1.32.1";
+-    version = "2.0.2";
 -  };
--  webrick = {
+-  hirb = {
 -    groups = ["default"];
 -    platforms = [];
 -    source = {
 -      remotes = ["https://rubygems.org"];
--      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
+-      sha256 = "0mzch3c2lvmf8gskgzlx6j53d10j42ir6ik2dkrl27sblhy76cji";
 -      type = "gem";
 -    };
--    version = "1.8.1";
+-    version = "0.7.3";
+-  };
+-  hirb-unicode = {
+-    dependencies = ["hirb" "unicode-display_width"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1b7hka1p4mkjdy2wr2cxsivnsmnz31zz1bswznmmxnvf5a6c00jk";
+-      type = "gem";
+-    };
+-    version = "0.0.5";
+-  };
+-  ice_nine = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1nv35qg1rps9fsis28hz2cq2fx1i96795f91q4nmkm934xynll2x";
+-      type = "gem";
+-    };
+-    version = "0.11.2";
+-  };
+-  multi_json = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1rl0qy4inf1mp8mybfk56dfga0mvx97zwpmq5xmiwl5r770171nv";
+-      type = "gem";
+-    };
+-    version = "1.13.1";
+-  };
+-  multipart-post = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "09k0b3cybqilk1gwrwwain95rdypixb2q9w65gd44gfzsd84xi1x";
+-      type = "gem";
+-    };
+-    version = "2.0.0";
+-  };
+-  pt = {
+-    dependencies = ["colored" "highline" "hirb" "hirb-unicode" "thor" "tracker_api"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1ypyya7bk0w7zd9c3224zsizhv5wbs1icjpn0023wh3ii1by16a8";
+-      type = "gem";
+-    };
+-    version = "0.10.0";
+-  };
+-  public_suffix = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "08q64b5br692dd3v0a9wq9q5dvycc6kmiqmjbdxkxbfizggsvx6l";
+-      type = "gem";
+-    };
+-    version = "3.0.3";
+-  };
+-  representable = {
+-    dependencies = ["declarative" "declarative-option" "uber"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0qm9rgi1j5a6nv726ka4mmixivlxfsg91h8rpp72wwd4vqbkkm07";
+-      type = "gem";
+-    };
+-    version = "3.0.4";
+-  };
+-  thor = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1yhrnp9x8qcy5vc7g438amd5j9sw83ih7c30dr6g6slgw9zj3g29";
+-      type = "gem";
+-    };
+-    version = "0.20.3";
+-  };
+-  thread_safe = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0nmhcgq6cgz44srylra07bmaw99f5271l0dpsvl5f75m44l0gmwy";
+-      type = "gem";
+-    };
+-    version = "0.3.6";
+-  };
+-  tracker_api = {
+-    dependencies = ["addressable" "equalizer" "excon" "faraday" "faraday_middleware" "multi_json" "representable" "virtus"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0pxwzbjzxign81wynl44napkvkrrhlyl7rm4ywrcdqahmzxmavsp";
+-      type = "gem";
+-    };
+-    version = "1.6.0";
+-  };
+-  uber = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "1p1mm7mngg40x05z52md3mbamkng0zpajbzqjjwmsyw0zw3v9vjv";
+-      type = "gem";
+-    };
+-    version = "0.1.0";
+-  };
+-  unicode-display_width = {
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "06dpm3yqc974qfy6nyx7b0w0f6b8k08jadd5l9xnmla3fji6c405";
+-      type = "gem";
+-    };
+-    version = "0.1.1";
+-  };
+-  virtus = {
+-    dependencies = ["axiom-types" "coercible" "descendants_tracker" "equalizer"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "06iphwi3c4f7y9i2rvhvaizfswqbaflilziz4dxqngrdysgkn1fk";
+-      type = "gem";
+-    };
+-    version = "1.0.5";
 -  };
 -}
-diff --git a/pkgs/by-name/ta/taskjuggler/Gemfile b/pkgs/by-name/ta/taskjuggler/Gemfile
+diff --git a/pkgs/by-name/pt/pt/.bundle/config b/pkgs/by-name/pt/pt/.bundle/config
 new file mode 100644
-index 000000000000..f6dec6ebf490
+index 000000000000..88cb2d529351
 --- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/Gemfile
++++ b/pkgs/by-name/pt/pt/.bundle/config
+@@ -0,0 +1,2 @@
++---
++BUNDLE_NO_INSTALL: true
+diff --git a/pkgs/by-name/pt/pt/Gemfile b/pkgs/by-name/pt/pt/Gemfile
+new file mode 100644
+index 000000000000..ed2136ea5b85
+--- /dev/null
++++ b/pkgs/by-name/pt/pt/Gemfile
 @@ -0,0 +1,3 @@
-+source 'https://rubygems.org'
-+gem 'taskjuggler'
-+gem 'webrick'
-diff --git a/pkgs/by-name/ta/taskjuggler/Gemfile.lock b/pkgs/by-name/ta/taskjuggler/Gemfile.lock
++source "https://rubygems.org"
++
++gem 'pt'
+diff --git a/pkgs/by-name/pt/pt/Gemfile.lock b/pkgs/by-name/pt/pt/Gemfile.lock
 new file mode 100644
-index 000000000000..d0578a49c759
+index 000000000000..dfaa018d3724
 --- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/Gemfile.lock
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/pt/pt/Gemfile.lock
+@@ -0,0 +1,69 @@
 +GEM
 +  remote: https://rubygems.org/
 +  specs:
-+    date (3.3.3)
-+    mail (2.8.1)
-+      mini_mime (>= 0.1.1)
-+      net-imap
-+      net-pop
-+      net-smtp
-+    mini_mime (1.1.2)
-+    net-imap (0.3.4)
-+      date
-+      net-protocol
-+    net-pop (0.1.2)
-+      net-protocol
-+    net-protocol (0.2.1)
-+      timeout
-+    net-smtp (0.3.3)
-+      net-protocol
-+    sync (0.5.0)
-+    taskjuggler (3.7.2)
-+      mail (~> 2.7, >= 2.7.1)
-+      term-ansicolor (~> 1.7, >= 1.7.1)
-+    term-ansicolor (1.7.1)
-+      tins (~> 1.0)
-+    timeout (0.3.2)
-+    tins (1.32.1)
-+      sync
-+    webrick (1.8.1)
++    addressable (2.6.0)
++      public_suffix (>= 2.0.2, < 4.0)
++    axiom-types (0.1.1)
++      descendants_tracker (~> 0.0.4)
++      ice_nine (~> 0.11.0)
++      thread_safe (~> 0.3, >= 0.3.1)
++    coercible (1.0.0)
++      descendants_tracker (~> 0.0.1)
++    colored (1.2)
++    declarative (0.0.10)
++    declarative-option (0.1.0)
++    descendants_tracker (0.0.4)
++      thread_safe (~> 0.3, >= 0.3.1)
++    equalizer (0.0.11)
++    excon (0.64.0)
++    faraday (0.9.2)
++      multipart-post (>= 1.2, < 3)
++    faraday_middleware (0.13.1)
++      faraday (>= 0.7.4, < 1.0)
++    highline (2.0.2)
++    hirb (0.7.3)
++    hirb-unicode (0.0.5)
++      hirb (~> 0.5)
++      unicode-display_width (~> 0.1.1)
++    ice_nine (0.11.2)
++    multi_json (1.13.1)
++    multipart-post (2.0.0)
++    pt (0.10.0)
++      colored (~> 1.2)
++      highline
++      hirb (~> 0.7, >= 0.7.3)
++      hirb-unicode (~> 0.0.5, >= 0.0.5)
++      thor
++      tracker_api (~> 1.6.0)
++    public_suffix (3.0.3)
++    representable (3.0.4)
++      declarative (< 0.1.0)
++      declarative-option (< 0.2.0)
++      uber (< 0.2.0)
++    thor (0.20.3)
++    thread_safe (0.3.6)
++    tracker_api (1.6.0)
++      addressable
++      equalizer
++      excon
++      faraday (~> 0.9.0)
++      faraday_middleware
++      multi_json
++      representable
++      virtus
++    uber (0.1.0)
++    unicode-display_width (0.1.1)
++    virtus (1.0.5)
++      axiom-types (~> 0.1)
++      coercible (~> 1.0)
++      descendants_tracker (~> 0.0, >= 0.0.3)
++      equalizer (~> 0.0, >= 0.0.9)
 +
 +PLATFORMS
-+  x86_64-linux
++  ruby
 +
 +DEPENDENCIES
-+  taskjuggler
-+  webrick
++  pt
 +
 +BUNDLED WITH
-+   2.4.12
-diff --git a/pkgs/by-name/ta/taskjuggler/gemset.nix b/pkgs/by-name/ta/taskjuggler/gemset.nix
++   2.1.4
+diff --git a/pkgs/by-name/pt/pt/gemset.nix b/pkgs/by-name/pt/pt/gemset.nix
 new file mode 100644
-index 000000000000..b782b37705a2
+index 000000000000..9cd83a90721d
 --- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/gemset.nix
-@@ -0,0 +1,140 @@
++++ b/pkgs/by-name/pt/pt/gemset.nix
+@@ -0,0 +1,273 @@
 +{
-+  date = {
++  addressable = {
++    dependencies = ["public_suffix"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
++      sha256 = "0bcm2hchn897xjhqj9zzsxf3n9xhddymj4lsclz508f4vw3av46l";
 +      type = "gem";
 +    };
-+    version = "3.3.3";
++    version = "2.6.0";
 +  };
-+  mail = {
-+    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
++  axiom-types = {
++    dependencies = ["descendants_tracker" "ice_nine" "thread_safe"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
++      sha256 = "10q3k04pll041mkgy0m5fn2b1lazm6ly1drdbcczl5p57lzi3zy1";
 +      type = "gem";
 +    };
-+    version = "2.8.1";
++    version = "0.1.1";
 +  };
-+  mini_mime = {
++  coercible = {
++    dependencies = ["descendants_tracker"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
++      sha256 = "1p5azydlsz0nkxmcq0i1gzmcfq02lgxc4as7wmf47j1c6ljav0ah";
 +      type = "gem";
 +    };
-+    version = "1.1.2";
++    version = "1.0.0";
 +  };
-+  net-imap = {
-+    dependencies = ["date" "net-protocol"];
++  colored = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
++      sha256 = "0b0x5jmsyi0z69bm6sij1k89z7h0laag3cb4mdn7zkl9qmxb90lx";
 +      type = "gem";
 +    };
-+    version = "0.3.4";
++    version = "1.2";
 +  };
-+  net-pop = {
-+    dependencies = ["net-protocol"];
++  declarative = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
++      sha256 = "0642xvwzzbgi3kp1bg467wma4g3xqrrn0sk369hjam7w579gnv5j";
 +      type = "gem";
 +    };
-+    version = "0.1.2";
++    version = "0.0.10";
 +  };
-+  net-protocol = {
-+    dependencies = ["timeout"];
++  declarative-option = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
++      sha256 = "1g4ibxq566f1frnhdymzi9hxxcm4g2gw4n21mpjk2mhwym4q6l0p";
 +      type = "gem";
 +    };
-+    version = "0.2.1";
++    version = "0.1.0";
 +  };
-+  net-smtp = {
-+    dependencies = ["net-protocol"];
++  descendants_tracker = {
++    dependencies = ["thread_safe"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
++      sha256 = "15q8g3fcqyb41qixn6cky0k3p86291y7xsh1jfd851dvrza1vi79";
 +      type = "gem";
 +    };
-+    version = "0.3.3";
++    version = "0.0.4";
 +  };
-+  sync = {
++  equalizer = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1z9qlq4icyiv3hz1znvsq1wz2ccqjb1zwd6gkvnwg6n50z65d0v6";
++      sha256 = "1kjmx3fygx8njxfrwcmn7clfhjhb6bvv3scy2lyyi0wqyi3brra4";
 +      type = "gem";
 +    };
-+    version = "0.5.0";
++    version = "0.0.11";
 +  };
-+  taskjuggler = {
-+    dependencies = ["mail" "term-ansicolor"];
++  excon = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "07fagka8nl29xwwzfhxx89gp34m5hih5vnq4sha1z814004md53j";
++      sha256 = "0vcplvlykirg2vc56jjxavgpkllzq26xgp7ind7wc5ikaqaz64gn";
 +      type = "gem";
 +    };
-+    version = "3.7.2";
++    version = "0.64.0";
 +  };
-+  term-ansicolor = {
-+    dependencies = ["tins"];
++  faraday = {
++    dependencies = ["multipart-post"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1xq5kci9215skdh27npyd3y55p812v4qb4x2hv3xsjvwqzz9ycwj";
++      sha256 = "1kplqkpn2s2yl3lxdf6h7sfldqvkbkpxwwxhyk7mdhjplb5faqh6";
 +      type = "gem";
 +    };
-+    version = "1.7.1";
++    version = "0.9.2";
 +  };
-+  timeout = {
++  faraday_middleware = {
++    dependencies = ["faraday"];
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "1pfddf51n5fnj4f9ggwj3wbf23ynj0nbxlxqpz12y1gvl9g7d6r6";
++      sha256 = "1a93rs58bakqck7bcihasz66a1riy22h2zpwrpmb13gp8mw3wkmr";
 +      type = "gem";
 +    };
-+    version = "0.3.2";
++    version = "0.13.1";
 +  };
-+  tins = {
-+    dependencies = ["sync"];
++  highline = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "0373zn7zkllcn2q4ylbjgjx9mvm8m73ll3jwjav48dx8myplsp5p";
++      sha256 = "1g0zpalfj8wvca86hcnirir5py2zyqrhkgdgv9f87fxkjaw815wr";
 +      type = "gem";
 +    };
-+    version = "1.32.1";
++    version = "2.0.2";
 +  };
-+  webrick = {
++  hirb = {
 +    groups = ["default"];
 +    platforms = [];
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
++      sha256 = "0mzch3c2lvmf8gskgzlx6j53d10j42ir6ik2dkrl27sblhy76cji";
 +      type = "gem";
 +    };
-+    version = "1.8.1";
++    version = "0.7.3";
++  };
++  hirb-unicode = {
++    dependencies = ["hirb" "unicode-display_width"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1b7hka1p4mkjdy2wr2cxsivnsmnz31zz1bswznmmxnvf5a6c00jk";
++      type = "gem";
++    };
++    version = "0.0.5";
++  };
++  ice_nine = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1nv35qg1rps9fsis28hz2cq2fx1i96795f91q4nmkm934xynll2x";
++      type = "gem";
++    };
++    version = "0.11.2";
++  };
++  multi_json = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1rl0qy4inf1mp8mybfk56dfga0mvx97zwpmq5xmiwl5r770171nv";
++      type = "gem";
++    };
++    version = "1.13.1";
++  };
++  multipart-post = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "09k0b3cybqilk1gwrwwain95rdypixb2q9w65gd44gfzsd84xi1x";
++      type = "gem";
++    };
++    version = "2.0.0";
++  };
++  pt = {
++    dependencies = ["colored" "highline" "hirb" "hirb-unicode" "thor" "tracker_api"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1ypyya7bk0w7zd9c3224zsizhv5wbs1icjpn0023wh3ii1by16a8";
++      type = "gem";
++    };
++    version = "0.10.0";
++  };
++  public_suffix = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "08q64b5br692dd3v0a9wq9q5dvycc6kmiqmjbdxkxbfizggsvx6l";
++      type = "gem";
++    };
++    version = "3.0.3";
++  };
++  representable = {
++    dependencies = ["declarative" "declarative-option" "uber"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0qm9rgi1j5a6nv726ka4mmixivlxfsg91h8rpp72wwd4vqbkkm07";
++      type = "gem";
++    };
++    version = "3.0.4";
++  };
++  thor = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1yhrnp9x8qcy5vc7g438amd5j9sw83ih7c30dr6g6slgw9zj3g29";
++      type = "gem";
++    };
++    version = "0.20.3";
++  };
++  thread_safe = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0nmhcgq6cgz44srylra07bmaw99f5271l0dpsvl5f75m44l0gmwy";
++      type = "gem";
++    };
++    version = "0.3.6";
++  };
++  tracker_api = {
++    dependencies = ["addressable" "equalizer" "excon" "faraday" "faraday_middleware" "multi_json" "representable" "virtus"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0pxwzbjzxign81wynl44napkvkrrhlyl7rm4ywrcdqahmzxmavsp";
++      type = "gem";
++    };
++    version = "1.6.0";
++  };
++  uber = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1p1mm7mngg40x05z52md3mbamkng0zpajbzqjjwmsyw0zw3v9vjv";
++      type = "gem";
++    };
++    version = "0.1.0";
++  };
++  unicode-display_width = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "06dpm3yqc974qfy6nyx7b0w0f6b8k08jadd5l9xnmla3fji6c405";
++      type = "gem";
++    };
++    version = "0.1.1";
++  };
++  virtus = {
++    dependencies = ["axiom-types" "coercible" "descendants_tracker" "equalizer"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "06iphwi3c4f7y9i2rvhvaizfswqbaflilziz4dxqngrdysgkn1fk";
++      type = "gem";
++    };
++    version = "1.0.5";
 +  };
 +}
-diff --git a/pkgs/by-name/ta/taskjuggler/package.nix b/pkgs/by-name/ta/taskjuggler/package.nix
+diff --git a/pkgs/by-name/pt/pt/package.nix b/pkgs/by-name/pt/pt/package.nix
 new file mode 100644
-index 000000000000..cc2d7218bd4c
+index 000000000000..2cbcbdd7faa0
 --- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/package.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/pt/pt/package.nix
+@@ -0,0 +1,18 @@
 +{ lib, bundlerApp, bundlerUpdateScript }:
 +
 +bundlerApp {
-+  pname = "taskjuggler";
++  pname = "pt";
 +  gemdir = ./.;
++  exes = [ "pt" ];
 +
-+  exes = [
-+    "tj3" "tj3client" "tj3d" "tj3man" "tj3ss_receiver" "tj3ss_sender"
-+    "tj3ts_receiver" "tj3ts_sender" "tj3ts_summary" "tj3webd"
-+  ];
-+
-+  passthru.updateScript = bundlerUpdateScript "taskjuggler";
++  passthru.updateScript = bundlerUpdateScript "pt";
 +
 +  meta = with lib; {
-+    description = "Modern and powerful project management tool";
-+    homepage    = "https://taskjuggler.org/";
-+    license     = licenses.gpl2;
++    description = "Minimalist command-line Pivotal Tracker client";
++    homepage    = "http://www.github.com/raul/pt";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ ebzzry manveru nicknovitski ];
 +    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ manveru nicknovitski ];
++    mainProgram = "pt";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f7cdb158dd2..854f3cee8d67 100644
+index 854f3cee8d67..820e2eea4bcc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15955,7 +15955,6 @@ with pkgs;
-   teamspeak5_client = callPackage ../applications/networking/instant-messengers/teamspeak/client5.nix { };
-   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
+@@ -18679,7 +18679,6 @@ with pkgs;
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreFoundation Security;
+   };
  
--  taskjuggler = callPackage ../applications/misc/taskjuggler { };
+-  pt = callPackage ../applications/misc/pt { };
  
-   telegram-desktop = kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop {
-     stdenv = if stdenv.hostPlatform.isDarwin
+   pyupgrade = with python3Packages; toPythonApplication pyupgrade;
+ 

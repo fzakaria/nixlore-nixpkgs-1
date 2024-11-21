@@ -1,52 +1,58 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubo: 0.29.0 -> 0.32.1
-Date: Thu, 21 Nov 2024 18:40:26 +0000
-Message-ID: <357960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kubo: 0.29.0 -> 0.30.0
+Date: Thu, 21 Nov 2024 18:40:27 +0000
+Message-ID: <357960.patch.5742cb2a483f@nixpkgs.nixlore.dev>
+In-Reply-To: <357960@nixpkgs.nixlore.dev>
+References: <357960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357960/commits/5742cb2a483f90917eca2fc38a47cd7745a1495b
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ipfs/kubo/releases/tag/v0.30.0
-https://github.com/ipfs/kubo/releases/tag/v0.31.0
-https://github.com/ipfs/kubo/releases/tag/v0.32.0
-https://github.com/ipfs/kubo/releases/tag/v0.32.1
-
-Closes #341513.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/network-filesystems/kubo.nix | 2 ++
+ pkgs/by-name/ku/kubo/package.nix                    | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357960
-base-commit: 50bbfb5788f82535cdd5046cf1aa7c9da588a258
+diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+index 3b0555b3a874..0c2e14c3a2b3 100644
+--- a/nixos/modules/services/network-filesystems/kubo.nix
++++ b/nixos/modules/services/network-filesystems/kubo.nix
+@@ -192,8 +192,10 @@ in
+                 "/ip6/::/tcp/4001"
+                 "/ip4/0.0.0.0/udp/4001/quic-v1"
+                 "/ip4/0.0.0.0/udp/4001/quic-v1/webtransport"
++                "/ip4/0.0.0.0/udp/4001/webrtc-direct"
+                 "/ip6/::/udp/4001/quic-v1"
+                 "/ip6/::/udp/4001/quic-v1/webtransport"
++                "/ip6/::/udp/4001/webrtc-direct"
+               ];
+               description = "Where Kubo listens for incoming p2p connections";
+             };
+diff --git a/pkgs/by-name/ku/kubo/package.nix b/pkgs/by-name/ku/kubo/package.nix
+index 9cec847406b9..d2d7008ac617 100644
+--- a/pkgs/by-name/ku/kubo/package.nix
++++ b/pkgs/by-name/ku/kubo/package.nix
+@@ -7,15 +7,15 @@
+ 
+ buildGoModule rec {
+   pname = "kubo";
+-  version = "0.29.0"; # When updating, also check if the repo version changed and adjust repoVersion below
++  version = "0.30.0"; # When updating, also check if the repo version changed and adjust repoVersion below
+   rev = "v${version}";
+ 
+-  passthru.repoVersion = "15"; # Also update kubo-migrator-unwrapped and kubo-fs-repo-migrations when changing the repo version
++  passthru.repoVersion = "16"; # Also update kubo-migrator when changing the repo version
+ 
+   # Kubo makes changes to its source tarball that don't match the git source.
+   src = fetchurl {
+     url = "https://github.com/ipfs/kubo/releases/download/${rev}/kubo-source.tar.gz";
+-    hash = "sha256-udCVyA3NN3RCmVtdIjccfy/RymvrsGJoxlF8DiapP4g=";
++    hash = "sha256-+GO23A9DHIHuKzGNkPLBNvvPzFL3FfQYRYu9TfPii08=";
+   };
+ 
+   # tarball contains multiple files/directories

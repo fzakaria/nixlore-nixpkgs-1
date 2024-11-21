@@ -1,27 +1,21 @@
 From: "tdeebswihart" <tdeebswihart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shntool: 3.0.10 -> 3.0.10+git20130108.4ca41f4-1
-Date: Thu, 21 Nov 2024 20:01:45 +0000
-Message-ID: <357635.rc1852791502@nixpkgs.nixlore.dev>
-In-Reply-To: <357635.rc1852499459@nixpkgs.nixlore.dev>
-References: <357635@nixpkgs.nixlore.dev> <357635.rc1852499459@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 20:03:11 +0000
+Message-ID: <357635.c2492155303@nixpkgs.nixlore.dev>
+In-Reply-To: <357635@nixpkgs.nixlore.dev>
+References: <357635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357635#discussion_r1852791502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357635#issuecomment-2492155303
 X-GitHub-Login: tdeebswihart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shntool/package.nix b/pkgs/by-name/sh/shntool/package.nix
-> @@ -1,19 +1,27 @@
-> [...]
-> +    repo = "shntool";
-> +    rev = "debian/${version}";
-> +    sha256 = "sha256-Qn4LwVx34EhypiZDIxuveNhePigkuiICn1nBukoQf5Y=";
->    };
->  
->    buildInputs = [ flac ];
->  
-> +  #patches = map fetchurl (import ./debian-patches.nix);
+> Thanks for submitting this!
+> 
+> Changes look good.
+> 
+> I haven't tested it with my workflows; in the unlikely chance something breaks we can fix it up later.
 
-Whoops! Thanks
+Sounds good! I've removed the commented-out patches line (that predated pulling the debian sources directly), so it's good to go

@@ -1,655 +1,525 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/17] botamusique: move to by-name
-Date: Thu, 21 Nov 2024 08:48:33 +0000
-Message-ID: <357828.patch.427ffbc994f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/17] loudgain: move to by-name
+Date: Thu, 21 Nov 2024 08:48:34 +0000
+Message-ID: <357828.patch.fb61e646af00@nixpkgs.nixlore.dev>
 In-Reply-To: <357828@nixpkgs.nixlore.dev>
 References: <357828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/427ffbc994f51b26922b47e25bf3c97bdedd7c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/fb61e646af0033d107b479e4952641fc1a7988b6
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../botamusique/catch-invalid-versions.patch  |  24 +++
- .../bo/botamusique/no-runtime-update.patch    |  12 ++
- pkgs/by-name/bo/botamusique/package.nix       | 157 ++++++++++++++++++
- pkgs/by-name/bo/botamusique/src.json          |  13 ++
- .../unconditional-relative-state-paths.patch  |  22 +++
- .../botamusique/catch-invalid-versions.patch  |  24 ---
- pkgs/tools/audio/botamusique/default.nix      | 157 ------------------
- .../audio/botamusique/no-runtime-update.patch |  12 --
- pkgs/tools/audio/botamusique/src.json         |  13 --
- .../unconditional-relative-state-paths.patch  |  22 ---
- pkgs/top-level/all-packages.nix               |  13 --
- 11 files changed, 228 insertions(+), 241 deletions(-)
- create mode 100644 pkgs/by-name/bo/botamusique/catch-invalid-versions.patch
- create mode 100644 pkgs/by-name/bo/botamusique/no-runtime-update.patch
- create mode 100644 pkgs/by-name/bo/botamusique/package.nix
- create mode 100644 pkgs/by-name/bo/botamusique/src.json
- create mode 100644 pkgs/by-name/bo/botamusique/unconditional-relative-state-paths.patch
- delete mode 100644 pkgs/tools/audio/botamusique/catch-invalid-versions.patch
- delete mode 100644 pkgs/tools/audio/botamusique/default.nix
- delete mode 100644 pkgs/tools/audio/botamusique/no-runtime-update.patch
- delete mode 100644 pkgs/tools/audio/botamusique/src.json
- delete mode 100644 pkgs/tools/audio/botamusique/unconditional-relative-state-paths.patch
+ pkgs/by-name/lo/loudgain/fix-gcc-14.patch     |  23 ++++
+ pkgs/by-name/lo/loudgain/package.nix          |  40 ++++++
+ .../lo/loudgain/support-ffmpeg-5.patch        |  29 +++++
+ .../lo/loudgain/support-ffmpeg-7.patch        | 123 ++++++++++++++++++
+ pkgs/tools/audio/loudgain/default.nix         |  40 ------
+ pkgs/tools/audio/loudgain/fix-gcc-14.patch    |  23 ----
+ .../audio/loudgain/support-ffmpeg-5.patch     |  29 -----
+ .../audio/loudgain/support-ffmpeg-7.patch     | 123 ------------------
+ pkgs/top-level/all-packages.nix               |   2 -
+ 9 files changed, 215 insertions(+), 217 deletions(-)
+ create mode 100644 pkgs/by-name/lo/loudgain/fix-gcc-14.patch
+ create mode 100644 pkgs/by-name/lo/loudgain/package.nix
+ create mode 100644 pkgs/by-name/lo/loudgain/support-ffmpeg-5.patch
+ create mode 100644 pkgs/by-name/lo/loudgain/support-ffmpeg-7.patch
+ delete mode 100644 pkgs/tools/audio/loudgain/default.nix
+ delete mode 100644 pkgs/tools/audio/loudgain/fix-gcc-14.patch
+ delete mode 100644 pkgs/tools/audio/loudgain/support-ffmpeg-5.patch
+ delete mode 100644 pkgs/tools/audio/loudgain/support-ffmpeg-7.patch
 
-diff --git a/pkgs/by-name/bo/botamusique/catch-invalid-versions.patch b/pkgs/by-name/bo/botamusique/catch-invalid-versions.patch
+diff --git a/pkgs/by-name/lo/loudgain/fix-gcc-14.patch b/pkgs/by-name/lo/loudgain/fix-gcc-14.patch
 new file mode 100644
-index 000000000000..39b9aae8514c
+index 000000000000..eed9e6cc2638
 --- /dev/null
-+++ b/pkgs/by-name/bo/botamusique/catch-invalid-versions.patch
-@@ -0,0 +1,24 @@
-+diff --git a/mumbleBot.py b/mumbleBot.py
-+index 11bc480..7395f41 100644
-+--- a/mumbleBot.py
-++++ b/mumbleBot.py
-+@@ -188,11 +188,14 @@ class MumbleBot:
-+             th.start()
-+ 
-+         last_startup_version = var.db.get("bot", "version", fallback=None)
-+-        if not last_startup_version or version.parse(last_startup_version) < version.parse(self.version):
-+-            var.db.set("bot", "version", self.version)
-+-            if var.config.getboolean("bot", "auto_check_update"):
-+-                changelog = util.fetch_changelog()
-+-                self.send_channel_msg(tr("update_successful", version=self.version, changelog=changelog))
-++        try:
-++            if not last_startup_version or version.parse(last_startup_version) < version.parse(self.version):
-++                var.db.set("bot", "version", self.version)
-++                if var.config.getboolean("bot", "auto_check_update"):
-++                    changelog = util.fetch_changelog()
-++                    self.send_channel_msg(tr("update_successful", version=self.version, changelog=changelog))
-++        except version.InvalidVersion:
-++            pass
-+ 
-+     # Set the CTRL+C shortcut
-+     def ctrl_caught(self, signal, frame):
-diff --git a/pkgs/by-name/bo/botamusique/no-runtime-update.patch b/pkgs/by-name/bo/botamusique/no-runtime-update.patch
-new file mode 100644
-index 000000000000..8fc8580fce83
---- /dev/null
-+++ b/pkgs/by-name/bo/botamusique/no-runtime-update.patch
-@@ -0,0 +1,12 @@
-+diff --git a/util.py b/util.py
-+index bfec1ed..5147757 100644
-+--- a/util.py
-++++ b/util.py
-+@@ -132,6 +132,7 @@ def check_update(current_version):
-+ 
-+ 
-+ def update(current_version):
-++    return "Can't update Nix installation at runtime"
-+     global log
-+ 
-+     target = var.config.get('bot', 'target_version')
-diff --git a/pkgs/by-name/bo/botamusique/package.nix b/pkgs/by-name/bo/botamusique/package.nix
-new file mode 100644
-index 000000000000..86cb6e222945
---- /dev/null
-+++ b/pkgs/by-name/bo/botamusique/package.nix
-@@ -0,0 +1,157 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, python3Packages
-+, ffmpeg-headless
-+, makeWrapper
-+, nixosTests
-+, nodejs
-+, npmHooks
-+, fetchNpmDeps
++++ b/pkgs/by-name/lo/loudgain/fix-gcc-14.patch
+@@ -0,0 +1,23 @@
++From ad9c7f8ddf0907d408b3d2fbf4d00ecb55af8d13 Mon Sep 17 00:00:00 2001
++From: Hugh McMaster <hugh.mcmaster@outlook.com>
++Date: Mon, 29 Jul 2024 23:13:16 +1000
++Subject: [PATCH] src/scan.c: Declare "AVCodec" to be "const AVCodec"
 +
-+# For the update script
-+, coreutils
-+, curl
-+, nix-prefetch-git
-+, prefetch-npm-deps
-+, jq
-+, writeShellScript
-+}:
-+let
-+  srcJson = lib.importJSON ./src.json;
-+  src = fetchFromGitHub {
-+    owner = "azlux";
-+    repo = "botamusique";
-+    inherit (srcJson) rev sha256;
-+  };
++This fixes compilation with GCC-14.
++---
++ src/scan.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+  # Python needed to instantiate the html templates
-+  buildPython = python3Packages.python.withPackages (ps: [ ps.jinja2 ]);
-+in
++diff --git a/src/scan.c b/src/scan.c
++index 85b36b3..e02ed86 100644
++--- a/src/scan.c
+++++ b/src/scan.c
++@@ -115,7 +115,7 @@ int scan_file(const char *file, unsigned index) {
++ 
++ 	AVFormatContext *container = NULL;
++ 
++-	AVCodec *codec;
+++	const AVCodec *codec;
++ 	AVCodecContext *ctx;
++ 
++ 	AVFrame *frame;
+diff --git a/pkgs/by-name/lo/loudgain/package.nix b/pkgs/by-name/lo/loudgain/package.nix
+new file mode 100644
+index 000000000000..2794ba52e89e
+--- /dev/null
++++ b/pkgs/by-name/lo/loudgain/package.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, ffmpeg, libebur128
++, libresample, taglib, zlib }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "botamusique";
-+  version = srcJson.version;
++  pname = "loudgain";
++  version = "0.6.8";
 +
-+  inherit src;
-+
-+  npmDeps = fetchNpmDeps {
-+    src = "${src}/web";
-+    hash = srcJson.npmDepsHash;
++  src = fetchFromGitHub {
++    owner = "Moonbase59";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-XLj+n0GlY/GAkJlW2JVMd0jxMzgdv/YeSTuF6QUIGwU=";
 +  };
-+
-+  npmRoot = "web";
 +
 +  patches = [
-+    # botamusique by default resolves relative state paths by first checking
-+    # whether it exists in the working directory, then falls back to using the
-+    # installation directory. With Nix however, the installation directory is
-+    # not writable, so that won't work. So we change this so that it uses
-+    # relative paths unconditionally, whether they exist or not.
-+    ./unconditional-relative-state-paths.patch
++    # src/scan.c: Only call av_register_all() if using libavformat < 58.9.100
++    # https://github.com/Moonbase59/loudgain/pull/50
++    ./support-ffmpeg-5.patch
 +
-+    # We can't update the package at runtime with NixOS, so this patch makes
-+    # the !update command mention that
-+    ./no-runtime-update.patch
++    # src/scan.c: Declare "AVCodec" to be "const AVCodec"
++    # https://github.com/Moonbase59/loudgain/pull/65
++    ./fix-gcc-14.patch
 +
-+    # Fix passing of invalid "git" version into version.parse, which results
-+    # in an InvalidVersion exception. The upstream fix is insufficient, so
-+    # we carry the correct patch downstream for now.
-+    ./catch-invalid-versions.patch
++    # src/scan.c: Update for FFmpeg 7.0
++    # https://github.com/Moonbase59/loudgain/pull/66
++    ./support-ffmpeg-7.patch
 +  ];
 +
-+  postPatch = ''
-+    # However, the function that's patched above is also used for
-+    # configuration.default.ini, which is in the installation directory
-+    # after all. So we need to counter-patch it here so it can find it absolutely
-+    substituteInPlace mumbleBot.py \
-+      --replace "configuration.default.ini" "$out/share/botamusique/configuration.default.ini" \
-+      --replace "version = 'git'" "version = '${version}'"
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ ffmpeg libebur128 libresample taglib zlib ];
++
++  postInstall = ''
++    sed -e "1aPATH=$out/bin:\$PATH" -i "$out/bin/rgbpm"
 +  '';
 +
-+  NODE_OPTIONS = "--openssl-legacy-provider";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    nodejs
-+    npmHooks.npmConfigHook
-+    python3Packages.wrapPython
-+  ];
-+
-+  pythonPath = with python3Packages; [
-+    flask
-+    magic
-+    mutagen
-+    packaging
-+    pillow
-+    pymumble
-+    pyradios
-+    requests
-+    yt-dlp
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # Generates artifacts in ./static
-+    (
-+      cd web
-+      npm run build
-+    )
-+
-+    # Fills out http templates
-+    ${buildPython}/bin/python scripts/translate_templates.py --lang-dir lang/ --template-dir templates/
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share $out/bin
-+    cp -r . $out/share/botamusique
-+    chmod +x $out/share/botamusique/mumbleBot.py
-+    wrapPythonProgramsIn $out/share/botamusique "$out $pythonPath"
-+
-+    # Convenience binary and wrap with ffmpeg dependency
-+    makeWrapper $out/share/botamusique/mumbleBot.py $out/bin/botamusique \
-+      --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = writeShellScript "botamusique-updater" ''
-+    export PATH=${lib.makeBinPath [ coreutils curl nix-prefetch-git jq prefetch-npm-deps ]}
-+    set -ex
-+
-+    OWNER=azlux
-+    REPO=botamusique
-+    VERSION="$(curl https://api.github.com/repos/$OWNER/$REPO/releases/latest | jq -r '.tag_name')"
-+
-+    nix-prefetch-git --rev "$VERSION" --url https://github.com/$OWNER/$REPO | \
-+      jq > "${toString ./src.json}" \
-+        --arg version "$VERSION" \
-+        '.version |= $version'
-+    path="$(jq '.path' -r < "${toString ./src.json}")"
-+
-+    tmp="$(mktemp -d)"
-+    trap 'rm -rf "$tmp"' exit
-+
-+    npmHash="$(prefetch-npm-deps $path/web/package-lock.json)"
-+    jq '. + { npmDepsHash: "'"$npmHash"'" }' < "${toString ./src.json}" > "$tmp/src.json"
-+    mv "$tmp/src.json" "${toString ./src.json}"
-+  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) botamusique;
-+  };
-+
-+  meta = with lib; {
-+    description = "Bot to play youtube / soundcloud / radio / local music on Mumble";
-+    homepage = "https://github.com/azlux/botamusique";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+    maintainers = [ ];
-+    mainProgram = "botamusique";
++  meta = src.meta // {
++    license = lib.licenses.free;
++    maintainers = with lib.maintainers; [ ehmry ];
 +  };
 +}
-diff --git a/pkgs/by-name/bo/botamusique/src.json b/pkgs/by-name/bo/botamusique/src.json
+diff --git a/pkgs/by-name/lo/loudgain/support-ffmpeg-5.patch b/pkgs/by-name/lo/loudgain/support-ffmpeg-5.patch
 new file mode 100644
-index 000000000000..034129ab9956
+index 000000000000..a35d259e0e7b
 --- /dev/null
-+++ b/pkgs/by-name/bo/botamusique/src.json
-@@ -0,0 +1,13 @@
-+{
-+  "url": "https://github.com/azlux/botamusique",
-+  "rev": "9b9b4e40ce7b077ebfa3b9be08d32025d1e43bc3",
-+  "date": "2021-10-27T02:29:59+02:00",
-+  "path": "/nix/store/9gxn2bw0757yrmx0xhhwq642lixyy88x-botamusique",
-+  "sha256": "07n6nyi84ddqp2x8xrds7q83yfqapl5qhkcprzjsmvxhv4a3ar8q",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false,
-+  "version": "7.2.2",
-+  "npmDepsHash": "sha256-IzEO7TFqIZUkhNGf0pnHbK/WFexF27RPD9lkYvmFmDw="
-+}
-diff --git a/pkgs/by-name/bo/botamusique/unconditional-relative-state-paths.patch b/pkgs/by-name/bo/botamusique/unconditional-relative-state-paths.patch
-new file mode 100644
-index 000000000000..3642a034fc88
---- /dev/null
-+++ b/pkgs/by-name/bo/botamusique/unconditional-relative-state-paths.patch
-@@ -0,0 +1,22 @@
-+diff --git a/util.py b/util.py
-+index bfec1ed..0546772 100644
-+--- a/util.py
-++++ b/util.py
-+@@ -22,16 +22,7 @@ log = logging.getLogger("bot")
-+ 
-+ 
-+ def solve_filepath(path):
-+-    if not path:
-+-        return ''
++++ b/pkgs/by-name/lo/loudgain/support-ffmpeg-5.patch
+@@ -0,0 +1,29 @@
++From 977332e9e45477b1b41a5af7a2484f92b340413b Mon Sep 17 00:00:00 2001
++From: Hugh McMaster <hugh.mcmaster@outlook.com>
++Date: Thu, 1 Sep 2022 14:44:17 +1000
++Subject: [PATCH] src/scan.c: Only call av_register_all() if using libavformat
++ < 58.9.100
++
++This function is deprecated.
++
++Thanks to Leigh Scott for suggesting this patch.
++---
++ src/scan.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/src/scan.c b/src/scan.c
++index 85b36b3..ee72cf8 100644
++--- a/src/scan.c
+++++ b/src/scan.c
++@@ -69,9 +69,9 @@ int scan_init(unsigned nb_files) {
++ 	 * It is now useless
++ 	 * https://github.com/FFmpeg/FFmpeg/blob/70d25268c21cbee5f08304da95be1f647c630c15/doc/APIchanges#L86
++ 	 */
++-  if (avformat_version() < AV_VERSION_INT(58,9,100))
+++#if LIBAVFORMAT_VERSION_INT < AV_VERSION_INT(58,9,100)
++     av_register_all();
 +-
-+-    if path[0] == '/':
-+-        return path
-+-    elif os.path.exists(path):
-+-        return path
-+-    else:
-+-        mydir = os.path.dirname(os.path.realpath(__file__))
-+-        return mydir + '/' + path
-++    return path
+++#endif
++ 	av_log_set_callback(scan_av_log);
 + 
++ 	scan_nb_files = nb_files;
+diff --git a/pkgs/by-name/lo/loudgain/support-ffmpeg-7.patch b/pkgs/by-name/lo/loudgain/support-ffmpeg-7.patch
+new file mode 100644
+index 000000000000..25b70e8ef48b
+--- /dev/null
++++ b/pkgs/by-name/lo/loudgain/support-ffmpeg-7.patch
+@@ -0,0 +1,123 @@
++From 50741b98fb4b932759f05e8d208d80d93bcc8261 Mon Sep 17 00:00:00 2001
++From: Hugh McMaster <hugh.mcmaster@outlook.com>
++Date: Mon, 29 Jul 2024 23:15:35 +1000
++Subject: [PATCH] src/scan.c: Update for FFmpeg 7.0
++
++---
++ src/scan.c | 40 +++++++++++++++++++++-------------------
++ 1 file changed, 21 insertions(+), 19 deletions(-)
++
++diff --git a/src/scan.c b/src/scan.c
++index 85b36b3..91eb261 100644
++--- a/src/scan.c
+++++ b/src/scan.c
++@@ -119,7 +119,7 @@ int scan_file(const char *file, unsigned index) {
++ 	AVCodecContext *ctx;
 + 
-+ def get_recursive_file_list_sorted(path):
-diff --git a/pkgs/tools/audio/botamusique/catch-invalid-versions.patch b/pkgs/tools/audio/botamusique/catch-invalid-versions.patch
++ 	AVFrame *frame;
++-	AVPacket packet;
+++	AVPacket *packet;
++ 
++ 	SwrContext *swr;
++ 
++@@ -177,8 +177,8 @@ int scan_file(const char *file, unsigned index) {
++ 	}
++ 
++   // try to get default channel layout (they aren’t specified in .wav files)
++-  if (!ctx->channel_layout)
++-    ctx->channel_layout = av_get_default_channel_layout(ctx->channels);
+++  if (ctx->ch_layout.order == AV_CHANNEL_ORDER_UNSPEC)
+++    av_channel_layout_default(&ctx->ch_layout, ctx->ch_layout.nb_channels);
++ 
++   // show some information about the file
++   // only show bits/sample where it makes sense
++@@ -187,21 +187,21 @@ int scan_file(const char *file, unsigned index) {
++     snprintf(infotext, sizeof(infotext), "%d bit, ",
++       ctx->bits_per_raw_sample > 0 ? ctx->bits_per_raw_sample : ctx->bits_per_coded_sample);
++   }
++-  av_get_channel_layout_string(infobuf, sizeof(infobuf), -1, ctx->channel_layout);
+++  av_channel_layout_describe(&ctx->ch_layout, infobuf, sizeof(infobuf));
++   ok_printf("Stream #%d: %s, %s%d Hz, %d ch, %s",
++-    stream_id, codec->long_name, infotext, ctx->sample_rate, ctx->channels, infobuf);
+++    stream_id, codec->long_name, infotext, ctx->sample_rate, ctx->ch_layout.nb_channels, infobuf);
++ 
++ 	scan_codecs[index] = codec -> id;
++ 
++-	av_init_packet(&packet);
+++	packet = av_packet_alloc();
++ 
++-	packet.data = buffer;
++-	packet.size = buffer_size;
+++	packet->data = buffer;
+++	packet->size = buffer_size;
++ 
++ 	swr = swr_alloc();
++ 
++ 	*ebur128 = ebur128_init(
++-		ctx -> channels, ctx -> sample_rate,
+++		ctx->ch_layout.nb_channels, ctx->sample_rate,
++ 		EBUR128_MODE_S | EBUR128_MODE_I | EBUR128_MODE_LRA |
++ 		EBUR128_MODE_SAMPLE_PEAK | EBUR128_MODE_TRUE_PEAK
++ 	);
++@@ -222,10 +222,10 @@ int scan_file(const char *file, unsigned index) {
++ 
++ 	progress_bar(0, 0, 0, 0);
++ 
++-	while (av_read_frame(container, &packet) >= 0) {
++-		if (packet.stream_index == stream_id) {
+++	while (av_read_frame(container, packet) >= 0) {
+++		if (packet->stream_index == stream_id) {
++ 
++-      rc = avcodec_send_packet(ctx, &packet);
+++      rc = avcodec_send_packet(ctx, packet);
++       if (rc < 0) {
++         err_printf("Error while sending a packet to the decoder");
++         break;
++@@ -252,7 +252,7 @@ int scan_file(const char *file, unsigned index) {
++       av_frame_unref(frame);
++     }
++ 
++-		av_packet_unref(&packet);
+++		av_packet_unref(packet);
++ 	}
++ 
++   // complete progress bar for very short files (only cosmetic)
++@@ -263,9 +263,11 @@ int scan_file(const char *file, unsigned index) {
++ 
++ 	av_frame_free(&frame);
++ 
+++        av_packet_free(&packet);
+++
++ 	swr_free(&swr);
++ 
++-	avcodec_close(ctx);
+++	avcodec_free_context(&ctx);
++ 
++ 	avformat_close_input(&container);
++ 
++@@ -413,12 +415,12 @@ static void scan_frame(ebur128_state *ebur128, AVFrame *frame,
++ 	int                 out_linesize;
++ 	enum AVSampleFormat out_fmt = AV_SAMPLE_FMT_S16;
++ 
++-	av_opt_set_channel_layout(swr, "in_channel_layout", frame -> channel_layout, 0);
++-	av_opt_set_channel_layout(swr, "out_channel_layout", frame -> channel_layout, 0);
+++	av_opt_set_chlayout(swr, "in_chlayout", &frame->ch_layout, 0);
+++	av_opt_set_chlayout(swr, "out_chlayout", &frame->ch_layout, 0);
++ 
++   // add channel count to properly handle .wav reading
++-  av_opt_set_int(swr, "in_channel_count",  frame -> channels, 0);
++-  av_opt_set_int(swr, "out_channel_count", frame -> channels, 0);
+++  av_opt_set_int(swr, "in_channel_count",  frame->ch_layout.nb_channels, 0);
+++  av_opt_set_int(swr, "out_channel_count", frame->ch_layout.nb_channels, 0);
++ 
++   av_opt_set_int(swr, "in_sample_rate", frame -> sample_rate, 0);
++   av_opt_set_int(swr, "out_sample_rate", frame -> sample_rate, 0);
++@@ -434,7 +436,7 @@ static void scan_frame(ebur128_state *ebur128, AVFrame *frame,
++ 	}
++ 
++ 	out_size = av_samples_get_buffer_size(
++-		&out_linesize, frame -> channels, frame -> nb_samples, out_fmt, 0
+++		&out_linesize, frame->ch_layout.nb_channels, frame->nb_samples, out_fmt, 0
++ 	);
++ 
++ 	out_data = av_malloc(out_size);
+diff --git a/pkgs/tools/audio/loudgain/default.nix b/pkgs/tools/audio/loudgain/default.nix
 deleted file mode 100644
-index 39b9aae8514c..000000000000
---- a/pkgs/tools/audio/botamusique/catch-invalid-versions.patch
+index 2794ba52e89e..000000000000
+--- a/pkgs/tools/audio/loudgain/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/mumbleBot.py b/mumbleBot.py
--index 11bc480..7395f41 100644
----- a/mumbleBot.py
--+++ b/mumbleBot.py
--@@ -188,11 +188,14 @@ class MumbleBot:
--             th.start()
-- 
--         last_startup_version = var.db.get("bot", "version", fallback=None)
---        if not last_startup_version or version.parse(last_startup_version) < version.parse(self.version):
---            var.db.set("bot", "version", self.version)
---            if var.config.getboolean("bot", "auto_check_update"):
---                changelog = util.fetch_changelog()
---                self.send_channel_msg(tr("update_successful", version=self.version, changelog=changelog))
--+        try:
--+            if not last_startup_version or version.parse(last_startup_version) < version.parse(self.version):
--+                var.db.set("bot", "version", self.version)
--+                if var.config.getboolean("bot", "auto_check_update"):
--+                    changelog = util.fetch_changelog()
--+                    self.send_channel_msg(tr("update_successful", version=self.version, changelog=changelog))
--+        except version.InvalidVersion:
--+            pass
-- 
--     # Set the CTRL+C shortcut
--     def ctrl_caught(self, signal, frame):
-diff --git a/pkgs/tools/audio/botamusique/default.nix b/pkgs/tools/audio/botamusique/default.nix
-deleted file mode 100644
-index 86cb6e222945..000000000000
---- a/pkgs/tools/audio/botamusique/default.nix
-+++ /dev/null
-@@ -1,157 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, python3Packages
--, ffmpeg-headless
--, makeWrapper
--, nixosTests
--, nodejs
--, npmHooks
--, fetchNpmDeps
--
--# For the update script
--, coreutils
--, curl
--, nix-prefetch-git
--, prefetch-npm-deps
--, jq
--, writeShellScript
--}:
--let
--  srcJson = lib.importJSON ./src.json;
--  src = fetchFromGitHub {
--    owner = "azlux";
--    repo = "botamusique";
--    inherit (srcJson) rev sha256;
--  };
--
--  # Python needed to instantiate the html templates
--  buildPython = python3Packages.python.withPackages (ps: [ ps.jinja2 ]);
--in
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, ffmpeg, libebur128
+-, libresample, taglib, zlib }:
 -
 -stdenv.mkDerivation rec {
--  pname = "botamusique";
--  version = srcJson.version;
+-  pname = "loudgain";
+-  version = "0.6.8";
 -
--  inherit src;
--
--  npmDeps = fetchNpmDeps {
--    src = "${src}/web";
--    hash = srcJson.npmDepsHash;
+-  src = fetchFromGitHub {
+-    owner = "Moonbase59";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-XLj+n0GlY/GAkJlW2JVMd0jxMzgdv/YeSTuF6QUIGwU=";
 -  };
--
--  npmRoot = "web";
 -
 -  patches = [
--    # botamusique by default resolves relative state paths by first checking
--    # whether it exists in the working directory, then falls back to using the
--    # installation directory. With Nix however, the installation directory is
--    # not writable, so that won't work. So we change this so that it uses
--    # relative paths unconditionally, whether they exist or not.
--    ./unconditional-relative-state-paths.patch
+-    # src/scan.c: Only call av_register_all() if using libavformat < 58.9.100
+-    # https://github.com/Moonbase59/loudgain/pull/50
+-    ./support-ffmpeg-5.patch
 -
--    # We can't update the package at runtime with NixOS, so this patch makes
--    # the !update command mention that
--    ./no-runtime-update.patch
+-    # src/scan.c: Declare "AVCodec" to be "const AVCodec"
+-    # https://github.com/Moonbase59/loudgain/pull/65
+-    ./fix-gcc-14.patch
 -
--    # Fix passing of invalid "git" version into version.parse, which results
--    # in an InvalidVersion exception. The upstream fix is insufficient, so
--    # we carry the correct patch downstream for now.
--    ./catch-invalid-versions.patch
+-    # src/scan.c: Update for FFmpeg 7.0
+-    # https://github.com/Moonbase59/loudgain/pull/66
+-    ./support-ffmpeg-7.patch
 -  ];
 -
--  postPatch = ''
--    # However, the function that's patched above is also used for
--    # configuration.default.ini, which is in the installation directory
--    # after all. So we need to counter-patch it here so it can find it absolutely
--    substituteInPlace mumbleBot.py \
--      --replace "configuration.default.ini" "$out/share/botamusique/configuration.default.ini" \
--      --replace "version = 'git'" "version = '${version}'"
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ ffmpeg libebur128 libresample taglib zlib ];
+-
+-  postInstall = ''
+-    sed -e "1aPATH=$out/bin:\$PATH" -i "$out/bin/rgbpm"
 -  '';
 -
--  NODE_OPTIONS = "--openssl-legacy-provider";
--
--  nativeBuildInputs = [
--    makeWrapper
--    nodejs
--    npmHooks.npmConfigHook
--    python3Packages.wrapPython
--  ];
--
--  pythonPath = with python3Packages; [
--    flask
--    magic
--    mutagen
--    packaging
--    pillow
--    pymumble
--    pyradios
--    requests
--    yt-dlp
--  ];
--
--  buildPhase = ''
--    runHook preBuild
--
--    # Generates artifacts in ./static
--    (
--      cd web
--      npm run build
--    )
--
--    # Fills out http templates
--    ${buildPython}/bin/python scripts/translate_templates.py --lang-dir lang/ --template-dir templates/
--
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share $out/bin
--    cp -r . $out/share/botamusique
--    chmod +x $out/share/botamusique/mumbleBot.py
--    wrapPythonProgramsIn $out/share/botamusique "$out $pythonPath"
--
--    # Convenience binary and wrap with ffmpeg dependency
--    makeWrapper $out/share/botamusique/mumbleBot.py $out/bin/botamusique \
--      --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = writeShellScript "botamusique-updater" ''
--    export PATH=${lib.makeBinPath [ coreutils curl nix-prefetch-git jq prefetch-npm-deps ]}
--    set -ex
--
--    OWNER=azlux
--    REPO=botamusique
--    VERSION="$(curl https://api.github.com/repos/$OWNER/$REPO/releases/latest | jq -r '.tag_name')"
--
--    nix-prefetch-git --rev "$VERSION" --url https://github.com/$OWNER/$REPO | \
--      jq > "${toString ./src.json}" \
--        --arg version "$VERSION" \
--        '.version |= $version'
--    path="$(jq '.path' -r < "${toString ./src.json}")"
--
--    tmp="$(mktemp -d)"
--    trap 'rm -rf "$tmp"' exit
--
--    npmHash="$(prefetch-npm-deps $path/web/package-lock.json)"
--    jq '. + { npmDepsHash: "'"$npmHash"'" }' < "${toString ./src.json}" > "$tmp/src.json"
--    mv "$tmp/src.json" "${toString ./src.json}"
--  '';
--
--  passthru.tests = {
--    inherit (nixosTests) botamusique;
--  };
--
--  meta = with lib; {
--    description = "Bot to play youtube / soundcloud / radio / local music on Mumble";
--    homepage = "https://github.com/azlux/botamusique";
--    license = licenses.mit;
--    platforms = platforms.all;
--    maintainers = [ ];
--    mainProgram = "botamusique";
+-  meta = src.meta // {
+-    license = lib.licenses.free;
+-    maintainers = with lib.maintainers; [ ehmry ];
 -  };
 -}
-diff --git a/pkgs/tools/audio/botamusique/no-runtime-update.patch b/pkgs/tools/audio/botamusique/no-runtime-update.patch
+diff --git a/pkgs/tools/audio/loudgain/fix-gcc-14.patch b/pkgs/tools/audio/loudgain/fix-gcc-14.patch
 deleted file mode 100644
-index 8fc8580fce83..000000000000
---- a/pkgs/tools/audio/botamusique/no-runtime-update.patch
+index eed9e6cc2638..000000000000
+--- a/pkgs/tools/audio/loudgain/fix-gcc-14.patch
 +++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/util.py b/util.py
--index bfec1ed..5147757 100644
----- a/util.py
--+++ b/util.py
--@@ -132,6 +132,7 @@ def check_update(current_version):
+@@ -1,23 +0,0 @@
+-From ad9c7f8ddf0907d408b3d2fbf4d00ecb55af8d13 Mon Sep 17 00:00:00 2001
+-From: Hugh McMaster <hugh.mcmaster@outlook.com>
+-Date: Mon, 29 Jul 2024 23:13:16 +1000
+-Subject: [PATCH] src/scan.c: Declare "AVCodec" to be "const AVCodec"
+-
+-This fixes compilation with GCC-14.
+----
+- src/scan.c | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/src/scan.c b/src/scan.c
+-index 85b36b3..e02ed86 100644
+---- a/src/scan.c
+-+++ b/src/scan.c
+-@@ -115,7 +115,7 @@ int scan_file(const char *file, unsigned index) {
 - 
+- 	AVFormatContext *container = NULL;
 - 
-- def update(current_version):
--+    return "Can't update Nix installation at runtime"
--     global log
+--	AVCodec *codec;
+-+	const AVCodec *codec;
+- 	AVCodecContext *ctx;
 - 
--     target = var.config.get('bot', 'target_version')
-diff --git a/pkgs/tools/audio/botamusique/src.json b/pkgs/tools/audio/botamusique/src.json
+- 	AVFrame *frame;
+diff --git a/pkgs/tools/audio/loudgain/support-ffmpeg-5.patch b/pkgs/tools/audio/loudgain/support-ffmpeg-5.patch
 deleted file mode 100644
-index 034129ab9956..000000000000
---- a/pkgs/tools/audio/botamusique/src.json
+index a35d259e0e7b..000000000000
+--- a/pkgs/tools/audio/loudgain/support-ffmpeg-5.patch
 +++ /dev/null
-@@ -1,13 +0,0 @@
--{
--  "url": "https://github.com/azlux/botamusique",
--  "rev": "9b9b4e40ce7b077ebfa3b9be08d32025d1e43bc3",
--  "date": "2021-10-27T02:29:59+02:00",
--  "path": "/nix/store/9gxn2bw0757yrmx0xhhwq642lixyy88x-botamusique",
--  "sha256": "07n6nyi84ddqp2x8xrds7q83yfqapl5qhkcprzjsmvxhv4a3ar8q",
--  "fetchLFS": false,
--  "fetchSubmodules": false,
--  "deepClone": false,
--  "leaveDotGit": false,
--  "version": "7.2.2",
--  "npmDepsHash": "sha256-IzEO7TFqIZUkhNGf0pnHbK/WFexF27RPD9lkYvmFmDw="
--}
-diff --git a/pkgs/tools/audio/botamusique/unconditional-relative-state-paths.patch b/pkgs/tools/audio/botamusique/unconditional-relative-state-paths.patch
-deleted file mode 100644
-index 3642a034fc88..000000000000
---- a/pkgs/tools/audio/botamusique/unconditional-relative-state-paths.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/util.py b/util.py
--index bfec1ed..0546772 100644
----- a/util.py
--+++ b/util.py
--@@ -22,16 +22,7 @@ log = logging.getLogger("bot")
-- 
-- 
-- def solve_filepath(path):
---    if not path:
---        return ''
+@@ -1,29 +0,0 @@
+-From 977332e9e45477b1b41a5af7a2484f92b340413b Mon Sep 17 00:00:00 2001
+-From: Hugh McMaster <hugh.mcmaster@outlook.com>
+-Date: Thu, 1 Sep 2022 14:44:17 +1000
+-Subject: [PATCH] src/scan.c: Only call av_register_all() if using libavformat
+- < 58.9.100
+-
+-This function is deprecated.
+-
+-Thanks to Leigh Scott for suggesting this patch.
+----
+- src/scan.c | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/src/scan.c b/src/scan.c
+-index 85b36b3..ee72cf8 100644
+---- a/src/scan.c
+-+++ b/src/scan.c
+-@@ -69,9 +69,9 @@ int scan_init(unsigned nb_files) {
+- 	 * It is now useless
+- 	 * https://github.com/FFmpeg/FFmpeg/blob/70d25268c21cbee5f08304da95be1f647c630c15/doc/APIchanges#L86
+- 	 */
+--  if (avformat_version() < AV_VERSION_INT(58,9,100))
+-+#if LIBAVFORMAT_VERSION_INT < AV_VERSION_INT(58,9,100)
+-     av_register_all();
 --
---    if path[0] == '/':
---        return path
---    elif os.path.exists(path):
---        return path
---    else:
---        mydir = os.path.dirname(os.path.realpath(__file__))
---        return mydir + '/' + path
--+    return path
+-+#endif
+- 	av_log_set_callback(scan_av_log);
 - 
+- 	scan_nb_files = nb_files;
+diff --git a/pkgs/tools/audio/loudgain/support-ffmpeg-7.patch b/pkgs/tools/audio/loudgain/support-ffmpeg-7.patch
+deleted file mode 100644
+index 25b70e8ef48b..000000000000
+--- a/pkgs/tools/audio/loudgain/support-ffmpeg-7.patch
++++ /dev/null
+@@ -1,123 +0,0 @@
+-From 50741b98fb4b932759f05e8d208d80d93bcc8261 Mon Sep 17 00:00:00 2001
+-From: Hugh McMaster <hugh.mcmaster@outlook.com>
+-Date: Mon, 29 Jul 2024 23:15:35 +1000
+-Subject: [PATCH] src/scan.c: Update for FFmpeg 7.0
+-
+----
+- src/scan.c | 40 +++++++++++++++++++++-------------------
+- 1 file changed, 21 insertions(+), 19 deletions(-)
+-
+-diff --git a/src/scan.c b/src/scan.c
+-index 85b36b3..91eb261 100644
+---- a/src/scan.c
+-+++ b/src/scan.c
+-@@ -119,7 +119,7 @@ int scan_file(const char *file, unsigned index) {
+- 	AVCodecContext *ctx;
 - 
-- def get_recursive_file_list_sorted(path):
+- 	AVFrame *frame;
+--	AVPacket packet;
+-+	AVPacket *packet;
+- 
+- 	SwrContext *swr;
+- 
+-@@ -177,8 +177,8 @@ int scan_file(const char *file, unsigned index) {
+- 	}
+- 
+-   // try to get default channel layout (they aren’t specified in .wav files)
+--  if (!ctx->channel_layout)
+--    ctx->channel_layout = av_get_default_channel_layout(ctx->channels);
+-+  if (ctx->ch_layout.order == AV_CHANNEL_ORDER_UNSPEC)
+-+    av_channel_layout_default(&ctx->ch_layout, ctx->ch_layout.nb_channels);
+- 
+-   // show some information about the file
+-   // only show bits/sample where it makes sense
+-@@ -187,21 +187,21 @@ int scan_file(const char *file, unsigned index) {
+-     snprintf(infotext, sizeof(infotext), "%d bit, ",
+-       ctx->bits_per_raw_sample > 0 ? ctx->bits_per_raw_sample : ctx->bits_per_coded_sample);
+-   }
+--  av_get_channel_layout_string(infobuf, sizeof(infobuf), -1, ctx->channel_layout);
+-+  av_channel_layout_describe(&ctx->ch_layout, infobuf, sizeof(infobuf));
+-   ok_printf("Stream #%d: %s, %s%d Hz, %d ch, %s",
+--    stream_id, codec->long_name, infotext, ctx->sample_rate, ctx->channels, infobuf);
+-+    stream_id, codec->long_name, infotext, ctx->sample_rate, ctx->ch_layout.nb_channels, infobuf);
+- 
+- 	scan_codecs[index] = codec -> id;
+- 
+--	av_init_packet(&packet);
+-+	packet = av_packet_alloc();
+- 
+--	packet.data = buffer;
+--	packet.size = buffer_size;
+-+	packet->data = buffer;
+-+	packet->size = buffer_size;
+- 
+- 	swr = swr_alloc();
+- 
+- 	*ebur128 = ebur128_init(
+--		ctx -> channels, ctx -> sample_rate,
+-+		ctx->ch_layout.nb_channels, ctx->sample_rate,
+- 		EBUR128_MODE_S | EBUR128_MODE_I | EBUR128_MODE_LRA |
+- 		EBUR128_MODE_SAMPLE_PEAK | EBUR128_MODE_TRUE_PEAK
+- 	);
+-@@ -222,10 +222,10 @@ int scan_file(const char *file, unsigned index) {
+- 
+- 	progress_bar(0, 0, 0, 0);
+- 
+--	while (av_read_frame(container, &packet) >= 0) {
+--		if (packet.stream_index == stream_id) {
+-+	while (av_read_frame(container, packet) >= 0) {
+-+		if (packet->stream_index == stream_id) {
+- 
+--      rc = avcodec_send_packet(ctx, &packet);
+-+      rc = avcodec_send_packet(ctx, packet);
+-       if (rc < 0) {
+-         err_printf("Error while sending a packet to the decoder");
+-         break;
+-@@ -252,7 +252,7 @@ int scan_file(const char *file, unsigned index) {
+-       av_frame_unref(frame);
+-     }
+- 
+--		av_packet_unref(&packet);
+-+		av_packet_unref(packet);
+- 	}
+- 
+-   // complete progress bar for very short files (only cosmetic)
+-@@ -263,9 +263,11 @@ int scan_file(const char *file, unsigned index) {
+- 
+- 	av_frame_free(&frame);
+- 
+-+        av_packet_free(&packet);
+-+
+- 	swr_free(&swr);
+- 
+--	avcodec_close(ctx);
+-+	avcodec_free_context(&ctx);
+- 
+- 	avformat_close_input(&container);
+- 
+-@@ -413,12 +415,12 @@ static void scan_frame(ebur128_state *ebur128, AVFrame *frame,
+- 	int                 out_linesize;
+- 	enum AVSampleFormat out_fmt = AV_SAMPLE_FMT_S16;
+- 
+--	av_opt_set_channel_layout(swr, "in_channel_layout", frame -> channel_layout, 0);
+--	av_opt_set_channel_layout(swr, "out_channel_layout", frame -> channel_layout, 0);
+-+	av_opt_set_chlayout(swr, "in_chlayout", &frame->ch_layout, 0);
+-+	av_opt_set_chlayout(swr, "out_chlayout", &frame->ch_layout, 0);
+- 
+-   // add channel count to properly handle .wav reading
+--  av_opt_set_int(swr, "in_channel_count",  frame -> channels, 0);
+--  av_opt_set_int(swr, "out_channel_count", frame -> channels, 0);
+-+  av_opt_set_int(swr, "in_channel_count",  frame->ch_layout.nb_channels, 0);
+-+  av_opt_set_int(swr, "out_channel_count", frame->ch_layout.nb_channels, 0);
+- 
+-   av_opt_set_int(swr, "in_sample_rate", frame -> sample_rate, 0);
+-   av_opt_set_int(swr, "out_sample_rate", frame -> sample_rate, 0);
+-@@ -434,7 +436,7 @@ static void scan_frame(ebur128_state *ebur128, AVFrame *frame,
+- 	}
+- 
+- 	out_size = av_samples_get_buffer_size(
+--		&out_linesize, frame -> channels, frame -> nb_samples, out_fmt, 0
+-+		&out_linesize, frame->ch_layout.nb_channels, frame->nb_samples, out_fmt, 0
+- 	);
+- 
+- 	out_data = av_malloc(out_size);
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f674a6288b4d..6c5b9544f868 100644
+index 6c5b9544f868..9716192bb3f5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -746,7 +746,6 @@ with pkgs;
+@@ -4141,8 +4141,6 @@ with pkgs;
  
-   singularity-tools = callPackage ../build-support/singularity-tools { };
+   lolcat = callPackage ../tools/misc/lolcat { };
  
+-  loudgain = callPackage ../tools/audio/loudgain/default.nix { };
 -
-   srcOnly = callPackage ../build-support/src-only { };
- 
-   substitute = callPackage ../build-support/substitute/substitute.nix { };
-@@ -1766,8 +1765,6 @@ with pkgs;
- 
-   blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
- 
--  botamusique = callPackage ../tools/audio/botamusique { };
--
-   bucklespring = bucklespring-x11;
-   bucklespring-libinput = callPackage ../applications/audio/bucklespring { };
-   bucklespring-x11 = callPackage ../applications/audio/bucklespring { legacy = true; };
-@@ -4572,7 +4569,6 @@ with pkgs;
-     apps = lib.importJSON ../servers/nextcloud/packages/30.json;
+   lsyncd = callPackage ../applications/networking/sync/lsyncd {
+     lua = lua5_2_compat;
    };
- 
--
-   nextcloud-client = qt6Packages.callPackage ../applications/networking/nextcloud-client { };
- 
-   nextcloud-news-updater = callPackage ../servers/nextcloud/news-updater.nix { };
-@@ -4600,7 +4596,6 @@ with pkgs;
- 
-   nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
- 
--
-   mkgmap = callPackage ../applications/misc/mkgmap { };
- 
-   mkgmap-splitter = callPackage ../applications/misc/mkgmap/splitter { };
-@@ -8648,7 +8643,6 @@ with pkgs;
-     inherit (__splicedPackages.haskellPackages) ShellCheck;
-   };
- 
--
-   # Minimal shellcheck executable for package checks.
-   # Use shellcheck which does not include docs, as
-   # pandoc takes long to build and documentation isn't needed for just running the cli
-@@ -9578,7 +9572,6 @@ with pkgs;
- 
-   gtk4 = callPackage ../development/libraries/gtk/4.x.nix { };
- 
--
-   # On darwin gtk uses cocoa by default instead of x11.
-   gtk3-x11 = gtk3.override {
-     cairo = cairo.override { x11Support = true; };
-@@ -11391,7 +11384,6 @@ with pkgs;
-     jdk = jdk8;
-   };
- 
--
-   ### DEVELOPMENT / LIBRARIES / JAVASCRIPT
- 
-   ### DEVELOPMENT / BOWER MODULES (JAVASCRIPT)
-@@ -13743,7 +13735,6 @@ with pkgs;
-   docker-compose = callPackage ../applications/virtualization/docker/compose.nix { };
-   docker-sbom = callPackage ../applications/virtualization/docker/sbom.nix { };
- 
--
-   drawio = callPackage ../applications/graphics/drawio {
-     inherit (darwin) autoSignDarwinBinariesHook;
-   };
-@@ -15278,7 +15269,6 @@ with pkgs;
-     pythonPackages = python3Packages;
-   };
- 
--
-   notmuch-mutt = callPackage ../applications/networking/mailreaders/notmuch/mutt.nix { };
- 
-   muchsync = callPackage ../applications/networking/mailreaders/notmuch/muchsync.nix { };
-@@ -17453,7 +17443,6 @@ with pkgs;
-   xonotic-glx-unwrapped = xonotic-glx.xonotic-unwrapped;
-   xonotic-dedicated-unwrapped = xonotic-dedicated.xonotic-unwrapped;
- 
--
-   xpilot-ng = callPackage ../games/xpilot { };
-   bloodspilot-server = callPackage ../games/xpilot/bloodspilot-server.nix { };
-   bloodspilot-client = callPackage ../games/xpilot/bloodspilot-client.nix { };
-@@ -17991,7 +17980,6 @@ with pkgs;
-     gmp-static = gmp.override { withStatic = true; };
-   };
- 
--
-   inherit (callPackages ../applications/science/logic/z3 { python = python3; })
-     z3_4_12
-     z3_4_11
-@@ -19000,7 +18988,6 @@ with pkgs;
-     branch = "development";
-   };
- 
--
-   discord-screenaudio = qt6Packages.callPackage ../applications/networking/instant-messengers/discord-screenaudio { };
- 
-   discordo = callPackage ../applications/networking/discordo/default.nix { };

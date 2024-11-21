@@ -1,47 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.azure-servicemanagement-legacy: 0.20.7 -> 0.20.8
-Date: Thu, 21 Nov 2024 10:24:00 +0000
-Message-ID: <357856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.azure-servicemanagement-legacy: 0.20.7 -> 0.20.8
+Date: Thu, 21 Nov 2024 10:24:01 +0000
+Message-ID: <357856.patch.f31a0f3ac17a@nixpkgs.nixlore.dev>
+In-Reply-To: <357856@nixpkgs.nixlore.dev>
+References: <357856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357856/commits/f31a0f3ac17a57076cdf8ca6e4c0152fede38934
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-servicemanagement-legacy_0.20.8/sdk/core/azure-servicemanagement-legacy/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357856
-base-commit: 475e5aa20bec260c92ae9a85be208d8ecd215f65
+diff --git a/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix b/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
+index bff86f69ba6b..6db4bc076a03 100644
+--- a/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
++++ b/pkgs/development/python-modules/azure-servicemanagement-legacy/default.nix
+@@ -1,35 +1,41 @@
+ {
+   lib,
++  azure-common,
+   buildPythonPackage,
+   fetchPypi,
+-  azure-common,
+   requests,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.20.7";
+-  format = "setuptools";
+   pname = "azure-servicemanagement-legacy";
++  version = "0.20.8";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit version pname;
+-    extension = "zip";
+-    sha256 = "1kcibw17qm8c02y28xabm3k1zrawi6g4q8kzc751l5l3vagqnf2x";
++    pname = "azure_servicemanagement_legacy";
++    inherit version;
++    hash = "sha256-42neKpeBjx26GTIzeBTyjTmj5tcNklNQoaBoEDjC+Xc=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     azure-common
+     requests
+   ];
+ 
+   pythonNamespaces = [ "azure" ];
+-  # has no tests
++
++  # Module has no tests
+   doCheck = false;
++
+   pythonImportsCheck = [ "azure.servicemanagement" ];
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Service Management Legacy Client Library";
+-    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/core/azure-servicemanagement-legacy";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-servicemanagement-legacy_${version}/sdk/core/azure-servicemanagement-legacy/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [
+       olcai

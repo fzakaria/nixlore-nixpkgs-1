@@ -1,50 +1,35 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zettlr: 3.2.0 -> 3.3.1 and make it possible to take commandLineArgs
-Date: Thu, 21 Nov 2024 04:06:41 +0000
-Message-ID: <357759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zettlr: 3.2.0 -> 3.3.1
+Date: Thu, 21 Nov 2024 04:06:42 +0000
+Message-ID: <357759.patch.32f1b9bdb3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <357759@nixpkgs.nixlore.dev>
+References: <357759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759/commits/32f1b9bdb3ea19f5c9bfd301dc4d4dcccef8ea8b
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/Zettlr/Zettlr/compare/v3.2.0...v3.3.1
+Diff: https://github.com/Zettlr/Zettlr/compare/v3.2.0...v3.3.1
 
-I wish to use this version or later because it includes [updating for Electron 33](https://github.com/Zettlr/Zettlr/commit/faa1f1e1d93993f3ed4f1ad49bd98391c18343ce).
-So adding `--enable-wayland-ime --wayland-text-input-version=3` makes it possible to use IME on Wayland. https://github.com/electron/electron/issues/33662#issuecomment-2299180561
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Bumped to Electron 33 in https://github.com/Zettlr/Zettlr/commit/faa1f1e1d93993f3ed4f1ad49bd98391c18343ce
 ---
+ pkgs/applications/misc/zettlr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357759
-base-commit: cf68d0d3a5b8120a1f2d9de2b47e7e77007831f9
+diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
+index 7ac5133d11b9..4054aaf1c37c 100644
+--- a/pkgs/applications/misc/zettlr/default.nix
++++ b/pkgs/applications/misc/zettlr/default.nix
+@@ -2,7 +2,7 @@
+ 
+ builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
+   zettlr = {
+-    version = "3.2.0";
+-    hash = "sha256-gttDGWFJ/VmOyqgOSKnCqqPtNTKJd1fmDpa0ZAX3xc8=";
++    version = "3.3.1";
++    hash = "sha256-jKqe3dEWEtg/SqY2sfgi+AaPOk2fn4tfEMhNDGlJMQw=";
+   };
+ }

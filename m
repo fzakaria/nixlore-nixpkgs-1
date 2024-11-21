@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.82.13 -> 3.84.0
-Date: Thu, 21 Nov 2024 08:25:49 +0000
-Message-ID: <357808.c2490361881@nixpkgs.nixlore.dev>
-In-Reply-To: <357808@nixpkgs.nixlore.dev>
-References: <357808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1267 -> 3.0.1268
+Date: Thu, 21 Nov 2024 08:27:04 +0000
+Message-ID: <357809.c2490364081@nixpkgs.nixlore.dev>
+In-Reply-To: <357809@nixpkgs.nixlore.dev>
+References: <357809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357808#issuecomment-2490361881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357809#issuecomment-2490364081
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 357808`
+Command: `nixpkgs-review pr 357809`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- trufflehog
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

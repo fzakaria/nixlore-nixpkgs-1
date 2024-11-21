@@ -1,16 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.0rc2 -> 1.0rc4
-Date: Thu, 21 Nov 2024 19:10:23 +0000
-Message-ID: <356605.c2492052553@nixpkgs.nixlore.dev>
-In-Reply-To: <356605@nixpkgs.nixlore.dev>
-References: <356605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
+Date: Thu, 21 Nov 2024 19:17:29 +0000
+Message-ID: <356622.rc1852716563@nixpkgs.nixlore.dev>
+In-Reply-To: <356622.rc1852629187@nixpkgs.nixlore.dev>
+References: <356622@nixpkgs.nixlore.dev> <356622.rc1852629187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356605#issuecomment-2492052553
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#discussion_r1852716563
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357966
+> diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+> @@ -1,28 +1,114 @@
+> [...]
+> +  fixupPhase = ''
+> +    runHook preFixup
+> +
+> +    wrapProgramShell $out/share/pyfa/pyfa \
+> +      ''${gappsWrapperArgs[@]} \
+> +
+> +    runHook postFixup
+> +  '';
+
+not sure if this change is correct, already attempted it before and it does render the following error
+```
+(pyfa:33501): GLib-GIO-ERROR **: 14:14:11.871: No GSettings schemas are installed on the system
+zsh: trace trap (core dumped)  ./bin/pyfa
+```
+and break the application.
+
+while using the fixupPhase strategy does solve problem.
+maybe something else in the preFixup result would solve the problem?

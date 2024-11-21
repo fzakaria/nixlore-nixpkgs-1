@@ -1,88 +1,111 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich: 1.120.1 -> 1.121.0
-Date: Thu, 21 Nov 2024 20:03:47 +0000
-Message-ID: <357978.patch.bc37b708c6aa@nixpkgs.nixlore.dev>
-In-Reply-To: <357978@nixpkgs.nixlore.dev>
-References: <357978@nixpkgs.nixlore.dev>
+Subject: Build failure: pythonPackages.dbus-next
+Date: Thu, 21 Nov 2024 20:05:36 +0000
+Message-ID: <357979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357978/commits/bc37b708c6aaa33fb36cc9f11a83510962a07226
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357979
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/immich-app/immich/releases/tag/v1.120.2
-https://github.com/immich-app/immich/releases/tag/v1.121.0
-(cherry picked from commit a5c5f98a5aeb0c59dc4b53b63c377577cfe28a6c)
----
- .../im/immich-machine-learning/package.nix    |  4 ----
- pkgs/by-name/im/immich/package.nix            |  2 +-
- pkgs/by-name/im/immich/sources.json           | 20 +++++++++----------
- 3 files changed, 11 insertions(+), 15 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
-index 31149ea2c7cf..e7bf36be8182 100644
---- a/pkgs/by-name/im/immich-machine-learning/package.nix
-+++ b/pkgs/by-name/im/immich-machine-learning/package.nix
-@@ -17,10 +17,6 @@ python.pkgs.buildPythonApplication rec {
-   src = "${immich.src}/machine-learning";
-   pyproject = true;
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml --replace-fail 'fastapi-slim' 'fastapi'
--  '';
--
-   pythonRelaxDeps = [
-     "pillow"
-     "pydantic-settings"
-diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-index eb0d2395ab3e..dc0b2aa4d296 100644
---- a/pkgs/by-name/im/immich/package.nix
-+++ b/pkgs/by-name/im/immich/package.nix
-@@ -152,7 +152,7 @@ buildNpmPackage' {
-     # pg_dumpall fails without database root access
-     # see https://github.com/immich-app/immich/issues/13971
-     substituteInPlace src/services/backup.service.ts \
--      --replace-fail '`pg_dumpall`' '`pg_dump`'
-+      --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/pg_dumpall`' '`pg_dump`'
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index f58bc75177a1..ae1b7e68e009 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,22 +1,22 @@
- {
--  "version": "1.120.1",
--  "hash": "sha256-FKPs6BHOXmqnHh2yH+PPBFQoK5ykP716dNvES/45t4g=",
-+  "version": "1.121.0",
-+  "hash": "sha256-3Rk/0LtbRIrtnPBhG6TzYFcPlZqlkZoyO01jIL4gzC8=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-5JmcDjLAVXhF3TH0M88dKLYPDsSctcOGPz9nV1n3k9c=",
--      "version": "2.2.30"
-+      "npmDepsHash": "sha256-LsStgf6iJMpqCYZoZoP7cNnHbuzawTQ02wvJ5q/2RyU=",
-+      "version": "2.2.32"
-     },
-     "server": {
--      "npmDepsHash": "sha256-u2ZQv+z8uyn7z52V+7hNRWgnHVm4xMdhjspPqsLHYek=",
--      "version": "1.120.1"
-+      "npmDepsHash": "sha256-9xyl+8YItzHSHcgUi1X9MwNtmZpdDGtg4DUa2YZv08I=",
-+      "version": "1.121.0"
-     },
-     "web": {
--      "npmDepsHash": "sha256-EAFUOhcmE1TfUBN0uxzuNkHibdaDRn8Lxvma70UJqDE=",
--      "version": "1.120.1"
-+      "npmDepsHash": "sha256-vHmiNWVLl4len6SnJ/NmiRVLLc4uUUWF/25LiOMnvf0=",
-+      "version": "1.121.0"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-AJcK5NE+ZNAK2FJblY32jtYxY0Z9npH92A3htcPes4A=",
--      "version": "1.120.1"
-+      "npmDepsHash": "sha256-jiwUoWrMH/mDO+GPi13Q+Z87NAtDx95h6igI0NuPhnc=",
-+      "version": "1.121.0"
-     }
-   }
- }
+Steps to reproduce the behavior:
+
+1. build `moonraker-0.8.0-unstable-2023-12-27`
+
+## Build log
+
+Build Log
+```
+creating build/lib/dbus_next/aio
+...skipping...
+                return True
+    
+        bus1.add_message_handler(message_handler)
+    
+        reply = await bus2.call(msg)
+>       assert reply.body == ['got it']
+E       AssertionError: assert ['The name :1...ervice files'] == ['got it']
+E         
+E         At index 0 diff: 'The name :1.44 was not provided by any .service files' != 'got it'
+E         
+E         Full diff:
+E           [
+E         -     'got it',
+E         +     'The name :1.44 was not provided by any .service files',
+E           ]
+
+test/test_fd_passing.py:103: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    asyncio:base_events.py:1820 Future exception was never retrieved
+future: <Future finished exception=OSError(9, 'Bad file descriptor')>
+Traceback (most recent call last):
+  File "/build/source/test/test_disconnect.py", line 56, in test_unexpected_disconnect
+    await bus.wait_for_disconnect()
+  File "/build/source/dbus_next/aio/message_bus.py", line 342, in wait_for_disconnect
+    return await self._disconnect_future
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/build/source/dbus_next/aio/message_bus.py", line 63, in write_callback
+    self.offset += self.sock.send(self.buf[self.offset:])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 9] Bad file descriptor
+=============================== warnings summary ===============================
+test/test_aio_low_level.py:103
+  test/test_aio_low_level.py:103: PytestDeprecationWarning: test_sending_signals_between_buses is asynchronous and >
+    @pytest.mark.asyncio
+
+test/test_disconnect.py:9
+  test/test_disconnect.py:9: PytestDeprecationWarning: test_bus_disconnect_before_reply is asynchronous and explici>
+    @pytest.mark.asyncio
+
+test/test_disconnect.py:34
+  test/test_disconnect.py:34: PytestDeprecationWarning: test_unexpected_disconnect is asynchronous and explicitly r>
+    @pytest.mark.asyncio
+
+test/test_fd_passing.py:114
+  test/test_fd_passing.py:114: PytestDeprecationWarning: test_high_level_service_fd_passing is asynchronous and exp>
+    @pytest.mark.asyncio
+
+test/test_fd_passing.py:214
+  test/test_fd_passing.py:214: PytestDeprecationWarning: test_sending_file_descriptor_with_proxy is asynchronous an>
+    @pytest.mark.asyncio
+
+test/test_tcp_address.py:10
+  test/test_tcp_address.py:10: PytestDeprecationWarning: test_tcp_connection_with_forwarding is asynchronous and ex>
+    @pytest.mark.asyncio
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test/test_fd_passing.py::test_sending_file_descriptor_low_level - AssertionError: assert ['The name :1...erv>
+====== 1 failed, 72 passed, 7 skipped, 2 deselected, 6 warnings in 6.69s =======
+```
+## Additional context
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11.20241111.dc460ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/4r8s42c9mwfvgdlxv0izb1cmlzrsb5nz-source`
+```
+## Notify maintainers
+@SFrijters
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357979

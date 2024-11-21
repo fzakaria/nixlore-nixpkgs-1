@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: 0.0.70 -> 0.0.71
-Date: Thu, 21 Nov 2024 08:59:31 +0000
-Message-ID: <357602.merged.1732179571@nixpkgs.nixlore.dev>
-In-Reply-To: <357602@nixpkgs.nixlore.dev>
-References: <357602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlkit: 4.7.12 -> 4.7.13
+Date: Thu, 21 Nov 2024 09:19:34 +0000
+Message-ID: <357754.c2490478346@nixpkgs.nixlore.dev>
+In-Reply-To: <357754@nixpkgs.nixlore.dev>
+References: <357754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357602
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357754#issuecomment-2490478346
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b985b36552e74bf355a7135846b578709a3f0bb6.
+@NixOS/nixpkgs-merge-bot merge

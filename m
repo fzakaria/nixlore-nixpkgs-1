@@ -1,32 +1,48 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.pgvecto-rs: 0.3.0 -> 0.4.0
-Date: Thu, 21 Nov 2024 10:50:53 +0000
-Message-ID: <357677.c2490781534@nixpkgs.nixlore.dev>
-In-Reply-To: <357677@nixpkgs.nixlore.dev>
-References: <357677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta: fix `hasNoMaintainers` for missing `maintainers` attr
+Date: Thu, 21 Nov 2024 10:55:01 +0000
+Message-ID: <357674.c2490789763@nixpkgs.nixlore.dev>
+In-Reply-To: <357674@nixpkgs.nixlore.dev>
+References: <357674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357677#issuecomment-2490781534
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357674#issuecomment-2490789763
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, would you prefer if I split the cargo-pgrx stuff into separate commits?
+>  I assume length (attrs.meta.maintainers or [ ]) == 0 is probably bad for eval perf or something.
 
-If you do, then like this:
-- Add the new cargo-pgrx version, but don't remove the old, in the first commit. Do the fix with pkg-config etc as well.
-- Update pgvector-rs to the new version, including changing the cargo-pgrx version it uses.
-- Either drop the old cargo-pgrx version in the pgvecto-rs commit already or have it as a separate commit.
+@emilazy in my (probably naive) testing with hyperfine, they're ~equivalent in terms of speed:
 
-This ensures that everything is still consistent after the first commit, which would not be the case if you were to replace the alpha version with the newer version of cargo-pgrx entirely in the first commit.
+| Command | Mean [ms] | Min [ms] | Max [ms] | Relative |
+|:---|---:|---:|---:|---:|
+| `bash a.sh` | 16.6 ± 0.5 | 15.5 | 20.2 | 1.00 |
+| `bash b.sh` | 16.7 ± 0.7 | 15.4 | 22.7 | 1.00 ± 0.05 |
 
-> so if Immich is not backported I wouldn't backport this either (it will break the Immich package otherwise). Also, we should probably wait for Immich support before merging this as well.
+Where:
 
-I see. That means since we don't know whether a possibly new version of Immich will have breaking changes or not, we also can't tell right now whether to backport or not, yet.
+### `a.sh`
 
-> I think this is mostly used for Immich
+```
+#!/usr/bin/env bash
+nix-instantiate --eval -E 'let attrs = { foo = "bar"; }; in !(attrs ? meta.maintainers) || builtins.length attrs.meta.maintainers == 0'
+```
 
-I'm pretty sure people also use this extension standalone - at least I would expect every postgres extension in nixpkgs to be used that way, too. So there is value in updating this even without considering Immich.
+### `b.sh`
 
-Of course, we shouldn't break Immich either.
+```
+#!/usr/bin/env bash
+nix-instantiate --eval -E 'let attrs = { foo = "bar"; }; in builtins.length (attrs.meta.maintainers or [ ]) == 0'
+```
+
+And the hyperfine invocation was
+
+```
+hyperfine --runs 1000 'bash a.sh' 'bash b.sh' --export-markdown out.md
+```
+
+hyperfine gave this warning though:
+
+>   Warning: Statistical outliers were detected. Consider re-running this benchmark on a quiet system without any interferences from other programs. It might help to use the '--warmup' or '--prepare' options.

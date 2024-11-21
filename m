@@ -1,10 +1,12 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "diniamo" <diniamo53@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] raylib: 5.0 -> 5.5, cleanup/fix, add diniamo as a maintainer
-Date: Thu, 21 Nov 2024 01:00:47 +0000
-Message-ID: <357729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] raylib: 5.0 -> 5.5, cleanup
+Date: Thu, 21 Nov 2024 01:00:48 +0000
+Message-ID: <357729.patch.f3d0ca648b44@nixpkgs.nixlore.dev>
+In-Reply-To: <357729@nixpkgs.nixlore.dev>
+References: <357729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357729/commits/f3d0ca648b44312e6ea66cab4bc70d26de6721ba
 X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,41 +18,169 @@ Content-Transfer-Encoding: 8bit
 - Sync dependencies with Raylib wiki
 - Reorder some parts to make sense
 - Add platform argument
-- Only enable one audio backend by default, and don't add them to buildInputs
+- Only enable one audio backend by default, and don't add them to
+buildInputs
 - Format with nixfmt-rfc-style
-
-Help would be appreciated with getting the missing platforms to build, and I don't have the capacity to figure those out.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/raylib/package.nix | 143 ++++++++++++++---------------
+ 1 file changed, 69 insertions(+), 74 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357729
-base-commit: ff809df5119da46e55fa50c01417bf20568e5fdf
+diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
+index 3a8757e5ce2a..2b7bb3ee68f4 100644
+--- a/pkgs/by-name/ra/raylib/package.nix
++++ b/pkgs/by-name/ra/raylib/package.nix
+@@ -1,85 +1,80 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, cmake
+-, fetchpatch
+-, libgbm
+-, libGLU
+-, glfw
+-, libX11
+-, libXi
+-, libXcursor
+-, libXrandr
+-, libXinerama
+-, alsaSupport ? stdenv.hostPlatform.isLinux
+-, alsa-lib
+-, pulseSupport ? stdenv.hostPlatform.isLinux
+-, libpulseaudio
+-, sharedLib ? true
+-, includeEverything ? true
+-, raylib-games
+-, darwin
+-, autoPatchelfHook
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  autoPatchelfHook,
++  glfw,
++  SDL2,
++  alsa-lib,
++  libpulseaudio,
++  raylib-games,
++  platform ? "Desktop", # Note that "Web", "Android" and "Raspberry Pi" do not currently work
++  pulseSupport ? stdenv.hostPlatform.isLinux,
++  alsaSupport ? false,
++  sharedLib ? true,
++  includeEverything ? true,
+ }:
+ let
+-  inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "raylib";
+-  version = "5.0";
++  inherit (lib) optional;
+ 
+-  src = fetchFromGitHub {
+-    owner = "raysan5";
+-    repo = "raylib";
+-    rev = finalAttrs.version;
+-    hash = "sha256-gEstNs3huQ1uikVXOW4uoYnIDr5l8O9jgZRTX1mkRww=";
+-  };
++  pname = "raylib";
++in
+ 
+-  nativeBuildInputs = [
+-    cmake
+-  ] ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
++lib.checkListOfEnum "${pname}: platform"
++  [
++    "Desktop"
++    "Web"
++    "Android"
++    "Raspberry Pi"
++    "SDL"
++  ]
++  [ platform ]
++  (
++    stdenv.mkDerivation (finalAttrs: {
++      __structuredAttrs = true;
+ 
+-  buildInputs = [ glfw ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ libgbm libXi libXcursor libXrandr libXinerama ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon Cocoa ]
+-    ++ lib.optional alsaSupport alsa-lib
+-    ++ lib.optional pulseSupport libpulseaudio;
++      inherit pname;
++      version = "5.5";
+ 
+-  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libGLU libX11 ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ OpenGL ];
++      src = fetchFromGitHub {
++        owner = "raysan5";
++        repo = "raylib";
++        rev = finalAttrs.version;
++        hash = "sha256-J99i4z4JF7d6mJNuJIB0rHNDhXJ5AEkG0eBvvuBLHrY=";
++      };
+ 
+-  # https://github.com/raysan5/raylib/wiki/CMake-Build-Options
+-  cmakeFlags = [
+-    "-DUSE_EXTERNAL_GLFW=ON"
+-    "-DBUILD_EXAMPLES=OFF"
+-    "-DCUSTOMIZE_BUILD=1"
+-  ] ++ lib.optional includeEverything "-DINCLUDE_EVERYTHING=ON"
+-  ++ lib.optional sharedLib "-DBUILD_SHARED_LIBS=ON";
++      # autoPatchelfHook is needed for appendRunpaths
++      nativeBuildInputs = [
++        cmake
++      ] ++ optional (builtins.length finalAttrs.appendRunpaths > 0) autoPatchelfHook;
++      buildInputs = optional (platform == "Desktop") glfw ++ optional (platform == "SDL") SDL2;
+ 
+-  passthru.tests = { inherit raylib-games; };
++      # https://github.com/raysan5/raylib/wiki/CMake-Build-Options
++      cmakeFlags =
++        [
++          "-DCUSTOMIZE_BUILD=ON"
++          "-DPLATFORM=${platform}"
++        ]
++        ++ optional (platform == "Desktop") "-DUSE_EXTERNAL_GLFW=ON"
++        ++ optional includeEverything "-DINCLUDE_EVERYTHING=ON"
++        ++ optional sharedLib "-DBUILD_SHARED_LIBS=ON";
+ 
+-  patches = [
+-    # Patch version in CMakeLists.txt to 5.0.0
+-    # The library author doesn't use cmake, so when updating this package please
+-    # check that the resulting library extension matches the package version
+-    # and remove/update this patch
+-    (fetchpatch {
+-      url = "https://github.com/raysan5/raylib/commit/032cc497ca5aaca862dc926a93c2a45ed8017737.patch";
+-      hash = "sha256-qsX5AwyQaGoRsbdszOO7tUF9dR+AkEFi4ebNkBVHNEY=";
+-    })
+-  ];
++      appendRunpaths = optional stdenv.hostPlatform.isLinux (
++        lib.makeLibraryPath (optional alsaSupport alsa-lib ++ optional pulseSupport libpulseaudio)
++      );
+ 
+-  # fix libasound.so/libpulse.so not being found
+-  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux [
+-    (lib.makeLibraryPath (lib.optional alsaSupport alsa-lib ++ lib.optional pulseSupport libpulseaudio))
+-  ];
++      passthru.tests = {
++        inherit raylib-games;
++      };
+ 
+-  meta = with lib; {
+-    description = "Simple and easy-to-use library to enjoy videogames programming";
+-    homepage = "https://www.raylib.com/";
+-    license = licenses.zlib;
+-    maintainers = [ ];
+-    platforms = platforms.all;
+-    changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
+-  };
+-})
++      meta = {
++        description = "Simple and easy-to-use library to enjoy videogames programming";
++        homepage = "https://www.raylib.com/";
++        license = lib.licenses.zlib;
++        maintainers = [ ];
++        platforms = lib.platforms.all;
++        changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
++      };
++    })
++  )

@@ -1,19 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] galer: 0.1.0 -> 0.2.0
-Date: Thu, 21 Nov 2024 09:27:25 +0000
-Message-ID: <357561.r2450748339@nixpkgs.nixlore.dev>
-In-Reply-To: <357561@nixpkgs.nixlore.dev>
-References: <357561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puncia: 0.15-unstable-2024-03-23 -> 0.24
+Date: Thu, 21 Nov 2024 09:34:57 +0000
+Message-ID: <357603.c2490556176@nixpkgs.nixlore.dev>
+In-Reply-To: <357603@nixpkgs.nixlore.dev>
+References: <357603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357561#pullrequestreview-2450748339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357603#issuecomment-2490556176
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 357603`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- puncia
+- puncia.dist

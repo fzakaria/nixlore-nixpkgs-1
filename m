@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] libretro: refactor infrastructure
-Date: Thu, 21 Nov 2024 11:13:40 +0000
-Message-ID: <357228.c2490833175@nixpkgs.nixlore.dev>
-In-Reply-To: <357228@nixpkgs.nixlore.dev>
-References: <357228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-awesome: 6.6.0 -> 6.7.1
+Date: Thu, 21 Nov 2024 11:23:06 +0000
+Message-ID: <357127.c2490852757@nixpkgs.nixlore.dev>
+In-Reply-To: <357127@nixpkgs.nixlore.dev>
+References: <357127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228#issuecomment-2490833175
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357127#issuecomment-2490852757
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, the number of rebuilt packages looks wrong, I will take a further look what is happening later.
+Update to 6.7.1

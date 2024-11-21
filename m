@@ -1,30 +1,21 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] google-alloydb-auth-proxy: init at 1.11.3
-Date: Thu, 21 Nov 2024 18:36:21 +0000
-Message-ID: <357420.rc1852666080@nixpkgs.nixlore.dev>
-In-Reply-To: <357420.patch.93382b5e83e7@nixpkgs.nixlore.dev>
-References: <357420@nixpkgs.nixlore.dev> <357420.patch.93382b5e83e7@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 18:37:14 +0000
+Message-ID: <357420.r2452332946@nixpkgs.nixlore.dev>
+In-Reply-To: <357420@nixpkgs.nixlore.dev>
+References: <357420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357420#discussion_r1852666080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357420#pullrequestreview-2452332946
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  checkFlags = [
-> +    "-short"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "A utility for connecting securely to your AlloyDB instances";
+Changes requested.
 
-See pkgs/README.md
-```suggestion
-    description = "Utility for connecting securely to your AlloyDB instances";
-```
+Please squash your changes into just two commits:
+* `maintainers: add ShawnToubeau`
+* `google-alloy-db-auth-proxy: init at 1.11.3`
+
+Otherwise LGTM aside from minor nitpicks. Welcome to Nixpkgs!

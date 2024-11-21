@@ -1,12 +1,12 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: add highlight for the LLVM bump
-Date: Thu, 21 Nov 2024 04:36:42 +0000
-Message-ID: <357750.r2450237641@nixpkgs.nixlore.dev>
-In-Reply-To: <357750@nixpkgs.nixlore.dev>
-References: <357750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove `--timeout-multiplier`
+Date: Thu, 21 Nov 2024 04:38:12 +0000
+Message-ID: <357752.r2450239204@nixpkgs.nixlore.dev>
+In-Reply-To: <357752@nixpkgs.nixlore.dev>
+References: <357752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357750#pullrequestreview-2450237641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357752#pullrequestreview-2450239204
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,61 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.language-data: 1.2.0 -> 1.3.0
-Date: Thu, 21 Nov 2024 15:51:52 +0000
-Message-ID: <357357.merged.1732204312@nixpkgs.nixlore.dev>
-In-Reply-To: <357357@nixpkgs.nixlore.dev>
-References: <357357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314: 3.14.0a1 -> 3.14.0a2
+Date: Thu, 21 Nov 2024 16:48:23 +0000
+Message-ID: <357452.c2491757342@nixpkgs.nixlore.dev>
+In-Reply-To: <357452@nixpkgs.nixlore.dev>
+References: <357452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357357
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357452#issuecomment-2491757342
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5609386acfac1304a5e88d98c2670bb40ab669a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357452`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python314
+- python314.debug
+- python314FreeThreading
+- python314FreeThreading.debug
+- python314Full
+- python314Full.debug
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python314
+- python314.debug
+- python314FreeThreading
+- python314FreeThreading.debug
+- python314Full
+- python314Full.debug
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python314
+- python314FreeThreading
+- python314Full
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python314
+- python314FreeThreading
+- python314Full

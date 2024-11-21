@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.stdenv: use native Clang as a cross-compiler
-Date: Thu, 21 Nov 2024 17:33:03 +0000
-Message-ID: <357633.merged.1732210383@nixpkgs.nixlore.dev>
-In-Reply-To: <357633@nixpkgs.nixlore.dev>
-References: <357633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.120.1 -> 1.121.0
+Date: Thu, 21 Nov 2024 17:37:40 +0000
+Message-ID: <357683.r2452205486@nixpkgs.nixlore.dev>
+In-Reply-To: <357683@nixpkgs.nixlore.dev>
+References: <357683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357633
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357683#pullrequestreview-2452205486
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 11dd4abb88f9cfceef7537ad7f4b06bd82381465.
+Approved.
+
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>

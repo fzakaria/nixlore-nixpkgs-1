@@ -1,19 +1,36 @@
-From: "347Online" <347Online@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.tsc-nvim: init at 2024-08-14
-Date: Thu, 21 Nov 2024 08:36:28 +0000
-Message-ID: <357769.c2490381548@nixpkgs.nixlore.dev>
-In-Reply-To: <357769@nixpkgs.nixlore.dev>
-References: <357769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.sigstore-rekor-types: 0.0.13 -> 0.0.17
+Date: Thu, 21 Nov 2024 08:37:43 +0000
+Message-ID: <357817.c2490383966@nixpkgs.nixlore.dev>
+In-Reply-To: <357817@nixpkgs.nixlore.dev>
+References: <357817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357769#issuecomment-2490381548
-X-GitHub-Login: 347Online
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357817#issuecomment-2490383966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran the commands as outlined in the [docs](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs-adding-new-plugins-to-nixpkgs)
+## `nixpkgs-review` result
 
-Is it kosher that it's making so many seemingly unrelated changes? I freshly rebased from upstream before running the update command
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-TL;DR is it normal to just update the vimPlugins in general when just adding a specific one?
+Command: `nixpkgs-review pr 357817`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.sigstore-rekor-types
+- python311Packages.sigstore-rekor-types.dist
+- python312Packages.sigstore-rekor-types
+- python312Packages.sigstore-rekor-types.dist

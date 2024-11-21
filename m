@@ -1,12 +1,12 @@
 From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] slimevr, slimevr-server: init at 0.13.2
-Date: Thu, 21 Nov 2024 08:46:31 +0000
-Message-ID: <356873.rc1851599428@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 08:49:15 +0000
+Message-ID: <356873.rc1851603554@nixpkgs.nixlore.dev>
 In-Reply-To: <356873.rc1851035581@nixpkgs.nixlore.dev>
 References: <356873@nixpkgs.nixlore.dev> <356873.rc1851035581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1851599428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1851603554
 X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          --replace-fail "const versionTag = execSync('git --no-pager tag --sort -taggerdate --points-at HEAD')" 'const versionTag = "v${version}";' \
 > +          --replace-fail "const gitClean = execSync('git status --porcelain').toString() ? false : true;" 'const gitClean = true;'
 
-Oops, wrong account.
+Also the current patchfile will completely remove the version, which will probably remove the version display on the top-left, right?
+(this is still my own packaged slime-server, from my flake)
+![image](https://github.com/user-attachments/assets/072c075f-470d-42a9-be4e-ae6fb8c91420)

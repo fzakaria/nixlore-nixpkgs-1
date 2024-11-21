@@ -1,16 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Mon, 18 Nov 2024 22:38:15 +0000
-Message-ID: <293498.c2484280203@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 20:42:28 +0000
+Message-ID: <293498.c2492285397@nixpkgs.nixlore.dev>
 In-Reply-To: <293498@nixpkgs.nixlore.dev>
 References: <293498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-2484280203
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-2492285397
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for the late response, @ShamrockLee.
-Happy to continue work on this, but instead of trying to wade through all binary darwin packages and consolidate them all at once I think a more incremental approach is more feasible and manageable. What do you think?
+It's common to split a large PR into smaller ones. This strategy helps push substantial changes (e.g., https://github.com/NixOS/nixpkgs/pull/352976#issuecomment-2466303805) forward.

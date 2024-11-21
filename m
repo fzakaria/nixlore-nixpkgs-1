@@ -1,111 +1,45 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] python312Packages.mypy-boto3-*: updates
-Date: Thu, 21 Nov 2024 08:01:35 +0000
-Message-ID: <357787.c2490317847@nixpkgs.nixlore.dev>
-In-Reply-To: <357787@nixpkgs.nixlore.dev>
-References: <357787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.types-deprecated: 1.2.9.20240311 -> 1.2.15.20241117
+Date: Thu, 21 Nov 2024 08:01:45 +0000
+Message-ID: <357801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357787#issuecomment-2490317847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357787`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 86 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.mypy-boto3-autoscaling
-- python311Packages.mypy-boto3-autoscaling.dist
-- python311Packages.mypy-boto3-cloudfront
-- python311Packages.mypy-boto3-cloudfront.dist
-- python311Packages.mypy-boto3-compute-optimizer
-- python311Packages.mypy-boto3-compute-optimizer.dist
-- python311Packages.mypy-boto3-controltower
-- python311Packages.mypy-boto3-controltower.dist
-- python311Packages.mypy-boto3-discovery
-- python311Packages.mypy-boto3-discovery.dist
-- python311Packages.mypy-boto3-ec2
-- python311Packages.mypy-boto3-ec2.dist
-- python311Packages.mypy-boto3-ecs
-- python311Packages.mypy-boto3-ecs.dist
-- python311Packages.mypy-boto3-efs
-- python311Packages.mypy-boto3-efs.dist
-- python311Packages.mypy-boto3-elbv2
-- python311Packages.mypy-boto3-elbv2.dist
-- python311Packages.mypy-boto3-glue
-- python311Packages.mypy-boto3-glue.dist
-- python311Packages.mypy-boto3-keyspaces
-- python311Packages.mypy-boto3-keyspaces.dist
-- python311Packages.mypy-boto3-lambda
-- python311Packages.mypy-boto3-lambda.dist
-- python311Packages.mypy-boto3-mediaconvert
-- python311Packages.mypy-boto3-mediaconvert.dist
-- python311Packages.mypy-boto3-mediapackagev2
-- python311Packages.mypy-boto3-mediapackagev2.dist
-- python311Packages.mypy-boto3-mwaa
-- python311Packages.mypy-boto3-mwaa.dist
-- python311Packages.mypy-boto3-omics
-- python311Packages.mypy-boto3-omics.dist
-- python311Packages.mypy-boto3-rbin
-- python311Packages.mypy-boto3-rbin.dist
-- python311Packages.mypy-boto3-rds
-- python311Packages.mypy-boto3-rds.dist
-- python311Packages.mypy-boto3-timestream-query
-- python311Packages.mypy-boto3-timestream-query.dist
-- python311Packages.mypy-boto3-workspaces
-- python311Packages.mypy-boto3-workspaces-web
-- python311Packages.mypy-boto3-workspaces-web.dist
-- python311Packages.mypy-boto3-workspaces.dist
-- python312Packages.mypy-boto3-autoscaling
-- python312Packages.mypy-boto3-autoscaling.dist
-- python312Packages.mypy-boto3-cloudfront
-- python312Packages.mypy-boto3-cloudfront.dist
-- python312Packages.mypy-boto3-compute-optimizer
-- python312Packages.mypy-boto3-compute-optimizer.dist
-- python312Packages.mypy-boto3-controltower
-- python312Packages.mypy-boto3-controltower.dist
-- python312Packages.mypy-boto3-discovery
-- python312Packages.mypy-boto3-discovery.dist
-- python312Packages.mypy-boto3-ec2
-- python312Packages.mypy-boto3-ec2.dist
-- python312Packages.mypy-boto3-ecs
-- python312Packages.mypy-boto3-ecs.dist
-- python312Packages.mypy-boto3-efs
-- python312Packages.mypy-boto3-efs.dist
-- python312Packages.mypy-boto3-elbv2
-- python312Packages.mypy-boto3-elbv2.dist
-- python312Packages.mypy-boto3-glue
-- python312Packages.mypy-boto3-glue.dist
-- python312Packages.mypy-boto3-keyspaces
-- python312Packages.mypy-boto3-keyspaces.dist
-- python312Packages.mypy-boto3-lambda
-- python312Packages.mypy-boto3-lambda.dist
-- python312Packages.mypy-boto3-mediaconvert
-- python312Packages.mypy-boto3-mediaconvert.dist
-- python312Packages.mypy-boto3-mediapackagev2
-- python312Packages.mypy-boto3-mediapackagev2.dist
-- python312Packages.mypy-boto3-mwaa
-- python312Packages.mypy-boto3-mwaa.dist
-- python312Packages.mypy-boto3-omics
-- python312Packages.mypy-boto3-omics.dist
-- python312Packages.mypy-boto3-rbin
-- python312Packages.mypy-boto3-rbin.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
-- python312Packages.mypy-boto3-timestream-query
-- python312Packages.mypy-boto3-timestream-query.dist
-- python312Packages.mypy-boto3-workspaces
-- python312Packages.mypy-boto3-workspaces-web
-- python312Packages.mypy-boto3-workspaces-web.dist
-- python312Packages.mypy-boto3-workspaces.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357801
+base-commit: 143ce3aca90924aee3071e1d375aba89e563a9f7

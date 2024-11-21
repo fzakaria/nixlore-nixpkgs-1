@@ -1,159 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JManch" <JManch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.opensearch-py: fix build
-Date: Thu, 21 Nov 2024 22:30:55 +0000
-Message-ID: <357642.c2492483622@nixpkgs.nixlore.dev>
-In-Reply-To: <357642@nixpkgs.nixlore.dev>
-References: <357642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
+Date: Thu, 21 Nov 2024 22:37:51 +0000
+Message-ID: <357717.c2492494662@nixpkgs.nixlore.dev>
+In-Reply-To: <357717@nixpkgs.nixlore.dev>
+References: <357717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642#issuecomment-2492483622
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#issuecomment-2492494662
+X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357642`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 22 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mail-parser
-- python311Packages.mail-parser.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mail-parser
-- python312Packages.mail-parser.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 22 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mail-parser
-- python311Packages.mail-parser.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mail-parser
-- python312Packages.mail-parser.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 22 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mail-parser
-- python311Packages.mail-parser.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mail-parser
-- python312Packages.mail-parser.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 22 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.mail-parser
-- python311Packages.mail-parser.dist
-- python311Packages.mailsuite
-- python311Packages.mailsuite.dist
-- python311Packages.opensearch-py
-- python311Packages.opensearch-py.dist
-- python311Packages.pygelf
-- python311Packages.pygelf.dist
-- python312Packages.awswrangler
-- python312Packages.awswrangler.dist
-- python312Packages.mail-parser
-- python312Packages.mail-parser.dist
-- python312Packages.mailsuite
-- python312Packages.mailsuite.dist
-- python312Packages.opensearch-py
-- python312Packages.opensearch-py.dist
-- python312Packages.pygelf
-- python312Packages.pygelf.dist
+https://github.com/NixOS/nixpkgs/blob/44fe6539a5130376588ceb9425d3b69201d40193/nixos/modules/services/video/frigate.nix#L559
+Just as an extra small fix could this be replaced with something like:
+```nix
+ExecStartPre = pkgs.writeShellScript "frigate-clear-cache" ''
+  rm -f /var/cache/frigate/*.mp4
+'';
+```
+Currently I get `frigate.service: Unable to locate executable 'rm': No such file or directory` every time the service starts and I don't think the wildcard expansion works in this context.

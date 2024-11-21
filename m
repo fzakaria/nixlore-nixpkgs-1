@@ -1,28 +1,28 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] softmaker-office: 2021 -> 2024
-Date: Thu, 21 Nov 2024 16:29:30 +0000
-Message-ID: <357933.patch.11712c135654@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] softmaker-office-nx: init at 1218
+Date: Thu, 21 Nov 2024 16:29:31 +0000
+Message-ID: <357933.patch.68ad97219af0@nixpkgs.nixlore.dev>
 In-Reply-To: <357933@nixpkgs.nixlore.dev>
 References: <357933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357933/commits/11712c1356544566c4ef0e5758359891c8467525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357933/commits/68ad97219af0d87e5968b8a56dc7262ff21ca807
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/softmaker-office/package.nix | 259 +++++++++++++++++++
- 1 file changed, 259 insertions(+)
- create mode 100644 pkgs/by-name/so/softmaker-office/package.nix
+ .../so/softmaker-office-nx/package.nix        | 257 ++++++++++++++++++
+ 1 file changed, 257 insertions(+)
+ create mode 100644 pkgs/by-name/so/softmaker-office-nx/package.nix
 
-diff --git a/pkgs/by-name/so/softmaker-office/package.nix b/pkgs/by-name/so/softmaker-office/package.nix
+diff --git a/pkgs/by-name/so/softmaker-office-nx/package.nix b/pkgs/by-name/so/softmaker-office-nx/package.nix
 new file mode 100644
-index 000000000000..c78050e6a77f
+index 000000000000..8b50c62aebec
 --- /dev/null
-+++ b/pkgs/by-name/so/softmaker-office/package.nix
-@@ -0,0 +1,259 @@
++++ b/pkgs/by-name/so/softmaker-office-nx/package.nix
+@@ -0,0 +1,257 @@
 +{
 +  lib,
 +  stdenv,
@@ -51,9 +51,7 @@ index 000000000000..c78050e6a77f
 +}:
 +
 +let
-+  version = "2024";
-+  subVersion = "1218";
-+  fullVersion = "${version}-${subVersion}";
++  version = "1218";
 +
 +  # Common MIME types
 +  mimeTypes = {
@@ -134,12 +132,12 @@ index 000000000000..c78050e6a77f
 +      startupWMClass,
 +    }:
 +    makeDesktopItem {
-+      name = "softmaker-office-${name}";
-+      desktopName = "SoftMaker Office ${desktopName}";
-+      icon = "softmaker-office-${icon}";
++      name = "softmaker-office-nx-${name}";
++      desktopName = "SoftMaker Office NX ${desktopName}";
++      icon = "softmaker-office-nx-${icon}";
 +      categories = [ "Office" ];
-+      exec = "softmaker-office-${name} %F";
-+      tryExec = "softmaker-office-${name}";
++      exec = "softmaker-office-nx-${name} %F";
++      tryExec = "softmaker-office-nx-${name}";
 +      mimeTypes = mimeTypeList;
 +      inherit startupWMClass;
 +    };
@@ -180,12 +178,12 @@ index 000000000000..c78050e6a77f
 +
 +in
 +stdenv.mkDerivation rec {
-+  pname = "softmaker-office";
-+  version = fullVersion;
++  pname = "softmaker-office-nx";
++  inherit version;
 +
 +  src = fetchurl {
-+    url = "https://www.softmaker.net/down/softmaker-office-${version}-amd64.tgz";
-+    hash = "sha256-Nqu2WpWuffMvpnvpeEtG31uBRbjatDmSzzJbxMwyP84=";
++    url = "https://www.softmaker.net/down/softmaker-office-nx-${version}-amd64.tgz";
++    hash = "sha256-gsQQvO/hXl79jGhROaUdH2Xyu84rgmZto+WTmW2RjEM=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -218,7 +216,7 @@ index 000000000000..c78050e6a77f
 +    mkdir installer
 +    tar -C installer -xf $src
 +    mkdir ${pname}
-+    tar -C ${pname} -xf installer/office2024.tar.lzma
++    tar -C ${pname} -xf installer/officenx.tar.lzma
 +    runHook postUnpack
 +  '';
 +
@@ -267,13 +265,13 @@ index 000000000000..c78050e6a77f
 +  desktopItems = builtins.attrValues appDesktopItems;
 +
 +  meta = {
-+    description = "Office suite with a word processor, spreadsheet and presentation program";
++    description = "Subscription-based office suite with a word processor, spreadsheet and presentation program";
 +    longDescription = ''
-+      SoftMaker Office 2024 is a powerful office suite that includes:
-+      - TextMaker 2024 for word processing
-+      - PlanMaker 2024 for spreadsheets
-+      - Presentations 2024 for presentations
-+      It offers excellent compatibility with Microsoft Office documents.
++      SoftMaker Office NX is the subscription version of SoftMaker Office that includes:
++      - TextMaker NX for word processing
++      - PlanMaker NX for spreadsheets
++      - Presentations NX for presentations
++      This version always provides the latest features and updates through the subscription model.
 +    '';
 +    homepage = "https://www.softmaker.com/";
 +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];

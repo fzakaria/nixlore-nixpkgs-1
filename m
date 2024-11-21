@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-containerservice: 32.1.0 -> 33.0.0
-Date: Thu, 21 Nov 2024 13:51:18 +0000
-Message-ID: <357860.c2491235443@nixpkgs.nixlore.dev>
-In-Reply-To: <357860@nixpkgs.nixlore.dev>
-References: <357860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-cosmosdb: 9.6.0 -> 9.7.0
+Date: Thu, 21 Nov 2024 13:53:35 +0000
+Message-ID: <357858.c2491245290@nixpkgs.nixlore.dev>
+In-Reply-To: <357858@nixpkgs.nixlore.dev>
+References: <357858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357860#issuecomment-2491235443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357858#issuecomment-2491245290
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 357860`
+Command: `nixpkgs-review pr 357858`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 8 packages built:
 
+- azure-cli
+- azure-cli.dist
 - prowler
 - prowler.dist
-- python311Packages.azure-mgmt-containerservice
-- python311Packages.azure-mgmt-containerservice.dist
-- python312Packages.azure-mgmt-containerservice
-- python312Packages.azure-mgmt-containerservice.dist
+- python311Packages.azure-mgmt-cosmosdb
+- python311Packages.azure-mgmt-cosmosdb.dist
+- python312Packages.azure-mgmt-cosmosdb
+- python312Packages.azure-mgmt-cosmosdb.dist

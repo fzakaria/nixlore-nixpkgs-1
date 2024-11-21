@@ -1,37 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.types-docopt: 0.6.11.4 -> 0.6.11.20241107
-Date: Thu, 21 Nov 2024 08:09:49 +0000
-Message-ID: <357804.patch.3ee89c589cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <357804@nixpkgs.nixlore.dev>
-References: <357804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use nix 2.24 for eval ci task
+Date: Thu, 21 Nov 2024 08:11:04 +0000
+Message-ID: <357805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357804/commits/3ee89c589cb01a99588295995d0437350766627b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357805
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-docopt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We are currently seeing occasional "Stack overflows". Nix 2.24 has a better mechanism for detecting stack overflows because it's not using the segfault handler to primarily detect it:
 
-diff --git a/pkgs/development/python-modules/types-docopt/default.nix b/pkgs/development/python-modules/types-docopt/default.nix
-index 284fa0ea0fcc..3825b907c0cc 100644
---- a/pkgs/development/python-modules/types-docopt/default.nix
-+++ b/pkgs/development/python-modules/types-docopt/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-docopt";
--  version = "0.6.11.4";
-+  version = "0.6.11.20241107";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mRpkwVaTEMIkCuc0/SwQYnq7ikr6875axvTv+aYB8xo=";
-+    hash = "sha256-YcRNA6xIlbW+jUC6XMgM5Spj09dnd60UZp6Utent96c=";
-   };
- 
-   # Module has no tests
+Depends on https://github.com/NixOS/nixpkgs/pull/357753
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357805
+base-commit: 2e877e8d91c690a28b6c8d9b4b903d4df41f2cda

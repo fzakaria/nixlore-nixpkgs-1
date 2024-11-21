@@ -1,119 +1,27 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] glfw3: nixfmt
-Date: Thu, 21 Nov 2024 22:16:42 +0000
-Message-ID: <358007.patch.00b5f4e199b7@nixpkgs.nixlore.dev>
-In-Reply-To: <358007@nixpkgs.nixlore.dev>
-References: <358007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/omnom: init module
+Date: Thu, 21 Nov 2024 22:17:50 +0000
+Message-ID: <357830.rc1852985549@nixpkgs.nixlore.dev>
+In-Reply-To: <357830.rc1852937777@nixpkgs.nixlore.dev>
+References: <357830@nixpkgs.nixlore.dev> <357830.rc1852937777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358007/commits/00b5f4e199b78cf6406e9796b10a0bbd555c8457
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1852985549
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/gl/glfw3/package.nix | 68 ++++++++++++++++++-------------
- 1 file changed, 39 insertions(+), 29 deletions(-)
+> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +    # If the service user is not dynamic, a normal group must exist
+> +    users.groups = lib.mkIf ((!isDynamicUser) && (cfg.group == "omnom")) { omnom = { }; };
+> +
+> +    systemd.tmpfiles.rules = lib.mkIf (cfg.dataDir != "/var/lib/omnom") (
+> +      [
+> +        "d ${cfg.dataDir}                       0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static                0750 ${cfg.user} ${cfg.group} - -"
+> +        "d ${cfg.dataDir}/static/data           0750 ${cfg.user} ${cfg.group} - -"
 
-diff --git a/pkgs/by-name/gl/glfw3/package.nix b/pkgs/by-name/gl/glfw3/package.nix
-index 0a815a4a5956..fa740ddbaccf 100644
---- a/pkgs/by-name/gl/glfw3/package.nix
-+++ b/pkgs/by-name/gl/glfw3/package.nix
-@@ -1,24 +1,25 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, cmake
--, pkg-config
--, libGL
--, vulkan-loader
--, libXrandr
--, libXinerama
--, libXcursor
--, libX11
--, libXi
--, libXext
--, libXxf86vm
--, fixDarwinDylibNames
--, wayland
--, wayland-scanner
--, wayland-protocols
--, libxkbcommon
--, libdecor
--, withMinecraftPatch ? false
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  libGL,
-+  vulkan-loader,
-+  libXrandr,
-+  libXinerama,
-+  libXcursor,
-+  libX11,
-+  libXi,
-+  libXext,
-+  libXxf86vm,
-+  fixDarwinDylibNames,
-+  wayland,
-+  wayland-scanner,
-+  wayland-protocols,
-+  libxkbcommon,
-+  libdecor,
-+  withMinecraftPatch ? false,
- }:
- let
-   version = "3.4";
-@@ -35,15 +36,21 @@ stdenv.mkDerivation {
-   };
- 
-   # Fix linkage issues on X11 (https://github.com/NixOS/nixpkgs/issues/142583)
--  patches = [
--    ./x11.patch
--  ] ++ lib.optionals withMinecraftPatch [
--    ./0009-Defer-setting-cursor-position-until-the-cursor-is-lo.patch
--  ];
-+  patches =
-+    [
-+      ./x11.patch
-+    ]
-+    ++ lib.optionals withMinecraftPatch [
-+      ./0009-Defer-setting-cursor-position-until-the-cursor-is-lo.patch
-+    ];
- 
-   propagatedBuildInputs = lib.optionals (!stdenv.hostPlatform.isWindows) [ libGL ];
- 
--  nativeBuildInputs = [ cmake pkg-config ]
-+  nativeBuildInputs =
-+    [
-+      cmake
-+      pkg-config
-+    ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ wayland-scanner ];
- 
-@@ -69,7 +76,6 @@ stdenv.mkDerivation {
-       --replace-fail '"libxkbcommon.so.0"' '"${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"'
-   '';
- 
--
-   cmakeFlags = [
-     # Static linking isn't supported
-     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-@@ -94,7 +100,11 @@ stdenv.mkDerivation {
-     description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
-     homepage = "https://www.glfw.org/";
-     license = lib.licenses.zlib;
--    maintainers = with lib.maintainers; [ marcweber Scrumplex twey ];
-+    maintainers = with lib.maintainers; [
-+      marcweber
-+      Scrumplex
-+      twey
-+    ];
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
-   };
- }
+It's simpler and much more intuitive with named arguments instead of having to remember positional ones. Plus it's an attrset instead of a list which makes it more convenient in some cases

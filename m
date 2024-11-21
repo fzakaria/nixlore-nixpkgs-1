@@ -1,17 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nimf
-Date: Thu, 21 Nov 2024 06:02:47 +0000
-Message-ID: <357359.c2490148379@nixpkgs.nixlore.dev>
-In-Reply-To: <357359@nixpkgs.nixlore.dev>
-References: <357359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: Fix ShellCheck issues
+Date: Thu, 21 Nov 2024 06:24:17 +0000
+Message-ID: <357447.c2490174452@nixpkgs.nixlore.dev>
+In-Reply-To: <357447@nixpkgs.nixlore.dev>
+References: <357447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357359#issuecomment-2490148379
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357447#issuecomment-2490174452
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's curious how they depend on both Qt versions -- maybe in the midst of a migration?
+> Since this is built in a separate environment where (if I understand correctly) only the Nix builders have access, I don't think this is relevant for security.
 
-I mean they also depend on both GTK 2 and 3, so I think this is purely because they want to build IM modules that can be used by all four of these framework versions
+No, this is code in preStart, which is run when the service starts (runtime, not build time). How well the service is isolated from the host (if at all) is up to the systemd hardening options for the service, not the Nix build sandbox.
+
+About the updated patch, I think I'd write it as I initially suggested, with parenthesis to create subprocesses: `(umask ... && mkdir -p ...)`. I find it easier to reason about when the umask setting only applies to a single line instead of it causing a state change that lasts for all of the remaining script. And I think it maps from `mkdir -m ... -p ...` quite nicely.

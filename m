@@ -1,52 +1,49 @@
-From: "diniamo" <diniamo53@gmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] raylib: add diniamo as a maintainer
-Date: Thu, 21 Nov 2024 01:00:49 +0000
-Message-ID: <357729.patch.33dc8b231430@nixpkgs.nixlore.dev>
-In-Reply-To: <357729@nixpkgs.nixlore.dev>
-References: <357729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zls: fix build on Darwin
+Date: Thu, 21 Nov 2024 01:02:05 +0000
+Message-ID: <357730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357729/commits/33dc8b231430d7555d2b8a4dd087d6085e45680e
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357730
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raylib/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ZHF: #352882
 
-diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
-index 2b7bb3ee68f4..51c40b5101df 100644
---- a/pkgs/by-name/ra/raylib/package.nix
-+++ b/pkgs/by-name/ra/raylib/package.nix
-@@ -9,6 +9,8 @@
-   alsa-lib,
-   libpulseaudio,
-   raylib-games,
-+  libGLU,
-+  libX11,
-   platform ? "Desktop", # Note that "Web", "Android" and "Raspberry Pi" do not currently work
-   pulseSupport ? stdenv.hostPlatform.isLinux,
-   alsaSupport ? false,
-@@ -48,8 +50,11 @@ lib.checkListOfEnum "${pname}: platform"
-       nativeBuildInputs = [
-         cmake
-       ] ++ optional (builtins.length finalAttrs.appendRunpaths > 0) autoPatchelfHook;
-+
-       buildInputs = optional (platform == "Desktop") glfw ++ optional (platform == "SDL") SDL2;
- 
-+      propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libGLU libX11 ];
-+
-       # https://github.com/raysan5/raylib/wiki/CMake-Build-Options
-       cmakeFlags =
-         [
-@@ -72,7 +77,7 @@ lib.checkListOfEnum "${pname}: platform"
-         description = "Simple and easy-to-use library to enjoy videogames programming";
-         homepage = "https://www.raylib.com/";
-         license = lib.licenses.zlib;
--        maintainers = [ ];
-+        maintainers = [ lib.maintainers.diniamo ];
-         platforms = lib.platforms.all;
-         changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
-       };
+https://hydra.nixos.org/build/278517169
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357730
+base-commit: 68b1892ad61ac0ab81ffd43ae0c7a8574ea45384

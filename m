@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "asmundo" <asmundo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.powerdevil: Add ddcutil as build input
-Date: Thu, 21 Nov 2024 07:13:41 +0000
-Message-ID: <351250.merged.1732173221@nixpkgs.nixlore.dev>
-In-Reply-To: <351250@nixpkgs.nixlore.dev>
-References: <351250@nixpkgs.nixlore.dev>
+Subject: Re: datadog-agent: incompatible with Go > 1.21, needs update
+Date: Thu, 21 Nov 2024 09:38:18 +0000
+Message-ID: <351119.c2490579055@nixpkgs.nixlore.dev>
+In-Reply-To: <351119@nixpkgs.nixlore.dev>
+References: <351119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351250
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351119#issuecomment-2490579055
+X-GitHub-Login: asmundo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33a604f5fdd8c083cee80864ca27eaa593118d44.
+@Smona Thank you so much for doing this work!
+
+We are actively using this in our setup.   
+
+I know version of datadot-* releases all the time. It is hard to keep track but is there any known technical reason for not going with a newer version?

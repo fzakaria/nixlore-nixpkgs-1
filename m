@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: firefox-devedition
-Date: Thu, 21 Nov 2024 13:20:33 +0000
-Message-ID: <353058.closed.1732195233@nixpkgs.nixlore.dev>
-In-Reply-To: <353058@nixpkgs.nixlore.dev>
-References: <353058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bottles: 51.13 -> 51.15; add Gliczy as maintainer
+Date: Thu, 21 Nov 2024 13:33:13 +0000
+Message-ID: <353501.merged.1732195993@nixpkgs.nixlore.dev>
+In-Reply-To: <353501@nixpkgs.nixlore.dev>
+References: <353501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353058
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353501
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as b9065e8344fb34cb9b1a5889a8930bae52f0470e.

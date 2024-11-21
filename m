@@ -1,47 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 11.30.0 -> 11.31.1
-Date: Thu, 21 Nov 2024 08:14:48 +0000
-Message-ID: <357807.patch.dedec25f2f50@nixpkgs.nixlore.dev>
-In-Reply-To: <357807@nixpkgs.nixlore.dev>
-References: <357807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.environs: 11.1.0 -> 11.2.1
+Date: Thu, 21 Nov 2024 08:16:54 +0000
+Message-ID: <357796.c2490346261@nixpkgs.nixlore.dev>
+In-Reply-To: <357796@nixpkgs.nixlore.dev>
+References: <357796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357807/commits/dedec25f2f501d2186761020d052ca66112f2a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357796#issuecomment-2490346261
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v11.30.0...v11.31.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v11.31.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357796`
+
 ---
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 8e5a0cff74a9..d0a3624b46bb 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.30.0";
-+  version = "11.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1d04jYnVrbtxVYOJiUYZzNCwJJXZ2O1Bendxj692Sc8=";
-+    hash = "sha256-xdnyW9nZSQrTSA6B2dFcKanNVJRcZXgpxLJHsLsL6LQ=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-Sd3uN+rny3J0Z/SIMKR0HEsq21B5ZqcjxrUgqS95FaU=";
-+  vendorHash = "sha256-9/N76JWnzR6/k2yeLR49hpxNfKHgrV7lXVb9pnV/tn8=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :white_check_mark: 18 packages built:
+
+- ansible-doctor
+- ansible-doctor.dist
+- open-webui
+- open-webui.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist
+- python312Packages.deezer-python
+- python312Packages.deezer-python.dist
+- python312Packages.environs
+- python312Packages.environs.dist
+- python312Packages.pymilvus
+- python312Packages.pymilvus.dist

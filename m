@@ -1,15 +1,17 @@
-From: "Ben-Miller0" <Ben-Miller0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: avrlibc
-Date: Thu, 21 Nov 2024 21:28:33 +0000
-Message-ID: <357993.c2492374566@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 21:30:25 +0000
+Message-ID: <357993.c2492377554@nixpkgs.nixlore.dev>
 In-Reply-To: <357993@nixpkgs.nixlore.dev>
 References: <357993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357993#issuecomment-2492374566
-X-GitHub-Login: Ben-Miller0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357993#issuecomment-2492377554
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you do that inside a flake?
+Yes, using `--impure`:
+
+> Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake, then pass `--impure` in order to allow use of environment variables.

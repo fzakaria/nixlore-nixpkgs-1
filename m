@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: fix ruby provider warning
-Date: Thu, 21 Nov 2024 15:47:37 +0000
-Message-ID: <357902.rc1852390031@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 15:49:39 +0000
+Message-ID: <357902.rc1852393773@nixpkgs.nixlore.dev>
 In-Reply-To: <357902.rc1852355872@nixpkgs.nixlore.dev>
 References: <357902@nixpkgs.nixlore.dev> <357902.rc1852355872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852390031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357902#discussion_r1852393773
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    version = "1.7.2";
 > +    version = "1.7.5";
 
-This was what was in the changelog for that update
-
-1.7.5: Rerelease 1.7.4 with fixed java package.
-
-1.7.4: Fixed a potental memory leak when recursive unpacker raise.
-
-Seems a good idea to upgrade it but idk
+Should they be separate PR or separate commits? I can do separate commits easy enough I guess?

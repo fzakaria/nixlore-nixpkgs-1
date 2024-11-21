@@ -1,47 +1,72 @@
-From: "emilyalbini" <emilyalbini@users.noreply.github.com>
+From: "Pietro Albini" <pietro@pietroalbini.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.11] vimPlugins.lspecho-nvim: init at 2024-10-06
-Date: Thu, 21 Nov 2024 21:50:13 +0000
-Message-ID: <358003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lspecho-nvim: init at 2024-10-06
+Date: Thu, 21 Nov 2024 21:50:14 +0000
+Message-ID: <358003.patch.92153485eb06@nixpkgs.nixlore.dev>
+In-Reply-To: <358003@nixpkgs.nixlore.dev>
+References: <358003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358003/commits/92153485eb063c91e271dc114020129d92c984ce
 X-GitHub-Login: emilyalbini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of https://github.com/NixOS/nixpkgs/pull/357912 to 24.11, which adds the `lspecho-nvim` neovim plugin. It would be nice to be able to use the package from the release branch without having to pull in unstable :slightly_smiling_face:
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 9597f3627e5a88061ef5d34b266ec5dbf4c93832)
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358003
-base-commit: 7861e6ceaeb369ad6b036566ae243cedc19874d1
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 87b64f82b10f..5a7f3b511e3d 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6206,6 +6206,18 @@ final: prev:
+     meta.homepage = "https://github.com/lspcontainers/lspcontainers.nvim/";
+   };
+ 
++  lspecho-nvim = buildVimPlugin {
++    pname = "lspecho.nvim";
++    version = "2024-10-06";
++    src = fetchFromGitHub {
++      owner = "deathbeam";
++      repo = "lspecho.nvim";
++      rev = "6b00e2ed29a1f7b254a07d4b8a918ebf855026e5";
++      sha256 = "0z45b0mk7hd5h9d79318nyhhyhprwr929rpqfbblk5x0j4x2glxf";
++    };
++    meta.homepage = "https://github.com/deathbeam/lspecho.nvim/";
++  };
++
+   lspkind-nvim = buildVimPlugin {
+     pname = "lspkind.nvim";
+     version = "2024-10-25";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 54218fe95046..e7ae2f8af1c1 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1346,6 +1346,11 @@ in
+     nvimRequireCheck = "lsp-progress";
+   };
+ 
++  lspecho-nvim = super.lspecho-nvim.overrideAttrs {
++    meta.license = lib.licenses.mit;
++    nvimRequireCheck = "lspecho";
++  };
++
+   luasnip = super.luasnip.overrideAttrs {
+     dependencies = [ luaPackages.jsregexp ];
+     nvimRequireCheck = "luasnip";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 5a41b4afb65f..1a8f588e2bb2 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -519,6 +519,7 @@ https://github.com/nvim-lua/lsp_extensions.nvim/,,
+ https://git.sr.ht/~whynothugo/lsp_lines.nvim,,
+ https://github.com/ray-x/lsp_signature.nvim/,,
+ https://github.com/lspcontainers/lspcontainers.nvim/,,
++https://github.com/deathbeam/lspecho.nvim/,HEAD,
+ https://github.com/onsails/lspkind.nvim/,,
+ https://github.com/nvimdev/lspsaga.nvim/,,
+ https://github.com/barreiroleo/ltex_extra.nvim/,HEAD,

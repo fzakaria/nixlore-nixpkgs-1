@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
-Date: Thu, 21 Nov 2024 18:04:19 +0000
-Message-ID: <356622.rc1852626230@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 18:06:51 +0000
+Message-ID: <356622.rc1852629187@nixpkgs.nixlore.dev>
 In-Reply-To: <356622.patch.f05b34d39c97@nixpkgs.nixlore.dev>
 References: <356622@nixpkgs.nixlore.dev> <356622.patch.f05b34d39c97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#discussion_r1852626230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#discussion_r1852629187
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
 > @@ -1,28 +1,114 @@
 > [...]
-> +  #
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mkdir -p $out/share/pixmaps
+> +  fixupPhase = ''
+> +    runHook preFixup
 > +
-> +    cp -r dist/pyfa $out/share/
-> +    cp imgs/gui/pyfa64.png $out/share/pixmaps/pyfa.png
-> +    ln -sf $out/share/pyfa/pyfa $out/bin/pyfa
+> +    wrapProgramShell $out/share/pyfa/pyfa \
+> +      ''${gappsWrapperArgs[@]} \
+> +
+> +    runHook postFixup
+> +  '';
 
-You can just run `wrapProgram` below and skip this
+```suggestion
+  preFixup = ''
+    makeWrapperArgs+=(''${gappsWrapperArgs[@]})
+  '';
+```

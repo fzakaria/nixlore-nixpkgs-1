@@ -1,82 +1,47 @@
-From: "networkException" <git@nwex.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ungoogled-chromium: 131.0.6778.69-1 -> 131.0.6778.85-1
-Date: Thu, 21 Nov 2024 10:35:49 +0000
-Message-ID: <357862.patch.4a21ed568a07@nixpkgs.nixlore.dev>
-In-Reply-To: <357862@nixpkgs.nixlore.dev>
-References: <357862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python312Packages.azure-keyvault-administration: 4.4.0 -> 4.5.0
+Date: Thu, 21 Nov 2024 10:35:51 +0000
+Message-ID: <357863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357862/commits/4a21ed568a072a3b440602a6041c1454a245f090
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/11/stable-channel-update-for-desktop_19.html
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-keyvault-administration_4.5.0/sdk/keyvault/azure-keyvault-administration/CHANGELOG.md
 
-This update includes 3 security fixes.
+## Things done
 
-CVEs:
-CVE-2024-11395
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit bd84f1c657c79169651f84f06d6aa4204c6ca59c)
 ---
- .../networking/browsers/chromium/info.json     | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 7af67049ae44..d17a75454052 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -766,7 +766,7 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "131.0.6778.69",
-+    "version": "131.0.6778.85",
-     "deps": {
-       "depot_tools": {
-         "rev": "20b9bdcace7ed561d6a75728c85373503473cb6b",
-@@ -777,16 +777,16 @@
-         "hash": "sha256-a8yCdBsl0nBMPS+pCLwrkAvQNP/THx/z/GySyOgx4Jk="
-       },
-       "ungoogled-patches": {
--        "rev": "131.0.6778.69-1",
--        "hash": "sha256-1XKlIO8aH3eHNiF4fPJGymo1MGUgHlqD98vWjHGMWHY="
-+        "rev": "131.0.6778.85-1",
-+        "hash": "sha256-mcSshjdfUEH4ur4z+0P0oWCjlV8EhFMc+7rdfIIPASI="
-       },
-       "npmHash": "sha256-b1l8SwjAfoColoa3zhTMPEF/rRuxzT3ATHE77rWU5EA="
-     },
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "131.0.6778.69",
--        "hash": "sha256-GbhiqLRC5Kilo84XwYHnosNUgtZNCwmuzSOkP6if/8s=",
-+        "rev": "131.0.6778.85",
-+        "hash": "sha256-fREToEHVbTD0IVGx/sn7csSju4BYajWZ+LDCiKWV4cI=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -886,8 +886,8 @@
-       },
-       "src/third_party/dawn": {
-         "url": "https://dawn.googlesource.com/dawn.git",
--        "rev": "cdc5b4dc1ee1482378b545b6c1efa1a234195ab5",
--        "hash": "sha256-HtLdotDYA0fsUyFkk/nhJ+GPC+GkbwfmyPbJLKAyKdE="
-+        "rev": "7e742cac42c29a14ab7f54b134b2f17592711267",
-+        "hash": "sha256-K2gwKNwonzCIu4hnlYuOaYyKaRV11hwDzF4oykiKsl0="
-       },
-       "src/third_party/dawn/third_party/glfw": {
-         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -1526,8 +1526,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "7075674f24f09d3b30913710a31e8793c131000a",
--        "hash": "sha256-N6FB/ocU1KIAGoYTnAl42qjrjatuD5fooRu93akPUjM="
-+        "rev": "bd2671b973062afc614b852ec190524b80aaef8a",
-+        "hash": "sha256-uq0CE7Chqzy2d+iifC3hV9RTnDVinpwjl1pOzyNGbSo="
-       }
-     }
-   }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/357863
+base-commit: 0bbaf5505af8d93e2cb4f20ef59785bfefc5a947

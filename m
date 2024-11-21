@@ -1,15 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] excalidraw_export: init at v1.1.0
-Date: Wed, 20 Nov 2024 15:04:04 +0000
-Message-ID: <341078.merged.1732115044@nixpkgs.nixlore.dev>
-In-Reply-To: <341078@nixpkgs.nixlore.dev>
-References: <341078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.29.0 -> 0.31.0
+Date: Thu, 21 Nov 2024 18:41:37 +0000
+Message-ID: <341513.c2491998894@nixpkgs.nixlore.dev>
+In-Reply-To: <341513@nixpkgs.nixlore.dev>
+References: <341513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341078
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341513#issuecomment-2491998894
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03597e239e63940211aee09f238efd1d6fec6f4c.
+I created #357960.

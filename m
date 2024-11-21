@@ -1,17 +1,27 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/os-release: add additional info
-Date: Wed, 20 Nov 2024 20:12:42 +0000
-Message-ID: <338461.c2489457999@nixpkgs.nixlore.dev>
-In-Reply-To: <338461@nixpkgs.nixlore.dev>
-References: <338461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nesting: init at 0.3.0
+Date: Thu, 21 Nov 2024 18:48:14 +0000
+Message-ID: <338281.rc1852681281@nixpkgs.nixlore.dev>
+In-Reply-To: <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
+References: <338281@nixpkgs.nixlore.dev> <338281.patch.321281bb0c94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338461#issuecomment-2489457999
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338281#discussion_r1852681281
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes a cascade of errors if `networking.domain` is not `null` but `networking.hostName` is an empty string (`""`). This is hard to work around on a system because the `os-release` content propagates into `initrd` configurations.
+> diff --git a/pkgs/by-name/ne/nesting/package.nix b/pkgs/by-name/ne/nesting/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "nesting";
+> +  version = "0.2.1";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "gitlab-org/fleeting";
 
-I've proposed a possible fix here: https://github.com/NixOS/nixpkgs/pull/357647
+I think the owner is `gitlab-org` and repo is `fleeting/nesting`

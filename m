@@ -1,37 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.restview: 3.0.1 -> 3.0.2
-Date: Thu, 21 Nov 2024 12:10:42 +0000
-Message-ID: <357873.c2490969318@nixpkgs.nixlore.dev>
-In-Reply-To: <357873@nixpkgs.nixlore.dev>
-References: <357873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.23.2 -> 5.28.4
+Date: Thu, 21 Nov 2024 12:12:55 +0000
+Message-ID: <357844.r2451192822@nixpkgs.nixlore.dev>
+In-Reply-To: <357844@nixpkgs.nixlore.dev>
+References: <357844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357873#issuecomment-2490969318
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357844#pullrequestreview-2451192822
+X-GitHub-Login: ReLoneR1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+this works for me
 
-Command: `nixpkgs-review pr 357873`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.mkdocs-rss-plugin
-- python311Packages.mkdocs-rss-plugin.dist
-- python311Packages.restview
-- python311Packages.restview.dist
-- python311Packages.validator-collection
-- python311Packages.validator-collection.dist
-- python312Packages.mkdocs-rss-plugin
-- python312Packages.mkdocs-rss-plugin.dist
-- python312Packages.restview
-- python312Packages.restview.dist
-- python312Packages.validator-collection
-- python312Packages.validator-collection.dist
+Reviewed-by: ReLoneR1 <ReLoneR1@users.noreply.github.com>

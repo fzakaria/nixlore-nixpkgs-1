@@ -1,15 +1,27 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.5.57 -> 1.6.30
-Date: Wed, 20 Nov 2024 22:41:59 +0000
-Message-ID: <349683.c2489682753@nixpkgs.nixlore.dev>
-In-Reply-To: <349683@nixpkgs.nixlore.dev>
-References: <349683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
+Date: Thu, 21 Nov 2024 17:33:17 +0000
+Message-ID: <349714.rc1852580655@nixpkgs.nixlore.dev>
+In-Reply-To: <349714.patch.a848fde40e15@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev> <349714.patch.a848fde40e15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349683#issuecomment-2489682753
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1852580655
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The above PR builds a working quarto with pandoc 3.5. We may want some input from someone who actually knows Haskell. Planning to do some more testing and clean up before marking it as ready.
+> diff --git a/pkgs/by-name/na/nagstamon/package.nix b/pkgs/by-name/na/nagstamon/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    qt6Packages.qtmultimedia
+> +    qt6Packages.qtbase
+> +    qt6Packages.qtsvg
+> +  ];
+> +
+> +  nativeBuildInputs = [ qt6Packages.wrapQtAppsHook ];
+
+Are we double wrapping here?

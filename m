@@ -1,31 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.opensearch-py: fix build
-Date: Thu, 21 Nov 2024 15:58:27 +0000
-Message-ID: <357642.rc1852410249@nixpkgs.nixlore.dev>
-In-Reply-To: <357642.patch.01dbbb39ec48@nixpkgs.nixlore.dev>
-References: <357642@nixpkgs.nixlore.dev> <357642.patch.01dbbb39ec48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.0rc4 -> 1.0.0
+Date: Thu, 21 Nov 2024 16:17:31 +0000
+Message-ID: <357580.r2451994241@nixpkgs.nixlore.dev>
+In-Reply-To: <357580@nixpkgs.nixlore.dev>
+References: <357580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642#discussion_r1852410249
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357580#pullrequestreview-2451994241
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygelf/default.nix b/pkgs/development/python-modules/pygelf/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  pname = "pygelf";
-> +  version = "0.4.2";
-> +
-> +  src = fetchPypi {
-> +    pname = "pygelf";
-> +    inherit version;
-> +    hash = "sha256-0LuPRf9kipoYdxP0oFwJ9oX8uK3XsEu3Rx8gBxvRGq0=";
-> +  };
+Approved.
 
-```suggestion
-  };
-  
-  build-system = [ setuptools ];
-```
+Works for me.
+
+Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snx-rs: 2.2.3 -> 2.8.0
-Date: Thu, 21 Nov 2024 09:52:33 +0000
-Message-ID: <351727.c2490611031@nixpkgs.nixlore.dev>
-In-Reply-To: <351727@nixpkgs.nixlore.dev>
-References: <351727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] u3-tool: 0.3 -> 1.0
+Date: Thu, 21 Nov 2024 20:09:50 +0000
+Message-ID: <351980.r2452556639@nixpkgs.nixlore.dev>
+In-Reply-To: <351980@nixpkgs.nixlore.dev>
+References: <351980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351727#issuecomment-2490611031
-X-GitHub-Login: denisfalqueto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351980#pullrequestreview-2452556639
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this is still open, there's a new version from upstream: 2.7.2. I've updated my flake, if you want to use it.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

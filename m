@@ -1,52 +1,65 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-musicfox: 4.5.3 -> 4.5.7
-Date: Thu, 21 Nov 2024 10:27:20 +0000
-Message-ID: <357857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-musicfox: 4.5.3 -> 4.5.7
+Date: Thu, 21 Nov 2024 10:27:21 +0000
+Message-ID: <357857.patch.b79710e0affa@nixpkgs.nixlore.dev>
+In-Reply-To: <357857@nixpkgs.nixlore.dev>
+References: <357857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357857/commits/b79710e0affa31fb83a376801702acb6fb4906ab
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: go-musicfox/go-musicfox@v4.5.3...v4.5.7
+Diff: https://github.com/go-musicfox/go-musicfox/compare/v4.5.3...v4.5.7
 Changelog:
 https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.4
 https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.5
 https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.6
 https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.7
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/go-musicfox/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/357857
-base-commit: 96ae446175c49a2437fc42e07a2cf9ccc3a04788
+diff --git a/pkgs/by-name/go/go-musicfox/package.nix b/pkgs/by-name/go/go-musicfox/package.nix
+index d0da4ce048b1..401c4669b432 100644
+--- a/pkgs/by-name/go/go-musicfox/package.nix
++++ b/pkgs/by-name/go/go-musicfox/package.nix
+@@ -10,18 +10,18 @@
+ 
+ buildGoModule rec {
+   pname = "go-musicfox";
+-  version = "4.5.3";
++  version = "4.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "go-musicfox";
+     repo = "go-musicfox";
+     rev = "v${version}";
+-    hash = "sha256-qf4XAAfWWlHAnNGhXaYpnjj+2z+/lWOHaTyv8R4UDgQ=";
++    hash = "sha256-x3j+gfPRPkDJq9dF2NZBqvRWhnthQ8Y1TUE6xV0qFVU=";
+   };
+ 
+   deleteVendor = true;
+ 
+-  vendorHash = "sha256-oz/kVp/Jj2Lmo19UFOn2VPD/iWbSRCbmKy8fK8RdkYs=";
++  vendorHash = "sha256-ItZMt6LLOQ/ZRBKAGjD72cTzK39l/ffXpXbODm9MCh8=";
+ 
+   subPackages = [ "cmd/musicfox.go" ];
+ 
+@@ -43,11 +43,11 @@ buildGoModule rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Terminal netease cloud music client written in Go";
+     homepage = "https://github.com/anhoder/go-musicfox";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     mainProgram = "musicfox";
+-    maintainers = with maintainers; [ zendo Ruixi-rebirth aleksana ];
++    maintainers = with lib.maintainers; [ zendo Ruixi-rebirth aleksana ];
+   };
+ }

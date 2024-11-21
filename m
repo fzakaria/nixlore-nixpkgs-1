@@ -1,15 +1,26 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubo-migrator: add migration from 15 to 16
-Date: Thu, 21 Nov 2024 14:20:33 +0000
-Message-ID: <344265.c2491343383@nixpkgs.nixlore.dev>
-In-Reply-To: <344265@nixpkgs.nixlore.dev>
-References: <344265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
+Date: Thu, 21 Nov 2024 22:04:42 +0000
+Message-ID: <344225.rc1852970288@nixpkgs.nixlore.dev>
+In-Reply-To: <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
+References: <344225@nixpkgs.nixlore.dev> <344225.patch.2bd8a88ea5b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344265#issuecomment-2491343383
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1852970288
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
+> @@ -0,0 +1,73 @@
+> +{
+> +  lib,
+> +  copyDesktopItems,
+> +  fetchurl,
+> +  makeDesktopItem,
+> +  makeWrapper,
+> +  stdenv,
+> +  temurin-jre-bin-17,
+
+Does it *have* to be Temurin? (i.e. does `openjdk17` work?)

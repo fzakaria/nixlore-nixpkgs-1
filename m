@@ -1,12 +1,12 @@
 From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] slimevr, slimevr-server: init at 0.13.2
-Date: Thu, 21 Nov 2024 19:24:40 +0000
-Message-ID: <356873.rc1852724792@nixpkgs.nixlore.dev>
-In-Reply-To: <356873.rc1851041323@nixpkgs.nixlore.dev>
-References: <356873@nixpkgs.nixlore.dev> <356873.rc1851041323@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 19:25:03 +0000
+Message-ID: <356873.rc1852725219@nixpkgs.nixlore.dev>
+In-Reply-To: <356873.rc1851041929@nixpkgs.nixlore.dev>
+References: <356873@nixpkgs.nixlore.dev> <356873.rc1851041929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1852724792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1852725219
 X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sl/slimevr/default.nix b/pkgs/by-name/sl/slimevr/default.nix
 > @@ -0,0 +1,221 @@
 > [...]
-> +    inherit version pname src;
-> +
-> +    # `hyper-tls` and `rustls-pemfile` aren't in the upstream lockfile, but are in
-> +    # Tauri's. This lock file is the upstream one with both of those added.
-> +    # `hper-tls` and `rustls-pemfile` are optional dependencies of `reqwest`.
-> +    cargoLock = {
-> +      lockFile = ./Cargo.lock;
+> +      inherit version src;
+> +      hash = "sha256-5IqIUwVvufrws6/xpCAilmgRNG4mUGX8NXajZcVZypM=";
 > +    };
+> +
+> +    nativeBuildInputs = [
+> +      nodejs
+> +      pnpm_9.configHook
+> +      cargo-tauri.hook
 
-will mention it to the devs, im curious why they do it like this
+yeah but scalable is more practical, but sure

@@ -1,501 +1,137 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] taskjuggler: move by-name
-Date: Thu, 21 Nov 2024 08:48:27 +0000
-Message-ID: <357828.patch.2196a645143a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] pdfposter: move by-name
+Date: Thu, 21 Nov 2024 08:48:28 +0000
+Message-ID: <357828.patch.f585591dc65e@nixpkgs.nixlore.dev>
 In-Reply-To: <357828@nixpkgs.nixlore.dev>
 References: <357828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/2196a645143a64b1886f68ba6147352ec70e5917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/f585591dc65e5cfb5738180cbfb2ea9ca9f804c7
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/taskjuggler/Gemfile    |   3 -
- .../misc/taskjuggler/Gemfile.lock             |  39 -----
- .../applications/misc/taskjuggler/default.nix |  21 ---
- pkgs/applications/misc/taskjuggler/gemset.nix | 140 ------------------
- pkgs/by-name/ta/taskjuggler/Gemfile           |   3 +
- pkgs/by-name/ta/taskjuggler/Gemfile.lock      |  39 +++++
- pkgs/by-name/ta/taskjuggler/gemset.nix        | 140 ++++++++++++++++++
- pkgs/by-name/ta/taskjuggler/package.nix       |  21 +++
- pkgs/top-level/all-packages.nix               |   2 -
- 9 files changed, 203 insertions(+), 205 deletions(-)
- delete mode 100644 pkgs/applications/misc/taskjuggler/Gemfile
- delete mode 100644 pkgs/applications/misc/taskjuggler/Gemfile.lock
- delete mode 100644 pkgs/applications/misc/taskjuggler/default.nix
- delete mode 100644 pkgs/applications/misc/taskjuggler/gemset.nix
- create mode 100644 pkgs/by-name/ta/taskjuggler/Gemfile
- create mode 100644 pkgs/by-name/ta/taskjuggler/Gemfile.lock
- create mode 100644 pkgs/by-name/ta/taskjuggler/gemset.nix
- create mode 100644 pkgs/by-name/ta/taskjuggler/package.nix
+ pkgs/applications/misc/pdfposter/default.nix | 45 --------------------
+ pkgs/by-name/pd/pdfposter/package.nix        | 45 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pdfposter/default.nix
+ create mode 100644 pkgs/by-name/pd/pdfposter/package.nix
 
-diff --git a/pkgs/applications/misc/taskjuggler/Gemfile b/pkgs/applications/misc/taskjuggler/Gemfile
+diff --git a/pkgs/applications/misc/pdfposter/default.nix b/pkgs/applications/misc/pdfposter/default.nix
 deleted file mode 100644
-index f6dec6ebf490..000000000000
---- a/pkgs/applications/misc/taskjuggler/Gemfile
+index ff7d97969e43..000000000000
+--- a/pkgs/applications/misc/pdfposter/default.nix
 +++ /dev/null
-@@ -1,3 +0,0 @@
--source 'https://rubygems.org'
--gem 'taskjuggler'
--gem 'webrick'
-diff --git a/pkgs/applications/misc/taskjuggler/Gemfile.lock b/pkgs/applications/misc/taskjuggler/Gemfile.lock
-deleted file mode 100644
-index d0578a49c759..000000000000
---- a/pkgs/applications/misc/taskjuggler/Gemfile.lock
-+++ /dev/null
-@@ -1,39 +0,0 @@
--GEM
--  remote: https://rubygems.org/
--  specs:
--    date (3.3.3)
--    mail (2.8.1)
--      mini_mime (>= 0.1.1)
--      net-imap
--      net-pop
--      net-smtp
--    mini_mime (1.1.2)
--    net-imap (0.3.4)
--      date
--      net-protocol
--    net-pop (0.1.2)
--      net-protocol
--    net-protocol (0.2.1)
--      timeout
--    net-smtp (0.3.3)
--      net-protocol
--    sync (0.5.0)
--    taskjuggler (3.7.2)
--      mail (~> 2.7, >= 2.7.1)
--      term-ansicolor (~> 1.7, >= 1.7.1)
--    term-ansicolor (1.7.1)
--      tins (~> 1.0)
--    timeout (0.3.2)
--    tins (1.32.1)
--      sync
--    webrick (1.8.1)
+@@ -1,45 +0,0 @@
+-{ lib, python3, fetchPypi }:
+-let
+-  localPython = python3.override {
+-    self = localPython;
+-    packageOverrides = self: super: {
+-      # Can be removed once this is merged
+-      # https://gitlab.com/pdftools/pdfposter/-/merge_requests/7
+-      pypdf2 = super.pypdf2.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.11.1";
+-        format = "setuptools";
+-        src = fetchPypi {
+-          pname = "PyPDF2";
+-          inherit version;
+-          hash = "sha256-PHut1RLCFxHrF4nC6tv5YnkonA+URS7lSoZHO/vv1zI=";
+-        };
+-      });
+-    };
+-  };
+-in
+-with localPython.pkgs; buildPythonApplication rec {
+-  pname = "pdfposter";
+-  version = "0.8.1";
+-  format = "setuptools";
 -
--PLATFORMS
--  x86_64-linux
+-  propagatedBuildInputs = [ pypdf2 ];
 -
--DEPENDENCIES
--  taskjuggler
--  webrick
+-  src = fetchPypi {
+-    pname = "pdftools.pdfposter";
+-    inherit version;
+-    hash = "sha256-yWFtHgVKAWs4dRlSk8t8cB2KBJeBOa0Frh3BLR9txS0=";
+-  };
 -
--BUNDLED WITH
--   2.4.12
-diff --git a/pkgs/applications/misc/taskjuggler/default.nix b/pkgs/applications/misc/taskjuggler/default.nix
-deleted file mode 100644
-index cc2d7218bd4c..000000000000
---- a/pkgs/applications/misc/taskjuggler/default.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ lib, bundlerApp, bundlerUpdateScript }:
--
--bundlerApp {
--  pname = "taskjuggler";
--  gemdir = ./.;
--
--  exes = [
--    "tj3" "tj3client" "tj3d" "tj3man" "tj3ss_receiver" "tj3ss_sender"
--    "tj3ts_receiver" "tj3ts_sender" "tj3ts_summary" "tj3webd"
+-  pythonImportsCheck = [
+-    "pdftools.pdfposter"
+-    "pdftools.pdfposter.cmd"
 -  ];
 -
--  passthru.updateScript = bundlerUpdateScript "taskjuggler";
--
 -  meta = with lib; {
--    description = "Modern and powerful project management tool";
--    homepage    = "https://taskjuggler.org/";
--    license     = licenses.gpl2;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ manveru nicknovitski ];
+-    description = "Split large pages of a PDF into smaller ones for poster printing";
+-    mainProgram = "pdfposter";
+-    homepage = "https://pdfposter.readthedocs.io";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ wamserma ];
 -  };
 -}
-diff --git a/pkgs/applications/misc/taskjuggler/gemset.nix b/pkgs/applications/misc/taskjuggler/gemset.nix
-deleted file mode 100644
-index b782b37705a2..000000000000
---- a/pkgs/applications/misc/taskjuggler/gemset.nix
-+++ /dev/null
-@@ -1,140 +0,0 @@
--{
--  date = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
--      type = "gem";
--    };
--    version = "3.3.3";
--  };
--  mail = {
--    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
--      type = "gem";
--    };
--    version = "2.8.1";
--  };
--  mini_mime = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
--      type = "gem";
--    };
--    version = "1.1.2";
--  };
--  net-imap = {
--    dependencies = ["date" "net-protocol"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
--      type = "gem";
--    };
--    version = "0.3.4";
--  };
--  net-pop = {
--    dependencies = ["net-protocol"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
--      type = "gem";
--    };
--    version = "0.1.2";
--  };
--  net-protocol = {
--    dependencies = ["timeout"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
--      type = "gem";
--    };
--    version = "0.2.1";
--  };
--  net-smtp = {
--    dependencies = ["net-protocol"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
--      type = "gem";
--    };
--    version = "0.3.3";
--  };
--  sync = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1z9qlq4icyiv3hz1znvsq1wz2ccqjb1zwd6gkvnwg6n50z65d0v6";
--      type = "gem";
--    };
--    version = "0.5.0";
--  };
--  taskjuggler = {
--    dependencies = ["mail" "term-ansicolor"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "07fagka8nl29xwwzfhxx89gp34m5hih5vnq4sha1z814004md53j";
--      type = "gem";
--    };
--    version = "3.7.2";
--  };
--  term-ansicolor = {
--    dependencies = ["tins"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1xq5kci9215skdh27npyd3y55p812v4qb4x2hv3xsjvwqzz9ycwj";
--      type = "gem";
--    };
--    version = "1.7.1";
--  };
--  timeout = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "1pfddf51n5fnj4f9ggwj3wbf23ynj0nbxlxqpz12y1gvl9g7d6r6";
--      type = "gem";
--    };
--    version = "0.3.2";
--  };
--  tins = {
--    dependencies = ["sync"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0373zn7zkllcn2q4ylbjgjx9mvm8m73ll3jwjav48dx8myplsp5p";
--      type = "gem";
--    };
--    version = "1.32.1";
--  };
--  webrick = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
--      type = "gem";
--    };
--    version = "1.8.1";
--  };
--}
-diff --git a/pkgs/by-name/ta/taskjuggler/Gemfile b/pkgs/by-name/ta/taskjuggler/Gemfile
+diff --git a/pkgs/by-name/pd/pdfposter/package.nix b/pkgs/by-name/pd/pdfposter/package.nix
 new file mode 100644
-index 000000000000..f6dec6ebf490
+index 000000000000..ff7d97969e43
 --- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/Gemfile
-@@ -0,0 +1,3 @@
-+source 'https://rubygems.org'
-+gem 'taskjuggler'
-+gem 'webrick'
-diff --git a/pkgs/by-name/ta/taskjuggler/Gemfile.lock b/pkgs/by-name/ta/taskjuggler/Gemfile.lock
-new file mode 100644
-index 000000000000..d0578a49c759
---- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/Gemfile.lock
-@@ -0,0 +1,39 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    date (3.3.3)
-+    mail (2.8.1)
-+      mini_mime (>= 0.1.1)
-+      net-imap
-+      net-pop
-+      net-smtp
-+    mini_mime (1.1.2)
-+    net-imap (0.3.4)
-+      date
-+      net-protocol
-+    net-pop (0.1.2)
-+      net-protocol
-+    net-protocol (0.2.1)
-+      timeout
-+    net-smtp (0.3.3)
-+      net-protocol
-+    sync (0.5.0)
-+    taskjuggler (3.7.2)
-+      mail (~> 2.7, >= 2.7.1)
-+      term-ansicolor (~> 1.7, >= 1.7.1)
-+    term-ansicolor (1.7.1)
-+      tins (~> 1.0)
-+    timeout (0.3.2)
-+    tins (1.32.1)
-+      sync
-+    webrick (1.8.1)
++++ b/pkgs/by-name/pd/pdfposter/package.nix
+@@ -0,0 +1,45 @@
++{ lib, python3, fetchPypi }:
++let
++  localPython = python3.override {
++    self = localPython;
++    packageOverrides = self: super: {
++      # Can be removed once this is merged
++      # https://gitlab.com/pdftools/pdfposter/-/merge_requests/7
++      pypdf2 = super.pypdf2.overridePythonAttrs (oldAttrs: rec {
++        version = "2.11.1";
++        format = "setuptools";
++        src = fetchPypi {
++          pname = "PyPDF2";
++          inherit version;
++          hash = "sha256-PHut1RLCFxHrF4nC6tv5YnkonA+URS7lSoZHO/vv1zI=";
++        };
++      });
++    };
++  };
++in
++with localPython.pkgs; buildPythonApplication rec {
++  pname = "pdfposter";
++  version = "0.8.1";
++  format = "setuptools";
 +
-+PLATFORMS
-+  x86_64-linux
++  propagatedBuildInputs = [ pypdf2 ];
 +
-+DEPENDENCIES
-+  taskjuggler
-+  webrick
++  src = fetchPypi {
++    pname = "pdftools.pdfposter";
++    inherit version;
++    hash = "sha256-yWFtHgVKAWs4dRlSk8t8cB2KBJeBOa0Frh3BLR9txS0=";
++  };
 +
-+BUNDLED WITH
-+   2.4.12
-diff --git a/pkgs/by-name/ta/taskjuggler/gemset.nix b/pkgs/by-name/ta/taskjuggler/gemset.nix
-new file mode 100644
-index 000000000000..b782b37705a2
---- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/gemset.nix
-@@ -0,0 +1,140 @@
-+{
-+  date = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "03skfikihpx37rc27vr3hwrb057gxnmdzxhmzd4bf4jpkl0r55w1";
-+      type = "gem";
-+    };
-+    version = "3.3.3";
-+  };
-+  mail = {
-+    dependencies = ["mini_mime" "net-imap" "net-pop" "net-smtp"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1bf9pysw1jfgynv692hhaycfxa8ckay1gjw5hz3madrbrynryfzc";
-+      type = "gem";
-+    };
-+    version = "2.8.1";
-+  };
-+  mini_mime = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0lbim375gw2dk6383qirz13hgdmxlan0vc5da2l072j3qw6fqjm5";
-+      type = "gem";
-+    };
-+    version = "1.1.2";
-+  };
-+  net-imap = {
-+    dependencies = ["date" "net-protocol"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1d996zf3g8xz244791b0qsl9vr7zg4lqnnmf9k2kshr9lki5jam8";
-+      type = "gem";
-+    };
-+    version = "0.3.4";
-+  };
-+  net-pop = {
-+    dependencies = ["net-protocol"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1wyz41jd4zpjn0v1xsf9j778qx1vfrl24yc20cpmph8k42c4x2w4";
-+      type = "gem";
-+    };
-+    version = "0.1.2";
-+  };
-+  net-protocol = {
-+    dependencies = ["timeout"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0dxckrlw4q1lcn3qg4mimmjazmg9bma5gllv72f8js3p36fb3b91";
-+      type = "gem";
-+    };
-+    version = "0.2.1";
-+  };
-+  net-smtp = {
-+    dependencies = ["net-protocol"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1c6md06hm5bf6rv53sk54dl2vg038pg8kglwv3rayx0vk2mdql9x";
-+      type = "gem";
-+    };
-+    version = "0.3.3";
-+  };
-+  sync = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1z9qlq4icyiv3hz1znvsq1wz2ccqjb1zwd6gkvnwg6n50z65d0v6";
-+      type = "gem";
-+    };
-+    version = "0.5.0";
-+  };
-+  taskjuggler = {
-+    dependencies = ["mail" "term-ansicolor"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "07fagka8nl29xwwzfhxx89gp34m5hih5vnq4sha1z814004md53j";
-+      type = "gem";
-+    };
-+    version = "3.7.2";
-+  };
-+  term-ansicolor = {
-+    dependencies = ["tins"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1xq5kci9215skdh27npyd3y55p812v4qb4x2hv3xsjvwqzz9ycwj";
-+      type = "gem";
-+    };
-+    version = "1.7.1";
-+  };
-+  timeout = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1pfddf51n5fnj4f9ggwj3wbf23ynj0nbxlxqpz12y1gvl9g7d6r6";
-+      type = "gem";
-+    };
-+    version = "0.3.2";
-+  };
-+  tins = {
-+    dependencies = ["sync"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0373zn7zkllcn2q4ylbjgjx9mvm8m73ll3jwjav48dx8myplsp5p";
-+      type = "gem";
-+    };
-+    version = "1.32.1";
-+  };
-+  webrick = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "13qm7s0gr2pmfcl7dxrmq38asaza4w0i2n9my4yzs499j731wh8r";
-+      type = "gem";
-+    };
-+    version = "1.8.1";
-+  };
-+}
-diff --git a/pkgs/by-name/ta/taskjuggler/package.nix b/pkgs/by-name/ta/taskjuggler/package.nix
-new file mode 100644
-index 000000000000..cc2d7218bd4c
---- /dev/null
-+++ b/pkgs/by-name/ta/taskjuggler/package.nix
-@@ -0,0 +1,21 @@
-+{ lib, bundlerApp, bundlerUpdateScript }:
-+
-+bundlerApp {
-+  pname = "taskjuggler";
-+  gemdir = ./.;
-+
-+  exes = [
-+    "tj3" "tj3client" "tj3d" "tj3man" "tj3ss_receiver" "tj3ss_sender"
-+    "tj3ts_receiver" "tj3ts_sender" "tj3ts_summary" "tj3webd"
++  pythonImportsCheck = [
++    "pdftools.pdfposter"
++    "pdftools.pdfposter.cmd"
 +  ];
 +
-+  passthru.updateScript = bundlerUpdateScript "taskjuggler";
-+
 +  meta = with lib; {
-+    description = "Modern and powerful project management tool";
-+    homepage    = "https://taskjuggler.org/";
-+    license     = licenses.gpl2;
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ manveru nicknovitski ];
++    description = "Split large pages of a PDF into smaller ones for poster printing";
++    mainProgram = "pdfposter";
++    homepage = "https://pdfposter.readthedocs.io";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ wamserma ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c79407396c02..1c47fea820f5 100644
+index 1c47fea820f5..b619ecace3a4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15967,8 +15967,6 @@ with pkgs;
-   teamspeak5_client = callPackage ../applications/networking/instant-messengers/teamspeak/client5.nix { };
-   teamspeak_server = callPackage ../applications/networking/instant-messengers/teamspeak/server.nix { };
+@@ -4900,8 +4900,6 @@ with pkgs;
  
--  taskjuggler = callPackage ../applications/misc/taskjuggler { };
+   pdd = python3Packages.callPackage ../tools/misc/pdd { };
+ 
+-  pdfposter = callPackage ../applications/misc/pdfposter { };
 -
-   telegram-desktop = kdePackages.callPackage ../applications/networking/instant-messengers/telegram/telegram-desktop {
-     stdenv = if stdenv.hostPlatform.isDarwin
-       then llvmPackages_19.stdenv
+   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
+ 
+   pgsync = callPackage ../development/tools/database/pgsync { };

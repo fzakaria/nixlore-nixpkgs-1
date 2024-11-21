@@ -1,92 +1,107 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.crochet: init at 2.1.1
-Date: Thu, 21 Nov 2024 14:56:54 +0000
-Message-ID: <357919.patch.1519ccc296b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.fedora-messaging: init at 3.6.0
+Date: Thu, 21 Nov 2024 14:56:55 +0000
+Message-ID: <357919.patch.2843ede1e9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <357919@nixpkgs.nixlore.dev>
 References: <357919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357919/commits/1519ccc296b457a4e2e11a1290de9a98cb33b614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357919/commits/2843ede1e9ee4c602e6e38e05393f21b01cd5a0e
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/crochet/default.nix        | 53 +++++++++++++++++++
+ .../fedora-messaging/default.nix              | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/crochet/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fedora-messaging/default.nix
 
-diff --git a/pkgs/development/python-modules/crochet/default.nix b/pkgs/development/python-modules/crochet/default.nix
+diff --git a/pkgs/development/python-modules/fedora-messaging/default.nix b/pkgs/development/python-modules/fedora-messaging/default.nix
 new file mode 100644
-index 000000000000..92422757e8c3
+index 000000000000..aacb3062f930
 --- /dev/null
-+++ b/pkgs/development/python-modules/crochet/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/fedora-messaging/default.nix
+@@ -0,0 +1,68 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  pythonOlder,
 +  fetchPypi,
-+  setuptools,
-+  versioneer,
-+  configparser,
++  poetry-core,
++  blinker,
++  click,
++  crochet,
++  jsonschema,
++  pika,
++  pyopenssl,
++  requests,
++  service-identity,
++  tomli,
 +  twisted,
-+  wrapt,
 +  pytestCheckHook,
++  pytest-twisted,
++  pytest-mock,
++  treq,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "crochet";
-+  version = "2.1.1";
++  pname = "fedora-messaging";
++  version = "3.6.0";
 +
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-fs5p3hzo5j/8CvjiMx7E64mNke1Ccar6TMw5hSO4HPk=";
++    pname = "fedora_messaging";
++    inherit version;
++    hash = "sha256-7NsiDndNHTf8GZ4uIN1Hv4ZMuxwAjHT/CmkNW75HYJ4=";
 +  };
 +
-+  # Remove vendored versioneer
-+  postPatch = ''
-+    rm versioneer.py
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
++    blinker
++    click
++    crochet
++    jsonschema
++    pika
++    pyopenssl
++    requests
++    service-identity
++    tomli
 +    twisted
-+    wrapt
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-twisted
++    pytest-mock
++    treq
++  ];
 +
-+  pythonImportsCheck = pname;
++  pythonImportsCheck = "fedora_messaging";
 +
 +  meta = with lib; {
-+    description = "Library that makes it easier to use Twisted from regular blocking code";
-+    homepage = "https://github.com/itamarst/crochet";
-+    changelog = "https://github.com/itamarst/crochet/blob/${version}/docs/news.rst";
-+    license = licenses.mit;
++    description = "Library for sending AMQP messages with JSON schema in Fedora infrastructure";
++    homepage = "https://github.com/fedora-infra/fedora-messaging";
++    changelog = "https://github.com/fedora-infra/fedora-messaging/blob/v${version}/docs/changelog.md";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e898838e9c6..f72fe86f7459 100644
+index f72fe86f7459..2c41e2381b7e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2688,6 +2688,8 @@ self: super: with self; {
+@@ -4478,6 +4478,8 @@ self: super: with self; {
  
-   criticality-score = callPackage ../development/python-modules/criticality-score { };
+   feather-format = callPackage ../development/python-modules/feather-format { };
  
-+  crochet = callPackage ../development/python-modules/crochet { };
++  fedora-messaging = callPackage ../development/python-modules/fedora-messaging { };
 +
-   crocoddyl = toPythonModule (pkgs.crocoddyl.override {
-     pythonSupport = true;
-     python3Packages = self;
+   feedfinder2 = callPackage ../development/python-modules/feedfinder2 { };
+ 
+   feedgen = callPackage ../development/python-modules/feedgen { };

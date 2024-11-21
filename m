@@ -1,13 +1,13 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Thu, 21 Nov 2024 11:39:34 +0000
-Message-ID: <355053.rc1851898221@nixpkgs.nixlore.dev>
+Date: Thu, 21 Nov 2024 11:42:37 +0000
+Message-ID: <355053.rc1851902253@nixpkgs.nixlore.dev>
 In-Reply-To: <355053.rc1851878916@nixpkgs.nixlore.dev>
 References: <355053@nixpkgs.nixlore.dev> <355053.rc1851878916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1851898221
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1851902253
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +              DIR=$(dirname $yarnLock)
 > +              cp $DIR/yarn.lock $DIR/package.json $HOME/
 
-> See [#355053 (comment)](https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1847112682)
+Mmh weird, I'm on mobile. Maybe because of that..
 
-Sorry, I'm not sure what's going on with GitHub (issues redesign I guess) but this link isn't working for me, neither by clicking nor opening in a new tab.
+You can have at the tests at how I solved that problem with the store path.
+
+Thanks for testing it!

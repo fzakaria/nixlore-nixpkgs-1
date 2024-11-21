@@ -1,50 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-daemon: 1.9.18 -> 1.9.22
-Date: Thu, 21 Nov 2024 01:34:25 +0000
-Message-ID: <357735.patch.b19fcb8e4bd2@nixpkgs.nixlore.dev>
-In-Reply-To: <357735@nixpkgs.nixlore.dev>
-References: <357735@nixpkgs.nixlore.dev>
+Subject: openai-whisper-cpp: performance regression after upgrade to 24.11
+Date: Thu, 21 Nov 2024 01:37:10 +0000
+Message-ID: <357736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357735/commits/b19fcb8e4bd2246502b0bb6d73b90471c5b5038b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357736
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tideways-daemon/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/ti/tideways-daemon/package.nix b/pkgs/by-name/ti/tideways-daemon/package.nix
-index 0a76c2dba528..a0d240b8c92f 100644
---- a/pkgs/by-name/ti/tideways-daemon/package.nix
-+++ b/pkgs/by-name/ti/tideways-daemon/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-daemon";
--  version = "1.9.18";
-+  version = "1.9.22";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -28,15 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-CFVHD2CfY1yOP621PzkflvapCrIuqY0rtTgm20xW41E=";
-+        hash = "sha256-qB8R6BwL2dxLiNhR9/ZwMMXKQpKeF7ZtAiVHyyXU+5s=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_aarch64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-59quxF5rClfw8xd8mT2jU1/DVatrZyJw7Rj6pikKXF0=";
-+        hash = "sha256-VXZmpX/60WqxwXrkJXMfQ/14X2hOXvSgG9qQBXBJkRo=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-4h7Vn9s8Y63M1BnzwjcxSV8ydRqhNeJnFvG9Cs1Cq8Q=";
-+        hash = "sha256-3KaARUt8VnnVxf9fDgt7AcGxIgG78MkR9EEW5mJWxCE=";
-       };
-     };
-     updateScript = "${
+I recently upgraded one of my systems from version 24.05 to the 24.11 release preview and noticed a significant slowdown in the performance of the openai-whisper-cpp package. Upon reviewing the logs, it appears that the package is no longer detecting the available extensions on my CPU:
+```
+system_info: n_threads = 6 / 6 | AVX = 0 | AVX2 = 0 | AVX512 = 0 | FMA = 0 | NEON = 0 | ARM_FMA = 0 | METAL = 0 | F16C = 0 | FP16_VA = 0 | WASM_SIMD = 0 | BLAS = 0 | SSE3 = 0 | SSSE3 = 0 | VSX = 0 | CUDA = 0 | COREML = 0 | OPENVINO = 0 | CANN = 0
+```
+I attempted to override the package to the latest upstream version (1.7.2), but unfortunately, that did not resolve the issue. I also looked into the package history in nixpkgs to identify any changes between versions 24.05 and 24.11 that might explain this regression, but I didn’t find anything conclusive.
+
+After a quick review of the Makefile in the upstream source code, I considered that the CXX_FLAGS might be a factor, even though it seems that whisper-cpp performs detection at runtime. I ran `resolve-march-native` and recompiled the package with `NIX_CFLAGS_COMPILE` and `NIX_CXXFLAGS_COMPILE` set to match my CPU, and the extensions are now being detected correctly.
+
+While this workaround works for me at the moment, I believe it may require someone with more expertise in Nix to implement a more permanent solution.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Run `openai-whisper-bench` and observe the `system_info` log line.
+
+## Expected behavior
+
+I would expect the CPU's extensions to be detected and utilized effectively.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/idq1bmwwy9rlkc21hccvx42wlwpxsx1f-source`
+
+## Notify maintainers
+
+@dit7ya @hughobrien
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357736

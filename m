@@ -1,44 +1,84 @@
-From: "Bazyli Cyran" <bazyli@cyran.dev>
+From: "markshust" <markshust@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notesnook: add wayland support
-Date: Thu, 21 Nov 2024 19:35:51 +0000
-Message-ID: <357970.patch.4a4ae35a62c9@nixpkgs.nixlore.dev>
-In-Reply-To: <357970@nixpkgs.nixlore.dev>
-References: <357970@nixpkgs.nixlore.dev>
+Subject: EOL package removal for nodejs-16_x causes hard failures without deprecation path
+Date: Thu, 21 Nov 2024 19:36:56 +0000
+Message-ID: <357971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357970/commits/4a4ae35a62c909f0f4f6673fdc80cb064af6c87b
-X-GitHub-Login: bcyran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357971
+X-GitHub-Login: markshust
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/notesnook/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
-index e99f4553b925..02bced2cb352 100644
---- a/pkgs/by-name/no/notesnook/package.nix
-+++ b/pkgs/by-name/no/notesnook/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, appimageTools, fetchurl, _7zz }:
-+{ lib, stdenv, appimageTools, fetchurl, makeWrapper, _7zz }:
- 
- let
-   pname = "notesnook";
-@@ -44,11 +44,15 @@ let
-   linux = appimageTools.wrapType2 rec {
-     inherit pname version src meta;
- 
-+    nativeBuildInputs = [ makeWrapper ];
-+
-     profile = ''
-       export LC_ALL=C.UTF-8
-     '';
- 
-     extraInstallCommands = ''
-+      wrapProgram $out/bin/notesnook \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-       install -Dm444 ${appimageContents}/notesnook.desktop -t $out/share/applications
-       install -Dm444 ${appimageContents}/notesnook.png -t $out/share/pixmaps
-       substituteInPlace $out/share/applications/notesnook.desktop \
+The removal of `nodejs-16_x` with a direct `throw` statement causes existing configurations to fail abruptly without providing a deprecation warning or migration path. This breaks the principle of graceful degradation and makes upgrades more difficult than necessary.
+
+## Steps To Reproduce
+
+1. Have a configuration that uses `pkgs.nodejs-16_x` (common in templates like Symfony Flex's devenv)
+```nix
+languages.javascript = {
+  enable = lib.mkDefault true;
+  package = lib.mkDefault pkgs.nodejs-16_x;
+};
+```
+
+2. Run any nix command that evaluates this configuration
+```bash
+devenv up
+```
+
+3. Encounter hard failure:
+```
+error: nodejs_16 has been removed as it is EOL.
+```
+
+## Expected behavior
+
+When encountering an EOL package:
+1. Show deprecation warnings before removal
+2. Provide clear upgrade paths in messages (e.g., "Please upgrade to nodejs_18 or nodejs_20")
+3. Consider graceful fallback to latest LTS version (Node.js 20)
+4. Only throw hard errors after sufficient deprecation period
+
+## Screenshots
+
+N/A
+
+## Additional context
+
+This affects many existing templates and configurations in the ecosystem:
+- Symfony Flex's current devenv template
+- Potentially other project templates using Node.js 16
+- Custom user configurations
+
+The current approach of immediate `throw` creates unnecessary friction during upgrades and goes against standard package management practices of graceful deprecation.
+
+Current implementation in nixpkgs:
+```nix
+nodejs_16 = throw "nodejs_16 has been removed as it is EOL.";
+```
+
+## Metadata
+
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.6.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.25.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+## Notify maintainers
+
+@edolstra @NixOS/nodejs-maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/357971

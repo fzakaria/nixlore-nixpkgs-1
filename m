@@ -1,385 +1,353 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] mpdcron: move to by-name
-Date: Thu, 21 Nov 2024 08:48:35 +0000
-Message-ID: <357828.patch.687fa135815c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] castopod: move to by-name
+Date: Thu, 21 Nov 2024 08:48:36 +0000
+Message-ID: <357828.patch.2b331f344cca@nixpkgs.nixlore.dev>
 In-Reply-To: <357828@nixpkgs.nixlore.dev>
 References: <357828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/687fa135815cda7e95c69fa81cf80d5f6325aa32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828/commits/2b331f344cca4c5460ea8d3844ea608754479148
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mp/mpdcron/Gemfile               |  2 +
- pkgs/by-name/mp/mpdcron/Gemfile.lock          | 15 +++++
- ...fix-canonicalize-conflict-with-glibc.patch | 22 +++++++
- pkgs/by-name/mp/mpdcron/gemset.nix            | 36 +++++++++++
- pkgs/by-name/mp/mpdcron/package.nix           | 62 +++++++++++++++++++
- pkgs/tools/audio/mpdcron/Gemfile              |  2 -
- pkgs/tools/audio/mpdcron/Gemfile.lock         | 15 -----
- pkgs/tools/audio/mpdcron/default.nix          | 62 -------------------
- ...fix-canonicalize-conflict-with-glibc.patch | 22 -------
- pkgs/tools/audio/mpdcron/gemset.nix           | 36 -----------
- pkgs/top-level/all-packages.nix               |  2 -
- 11 files changed, 137 insertions(+), 139 deletions(-)
- create mode 100644 pkgs/by-name/mp/mpdcron/Gemfile
- create mode 100644 pkgs/by-name/mp/mpdcron/Gemfile.lock
- create mode 100644 pkgs/by-name/mp/mpdcron/fix-canonicalize-conflict-with-glibc.patch
- create mode 100644 pkgs/by-name/mp/mpdcron/gemset.nix
- create mode 100644 pkgs/by-name/mp/mpdcron/package.nix
- delete mode 100644 pkgs/tools/audio/mpdcron/Gemfile
- delete mode 100644 pkgs/tools/audio/mpdcron/Gemfile.lock
- delete mode 100644 pkgs/tools/audio/mpdcron/default.nix
- delete mode 100644 pkgs/tools/audio/mpdcron/fix-canonicalize-conflict-with-glibc.patch
- delete mode 100644 pkgs/tools/audio/mpdcron/gemset.nix
+ pkgs/applications/audio/castopod/default.nix | 56 ------------
+ pkgs/applications/audio/castopod/update.sh   | 89 --------------------
+ pkgs/by-name/ca/castopod/package.nix         | 56 ++++++++++++
+ pkgs/by-name/ca/castopod/update.sh           | 89 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 5 files changed, 145 insertions(+), 147 deletions(-)
+ delete mode 100644 pkgs/applications/audio/castopod/default.nix
+ delete mode 100755 pkgs/applications/audio/castopod/update.sh
+ create mode 100644 pkgs/by-name/ca/castopod/package.nix
+ create mode 100755 pkgs/by-name/ca/castopod/update.sh
 
-diff --git a/pkgs/by-name/mp/mpdcron/Gemfile b/pkgs/by-name/mp/mpdcron/Gemfile
-new file mode 100644
-index 000000000000..e0814bc4ddab
---- /dev/null
-+++ b/pkgs/by-name/mp/mpdcron/Gemfile
-@@ -0,0 +1,2 @@
-+source "https://rubygems.org"
-+gem "nokogiri"
-diff --git a/pkgs/by-name/mp/mpdcron/Gemfile.lock b/pkgs/by-name/mp/mpdcron/Gemfile.lock
-new file mode 100644
-index 000000000000..603a9cfdafb1
---- /dev/null
-+++ b/pkgs/by-name/mp/mpdcron/Gemfile.lock
-@@ -0,0 +1,15 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    mini_portile2 (2.4.0)
-+    nokogiri (1.10.3)
-+      mini_portile2 (~> 2.4.0)
-+
-+PLATFORMS
-+  ruby
-+
-+DEPENDENCIES
-+  nokogiri
-+
-+BUNDLED WITH
-+   2.1.4
-diff --git a/pkgs/by-name/mp/mpdcron/fix-canonicalize-conflict-with-glibc.patch b/pkgs/by-name/mp/mpdcron/fix-canonicalize-conflict-with-glibc.patch
-new file mode 100644
-index 000000000000..dd89f8998498
---- /dev/null
-+++ b/pkgs/by-name/mp/mpdcron/fix-canonicalize-conflict-with-glibc.patch
-@@ -0,0 +1,22 @@
-+diff --git a/ext/nokogiri/xml_document.c b/ext/nokogiri/xml_document.c
-+index 1d2119c8..c1c87713 100644
-+--- a/ext/nokogiri/xml_document.c
-++++ b/ext/nokogiri/xml_document.c
-+@@ -492,7 +492,7 @@ static int block_caller(void * ctx, xmlNodePtr _node, xmlNodePtr _parent)
-+  * The block must return a non-nil, non-false value if the +obj+ passed in
-+  * should be included in the canonicalized document.
-+  */
-+-static VALUE canonicalize(int argc, VALUE* argv, VALUE self)
-++static VALUE nokogiri_xml_document_canonicalize(int argc, VALUE* argv, VALUE self)
-+ {
-+   VALUE mode;
-+   VALUE incl_ns;
-+@@ -573,7 +573,7 @@ void init_xml_document()
-+   rb_define_method(klass, "encoding", encoding, 0);
-+   rb_define_method(klass, "encoding=", set_encoding, 1);
-+   rb_define_method(klass, "version", version, 0);
-+-  rb_define_method(klass, "canonicalize", canonicalize, -1);
-++  rb_define_method(klass, "nokogiri_xml_document_canonicalize", canonicalize, -1);
-+   rb_define_method(klass, "dup", duplicate_document, -1);
-+   rb_define_method(klass, "url", url, 0);
-+   rb_define_method(klass, "create_entity", create_entity, -1);
-diff --git a/pkgs/by-name/mp/mpdcron/gemset.nix b/pkgs/by-name/mp/mpdcron/gemset.nix
-new file mode 100644
-index 000000000000..ee254bb6354b
---- /dev/null
-+++ b/pkgs/by-name/mp/mpdcron/gemset.nix
-@@ -0,0 +1,36 @@
-+{
-+  mini_portile2 = {
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "15zplpfw3knqifj9bpf604rb3wc1vhq6363pd6lvhayng8wql5vy";
-+      type = "gem";
-+    };
-+    version = "2.4.0";
-+  };
-+  nokogiri = {
-+    dependencies = ["mini_portile2"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "02bjydih0j515szfv9mls195cvpyidh6ixm7dwbl3s2sbaxxk5s4";
-+      type = "gem";
-+    };
-+
-+    dontBuild = false;
-+    patches = [
-+      # Fixes a naming conflict of nokogiri's `canonicalize` function
-+      # with one defined in glibc. This has been fixed upstream in 2020
-+      # in a much newer version (1.15.5), but through the divergence
-+      # of the affected file, the commit isn't directly applicable to
-+      # the one packaged here:
-+      #
-+      # https://github.com/sparklemotion/nokogiri/pull/2106/commits/7a74cdbe4538e964023e5a0fdca58d8af708b91e
-+      # https://github.com/sparklemotion/nokogiri/issues/2105
-+      ./fix-canonicalize-conflict-with-glibc.patch
-+    ];
-+    version = "1.10.3";
-+  };
-+}
-diff --git a/pkgs/by-name/mp/mpdcron/package.nix b/pkgs/by-name/mp/mpdcron/package.nix
-new file mode 100644
-index 000000000000..3ced3d5d1382
---- /dev/null
-+++ b/pkgs/by-name/mp/mpdcron/package.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoconf
-+, automake
-+, libtool
-+, pkg-config
-+, glib
-+, libdaemon
-+, libmpdclient
-+, curl
-+, sqlite
-+, bundlerEnv
-+, libnotify
-+, pandoc
-+}:
-+
-+let
-+  gemEnv = bundlerEnv {
-+    name = "mpdcron-bundle";
-+    gemdir = ./.;
-+  };
-+in stdenv.mkDerivation {
-+  pname = "mpdcron";
-+  version = "20161228";
-+
-+  src = fetchFromGitHub {
-+    owner = "alip";
-+    repo = "mpdcron";
-+    rev = "e49e6049b8693d31887c538ddc7b19f5e8ca476b";
-+    sha256 = "0vdksf6lcgmizqr5mqp0bbci259k0dj7gpmhx32md41jlmw5skaw";
-+  };
-+
-+  nativeBuildInputs = [ autoconf automake pkg-config ];
-+  buildInputs = [
-+    libtool
-+    glib
-+    libdaemon
-+    pandoc
-+    libmpdclient
-+    curl
-+    sqlite
-+    gemEnv.wrappedRuby
-+    libnotify
-+  ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-+  configureFlags = [ "--enable-gmodule" "--with-standard-modules=all" ];
-+
-+  meta = with lib; {
-+    description = "Cron like daemon for mpd";
-+    homepage    = "http://alip.github.io/mpdcron/";
-+    license     = licenses.gpl2Plus;
-+    platforms   = platforms.unix;
-+    maintainers = with maintainers; [ lovek323 manveru ];
-+    broken      = stdenv.hostPlatform.isDarwin; # fails due to old nokogiri https://github.com/sparklemotion/nokogiri/discussions/3152#discussioncomment-8806607
-+  };
-+}
-+# TODO: autoreconfHook this
-diff --git a/pkgs/tools/audio/mpdcron/Gemfile b/pkgs/tools/audio/mpdcron/Gemfile
+diff --git a/pkgs/applications/audio/castopod/default.nix b/pkgs/applications/audio/castopod/default.nix
 deleted file mode 100644
-index e0814bc4ddab..000000000000
---- a/pkgs/tools/audio/mpdcron/Gemfile
+index 3f098c365344..000000000000
+--- a/pkgs/applications/audio/castopod/default.nix
 +++ /dev/null
-@@ -1,2 +0,0 @@
--source "https://rubygems.org"
--gem "nokogiri"
-diff --git a/pkgs/tools/audio/mpdcron/Gemfile.lock b/pkgs/tools/audio/mpdcron/Gemfile.lock
-deleted file mode 100644
-index 603a9cfdafb1..000000000000
---- a/pkgs/tools/audio/mpdcron/Gemfile.lock
-+++ /dev/null
-@@ -1,15 +0,0 @@
--GEM
--  remote: https://rubygems.org/
--  specs:
--    mini_portile2 (2.4.0)
--    nokogiri (1.10.3)
--      mini_portile2 (~> 2.4.0)
--
--PLATFORMS
--  ruby
--
--DEPENDENCIES
--  nokogiri
--
--BUNDLED WITH
--   2.1.4
-diff --git a/pkgs/tools/audio/mpdcron/default.nix b/pkgs/tools/audio/mpdcron/default.nix
-deleted file mode 100644
-index 3ced3d5d1382..000000000000
---- a/pkgs/tools/audio/mpdcron/default.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, autoconf
--, automake
--, libtool
--, pkg-config
--, glib
--, libdaemon
--, libmpdclient
--, curl
--, sqlite
--, bundlerEnv
--, libnotify
--, pandoc
+@@ -1,56 +0,0 @@
+-{ stdenv
+-, fetchurl
+-, ffmpeg-headless
+-, lib
+-, nixosTests
+-, dataDir ? "/var/lib/castopod"
 -}:
+-stdenv.mkDerivation {
+-  pname = "castopod";
+-  version = "1.11.0";
 -
--let
--  gemEnv = bundlerEnv {
--    name = "mpdcron-bundle";
--    gemdir = ./.;
--  };
--in stdenv.mkDerivation {
--  pname = "mpdcron";
--  version = "20161228";
--
--  src = fetchFromGitHub {
--    owner = "alip";
--    repo = "mpdcron";
--    rev = "e49e6049b8693d31887c538ddc7b19f5e8ca476b";
--    sha256 = "0vdksf6lcgmizqr5mqp0bbci259k0dj7gpmhx32md41jlmw5skaw";
+-  src = fetchurl {
+-    url = "https://code.castopod.org/adaures/castopod/uploads/0f1fbf6eb849b208e26b53d930b9e22f/castopod-1.11.0.tar.gz";
+-    sha256 = "09l4q8v809jnvgx9vpa1fyjhgqdbbrwkyk591kx5k1gg935rmgnx";
 -  };
 -
--  nativeBuildInputs = [ autoconf automake pkg-config ];
--  buildInputs = [
--    libtool
--    glib
--    libdaemon
--    pandoc
--    libmpdclient
--    curl
--    sqlite
--    gemEnv.wrappedRuby
--    libnotify
--  ];
+-  dontBuild = true;
+-  dontFixup = true;
 -
--  preConfigure = ''
--    ./autogen.sh
+-  postPatch = ''
+-    # not configurable at runtime unfortunately:
+-    substituteInPlace app/Config/Paths.php \
+-      --replace "__DIR__ . '/../../writable'" "'${dataDir}/writable'"
+-
+-    substituteInPlace modules/Admin/Controllers/DashboardController.php \
+-      --replace "disk_total_space('./')" "disk_total_space('${dataDir}')"
+-
+-    # configuration file must be writable, place it to ${dataDir}
+-    substituteInPlace modules/Install/Controllers/InstallController.php \
+-      --replace "ROOTPATH" "'${dataDir}/'"
+-    substituteInPlace public/index.php spark \
+-      --replace "DotEnv(ROOTPATH)" "DotEnv('${dataDir}')"
+-
+-    # ffmpeg is required for Video Clips feature
+-    substituteInPlace modules/MediaClipper/VideoClipper.php \
+-      --replace "ffmpeg" "${ffmpeg-headless}/bin/ffmpeg"
+-    substituteInPlace modules/Admin/Controllers/VideoClipsController.php \
+-      --replace "which ffmpeg" "echo ${ffmpeg-headless}/bin/ffmpeg"
 -  '';
 -
--  configureFlags = [ "--enable-gmodule" "--with-standard-modules=all" ];
+-  installPhase = ''
+-    mkdir -p $out/share/castopod
+-    cp -r . $out/share/castopod
+-  '';
+-
+-  passthru.tests.castopod = nixosTests.castopod;
+-  passthru.updateScript = ./update.sh;
 -
 -  meta = with lib; {
--    description = "Cron like daemon for mpd";
--    homepage    = "http://alip.github.io/mpdcron/";
--    license     = licenses.gpl2Plus;
--    platforms   = platforms.unix;
--    maintainers = with maintainers; [ lovek323 manveru ];
--    broken      = stdenv.hostPlatform.isDarwin; # fails due to old nokogiri https://github.com/sparklemotion/nokogiri/discussions/3152#discussioncomment-8806607
+-    description = "Open-source hosting platform made for podcasters who want to engage and interact with their audience";
+-    homepage = "https://castopod.org";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ alexoundos ];
+-    platforms = platforms.all;
 -  };
 -}
--# TODO: autoreconfHook this
-diff --git a/pkgs/tools/audio/mpdcron/fix-canonicalize-conflict-with-glibc.patch b/pkgs/tools/audio/mpdcron/fix-canonicalize-conflict-with-glibc.patch
-deleted file mode 100644
-index dd89f8998498..000000000000
---- a/pkgs/tools/audio/mpdcron/fix-canonicalize-conflict-with-glibc.patch
+diff --git a/pkgs/applications/audio/castopod/update.sh b/pkgs/applications/audio/castopod/update.sh
+deleted file mode 100755
+index 742788dc8ddf..000000000000
+--- a/pkgs/applications/audio/castopod/update.sh
 +++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/ext/nokogiri/xml_document.c b/ext/nokogiri/xml_document.c
--index 1d2119c8..c1c87713 100644
----- a/ext/nokogiri/xml_document.c
--+++ b/ext/nokogiri/xml_document.c
--@@ -492,7 +492,7 @@ static int block_caller(void * ctx, xmlNodePtr _node, xmlNodePtr _parent)
--  * The block must return a non-nil, non-false value if the +obj+ passed in
--  * should be included in the canonicalized document.
--  */
---static VALUE canonicalize(int argc, VALUE* argv, VALUE self)
--+static VALUE nokogiri_xml_document_canonicalize(int argc, VALUE* argv, VALUE self)
-- {
--   VALUE mode;
--   VALUE incl_ns;
--@@ -573,7 +573,7 @@ void init_xml_document()
--   rb_define_method(klass, "encoding", encoding, 0);
--   rb_define_method(klass, "encoding=", set_encoding, 1);
--   rb_define_method(klass, "version", version, 0);
---  rb_define_method(klass, "canonicalize", canonicalize, -1);
--+  rb_define_method(klass, "nokogiri_xml_document_canonicalize", canonicalize, -1);
--   rb_define_method(klass, "dup", duplicate_document, -1);
--   rb_define_method(klass, "url", url, 0);
--   rb_define_method(klass, "create_entity", create_entity, -1);
-diff --git a/pkgs/tools/audio/mpdcron/gemset.nix b/pkgs/tools/audio/mpdcron/gemset.nix
-deleted file mode 100644
-index ee254bb6354b..000000000000
---- a/pkgs/tools/audio/mpdcron/gemset.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  mini_portile2 = {
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "15zplpfw3knqifj9bpf604rb3wc1vhq6363pd6lvhayng8wql5vy";
--      type = "gem";
--    };
--    version = "2.4.0";
--  };
--  nokogiri = {
--    dependencies = ["mini_portile2"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "02bjydih0j515szfv9mls195cvpyidh6ixm7dwbl3s2sbaxxk5s4";
--      type = "gem";
--    };
+@@ -1,89 +0,0 @@
+-#! /usr/bin/env nix-shell
+-#! nix-shell -i bash -p curl jq
+-set -euo pipefail
 -
--    dontBuild = false;
--    patches = [
--      # Fixes a naming conflict of nokogiri's `canonicalize` function
--      # with one defined in glibc. This has been fixed upstream in 2020
--      # in a much newer version (1.15.5), but through the divergence
--      # of the affected file, the commit isn't directly applicable to
--      # the one packaged here:
--      #
--      # https://github.com/sparklemotion/nokogiri/pull/2106/commits/7a74cdbe4538e964023e5a0fdca58d8af708b91e
--      # https://github.com/sparklemotion/nokogiri/issues/2105
--      ./fix-canonicalize-conflict-with-glibc.patch
--    ];
--    version = "1.10.3";
--  };
+-nixpkgs="$(git rev-parse --show-toplevel)"
+-castopod_nix="$nixpkgs/pkgs/applications/audio/castopod/default.nix"
+-
+-# https://www.meetup.com/api/guide/#p02-querying-section
+-query='
+-query allReleases($fullPath: ID!, $first: Int, $last: Int, $before: String, $after: String, $sort: ReleaseSort) {
+-  project(fullPath: $fullPath) {
+-    id
+-    releases(
+-      first: $first
+-      last: $last
+-      before: $before
+-      after: $after
+-      sort: $sort
+-    ) {
+-      nodes {
+-        ...Release
+-        __typename
+-      }
+-      __typename
+-    }
+-    __typename
+-  }
 -}
+-
+-fragment Release on Release {
+-  id
+-  name
+-  tagName
+-  releasedAt
+-  createdAt
+-  upcomingRelease
+-  historicalRelease
+-  assets {
+-    links {
+-      nodes {
+-        id
+-        name
+-        url
+-        directAssetUrl
+-        linkType
+-        __typename
+-      }
+-      __typename
+-    }
+-    __typename
+-  }
+-  __typename
+-}
+-'
+-variables='{
+-  "fullPath": "adaures/castopod",
+-  "first": 1,
+-  "sort": "RELEASED_AT_DESC"
+-}'
+-
+-post=$(cat <<EOF
+-{"query": "$(echo $query)", "variables": $(echo $variables)}
+-EOF
+-)
+-
+-json="$(curl -s -X POST https://code.castopod.org/api/graphql \
+-  -H 'Content-Type: application/json' \
+-  -d "$post")"
+-
+-echo "$json"
+-TAG=$(echo $json | jq -r '.data.project.releases.nodes[].tagName')
+-ASSET_URL=$(echo $json | jq -r '.data.project.releases.nodes[].assets.links.nodes[].url' | grep .tar.gz$)
+-
+-CURRENT_VERSION=$(nix eval -f "$nixpkgs" --raw castopod.version)
+-VERSION=${TAG:1}
+-
+-if [[ "$CURRENT_VERSION" == "$VERSION" ]]; then
+-  echo "castopod is up-to-date: ${CURRENT_VERSION}"
+-  exit 0
+-fi
+-
+-SHA256=$(nix-prefetch-url "$ASSET_URL")
+-
+-URL=$(echo $ASSET_URL | sed -e 's/[\/&]/\\&/g')
+-
+-sed -e "s/version =.*;/version = \"$VERSION\";/g" \
+-    -e "s/url =.*;/url = \"$URL\";/g" \
+-    -e "s/sha256 =.*;/sha256 = \"$SHA256\";/g" \
+-    -i "$castopod_nix"
+diff --git a/pkgs/by-name/ca/castopod/package.nix b/pkgs/by-name/ca/castopod/package.nix
+new file mode 100644
+index 000000000000..3f098c365344
+--- /dev/null
++++ b/pkgs/by-name/ca/castopod/package.nix
+@@ -0,0 +1,56 @@
++{ stdenv
++, fetchurl
++, ffmpeg-headless
++, lib
++, nixosTests
++, dataDir ? "/var/lib/castopod"
++}:
++stdenv.mkDerivation {
++  pname = "castopod";
++  version = "1.11.0";
++
++  src = fetchurl {
++    url = "https://code.castopod.org/adaures/castopod/uploads/0f1fbf6eb849b208e26b53d930b9e22f/castopod-1.11.0.tar.gz";
++    sha256 = "09l4q8v809jnvgx9vpa1fyjhgqdbbrwkyk591kx5k1gg935rmgnx";
++  };
++
++  dontBuild = true;
++  dontFixup = true;
++
++  postPatch = ''
++    # not configurable at runtime unfortunately:
++    substituteInPlace app/Config/Paths.php \
++      --replace "__DIR__ . '/../../writable'" "'${dataDir}/writable'"
++
++    substituteInPlace modules/Admin/Controllers/DashboardController.php \
++      --replace "disk_total_space('./')" "disk_total_space('${dataDir}')"
++
++    # configuration file must be writable, place it to ${dataDir}
++    substituteInPlace modules/Install/Controllers/InstallController.php \
++      --replace "ROOTPATH" "'${dataDir}/'"
++    substituteInPlace public/index.php spark \
++      --replace "DotEnv(ROOTPATH)" "DotEnv('${dataDir}')"
++
++    # ffmpeg is required for Video Clips feature
++    substituteInPlace modules/MediaClipper/VideoClipper.php \
++      --replace "ffmpeg" "${ffmpeg-headless}/bin/ffmpeg"
++    substituteInPlace modules/Admin/Controllers/VideoClipsController.php \
++      --replace "which ffmpeg" "echo ${ffmpeg-headless}/bin/ffmpeg"
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/castopod
++    cp -r . $out/share/castopod
++  '';
++
++  passthru.tests.castopod = nixosTests.castopod;
++  passthru.updateScript = ./update.sh;
++
++  meta = with lib; {
++    description = "Open-source hosting platform made for podcasters who want to engage and interact with their audience";
++    homepage = "https://castopod.org";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ alexoundos ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/by-name/ca/castopod/update.sh b/pkgs/by-name/ca/castopod/update.sh
+new file mode 100755
+index 000000000000..742788dc8ddf
+--- /dev/null
++++ b/pkgs/by-name/ca/castopod/update.sh
+@@ -0,0 +1,89 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i bash -p curl jq
++set -euo pipefail
++
++nixpkgs="$(git rev-parse --show-toplevel)"
++castopod_nix="$nixpkgs/pkgs/applications/audio/castopod/default.nix"
++
++# https://www.meetup.com/api/guide/#p02-querying-section
++query='
++query allReleases($fullPath: ID!, $first: Int, $last: Int, $before: String, $after: String, $sort: ReleaseSort) {
++  project(fullPath: $fullPath) {
++    id
++    releases(
++      first: $first
++      last: $last
++      before: $before
++      after: $after
++      sort: $sort
++    ) {
++      nodes {
++        ...Release
++        __typename
++      }
++      __typename
++    }
++    __typename
++  }
++}
++
++fragment Release on Release {
++  id
++  name
++  tagName
++  releasedAt
++  createdAt
++  upcomingRelease
++  historicalRelease
++  assets {
++    links {
++      nodes {
++        id
++        name
++        url
++        directAssetUrl
++        linkType
++        __typename
++      }
++      __typename
++    }
++    __typename
++  }
++  __typename
++}
++'
++variables='{
++  "fullPath": "adaures/castopod",
++  "first": 1,
++  "sort": "RELEASED_AT_DESC"
++}'
++
++post=$(cat <<EOF
++{"query": "$(echo $query)", "variables": $(echo $variables)}
++EOF
++)
++
++json="$(curl -s -X POST https://code.castopod.org/api/graphql \
++  -H 'Content-Type: application/json' \
++  -d "$post")"
++
++echo "$json"
++TAG=$(echo $json | jq -r '.data.project.releases.nodes[].tagName')
++ASSET_URL=$(echo $json | jq -r '.data.project.releases.nodes[].assets.links.nodes[].url' | grep .tar.gz$)
++
++CURRENT_VERSION=$(nix eval -f "$nixpkgs" --raw castopod.version)
++VERSION=${TAG:1}
++
++if [[ "$CURRENT_VERSION" == "$VERSION" ]]; then
++  echo "castopod is up-to-date: ${CURRENT_VERSION}"
++  exit 0
++fi
++
++SHA256=$(nix-prefetch-url "$ASSET_URL")
++
++URL=$(echo $ASSET_URL | sed -e 's/[\/&]/\\&/g')
++
++sed -e "s/version =.*;/version = \"$VERSION\";/g" \
++    -e "s/url =.*;/url = \"$URL\";/g" \
++    -e "s/sha256 =.*;/sha256 = \"$SHA256\";/g" \
++    -i "$castopod_nix"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9716192bb3f5..42d6011dfb91 100644
+index 42d6011dfb91..23cb13f8f5e3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2605,8 +2605,6 @@ with pkgs;
-     inherit (gst_all_1) gstreamer gst-plugins-base;
-   };
+@@ -1772,8 +1772,6 @@ with pkgs;
+   buildbotPackages = recurseIntoAttrs (python3.pkgs.callPackage ../development/tools/continuous-integration/buildbot { });
+   inherit (buildbotPackages) buildbot buildbot-ui buildbot-full buildbot-plugins buildbot-worker;
  
--  mpdcron = callPackage ../tools/audio/mpdcron { };
+-  castopod = callPackage ../applications/audio/castopod { };
 -
-   mpd-sima = python3Packages.callPackage ../tools/audio/mpd-sima { };
+   certipy = with python3Packages; toPythonApplication certipy-ad;
  
-   nix-output-monitor = callPackage ../tools/nix/nix-output-monitor { };
+   catcli = python3Packages.callPackage ../tools/filesystems/catcli { };

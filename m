@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `tensoflow-bin: unsupported configuration: x86_64-darwin_312` / `beets-2.0.0` evaluation error
-Date: Wed, 20 Nov 2024 23:53:22 +0000
-Message-ID: <356030.c2489777723@nixpkgs.nixlore.dev>
-In-Reply-To: <356030@nixpkgs.nixlore.dev>
-References: <356030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibm-plex: 6.4.0 -> 1.1.0, add @ryanccn as maintainer
+Date: Thu, 21 Nov 2024 01:45:20 +0000
+Message-ID: <355652.merged.1732153520@nixpkgs.nixlore.dev>
+In-Reply-To: <355652@nixpkgs.nixlore.dev>
+References: <355652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356030#issuecomment-2489777723
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355652
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyway, I have no problem with you doing that if you want.
-
-I'll leave it to someone who cares about either Darwin or TensorFlow.
+Merged into master as 43c3e8ba3184cc02ee0df7c47d4dcf016de03ec7.

@@ -1,40 +1,17 @@
-From: "nartsisss" <nartsiss+git@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-bot-api: 7.11 -> 8.0
-Date: Thu, 21 Nov 2024 23:18:14 +0000
-Message-ID: <358021.patch.1aa5a568a6a8@nixpkgs.nixlore.dev>
-In-Reply-To: <358021@nixpkgs.nixlore.dev>
-References: <358021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: move to `by-name`
+Date: Thu, 21 Nov 2024 23:18:18 +0000
+Message-ID: <357828.r2452992061@nixpkgs.nixlore.dev>
+In-Reply-To: <357828@nixpkgs.nixlore.dev>
+References: <357828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358021/commits/1aa5a568a6a86acb70126fbecda22e58b64855a3
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357828#pullrequestreview-2452992061
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegram-bot-api/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/te/telegram-bot-api/package.nix b/pkgs/by-name/te/telegram-bot-api/package.nix
-index e87de1d53f5e..608a1104570e 100644
---- a/pkgs/by-name/te/telegram-bot-api/package.nix
-+++ b/pkgs/by-name/te/telegram-bot-api/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation {
-   pname = "telegram-bot-api";
--  version = "7.11";
-+  version = "8.0";
- 
-   src = fetchFromGitHub {
--    repo = "telegram-bot-api";
-     owner = "tdlib";
--    rev = "6d1b62b51bdc543c10f854aae751e160e5b7b9c5";
--    hash = "sha256-FLHAv9CQ90Jd2DnzQSRl5wHW6hnWUCz0Ap65Vjkgj0s=";
-+    repo = "telegram-bot-api";
-+    rev = "53e15345b04fcea73b415897f10d7543005044ce";
-+    hash = "sha256-OnYoJM2f9+/W4m1Ew9nDQQ/Mk0NnGr1dL5jCvLAXc1c=";
-     fetchSubmodules = true;
-   };
- 
+~~Git history is messy.~~

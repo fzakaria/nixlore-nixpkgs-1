@@ -1,31 +1,16 @@
-From: "seth" <getchoo@tuta.io>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.examples: set `rust.rustcTarget` for ucrtAarch64
-Date: Thu, 21 Nov 2024 09:57:54 +0000
-Message-ID: <357847.patch.4d874d59e2a0@nixpkgs.nixlore.dev>
-In-Reply-To: <357847@nixpkgs.nixlore.dev>
-References: <357847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wootility: 4.6.21 -> 4.7.2; wooting-udev-rules: update to latest recommended rules
+Date: Thu, 21 Nov 2024 10:02:07 +0000
+Message-ID: <357836.c2490634999@nixpkgs.nixlore.dev>
+In-Reply-To: <357836@nixpkgs.nixlore.dev>
+References: <357836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357847/commits/4d874d59e2a06a255487d3a4ccff5a8e720de440
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357836#issuecomment-2490634999
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/357751
----
- lib/systems/examples.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index 20f96f0849d1..8433042838dc 100644
---- a/lib/systems/examples.nix
-+++ b/lib/systems/examples.nix
-@@ -329,6 +329,7 @@ rec {
-   ucrtAarch64 = {
-     config = "aarch64-w64-mingw32";
-     libc = "ucrt";
-+    rust.rustcTarget = "aarch64-pc-windows-gnullvm";
-     useLLVM = true;
-   };
- 
+Package compiles and runs just fine. Also updates firmware of my W2. I am not exactly sure with the udev rules though, how is one supposed to check for regressions there, caused by imprecise matching?
+You said these are "recommended rules", do you have a source for these rules? I see you have linked the setup article "Configuring device access for Wootility under Linux (udev rules)", but i can't see it explicitly saying it'd work for every keyboard.

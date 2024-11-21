@@ -1,28 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ungoogled-chromium: 131.0.6778.69-1 -> 131.0.6778.85-1
-Date: Thu, 21 Nov 2024 10:00:45 +0000
-Message-ID: <357691.c2490630714@nixpkgs.nixlore.dev>
-In-Reply-To: <357691@nixpkgs.nixlore.dev>
-References: <357691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.opensearch-py: fix build
+Date: Thu, 21 Nov 2024 10:09:26 +0000
+Message-ID: <357642.c2490655360@nixpkgs.nixlore.dev>
+In-Reply-To: <357642@nixpkgs.nixlore.dev>
+References: <357642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357691#issuecomment-2490630714
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357642#issuecomment-2490655360
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357691`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vscode-extensions.yzane.markdown-pdf
+@ofborg build python312Packages.opensearch-py

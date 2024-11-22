@@ -1,38 +1,23 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
-Date: Fri, 22 Nov 2024 07:54:40 +0000
-Message-ID: <358079.rc1853428095@nixpkgs.nixlore.dev>
-In-Reply-To: <358079@nixpkgs.nixlore.dev>
-References: <358079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
+Date: Fri, 22 Nov 2024 07:54:47 +0000
+Message-ID: <358078.c2493098712@nixpkgs.nixlore.dev>
+In-Reply-To: <358078@nixpkgs.nixlore.dev>
+References: <358078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079#discussion_r1853428095
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#issuecomment-2493098712
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
-> @@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
->    ;
->  
->    preConfigure = ''
-> +    export DARWIN_LDFLAGS_SO_PREFIX=$out/lib/
+> is there a way I can use `nix-prefetch-url` to calculate this `cargoHash` in the update script as well?
 
-Assuming that the variable is needed for `autoconf` (otherwise it's more common to append at the end).
+Have a look at the `nix-update` project maybe. It should be able to work similarly.
 
-```suggestion
-  preConfigure = ''
-    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-      export DARWIN_LDFLAGS_SO_PREFIX=$out/lib/
-    ''}
-```
 
-or prepend it:
 
-```
-preConfigure= lib.optionalString stdenv.hostPlatform.isDarwin ''
-      export DARWIN_LDFLAGS_SO_PREFIX=$out/lib/
-    '' + ''
-    [the rest]
-```
+> Semi-related: I'm also building this in a flake (the upstream repo), and when I replace the `cargoLock` with your suggestion, it has different behaviour from here in nixpkgs. Do you know why that might be? I don't believe it's because of fenix, because I get the same issue when using in-tree `rustPlatform`.
+
+This fetcher has been added recently, do you have a recent enough nixpkgs revision ?

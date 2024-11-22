@@ -1,40 +1,110 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux/hardened/patches/6.6: v6.6.60-hardened1 -> v6.6.62-hardened1
-Date: Fri, 22 Nov 2024 09:41:53 +0000
-Message-ID: <358109.patch.30419f9d845e@nixpkgs.nixlore.dev>
-In-Reply-To: <358109@nixpkgs.nixlore.dev>
-References: <358109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python312Packages.mypy-boto3-*: updates
+Date: Fri, 22 Nov 2024 09:44:16 +0000
+Message-ID: <358104.c2493344007@nixpkgs.nixlore.dev>
+In-Reply-To: <358104@nixpkgs.nixlore.dev>
+References: <358104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358109/commits/30419f9d845ea705f55a0e5902ededc6cc5ae3a9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358104#issuecomment-2493344007
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9590e3221f7ad2e33d2f288e5d6555f8500bb47d)
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 67675aa173d6..d9b9efb8838d 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.60-hardened1.patch",
--            "sha256": "090bs6nvc9by5higmxfwmzlqjrhbhqs21gsmpxvm18p9l3s08dq3",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.60-hardened1/linux-hardened-v6.6.60-hardened1.patch"
-+            "name": "linux-hardened-v6.6.62-hardened1.patch",
-+            "sha256": "1rk6plakzwa4bsi0cibl1l3g13bzry65533wk2khbgsikqnyi9fq",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.62-hardened1/linux-hardened-v6.6.62-hardened1.patch"
-         },
--        "sha256": "1vsjb7ifmf6ic6zv16fbrxjvffqc1mkndza76hjr9aw2a0ny7yaj",
--        "version": "6.6.60"
-+        "sha256": "0dlkgph6chvqrask746wjijqp62vmvrp3n2dkldr8d2mfw8mdhz2",
-+        "version": "6.6.62"
-     }
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358104`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python312Packages.dependency-injector
+- python312Packages.dependency-injector.dist
+
+  :white_check_mark: 78 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-apigateway
+- python311Packages.mypy-boto3-apigateway.dist
+- python311Packages.mypy-boto3-application-autoscaling
+- python311Packages.mypy-boto3-application-autoscaling.dist
+- python311Packages.mypy-boto3-appsync
+- python311Packages.mypy-boto3-appsync.dist
+- python311Packages.mypy-boto3-ce
+- python311Packages.mypy-boto3-ce.dist
+- python311Packages.mypy-boto3-cloudfront
+- python311Packages.mypy-boto3-cloudfront.dist
+- python311Packages.mypy-boto3-cloudtrail
+- python311Packages.mypy-boto3-cloudtrail.dist
+- python311Packages.mypy-boto3-ec2
+- python311Packages.mypy-boto3-ec2.dist
+- python311Packages.mypy-boto3-elasticache
+- python311Packages.mypy-boto3-elasticache.dist
+- python311Packages.mypy-boto3-elbv2
+- python311Packages.mypy-boto3-elbv2.dist
+- python311Packages.mypy-boto3-health
+- python311Packages.mypy-boto3-health.dist
+- python311Packages.mypy-boto3-iot
+- python311Packages.mypy-boto3-iot-jobs-data
+- python311Packages.mypy-boto3-iot-jobs-data.dist
+- python311Packages.mypy-boto3-iot.dist
+- python311Packages.mypy-boto3-iotfleetwise
+- python311Packages.mypy-boto3-iotfleetwise.dist
+- python311Packages.mypy-boto3-lambda
+- python311Packages.mypy-boto3-lambda.dist
+- python311Packages.mypy-boto3-logs
+- python311Packages.mypy-boto3-logs.dist
+- python311Packages.mypy-boto3-resiliencehub
+- python311Packages.mypy-boto3-resiliencehub.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- python311Packages.mypy-boto3-ssm
+- python311Packages.mypy-boto3-ssm.dist
+- python311Packages.mypy-boto3-xray
+- python311Packages.mypy-boto3-xray.dist
+- python312Packages.mypy-boto3-apigateway
+- python312Packages.mypy-boto3-apigateway.dist
+- python312Packages.mypy-boto3-application-autoscaling
+- python312Packages.mypy-boto3-application-autoscaling.dist
+- python312Packages.mypy-boto3-appsync
+- python312Packages.mypy-boto3-appsync.dist
+- python312Packages.mypy-boto3-ce
+- python312Packages.mypy-boto3-ce.dist
+- python312Packages.mypy-boto3-cloudfront
+- python312Packages.mypy-boto3-cloudfront.dist
+- python312Packages.mypy-boto3-cloudtrail
+- python312Packages.mypy-boto3-cloudtrail.dist
+- python312Packages.mypy-boto3-ec2
+- python312Packages.mypy-boto3-ec2.dist
+- python312Packages.mypy-boto3-elasticache
+- python312Packages.mypy-boto3-elasticache.dist
+- python312Packages.mypy-boto3-elbv2
+- python312Packages.mypy-boto3-elbv2.dist
+- python312Packages.mypy-boto3-health
+- python312Packages.mypy-boto3-health.dist
+- python312Packages.mypy-boto3-iot
+- python312Packages.mypy-boto3-iot-jobs-data
+- python312Packages.mypy-boto3-iot-jobs-data.dist
+- python312Packages.mypy-boto3-iot.dist
+- python312Packages.mypy-boto3-iotfleetwise
+- python312Packages.mypy-boto3-iotfleetwise.dist
+- python312Packages.mypy-boto3-lambda
+- python312Packages.mypy-boto3-lambda.dist
+- python312Packages.mypy-boto3-logs
+- python312Packages.mypy-boto3-logs.dist
+- python312Packages.mypy-boto3-resiliencehub
+- python312Packages.mypy-boto3-resiliencehub.dist
+- python312Packages.mypy-boto3-s3
+- python312Packages.mypy-boto3-s3.dist
+- python312Packages.mypy-boto3-ssm
+- python312Packages.mypy-boto3-ssm.dist
+- python312Packages.mypy-boto3-xray
+- python312Packages.mypy-boto3-xray.dist

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nimish-ks" <nimish-ks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.16.127 -> 1.17.21
-Date: Fri, 22 Nov 2024 14:55:10 +0000
-Message-ID: <357959.merged.1732287310@nixpkgs.nixlore.dev>
-In-Reply-To: <357959@nixpkgs.nixlore.dev>
-References: <357959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phase: init at 1.18.6
+Date: Fri, 22 Nov 2024 14:57:00 +0000
+Message-ID: <357946.c2493949423@nixpkgs.nixlore.dev>
+In-Reply-To: <357946@nixpkgs.nixlore.dev>
+References: <357946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357959
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#issuecomment-2493949423
+X-GitHub-Login: nimish-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17b91ea652133dc766a5c931e10bc2aa115eb69d.
+> The commit that adds the maintainer should come before the one that adds the package, which ensures that commits can be compiled in order (helps bisecting)
+
+Done

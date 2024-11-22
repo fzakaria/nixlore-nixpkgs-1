@@ -1,49 +1,40 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fvwm3: remove libstroke from buildInputs
-Date: Fri, 22 Nov 2024 13:24:37 +0000
-Message-ID: <358138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fvwm3: remove libstroke from buildInputs
+Date: Fri, 22 Nov 2024 13:24:38 +0000
+Message-ID: <358138.patch.55bcff938bd8@nixpkgs.nixlore.dev>
+In-Reply-To: <358138@nixpkgs.nixlore.dev>
+References: <358138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358138/commits/55bcff938bd8d6fb34e07378b1c6df3c931b53b6
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libstroke support was removed in 2020, is abandoned, doesn't build on gcc14, drop it from buildInputs
-
-https://github.com/fvwmorg/fvwm3/pull/166
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libstroke support was removed in 2020, drop it from buildInputs
+`https://github.com/fvwmorg/fvwm3/pull/166`
 ---
+ pkgs/by-name/fv/fvwm3/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358138
-base-commit: 0e95987a6bc5e713f3c3d246b27610682e23a71a
+diff --git a/pkgs/by-name/fv/fvwm3/package.nix b/pkgs/by-name/fv/fvwm3/package.nix
+index b32691f1cbab..613334610316 100644
+--- a/pkgs/by-name/fv/fvwm3/package.nix
++++ b/pkgs/by-name/fv/fvwm3/package.nix
+@@ -19,7 +19,6 @@
+ , libintl
+ , libpng
+ , librsvg
+-, libstroke
+ , libxslt
+ , perl
+ , pkg-config
+@@ -65,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libintl
+     libpng
+     librsvg
+-    libstroke
+     libxslt
+     perl
+     python3Packages.python

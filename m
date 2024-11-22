@@ -1,30 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apsystems-ez1: 2.3.0 -> 2.4.0
-Date: Fri, 22 Nov 2024 12:26:29 +0000
-Message-ID: <358129.c2493643886@nixpkgs.nixlore.dev>
-In-Reply-To: <358129@nixpkgs.nixlore.dev>
-References: <358129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
+Date: Fri, 22 Nov 2024 12:32:08 +0000
+Message-ID: <358078.c2493654913@nixpkgs.nixlore.dev>
+In-Reply-To: <358078@nixpkgs.nixlore.dev>
+References: <358078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358129#issuecomment-2493643886
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#issuecomment-2493654913
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Have a look at the `nix-update` project maybe. It should be able to work similarly.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I've looked at this before, and while very useful, it requires a URL to be in the `src` attribute. Since it's the upstream repo, the `src` attribute is set to `./.`, so `nix-update` doesn't know what to do with it, and I'll have to manually re-build to get the proper `cargoHash` value.
 
-Command: `nixpkgs-review pr 358129`
 
----
-### `x86_64-linux`
+> This fetcher has been added recently, do you have a recent enough nixpkgs revision ?
 
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.apsystems
-- python311Packages.apsystems-ez1
-- python311Packages.apsystems-ez1.dist
-- python312Packages.apsystems-ez1
-- python312Packages.apsystems-ez1.dist
+That was it! It must have been very recent, because I updated `nixpkgs` to latest just last week!

@@ -1,17 +1,17 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] porn-vault: init at 0.30.0-rc.11
-Date: Fri, 22 Nov 2024 00:02:53 +0000
-Message-ID: <357742.r2453034098@nixpkgs.nixlore.dev>
-In-Reply-To: <357742@nixpkgs.nixlore.dev>
-References: <357742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: use pandoc 3.5
+Date: Fri, 22 Nov 2024 00:24:56 +0000
+Message-ID: <357687.c2492622406@nixpkgs.nixlore.dev>
+In-Reply-To: <357687@nixpkgs.nixlore.dev>
+References: <357687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357742#pullrequestreview-2453034098
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357687#issuecomment-2492622406
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not a problem! Yeah that looks much better.
 
-Reviewed-by: LuNeder <LuNeder@users.noreply.github.com>
+Edit: Maybe could use 3 commits now instead of 2 splitting out fixing the haskell build and adding pandoc_3_5 cli. Let me know if you'd prefer that.

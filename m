@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
-Date: Fri, 22 Nov 2024 21:14:19 +0000
-Message-ID: <357052.rc1854670693@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 21:18:53 +0000
+Message-ID: <357052.rc1854686828@nixpkgs.nixlore.dev>
 In-Reply-To: <357052.rc1854661892@nixpkgs.nixlore.dev>
 References: <357052@nixpkgs.nixlore.dev> <357052.rc1854661892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1854670693
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1854686828
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      configureFlags="$configureFlags --with-nettle=${nettle.dev} --with-libunbound-only"
 > +      appendToVar configureFlags "--with-nettle=${nettle.dev} --with-libunbound-only"
 
-No, I don't think so. This is in `preFixup`, where another `configurePhase` is run. Those flags should not be added to the regular configurePhase / configureFlags, but really only here.
+Uh, weird, okay! (Do we want to rely on the space‐splitting behaviour here, though? It doesn’t feel very structured. Maybe one day we’ll have store paths with spaces in them…)

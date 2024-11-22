@@ -1,18 +1,19 @@
-From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.lemma-overloading: init at 8.12
-Date: Fri, 22 Nov 2024 03:19:31 +0000
-Message-ID: <355908.c2492798303@nixpkgs.nixlore.dev>
-In-Reply-To: <355908@nixpkgs.nixlore.dev>
-References: <355908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xlights: 2024.16 -> 2024.18
+Date: Fri, 22 Nov 2024 05:14:48 +0000
+Message-ID: <355646.c2492891504@nixpkgs.nixlore.dev>
+In-Reply-To: <355646@nixpkgs.nixlore.dev>
+References: <355646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355908#issuecomment-2492798303
-X-GitHub-Login: cu1ch3n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355646#issuecomment-2492891504
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To pass CI checks:
+Result of `nixpkgs-review pr 355646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Please go to the Nixpkgs root directory, run `nix-shell`, then:
-nixfmt 'pkgs/development/coq-modules/lemma-overloading/default.nix'
+  1 package built:
+
+- xlights

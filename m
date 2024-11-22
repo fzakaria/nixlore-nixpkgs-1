@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pawsen" <pawsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv.hostPlatform.avx2Support not correctly detected
-Date: Fri, 22 Nov 2024 15:21:15 +0000
-Message-ID: <357766.c2494002781@nixpkgs.nixlore.dev>
-In-Reply-To: <357766@nixpkgs.nixlore.dev>
-References: <357766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] urh: 2.9.6 -> 2.9.8; install desktop file
+Date: Fri, 22 Nov 2024 15:34:44 +0000
+Message-ID: <357930.rc1854127149@nixpkgs.nixlore.dev>
+In-Reply-To: <357930.rc1853982473@nixpkgs.nixlore.dev>
+References: <357930@nixpkgs.nixlore.dev> <357930.rc1853982473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357766#issuecomment-2494002781
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357930#discussion_r1854127149
+X-GitHub-Login: pawsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise the usual approach is to compile all variants and detect at runtime which features are supported.
+> diff --git a/pkgs/by-name/ur/urh/package.nix b/pkgs/by-name/ur/urh/package.nix
+> @@ -25,12 +30,36 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>  
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = pname;
+> +      exec = "urh";
+> +      icon = "urh";
+> +      desktopName = "Universal Radio Hacker";
+> +      categories = [ "HamRadio" ];
+
+Thanks, appreciated!

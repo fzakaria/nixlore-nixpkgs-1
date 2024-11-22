@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cargo-pgrx: drop obsolete versions
-Date: Fri, 22 Nov 2024 15:00:55 +0000
-Message-ID: <357670.merged.1732287655@nixpkgs.nixlore.dev>
-In-Reply-To: <357670@nixpkgs.nixlore.dev>
-References: <357670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
+Date: Fri, 22 Nov 2024 15:01:32 +0000
+Message-ID: <357717.c2493958938@nixpkgs.nixlore.dev>
+In-Reply-To: <357717@nixpkgs.nixlore.dev>
+References: <357717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357670
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#issuecomment-2493958938
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3110c93dcb79568ddbb8f100aaa751f92f3b9c4.
+> For now it'd be best if the option description had a :::{.note} that informs the user that they must ensure VAAPI works on their machine.
+
+Added in the last commit, however the rendering of admonitions on s.n.o. is non-existent.

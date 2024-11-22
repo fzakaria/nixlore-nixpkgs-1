@@ -1,15 +1,39 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] Backport of tutanota-desktop updates
-Date: Fri, 22 Nov 2024 14:21:39 +0000
-Message-ID: <355287.c2493876653@nixpkgs.nixlore.dev>
-In-Reply-To: <355287@nixpkgs.nixlore.dev>
-References: <355287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] choose-gui: fix build
+Date: Fri, 22 Nov 2024 19:45:03 +0000
+Message-ID: <355550.c2494660872@nixpkgs.nixlore.dev>
+In-Reply-To: <355550@nixpkgs.nixlore.dev>
+References: <355550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355287#issuecomment-2493876653
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355550#issuecomment-2494660872
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next time I'd recommend cherry-picking all commits and not squashing, so CI is happy
+@heywoodlh this PR works for me on aarch64-darwin normally and through rosetta 2 with the following diff applied (on top of your changes:
+```diff
+diff --git a/pkgs/by-name/ch/choose-gui/package.nix b/pkgs/by-name/ch/choose-gui/package.nix
+index 04be61071403..da7d1e6e7be9 100644
+--- a/pkgs/by-name/ch/choose-gui/package.nix
++++ b/pkgs/by-name/ch/choose-gui/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   xcbuild,
+-  darwin,
++  apple-sdk_11,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ xcbuild ];
+ 
+-  buildInputs = [ darwin.apple_sdk.frameworks.Cocoa ];
++  buildInputs = [ apple-sdk_11 ];
+ 
+   buildPhase = ''
+     runHook preBuild
+```

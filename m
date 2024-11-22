@@ -1,116 +1,15 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] just: 1.36.0 -> 1.37.0
-Date: Fri, 22 Nov 2024 19:31:41 +0000
-Message-ID: <358069.c2494641094@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 19:31:46 +0000
+Message-ID: <358069.merged.1732303906@nixpkgs.nixlore.dev>
 In-Reply-To: <358069@nixpkgs.nixlore.dev>
 References: <358069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358069#issuecomment-2494641094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358069
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 358069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  98 packages built:
-
-- aba
-- catppuccin-cursors
-- catppuccin-cursors.frappeBlue
-- catppuccin-cursors.frappeDark
-- catppuccin-cursors.frappeFlamingo
-- catppuccin-cursors.frappeGreen
-- catppuccin-cursors.frappeLavender
-- catppuccin-cursors.frappeLight
-- catppuccin-cursors.frappeMaroon
-- catppuccin-cursors.frappeMauve
-- catppuccin-cursors.frappePeach
-- catppuccin-cursors.frappePink
-- catppuccin-cursors.frappeRed
-- catppuccin-cursors.frappeRosewater
-- catppuccin-cursors.frappeSapphire
-- catppuccin-cursors.frappeSky
-- catppuccin-cursors.frappeTeal
-- catppuccin-cursors.frappeYellow
-- catppuccin-cursors.latteBlue
-- catppuccin-cursors.latteDark
-- catppuccin-cursors.latteFlamingo
-- catppuccin-cursors.latteGreen
-- catppuccin-cursors.latteLavender
-- catppuccin-cursors.latteLight
-- catppuccin-cursors.latteMaroon
-- catppuccin-cursors.latteMauve
-- catppuccin-cursors.lattePeach
-- catppuccin-cursors.lattePink
-- catppuccin-cursors.latteRed
-- catppuccin-cursors.latteRosewater
-- catppuccin-cursors.latteSapphire
-- catppuccin-cursors.latteSky
-- catppuccin-cursors.latteTeal
-- catppuccin-cursors.latteYellow
-- catppuccin-cursors.macchiatoBlue
-- catppuccin-cursors.macchiatoDark
-- catppuccin-cursors.macchiatoFlamingo
-- catppuccin-cursors.macchiatoGreen
-- catppuccin-cursors.macchiatoLavender
-- catppuccin-cursors.macchiatoLight
-- catppuccin-cursors.macchiatoMaroon
-- catppuccin-cursors.macchiatoMauve
-- catppuccin-cursors.macchiatoPeach
-- catppuccin-cursors.macchiatoPink
-- catppuccin-cursors.macchiatoRed
-- catppuccin-cursors.macchiatoRosewater
-- catppuccin-cursors.macchiatoSapphire
-- catppuccin-cursors.macchiatoSky
-- catppuccin-cursors.macchiatoTeal
-- catppuccin-cursors.macchiatoYellow
-- catppuccin-cursors.mochaBlue
-- catppuccin-cursors.mochaDark
-- catppuccin-cursors.mochaFlamingo
-- catppuccin-cursors.mochaGreen
-- catppuccin-cursors.mochaLavender
-- catppuccin-cursors.mochaLight
-- catppuccin-cursors.mochaMaroon
-- catppuccin-cursors.mochaMauve
-- catppuccin-cursors.mochaPeach
-- catppuccin-cursors.mochaPink
-- catppuccin-cursors.mochaRed
-- catppuccin-cursors.mochaRosewater
-- catppuccin-cursors.mochaSapphire
-- catppuccin-cursors.mochaSky
-- catppuccin-cursors.mochaTeal
-- catppuccin-cursors.mochaYellow
-- catppuccin-sddm
-- celeste
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-launcher
-- cosmic-notifications
-- cosmic-panel
-- cosmic-randr
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-store
-- cosmic-term
-- dogdns
-- dogdns.man
-- find-billy
-- forecast
-- just
-- just.doc
-- just.man
-- kabeljau
-- onagre
-- pop-launcher
-- rofi-games
-- ssh-openpgp-auth
-- sshd-openpgp-auth
+Merged into master as 3719805988f4eef34888f27ca936e5b26b10d021.

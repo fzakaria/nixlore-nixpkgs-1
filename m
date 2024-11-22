@@ -1,15 +1,15 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/seafile: add persistent user, configurable storage path, and gc service
-Date: Thu, 04 Jul 2024 06:25:17 +0000
-Message-ID: <290104.closed.1720074317@nixpkgs.nixlore.dev>
-In-Reply-To: <290104@nixpkgs.nixlore.dev>
-References: <290104@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zls (aarch64-darwin)
+Date: Fri, 22 Nov 2024 11:03:04 +0000
+Message-ID: <290102.c2493490334@nixpkgs.nixlore.dev>
+In-Reply-To: <290102@nixpkgs.nixlore.dev>
+References: <290102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290104
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290102#issuecomment-2493490334
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/357730

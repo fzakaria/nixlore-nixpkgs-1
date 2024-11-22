@@ -1,45 +1,38 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "KSJ2000" <katsho123@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
-Date: Fri, 22 Nov 2024 10:43:36 +0000
-Message-ID: <358115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qbittorrent: 5.0.1 -> 5.0.2
+Date: Fri, 22 Nov 2024 10:43:37 +0000
+Message-ID: <358115.patch.e6366770ff74@nixpkgs.nixlore.dev>
+In-Reply-To: <358115@nixpkgs.nixlore.dev>
+References: <358115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115/commits/e6366770ff748e4184610178a532474a6b6f09ec
 X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358115
-base-commit: 6618b699f8184e1d2b077baa28f79de6263265b5
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index ffda991b0c37..414c67a01461 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -29,13 +29,13 @@ in
+ stdenv.mkDerivation rec {
+   pname = "qbittorrent"
+     + lib.optionalString (!guiSupport) "-nox";
+-  version = "5.0.1";
++  version = "5.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "qbittorrent";
+     repo = "qBittorrent";
+     rev = "release-${version}";
+-    hash = "sha256-BmfTQGftQIkRrlSpJy0yHTh0r3D2CWLIo+tnL0+OeA4=";
++    hash = "sha256-JIURzAkVNYjHAx8yY0WaKNK4N/z9ndqjk0EXkJH9AzY=";
+   };
+ 
+   nativeBuildInputs = [

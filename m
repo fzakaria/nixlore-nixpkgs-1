@@ -1,49 +1,119 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dexed: unstable-2022-07-09 -> 0.9.8, modernise, fix Darwin
-Date: Fri, 22 Nov 2024 15:10:26 +0000
-Message-ID: <358164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dexed: unstable-2022-07-09 -> 0.9.8
+Date: Fri, 22 Nov 2024 15:10:27 +0000
+Message-ID: <358164.patch.3f8bf41b9378@nixpkgs.nixlore.dev>
+In-Reply-To: <358164@nixpkgs.nixlore.dev>
+References: <358164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358164/commits/3f8bf41b9378129f1cc9a6c2ac5edb08ffeadfc9
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/asb2m10/dexed/releases/tag/v0.9.7
-https://github.com/asb2m10/dexed/releases/tag/v0.9.8
-https://hydra.nixos.org/build/275188390
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/dexed/default.nix | 38 +++++++++++------------
+ pkgs/top-level/all-packages.nix           |  5 +--
+ 2 files changed, 20 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358164
-base-commit: 01d2807d896b685caf601a144027c118400c2697
+diff --git a/pkgs/applications/audio/dexed/default.nix b/pkgs/applications/audio/dexed/default.nix
+index 46cdb937f75e..81ee3e11e60e 100644
+--- a/pkgs/applications/audio/dexed/default.nix
++++ b/pkgs/applications/audio/dexed/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, gitUpdater
+ , cmake
+ , pkg-config
+ , libX11
+@@ -11,32 +12,35 @@
+ , freetype
+ , alsa-lib
+ , libjack2
+-, Accelerate
+-, Cocoa
+-, WebKit
+-, MetalKit
+-, simd
+-, DiscRecording
+-, CoreAudioKit
++, apple-sdk_11
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dexed";
+-  version = "unstable-2022-07-09";
++  version = "0.9.8";
+ 
+   src = fetchFromGitHub {
+     owner = "asb2m10";
+     repo = "dexed";
+-    rev = "2c036316bcd512818aa9cc8129767ad9e0ec7132";
++    rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-6buvA72YRlGjHWLPEZMr45lYYG6ZY+IWmylcHruX27g=";
++    hash = "sha256-mXr1KGzA+DF2dEgAJE4lpnefPqO8pqfnKa43vyjSJgU=";
+   };
+ 
+   postPatch = ''
+-    # needs special setup on Linux, dunno if it can work on Darwin
+-    sed -i -e '/juce::juce_recommended_lto_flags/d' Source/CMakeLists.txt
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'set(CMAKE_OSX_ARCHITECTURES "x86_64;arm64" CACHE INTERNAL "")' '# Not forcing output archs'
++
++    substituteInPlace Source/CMakeLists.txt \
++      --replace-fail 'COPY_PLUGIN_AFTER_BUILD TRUE' 'COPY_PLUGIN_AFTER_BUILD FALSE'
++  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
++    # LTO needs special setup on Linux
++    substituteInPlace Source/CMakeLists.txt \
++      --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
+   '';
+ 
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -52,13 +56,7 @@ stdenv.mkDerivation rec {
+     alsa-lib
+     libjack2
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    Accelerate
+-    Cocoa
+-    WebKit
+-    MetalKit
+-    simd
+-    DiscRecording
+-    CoreAudioKit
++    apple-sdk_11
+   ];
+ 
+   # JUCE insists on only dlopen'ing these
+@@ -97,6 +95,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
+   meta = with lib; {
+     description = "DX7 FM multi platform/multi format plugin";
+     mainProgram = "Dexed";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4bd8afa3cfd..61b8c8c61e62 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13739,10 +13739,7 @@ with pkgs;
+ 
+   droopy = python3Packages.callPackage ../applications/networking/droopy { };
+ 
+-  dexed = darwin.apple_sdk_11_0.callPackage ../applications/audio/dexed {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Accelerate Cocoa WebKit MetalKit DiscRecording CoreAudioKit;
+-    inherit (darwin.apple_sdk_11_0.libs) simd;
+-  };
++  dexed = callPackage ../applications/audio/dexed { };
+ 
+   dwl = callPackage ../by-name/dw/dwl/package.nix {
+     wlroots = wlroots_0_18;

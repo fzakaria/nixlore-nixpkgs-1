@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pgbouncer: rework RFC42 integration
-Date: Fri, 22 Nov 2024 22:44:46 +0000
-Message-ID: <356965.c2494996578@nixpkgs.nixlore.dev>
-In-Reply-To: <356965@nixpkgs.nixlore.dev>
-References: <356965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] ghc_filesystem: pin apple-sdk to v11; modernize; adopt
+Date: Fri, 22 Nov 2024 22:49:04 +0000
+Message-ID: <356746.merged.1732315744@nixpkgs.nixlore.dev>
+In-Reply-To: <356746@nixpkgs.nixlore.dev>
+References: <356746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356965#issuecomment-2494996578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356746
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't catch anything immediately and didn't want to nitpick things. Fine for me if you tested it.
+Merged into release-24.11 as e9406b9d3fa01cadb2bade521c3383a9918d1e91.

@@ -1,26 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.5.1 -> 1.6.1
-Date: Fri, 22 Nov 2024 12:14:24 +0000
-Message-ID: <357974.c2493620944@nixpkgs.nixlore.dev>
-In-Reply-To: <357974@nixpkgs.nixlore.dev>
-References: <357974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bluetooth-adapters: 0.20.0 -> 0.20.2
+Date: Fri, 22 Nov 2024 12:14:30 +0000
+Message-ID: <357827.c2493621110@nixpkgs.nixlore.dev>
+In-Reply-To: <357827@nixpkgs.nixlore.dev>
+References: <357827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357974#issuecomment-2493620944
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357827#issuecomment-2493621110
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357974`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gleam
+`home-assistant-component-tests.ecobee` is already broken on `master`.

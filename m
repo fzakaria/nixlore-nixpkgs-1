@@ -1,55 +1,46 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] garage: use new darwin sdk pattern
-Date: Fri, 22 Nov 2024 22:27:38 +0000
-Message-ID: <358263.patch.4d74c042ba2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python312Packages.cryptg: use new darwin sdk pattern
+Date: Fri, 22 Nov 2024 22:27:39 +0000
+Message-ID: <358263.patch.bbdbf9c935b4@nixpkgs.nixlore.dev>
 In-Reply-To: <358263@nixpkgs.nixlore.dev>
 References: <358263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/4d74c042ba2a807ffa3374704619e3ad121032f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/bbdbf9c935b4286fc6ce7a4a0fc534d0d043d168
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/garage/default.nix | 3 +--
- pkgs/top-level/all-packages.nix           | 4 +---
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cryptg/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 34f9da67ae64..3f8f2389a81d 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -6,7 +6,6 @@
- , pkg-config
- , protobuf
- , cacert
--, Security
- , garage
- , nixosTests
+diff --git a/pkgs/development/python-modules/cryptg/default.nix b/pkgs/development/python-modules/cryptg/default.nix
+index 73d5258efbe3..517e66eb565d 100644
+--- a/pkgs/development/python-modules/cryptg/default.nix
++++ b/pkgs/development/python-modules/cryptg/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
+@@ -9,7 +8,6 @@
+   rustc,
+   setuptools,
+   setuptools-rust,
+-  libiconv,
  }:
-@@ -35,7 +34,7 @@ let
  
-     buildInputs = [
-       openssl
--    ] ++ lib.optional stdenv.hostPlatform.isDarwin Security;
-+    ];
+ buildPythonPackage rec {
+@@ -42,8 +40,6 @@ buildPythonPackage rec {
+     cargo
+   ];
  
-     checkInputs = [
-       cacert
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 02fe78d397cc..f84daf2d6f8b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3483,9 +3483,7 @@ with pkgs;
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-
+   # has no tests
+   doCheck = false;
  
-   gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
- 
--  inherit (callPackages ../tools/filesystems/garage {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  })
-+  inherit (callPackages ../tools/filesystems/garage { })
-     garage
-       garage_0_8 garage_0_9
-       garage_0_8_7 garage_0_9_4

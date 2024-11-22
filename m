@@ -1,31 +1,19 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gettext: enable format hardening
-Date: Fri, 22 Nov 2024 21:20:42 +0000
-Message-ID: <358254.patch.dd0746731b93@nixpkgs.nixlore.dev>
-In-Reply-To: <358254@nixpkgs.nixlore.dev>
-References: <358254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] deno.fetchDeps: init
+Date: Fri, 22 Nov 2024 21:23:20 +0000
+Message-ID: <358252.c2494841634@nixpkgs.nixlore.dev>
+In-Reply-To: <358252@nixpkgs.nixlore.dev>
+References: <358252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358254/commits/dd0746731b938a1362402819f29fa4713a722c2a
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252#issuecomment-2494841634
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gettext/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> This will break the FODs almost instantly if Deno changes anything in how they pull deps, and also is probably not reproducible between platforms when platform-specific dependencies are used.
+> 
+> Does Deno have a flag that can mitigate at least the second issue?
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index a87804f345b5..c29b2857c59f 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -32,8 +32,6 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "man" "doc" "info" ];
- 
--  hardeningDisable = [ "format" ];
--
-   LDFLAGS = lib.optionalString stdenv.hostPlatform.isSunOS "-lm -lmd -lmp -luutil -lnvpair -lnsl -lidmap -lavl -lsec";
- 
-   configureFlags = [
+I at least have tested this on aarch64-linux and x86_64-linux, and it seems to work just fine. As for the former issue, I believe we could do what pnpm did and just pin Deno versions

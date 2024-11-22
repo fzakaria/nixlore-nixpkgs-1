@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pylacus: 1.11.1 -> 1.12.0
-Date: Fri, 22 Nov 2024 07:33:12 +0000
-Message-ID: <357816.merged.1732260792@nixpkgs.nixlore.dev>
-In-Reply-To: <357816@nixpkgs.nixlore.dev>
-References: <357816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.0.3 -> 10.0.4
+Date: Fri, 22 Nov 2024 07:33:52 +0000
+Message-ID: <357815.merged.1732260832@nixpkgs.nixlore.dev>
+In-Reply-To: <357815@nixpkgs.nixlore.dev>
+References: <357815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357815
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5daed71cc3e8929f2cc7bb8c911ff1559a64f5ad.
+Merged into master as fad7f66698b4d9c9700670986f8700fa0809c46c.

@@ -1,12 +1,12 @@
 From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gcsan2pdf: pin tesseract version
-Date: Fri, 22 Nov 2024 14:44:57 +0000
-Message-ID: <358158.patch.d45cc1f9005e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gscan2pdf: 2.13.3 -> 2.13.4
+Date: Fri, 22 Nov 2024 14:44:58 +0000
+Message-ID: <358158.patch.8bb356dda993@nixpkgs.nixlore.dev>
 In-Reply-To: <358158@nixpkgs.nixlore.dev>
 References: <358158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358158/commits/d45cc1f9005e0914dff060305a686d2c46077491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358158/commits/8bb356dda9938e520b803e06aa0b49923577d994
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/gs/gscan2pdf/package.nix b/pkgs/by-name/gs/gscan2pdf/package.nix
-index 62acb1713c17..b52d6b6c1d34 100644
+index b52d6b6c1d34..68af433f672c 100644
 --- a/pkgs/by-name/gs/gscan2pdf/package.nix
 +++ b/pkgs/by-name/gs/gscan2pdf/package.nix
-@@ -4,7 +4,7 @@
-   # runtime dependencies
-   imagemagick, libtiff, djvulibre, poppler_utils, ghostscript, unpaper, pdftk,
-   # test dependencies
--  xvfb-run, liberation_ttf, file, tesseract }:
-+  xvfb-run, liberation_ttf, file, tesseract3 }:
+@@ -8,11 +8,11 @@
  
  perlPackages.buildPerlPackage rec {
    pname = "gscan2pdf";
-@@ -99,7 +99,7 @@ perlPackages.buildPerlPackage rec {
+-  version = "2.13.3";
++  version = "2.13.4";
  
-     xvfb-run
-     file
--    tesseract # tests are expecting tesseract 3.x precisely
-+    tesseract3 # tests are expecting tesseract 3.x precisely
-   ] ++ (with perlPackages; [
-     TestPod
-   ]);
+   src = fetchurl {
+     url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
+-    hash = "sha256-QAs6fsQDe9+nKM/OAVZUHB034K72jHsKoA2LY2JQa8Y=";
++    hash = "sha256-4HcTkVJBscBb8AxeN6orMQFVR0w4hFfkGhxQOzP3mWk=";
+   };
+ 
+   patches = [

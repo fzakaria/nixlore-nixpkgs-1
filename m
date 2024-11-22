@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: drop unused args, refactor darwin sdks
-Date: Thu, 21 Nov 2024 18:05:49 +0000
-Message-ID: <349052.c2491928107@nixpkgs.nixlore.dev>
-In-Reply-To: <349052@nixpkgs.nixlore.dev>
-References: <349052@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: citrix_workspace
+Date: Fri, 22 Nov 2024 08:36:42 +0000
+Message-ID: <348868.c2493184870@nixpkgs.nixlore.dev>
+In-Reply-To: <348868@nixpkgs.nixlore.dev>
+References: <348868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349052#issuecomment-2491928107
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348868#issuecomment-2493184870
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #357953
+The PR that fixed this has reached `nixos-unstable`:
+
+https://nixpk.gs/pr-tracker.html?pr=349503

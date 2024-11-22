@@ -1,26 +1,24 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.12.08.02.stable_02 -> 0.2024.11.19.08.02.stable_01
-Date: Fri, 22 Nov 2024 15:23:06 +0000
-Message-ID: <358149.c2494008876@nixpkgs.nixlore.dev>
-In-Reply-To: <358149@nixpkgs.nixlore.dev>
-References: <358149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/test-driver: apply ruff check suggestions
+Date: Fri, 22 Nov 2024 15:23:19 +0000
+Message-ID: <358150.rc1854098596@nixpkgs.nixlore.dev>
+In-Reply-To: <358150.patch.172a35f8ce8d@nixpkgs.nixlore.dev>
+References: <358150@nixpkgs.nixlore.dev> <358150.patch.172a35f8ce8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358149#issuecomment-2494008876
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358150#discussion_r1854098596
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/lib/test-driver/pyproject.toml b/nixos/lib/test-driver/pyproject.toml
+> @@ -35,11 +35,6 @@ ignore_missing_imports = true
+>  module = "junit_xml.*"
+>  ignore_missing_imports = true
+>  
+> -[tool.black]
+> -line-length = 88
+> -target-version = ['py39']
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358149`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- warp-terminal
+`ruff` defaults to 3.8 until v0.8.0 which defaults to 3.9: should we perhaps be explicit about which version to use?

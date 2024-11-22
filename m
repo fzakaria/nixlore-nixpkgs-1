@@ -1,49 +1,89 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Meghea Iulian" <iulian.meghea@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ludusavi: 0.25.0 -> 0.27.0
-Date: Fri, 22 Nov 2024 06:47:29 +0000
-Message-ID: <358080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ludusavi: 0.25.0 -> 0.27.0
+Date: Fri, 22 Nov 2024 06:47:30 +0000
+Message-ID: <358080.patch.77bf718c5fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <358080@nixpkgs.nixlore.dev>
+References: <358080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358080/commits/77bf718c5fd0328194e1607b8cf561722052403e
 X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Why
-Update  [ludusave](https://github.com/mtkennerly/ludusavi) to 0.27.0.
-Fix build and runtime dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/ludusavi/package.nix | 29 +++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358080
-base-commit: 4200b91ba8c7ff48bdf9ee91fbc54f88bb532549
+diff --git a/pkgs/by-name/lu/ludusavi/package.nix b/pkgs/by-name/lu/ludusavi/package.nix
+index 62a6ac58b7b4..28388860f544 100644
+--- a/pkgs/by-name/lu/ludusavi/package.nix
++++ b/pkgs/by-name/lu/ludusavi/package.nix
+@@ -19,20 +19,27 @@
+ , wayland
+ , zenity
+ , libsForQt5
++, cairo
++, pango
++, atkmm
++, gdk-pixbuf
++, dbus-glib
++, gtk3
++, glib
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ludusavi";
+-  version = "0.25.0";
++  version = "0.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mtkennerly";
+     repo = "ludusavi";
+     rev = "v${version}";
+-    hash = "sha256-GjecssOc5xVni73uNRQ/GaZmIdM9r09I8GpPK+jwoAY=";
++    hash = "sha256-YMTM0UKDGUiFmwmQXVJe5hccu4A8dhm0OFxTKLUb1jo=";
+   };
+ 
+-  cargoHash = "sha256-9QaQjb7bdDl4NWKbV+dfu9BgFU8NO3CZEvKSXujMUtI=";
++  cargoHash = "sha256-1IqjoprKwupwJwXyGtMwB7guG3j98ayWmmigY0fY12s=";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -48,16 +55,21 @@ rustPlatform.buildRustPackage rec {
+     libXcursor
+     libXrandr
+     libXi
++    cairo
++    pango
++    atkmm
++    gdk-pixbuf
++    gtk3
+   ];
+ 
+   postInstall = ''
+-    install -Dm644 assets/com.github.mtkennerly.ludusavi.metainfo.xml -t \
++    install -Dm644 assets/linux/com.mtkennerly.ludusavi.metainfo.xml -t \
+       "$out/share/metainfo/"
+     install -Dm644 assets/icon.png \
+-      "$out/share/icons/hicolor/64x64/apps/ludusavi.png"
++      "$out/share/icons/hicolor/64x64/apps/com.mtkennerly.ludusavi.png"
+     install -Dm644 assets/icon.svg \
+-      "$out/share/icons/hicolor/scalable/apps/ludusavi.svg"
+-    install -Dm644 "assets/ludusavi.desktop" -t "$out/share/applications/"
++      "$out/share/icons/hicolor/scalable/apps/com.mtkennerly.ludusavi.svg"
++    install -Dm644 "assets/linux/com.mtkennerly.ludusavi.desktop" -t "$out/share/applications/"
+     install -Dm644 assets/MaterialIcons-Regular.ttf -t "$out/share/fonts/TTF/"
+     install -Dm644 LICENSE -t "$out/share/licenses/ludusavi/"
+   '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -81,6 +93,9 @@ rustPlatform.buildRustPackage rec {
+         libxkbcommon
+         vulkan-loader
+         wayland
++        gtk3
++        dbus-glib
++        glib
+       ];
+     in
+     ''

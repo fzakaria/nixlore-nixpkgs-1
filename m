@@ -1,19 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ffmpeg-headless: uplift
-Date: Fri, 22 Nov 2024 09:38:58 +0000
-Message-ID: <354952.r2453966496@nixpkgs.nixlore.dev>
-In-Reply-To: <354952@nixpkgs.nixlore.dev>
-References: <354952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open62541pp: init at 0.15.0
+Date: Fri, 22 Nov 2024 10:53:17 +0000
+Message-ID: <354879.r2454134140@nixpkgs.nixlore.dev>
+In-Reply-To: <354879@nixpkgs.nixlore.dev>
+References: <354879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354952#pullrequestreview-2453966496
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354879#pullrequestreview-2454134140
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

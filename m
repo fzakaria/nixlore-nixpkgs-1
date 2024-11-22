@@ -1,17 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541pp: init at 0.15.0
-Date: Fri, 22 Nov 2024 10:53:17 +0000
-Message-ID: <354879.r2454134140@nixpkgs.nixlore.dev>
-In-Reply-To: <354879@nixpkgs.nixlore.dev>
-References: <354879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
+Date: Fri, 22 Nov 2024 12:21:36 +0000
+Message-ID: <355053.rc1853832432@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1849863680@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1849863680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354879#pullrequestreview-2454134140
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1853832432
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+> @@ -174,6 +210,28 @@ in
+>      };
+>    } ./yarn-config-hook.sh;
+>  
+> +  yarnBerry3ConfigHook = makeSetupHook {
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Ok, lets target that for another PR

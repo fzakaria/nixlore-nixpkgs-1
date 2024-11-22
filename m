@@ -1,19 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] kicad: 8.0.5 -> 8.0.6
-Date: Fri, 22 Nov 2024 18:07:59 +0000
-Message-ID: <358032.r2455300904@nixpkgs.nixlore.dev>
-In-Reply-To: <358032@nixpkgs.nixlore.dev>
-References: <358032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] headscale: backport BaseDomain and ServerURL checks
+Date: Fri, 22 Nov 2024 18:18:33 +0000
+Message-ID: <357969.c2494479383@nixpkgs.nixlore.dev>
+In-Reply-To: <357969@nixpkgs.nixlore.dev>
+References: <357969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358032#pullrequestreview-2455300904
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357969#issuecomment-2494479383
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Since this is merged upstream can we fetchpatch the upstream commit please. Plus a comment to remove next release.
 
-Diff LGTM
+This does not apply cleanly to the released version, thus the patch.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+> Also could you make the PR against master and we can backport to 24.11 from there.
+
+Ok.

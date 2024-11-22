@@ -1,15 +1,21 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openai-whisper-cpp: performance regression after upgrade to 24.11
-Date: Fri, 22 Nov 2024 15:30:04 +0000
-Message-ID: <357736.c2494026759@nixpkgs.nixlore.dev>
-In-Reply-To: <357736@nixpkgs.nixlore.dev>
-References: <357736@nixpkgs.nixlore.dev>
+Subject: Re: Requesting Electron on darwin
+Date: Fri, 22 Nov 2024 15:33:27 +0000
+Message-ID: <357731.c2494034896@nixpkgs.nixlore.dev>
+In-Reply-To: <357731@nixpkgs.nixlore.dev>
+References: <357731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357736#issuecomment-2494026759
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357731#issuecomment-2494034896
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream discussed it: https://github.com/ggerganov/whisper.cpp/issues/1939
+> The non-source `electron` works fine on darwin. Is the issue that you don't want to use the non-source `electron`?
+
+yes but in this case element-desktop uses source.
+
+> By the way, what "electron build from source pr" are you talking about?
+
+pr https://github.com/NixOS/nixpkgs/pull/254423

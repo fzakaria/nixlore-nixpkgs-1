@@ -1,23 +1,41 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages: fixes for pkgsCross.ucrt64
-Date: Fri, 22 Nov 2024 15:04:28 +0000
-Message-ID: <357744.rc1854053685@nixpkgs.nixlore.dev>
-In-Reply-To: <357744.rc1853637770@nixpkgs.nixlore.dev>
-References: <357744@nixpkgs.nixlore.dev> <357744.rc1853637770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
+Date: Fri, 22 Nov 2024 15:06:46 +0000
+Message-ID: <357717.rc1854057097@nixpkgs.nixlore.dev>
+In-Reply-To: <357717.patch.1c07d9209955@nixpkgs.nixlore.dev>
+References: <357717@nixpkgs.nixlore.dev> <357717.patch.1c07d9209955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357744#discussion_r1854053685
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1854057097
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -689,6 +704,10 @@ stdenv.mkDerivation ({
->          else "${llvmPackages.clang}/bin/${llvmPackages.clang.targetPrefix}clang"
->        }"
->    ''
-> +  + lib.optionalString (stdenv.hostPlatform != stdenv.targetPlatform && stdenv.targetPlatform.isWindows) ''
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -114,6 +132,20 @@ in
+> [...]
+> +      example = "radeonsi";
+> +      description = ''
+> +        VA-API driver to use for video acceleration. Use together with `settings.ffmpeg.hwaccel_args`.
+> +
+> +        - https://docs.frigate.video/configuration/hardware_acceleration
+> +        - https://docs.frigate.video/configuration/ffmpeg_presets#hwaccel-presets
+> +
+> +        Requires a VA-API driver to be installed through `hardware.graphics.extraPackages`.
 
-Hmm I guess I wrongly interpreted the error as caused by the settings from linux to be used by a ghc that compiles to windows but it's actually due to the more general problem of the build config leaking into host and cross is just a special case of that. 
-In which case it makes sense to have this always happen when `targetPlatform.isWindows`
+```suggestion
+        Force usage of a particular VA-API driver for video acceleration. Use together with `settings.ffmpeg.hwaccel_args`.
+
+        Setting this *is not required* for VA-API to work but it can help steer VA-API towards the correct card if you have multiple.
+
+        :::{.note}
+        You must configure a VA-API driver package for VA-API to work, regardless of this setting.
+        AMDGPUs require {option}`hardware.graphics.enable` and most Intel GPUs need `pkgs.intel-media-driver` in {option}`hardware.graphics.extraPackages`.
+        :::
+
+        See also:
+
+        - https://docs.frigate.video/configuration/hardware_acceleration
+        - https://docs.frigate.video/configuration/ffmpeg_presets#hwaccel-presets
+```

@@ -1,27 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qualisys-cpp-sdk: init at 2024.2
-Date: Fri, 22 Nov 2024 11:09:46 +0000
-Message-ID: <354254.rc1853747000@nixpkgs.nixlore.dev>
-In-Reply-To: <354254.patch.5d7e1d70fc6c@nixpkgs.nixlore.dev>
-References: <354254@nixpkgs.nixlore.dev> <354254.patch.5d7e1d70fc6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piped: init at 0-unstable-2024-11-04
+Date: Fri, 22 Nov 2024 11:20:24 +0000
+Message-ID: <354259.rc1853759253@nixpkgs.nixlore.dev>
+In-Reply-To: <354259.patch.369019355665@nixpkgs.nixlore.dev>
+References: <354259@nixpkgs.nixlore.dev> <354259.patch.369019355665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354254#discussion_r1853747000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354259#discussion_r1853759253
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/qualisys-cpp-sdk/package.nix b/pkgs/by-name/qu/qualisys-cpp-sdk/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/pi/piped/package.nix b/pkgs/by-name/pi/piped/package.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  fetchpatch,
-> +  lib,
-> +  stdenv,
-> +}:
+> +    hash = "sha256-WtZfRZFRV9I1iBlAoV69GGFjdiQhTSBG/iiEadPVcys=";
+> +  };
 > +
-> +stdenv.mkDerivation {
-> +  pname = "qualisys-cpp-sdk";
-> +  version = "2024.2";
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/TeamPiped/Piped";
+> +    description = "An alternative privacy-friendly YouTube frontend which is efficient by design.";
 
-How does this version relate to `refs/tags/rt_protocol_1.25`?
+```suggestion
+    description = "Efficient and privacy-friendly YouTube frontend";
+```

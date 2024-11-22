@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
-Date: Fri, 22 Nov 2024 05:12:01 +0000
-Message-ID: <357414.r2453339663@nixpkgs.nixlore.dev>
-In-Reply-To: <357414@nixpkgs.nixlore.dev>
-References: <357414@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam-fhsenv-rootfs
+Date: Fri, 22 Nov 2024 07:09:24 +0000
+Message-ID: <357426.c2493021381@nixpkgs.nixlore.dev>
+In-Reply-To: <357426@nixpkgs.nixlore.dev>
+References: <357426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357414#pullrequestreview-2453339663
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357426#issuecomment-2493021381
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+@AxiteYT why do you have libreoffice-qt in your `fonts.packages`? That is what's causing the issue.

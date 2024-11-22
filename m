@@ -1,15 +1,27 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networking: Update fqdnOrHostName logic to handle empty hostName
-Date: Fri, 22 Nov 2024 09:52:15 +0000
-Message-ID: <357647.c2493358960@nixpkgs.nixlore.dev>
-In-Reply-To: <357647@nixpkgs.nixlore.dev>
-References: <357647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
+Date: Fri, 22 Nov 2024 10:18:05 +0000
+Message-ID: <357717.rc1853681383@nixpkgs.nixlore.dev>
+In-Reply-To: <357717.rc1853221485@nixpkgs.nixlore.dev>
+References: <357717@nixpkgs.nixlore.dev> <357717.rc1853221485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357647#issuecomment-2493358960
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853681383
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think @roberth ? maybe its prefered simply remove this line from `os-release`: https://github.com/jopejoe1/nixpkgs/blob/3dec4d4a9e42564a2f952c2899a1a81249587f6a/nixos/modules/misc/version.nix#L44
+> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+> @@ -510,26 +551,35 @@ in
+> [...]
+> +      ] ++ optionals (!stdenv.hostPlatform.isAarch64) [
+>          # not available on aarch64-linux
+>          intel-gpu-tools
+>        ];
+>        serviceConfig = {
+> -        ExecStartPre = "-rm /var/cache/frigate/*.mp4";
+> +        ExecStartPre = pkgs.writeShellScript "frigate-clear-cache" ''
+> +          rm --force /var/cache/frigate/*.mp4
+
+My reasoning for the `*.mp4` filter was that the model_cache of the e.g. OpenVino files are also placed there. But yeah, it's a "cache" folder and the official Docker container from Frigate also wipe them on every start. So we should be good using your command.

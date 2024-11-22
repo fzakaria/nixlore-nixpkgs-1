@@ -1,151 +1,88 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] deno.fetchDeps: init
-Date: Fri, 22 Nov 2024 20:53:58 +0000
-Message-ID: <358252.patch.6bbc27f21845@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] deno.setupHook: init
+Date: Fri, 22 Nov 2024 20:53:59 +0000
+Message-ID: <358252.patch.f75ba56dbbff@nixpkgs.nixlore.dev>
 In-Reply-To: <358252@nixpkgs.nixlore.dev>
 References: <358252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252/commits/6bbc27f21845ac19c85082d67a3def6d4e257560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252/commits/f75ba56dbbff160b11ec80d1fff80054e10b4508
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds a simple setup hook that would add any fetched Deno deps to the
+node_modules folder at the root source directory.
 ---
- pkgs/by-name/de/deno/fetch-deps/default.nix | 107 ++++++++++++++++++++
- pkgs/by-name/de/deno/package.nix            |   7 +-
- 2 files changed, 112 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/de/deno/fetch-deps/default.nix
+ pkgs/by-name/de/deno/hooks/setup-hook.sh | 36 ++++++++++++++++++++++++
+ pkgs/by-name/de/deno/package.nix         |  6 ++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/de/deno/hooks/setup-hook.sh
 
-diff --git a/pkgs/by-name/de/deno/fetch-deps/default.nix b/pkgs/by-name/de/deno/fetch-deps/default.nix
+diff --git a/pkgs/by-name/de/deno/hooks/setup-hook.sh b/pkgs/by-name/de/deno/hooks/setup-hook.sh
 new file mode 100644
-index 000000000000..01817a1b394b
+index 000000000000..43f6ad9dd0a6
 --- /dev/null
-+++ b/pkgs/by-name/de/deno/fetch-deps/default.nix
-@@ -0,0 +1,107 @@
-+{
-+  lib,
-+  stdenv,
-+  deno,
-+  jq,
-+}:
-+{
-+  hash ? "",
-+  pname,
-+  denoLock ? "",
-+  denoJson ? "",
-+  denoEntrypoints ? [ ],
-+  preDenoInstall ? "",
-+  denoInstallFlags ? [ ],
-+  ...
-+}@args:
-+let
-+  args' = builtins.removeAttrs args [
-+    "hash"
-+    "pname"
-+  ];
-+in
-+stdenv.mkDerivation (
-+  args'
-+  // {
-+    name = "${pname}-deno-deps";
++++ b/pkgs/by-name/de/deno/hooks/setup-hook.sh
+@@ -0,0 +1,36 @@
++# shellcheck shell=bash
 +
-+    nativeBuildInputs = [
-+      deno
-+      jq
-+    ];
++denoConfigHook() {
++    echo "Executing denoConfigHook"
 +
-+    dontConfigure = true;
-+    dontBuild = true;
++    if [[ -n "${denoRoot-}" ]]; then
++      pushd "$denoRoot"
++    fi
 +
-+    denoInstallFlags =
-+      (lib.cli.toGNUCommandLine { } {
-+        vendor = true;
-+        frozen = true;
-+        node-modules-dir = true;
-+        entrypoint = if denoEntrypoints == [ ] then null else denoEntrypoints;
-+      })
-+      ++ denoInstallFlags;
++    if [[ -z "${denoDeps-}" ]]; then
++      echo "denoDeps not set - skipping"
++      exit 0
++    fi
 +
-+    inherit denoLock denoJson denoEntrypoints;
++    export DENO_DIR=$(mktemp -d)
 +
-+    installPhase = ''
-+      export DENO_DIR=$(mktemp -d)
-+      export DENO_NO_UPDATE_CHECK=true
++    if [[ -d $denoDeps/node_modules ]]; then
++        cp -a $denoDeps/node_modules -t .
++        chmod -R +w node_modules
 +
-+      if [[ -z "$denoLock" ]]; then
-+        echo "autodetecting lock file"
-+      else
-+        if [[ ! -f "$denoLock" ]]; then
-+          echo "error: lock file '$denoLock' is specified but not found" >&2
-+          exit 1
-+        fi
-+        cp "$denoLock" deno.lock
-+      fi
++        echo "Patching scripts"
++        patchShebangs node_modules/{*,.*}
++    fi
 +
-+      if [[ -z "$denoJson" ]]; then
-+        echo "autodetecting Deno config"
-+      else
-+        if [[ ! -f "$denoJson" ]]; then
-+          echo "error: Deno config '$denoJson' is specified but not found" >&2
-+          exit 1
-+        fi
-+        cp "$denoJson" deno.json
-+      fi
++    [[ -d $denoDeps/vendor ]] && cp -a $denoDeps/vendor -t . || true
++    [[ -f $denoDeps/deno.json ]] && cp $denoDeps/deno.json deno.json || true
++    [[ -f $denoDeps/deno.lock ]] && cp $denoDeps/deno.lock deno.lock || true
 +
-+      for entrypoint in "''${denoEntrypoints[@]}"; do
-+        if [[ -n "$entrypoint" && ! -f "$entrypoint" ]]; then
-+          echo "error: entrypoint '$entrypoint' is specified but not found" >&2
-+          exit 1
-+        fi
-+      done
++    if [[ -n "${denoRoot-}" ]]; then
++      popd
++    fi
 +
-+      ${preDenoInstall}
++    echo "Finished denoConfigHook"
++}
 +
-+      deno install ''${denoInstallFlags[@]}
-+
-+      # Remove redundant & unreproducible files
-+      rm -f node_modules/.deno/.deno.lock{,.poll}
-+
-+      # TODO: I'm not exactly sure if this is necessary anymore
-+      if [[ -f vendor/manifest.json ]]; then
-+        jq -S '.' vendor/manifest.json > vendor/manifest.json.tmp
-+        mv vendor/manifest.json.tmp vendor/manifest.json
-+      fi
-+
-+
-+      mkdir -p $out
-+      [[ -d node_modules ]] && cp -a node_modules -t $out || true
-+      [[ -d vendor ]] && cp -a vendor -t $out || true
-+      [[ -n deno.json ]] && cp deno.json -t $out || true
-+      [[ -n deno.lock ]] && cp deno.lock -t $out || true
-+    '';
-+
-+    dontFixup = true;
-+
-+    outputHash = hash;
-+    outputHashMode = "recursive";
-+  }
-+  // lib.optionalAttrs (hash == "") {
-+    outputHashAlgo = "sha256";
-+  }
-+)
++postConfigureHooks+=(denoConfigHook)
 diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index ae16f88a4e85..71fee5829ff0 100644
+index 71fee5829ff0..6a1d63cc036e 100644
 --- a/pkgs/by-name/de/deno/package.nix
 +++ b/pkgs/by-name/de/deno/package.nix
-@@ -83,8 +83,11 @@ rustPlatform.buildRustPackage rec {
-     runHook postInstallCheck
-   '';
+@@ -12,6 +12,8 @@
+   librusty_v8 ? callPackage ./librusty_v8.nix {
+     inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
+   },
++  makeSetupHook,
++  deno,
+ }:
  
--  passthru.updateScript = ./update/update.ts;
--  passthru.tests = callPackage ./tests { };
-+  passthru = {
-+    updateScript = ./update/update.ts;
-+    tests = callPackage ./tests { };
-+    fetchDeps = callPackage ./fetch-deps { };
-+  };
+ let
+@@ -87,6 +89,10 @@ rustPlatform.buildRustPackage rec {
+     updateScript = ./update/update.ts;
+     tests = callPackage ./tests { };
+     fetchDeps = callPackage ./fetch-deps { };
++    setupHook = makeSetupHook {
++      name = "deno-setup-hook";
++      propagatedBuildInputs = [ deno ];
++    } ./hooks/setup-hook.sh;
+   };
  
    meta = with lib; {
-     homepage = "https://deno.land/";

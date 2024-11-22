@@ -1,46 +1,72 @@
-From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
+From: "Oleg Kaminskiy" <157854055+ReLoneR1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zapret: iplist feature
-Date: Fri, 22 Nov 2024 15:29:12 +0000
-Message-ID: <358168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zapret.nix - iplist
+Date: Fri, 22 Nov 2024 15:29:13 +0000
+Message-ID: <358168.patch.ad1f550797f3@nixpkgs.nixlore.dev>
+In-Reply-To: <358168@nixpkgs.nixlore.dev>
+References: <358168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358168/commits/ad1f550797f3f7fab1d47f4309962a60001b7990
 X-GitHub-Login: ReLoneR1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-added --ipset option for nfqws
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/zapret.nix | 24 ++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358168
-base-commit: f58a54e64ab8545a0fe0942355b7b03b0f5ad0d4
+diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
+index 53309b046931..a196f4115957 100644
+--- a/nixos/modules/services/networking/zapret.nix
++++ b/nixos/modules/services/networking/zapret.nix
+@@ -7,14 +7,18 @@
+ let
+   cfg = config.services.zapret;
+ 
+-  whitelist = lib.optionalString (
+-    cfg.whitelist != null
+-  ) "--hostlist ${pkgs.writeText "zapret-whitelist" (lib.concatStringsSep "\n" cfg.whitelist)}";
++  whitelist = 
++    lib.optionalString ( cfg.whitelist != null ) 
++      "--hostlist ${pkgs.writeText "zapret-whitelist" (lib.concatStringsSep "\n" cfg.whitelist)}";
+ 
+   blacklist =
+     lib.optionalString (cfg.blacklist != null)
+       "--hostlist-exclude ${pkgs.writeText "zapret-blacklist" (lib.concatStringsSep "\n" cfg.blacklist)}";
+ 
++  iplist = 
++    lib.optionalString (cfg.iplist != null)
++      "--ipset ${pkgs.writeText "zapret-iplist" (lib.concatStringsSep "\n" cfg.iplist)}";
++
+   ports = if cfg.httpSupport then "80,443" else "443";
+ in
+ {
+@@ -72,6 +76,18 @@ in
+         If neither are specified, then bypass all domains.
+       '';
+     };
++    iplist = lib.mkOption {
++      default = null;
++      type = with lib.types; nullOr (listOf str);
++      example = ''
++        [
++          "34.0.197.81"
++        ]
++      '';
++      description = ''
++        Specify an ipset include filer
++      '';
++    };
+     qnum = lib.mkOption {
+       default = 200;
+       type = lib.types.int;
+@@ -117,7 +133,7 @@ in
+           wantedBy = [ "multi-user.target" ];
+           after = [ "network.target" ];
+           serviceConfig = {
+-            ExecStart = "${cfg.package}/bin/nfqws --pidfile=/run/nfqws.pid ${lib.concatStringsSep " " cfg.params} ${whitelist} ${blacklist} --qnum=${toString cfg.qnum}";
++            ExecStart = "${cfg.package}/bin/nfqws --pidfile=/run/nfqws.pid ${lib.concatStringsSep " " cfg.params} ${whitelist} ${blacklist} ${iplist} --qnum=${toString cfg.qnum}";
+             Type = "simple";
+             PIDFile = "/run/nfqws.pid";
+             Restart = "always";

@@ -1,49 +1,105 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vkquake: install a desktop file
-Date: Fri, 22 Nov 2024 14:57:48 +0000
-Message-ID: <358161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vkquake: install a desktop file
+Date: Fri, 22 Nov 2024 14:57:49 +0000
+Message-ID: <358161.patch.fce0852e7726@nixpkgs.nixlore.dev>
+In-Reply-To: <358161@nixpkgs.nixlore.dev>
+References: <358161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358161/commits/fce0852e77262497a5a8cd9d398b9a9e4fa65b2c
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR does the following things:
-- It copies an icon file for vkQuake and installs a `vkquake.desktop` file.
-- It also formats the code using `nixfmt-rfc-style` and explicitly targets the GitHub tag using the `refs/tags` prefix.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/quakespasm/vulkan.nix | 36 +++++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358161
-base-commit: 7f7ec703ed06bbef18016af66c30ebdde69c9f78
+diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
+index 137bf667f2f4..b0772c0ad4d4 100644
+--- a/pkgs/games/quakespasm/vulkan.nix
++++ b/pkgs/games/quakespasm/vulkan.nix
+@@ -17,16 +17,17 @@
+   stdenv,
+   vulkan-headers,
+   vulkan-loader,
++  copyDesktopItems,
++  makeDesktopItem,
+ }:
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "vkquake";
+   version = "1.31.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Novum";
+     repo = "vkQuake";
+-    rev = version;
++    tag = finalAttrs.version;
+     sha256 = "sha256-VqTfcwt6/VTotD2Y7x7WiVwISRGOLfmMWh6EO5DSMX4=";
+   };
+ 
+@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
++    copyDesktopItems
+   ];
+ 
+   buildInputs =
+@@ -64,18 +66,36 @@ stdenv.mkDerivation rec {
+   };
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p "$out/bin"
+     cp vkquake "$out/bin"
++
++    install -D ../Misc/vkQuake_256.png "$out/share/icons/hicolor/256x256/apps/vkquake.png"
++
++    runHook postInstall
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      exec = finalAttrs.meta.mainProgram;
++      name = "vkquake";
++      icon = "vkquake";
++      comment = finalAttrs.meta.description;
++      desktopName = "vkQuake";
++      categories = [ "Game" ];
++    })
++  ];
++
+   postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     patchelf $out/bin/vkquake \
+       --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Vulkan Quake port based on QuakeSpasm";
+-    homepage = src.meta.homepage;
++    homepage = "https://github.com/Novum/vkQuake";
++    changelog = "https://github.com/Novum/vkQuake/releases";
+     longDescription = ''
+       vkQuake is a Quake 1 port using Vulkan instead of OpenGL for rendering.
+       It is based on the popular QuakeSpasm port and runs all mods compatible with it
+@@ -85,11 +105,11 @@ stdenv.mkDerivation rec {
+       specialization constants, CPU/GPU parallelism and memory pooling.
+     '';
+ 
+-    platforms = with platforms; linux ++ darwin;
+-    maintainers = with maintainers; [
++    platforms = with lib.platforms; linux ++ darwin;
++    maintainers = with lib.maintainers; [
+       PopeRigby
+       ylh
+     ];
+     mainProgram = "vkquake";
+   };
+-}
++})

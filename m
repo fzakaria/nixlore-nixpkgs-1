@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
-Date: Fri, 22 Nov 2024 12:29:41 +0000
-Message-ID: <349714.c2493650408@nixpkgs.nixlore.dev>
-In-Reply-To: <349714@nixpkgs.nixlore.dev>
-References: <349714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starpls: 0.1.14 -> 0.1.15
+Date: Fri, 22 Nov 2024 12:59:41 +0000
+Message-ID: <349717.c2493710996@nixpkgs.nixlore.dev>
+In-Reply-To: <349717@nixpkgs.nixlore.dev>
+References: <349717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#issuecomment-2493650408
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349717#issuecomment-2493710996
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 349714`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nagstamon
-- nagstamon.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nagstamon
-- nagstamon.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+@ofborg build starpls

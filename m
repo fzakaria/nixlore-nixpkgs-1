@@ -1,13 +1,13 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uv: Build as a standalone without Python
-Date: Fri, 22 Nov 2024 12:30:20 +0000
-Message-ID: <357113.rc1853842833@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 12:38:22 +0000
+Message-ID: <357113.rc1853852438@nixpkgs.nixlore.dev>
 In-Reply-To: <357113.rc1853091532@nixpkgs.nixlore.dev>
 References: <357113@nixpkgs.nixlore.dev> <357113.rc1853091532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357113#discussion_r1853842833
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357113#discussion_r1853852438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,12 @@ Content-Transfer-Encoding: 8bit
 > -python3Packages.buildPythonApplication rec {
 > +stdenv.mkDerivation rec {
 
-I'm not a fan of using a functional package abstractions, especially when the amount of code is very similar to not using one and it obscures what's going on.
+Ok, this is a fair take. However, this should be discussed in a more general way then. If you feel that using `mkDerivation` for everything (or as most as possible), then you should make a case for it on discourse or in an RFC I guess.
+Well, for the packages that you are the maintainer of, I guess that you could do however you want (as long as it satisfies the standard of nixpkgs).
+But in general, I think that using the "standards"/"conventions" helps the nixpkgs code-base to remain consistent and not to turn into a zoo of personal preferences.
+Also, "you not understanding a hook" is not a reason not to understand it and use it if appropriate.
 
-It took me a couple of minutes to convert the expression originally. Which hooks needed changing was quick & easy to understand.
+I might sound harsh and this is not my objective at all. I just wanted to understand better your argument.
+It could be completely legit to argue for using `mkDerivation` over `buildRustPackage` in some cases, but here, I was not able to see the benefits.
 
-Transitioning to `buildRustPackage` I have to understand how it's specific mapping of what's called `cargoDeps` in the previous expression & in the hook is called `cargoLock` with no FOD fetcher applied.
-These inconsistencies, papercuts & cognitive load makes me just stick to using plain hooks whenever possible.
-
-I've changed this PR anyway because I don't want it to stall, but I think we should _move away_ from `buildRustPackage` & similar.
+Best :)

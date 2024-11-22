@@ -1,20 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug] Custom tree-sitter grammars broken
-Date: Fri, 22 Nov 2024 12:54:18 +0000
-Message-ID: <356274.c2493701035@nixpkgs.nixlore.dev>
-In-Reply-To: <356274@nixpkgs.nixlore.dev>
-References: <356274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] desk-exec: init at 1.0.2
+Date: Fri, 22 Nov 2024 14:54:14 +0000
+Message-ID: <356280.c2493943378@nixpkgs.nixlore.dev>
+In-Reply-To: <356280@nixpkgs.nixlore.dev>
+References: <356280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356274#issuecomment-2493701035
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356280#issuecomment-2493943378
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just do 
-```patch
--inputs.neorg-overlay.url = "github:nvim-neorg/nixpkgs-neorg-overlay";
-+inputs.neorg-overlay.url = "github:nvim-neorg/nixpkgs-neorg-overlay?ref=pull/11/head";
-```
-in your flake.nix
+@ofborg build desk-exec

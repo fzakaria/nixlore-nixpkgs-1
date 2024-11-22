@@ -1,47 +1,40 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] reindeer: use new darwin sdk pattern
-Date: Fri, 22 Nov 2024 22:27:43 +0000
-Message-ID: <358263.patch.9ef707ba9522@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] cargo-limit: use new darwin sdk pattern
+Date: Fri, 22 Nov 2024 22:27:44 +0000
+Message-ID: <358263.patch.9ae65801e4a0@nixpkgs.nixlore.dev>
 In-Reply-To: <358263@nixpkgs.nixlore.dev>
 References: <358263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/9ef707ba9522a98dc7d38721ea74164c654efaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/9ae65801e4a08fa3aba61816d149227c731e52a4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/reindeer/package.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/by-name/ca/cargo-limit/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index 8f552c7834e7..7b35831cccef 100644
---- a/pkgs/by-name/re/reindeer/package.nix
-+++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -3,9 +3,6 @@
+diff --git a/pkgs/by-name/ca/cargo-limit/package.nix b/pkgs/by-name/ca/cargo-limit/package.nix
+index 7132ebff02ad..2a143699f5ac 100644
+--- a/pkgs/by-name/ca/cargo-limit/package.nix
++++ b/pkgs/by-name/ca/cargo-limit/package.nix
+@@ -2,8 +2,6 @@
+ , rustPlatform
  , fetchFromGitHub
- , pkg-config
- , openssl
+ , nix-update-script
 -, stdenv
 -, libiconv
--, darwin
- , nix-update-script
  }:
  
-@@ -23,12 +20,8 @@ rustPlatform.buildRustPackage rec {
-   cargoHash = "sha256-OjA0OKotAdRLGRkl8n3Gn2+Z8JVcGjQYHtOszWnnFdM=";
+ rustPlatform.buildRustPackage rec {
+@@ -19,8 +17,6 @@ rustPlatform.buildRustPackage rec {
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs =
--    [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libiconv
--      darwin.apple_sdk.frameworks.Security
--      darwin.apple_sdk.frameworks.CoreServices
--    ];
-+
-+  buildInputs = [ openssl ];
+   cargoHash = "sha256-dwqbG0UFeUQHa0K98ebHfjbcQuQOhK2s6ZxAT6r0cik=";
  
-   passthru.updateScript = nix-update-script { };
- 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-
+   passthru = {
+     updateScript = nix-update-script { };
+   };

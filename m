@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "klausweiss" <klausweiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copacetic: init at 0.9.0
-Date: Fri, 22 Nov 2024 09:08:11 +0000
-Message-ID: <357407.rc1853557984@nixpkgs.nixlore.dev>
-In-Reply-To: <357407.patch.08239ae70716@nixpkgs.nixlore.dev>
-References: <357407@nixpkgs.nixlore.dev> <357407.patch.08239ae70716@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam-fhsenv-rootfs
+Date: Fri, 22 Nov 2024 09:09:21 +0000
+Message-ID: <357426.c2493264499@nixpkgs.nixlore.dev>
+In-Reply-To: <357426@nixpkgs.nixlore.dev>
+References: <357426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357407#discussion_r1853557984
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357426#issuecomment-2493264499
+X-GitHub-Login: klausweiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copacetic/package.nix b/pkgs/by-name/co/copacetic/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  postInstall = ''
-> +    mv $out/bin/copacetic $out/bin/copa
-> +    installShellCompletion --cmd copa \
-> +      --bash <($out/bin/copa completion bash) \
-> +      --fish <($out/bin/copa completion fish) \
-> +      --zsh <($out/bin/copa completion zsh)
-> +  '';
-> +
-
-Would be better to add https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook to ensure version overriding is successful.
+Looks to have compiled :tada: I'll try to confirm today or tomorrow at the latest whether I really needed protontricks. Thank you so much!

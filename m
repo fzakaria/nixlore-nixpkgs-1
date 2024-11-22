@@ -1,15 +1,20 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add actionlint script and fix linting errors
-Date: Fri, 22 Nov 2024 09:01:01 +0000
-Message-ID: <358087.r2453731341@nixpkgs.nixlore.dev>
-In-Reply-To: <358087@nixpkgs.nixlore.dev>
-References: <358087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nph: fix build with nim-2.0
+Date: Fri, 22 Nov 2024 09:01:16 +0000
+Message-ID: <358098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358087#pullrequestreview-2453731341
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-24.11`, triggered by a label in #357703.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358098
+base-commit: 19abdacbd37ad2965762fa4d2f5701ac42077450

@@ -1,24 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyobjc-core: init at 10.3.1
-Date: Fri, 22 Nov 2024 17:48:55 +0000
-Message-ID: <358063.c2494418084@nixpkgs.nixlore.dev>
-In-Reply-To: <358063@nixpkgs.nixlore.dev>
-References: <358063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ant: introduce `ant.home`, change ant home to $out/share
+Date: Fri, 22 Nov 2024 17:50:16 +0000
+Message-ID: <358204.c2494421035@nixpkgs.nixlore.dev>
+In-Reply-To: <358204@nixpkgs.nixlore.dev>
+References: <358204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358063#issuecomment-2494418084
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358204#issuecomment-2494421035
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pytest can often run unittest tests, I think. Have you tried `pytestCheckHook`?
-
-Just to expand why pytest isn't working, its [documentation about unittest](https://docs.pytest.org/en/stable/how-to/unittest.html) says:
-
-> Up to this point pytest does not have support for the following features:
-> [load_tests protocol](https://docs.python.org/3/library/unittest.html#load-tests-protocol);
-
-Guess what pyobjc is using?
-
-EDIT: I was wrong. It wasn't using load_tests, but it was overriding unittest internals in a way that pytest couldn't handle.
+Aside: If there are any rebuilds **until the very last commit**, I did something wrong; `${ant.ant_home}` should evaluate to `${ant}/lib/ant` (until said final commit), the same stringy value as used before in some packages.

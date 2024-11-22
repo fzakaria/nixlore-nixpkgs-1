@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OWNERS: Add azuwis to .github/workflows
-Date: Fri, 22 Nov 2024 15:57:02 +0000
-Message-ID: <358165.c2494088363@nixpkgs.nixlore.dev>
-In-Reply-To: <358165@nixpkgs.nixlore.dev>
-References: <358165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: use impure native optimizations
+Date: Fri, 22 Nov 2024 15:58:21 +0000
+Message-ID: <358174.r2454875871@nixpkgs.nixlore.dev>
+In-Reply-To: <358174@nixpkgs.nixlore.dev>
+References: <358174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358165#issuecomment-2494088363
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358174#pullrequestreview-2454875871
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm can you send a new invite?
+Changes requested.
+
+You can do this as a user, but not in nixpkgs. I should have been more clear on that

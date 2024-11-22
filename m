@@ -1,47 +1,20 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] await: 1.0.5 -> 1.0.7
-Date: Fri, 22 Nov 2024 17:52:10 +0000
-Message-ID: <358211.patch.a5fb39cb8754@nixpkgs.nixlore.dev>
-In-Reply-To: <358211@nixpkgs.nixlore.dev>
-References: <358211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] cacert: 3.104 -> 3.107
+Date: Fri, 22 Nov 2024 17:52:45 +0000
+Message-ID: <358212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358211/commits/a5fb39cb8754b4c9e004415a66b1381d1ce33835
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358212
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/await/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-24.05`, triggered by a label in #357989.
 
-diff --git a/pkgs/by-name/aw/await/package.nix b/pkgs/by-name/aw/await/package.nix
-index 8369cd6015ae..b2b74d8a0eb0 100644
---- a/pkgs/by-name/aw/await/package.nix
-+++ b/pkgs/by-name/aw/await/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "await";
--  version = "1.0.5";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "slavaGanzin";
-     repo = "await";
--    rev = "v${version}";
--    hash = "sha256-0U9eLQDvHnRUJt46AI4bDWZfGynqjaWs9teidWP3RsA=";
-+    rev = version;
-+    hash = "sha256-Yrit1WdWIfjwqbjvyjrPT3EqSSkooYX+uoOstbxy//I=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     versionCheckHook
-   ];
-   doInstallCheck = true;
-+  versionCheckProgramArg = [ "--version" ];
- 
-   meta = with lib; {
-     description = "Small binary that runs a list of commands in parallel and awaits termination";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358212
+base-commit: 542a7c0b4981bcba272b2d5885dd79663d05f0bc

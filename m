@@ -1,15 +1,30 @@
-From: "meenzen" <meenzen@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CLion does not work when Nova engine is enabled
-Date: Fri, 22 Nov 2024 09:24:44 +0000
-Message-ID: <358012.c2493303212@nixpkgs.nixlore.dev>
-In-Reply-To: <358012@nixpkgs.nixlore.dev>
-References: <358012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phase: init at 1.18.6
+Date: Fri, 22 Nov 2024 09:24:54 +0000
+Message-ID: <357946.rc1853593045@nixpkgs.nixlore.dev>
+In-Reply-To: <357946.patch.711a9c34957f@nixpkgs.nixlore.dev>
+References: <357946@nixpkgs.nixlore.dev> <357946.patch.711a9c34957f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358012#issuecomment-2493303212
-X-GitHub-Login: meenzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853593045
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the same issue in Rider 2024.3
+> diff --git a/pkgs/by-name/ph/phase/package.nix b/pkgs/by-name/ph/phase/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      organize and deploy application secrets across different environments with 
+> +      end-to-end encryption, version control integration and fine-grained access controls'';
+> +    homepage = "https://phase.dev";
+> +    changelog = "https://github.com/phasehq/cli/releases/tag/v${version}";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ nimish ];
+> +    mainProgram = "phase";
+> +    platforms = builtins.attrNames systemInfo;
+
+```suggestion
+    platforms = builtins.attrNames systemInfo;
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+```

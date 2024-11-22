@@ -1,21 +1,19 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add defaultTo
-Date: Fri, 22 Nov 2024 07:33:26 +0000
-Message-ID: <357681.c2493060328@nixpkgs.nixlore.dev>
-In-Reply-To: <357681@nixpkgs.nixlore.dev>
-References: <357681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dcgm: 3.3.5 -> 3.3.9; cudaPackages_10{,_0,_1,_2}: drop
+Date: Fri, 22 Nov 2024 07:44:37 +0000
+Message-ID: <357655.r2453529933@nixpkgs.nixlore.dev>
+In-Reply-To: <357655@nixpkgs.nixlore.dev>
+References: <357655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357681#issuecomment-2493060328
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357655#pullrequestreview-2453529933
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After sleeping on it, my favorite so far is definitely `fallback`:
+Approved.
 
-```nix
-lib.fallback foo.bar.baz "default"
-``` 
+Thank you for taking this on!
 
-I read it as: fallback `foo.bar.baz` on `"default"`. I don't feel like it lacks bias.
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

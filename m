@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.162.3 -> 0.162.5
-Date: Fri, 22 Nov 2024 19:41:52 +0000
-Message-ID: <358197.c2494656336@nixpkgs.nixlore.dev>
-In-Reply-To: <358197@nixpkgs.nixlore.dev>
-References: <358197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.69.0-55816 -> 1.70.0-56062
+Date: Fri, 22 Nov 2024 19:41:57 +0000
+Message-ID: <358136.merged.1732304517@nixpkgs.nixlore.dev>
+In-Reply-To: <358136@nixpkgs.nixlore.dev>
+References: <358136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358197#issuecomment-2494656336
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358136
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+Merged into release-24.05 as 2cf875e282e5b44e44f66b915b7847fec6f2c6f8.

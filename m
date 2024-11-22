@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textlint: 14.2.1 -> 14.3.0
-Date: Fri, 22 Nov 2024 06:07:12 +0000
-Message-ID: <355901.merged.1732255632@nixpkgs.nixlore.dev>
-In-Reply-To: <355901@nixpkgs.nixlore.dev>
-References: <355901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.12.6 -> 1.13.1
+Date: Fri, 22 Nov 2024 06:08:08 +0000
+Message-ID: <355899.r2453397842@nixpkgs.nixlore.dev>
+In-Reply-To: <355899@nixpkgs.nixlore.dev>
+References: <355899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355899#pullrequestreview-2453397842
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2449d96e59f16bb844642890fb0dd7f85a503462.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

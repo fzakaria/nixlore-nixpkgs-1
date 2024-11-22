@@ -1,16 +1,17 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-extension-manager is broken on NixOS 24.11
-Date: Fri, 22 Nov 2024 18:37:14 +0000
-Message-ID: <357964.c2494508371@nixpkgs.nixlore.dev>
-In-Reply-To: <357964@nixpkgs.nixlore.dev>
-References: <357964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
+Date: Fri, 22 Nov 2024 18:42:33 +0000
+Message-ID: <358029.c2494516169@nixpkgs.nixlore.dev>
+In-Reply-To: <358029@nixpkgs.nixlore.dev>
+References: <358029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357964#issuecomment-2494508371
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029#issuecomment-2494516169
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm.
-![image](https://github.com/user-attachments/assets/ef8a8528-540e-4770-b199-db60cf3c2d50)
+> If the purpose is to strip off propagation, you can do so in your nix-shell
+
+But this should be the default behaviour, don't you think?

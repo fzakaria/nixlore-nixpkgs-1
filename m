@@ -1,37 +1,40 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] cargo-fuzz: use new darwin sdk pattern
-Date: Fri, 22 Nov 2024 22:27:45 +0000
-Message-ID: <358263.patch.cf34f2300ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] cargo-feature: use new darwin sdk pattern
+Date: Fri, 22 Nov 2024 22:27:46 +0000
+Message-ID: <358263.patch.7bc42ab29b9a@nixpkgs.nixlore.dev>
 In-Reply-To: <358263@nixpkgs.nixlore.dev>
 References: <358263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/cf34f2300ceb750f67df2d9946f81139ad8e0c48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/7bc42ab29b9a68d1fdd5dfd40ac3f487049e27a5
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-fuzz/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-feature/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-fuzz/package.nix b/pkgs/by-name/ca/cargo-fuzz/package.nix
-index 6c296e8ccbce..c23108abcf40 100644
---- a/pkgs/by-name/ca/cargo-fuzz/package.nix
-+++ b/pkgs/by-name/ca/cargo-fuzz/package.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, rustPlatform, stdenv, libiconv }:
-+{ lib, fetchFromGitHub, rustPlatform }:
+diff --git a/pkgs/by-name/ca/cargo-feature/package.nix b/pkgs/by-name/ca/cargo-feature/package.nix
+index 469099900219..3dda99f542f1 100644
+--- a/pkgs/by-name/ca/cargo-feature/package.nix
++++ b/pkgs/by-name/ca/cargo-feature/package.nix
+@@ -2,8 +2,6 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  stdenv,
+-  libiconv,
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-fuzz";
-@@ -13,8 +13,6 @@ rustPlatform.buildRustPackage rec {
+@@ -19,8 +17,6 @@ rustPlatform.buildRustPackage rec {
  
-   cargoHash = "sha256-sfvepPpYtgA0TuUlu0CD50HX933AVQbUGzJBNAzFR94=";
+   cargoHash = "sha256-8qrpW/gU7BvxN3nSbFWhbgu5bwsdzYZTS3w3kcwsGbU=";
  
 -  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
 -
-   doCheck = false;
- 
-   meta = with lib; {
+   checkFlags = [
+     # The following tests require empty CARGO_BUILD_TARGET env variable, but we
+     # set it ever since https://github.com/NixOS/nixpkgs/pull/298108.

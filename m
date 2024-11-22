@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.restview: 3.0.1 -> 3.0.2
-Date: Fri, 22 Nov 2024 13:27:38 +0000
-Message-ID: <357873.merged.1732282058@nixpkgs.nixlore.dev>
-In-Reply-To: <357873@nixpkgs.nixlore.dev>
-References: <357873@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pythonPackages.dbus-next
+Date: Fri, 22 Nov 2024 13:33:35 +0000
+Message-ID: <357979.c2493780716@nixpkgs.nixlore.dev>
+In-Reply-To: <357979@nixpkgs.nixlore.dev>
+References: <357979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357873
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357979#issuecomment-2493780716
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34220446ae6a95d038b50a280a7f79771c9c79ae.
+Also related: https://github.com/NixOS/nixpkgs/pull/355880 .
+With all the flakiness maybe it's better to try to get consumers to migrate to dbus-fast, which is maintained.

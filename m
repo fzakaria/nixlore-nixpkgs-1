@@ -1,42 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cacert: 3.104 -> 3.107
-Date: Fri, 22 Nov 2024 17:52:59 +0000
-Message-ID: <358214.patch.b50e39dcbd30@nixpkgs.nixlore.dev>
-In-Reply-To: <358214@nixpkgs.nixlore.dev>
-References: <358214@nixpkgs.nixlore.dev>
+Subject: Re: desktopToDarwinBundle: 16x and 32x app icons are broken
+Date: Fri, 22 Nov 2024 17:55:40 +0000
+Message-ID: <358210.c2494431114@nixpkgs.nixlore.dev>
+In-Reply-To: <358210@nixpkgs.nixlore.dev>
+References: <358210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358214/commits/b50e39dcbd30bb963d0b011b59215380c164577d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358210#issuecomment-2494431114
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/WH8hT2HA7RM
-(cherry picked from commit 34887f20f659bf5cd3ab182179a739ba32ba048a)
----
- pkgs/data/misc/cacert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The issue happens because PNG is used for the `icp4` and `icp5` icons. 
 
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index d98a50f34fe4..2ae890496aff 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -20,7 +20,7 @@ let
-   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
-   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
- 
--  srcVersion = "3.104";
-+  srcVersion = "3.107";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -37,7 +37,7 @@ let
-       owner = "nss-dev";
-       repo = "nss";
-       rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
--      hash = "sha256-TEGEKocapU5OTqx69n8nrn/X3SZr49d1alHM73UnDJw=";
-+      hash = "sha256-c6ks/pBvZHipNkmBy784s96zMYP+D9q3VlVrPVSohLw=";
-     };
- 
-     dontBuild = true;
+https://en.wikipedia.org/wiki/Apple_Icon_Image_format#Icon_types 
+![image](https://github.com/user-attachments/assets/b667f786-4c8c-4bd7-ac29-7aad40c2f265)

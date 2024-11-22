@@ -1,23 +1,50 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update aardvark-dns to version 1.13.1
-Date: Fri, 22 Nov 2024 00:44:03 +0000
-Message-ID: <357557.c2492642287@nixpkgs.nixlore.dev>
-In-Reply-To: <357557@nixpkgs.nixlore.dev>
-References: <357557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pyhanko: 0.25.1 -> 0.25.3
+Date: Fri, 22 Nov 2024 00:44:43 +0000
+Message-ID: <357713.c2492642917@nixpkgs.nixlore.dev>
+In-Reply-To: <357713@nixpkgs.nixlore.dev>
+References: <357713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357557#issuecomment-2492642287
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713#issuecomment-2492642917
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey,
+## `nixpkgs-review` result
 
-first thanks for your contribution :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Just a little nitpick: please change your commit message to
-`aardvark-dns: 1.13.0 -> 1.13.1`
-to fit the commit conventions as described here https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions and then force-push.
+Command: `nixpkgs-review pr 357713`
 
-Everything else looks great and since it has already been approved by a package maintainer, I will happily merge your PR afterwards :)
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- sasview
+- sasview.dist
+
+  :white_check_mark: 20 packages built:
+
+- maigret
+- maigret.dist
+- open-webui
+- open-webui.dist
+- python311Packages.certomancer
+- python311Packages.certomancer.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko-certvalidator
+- python311Packages.pyhanko-certvalidator.dist
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.certomancer
+- python312Packages.certomancer.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko-certvalidator
+- python312Packages.pyhanko-certvalidator.dist
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist

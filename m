@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.qiskit
-Date: Wed, 20 Nov 2024 14:51:38 +0000
-Message-ID: <306328.c2488791709@nixpkgs.nixlore.dev>
-In-Reply-To: <306328@nixpkgs.nixlore.dev>
-References: <306328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmc-viewer: init at 3.8
+Date: Fri, 22 Nov 2024 10:50:45 +0000
+Message-ID: <306266.r2454129163@nixpkgs.nixlore.dev>
+In-Reply-To: <306266@nixpkgs.nixlore.dev>
+References: <306266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306328#issuecomment-2488791709
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306266#pullrequestreview-2454129163
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve opened #357208 to update qiskit and fix the build issues. I’ve also removed all qiskit-related packages that have been deprecated upstream.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

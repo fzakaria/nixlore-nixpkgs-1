@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.7.4 -> 0.8.0
-Date: Fri, 22 Nov 2024 11:53:13 +0000
-Message-ID: <358120.r2454249290@nixpkgs.nixlore.dev>
-In-Reply-To: <358120@nixpkgs.nixlore.dev>
-References: <358120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add deathraymind
+Date: Fri, 22 Nov 2024 11:56:05 +0000
+Message-ID: <358107.c2493587446@nixpkgs.nixlore.dev>
+In-Reply-To: <358107@nixpkgs.nixlore.dev>
+References: <358107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358120#pullrequestreview-2454249290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358107#issuecomment-2493587446
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Why this PR ? Do you have some other pending PRs ?

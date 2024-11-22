@@ -1,21 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: fix gsutil
-Date: Fri, 22 Nov 2024 18:45:40 +0000
-Message-ID: <358015.c2494521315@nixpkgs.nixlore.dev>
-In-Reply-To: <358015@nixpkgs.nixlore.dev>
-References: <358015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kid3: 3.9.5 -> 3.9.6
+Date: Fri, 22 Nov 2024 18:53:24 +0000
+Message-ID: <357846.r2455392242@nixpkgs.nixlore.dev>
+In-Reply-To: <357846@nixpkgs.nixlore.dev>
+References: <357846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358015#issuecomment-2494521315
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357846#pullrequestreview-2455392242
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Neutral comment (not against or in favour), there is a preference of not including patches in branch (doing fetchPatch instead of embedding the patch directly in nixpkgs)
-> 
-> 
-> 
-> As such, I would side with pinning the python version to 3.11 while upstream fixes the versions constraints.
+Approved.
 
-Having to install an extra python seems worse for the user compared to this.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

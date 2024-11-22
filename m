@@ -1,29 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Fri, 22 Nov 2024 12:24:49 +0000
-Message-ID: <355053.rc1853835990@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1851878916@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1851878916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imewlconverter: init at 3.1.1
+Date: Fri, 22 Nov 2024 12:32:01 +0000
+Message-ID: <354935.r2454322543@nixpkgs.nixlore.dev>
+In-Reply-To: <354935@nixpkgs.nixlore.dev>
+References: <354935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1853835990
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354935#pullrequestreview-2454322543
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
-> @@ -132,22 +138,52 @@ in
-> [...]
-> +              export YARN_ENABLE_TELEMETRY=0
->                yarnLock=''${yarnLock:=$PWD/yarn.lock}
-> -              mkdir -p $out
-> -              (cd $out; prefetch-yarn-deps --verbose --builder $yarnLock)
-> -
-> -              runHook postBuild
-> +              DIR=$(dirname $yarnLock)
-> +              cp $DIR/yarn.lock $DIR/package.json $HOME/
+Approved.
 
-I'm with you on the last comment. Lets issue a warning for now, so it catches if only the lock file from the nix store is passed and keep the API the same. In another refactor PR, we can then
-1. Move it under the package (e.g. `yarn.fetchDeps` see https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1849863680)
-2. Use `src` for `yarn` and `yarn-berry` which will illiminate this current issue
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

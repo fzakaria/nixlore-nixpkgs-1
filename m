@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/postgresql: update docs with extraPlugins to extensions rename
-Date: Fri, 22 Nov 2024 18:01:02 +0000
-Message-ID: <358162.r2455267935@nixpkgs.nixlore.dev>
-In-Reply-To: <358162@nixpkgs.nixlore.dev>
-References: <358162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] signal-desktop: move to pkgs/by-name; signal-desktop{x86_64-linux, aarch64-linux, darwin}: 7.33.0 -> 7.34.0; add myself to maintainers
+Date: Fri, 22 Nov 2024 18:06:33 +0000
+Message-ID: <358187.c2494453652@nixpkgs.nixlore.dev>
+In-Reply-To: <358187@nixpkgs.nixlore.dev>
+References: <358187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358162#pullrequestreview-2455267935
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358187#issuecomment-2494453652
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+@emilazy So should the different calls for each systems/arch be moved into `all-packages.nix` instead? And in that case, what should happen to `package.nix` (as it's whole content would be moved)?

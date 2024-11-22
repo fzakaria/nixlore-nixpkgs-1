@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.typerep:?= =?utf-8?q?_0.17.0_=E2=86=92_0.17.1?=
-Date: Fri, 22 Nov 2024 12:10:41 +0000
-Message-ID: <358126.c2493614595@nixpkgs.nixlore.dev>
-In-Reply-To: <358126@nixpkgs.nixlore.dev>
-References: <358126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knockpy: 7.0.1 -> 7.0.2
+Date: Fri, 22 Nov 2024 12:16:50 +0000
+Message-ID: <358096.c2493625510@nixpkgs.nixlore.dev>
+In-Reply-To: <358096@nixpkgs.nixlore.dev>
+References: <358096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358126#issuecomment-2493614595
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358096#issuecomment-2493625510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.core
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358096`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- knockpy
+- knockpy.dist

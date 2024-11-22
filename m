@@ -1,33 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phase: init at 1.18.6
-Date: Fri, 22 Nov 2024 11:33:55 +0000
-Message-ID: <357946.rc1853774206@nixpkgs.nixlore.dev>
-In-Reply-To: <357946.patch.711a9c34957f@nixpkgs.nixlore.dev>
-References: <357946@nixpkgs.nixlore.dev> <357946.patch.711a9c34957f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php84: 8.4.0RC4 -> 8.4.1
+Date: Fri, 22 Nov 2024 11:34:48 +0000
+Message-ID: <357904.c2493547475@nixpkgs.nixlore.dev>
+In-Reply-To: <357904@nixpkgs.nixlore.dev>
+References: <357904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853774206
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357904#issuecomment-2493547475
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phase/update.sh b/pkgs/by-name/ph/phase/update.sh
-> @@ -0,0 +1,42 @@
-> [...]
-> +echo "Latest Phase CLI release: $VERSION"
-> +
-> +# Prepare x86 and arm64 targets for Linux and MacOS
-> +ARCHS=(
-> +"x86_64-linux:linux_amd64"
-> +"x86_64-darwin:macos_amd64"
-> +"aarch64-linux:linux_arm64"
-> +"aarch64-darwin:macos_arm64"
-
-You could probably make this an associative array
-```suggestion
-  "x86_64-linux:linux_amd64"
-  "x86_64-darwin:macos_amd64"
-  "aarch64-linux:linux_arm64"
-  "aarch64-darwin:macos_arm64"
-```
+I'll PR it

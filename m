@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Fri, 22 Nov 2024 13:30:19 +0000
-Message-ID: <355053.r2454458179@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dprint: 0.47.2 -> 0.47.6 and add version test
+Date: Fri, 22 Nov 2024 13:49:51 +0000
+Message-ID: <354977.r2454502725@nixpkgs.nixlore.dev>
+In-Reply-To: <354977@nixpkgs.nixlore.dev>
+References: <354977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#pullrequestreview-2454458179
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354977#pullrequestreview-2454502725
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Reviewed-by: uncenter <uncenter@users.noreply.github.com>

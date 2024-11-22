@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pymee: add regex dependency
-Date: Fri, 22 Nov 2024 14:01:55 +0000
-Message-ID: <355117.rc1853962077@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 14:02:12 +0000
+Message-ID: <355117.rc1853962414@nixpkgs.nixlore.dev>
 In-Reply-To: <355117.patch.735045345824@nixpkgs.nixlore.dev>
 References: <355117@nixpkgs.nixlore.dev> <355117.patch.735045345824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355117#discussion_r1853962077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355117#discussion_r1853962414
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace pymee/model.py \
 > +      --replace "regex" "re"
-> +  '';
-> +
 
 ```suggestion
+      --replace-fail "regex" "re"
 ```
-I suspect the formatter is not happy with two empty lines.

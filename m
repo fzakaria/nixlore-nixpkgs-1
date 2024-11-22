@@ -1,15 +1,17 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tesseract: 5.3.4 -> 5.5.0
-Date: Fri, 22 Nov 2024 14:46:01 +0000
-Message-ID: <353902.c2493926157@nixpkgs.nixlore.dev>
-In-Reply-To: <353902@nixpkgs.nixlore.dev>
-References: <353902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/victoriametrics: check config, more tests & update desc
+Date: Fri, 22 Nov 2024 15:00:52 +0000
+Message-ID: <353950.c2493957602@nixpkgs.nixlore.dev>
+In-Reply-To: <353950@nixpkgs.nixlore.dev>
+References: <353950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353902#issuecomment-2493926157
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353950#issuecomment-2493957602
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waiting on #358158 and #357698
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4867

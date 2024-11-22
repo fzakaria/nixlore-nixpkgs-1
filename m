@@ -1,43 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeberg-pages: 5.1 -> 6.1
-Date: Fri, 22 Nov 2024 23:17:10 +0000
-Message-ID: <358270.patch.728fc11ae93a@nixpkgs.nixlore.dev>
-In-Reply-To: <358270@nixpkgs.nixlore.dev>
-References: <358270@nixpkgs.nixlore.dev>
+Subject: Failed to open/read local data from file/application (26)
+Date: Fri, 22 Nov 2024 23:19:38 +0000
+Message-ID: <358271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358270/commits/728fc11ae93adb11c01e4004c53809382ba67fc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358271
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codeberg-pages/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/co/codeberg-pages/package.nix b/pkgs/by-name/co/codeberg-pages/package.nix
-index db7463c9e15d..90252be06199 100644
---- a/pkgs/by-name/co/codeberg-pages/package.nix
-+++ b/pkgs/by-name/co/codeberg-pages/package.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "codeberg-pages";
--  version = "5.1";
-+  version = "6.1";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "Codeberg";
-     repo = "pages-server";
-     rev = "v${version}";
--    hash = "sha256-txWRYQnJCGVZ0/6pZdKkRFsdUe2B+A0Fy0/WJCiBVa0=";
-+    hash = "sha256-zG+OicdwtiHm/Ji+xfB61leCq9Ni0ysXkh4pQRju7IA=";
-   };
- 
--  vendorHash = "sha256-0JPnBf4NA4t+63cNMZYnB56y93nOc8Wn7TstRiHgvhk=";
-+  vendorHash = "sha256-OmrkO++2vnIY7ay4q3oplDYDPWH1d5VSpDCBM6nD4rk=";
- 
-   postPatch = ''
-     # disable httptest
+After rebuilding my system, I get the following error and thousands alike:
+```
+warning: error: unable to download 'https://cache.nixos.org/134v1qhd8hcw02xymd2759a2x2y8yls4.narinfo': Failed to open/read local data from file/application (26); retrying in 314 ms
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. use current `master` and rebuild the system
+2. try to build anything else
+
+## Expected behavior
+
+No error message
+
+## Screenshots
+
+## Additional context
+
+current master used 39a771d25180e9889ec3ccb61c733d01696680ff
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05.20241122.300e140`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(gador): `""`
+ - channels(root): `"nixos, nixpkgs"`
+ - nixpkgs: `/nix/store/55jcyrw47dp7lrzipkcmxhw7jydz32g4-source`
+
+## Notify maintainers
+
+@lovek323 (for curl)
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358271

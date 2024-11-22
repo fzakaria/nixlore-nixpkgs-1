@@ -1,17 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phase: init at 1.18.6
-Date: Fri, 22 Nov 2024 10:13:05 +0000
-Message-ID: <357946.c2493399613@nixpkgs.nixlore.dev>
-In-Reply-To: <357946@nixpkgs.nixlore.dev>
-References: <357946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
+Date: Fri, 22 Nov 2024 10:14:14 +0000
+Message-ID: <358029.r2454053618@nixpkgs.nixlore.dev>
+In-Reply-To: <358029@nixpkgs.nixlore.dev>
+References: <358029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#issuecomment-2493399613
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029#pullrequestreview-2454053618
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're using `nixfmt-classic`, not `nixfmt-rfc-style` :P
+Approved.
 
-EDIT: Oh you switched it back in a later commit
+I agree with this.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

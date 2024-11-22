@@ -1,43 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.388 -> 0.389
-Date: Fri, 22 Nov 2024 13:45:06 +0000
-Message-ID: <354153.r2454492418@nixpkgs.nixlore.dev>
-In-Reply-To: <354153@nixpkgs.nixlore.dev>
-References: <354153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] recaf: init at 2.21.14, recaf_4: init at 4.0-unstable-2024-11-03
+Date: Fri, 22 Nov 2024 14:16:42 +0000
+Message-ID: <354184.rc1853982585@nixpkgs.nixlore.dev>
+In-Reply-To: <354184.patch.447f4e756bef@nixpkgs.nixlore.dev>
+References: <354184@nixpkgs.nixlore.dev> <354184.patch.447f4e756bef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354153#pullrequestreview-2454492418
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354184#discussion_r1853982585
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/recaf_4/package.nix b/pkgs/by-name/re/recaf_4/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Col-E";
+> +    repo = "Recaf";
+> +    rev = "40ecd657bc52670789f59d7c5fe266fa5940c6ef";
+> +    hash = "sha256-NzrvfOCmLqmc1EPBDH8K8FuXYT8XCQddQpd7vTtmemY=";
+> +    # Needed for automatic version detection - build script will fail without it
+> +    leaveDotGit = true;
 
-Cherry-picked over `5083ec / nixpkgs-unstable`, it built successfully, file comparison:
-
-Current 0.388
-```
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/lib/modprobe.d/dist-blacklist.conf
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/share/hwdata/iab.txt
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/share/hwdata/oui.txt
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/share/hwdata/pci.ids
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/share/hwdata/pnp.ids
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/share/hwdata/usb.ids
-/nix/store/83jfx0n00vjf50f2nh190j0bml92ycs2-hwdata-0.388/share/pkgconfig/hwdata.pc
-```
-
-New 0.389:
-```
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/lib/modprobe.d/dist-blacklist.conf
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/share/hwdata/iab.txt
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/share/hwdata/oui.txt
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/share/hwdata/pci.ids
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/share/hwdata/pnp.ids
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/share/hwdata/usb.ids
-/nix/store/hx92x8r8aq49z2w4s2p42dw5bq6agi6m-hwdata-0.389/share/pkgconfig/hwdata.pc
-```
-
-Nothing unusual in the build logs.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Would be better to patch the build script

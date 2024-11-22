@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikoplay: init at 1.0.3
-Date: Fri, 22 Nov 2024 08:07:46 +0000
-Message-ID: <354929.rc1853443051@nixpkgs.nixlore.dev>
-In-Reply-To: <354929.patch.0cd0e98df198@nixpkgs.nixlore.dev>
-References: <354929@nixpkgs.nixlore.dev> <354929.patch.0cd0e98df198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tplay: 0.5.0 -> 0.6.0
+Date: Fri, 22 Nov 2024 08:45:59 +0000
+Message-ID: <354940.merged.1732265159@nixpkgs.nixlore.dev>
+In-Reply-To: <354940@nixpkgs.nixlore.dev>
+References: <354940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354929#discussion_r1853443051
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354940
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kikoplay/package.nix b/pkgs/by-name/ki/kikoplay/package.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    mpv
-> +    qhttpengine
-> +  ];
-> +
-> +  patches = [ ./change-install-path.patch ];
-> +
-> +  postPatch = ''
-> +    sed -i "s|OUTPATH|$out|g" KikoPlay.pro
-
-Please use substituteInPlace instead of sed.
+Merged into master as 444cd38396e18b6bfe3c69313ec0684fbc36776f.

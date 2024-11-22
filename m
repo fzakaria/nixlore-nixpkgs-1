@@ -1,25 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
-Date: Fri, 22 Nov 2024 17:19:54 +0000
-Message-ID: <352558.rc1854336693@nixpkgs.nixlore.dev>
-In-Reply-To: <352558@nixpkgs.nixlore.dev>
-References: <352558@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: seaf-server installing unstable branch fails (Unsupported upgrade)
+Date: Fri, 22 Nov 2024 19:24:39 +0000
+Message-ID: <352657.c2494630226@nixpkgs.nixlore.dev>
+In-Reply-To: <352657@nixpkgs.nixlore.dev>
+References: <352657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1854336693
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352657#issuecomment-2494630226
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
+Using the initial admin password is tested here:
+https://github.com/NixOS/nixpkgs/blob/073099d0f7a1fe42490ba95f7295f78434004197/nixos/tests/seafile.nix#L19
+https://hydra.nixos.org/build/279532196/log
 
-I had a look at jimlib.tcl and I noticed various `exec` calls (`xclip`, `curl`, `uname`, `tar`). We have to decide what to do with those. Should we patch them so that they point to store paths, and if so how?
-
-I think we should, and I think something like this is robust enough:
-
-```sh
-substituteInPlace jimlib.tcl \
-  --replace-fail "exec xclip" "exec ${lib.getExe xclip}" \
-  --replace-fail ......
-```
+As you can see the same `SyntaxWarnings` appear even as the test succeeded; they aren't the cause of your problem. I can't see anything in your configuration that would break this unfortunately. Could you provide full start-to-stop logs of seahub and seafile-server?

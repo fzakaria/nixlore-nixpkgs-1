@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pgbouncer: rework RFC42 integration
-Date: Fri, 22 Nov 2024 16:00:35 +0000
-Message-ID: <356965.rc1854181997@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 16:02:11 +0000
+Message-ID: <356965.rc1854185201@nixpkgs.nixlore.dev>
 In-Reply-To: <356965.rc1848000872@nixpkgs.nixlore.dev>
 References: <356965@nixpkgs.nixlore.dev> <356965.rc1848000872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356965#discussion_r1854181997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356965#discussion_r1854185201
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        Please note that the new option expects an absolute path and doesn't whereas the old option
 
-Good catch!
+Reformulated it a little more.

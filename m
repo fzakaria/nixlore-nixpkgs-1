@@ -1,41 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "thomaseizinger" <thomaseizinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.homematicip_local: 1.71.0 -> 1.72.0
-Date: Fri, 22 Nov 2024 04:53:25 +0000
-Message-ID: <358058.patch.156366e7fd6b@nixpkgs.nixlore.dev>
-In-Reply-To: <358058@nixpkgs.nixlore.dev>
-References: <358058@nixpkgs.nixlore.dev>
+Subject: Package request: Edgeshark Wireshark Plugin
+Date: Fri, 22 Nov 2024 04:53:48 +0000
+Message-ID: <358059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358058/commits/156366e7fd6bbdbc7c574ae68c34c12c48cb7a96
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358059
+X-GitHub-Login: thomaseizinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/custom_homematic/compare/refs/tags/1.71.0...1.72.0
+## Project description
 
-Changelog: https://github.com/danielperna84/custom_homematic/blob/1.72.0/changelog.md
+The EdgeShark Wireshark plugin allows WireShark to capture traffic within docker containers if the EdgeShark containers are running. It is a standalone binary that needs to be placed in the `extcap` plugin directory.
+
+## Metadata
+
+* homepage URL: https://edgeshark.siemens.io
+* source URL: https://github.com/siemens/cshargextcap
+* license: MIT
+* platforms: unix, linux, darwin, ...
+
 ---
- .../custom-components/homematicip_local/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-index 40b99c6301f9..a06c1896d66b 100644
---- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "danielperna84";
-   domain = "homematicip_local";
--  version = "1.71.0";
-+  version = "1.72.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielperna84";
-     repo = "custom_homematic";
-     rev = "refs/tags/${version}";
--    hash = "sha256-KJ9sckKOWHY2E1V/BmBxrg/1oStQ3h7iwQJ4fnV5yuc=";
-+    hash = "sha256-K46rlurJCFliCphoIdE2z9Zhpo8sJ4Wq/+xSfHJoPRc=";
-   };
- 
-   dependencies = [
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358059

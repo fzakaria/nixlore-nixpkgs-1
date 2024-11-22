@@ -1,53 +1,151 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [WIP] deno.fetchDeps: init
-Date: Fri, 22 Nov 2024 20:53:57 +0000
-Message-ID: <358252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] deno.fetchDeps: init
+Date: Fri, 22 Nov 2024 20:53:58 +0000
+Message-ID: <358252.patch.6bbc27f21845@nixpkgs.nixlore.dev>
+In-Reply-To: <358252@nixpkgs.nixlore.dev>
+References: <358252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252/commits/6bbc27f21845ac19c85082d67a3def6d4e257560
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is like #326003, but considerably more minimal and based on Deno 2.0.
-
-I believe the other PR is doing way too much than what is strictly necessary at this point, and a more composable design with hooks and dependency fetchers is more in line with what Nixpkgs is gravitating towards with tools like cargo-tauri and pnpm.
-
-Note that the closure size with Deno deps might be considerably bigger than the same dependencies fetched with either `fetchNpmDeps` and `pnpm.fetchDeps`, due to the lack of a content-addressible mechanism. `fetchNpmDeps` has its own code that generates a content-addressible closure but I'm a) not exactly sure how it works and b) how it is restored to a normal node_modules structure, and pnpm is designed around CA stores as a core design. Still, this is possibly a future problem to solve.
-
-Marking as draft for now as there's some more polishing that can be done for the scripts, and maybe a build/install hook should be added like the other PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/deno/fetch-deps/default.nix | 107 ++++++++++++++++++++
+ pkgs/by-name/de/deno/package.nix            |   7 +-
+ 2 files changed, 112 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/de/deno/fetch-deps/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358252
-base-commit: 30abd650aa5766f55513b4c56fca63df06b99baa
+diff --git a/pkgs/by-name/de/deno/fetch-deps/default.nix b/pkgs/by-name/de/deno/fetch-deps/default.nix
+new file mode 100644
+index 000000000000..01817a1b394b
+--- /dev/null
++++ b/pkgs/by-name/de/deno/fetch-deps/default.nix
+@@ -0,0 +1,107 @@
++{
++  lib,
++  stdenv,
++  deno,
++  jq,
++}:
++{
++  hash ? "",
++  pname,
++  denoLock ? "",
++  denoJson ? "",
++  denoEntrypoints ? [ ],
++  preDenoInstall ? "",
++  denoInstallFlags ? [ ],
++  ...
++}@args:
++let
++  args' = builtins.removeAttrs args [
++    "hash"
++    "pname"
++  ];
++in
++stdenv.mkDerivation (
++  args'
++  // {
++    name = "${pname}-deno-deps";
++
++    nativeBuildInputs = [
++      deno
++      jq
++    ];
++
++    dontConfigure = true;
++    dontBuild = true;
++
++    denoInstallFlags =
++      (lib.cli.toGNUCommandLine { } {
++        vendor = true;
++        frozen = true;
++        node-modules-dir = true;
++        entrypoint = if denoEntrypoints == [ ] then null else denoEntrypoints;
++      })
++      ++ denoInstallFlags;
++
++    inherit denoLock denoJson denoEntrypoints;
++
++    installPhase = ''
++      export DENO_DIR=$(mktemp -d)
++      export DENO_NO_UPDATE_CHECK=true
++
++      if [[ -z "$denoLock" ]]; then
++        echo "autodetecting lock file"
++      else
++        if [[ ! -f "$denoLock" ]]; then
++          echo "error: lock file '$denoLock' is specified but not found" >&2
++          exit 1
++        fi
++        cp "$denoLock" deno.lock
++      fi
++
++      if [[ -z "$denoJson" ]]; then
++        echo "autodetecting Deno config"
++      else
++        if [[ ! -f "$denoJson" ]]; then
++          echo "error: Deno config '$denoJson' is specified but not found" >&2
++          exit 1
++        fi
++        cp "$denoJson" deno.json
++      fi
++
++      for entrypoint in "''${denoEntrypoints[@]}"; do
++        if [[ -n "$entrypoint" && ! -f "$entrypoint" ]]; then
++          echo "error: entrypoint '$entrypoint' is specified but not found" >&2
++          exit 1
++        fi
++      done
++
++      ${preDenoInstall}
++
++      deno install ''${denoInstallFlags[@]}
++
++      # Remove redundant & unreproducible files
++      rm -f node_modules/.deno/.deno.lock{,.poll}
++
++      # TODO: I'm not exactly sure if this is necessary anymore
++      if [[ -f vendor/manifest.json ]]; then
++        jq -S '.' vendor/manifest.json > vendor/manifest.json.tmp
++        mv vendor/manifest.json.tmp vendor/manifest.json
++      fi
++
++
++      mkdir -p $out
++      [[ -d node_modules ]] && cp -a node_modules -t $out || true
++      [[ -d vendor ]] && cp -a vendor -t $out || true
++      [[ -n deno.json ]] && cp deno.json -t $out || true
++      [[ -n deno.lock ]] && cp deno.lock -t $out || true
++    '';
++
++    dontFixup = true;
++
++    outputHash = hash;
++    outputHashMode = "recursive";
++  }
++  // lib.optionalAttrs (hash == "") {
++    outputHashAlgo = "sha256";
++  }
++)
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index ae16f88a4e85..71fee5829ff0 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -83,8 +83,11 @@ rustPlatform.buildRustPackage rec {
+     runHook postInstallCheck
+   '';
+ 
+-  passthru.updateScript = ./update/update.ts;
+-  passthru.tests = callPackage ./tests { };
++  passthru = {
++    updateScript = ./update/update.ts;
++    tests = callPackage ./tests { };
++    fetchDeps = callPackage ./fetch-deps { };
++  };
+ 
+   meta = with lib; {
+     homepage = "https://deno.land/";

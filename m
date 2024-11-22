@@ -1,30 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qucs-s: 24.1.0 -> 24.4.1
-Date: Tue, 19 Nov 2024 16:27:41 +0000
-Message-ID: <348331.rc1848680090@nixpkgs.nixlore.dev>
-In-Reply-To: <348331.patch.833cac9d9019@nixpkgs.nixlore.dev>
-References: <348331@nixpkgs.nixlore.dev> <348331.patch.833cac9d9019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/godns: init module
+Date: Fri, 22 Nov 2024 14:30:21 +0000
+Message-ID: <348290.rc1854003144@nixpkgs.nixlore.dev>
+In-Reply-To: <348290.rc1807086463@nixpkgs.nixlore.dev>
+References: <348290@nixpkgs.nixlore.dev> <348290.rc1807086463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348331#discussion_r1848680090
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#discussion_r1854003144
+X-GitHub-Login: michaelvanstraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/qucsator-rf/package.nix b/pkgs/by-name/qu/qucsator-rf/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/nixos/modules/services/networking/godns.nix b/nixos/modules/services/networking/godns.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +    dos2unix
-> +  ];
 > +
-> +  buildInputs = lib.optionals withAdms [ adms ];
+> +    package = mkPackageOption pkgs "godns" { };
 > +
-> +  cmakeFlags = [
-> +    "-DBISON_DIR=${bison}/bin"
-> +    "-DWITH_ADMS=${if withAdms then "ON" else "OFF"}"
+> +    configPath = mkOption {
+> +      type = types.path;
+> +      description = "Path to the configuration file for godns.";
+> +      example = "/etc/godns/config.json";
+> +    };
 
-```suggestion
-    (lib.cmakeBool "WITH_ADMS" withAdms)
-```
-You could also use cmakeFeature for the other flag
+Sorry @SuperSandro2000 do you mean a NixOS option specifying all available options in the configuration or a generic Attribute set or a string?

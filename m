@@ -1,47 +1,54 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] organicmaps: 2024.09.08-7 -> 2024.11.12-7
-Date: Fri, 22 Nov 2024 17:38:59 +0000
-Message-ID: <358209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] organicmaps: 2024.09.08-7 -> 2024.11.12-7
+Date: Fri, 22 Nov 2024 17:39:00 +0000
+Message-ID: <358209.patch.73945d013599@nixpkgs.nixlore.dev>
+In-Reply-To: <358209@nixpkgs.nixlore.dev>
+References: <358209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358209/commits/73945d013599d5508c52319b0ee5de176e901a14
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still affected by #331344 unfortunately
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/organicmaps/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358209
-base-commit: 89b870bfb6a3bee019a89000905dcc649ca40583
+diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
+index b81f09e1c301..cd15b6b96f3b 100644
+--- a/pkgs/applications/misc/organicmaps/default.nix
++++ b/pkgs/applications/misc/organicmaps/default.nix
+@@ -25,18 +25,18 @@ let
+   world_feed_integration_tests_data = fetchFromGitHub {
+     owner = "organicmaps";
+     repo = "world_feed_integration_tests_data";
+-    rev = "3b66e59eaae85ebc583ce20baa3bdf27811349c4";
+-    hash = "sha256-wOZKqwYxJLllyxCr44rAcropKhohLUIVCtsR5tz9TRw=";
++    rev = "30ecb0b3fe694a582edfacc2a7425b6f01f9fec6";
++    hash = "sha256-1FF658OhKg8a5kKX/7TVmsxZ9amimn4lB6bX9i7pnI4=";
+   };
+ in stdenv.mkDerivation rec {
+   pname = "organicmaps";
+-  version = "2024.09.08-7";
++  version = "2024.11.12-7";
+ 
+   src = fetchFromGitHub {
+     owner = "organicmaps";
+     repo = "organicmaps";
+     rev = "${version}-android";
+-    hash = "sha256-X1dmk1IBjqM2AUVkvSDNZyVtV5Ens9ninZvMvsRc334=";
++    hash = "sha256-uA0KB9HGI0hXoD5YVOfWg3WblpGvWhgpnCVHWfLkrhs=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -51,7 +51,7 @@ in stdenv.mkDerivation rec {
+     patchShebangs 3party/boost/tools/build/src/engine/build.sh
+ 
+     # Prefetch test data, or the build system will try to fetch it with git.
+-    ln -s ${world_feed_integration_tests_data} data/world_feed_integration_tests_data
++    ln -s ${world_feed_integration_tests_data} data/test_data/world_feed_integration_tests_data
+   '';
+ 
+   nativeBuildInputs = [

@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Fri, 22 Nov 2024 00:29:17 +0000
-Message-ID: <357717.rc1853117605@nixpkgs.nixlore.dev>
-In-Reply-To: <357717.rc1853080133@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev> <357717.rc1853080133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.homematicip_local: 1.69.0 -> 1.71.0
+Date: Fri, 22 Nov 2024 00:31:36 +0000
+Message-ID: <357666.merged.1732235496@nixpkgs.nixlore.dev>
+In-Reply-To: <357666@nixpkgs.nixlore.dev>
+References: <357666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853117605
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357666
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -94,6 +103,15 @@ let
-> [...]
-> +  detectors = attrValues cfg.settings.detectors or {};
-> +  withCoralUSB = any (d: d.type == "edgetpu" && hasPrefix "usb" d.device or "") detectors;
-> +  withCoralPCI =  any (d: d.type == "edgetpu" && hasPrefix "pci" d.device or "") detectors;
-> +  withCoral = withCoralPCI || withCoralUSB;
-> +
-> +  # Provide ffmpeg-full for NVIDIA hardware acceleration
-> +  ffmpegArgs = cfg.settings.ffmpeg.hwaccel_args or "";
-> +  ffmpeg' = if match "/nvidia/" ffmpegArgs != null then pkgs.ffmpeg-full else pkgs.ffmpeg-headless;
-
-cudaLLVM.
+Merged into master as b7bf9fc4f3fd4e2fbb890ed606d9237ed0566d84.

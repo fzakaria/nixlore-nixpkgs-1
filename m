@@ -1,45 +1,80 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] istatmenus: init at 7.02.10
-Date: Fri, 22 Nov 2024 20:49:34 +0000
-Message-ID: <358251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] istatmenus: init at 7.02.10
+Date: Fri, 22 Nov 2024 20:49:35 +0000
+Message-ID: <358251.patch.37b61d4c4734@nixpkgs.nixlore.dev>
+In-Reply-To: <358251@nixpkgs.nixlore.dev>
+References: <358251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358251/commits/37b61d4c473468e8831b9c779588da14390ef999
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/is/istatmenus/package.nix | 55 ++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/is/istatmenus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358251
-base-commit: d9b7db22c1dd4e96be2938fa26a305509809a286
+diff --git a/pkgs/by-name/is/istatmenus/package.nix b/pkgs/by-name/is/istatmenus/package.nix
+new file mode 100644
+index 000000000000..a37a0c693ba8
+--- /dev/null
++++ b/pkgs/by-name/is/istatmenus/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  writeShellApplication,
++  curl,
++  common-updater-scripts,
++  unzip,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "istatmenus";
++  version = "7.02.10";
++
++  src = fetchurl {
++    url = "https://cdn.istatmenus.app/files/istatmenus${lib.versions.major finalAttrs.version}/versions/iStatMenus${finalAttrs.version}.zip";
++    hash = "sha256-ckYIQsJ0QEsIpXRFo1xioSCOwEL06d0cJrATa1URMIQ=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ unzip ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -r *.app "$out/Applications"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = lib.getExe (writeShellApplication {
++    name = "istatmenus-update-script";
++    runtimeInputs = [
++      curl
++      common-updater-scripts
++    ];
++    text = ''
++      redirect_url="$(curl -s -L -f "https://download.bjango.com/istatmenus${lib.versions.major finalAttrs.version}/" -o /dev/null -w '%{url_effective}')"
++      version="''${redirect_url##*/}"; version="''${version#iStatMenus}"; version="''${version%.zip}"
++      update-source-version istatmenus "$version" --file=./pkgs/by-name/is/istatmenus/package.nix
++    '';
++  });
++
++  meta = {
++    changelog = "https://bjango.com/mac/istatmenus/versionhistory/";
++    description = "iStat Menus is set of nine separate and highly configurable menu items that let you know exactly what's going on inside your Mac";
++    homepage = "https://bjango.com/mac/istatmenus/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ donteatoreo ];
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})

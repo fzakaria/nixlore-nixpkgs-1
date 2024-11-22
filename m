@@ -1,30 +1,20 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
-Date: Fri, 22 Nov 2024 13:19:59 +0000
-Message-ID: <358115.rc1853905590@nixpkgs.nixlore.dev>
-In-Reply-To: <358115.patch.d2d419c37fd1@nixpkgs.nixlore.dev>
-References: <358115@nixpkgs.nixlore.dev> <358115.patch.d2d419c37fd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.69.0-55816 -> 1.70.0-56062
+Date: Fri, 22 Nov 2024 13:20:12 +0000
+Message-ID: <358136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1853905590
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358136
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +      qt6.qtsvg
-> +      qt6.qttools
-> +      zlib
-> +    ]
-> +    ++ lib.optionals guiSupport [ dbus ]
-> +    ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
-> +    ++ lib.optionals trackerSearch [ python3 ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+Bot-based backport to `release-24.05`, triggered by a label in #357994.
 
-```suggestion
-    ++ lib.optionals trackerSearch [ python3 ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];;
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358136
+base-commit: df94f897ffe1af1bcd60cb68697c5d8e6431346e

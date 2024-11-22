@@ -1,39 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cffsubr: reset meta.broken
-Date: Fri, 22 Nov 2024 15:31:56 +0000
-Message-ID: <358169.patch.1a411f88a99d@nixpkgs.nixlore.dev>
-In-Reply-To: <358169@nixpkgs.nixlore.dev>
-References: <358169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
+Date: Fri, 22 Nov 2024 15:37:08 +0000
+Message-ID: <358115.rc1854131043@nixpkgs.nixlore.dev>
+In-Reply-To: <358115.patch.d2d419c37fd1@nixpkgs.nixlore.dev>
+References: <358115@nixpkgs.nixlore.dev> <358115.patch.d2d419c37fd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358169/commits/1a411f88a99dc2c93b8b3054bde4747da28c6483
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1854131043
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin builds fine for me on the current version.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15457,11 +15457,6 @@ with pkgs;
+>  
+>    pure-maps = libsForQt5.callPackage ../applications/misc/pure-maps { };
+>  
+> -  qbittorrent = qt6Packages.callPackage ../applications/networking/p2p/qbittorrent {
+> -    inherit (darwin.apple_sdk.frameworks) Cocoa;
+> -  };
+> -  qbittorrent-nox = qbittorrent.override { guiSupport = false; };
+> -
 
-(cherry picked from commit 16a3151bcb8fed6662a87e74150860a5e4aa07ea)
----
- pkgs/development/python-modules/cffsubr/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+A few issues:
 
-diff --git a/pkgs/development/python-modules/cffsubr/default.nix b/pkgs/development/python-modules/cffsubr/default.nix
-index 46dabb2711af..28332b92d734 100644
---- a/pkgs/development/python-modules/cffsubr/default.nix
-+++ b/pkgs/development/python-modules/cffsubr/default.nix
-@@ -1,5 +1,4 @@
- {
--  stdenv,
-   lib,
-   afdko,
-   buildPythonPackage,
-@@ -49,7 +48,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "cffsubr" ];
- 
-   meta = with lib; {
--    broken = stdenv.hostPlatform.isDarwin;
-     changelog = "https://github.com/adobe-type-tools/cffsubr/releases/tag/v${version}";
-     description = "Standalone CFF subroutinizer based on AFDKO tx";
-     mainProgram = "cffsubr";
+* This means that `qbittorent-nox` disappears in this commit, please keep that in `all-packages.nix`.
+* This makes it so `qbittorrent` doesn't build, as `Cocoa` doesn't exist as a top-level attribute in `pkgs`, and you haven't (yet) changed the package to fix that.

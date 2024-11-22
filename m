@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] television: init at 0.5.0
-Date: Fri, 22 Nov 2024 05:29:28 +0000
-Message-ID: <357237.c2492904956@nixpkgs.nixlore.dev>
-In-Reply-To: <357237@nixpkgs.nixlore.dev>
-References: <357237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk{,_5_2}: use SWIG 4.3.0
+Date: Fri, 22 Nov 2024 06:16:08 +0000
+Message-ID: <357301.merged.1732256168@nixpkgs.nixlore.dev>
+In-Reply-To: <357301@nixpkgs.nixlore.dev>
+References: <357301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357237#issuecomment-2492904956
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357301
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358065
+Merged into staging as e9fa0865db11b9825401e844af304d315a9bb79f.

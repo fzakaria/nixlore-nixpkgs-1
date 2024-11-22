@@ -1,23 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
-Date: Fri, 22 Nov 2024 07:54:47 +0000
-Message-ID: <358078.c2493098712@nixpkgs.nixlore.dev>
-In-Reply-To: <358078@nixpkgs.nixlore.dev>
-References: <358078@nixpkgs.nixlore.dev>
+Subject: nix-env -iA nixpkgs.bash (and other pkgs) fails with `error: this derivation has bad 'meta.outputsToInstall'`
+Date: Fri, 22 Nov 2024 08:11:15 +0000
+Message-ID: <358088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#issuecomment-2493098712
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358088
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there a way I can use `nix-prefetch-url` to calculate this `cargoHash` in the update script as well?
+## Describe the bug
 
-Have a look at the `nix-update` project maybe. It should be able to work similarly.
+`nix-env` fails trying to install various packages with `error: this derivation has bad 'meta.outputsToInstall'`
 
+## Steps To Reproduce
 
+`nix-env -iA nixpkgs.bash`
 
-> Semi-related: I'm also building this in a flake (the upstream repo), and when I replace the `cargoLock` with your suggestion, it has different behaviour from here in nixpkgs. Do you know why that might be? I don't believe it's because of fenix, because I get the same issue when using in-tree `rustPlatform`.
+## Expected behavior
 
-This fetcher has been added recently, do you have a recent enough nixpkgs revision ?
+package installs
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1.1`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358088

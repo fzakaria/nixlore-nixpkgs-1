@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wechat-uos: 4.0.0.21 -> 4.0.0.23
-Date: Fri, 22 Nov 2024 11:32:46 +0000
-Message-ID: <354378.c2493543899@nixpkgs.nixlore.dev>
-In-Reply-To: <354378@nixpkgs.nixlore.dev>
-References: <354378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piped: init at 0-unstable-2024-11-04
+Date: Fri, 22 Nov 2024 11:39:36 +0000
+Message-ID: <354259.rc1853780216@nixpkgs.nixlore.dev>
+In-Reply-To: <354259.rc1853759253@nixpkgs.nixlore.dev>
+References: <354259@nixpkgs.nixlore.dev> <354259.rc1853759253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354378#issuecomment-2493543899
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354259#discussion_r1853780216
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/pi/piped/package.nix b/pkgs/by-name/pi/piped/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    hash = "sha256-WtZfRZFRV9I1iBlAoV69GGFjdiQhTSBG/iiEadPVcys=";
+> +  };
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/TeamPiped/Piped";
+> +    description = "An alternative privacy-friendly YouTube frontend which is efficient by design.";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-354378-to-release-24.05 origin/release-24.05
-cd .worktree/backport-354378-to-release-24.05
-git switch --create backport-354378-to-release-24.05
-git cherry-pick -x fd10acfd9427c5d497afc732a1f61e6935650095 21107d7bc10cc13e5a0af618fe30ff4a9ca32d97
-```
+done

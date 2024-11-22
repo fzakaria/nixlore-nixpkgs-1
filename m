@@ -1,52 +1,49 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "montchr" <montchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-env -iA nixpkgs.bash (and other pkgs) fails with `error: this derivation has bad 'meta.outputsToInstall'`
-Date: Fri, 22 Nov 2024 08:11:15 +0000
-Message-ID: <358088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] beets: 2.0.0 -> 2.2.0
+Date: Fri, 22 Nov 2024 08:11:23 +0000
+Message-ID: <358086.c2493129962@nixpkgs.nixlore.dev>
+In-Reply-To: <358086@nixpkgs.nixlore.dev>
+References: <358086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358088
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358086#issuecomment-2493129962
+X-GitHub-Login: montchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## `nixpkgs-review` result
 
-`nix-env` fails trying to install various packages with `error: this derivation has bad 'meta.outputsToInstall'`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Steps To Reproduce
-
-`nix-env -iA nixpkgs.bash`
-
-## Expected behavior
-
-package installs
-
-## Screenshots
-
-## Additional context
-
-## Metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1.1`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-## Notify maintainers
+Command: `nixpkgs-review pr 358086`
 
 ---
+### `aarch64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :fast_forward: 2 packages marked as broken and skipped:
 
----
+- beetsPackages.extrafiles
+- beetsPackages.extrafiles.dist
 
-Add a :+1: [reaction] to [issues you find important].
+  :x: 12 packages failed to build:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- beets-unstable
+- beets-unstable.dist
+- beets-unstable.doc
+- beets-unstable.man
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/358088
+  :white_check_mark: 4 packages built:
+
+- beets
+- beets.dist
+- beets.doc
+- beets.man

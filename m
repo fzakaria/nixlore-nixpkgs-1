@@ -1,25 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Sun, 17 Nov 2024 18:11:30 +0000
-Message-ID: <287236.rc1845552650@nixpkgs.nixlore.dev>
-In-Reply-To: <287236.rc1843808807@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev> <287236.rc1843808807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-generate-config: generate networkd profiles; networking: disable useDHCP by default
+Date: Fri, 22 Nov 2024 16:46:49 +0000
+Message-ID: <287105.rc1854275411@nixpkgs.nixlore.dev>
+In-Reply-To: <287105.patch.6c0ddb0bd2dc@nixpkgs.nixlore.dev>
+References: <287105@nixpkgs.nixlore.dev> <287105.patch.6c0ddb0bd2dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1845552650
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287105#discussion_r1854275411
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -711,7 +711,7 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
->    and `services.kavita.settings.IpAddresses`. The file at `services.kavita.tokenKeyFile` now needs to contain a secret with
->    512+ bits instead of 128+ bits.
->  
-> -- `services.netbird` now allows running multiple tunnels in parallel through [`services.netbird.tunnels`](#opt-services.netbird.tunnels).
-> +- `services.netbird` now allows running multiple tunnels in parallel through [`services.netbird.tunnels`](#opt-services.netbird.clients).
+> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+> @@ -609,23 +609,41 @@ sub multiLineList {
+> [...]
+> +    enable = true;
+> +    networks = {
+> +      # Use lower indices for additional profiles, since networkd
+> +      # only ever applies the first matching configuration profile
+> +      # to an interface.
+> +      "99-autoconfig-ether" = {
+> +        matchConfig = {
+> +          Kind = "!*";
 
-I know how frustrating a long running PR can be. The unfortunate thing is that any committer who comes along will see that this is missing proper release notes, and then can't merge it. So this will only delay it further.
-
-I fully understand if you say that this requires too much work to keep up in the long term. Let me know if you need support with anything, otherwise I'd also offer pick this PR up if you don't want to keep working on it.
+I haven't used nspawn, but an incus/lxc container can have a kind of `veth` which will fail this check.

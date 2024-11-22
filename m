@@ -1,15 +1,15 @@
-From: "netpleb" <netpleb@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Fri, 22 Nov 2024 19:20:29 +0000
-Message-ID: <357717.c2494621843@nixpkgs.nixlore.dev>
-In-Reply-To: <357717@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.2.0 -> 23.5.0
+Date: Fri, 22 Nov 2024 19:25:13 +0000
+Message-ID: <357699.c2494631164@nixpkgs.nixlore.dev>
+In-Reply-To: <357699@nixpkgs.nixlore.dev>
+References: <357699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#issuecomment-2494621843
-X-GitHub-Login: netpleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357699#issuecomment-2494631164
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, a reboot seemed to fix the issue and now it properly detects the usb tpu it seems. I am still new to frigate so not totally able to test the detection functionality itself yet, but this was a huge step! Thanks so much @mweinelt !!!
+ofborg seems unhappy.

@@ -1,15 +1,15 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: always wrap with wrapGAppsHook3
-Date: Fri, 22 Nov 2024 16:41:35 +0000
-Message-ID: <357973.c2494200276@nixpkgs.nixlore.dev>
-In-Reply-To: <357973@nixpkgs.nixlore.dev>
-References: <357973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix cursor issues
+Date: Fri, 22 Nov 2024 16:56:22 +0000
+Message-ID: <358010.c2494272001@nixpkgs.nixlore.dev>
+In-Reply-To: <358010@nixpkgs.nixlore.dev>
+References: <358010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357973#issuecomment-2494200276
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358010#issuecomment-2494272001
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean, why tdesktop is treated special here? Shouldn't this be done to Qt,  QGnomePlatform or wrapQtAppsHook instead?
+Great, thanks :)

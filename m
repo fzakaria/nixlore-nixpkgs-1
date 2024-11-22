@@ -1,36 +1,44 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "montchr" <montchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] signal-desktop(darwin): 7.33.0 -> 7.34.0
-Date: Fri, 22 Nov 2024 16:39:51 +0000
-Message-ID: <358187.patch.f1623a720d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <358187@nixpkgs.nixlore.dev>
-References: <358187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] beets: 2.0.0 -> 2.2.0
+Date: Fri, 22 Nov 2024 16:40:54 +0000
+Message-ID: <358086.c2494195502@nixpkgs.nixlore.dev>
+In-Reply-To: <358086@nixpkgs.nixlore.dev>
+References: <358086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358187/commits/f1623a720d9f032914895212f2c256f280694230
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358086#issuecomment-2494195502
+X-GitHub-Login: montchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix b/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
-index 2f7258717b57..8638555e2192 100644
---- a/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
-+++ b/pkgs/by-name/si/signal-desktop/signal-desktop-darwin.nix
-@@ -6,11 +6,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "signal-desktop";
--  version = "7.33.0";
-+  version = "7.34.0";
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/signal-desktop-mac-universal-${finalAttrs.version}.dmg";
--    hash = "sha256-kq4HkLlTWTE8CLPnZ0o4XYDUC0n5LmgJiGdiIDTtdTI=";
-+    hash = "sha256-UfyD2R78SkvAn7PppOfAK/zzPPpRVdI3y2T/F07ad1E=";
-   };
-   sourceRoot = ".";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358086`
+
+---
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- beetsPackages.alternatives
+- beetsPackages.alternatives.dist
+- beetsPackages.beets-minimal
+- beetsPackages.beets-minimal.dist
+- beetsPackages.beets-minimal.doc
+- beetsPackages.beets-minimal.man
+- beetsPackages.copyartifacts
+- beetsPackages.copyartifacts.dist
+
+  :white_check_mark: 8 packages built:
+
+- beets
+- beets-unstable
+- beets-unstable.dist
+- beets-unstable.doc
+- beets-unstable.man
+- beets.dist
+- beets.doc
+- beets.man

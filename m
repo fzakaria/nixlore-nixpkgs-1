@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rytswd" <rytswd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.3.35 -> 0.4.3
-Date: Fri, 22 Nov 2024 13:26:53 +0000
-Message-ID: <357540.r2454451317@nixpkgs.nixlore.dev>
-In-Reply-To: <357540@nixpkgs.nixlore.dev>
-References: <357540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-kcp: init at 0.26.0
+Date: Fri, 22 Nov 2024 14:08:25 +0000
+Message-ID: <357444.c2493850868@nixpkgs.nixlore.dev>
+In-Reply-To: <357444@nixpkgs.nixlore.dev>
+References: <357444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357540#pullrequestreview-2454451317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357444#issuecomment-2493850868
+X-GitHub-Login: rytswd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I'm not sure what the next step should be -- do I need to tag someone who has write access to merge the PR?

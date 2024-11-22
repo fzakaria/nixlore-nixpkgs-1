@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
-Date: Fri, 22 Nov 2024 10:42:08 +0000
-Message-ID: <332658.rc1853712873@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 10:46:06 +0000
+Message-ID: <332658.rc1853718393@nixpkgs.nixlore.dev>
 In-Reply-To: <332658.rc1853618828@nixpkgs.nixlore.dev>
 References: <332658@nixpkgs.nixlore.dev> <332658.rc1853618828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1853712873
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1853718393
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      }
 > +      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
 
-This is a very common pattern in nixpkgs. I would keep the throw.
+It's common, but not necessary. See #314224

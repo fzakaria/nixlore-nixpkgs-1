@@ -1,33 +1,20 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] signal-desktop: move to pkgs/by-name; signal-desktop{x86_64-linux, aarch64-linux, darwin}: 7.33.0 -> 7.34.0; add myself to maintainers
-Date: Fri, 22 Nov 2024 16:55:18 +0000
-Message-ID: <358187.c2494268798@nixpkgs.nixlore.dev>
-In-Reply-To: <358187@nixpkgs.nixlore.dev>
-References: <358187@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: php83-soap
+Date: Fri, 22 Nov 2024 16:55:30 +0000
+Message-ID: <358188.c2494269167@nixpkgs.nixlore.dev>
+In-Reply-To: <358188@nixpkgs.nixlore.dev>
+References: <358188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358187#issuecomment-2494268798
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358188#issuecomment-2494269167
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I guess, the backported soap is not as new as the version on master?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+No the problem also exists on master.
+The php 8.3 version just doesn't have a release with the patch included.
 
-Command: `nixpkgs-review pr 358187`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+See #358196.

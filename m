@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] zls: fix build on Darwin
-Date: Fri, 22 Nov 2024 09:01:15 +0000
-Message-ID: <357803.merged.1732266075@nixpkgs.nixlore.dev>
-In-Reply-To: <357803@nixpkgs.nixlore.dev>
-References: <357803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nix-init: fix build on x86_64-darwin
+Date: Fri, 22 Nov 2024 09:01:35 +0000
+Message-ID: <358052.c2493243687@nixpkgs.nixlore.dev>
+In-Reply-To: <358052@nixpkgs.nixlore.dev>
+References: <358052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358052#issuecomment-2493243687
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4f9593aedf925a21cd61125bcf97d4a3fc9d2ed4.
+@ofborg build nix-init

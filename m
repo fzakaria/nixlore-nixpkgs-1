@@ -1,25 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: fix gsutil
-Date: Fri, 22 Nov 2024 23:02:28 +0000
-Message-ID: <358015.c2495060721@nixpkgs.nixlore.dev>
-In-Reply-To: <358015@nixpkgs.nixlore.dev>
-References: <358015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1.init.sh: Prevent unsafe remount and correct fstab syntax
+Date: Fri, 22 Nov 2024 23:02:56 +0000
+Message-ID: <358035.rc1854859744@nixpkgs.nixlore.dev>
+In-Reply-To: <358035.patch.cdd13ce662da@nixpkgs.nixlore.dev>
+References: <358035@nixpkgs.nixlore.dev> <358035.patch.cdd13ce662da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358015#issuecomment-2495060721
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358035#discussion_r1854859744
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-extra is only relative to the closure in question, eg a non-python closure that doesn't require any other package that depends on python wouldn't install an extra python (it would have a single python version installed) or closures that otherwise already have python311 would similarly not increase the closure size by one python.
+> diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+> @@ -423,8 +423,15 @@ mountFS() {
+> [...]
+> -    mount "/mnt-root$mountPoint" -o "remount,$optionsPrefixed"
+> +    # issue. This should only be done for bind and rbind mountpoints because other
+> +    # filesystems may have limitations or may not support remount.
+> +    local IFS=,
+> +    for opt in $options; do
+> +        if [ "$opt" = bind ] || [ "$opt" = rbind ]; then
+> +            mount "/mnt-root$mountPoint" -o "remount,$optionsPrefixed"
+> +            return
 
-As mentioned, due to being asked to review this PR, I have a preference for the version pinning over embedding a patch in nixpkgs but don't oppose this.
-
-Decision wise it isn't my say at this point regardless.
-
-```
-maintainers = with maintainers; [ iammrinal0 marcusramberg pradyuman stephenmw zimbatm ];
-```
-
-since you are a maintainer feel free to merge (or request me to merge) as is.
+There's no case in which mount options are specified multiple times (or in multiple ways, e.g. both `bind` and `rbind`), correct? Otherwise I worry an early return would be bad.

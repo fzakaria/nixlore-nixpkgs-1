@@ -1,44 +1,33 @@
-From: "montchr" <montchr@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] beets: 2.0.0 -> 2.2.0
-Date: Fri, 22 Nov 2024 16:40:54 +0000
-Message-ID: <358086.c2494195502@nixpkgs.nixlore.dev>
-In-Reply-To: <358086@nixpkgs.nixlore.dev>
-References: <358086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rekor-cli: 1.3.6 -> 1.3.7
+Date: Fri, 22 Nov 2024 16:41:33 +0000
+Message-ID: <358062.r2455021747@nixpkgs.nixlore.dev>
+In-Reply-To: <358062@nixpkgs.nixlore.dev>
+References: <358062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358086#issuecomment-2494195502
-X-GitHub-Login: montchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358062#pullrequestreview-2455021747
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+I did a quick test on Linux x86_64 and aarch64, everything looks good.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 358086`
+Command: `nixpkgs-review pr 358062`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- beetsPackages.alternatives
-- beetsPackages.alternatives.dist
-- beetsPackages.beets-minimal
-- beetsPackages.beets-minimal.dist
-- beetsPackages.beets-minimal.doc
-- beetsPackages.beets-minimal.man
-- beetsPackages.copyartifacts
-- beetsPackages.copyartifacts.dist
+- rekor-cli
+- rekor-server
 
-  :white_check_mark: 8 packages built:
-
-- beets
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- beets.dist
-- beets.doc
-- beets.man
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

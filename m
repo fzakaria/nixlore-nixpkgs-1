@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stu: 0.6.4 -> 0.6.5
-Date: Fri, 22 Nov 2024 13:34:52 +0000
-Message-ID: <358134.r2454469737@nixpkgs.nixlore.dev>
-In-Reply-To: <358134@nixpkgs.nixlore.dev>
-References: <358134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnm: 1.37.2 -> 1.38.1
+Date: Fri, 22 Nov 2024 13:36:53 +0000
+Message-ID: <358132.r2454474310@nixpkgs.nixlore.dev>
+In-Reply-To: <358132@nixpkgs.nixlore.dev>
+References: <358132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358134#pullrequestreview-2454469737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358132#pullrequestreview-2454474310
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

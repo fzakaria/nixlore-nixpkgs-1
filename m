@@ -1,10 +1,12 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libstroke: fix build with gcc14
-Date: Fri, 22 Nov 2024 13:41:25 +0000
-Message-ID: <358142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libstroke: fix build with gcc14
+Date: Fri, 22 Nov 2024 13:41:26 +0000
+Message-ID: <358142.patch.ea103a02af2b@nixpkgs.nixlore.dev>
+In-Reply-To: <358142@nixpkgs.nixlore.dev>
+References: <358142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358142/commits/ea103a02af2bdd57a9ee4e54fd4d83ee15bd0578
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 > stroke.c:267:5: error: implicit declaration of function 'strcpy'
 
-fix by including `string.h`. code seems abandoned but is still used by a handful of packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix by including `string.h`. code seems abandoned but is still used by a
+handful of packages.
 ---
+ pkgs/by-name/li/libstroke/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358142
-base-commit: 13c5dc6e5280bd9cb4f67572a71e4886d28db21a
+diff --git a/pkgs/by-name/li/libstroke/package.nix b/pkgs/by-name/li/libstroke/package.nix
+index 2231adbf80cc..d3f44a038105 100644
+--- a/pkgs/by-name/li/libstroke/package.nix
++++ b/pkgs/by-name/li/libstroke/package.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0bbpqzsqh9zrc6cg62f6vp1p4dzvv37blsd0gdlzdskgwvyzba8d";
+   };
+ 
++  postPatch = ''
++    sed -i 1i'#include <string.h>' libstroke/stroke.c
++  '';
++
+   nativeBuildInputs = [ automake autoconf ];
+   buildInputs = [ libX11 ];
+ 

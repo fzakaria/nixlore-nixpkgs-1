@@ -1,43 +1,64 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "YR-ZR0" <YR-ZR0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.soap: re-add soap patch
-Date: Fri, 22 Nov 2024 17:33:28 +0000
-Message-ID: <358207.patch.7ca49469b80a@nixpkgs.nixlore.dev>
-In-Reply-To: <358207@nixpkgs.nixlore.dev>
-References: <358207@nixpkgs.nixlore.dev>
+Subject: Kitty - finder does not have permission to open null
+Date: Fri, 22 Nov 2024 17:34:42 +0000
+Message-ID: <358208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358207/commits/7ca49469b80ae93fd71f69ab123030750ef8d7ae
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358208
+X-GitHub-Login: YR-ZR0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #358188
+## Describe the bug
 
-But only for 8.3 since there's no release with this patch included. On
-PHP 8.4 it's already there.
-Partial revert of 080b8f1f576d278a58319cfa35a41813fbe4c244.
+kitty terminal does not launch on MacOS Sequoia 15.1.1, launching the kitty.app file in any way results in 
+`The application Finder/Dock does not have permission to open "(null)".`
 
-(cherry picked from commit ab6c0b73558fedfe7fed6e7205f4e4a701eb304f)
+## Steps To Reproduce
+
+Steps to reproduce the behaviour:
+
+1. define kitty as a package in your nix config
+2. run `darwin-rebuild switch --flake flake.nix`
+3. Attempt to launch kitty in any form using the app entry
+
+## Expected behaviour
+
+Kitty Launches successfully
+
+## Additional context
+
+Kitty was launching before the latest update to 15.1.1
+
+There were some under-the-hood changes made to how Apple runs unsigned software
+https://developer.apple.com/news/?id=saqachfa
+
+Some steps tried were:
+- running `codesign` to resign the app
+- Running `xattr` to remove any kind of marker, such as the quarantine marker
+
+## Metadata
+```
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.9`
+ - nixpkgs: `/nix/store/69bhrhj8imx84l6zvdz0zmh3qc8ykwvd-source
+```
+## Notify maintainers
+@Luflosi @rvolosatovs @tex @kashw2 
 ---
- pkgs/top-level/php-packages.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 95772c0afc1c..fb826f84825d 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -682,6 +682,13 @@ in {
-               url = "https://github.com/php/php-src/commit/4fe821311cafb18ca8bdf20b9d796c48a13ba552.patch";
-               hash = "sha256-YC3I0BQi3o3+VmRu/UqpqPpaSC+ekPqzbORTHftbPvY=";
-             })
-+          ]
-+          ++ lib.optionals (lib.versionAtLeast php.version "8.3" && lib.versionOlder php.version "8.4") [
-+            # https://github.com/php/php-src/pull/16733 (fix soap test)
-+            (fetchpatch {
-+              url = "https://github.com/php/php-src/commit/5c308d61db104854e4ff84ab123e3ea56e1b4046.patch";
-+              hash = "sha256-xQ4Sg4kL0cgHYauRW2AzGgFXfcqtxeRVhI9zNh7CsoM=";
-+            })
-           ];
-         }
-         {
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358208

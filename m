@@ -1,17 +1,17 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supermariowar: 2023-unstable-2024-09-21 -> 2023-unstable-2024-10-17
-Date: Fri, 22 Nov 2024 12:53:47 +0000
-Message-ID: <357948.r2454378942@nixpkgs.nixlore.dev>
-In-Reply-To: <357948@nixpkgs.nixlore.dev>
-References: <357948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.strawberry-graphql: 0.243.1 -> 0.251.0
+Date: Fri, 22 Nov 2024 12:56:05 +0000
+Message-ID: <357872.r2454384995@nixpkgs.nixlore.dev>
+In-Reply-To: <357872@nixpkgs.nixlore.dev>
+References: <357872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357948#pullrequestreview-2454378942
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357872#pullrequestreview-2454384995
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: theobori <theobori@users.noreply.github.com>
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>

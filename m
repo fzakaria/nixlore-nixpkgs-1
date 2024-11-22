@@ -1,23 +1,23 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.bash_env: init at 0.13.0
-Date: Fri, 22 Nov 2024 13:45:00 +0000
-Message-ID: <343036.c2493804251@nixpkgs.nixlore.dev>
-In-Reply-To: <343036@nixpkgs.nixlore.dev>
-References: <343036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poac: 0.5.1 -> 0.10.1
+Date: Fri, 22 Nov 2024 19:23:29 +0000
+Message-ID: <342790.c2494628244@nixpkgs.nixlore.dev>
+In-Reply-To: <342790@nixpkgs.nixlore.dev>
+References: <342790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343036#issuecomment-2493804251
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342790#issuecomment-2494628244
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I submitted a PR for the `bash-env-json` package #358140
+Thank you for the changes.
 
-Once merged it can be used with the bash-env-nushell (module) to implement a `programs.nushell` NixOS module.
+Please change your PR to only contain one commit whose message adheres to the guidelines: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
 
-0.9.1 can't process files that set PATH to something that has no required binaries. But it will work on files like `/etc/profiles/per-user/nix/etc/profile.d/hm-session-vars.sh` so `home-manager` can start implementing nushell support with 0.9.1
+I also have a suggestion, if it is doable:
+you use the leaveDotGit option of fetchFromGithub, which should really be avoided, because despite all the work it does it does there is no guarantee that the downloaded source will be deterministic. You use this option so that the executable can embed its version. The makefile presumably calls git to generate a C file with the version as a constant. If possible you should replace that by creating the file yourself in preConfigure with the nix variable `${version}` like here:
+https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/servers/osmocom/libasn1c/default.nix#L20-L22
 
-0.9.2 is coming soon with a fix: #358950
-
-After that a `nushell` NixOS module will also be possible.
+Then you can remove the leaveDotGit option (and change the hash of the source).

@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Fri, 22 Nov 2024 14:58:33 +0000
-Message-ID: <357717.c2493952528@nixpkgs.nixlore.dev>
-In-Reply-To: <357717@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cargo-pgrx: drop obsolete versions
+Date: Fri, 22 Nov 2024 15:00:40 +0000
+Message-ID: <357670.r2454670879@nixpkgs.nixlore.dev>
+In-Reply-To: <357670@nixpkgs.nixlore.dev>
+References: <357670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#issuecomment-2493952528
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357670#pullrequestreview-2454670879
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we'd have https://github.com/NixOS/nixpkgs/issues/350162 where we could simply assert that a VAAPI driver is configured.
+Approved.
 
-For now it'd be best if the option description had a `:::{.note}` that informs the user that they must ensure VAAPI works on their machine.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

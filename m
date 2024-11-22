@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invidious fails to load
-Date: Thu, 21 Nov 2024 22:31:47 +0000
-Message-ID: <336358.closed.1732228307@nixpkgs.nixlore.dev>
-In-Reply-To: <336358@nixpkgs.nixlore.dev>
-References: <336358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {apache,caddy,nginx}: not "before" ACME certs using DNS validation
+Date: Fri, 22 Nov 2024 11:42:03 +0000
+Message-ID: <336412.rc1853783107@nixpkgs.nixlore.dev>
+In-Reply-To: <336412.patch.3c2e82337dd2@nixpkgs.nixlore.dev>
+References: <336412@nixpkgs.nixlore.dev> <336412.patch.3c2e82337dd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/336358
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412#discussion_r1853783107
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -1209,10 +1211,10 @@ in
+>          '';
+>        }
+>      ] ++ map (name: mkCertOwnershipAssertion {
+> -      inherit (cfg) group user;
+>        cert = config.security.acme.certs.${name};
+>        groups = config.users.groups;
+> -    }) dependentCertNames;
+> +      services = [ config.systemd.services.nginx ] ++ lib.optional (cfg.enableReload || vhostCertNames != []) config.systemd.services.nginx-config-reload;
+
+nginx-config-reload service doesn't have serviceConfig.User, resolving in `error: attribute 'User' missing`

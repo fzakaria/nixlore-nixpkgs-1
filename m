@@ -1,17 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: 1.31.2 -> 1.31.3
-Date: Fri, 22 Nov 2024 12:32:30 +0000
-Message-ID: <354942.c2493655599@nixpkgs.nixlore.dev>
-In-Reply-To: <354942@nixpkgs.nixlore.dev>
-References: <354942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dprint: 0.47.2 -> 0.47.6 and add version test
+Date: Fri, 22 Nov 2024 13:30:07 +0000
+Message-ID: <354977.c2493774255@nixpkgs.nixlore.dev>
+In-Reply-To: <354977@nixpkgs.nixlore.dev>
+References: <354977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354942#issuecomment-2493655599
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354977#issuecomment-2493774255
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vkquake
+## `nixpkgs-review` result
 
-(internal ofborg error)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354977`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dprint

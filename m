@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix sed -ie and friends
-Date: Fri, 22 Nov 2024 20:54:10 +0000
-Message-ID: <356770.merged.1732308850@nixpkgs.nixlore.dev>
-In-Reply-To: <356770@nixpkgs.nixlore.dev>
-References: <356770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
+Date: Fri, 22 Nov 2024 21:01:56 +0000
+Message-ID: <357052.c2494793395@nixpkgs.nixlore.dev>
+In-Reply-To: <357052@nixpkgs.nixlore.dev>
+References: <357052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356770
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#issuecomment-2494793395
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9bc900c020a2e410496ad53481950ff6773d179c.
+I went through this PR line-by-line again, LGTM. Can't approve myself, though ;)

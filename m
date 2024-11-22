@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] penguin-subtitle-player: init at 1.6.0
-Date: Wed, 13 Nov 2024 11:41:44 +0000
-Message-ID: <331312.r2432842324@nixpkgs.nixlore.dev>
-In-Reply-To: <331312@nixpkgs.nixlore.dev>
-References: <331312@nixpkgs.nixlore.dev>
+Subject: Re: OrganicMaps shows only black screen
+Date: Fri, 22 Nov 2024 17:38:27 +0000
+Message-ID: <331344.c2494393965@nixpkgs.nixlore.dev>
+In-Reply-To: <331344@nixpkgs.nixlore.dev>
+References: <331344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331312#pullrequestreview-2432842324
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331344#issuecomment-2494393965
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like it's starting to affect other packages https://github.com/flathub/app.organicmaps.desktop/issues/83
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Hopefully this will get the issue some attention

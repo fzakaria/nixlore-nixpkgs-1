@@ -1,41 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.homeassistant-stubs: 2024.11.2 -> 2024.11.3
-Date: Fri, 22 Nov 2024 19:49:12 +0000
-Message-ID: <358242.patch.e63248fa8929@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant-custom-lovelace-modules.mushroom: 4.1.1 -> 4.2.0
+Date: Fri, 22 Nov 2024 19:49:13 +0000
+Message-ID: <358242.patch.5236e4e46cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <358242@nixpkgs.nixlore.dev>
 References: <358242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358242/commits/e63248fa8929475d178261ceea0a0cbbd0c68510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358242/commits/5236e4e46cb26f62f0dce0e419a98d38ad10555c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2024.11.3
+https://github.com/piitaya/lovelace-mushroom/releases/tag/v4.2.0
 ---
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/mushroom/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 3f7c19381d2e..9dcf47815bb7 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
+index 65e56d0746f3..e257f96db6b3 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
+@@ -5,16 +5,16 @@
  
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2024.11.2";
-+  version = "2024.11.3";
-   pyproject = true;
+ buildNpmPackage rec {
+   pname = "mushroom";
+-  version = "4.1.1";
++  version = "4.2.0";
  
-   disabled = python.version != home-assistant.python.version;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-P9fhFl91IJyRCacJ5lDJu036hgzcNMCF7LO4Brv4P6c=";
-+    hash = "sha256-wctoMEduYZxGiSNgZWq4OPgBaiykwTY7FP8PhRsMh0I=";
+   src = fetchFromGitHub {
+     owner = "piitaya";
+     repo = "lovelace-mushroom";
+     rev = "v${version}";
+-    hash = "sha256-d38FyJ3pQ6L0AY2j6aTB8CRxJt8LDgT1A9ZpMoQgbXo=";
++    hash = "sha256-nUGRn5fRP47F3+/wpU9j2HfAliz94O8GkS7jB+07bKE=";
    };
  
-   build-system = [
+-  npmDepsHash = "sha256-9i7pJh1dmhKobGFcLvZlc0JfaygwVuBvm6ttphl7SWg=";
++  npmDepsHash = "sha256-62wYR7Qkmcb4f2dWe6M3HMvrX9GyinNdTz0JeuismiA=";
+ 
+   installPhase = ''
+     runHook preInstall

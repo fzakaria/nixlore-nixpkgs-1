@@ -1,15 +1,15 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "chrishrb" <chrishrb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waagent: downgrade Python to 3.11
-Date: Fri, 22 Nov 2024 09:46:41 +0000
-Message-ID: <355176.closed.1732268801@nixpkgs.nixlore.dev>
-In-Reply-To: <355176@nixpkgs.nixlore.dev>
-References: <355176@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ghostscript-10.04.0
+Date: Fri, 22 Nov 2024 09:54:41 +0000
+Message-ID: <355377.c2493363498@nixpkgs.nixlore.dev>
+In-Reply-To: <355377@nixpkgs.nixlore.dev>
+References: <355377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355176
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355377#issuecomment-2493363498
+X-GitHub-Login: chrishrb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+how can I apply this fix from #358079 in my current config which uses nixos-unstable for all ghostscript dependencies till this PR is merged?

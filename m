@@ -1,8 +1,8 @@
 From: "Deathraymind" <Deathraymind@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Contribute to nixos formated the list
-Date: Fri, 22 Nov 2024 22:46:32 +0000
-Message-ID: <357848.reopened.1732315592@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 22:47:08 +0000
+Message-ID: <357848.closed.1732315628@nixpkgs.nixlore.dev>
 In-Reply-To: <357848@nixpkgs.nixlore.dev>
 References: <357848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

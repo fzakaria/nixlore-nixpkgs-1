@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bililiverecorder: 2.12.0 -> 2.13.0
-Date: Fri, 22 Nov 2024 16:56:20 +0000
-Message-ID: <358199.patch.832aeacb1851@nixpkgs.nixlore.dev>
-In-Reply-To: <358199@nixpkgs.nixlore.dev>
-References: <358199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.servant-auth-server: unbreak
+Date: Fri, 22 Nov 2024 16:56:27 +0000
+Message-ID: <358193.rc1854288256@nixpkgs.nixlore.dev>
+In-Reply-To: <358193.patch.5e104797bad0@nixpkgs.nixlore.dev>
+References: <358193@nixpkgs.nixlore.dev> <358193.patch.5e104797bad0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358199/commits/832aeacb18514f58a711072587b8d1e7a6af01f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358193#discussion_r1854288256
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bililiverecorder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -382,6 +382,9 @@ self: super: ({
+>      '';
+>    }) super.di-core;
+>  
+> +  # Requires /usr/bin/security which breaks sandbox
+> +  servant-auth-server = dontCheck super.servant-auth-server;
+> +
 
-diff --git a/pkgs/by-name/bi/bililiverecorder/package.nix b/pkgs/by-name/bi/bililiverecorder/package.nix
-index 5a1dcf4f2e79..3efa80e687ea 100644
---- a/pkgs/by-name/bi/bililiverecorder/package.nix
-+++ b/pkgs/by-name/bi/bililiverecorder/package.nix
-@@ -13,8 +13,8 @@ let
-     aspnetcore_6_0
-   ];
- 
--  version = "2.12.0";
--  hash = "sha256-2usiJTGA2FcJ9HBs3RDiARfC2yv/UqBgmT+z5F5Y7w0=";
-+  version = "2.13.0";
-+  hash = "sha256-4OQ2gut/eLk4CXRN5E3Z8XobXsT3bSmtmJEcHzHcz/0=";
- 
- in
- stdenv.mkDerivation {
+Morally this needs `__darwinAllowLocalNetworking = true;`, but since the tests only build outside of the sandbox anyway it has no effect.

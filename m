@@ -1,17 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: 3.5.1 -> 3.6.0
-Date: Fri, 22 Nov 2024 12:50:19 +0000
-Message-ID: <357914.r2454372543@nixpkgs.nixlore.dev>
-In-Reply-To: <357914@nixpkgs.nixlore.dev>
-References: <357914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supermariowar: 2023-unstable-2024-09-21 -> 2023-unstable-2024-10-17
+Date: Fri, 22 Nov 2024 12:53:47 +0000
+Message-ID: <357948.r2454378942@nixpkgs.nixlore.dev>
+In-Reply-To: <357948@nixpkgs.nixlore.dev>
+References: <357948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357914#pullrequestreview-2454372543
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357948#pullrequestreview-2454378942
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+Reviewed-by: theobori <theobori@users.noreply.github.com>

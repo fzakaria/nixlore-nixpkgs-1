@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/test-driver: apply ruff check suggestions
-Date: Fri, 22 Nov 2024 15:01:08 +0000
-Message-ID: <358150.c2493958175@nixpkgs.nixlore.dev>
-In-Reply-To: <358150@nixpkgs.nixlore.dev>
-References: <358150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: update docs with extraPlugins to extensions rename
+Date: Fri, 22 Nov 2024 15:01:41 +0000
+Message-ID: <358159.r2454673285@nixpkgs.nixlore.dev>
+In-Reply-To: <358159@nixpkgs.nixlore.dev>
+References: <358159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358150#issuecomment-2493958175
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358159#pullrequestreview-2454673285
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please add `nixosTests.nixos-test-driver` into ruffs passthru tests.
+Approved.
 
-It's an attrset, does it work that way?
+Thanks!
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

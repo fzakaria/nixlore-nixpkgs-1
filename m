@@ -1,27 +1,27 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "SnakeOPM" <SnakeOPM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] desk-exec: init at 1.0.2
-Date: Fri, 22 Nov 2024 04:22:02 +0000
-Message-ID: <356280.rc1853264316@nixpkgs.nixlore.dev>
-In-Reply-To: <356280.rc1853068462@nixpkgs.nixlore.dev>
-References: <356280@nixpkgs.nixlore.dev> <356280.rc1853068462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Fri, 22 Nov 2024 05:18:59 +0000
+Message-ID: <356339.rc1853298963@nixpkgs.nixlore.dev>
+In-Reply-To: <356339.rc1853104012@nixpkgs.nixlore.dev>
+References: <356339@nixpkgs.nixlore.dev> <356339.rc1853104012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356280#discussion_r1853264316
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#discussion_r1853298963
+X-GitHub-Login: SnakeOPM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/desk-exec/package.nix b/pkgs/by-name/de/desk-exec/package.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
+> @@ -96,34 +98,79 @@ in
 > [...]
-> +
-> +  cargoHash = "sha256-pK1WDtGkpPZgFwEm59TqoH7EkKPQivNuvsiOG0dbum4=";
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = ''
-> +    pushd target/${stdenv.hostPlatform.config}/release/dist
-> +      installShellCompletion desk-exec.{bash,fish}
+>              message = "You have to specify zapret parameters. See the params option's description.";
+>            }
+> +          {
+> +            assertion = cfg.udpSupport -> (builtins.length cfg.udpPorts) != 0;
+> +            message = "You have to specify UDP ports or disable UDP support.";
+> +          }
+> +          {
+> +            assertions = !cfg.configureFirewall || !config.networking.nftables.enable;
 
-Did you forget to push?
+Thank you, I left the review an hour before you fixed it, sorry for slight inconvenience

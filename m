@@ -1,27 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/omnom: init module
-Date: Fri, 22 Nov 2024 11:47:42 +0000
-Message-ID: <357830.rc1853794712@nixpkgs.nixlore.dev>
-In-Reply-To: <357830.rc1852373322@nixpkgs.nixlore.dev>
-References: <357830@nixpkgs.nixlore.dev> <357830.rc1852373322@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.typerep:_0.17.0_=E2=86=92_0.17.1?=
+Date: Fri, 22 Nov 2024 11:51:29 +0000
+Message-ID: <357929.merged.1732276289@nixpkgs.nixlore.dev>
+In-Reply-To: <357929@nixpkgs.nixlore.dev>
+References: <357929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1853794712
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357929
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +    # If the service user is not dynamic, a normal group must exist
-> +    users.groups = lib.mkIf ((!isDynamicUser) && (cfg.group == "omnom")) { omnom = { }; };
-> +
-> +    systemd.tmpfiles.rules = lib.mkIf (cfg.dataDir != "/var/lib/omnom") (
-> +      [
-> +        "d ${cfg.dataDir}                       0750 ${cfg.user} ${cfg.group} - -"
-> +        "d ${cfg.dataDir}/static                0750 ${cfg.user} ${cfg.group} - -"
-> +        "d ${cfg.dataDir}/static/data           0750 ${cfg.user} ${cfg.group} - -"
-
-This has already been addressed, I just miss it.
+Merged into master as 0bdc21db7b5ef621ebe8c41ce273114d39b95d8b.

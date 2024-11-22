@@ -1,77 +1,49 @@
-From: =?utf-8?q?Basile_Cl=C3=A9ment?= <basile.clement@ocamlpro.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.menhir: support --suggest-menhirLib
-Date: Fri, 22 Nov 2024 13:54:30 +0000
-Message-ID: <358146.patch.32a6049ad5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <358146@nixpkgs.nixlore.dev>
-References: <358146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycparser: fix test failures
+Date: Fri, 22 Nov 2024 13:56:15 +0000
+Message-ID: <358147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358146/commits/32a6049ad5fc6d418a1b193310078b3ab25993de
-X-GitHub-Login: bclement-ocp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358147
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-menhir provides a `--suggest-menhirLib` option that tries to infer the
-path of the menhir library from the path of the menhir binary.
+The check phase failed for pkgsStatic because "cpp" or "gcc" could not be found.
+Replace "cpp" and "gcc" usage by `${gcc}/bin/{cpp,gcc}` to fix the tests.
 
-Since the menhir library and the menhir binary are built as different
-derivations, this does not work.
+## Things done
 
-This patch hardcodes the location of the menhir library into the menhir
-binary, making `--suggest-menhirLib` work.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] x86_64-unknown-linux-musl
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../ocaml-modules/menhir/default.nix          |  9 ++++++++-
- .../menhir/menhir-suggest-menhirLib.patch     | 19 +++++++++++++++++++
- 2 files changed, 27 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/ocaml-modules/menhir/menhir-suggest-menhirLib.patch
 
-diff --git a/pkgs/development/ocaml-modules/menhir/default.nix b/pkgs/development/ocaml-modules/menhir/default.nix
-index afe2d5cf593a..04e80d69ebd0 100644
---- a/pkgs/development/ocaml-modules/menhir/default.nix
-+++ b/pkgs/development/ocaml-modules/menhir/default.nix
-@@ -1,4 +1,4 @@
--{ buildDunePackage
-+{ buildDunePackage, substituteAll, ocaml
- , menhirLib, menhirSdk
- }:
- 
-@@ -11,6 +11,13 @@ buildDunePackage rec {
- 
-   buildInputs = [ menhirLib menhirSdk ];
- 
-+  patches = [
-+    (substituteAll {
-+      src = ./menhir-suggest-menhirLib.patch;
-+      libdir = "${menhirLib}/lib/ocaml/${ocaml.version}/site-lib/menhirLib";
-+    })
-+  ];
-+
-   meta = menhirSdk.meta // {
-     description = "LR(1) parser generator for OCaml";
-     mainProgram = "menhir";
-diff --git a/pkgs/development/ocaml-modules/menhir/menhir-suggest-menhirLib.patch b/pkgs/development/ocaml-modules/menhir/menhir-suggest-menhirLib.patch
-new file mode 100644
-index 000000000000..e580d5d7aaa8
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/menhir/menhir-suggest-menhirLib.patch
-@@ -0,0 +1,19 @@
-+diff --git a/src/installation.ml b/src/installation.ml
-+index 3c64e395..be7d6e7b 100644
-+--- a/src/installation.ml
-++++ b/src/installation.ml
-+@@ -39,13 +39,4 @@ let rec normalize fn =
-+    and hope that it is of the form [.../bin/menhir]. We change this to
-+    [.../lib/menhirLib], and hope that this is where MenhirLib is installed. *)
-+ 
-+-let libdir () =
-+-  let root =
-+-    Sys.executable_name
-+-    |> normalize
-+-    |> Filename.dirname (* remove [menhir] *)
-+-    |> Filename.dirname (* remove [bin] *)
-+-  in
-+-  Filename.concat
-+-    root
-+-    (Filename.concat "lib" "menhirLib")
-++let libdir () = ignore normalize; "@libdir@"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358147
+base-commit: 17b91ea652133dc766a5c931e10bc2aa115eb69d

@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clprover: move to by-name, windows and aarch compatability
-Date: Thu, 21 Nov 2024 19:18:46 +0000
-Message-ID: <345647.rc1852718084@nixpkgs.nixlore.dev>
-In-Reply-To: <345647.patch.5f735946bebf@nixpkgs.nixlore.dev>
-References: <345647@nixpkgs.nixlore.dev> <345647.patch.5f735946bebf@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 09:02:07 +0000
+Message-ID: <345647.rc1853546398@nixpkgs.nixlore.dev>
+In-Reply-To: <345647.rc1852718084@nixpkgs.nixlore.dev>
+References: <345647@nixpkgs.nixlore.dev> <345647.rc1852718084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345647#discussion_r1852718084
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345647#discussion_r1853546398
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ mgttlinger ];
 > +    platforms = with lib.platforms; linux ++ windows;
 
-Nit: This is the more commonly used format
-
-```suggestion
-    platforms = with lib.platforms; [
-      linux
-      windows
-    ];
-```
+That doesn't type as both `linux` and `windows` are lists of platform strings.

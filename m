@@ -1,84 +1,48 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "bpeetz" <bpeetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ant: change ant home to $out/share
-Date: Fri, 22 Nov 2024 17:27:34 +0000
-Message-ID: <358204.patch.df901165cd95@nixpkgs.nixlore.dev>
-In-Reply-To: <358204@nixpkgs.nixlore.dev>
-References: <358204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-desktop-portal-termfilechooser: init at 0-unstable-2021-07-14
+Date: Fri, 22 Nov 2024 17:28:46 +0000
+Message-ID: <358205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358204/commits/df901165cd95d7183af191eeff8b4fb75c48ec85
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358205
+X-GitHub-Login: bpeetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything in the Ant home is platform-agnostic (JARs),
-so it should go to $out/share.
+This is the patch of the termfilechooser package from #277531 applied to current master.
+Closes #213438.
 
-Debian puts the Ant home into /usr/share as well, so this
-is not unprecedented:
-https://salsa.debian.org/java-team/ant/-/blob/31d9fc0a76ac991509fcfc537ffc3dbf61ebc41d/debian/README.Debian
+## Things done
 
-Fedora does too:
-https://src.fedoraproject.org/rpms/ant/blob/20b8a9a5596a5fd2b12c1d6f922f4502450db674/f/ant.spec#_39
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-And Arch Linux:
-https://gitlab.archlinux.org/archlinux/packaging/packages/ant/-/blob/e8e0ddb82105f16cd7d8153091c2c6f527d9b371/PKGBUILD#L59
-
-And Gentoo:
-https://gitweb.gentoo.org/repo/gentoo.git/tree/dev-java/ant/ant-1.10.15.ebuild?id=55bcd350a89469eac0af4bfafe464050d01154e0#n381
-
-And probably more, I stopped looking :)
 ---
- pkgs/by-name/an/ant/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
-index 1209746f7a78..073c14a0b57e 100644
---- a/pkgs/by-name/an/ant/package.nix
-+++ b/pkgs/by-name/an/ant/package.nix
-@@ -24,27 +24,27 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/lib/ant
--    mv * $out/lib/ant/
-+    mkdir -p $out/bin $out/share/ant
-+    mv * $out/share/ant/
- 
-     # Get rid of the manual (35 MiB).  Maybe we should put this in a
-     # separate output.  Keep the antRun script since it's vanilla sh
-     # and needed for the <exec/> task (but since we set ANT_HOME to
-     # a weird value, we have to move antRun to a weird location).
-     # Get rid of the other Ant scripts since we provide our own.
--    mv $out/lib/ant/bin/antRun $out/bin/
--    rm -rf $out/lib/ant/{manual,bin,WHATSNEW}
--    mkdir $out/lib/ant/bin
--    mv $out/bin/antRun $out/lib/ant/bin/
-+    mv $out/share/ant/bin/antRun $out/bin/
-+    rm -rf $out/share/ant/{manual,bin,WHATSNEW}
-+    mkdir $out/share/ant/bin
-+    mv $out/bin/antRun $out/share/ant/bin/
- 
-     # Install ant-contrib.
-     unpackFile $contrib
--    cp -p ant-contrib/ant-contrib-*.jar $out/lib/ant/lib/
-+    cp -p ant-contrib/ant-contrib-*.jar $out/share/ant/lib/
- 
-     cat >> $out/bin/ant <<EOF
-     #! ${stdenv.shell} -e
- 
--    ANT_HOME=$out/lib/ant
-+    ANT_HOME=$out/share/ant
- 
-     # Find the JDK by looking for javac.  As a fall-back, find the
-     # JRE by looking for java.  The latter allows just the JRE to be
-@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    home = "${finalAttrs.finalPackage}/lib/ant";
-+    home = "${finalAttrs.finalPackage}/share/ant";
-     updateScript = gitUpdater {
-       rev-prefix = "rel/";
-       url = "https://gitbox.apache.org/repos/asf/ant";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358205
+base-commit: 14ac480f28a8141b2cae4fda633b01772f21a136

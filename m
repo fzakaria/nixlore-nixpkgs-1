@@ -1,32 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
-Date: Fri, 22 Nov 2024 17:10:27 +0000
-Message-ID: <358029.c2494310618@nixpkgs.nixlore.dev>
-In-Reply-To: <358029@nixpkgs.nixlore.dev>
-References: <358029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.clion: 2024.2.3 -> 2024.3
+Date: Fri, 22 Nov 2024 17:14:59 +0000
+Message-ID: <357916.c2494324329@nixpkgs.nixlore.dev>
+In-Reply-To: <357916@nixpkgs.nixlore.dev>
+References: <357916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029#issuecomment-2494310618
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357916#issuecomment-2494324329
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the purpose is to strip off propagation, you can do so in your nix-shell:
-```nix
-let
-  pkgs = import <nixpkgs> {};
-  ruff = pkgs.runCommandNoCC "ruff" {} ''
-    mkdir -p $out/bin
-    ln -s ${pkgs.ruff}/bin/ruff $out/bin
-  '';
-
-in
-  pkgs.mkShell {
-    buildInputs = [ ruff  ];
-}
-```
-```
-$ nix-shell --command 'env| grep -i python'
-$
-```
+Converted to draft, seems like this also updated .NET to 8, so it needs more changes.

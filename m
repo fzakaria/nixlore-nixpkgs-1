@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Fri, 22 Nov 2024 22:34:23 +0000
-Message-ID: <355053.rc1854805387@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 22:38:32 +0000
+Message-ID: <355053.rc1854807905@nixpkgs.nixlore.dev>
 In-Reply-To: <355053.rc1854703397@nixpkgs.nixlore.dev>
 References: <355053@nixpkgs.nixlore.dev> <355053.rc1854703397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1854805387
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1854807905
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,5 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,16 @@
 > +{
 
-ok, lets add `win32`.
-If yarn adds support for further platforms, we can add those, but we will need to re-validate all of the hashes involved. Hopefully this will be very rarely the case..
+I thought the idea is that packages can’t include any platforms other than the ones Yarn supports, so no existing FOD should change as long as we keep up with Yarn? Or can packages on npm reference other platforms and Yarn just can’t support fetching them?

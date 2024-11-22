@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
-Date: Thu, 21 Nov 2024 22:07:55 +0000
-Message-ID: <344225.r2452847598@nixpkgs.nixlore.dev>
-In-Reply-To: <344225@nixpkgs.nixlore.dev>
-References: <344225@nixpkgs.nixlore.dev>
+Subject: Re: frigate requires ffmpeg-full
+Date: Fri, 22 Nov 2024 08:54:27 +0000
+Message-ID: <344114.c2493226990@nixpkgs.nixlore.dev>
+In-Reply-To: <344114@nixpkgs.nixlore.dev>
+References: <344114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#pullrequestreview-2452847598
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344114#issuecomment-2493226990
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+As it turns out, cuda-llvm doesn't pull in LLVM into the runtime closure.
+
+Fixed by https://github.com/NixOS/nixpkgs/pull/354952.

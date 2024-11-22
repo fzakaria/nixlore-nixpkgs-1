@@ -1,22 +1,41 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymanopt: 2.2.0-unstable-2024-07-10 -> 2.2.1
-Date: Fri, 22 Nov 2024 19:17:35 +0000
-Message-ID: <358232.c2494617533@nixpkgs.nixlore.dev>
-In-Reply-To: <358232@nixpkgs.nixlore.dev>
-References: <358232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcsan2pdf: update and pin tesseract version
+Date: Fri, 22 Nov 2024 19:18:49 +0000
+Message-ID: <358158.c2494619336@nixpkgs.nixlore.dev>
+In-Reply-To: <358158@nixpkgs.nixlore.dev>
+References: <358158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358232#issuecomment-2494617533
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358158#issuecomment-2494619336
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 358232` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  4 packages built:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- python311Packages.pymanopt
-- python311Packages.pymanopt.dist
-- python312Packages.pymanopt
-- python312Packages.pymanopt.dist
+Command: `nixpkgs-review pr 358158`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gscan2pdf
+- gscan2pdf.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gscan2pdf
+- gscan2pdf.man
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

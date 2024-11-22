@@ -1,16 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayclip: init at 0.4.2
-Date: Fri, 22 Nov 2024 06:33:21 +0000
-Message-ID: <357267.c2492968937@nixpkgs.nixlore.dev>
-In-Reply-To: <357267@nixpkgs.nixlore.dev>
-References: <357267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: Build as a standalone without Python
+Date: Fri, 22 Nov 2024 07:57:04 +0000
+Message-ID: <357113.rc1853430686@nixpkgs.nixlore.dev>
+In-Reply-To: <357113.rc1853091532@nixpkgs.nixlore.dev>
+References: <357113@nixpkgs.nixlore.dev> <357113.rc1853091532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357267#issuecomment-2492968937
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357113#discussion_r1853430686
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358076
+> diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+> @@ -1,19 +1,18 @@
+> [...]
+> -  python3Packages,
+>    rustPlatform,
+>    versionCheckHook,
+>    nix-update-script,
+>  }:
+>  
+> -python3Packages.buildPythonApplication rec {
+> +stdenv.mkDerivation rec {
+
+> Because I prefer hooks that are easy to reason about to functional abstractions.
+
+I am not sure to understand your point...
+I think that rust packages should be using `buildRustPackage` if possible. For specific and complex cases, we sometimes need to use `mkDerivation`, but here it doesn't look like it's required.

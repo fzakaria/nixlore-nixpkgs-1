@@ -1,19 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: fix gsutil
-Date: Fri, 22 Nov 2024 17:32:02 +0000
-Message-ID: <358015.r2455188151@nixpkgs.nixlore.dev>
-In-Reply-To: <358015@nixpkgs.nixlore.dev>
-References: <358015@nixpkgs.nixlore.dev>
+Subject: Re: CLion does not work when Nova engine is enabled
+Date: Fri, 22 Nov 2024 17:35:14 +0000
+Message-ID: <358012.c2494387493@nixpkgs.nixlore.dev>
+In-Reply-To: <358012@nixpkgs.nixlore.dev>
+References: <358012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358015#pullrequestreview-2455188151
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358012#issuecomment-2494387493
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The same issue (for Rider) also seems to be reported in #358171, with a potential fix in #358178. The root cause is probably #355753.
 
-🎉
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+When applying the patch in the linked PR to Clion (and updating to .NET 8), the issue seems to be fixed in Clion for me.

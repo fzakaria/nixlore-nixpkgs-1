@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nimish-ks" <nimish-ks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] phase: init at 1.18.6
-Date: Fri, 22 Nov 2024 09:34:32 +0000
-Message-ID: <357946.rc1853615522@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 09:37:27 +0000
+Message-ID: <357946.rc1853622526@nixpkgs.nixlore.dev>
 In-Reply-To: <357946.rc1853453275@nixpkgs.nixlore.dev>
 References: <357946@nixpkgs.nixlore.dev> <357946.rc1853453275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853615522
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853622526
+X-GitHub-Login: nimish-ks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    # Convert the SHA256 Hex hash to base64 for SRI
 > +    srihash="$(nix hash to-sri --type sha256 "$sha256sum")"
 
-> Thanks for replying. I'm using the latest `nixos/nix` docker image.
-
-Try running `nix --version` — it would not work if the Nix version is under 2.20. I don't use Docker so I don't know what the default is over there (though I can wager a guess that it's probably 2.18), but Nixpkgs itself uses Nix 2.24 by default so you *should* use `nix hash convert` here.
+> Try running nix --version — it would not work if the Nix version is under 2.20. I don't use Docker so I don't know what the default is over there (though I can wager a guess that it's probably 2.18), but Nixpkgs itself uses Nix 2.24 by default so you should use nix hash convert here.
+```
+# nix --version
+nix (Nix) 2.25.2
+```

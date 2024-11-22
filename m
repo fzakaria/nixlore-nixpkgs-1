@@ -1,50 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pyhanko: 0.25.1 -> 0.25.3
-Date: Fri, 22 Nov 2024 00:44:43 +0000
-Message-ID: <357713.c2492642917@nixpkgs.nixlore.dev>
-In-Reply-To: <357713@nixpkgs.nixlore.dev>
-References: <357713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: use pandoc 3.5
+Date: Fri, 22 Nov 2024 01:39:11 +0000
+Message-ID: <357687.rc1853168081@nixpkgs.nixlore.dev>
+In-Reply-To: <357687.patch.2c034c521677@nixpkgs.nixlore.dev>
+References: <357687@nixpkgs.nixlore.dev> <357687.patch.2c034c521677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713#issuecomment-2492642917
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357687#discussion_r1853168081
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1943,6 +1943,27 @@ self: super: {
+> [...]
+> +      doclayout = self.doclayout_0_5;
+> +      pandoc = self.pandoc_3_5;
+> +      pandoc-lua-engine = self.pandoc-lua-engine_0_3_3.overrideScope (
+> +        self: super: {
+> +          hslua-module-doclayout = self.hslua-module-doclayout_1_2_0;
+> +          lpeg = self.lpeg_1_1_0;
+> +        }
+> +      );
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357713`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- sasview
-- sasview.dist
-
-  :white_check_mark: 20 packages built:
-
-- maigret
-- maigret.dist
-- open-webui
-- open-webui.dist
-- python311Packages.certomancer
-- python311Packages.certomancer.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko-certvalidator
-- python311Packages.pyhanko-certvalidator.dist
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.certomancer
-- python312Packages.certomancer.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko-certvalidator
-- python312Packages.pyhanko-certvalidator.dist
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
+afaict you can flatten this. Just override hslua-module-doclayout in the outer overrideScope and drop the inner overrideScope.

@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Fri, 22 Nov 2024 12:28:41 +0000
-Message-ID: <357717.rc1853840512@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 12:35:09 +0000
+Message-ID: <357717.rc1853848809@nixpkgs.nixlore.dev>
 In-Reply-To: <357717.rc1853080133@nixpkgs.nixlore.dev>
 References: <357717@nixpkgs.nixlore.dev> <357717.rc1853080133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853840512
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853848809
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ffmpegArgs = cfg.settings.ffmpeg.hwaccel_args or "";
 > +  ffmpeg' = if match "/nvidia/" ffmpegArgs != null then pkgs.ffmpeg-full else pkgs.ffmpeg-headless;
 
-This gets backported, so unless the uplift also gets backported I can only make use of this later.
+Theoretically, we could backport. I don't really care what happens on 24.11 w.r.t. ffmpeg-full though, so this would also be fine. I'd just revert this when the time comes to remove ffmpeg-full tree-wide.

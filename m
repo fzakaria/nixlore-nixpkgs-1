@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "carlocab" <carlocab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tubeup: 2023.9.19 -> 2024.11.13
-Date: Fri, 22 Nov 2024 06:14:57 +0000
-Message-ID: <355829.merged.1732256097@nixpkgs.nixlore.dev>
-In-Reply-To: <355829@nixpkgs.nixlore.dev>
-References: <355829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix installCheck on aarch64-darwin
+Date: Fri, 22 Nov 2024 06:46:08 +0000
+Message-ID: <355853.c2492983269@nixpkgs.nixlore.dev>
+In-Reply-To: <355853@nixpkgs.nixlore.dev>
+References: <355853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355829
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355853#issuecomment-2492983269
+X-GitHub-Login: carlocab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a10e94864020c2217ae873a4b7abfa6b4ac941f4.
+This should fix it: #358079

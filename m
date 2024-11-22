@@ -1,27 +1,39 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: do not allow version skew when cross-building gcc
-Date: Thu, 21 Nov 2024 23:04:52 +0000
-Message-ID: <352821.rc1853063252@nixpkgs.nixlore.dev>
-In-Reply-To: <352821.rc1850454887@nixpkgs.nixlore.dev>
-References: <352821@nixpkgs.nixlore.dev> <352821.rc1850454887@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: upower-1.90.4 (from master branch after staging was merged #348827)
+Date: Fri, 22 Nov 2024 07:52:06 +0000
+Message-ID: <352556.c2493093635@nixpkgs.nixlore.dev>
+In-Reply-To: <352556@nixpkgs.nixlore.dev>
+References: <352556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352821#discussion_r1853063252
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352556#issuecomment-2493093635
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
-> @@ -27,9 +27,25 @@ let
-> [...]
-> +        # Similar problems (but on a smaller scale) happen when a `gcc`
-> +        # cross-compiler is built (`build` == `host` && `host` != `target`) built
-> +        # by a mismatching version of a native compiler (`build` == `host` &&
-> +        # `host` == `target`).
-> +        #
-> +        # Let's fix both problems by requiring the same compiler version for
-> +        # cross-case.
-> +        stdenv = if (stdenv.targetPlatform != stdenv.buildPlatform) && stdenv.cc.isGNU then pkgs."gcc${majorVersion}Stdenv" else stdenv;
+When upgrading to `release-24.11`:
 
-Makes sense. Maybe `pkgsLLVM` could mess things up, but it’s probably an edge case. I’m happy to trust that you’ve thought this through better than I have.
+```
+building the system configuration...
+error: builder for '/nix/store/wl1i9lzdnam4apma76rflgj4ivmaxb76-power-profiles-daemon-0.23.drv' failed with exit code 3;
+       last 10 log lines:
+       > 110/115 Tests.test_amd_pstate_upower                                                      FAIL            8.31s   exit status 1
+       >
+       > Ok:                 112
+       > Expected Fail:      0
+       > Fail:               3
+       > Unexpected Pass:    0
+       > Skipped:            0
+       > Timeout:            0
+       >
+       > Full log written to /build/source/build/meson-logs/testlog.txt
+       For full logs, run 'nix log /nix/store/wl1i9lzdnam4apma76rflgj4ivmaxb76-power-profiles-daemon-0.23.drv'.
+error: 1 dependencies of derivation '/nix/store/79x94fg729pd5x38m2kkrlsqj36n1hkl-dbus-1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/mvx663bbr6849xzwv32r2q4bkgc6hqfk-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/apv5ihvljphxzf5d1jp9njpb1szfy7hx-udev-rules.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/zqdirqpjbqdb463przg3yplb5lgf2fyj-nixos-system-brenton-go-24.11.20241121.aa2d10c.drv' failed to build
+nixos-rebuild failed with exit status 1.
+```
+
+Ran the same `nixos-rebuild switch` command again, and looks like it's working…

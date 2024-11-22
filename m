@@ -1,32 +1,28 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] add actionlint script
-Date: Fri, 22 Nov 2024 07:38:19 +0000
-Message-ID: <358087.patch.eeb87082a9c5@nixpkgs.nixlore.dev>
-In-Reply-To: <358087@nixpkgs.nixlore.dev>
-References: <358087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntfy-sh: add runtime secret file support
+Date: Fri, 22 Nov 2024 07:43:11 +0000
+Message-ID: <358060.rc1853415679@nixpkgs.nixlore.dev>
+In-Reply-To: <358060.patch.8e9df96aee53@nixpkgs.nixlore.dev>
+References: <358060@nixpkgs.nixlore.dev> <358060.patch.8e9df96aee53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358087/commits/eeb87082a9c5cd3eb72ecde71a06831256ef748b
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358060#discussion_r1853415679
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/lint-actions.sh | 7 +++++++
- 1 file changed, 7 insertions(+)
- create mode 100755 .github/workflows/lint-actions.sh
+> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+> @@ -53,7 +94,8 @@ in
+>        '';
+>  
+>        description = ''
+> -        Configuration for ntfy.sh, supported values are [here](https://ntfy.sh/docs/config/#config-options).
+> +        Configuration for ntfy.sh, supported values are documented at
+> +        https://ntfy.sh/docs/config/#config-options
 
-diff --git a/.github/workflows/lint-actions.sh b/.github/workflows/lint-actions.sh
-new file mode 100755
-index 000000000000..43d6e801caf6
---- /dev/null
-+++ b/.github/workflows/lint-actions.sh
-@@ -0,0 +1,7 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p bash actionlint shellcheck -I nixpkgs=../..
-+set -euo pipefail
-+
-+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
-+cd "$SCRIPT_DIR/../.."
-+actionlint
+IIRC bare links should be surrounded by angle brackets
+```suggestion
+        Configuration for ntfy.sh, supported values are documented at
+        <https://ntfy.sh/docs/config/#config-options>.
+```

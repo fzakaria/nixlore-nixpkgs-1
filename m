@@ -1,49 +1,81 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.11] signal-desktop-beta: drop
-Date: Fri, 22 Nov 2024 18:21:54 +0000
-Message-ID: <358222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop-beta: drop
+Date: Fri, 22 Nov 2024 18:21:55 +0000
+Message-ID: <358222.patch.38da9379c7b0@nixpkgs.nixlore.dev>
+In-Reply-To: <358222@nixpkgs.nixlore.dev>
+References: <358222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358222/commits/38da9379c7b08c06ca73a77aef96f97a50a76023
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #357587.
+The beta increases the complexity of the signal-desktop package for
+maintainers and releases of signal-desktop happen very frequently.
 
-The beta increases the complexity of the signal-desktop package for maintainers and releases of signal-desktop happen very frequently.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f8c5ffa59f340ae03b339e6db75262cd859edc9d)
 ---
+ .../instant-messengers/signal-desktop/default.nix           | 5 -----
+ .../networking/instant-messengers/signal-desktop/update.sh  | 6 ------
+ pkgs/top-level/aliases.nix                                  | 1 +
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 4 files changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358222
-base-commit: 03f4c441c60039f0a619ac620bd19868e954c4e2
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index 45f93f97f245..821506747bd8 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -7,9 +7,4 @@
+       callPackage ./signal-desktop-darwin.nix { }
+     else
+       callPackage ./signal-desktop.nix { };
+-  signal-desktop-beta = (callPackage ./signal-desktop-beta.nix { }).overrideAttrs (old: {
+-    meta = old.meta // {
+-      platforms = [ "x86_64-linux" ];
+-    };
+-  });
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh b/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh
+index 1c5f2386da29..a2d0e2aae340 100755
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/update.sh
+@@ -33,12 +33,6 @@ signal-desktop)
+     --override-filename "$SCRIPT_DIR/signal-desktop-darwin.nix" \
+     signal-desktop
+   ;;
+-signal-desktop-beta)
+-  latestTagBeta=$(curl_github https://api.github.com/repos/signalapp/Signal-Desktop/releases | jq -r ".[0].tag_name")
+-  latestVersionBeta="$(expr "$latestTagBeta" : 'v\(.*\)')"
+-  echo "Updating signal-desktop-beta for x86_64-linux"
+-  nix-update --version "$latestVersionBeta" --system x86_64-linux --override-filename "$SCRIPT_DIR/signal-desktop-beta.nix" signal-desktop-beta
+-  ;;
+ *)
+   echo "Unknown attr path $UPDATE_NIX_ATTR_PATH"
+   ;;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 80cf759bb46f..3ccea0731e26 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1100,6 +1100,7 @@ mapAliases {
+   sexp = sexpp; # Added 2023-07-03
+   inherit (libsForQt5.mauiPackages) shelf; # added 2022-05-17
+   shipyard = jumppad; # Added 2023-06-06
++  signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
+   shout = nodePackages.shout; # Added unknown; moved 2024-10-19
+   sky = throw "'sky' has been removed because its upstream website disappeared"; # Added 2024-07-21
+   SkypeExport = skypeexport; # Added 2024-06-12
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed83d99fe3f3..830306401c9d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5293,7 +5293,7 @@ with pkgs;
+ 
+   sigil = libsForQt5.callPackage ../applications/editors/sigil { };
+ 
+-  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {}) signal-desktop signal-desktop-beta;
++  inherit (callPackage ../applications/networking/instant-messengers/signal-desktop {}) signal-desktop;
+ 
+   slither-analyzer = with python3Packages; toPythonApplication slither-analyzer;
+ 

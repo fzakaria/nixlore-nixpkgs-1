@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: tree-sitter html grammar
-Date: Fri, 22 Nov 2024 19:59:39 +0000
-Message-ID: <358157.closed.1732305579@nixpkgs.nixlore.dev>
-In-Reply-To: <358157@nixpkgs.nixlore.dev>
-References: <358157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.79 -> 550.40.80
+Date: Fri, 22 Nov 2024 20:01:43 +0000
+Message-ID: <358235.c2494700100@nixpkgs.nixlore.dev>
+In-Reply-To: <358235@nixpkgs.nixlore.dev>
+References: <358235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358157
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358235#issuecomment-2494700100
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Linux 6.12 build failures can be fixed with #358047

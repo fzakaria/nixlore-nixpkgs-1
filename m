@@ -1,17 +1,15 @@
-From: "JustScreaMy" <JustScreaMy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kernel 6.12 fails to load asus-nb-wmi
-Date: Fri, 22 Nov 2024 07:22:23 +0000
-Message-ID: <358002.c2493043122@nixpkgs.nixlore.dev>
-In-Reply-To: <358002@nixpkgs.nixlore.dev>
-References: <358002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plugwise: 1.5.0 -> 1.5.2
+Date: Fri, 22 Nov 2024 07:29:51 +0000
+Message-ID: <357784.merged.1732260591@nixpkgs.nixlore.dev>
+In-Reply-To: <357784@nixpkgs.nixlore.dev>
+References: <357784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358002#issuecomment-2493043122
-X-GitHub-Login: JustScreaMy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357784
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream issue: https://bugzilla.kernel.org/show_bug.cgi?id=219517
-
-Thank you for reacting quicky, I actually didn't find this issue when i was researching for my problem.
+Merged into master as 1680533cd37fc3c2228dec9a0ed2524ec26ee5fa.

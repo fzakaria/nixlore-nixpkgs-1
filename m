@@ -1,17 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.geoarrow-pandas: init at 0.1.2
-Date: Wed, 20 Nov 2024 17:10:22 +0000
-Message-ID: <349312.r2449249457@nixpkgs.nixlore.dev>
-In-Reply-To: <349312@nixpkgs.nixlore.dev>
-References: <349312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.yt6801: init at 1.0.29
+Date: Fri, 22 Nov 2024 09:29:56 +0000
+Message-ID: <349513.rc1853604154@nixpkgs.nixlore.dev>
+In-Reply-To: <349513.patch.89f4126ef6c6@nixpkgs.nixlore.dev>
+References: <349513@nixpkgs.nixlore.dev> <349513.patch.89f4126ef6c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349312#pullrequestreview-2449249457
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349513#discussion_r1853604154
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/yt6801/default.nix b/pkgs/os-specific/linux/yt6801/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  '';
+> +
+> +  makeFlags = [
+> +    "KERNELRELEASE=${kernel.modDirVersion}"
+> +    "KSRC_BASE="
+> +    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +    "KDST=kernel/drivers/net/ethernet/motorcomm"
+> +    "INSTALL_MOD_PATH=$(out)"
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+```

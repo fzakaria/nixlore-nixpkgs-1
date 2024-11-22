@@ -1,26 +1,17 @@
 From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nix-init: refactor with nixfmt-rfc-style, passthru.tests.version and removing darwin sdk
-Date: Fri, 22 Nov 2024 14:02:42 +0000
-Message-ID: <356985.c2493839506@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 14:03:12 +0000
+Message-ID: <356985.r2454533233@nixpkgs.nixlore.dev>
 In-Reply-To: <356985@nixpkgs.nixlore.dev>
 References: <356985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356985#issuecomment-2493839506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356985#pullrequestreview-2454533233
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356985`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nix-init
+Reviewed-by: uncenter <uncenter@users.noreply.github.com>

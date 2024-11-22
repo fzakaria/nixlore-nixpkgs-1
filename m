@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresqlPackages.pgvecto-rs: 0.3.0 -> 0.4.0
-Date: Fri, 22 Nov 2024 20:41:53 +0000
-Message-ID: <357677.c2494761687@nixpkgs.nixlore.dev>
-In-Reply-To: <357677@nixpkgs.nixlore.dev>
-References: <357677@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11
+Date: Fri, 22 Nov 2024 21:00:25 +0000
+Message-ID: <357643.c2494791297@nixpkgs.nixlore.dev>
+In-Reply-To: <357643@nixpkgs.nixlore.dev>
+References: <357643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357677#issuecomment-2494761687
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357643#issuecomment-2494791297
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see this is darwin only, I'll see what I can do
-
-Yeah, nixpkgs-review for linux is still building, seems to be fine so far.
+Both the commenters that posted their environments use kernel 6.11, not?

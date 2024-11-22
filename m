@@ -1,27 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/omnom: init module
-Date: Fri, 22 Nov 2024 15:19:57 +0000
-Message-ID: <357830.rc1854086797@nixpkgs.nixlore.dev>
-In-Reply-To: <357830.rc1853755935@nixpkgs.nixlore.dev>
-References: <357830@nixpkgs.nixlore.dev> <357830.rc1853755935@nixpkgs.nixlore.dev>
+Subject: Re: stdenv.hostPlatform.avx2Support not correctly detected
+Date: Fri, 22 Nov 2024 15:20:43 +0000
+Message-ID: <357766.c2494000876@nixpkgs.nixlore.dev>
+In-Reply-To: <357766@nixpkgs.nixlore.dev>
+References: <357766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357830#discussion_r1854086797
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357766#issuecomment-2494000876
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/omnom.nix b/nixos/modules/services/misc/omnom.nix
-> @@ -0,0 +1,182 @@
-> [...]
-> +        Group = cfg.group;
-> +        ExecStart = ''
-> +          ${lib.getExe cfg.package} listen \
-> +            --config /etc/omnom/config.yml \
-> +            ${lib.optionalString cfg.debug "-d"}
-> +        '';
-> +        StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/omnom") "omnom";
-> +        StateDirectoryMode = lib.mkIf (cfg.dataDir == "/var/lib/omnom") "0750";
+> Thank you, my misunderstanding. Do you know if there is a recommended approach to building WITH native extensions?
 
-You're absolutely right, this isn't necessary.
+There is `impureUseNativeOptimizations`, which will add `-march=native` to compiler invocations. I don't think it modifies the hostPlatform though.

@@ -1,15 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phase: init at 1.18.6
-Date: Fri, 22 Nov 2024 09:39:42 +0000
-Message-ID: <357946.c2493334956@nixpkgs.nixlore.dev>
-In-Reply-To: <357946@nixpkgs.nixlore.dev>
-References: <357946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Updates for Linux Hardened Kernels 2024-11-21
+Date: Fri, 22 Nov 2024 09:40:50 +0000
+Message-ID: <357920.r2453977699@nixpkgs.nixlore.dev>
+In-Reply-To: <357920@nixpkgs.nixlore.dev>
+References: <357920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#issuecomment-2493334956
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357920#pullrequestreview-2453977699
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's some trailing whitespace. (See CI)
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

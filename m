@@ -1,40 +1,21 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "kusold" <kusold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-i: 0.0.8 -> 0.0.10
-Date: Fri, 22 Nov 2024 02:57:05 +0000
-Message-ID: <358037.c2492779828@nixpkgs.nixlore.dev>
-In-Reply-To: <358037@nixpkgs.nixlore.dev>
-References: <358037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/couchdb: Add support for additional config files
+Date: Fri, 22 Nov 2024 02:57:56 +0000
+Message-ID: <358006.rc1853219574@nixpkgs.nixlore.dev>
+In-Reply-To: <358006.patch.aed11df8a5bf@nixpkgs.nixlore.dev>
+References: <358006@nixpkgs.nixlore.dev> <358006.patch.aed11df8a5bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358037#issuecomment-2492779828
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358006#discussion_r1853219574
+X-GitHub-Login: kusold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+> @@ -134,6 +151,13 @@ in {
+>            Extra configuration. Overrides any other configuration.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I also don't know how you feel about converting `extraConfig` to be of type `attrs`, and then we can use `lib.generators.toINI {} cfg.extraConfg` to convert it.
 
-Command: `nixpkgs-review pr 358037`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gh-i
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-i
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gh-i
+It'd be a breaking change which is why I refrained from making it, but it feels more "nixy" to me.

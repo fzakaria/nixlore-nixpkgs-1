@@ -1,27 +1,24 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Fri, 22 Nov 2024 10:18:05 +0000
-Message-ID: <357717.rc1853681383@nixpkgs.nixlore.dev>
-In-Reply-To: <357717.rc1853221485@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev> <357717.rc1853221485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.34 -> 1.1.36
+Date: Fri, 22 Nov 2024 11:09:16 +0000
+Message-ID: <357597.c2493503369@nixpkgs.nixlore.dev>
+In-Reply-To: <357597@nixpkgs.nixlore.dev>
+References: <357597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1853681383
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357597#issuecomment-2493503369
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -510,26 +551,35 @@ in
-> [...]
-> +      ] ++ optionals (!stdenv.hostPlatform.isAarch64) [
->          # not available on aarch64-linux
->          intel-gpu-tools
->        ];
->        serviceConfig = {
-> -        ExecStartPre = "-rm /var/cache/frigate/*.mp4";
-> +        ExecStartPre = pkgs.writeShellScript "frigate-clear-cache" ''
-> +          rm --force /var/cache/frigate/*.mp4
+```
+       > Running phase: postPatchelf
+       > dyld[69576]: Symbol not found: _ubrk_clone
+       >   Referenced from: /nix/store/zz94xy01809rlwp70hakg5ws10acma3v-bun-1.1.36/bin/bun
+       >   Expected in: /usr/lib/libicucore.A.dylib
+       > /nix/store/nwvga652738sh96zj456ry0xfnh9sjzv-stdenv-darwin/setup: line 1725: 69576 Abort trap: 6           SHELL="bash" $out/bin/bun completions $completions_dir
+       For full logs, run 'nix log /nix/store/zhlf2ps8dp2khlk6xpyzhc0mnfif9m15-bun-1.1.36.drv'.
+```
 
-My reasoning for the `*.mp4` filter was that the model_cache of the e.g. OpenVino files are also placed there. But yeah, it's a "cache" folder and the official Docker container from Frigate also wipe them on every start. So we should be good using your command.
+https://github.com/oven-sh/bun/issues/6035

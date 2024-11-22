@@ -1,15 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
-Date: Fri, 22 Nov 2024 13:16:57 +0000
-Message-ID: <357414.c2493749132@nixpkgs.nixlore.dev>
-In-Reply-To: <357414@nixpkgs.nixlore.dev>
-References: <357414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.35 -> 0.4.3
+Date: Fri, 22 Nov 2024 13:26:53 +0000
+Message-ID: <357540.r2454451317@nixpkgs.nixlore.dev>
+In-Reply-To: <357540@nixpkgs.nixlore.dev>
+References: <357540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357414#issuecomment-2493749132
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357540#pullrequestreview-2454451317
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I prefer it to be formatted via nixfmt I find it more readable and cleaner.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

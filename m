@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.strawberry-graphql: 0.243.1 -> 0.251.0
-Date: Fri, 22 Nov 2024 17:19:30 +0000
-Message-ID: <357872.merged.1732295970@nixpkgs.nixlore.dev>
-In-Reply-To: <357872@nixpkgs.nixlore.dev>
-References: <357872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] immich: 1.120.1 -> 1.121.0
+Date: Fri, 22 Nov 2024 17:20:45 +0000
+Message-ID: <357978.r2455153373@nixpkgs.nixlore.dev>
+In-Reply-To: <357978@nixpkgs.nixlore.dev>
+References: <357978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357978#pullrequestreview-2455153373
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14ac480f28a8141b2cae4fda633b01772f21a136.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

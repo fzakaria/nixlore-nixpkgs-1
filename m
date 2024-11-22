@@ -1,15 +1,15 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.clion: 2024.2.3 -> 2024.3
-Date: Fri, 22 Nov 2024 17:14:59 +0000
-Message-ID: <357916.c2494324329@nixpkgs.nixlore.dev>
-In-Reply-To: <357916@nixpkgs.nixlore.dev>
-References: <357916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.strawberry-graphql: 0.243.1 -> 0.251.0
+Date: Fri, 22 Nov 2024 17:19:30 +0000
+Message-ID: <357872.merged.1732295970@nixpkgs.nixlore.dev>
+In-Reply-To: <357872@nixpkgs.nixlore.dev>
+References: <357872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357916#issuecomment-2494324329
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357872
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converted to draft, seems like this also updated .NET to 8, so it needs more changes.
+Merged into master as 14ac480f28a8141b2cae4fda633b01772f21a136.

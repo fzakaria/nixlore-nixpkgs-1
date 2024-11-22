@@ -1,15 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect linker flags passed to Rust riscv32imc-unknown-none-elf cross-compiler
-Date: Tue, 19 Nov 2024 20:09:18 +0000
-Message-ID: <281527.c2486650833@nixpkgs.nixlore.dev>
-In-Reply-To: <281527@nixpkgs.nixlore.dev>
-References: <281527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnlpy: init at 0.1.5
+Date: Fri, 22 Nov 2024 12:34:32 +0000
+Message-ID: <281134.rc1853848130@nixpkgs.nixlore.dev>
+In-Reply-To: <281134.patch.5588cd1dfeca@nixpkgs.nixlore.dev>
+References: <281134@nixpkgs.nixlore.dev> <281134.patch.5588cd1dfeca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281527#issuecomment-2486650833
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281134#discussion_r1853848130
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That also works for me (on `x86_64-linux` as well as on a Raspberry Pi) by adding the linker flag `"-C", "linker=rust-lld",` to `.cargo/config.toml`, replacing the `cargoBuildFlags` on the Nix side. Both `cargo build` and `nix build` build and link correctly.
+> diff --git a/pkgs/development/python-modules/wgnlpy/default.nix b/pkgs/development/python-modules/wgnlpy/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    pyroute2
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "wgnlpy"
+> +    "wgnlpy.nlas"
+> +  ];
+> +
+
+```suggestion
+
+  doCheck = false; # no tests
+
+```

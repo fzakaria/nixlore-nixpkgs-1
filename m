@@ -1,54 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2024.09.08-7 -> 2024.11.12-7
-Date: Fri, 22 Nov 2024 17:39:00 +0000
-Message-ID: <358209.patch.73945d013599@nixpkgs.nixlore.dev>
-In-Reply-To: <358209@nixpkgs.nixlore.dev>
-References: <358209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] phpExtensions.soap: re-add soap patch
+Date: Fri, 22 Nov 2024 17:44:20 +0000
+Message-ID: <358207.merged.1732297460@nixpkgs.nixlore.dev>
+In-Reply-To: <358207@nixpkgs.nixlore.dev>
+References: <358207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358209/commits/73945d013599d5508c52319b0ee5de176e901a14
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358207
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/organicmaps/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index b81f09e1c301..cd15b6b96f3b 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -25,18 +25,18 @@ let
-   world_feed_integration_tests_data = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "world_feed_integration_tests_data";
--    rev = "3b66e59eaae85ebc583ce20baa3bdf27811349c4";
--    hash = "sha256-wOZKqwYxJLllyxCr44rAcropKhohLUIVCtsR5tz9TRw=";
-+    rev = "30ecb0b3fe694a582edfacc2a7425b6f01f9fec6";
-+    hash = "sha256-1FF658OhKg8a5kKX/7TVmsxZ9amimn4lB6bX9i7pnI4=";
-   };
- in stdenv.mkDerivation rec {
-   pname = "organicmaps";
--  version = "2024.09.08-7";
-+  version = "2024.11.12-7";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     rev = "${version}-android";
--    hash = "sha256-X1dmk1IBjqM2AUVkvSDNZyVtV5Ens9ninZvMvsRc334=";
-+    hash = "sha256-uA0KB9HGI0hXoD5YVOfWg3WblpGvWhgpnCVHWfLkrhs=";
-     fetchSubmodules = true;
-   };
- 
-@@ -51,7 +51,7 @@ in stdenv.mkDerivation rec {
-     patchShebangs 3party/boost/tools/build/src/engine/build.sh
- 
-     # Prefetch test data, or the build system will try to fetch it with git.
--    ln -s ${world_feed_integration_tests_data} data/world_feed_integration_tests_data
-+    ln -s ${world_feed_integration_tests_data} data/test_data/world_feed_integration_tests_data
-   '';
- 
-   nativeBuildInputs = [
+Merged into release-24.11 as 03f4c441c60039f0a619ac620bd19868e954c4e2.

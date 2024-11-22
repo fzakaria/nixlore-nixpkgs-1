@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] immich: 1.120.1 -> 1.121.0
-Date: Fri, 22 Nov 2024 18:28:07 +0000
-Message-ID: <357978.merged.1732300087@nixpkgs.nixlore.dev>
-In-Reply-To: <357978@nixpkgs.nixlore.dev>
-References: <357978@nixpkgs.nixlore.dev>
+Subject: Re: gnome-extension-manager is broken on NixOS 24.11
+Date: Fri, 22 Nov 2024 18:37:14 +0000
+Message-ID: <357964.c2494508371@nixpkgs.nixlore.dev>
+In-Reply-To: <357964@nixpkgs.nixlore.dev>
+References: <357964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357978
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357964#issuecomment-2494508371
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as fb384a97636cb96fdb6c3ee89cbc954de38e8401.
+Can confirm.
+![image](https://github.com/user-attachments/assets/ef8a8528-540e-4770-b199-db60cf3c2d50)

@@ -1,88 +1,58 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/test-driver: modernize
-Date: Fri, 22 Nov 2024 14:16:37 +0000
-Message-ID: <358150.patch.ef2d3c542a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/test-driver: use ruff format in place of black
+Date: Fri, 22 Nov 2024 14:16:38 +0000
+Message-ID: <358150.patch.e23f1733c6fc@nixpkgs.nixlore.dev>
 In-Reply-To: <358150@nixpkgs.nixlore.dev>
 References: <358150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358150/commits/ef2d3c542a89f3100ef12f145972b30c74548b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358150/commits/e23f1733c6fc1b2fecc5e78eb14fa8cb7666daf0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/default.nix | 30 +++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ nixos/lib/test-driver/default.nix    | 7 +++----
+ nixos/lib/test-driver/pyproject.toml | 5 -----
+ 2 files changed, 3 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index b518a25dab28..cf60ebf9b063 100644
+index cf60ebf9b063..35471f74949c 100644
 --- a/nixos/lib/test-driver/default.nix
 +++ b/nixos/lib/test-driver/default.nix
-@@ -20,6 +20,8 @@ in
- python3Packages.buildPythonApplication {
-   pname = "nixos-test-driver";
-   version = "1.1";
-+  pyproject = true;
-+
-   src = fs.toSource {
-     root = ./.;
-     fileset = fs.unions [
-@@ -28,39 +30,45 @@ python3Packages.buildPythonApplication {
-       ./extract-docstrings.py
-     ];
-   };
--  pyproject = true;
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      colorama
-+      junit-xml
-+      ptpython
-+    ]
-+    ++ extraPythonPackages python3Packages;
- 
-   propagatedBuildInputs =
-     [
-       coreutils
-       netpbm
--      python3Packages.colorama
--      python3Packages.junit-xml
--      python3Packages.ptpython
-       qemu_pkg
-       socat
-       vde2
-     ]
--    ++ (lib.optionals enableOCR [
-+    ++ lib.optionals enableOCR [
-       imagemagick_light
-       tesseract4
--    ])
--    ++ extraPythonPackages python3Packages;
--
--  nativeBuildInputs = [
--    python3Packages.setuptools
--  ];
-+    ];
- 
-   passthru.tests = {
-     inherit (nixosTests.nixos-test-driver) driver-timeout;
-   };
- 
-   doCheck = true;
-+
+@@ -66,15 +66,14 @@ python3Packages.buildPythonApplication {
    nativeCheckInputs = with python3Packages; [
      mypy
      ruff
-     black
+-    black
    ];
-+
+ 
    checkPhase = ''
      echo -e "\x1b[32m## run mypy\x1b[0m"
      mypy test_driver extract-docstrings.py
+-    echo -e "\x1b[32m## run ruff\x1b[0m"
++    echo -e "\x1b[32m## run ruff check\x1b[0m"
+     ruff check .
+-    echo -e "\x1b[32m## run black\x1b[0m"
+-    black --check --diff .
++    echo -e "\x1b[32m## run ruff format\x1b[0m"
++    ruff format --check --diff .
+   '';
+ }
+diff --git a/nixos/lib/test-driver/pyproject.toml b/nixos/lib/test-driver/pyproject.toml
+index 714139bc1b25..fe2ce75fd632 100644
+--- a/nixos/lib/test-driver/pyproject.toml
++++ b/nixos/lib/test-driver/pyproject.toml
+@@ -35,11 +35,6 @@ ignore_missing_imports = true
+ module = "junit_xml.*"
+ ignore_missing_imports = true
+ 
+-[tool.black]
+-line-length = 88
+-target-version = ['py39']
+-include = '\.pyi?$'
+-
+ [tool.mypy]
+ warn_redundant_casts = true
+ disallow_untyped_calls = true

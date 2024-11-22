@@ -1,45 +1,31 @@
-From: "saberdhaouadi" <saberdhaouadi@users.noreply.github.com>
+From: "Saber Dhaouadi" <dhaouadis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update ec2-amis.nix to add a new ami for eu-west-1
-Date: Fri, 22 Nov 2024 12:58:27 +0000
-Message-ID: <358131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Update ec2-amis.nix
+Date: Fri, 22 Nov 2024 12:58:28 +0000
+Message-ID: <358131.patch.d55076b135f2@nixpkgs.nixlore.dev>
+In-Reply-To: <358131@nixpkgs.nixlore.dev>
+References: <358131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358131/commits/d55076b135f2e9be08f1d34fd55c13dfea6d5890
 X-GitHub-Login: saberdhaouadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/ec2-amis.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358131
-base-commit: 3e1be2206b4c1eb3299fb633b8ce9f5ac1c32898
+diff --git a/nixos/modules/virtualisation/ec2-amis.nix b/nixos/modules/virtualisation/ec2-amis.nix
+index 76facac39fc6..e3c38bf5fea3 100644
+--- a/nixos/modules/virtualisation/ec2-amis.nix
++++ b/nixos/modules/virtualisation/ec2-amis.nix
+@@ -241,7 +241,7 @@ let self = {
+   "17.09".ap-south-1.hvm-ebs = "ami-4e376021";
+ 
+   # 18.03.132946.1caae7247b8
+-  "18.03".eu-west-1.hvm-ebs = "ami-065c46ec";
++  "18.03".eu-west-1.hvm-ebs = "ami-04d968399b393dc45";
+   "18.03".eu-west-2.hvm-ebs = "ami-64f31903";
+   "18.03".eu-west-3.hvm-ebs = "ami-5a8d3d27";
+   "18.03".eu-central-1.hvm-ebs = "ami-09faf9e2";

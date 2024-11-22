@@ -1,50 +1,64 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "Gabe Dunn" <gabe@gabedunn.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
-Date: Fri, 22 Nov 2024 06:37:59 +0000
-Message-ID: <358078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.blink-cmp: add updateScript
+Date: Fri, 22 Nov 2024 06:38:00 +0000
+Message-ID: <358078.patch.a70b0958b948@nixpkgs.nixlore.dev>
+In-Reply-To: <358078@nixpkgs.nixlore.dev>
+References: <358078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078/commits/a70b0958b948a9672ce86bb4bd5a060f2a3cc7d4
 X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have added a script to assist with the update process, grabbing the latest release of `blink.cmp`, pulling in the up-to-date `Cargo.lock` file, and making sure the `outputHashes` for the git-source `frizbee` crate is up to date.
-
-## Things done
-- added `update.sh` to `vimPlugins.blink-cmp`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vim/plugins/blink-cmp/default.nix   | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358078
-base-commit: 6af89f26532b8255bd5cecba35a1ebf72da3892b
+diff --git a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+index fabd9db2b979..719ab57c061d 100644
+--- a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
++++ b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   stdenv,
+   vimUtils,
++  nix-update-script,
+ }:
+ let
+   version = "0.6.2";
+@@ -17,12 +18,14 @@ let
+   blink-fuzzy-lib = rustPlatform.buildRustPackage {
+     inherit version src;
+     pname = "blink-fuzzy-lib";
++
++    useFetchCargoVendor = true;
++    cargoHash = "sha256-XXI2jEoD6XbFNk3O8B6+aLzl1ZcJq1VinQXb+AOw8Rw=";
++
+     env = {
+       # TODO: remove this if plugin stops using nightly rust
+       RUSTC_BOOTSTRAP = true;
+     };
+-    useFetchCargoVendor = true;
+-    cargoHash = "sha256-XXI2jEoD6XbFNk3O8B6+aLzl1ZcJq1VinQXb+AOw8Rw=";
+   };
+ in
+ vimUtils.buildVimPlugin {
+@@ -32,6 +35,16 @@ vimUtils.buildVimPlugin {
+     mkdir -p target/release
+     ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy.${libExt} target/release/libblink_cmp_fuzzy.${libExt}
+   '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "vimPlugins.blink-cmp.blink-fuzzy-lib";
++    };
++
++    # needed for the update script
++    inherit blink-fuzzy-lib;
++  };
++
+   meta = {
+     description = "Performant, batteries-included completion plugin for Neovim";
+     homepage = "https://github.com/saghen/blink.cmp";

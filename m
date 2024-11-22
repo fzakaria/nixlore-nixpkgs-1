@@ -1,19 +1,23 @@
-From: "paschoal" <paschoal@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
-Date: Fri, 22 Nov 2024 15:16:50 +0000
-Message-ID: <356622.c2493992082@nixpkgs.nixlore.dev>
-In-Reply-To: <356622@nixpkgs.nixlore.dev>
-References: <356622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pgbouncer: rework RFC42 integration
+Date: Fri, 22 Nov 2024 16:00:16 +0000
+Message-ID: <356965.rc1854181374@nixpkgs.nixlore.dev>
+In-Reply-To: <356965.rc1848004762@nixpkgs.nixlore.dev>
+References: <356965@nixpkgs.nixlore.dev> <356965.rc1848004762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2493992082
-X-GitHub-Login: paschoal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356965#discussion_r1854181374
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nit: can you configure your editor to use 2 space indentation in nixpkgs? There are tabs in `configurePhase` and likely that's why you didn't spot the formatting issue.
+> diff --git a/nixos/modules/services/databases/pgbouncer.nix b/nixos/modules/services/databases/pgbouncer.nix
+> @@ -128,7 +135,181 @@ in
+>      };
+>  
+>      settings = lib.mkOption {
+> -      type = settingsFormat.type;
+> +      type = lib.types.submodule {
 
-interesting, the code before the review was nixfmt-rfc-style complaint, and my local configuration do use 2 space width; but the last change commited directly from the suggestions [9eba09](https://github.com/NixOS/nixpkgs/pull/356622/commits/9eba0998f0a9199ee235443a95f312d9a44b7877) was the one.
-
-my fault was not rebasing to the very last commit that do introduce the changes, I was under the impression that [cc4d769](https://github.com/NixOS/nixpkgs/pull/356622/commits/cc4d7695e85e9b5f284f8b253ea80bfbed973e8c) broke it, but it was [9eba09](https://github.com/NixOS/nixpkgs/pull/356622/commits/9eba0998f0a9199ee235443a95f312d9a44b7877). Rebasing with the github changes do identify the issue using ```--check```.
+I copied those from the module before bfb9d18 and just changed the option names accordingly, so I don't expect any surprises.

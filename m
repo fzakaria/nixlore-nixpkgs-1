@@ -1,26 +1,27 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] phase: init at 1.18.6
-Date: Fri, 22 Nov 2024 08:12:30 +0000
-Message-ID: <357946.rc1853448822@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 08:13:49 +0000
+Message-ID: <357946.rc1853450459@nixpkgs.nixlore.dev>
 In-Reply-To: <357946.r2453595579@nixpkgs.nixlore.dev>
 References: <357946@nixpkgs.nixlore.dev> <357946.r2453595579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853448822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853450459
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/phase/default.nix b/pkgs/development/tools/phase/default.nix
-> @@ -0,0 +1,89 @@
-> +{ lib, stdenv, fetchurl, unzip, installShellFiles, makeWrapper, autoPatchelfHook, zlib, glibc}:
+> diff --git a/pkgs/development/tools/phase/update.sh b/pkgs/development/tools/phase/update.sh
+> @@ -0,0 +1,49 @@
+> [...]
+> +    echo ", \"$arch_name\": \"$srihash\"" >> "$SRIFILE"
+> +done
+> +echo "}" >> "$SRIFILE"
 > +
-> +let
-> +  pname = "phase";
-> +  version = "1.18.6"; # This will be auto-updated by update.sh
-> +  hashes = builtins.fromJSON (builtins.readFile ./hashes.json);
+> +# Set the version in default.nix
+> +sed -i \
+> +  '0,/version\s*=\s*".*";/s//version = "'"$VERSION"'";/' \
+> +  "$NIXCONFIG"
 
-```suggestion
-  hashes = lib.importJSON ./hashes.json;
-```
+There's already a script in Nixpkgs called `update-source-version` that does this exact thing.

@@ -1,60 +1,22 @@
-From: "Carlo Cabrera" <github@carlo.cab>
+From: "carlocab" <carlocab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostscript: fix install names on Darwin
-Date: Fri, 22 Nov 2024 06:44:46 +0000
-Message-ID: <358079.patch.8b3d3d585449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
+Date: Fri, 22 Nov 2024 06:45:41 +0000
+Message-ID: <358079.rc1853361971@nixpkgs.nixlore.dev>
 In-Reply-To: <358079@nixpkgs.nixlore.dev>
 References: <358079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079/commits/8b3d3d5854495297ee537e505bab522c21e0762f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079#discussion_r1853361971
 X-GitHub-Login: carlocab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #355377.
+> diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+> @@ -96,6 +96,8 @@ stdenv.mkDerivation rec {
+>    ;
+>  
+>    preConfigure = ''
+> +    export DARWIN_LDFLAGS_SO_PREFIX=$out/lib/
 
-This should avoid the need to mess around with `install_name_tool`
-entirely. This mirrors what is done by Homebrew[^1] and MacPorts[^2].
-
-This should also make the changes in #355853 and #357951 unnecessary.
-
-[^1]: https://github.com/Homebrew/homebrew-core/blob/5ca4f8ce766c69d49321fb7da1d297b8232f40cf/Formula/g/ghostscript.rb#L76
-[^2]: https://github.com/macports/macports-ports/blob/d8a05520fa6a81fa5b0365068590aff184976b69/print/ghostscript/Portfile#L114
----
- pkgs/misc/ghostscript/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 85c814cd9ba2..d47a2b8768b1 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -104,6 +104,8 @@ stdenv.mkDerivation rec {
-     sed "s@^ZLIBDIR=.*@ZLIBDIR=${zlib.dev}/include@" -i configure.ac
- 
-     autoconf
-+  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    export DARWIN_LDFLAGS_SO_PREFIX=$out/lib/
-   '';
- 
-   configureFlags = [
-@@ -140,19 +142,8 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  # dynamic library name only contains maj.min, eg. '9.53'
--  dylib_version = lib.versions.majorMinor version;
--  preFixup = lib.optionalString stdenv.isDarwin ''
--    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
--    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gsx
--  '';
--
-   # validate dynamic linkage
-   doInstallCheck = true;
--  preInstallCheck = if stdenv.hostPlatform.isDarwin then ''
--    DYLD_LIBRARY_PATH=$out/lib
--    export DYLD_LIBRARY_PATH
--  '' else null;
-   installCheckPhase = ''
-     runHook preInstallCheck
- 
+We could probably do this when building for Darwin only, except I wasn't sure how to do that. 😅 It doesn't do anything on non-Darwin anyway, so it currently doesn't hurt.

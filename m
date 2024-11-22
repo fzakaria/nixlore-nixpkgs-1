@@ -1,49 +1,80 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libdeltachat: 1.148.7 -> 1.150.0
-Date: Fri, 22 Nov 2024 19:47:06 +0000
-Message-ID: <358240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deltachat-desktop: pin deltachat-rpc-server
+Date: Fri, 22 Nov 2024 19:47:07 +0000
+Message-ID: <358240.patch.565a5a081651@nixpkgs.nixlore.dev>
+In-Reply-To: <358240@nixpkgs.nixlore.dev>
+References: <358240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358240/commits/565a5a0816512492a85d1bfeed355485bd357771
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/deltachat/deltachat-core-rust/compare/v1.148.7...v1.150.0
-
-Changelog: https://github.com/deltachat/deltachat-core-rust/blob/v1.150.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/deltachat-desktop/package.nix | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358240
-base-commit: ad02ccaae2c232846f00c4e01e49ebb120791884
+diff --git a/pkgs/by-name/de/deltachat-desktop/package.nix b/pkgs/by-name/de/deltachat-desktop/package.nix
+index d32ef3575f67..352765077dde 100644
+--- a/pkgs/by-name/de/deltachat-desktop/package.nix
++++ b/pkgs/by-name/de/deltachat-desktop/package.nix
+@@ -9,6 +9,7 @@
+ , pkg-config
+ , pnpm_9
+ , python3
++, rustPlatform
+ , stdenv
+ , darwin
+ , testers
+@@ -17,6 +18,20 @@
+ }:
+ 
+ let
++  deltachat-rpc-server' = deltachat-rpc-server.overrideAttrs rec {
++    version = "1.148.7";
++    src = fetchFromGitHub {
++      owner = "deltachat";
++      repo = "deltachat-core-rust";
++      rev = "v${version}";
++      hash = "sha256-mTNWSR4ea972tIOvg6RClEc44mKXoHDEWoLZXio8O4k=";
++    };
++    cargoDeps = rustPlatform.fetchCargoVendor {
++      pname = "deltachat-core-rust";
++      inherit version src;
++      hash = "sha256-eDj8DIvvWWj+tfHuzR35WXlKY5klGxW+MixdN++vugk=";
++    };
++  };
+   electron = electron_32;
+   pnpm = pnpm_9;
+ in
+@@ -47,9 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     copyDesktopItems
+   ];
+ 
+-  buildInputs = [
+-    deltachat-rpc-server
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk.frameworks.CoreServices
+   ];
+ 
+@@ -63,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     test \
+       $(yq -r '.catalogs.default."@deltachat/jsonrpc-client".version' pnpm-lock.yaml) \
+-      = ${deltachat-rpc-server.version} \
++      = ${deltachat-rpc-server'.version} \
+       || (echo "error: deltachat-rpc-server version does not match jsonrpc-client" && exit 1)
+ 
+     test \
+@@ -83,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     pushd packages/target-electron/dist/*-unpacked/resources/app.asar.unpacked
+     rm node_modules/@deltachat/stdio-rpc-server-*/deltachat-rpc-server
+-    ln -s ${lib.getExe deltachat-rpc-server} node_modules/@deltachat/stdio-rpc-server-*
++    ln -s ${lib.getExe deltachat-rpc-server'} node_modules/@deltachat/stdio-rpc-server-*
+     popd
+ 
+     runHook postBuild

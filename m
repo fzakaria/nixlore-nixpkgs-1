@@ -1,41 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.jsonformatter: enable tests
-Date: Fri, 22 Nov 2024 04:08:43 +0000
-Message-ID: <358055.patch.b185471c21cd@nixpkgs.nixlore.dev>
-In-Reply-To: <358055@nixpkgs.nixlore.dev>
-References: <358055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syshud: 0-unstable-2024-11-04 -> 0-unstable-2024-11-12
+Date: Fri, 22 Nov 2024 04:09:37 +0000
+Message-ID: <357947.c2492837893@nixpkgs.nixlore.dev>
+In-Reply-To: <357947@nixpkgs.nixlore.dev>
+References: <357947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358055/commits/b185471c21cdebc9b4167abc61138e9cd6fb1378
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357947#issuecomment-2492837893
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsonformatter/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/jsonformatter/default.nix b/pkgs/development/python-modules/jsonformatter/default.nix
-index a8af9de60a87..9520d08100ca 100644
---- a/pkgs/development/python-modules/jsonformatter/default.nix
-+++ b/pkgs/development/python-modules/jsonformatter/default.nix
-@@ -1,7 +1,8 @@
- {
-   lib,
--  fetchFromGitHub,
-   buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-   setuptools,
- }:
- 
-@@ -19,6 +20,8 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "jsonformatter" ];
- 
-   meta = with lib; {
+@NixOS/nixpkgs-merge-bot merge

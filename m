@@ -1,29 +1,30 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperjam: init at 1.2.1
-Date: Wed, 20 Nov 2024 12:14:15 +0000
-Message-ID: <302861.rc1850214634@nixpkgs.nixlore.dev>
-In-Reply-To: <302861.rc1849795200@nixpkgs.nixlore.dev>
-References: <302861@nixpkgs.nixlore.dev> <302861.rc1849795200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: init at 1.0.0
+Date: Fri, 22 Nov 2024 08:17:00 +0000
+Message-ID: <302781.rc1853456769@nixpkgs.nixlore.dev>
+In-Reply-To: <302781.patch.48aee7ab24b5@nixpkgs.nixlore.dev>
+References: <302781@nixpkgs.nixlore.dev> <302781.patch.48aee7ab24b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302861#discussion_r1850214634
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302781#discussion_r1853456769
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperjam/package.nix b/pkgs/by-name/pa/paperjam/package.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> +    hash = "sha256-AMoSiHDKbnVtmNR07sniXruVKH7p/Pl5aey4SF8aMWA=";
-> +  };
+> +    cp -r $src/* $out/opt/
+> +  '';
 > +
-> +  buildInputs = [
-> +    qpdf
-> +    libpaper
-> +    asciidoc
-> +  ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    # Link the application in $out/bin away from contents of `preInstall`
+> +    ln -s "$out/opt/Nextcloud Talk" $out/bin/${finalAttrs.pname}
 
-Oh, yes of course. Providing the dependency is not enough, one also has to link to it.
-
-Also, I just noticed that in the meantime version 1.2.1 was released; so I updated to that.
+```suggestion
+    ln -s "$out/opt/Nextcloud Talk" $out/bin/nextcloud-talk-desktop
+```
+#277994

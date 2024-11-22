@@ -1,19 +1,28 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Fri, 22 Nov 2024 21:38:16 +0000
-Message-ID: <355053.rc1854749571@nixpkgs.nixlore.dev>
-In-Reply-To: <355053.rc1854703397@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev> <355053.rc1854703397@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 21:38:17 +0000
+Message-ID: <355053.rc1854749666@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1854680878@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1854680878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1854749571
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1854749666
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-berry-supported-archs.json b/pkgs/build-support/node/fetch-yarn-deps/yarn-berry-supported-archs.json
-> @@ -0,0 +1,16 @@
-> +{
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-config-hook.sh
+> @@ -2,8 +2,8 @@ yarnConfigHook(){
+>      echo "Executing yarnConfigHook"
+>  
+>      # Use a constant HOME directory
+> -    mkdir -p /tmp/home
+> -    export HOME=/tmp/home
+> +    mkdir -p $TMP/home
+> +    export HOME=$TMP/home
 
-This file means that we can never expand our platform support without mass FOD breaks across the tree? That seems very bad. There are already platforms you can boot NixOS on that would be ruled out by this file. At the very least we should try to list every value already used in npm here so that it’s relatively safe to expand in future?
+See https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1850230901 and https://nix.dev/manual/nix/2.18/language/derivations
+$TMP = $TMPDIR = $TEMPDIR = $TEMP
+
+I'll add the quotes 👍

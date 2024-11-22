@@ -1,15 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.0.6 -> 2.1.1
-Date: Fri, 22 Nov 2024 02:11:52 +0000
-Message-ID: <357942.c2492731668@nixpkgs.nixlore.dev>
-In-Reply-To: <357942@nixpkgs.nixlore.dev>
-References: <357942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 9.1.1 -> 9.1.2
+Date: Fri, 22 Nov 2024 02:13:17 +0000
+Message-ID: <357770.r2453192231@nixpkgs.nixlore.dev>
+In-Reply-To: <357770@nixpkgs.nixlore.dev>
+References: <357770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357942#issuecomment-2492731668
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357770#pullrequestreview-2453192231
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.1.1 is out, I found update script and I'll use that
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

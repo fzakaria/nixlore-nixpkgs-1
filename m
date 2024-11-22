@@ -1,65 +1,139 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] scx: 1.0.5 -> 1.0.6; build all rust subpackages together
-Date: Fri, 22 Nov 2024 14:31:30 +0000
-Message-ID: <358154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] scx.cscheds: let it fetch it's own libbpf
+Date: Fri, 22 Nov 2024 14:31:31 +0000
+Message-ID: <358154.patch.d285c731edc0@nixpkgs.nixlore.dev>
+In-Reply-To: <358154@nixpkgs.nixlore.dev>
+References: <358154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358154/commits/d285c731edc0a72abb16cb06c0f8c13234342499
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sched-ext/scx/compare/v1.0.5...v1.0.6
-
-### Why the rewrite?
-
-Previous implementation had Cargo.locks all over the place, against the wishes of https://github.com/NixOS/nixpkgs/issues/327063
-
-Now we can just build the rust subpackages from the workspace. Moreover, previous implementation was incompatible with v1.0.6, Rust binaries segfaulted (https://github.com/sched-ext/scx/issues/927)
-
-### NOTE to users:
-
-`scx_rustland` seems to have been affected by a kernel regression (https://github.com/sched-ext/scx/issues/788), please choose another scheduler if you are affected.
-
-This PR removes subpackages like `scx.rustland`, `scx.lavd`, ... If you were using any of these packages, just change it to `scx.rustscheds`, it contains all rust based schedulers. `scx.full` is the same, will work as expected.
-
-### NOTE to maintainers:
-
-In future, when updating this package, run the `update.sh`, it will get the latest release version of scx, as well as get the compatible bpftool and libbpf revisions.
-
-~Make sure to update the `cargoHash` of `scx.rustscheds`, by building the package and getting the correct hash from the build failure. I couldn't figure out how to implement auto updating this in the script.~
-Update script should now also update cargoHash properly, if it does not please do it manually.
-
-Closes https://github.com/NixOS/nixpkgs/pull/357571
-
-###
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/scx/scx_cscheds.nix | 34 ++++++++++++----------
+ pkgs/os-specific/linux/scx/update.sh       |  2 +-
+ pkgs/os-specific/linux/scx/version.json    |  4 +--
+ 3 files changed, 21 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358154
-base-commit: 49035161b9ab89b78395e1733cfc5aa2b4c0b78e
+diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+index 336b314ed38e..b26829e3db7f 100644
+--- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+@@ -11,13 +11,13 @@
+   bpftools,
+   elfutils,
+   zlib,
+-  libbpf,
++  zstd,
+ }:
+ 
+ let
+   versionInfo = lib.importJSON ./version.json;
+ 
+-  # scx needs a specific commit of bpftool
++  # scx needs a specific commit of bpftool and libbpf
+   # can be found in meson.build of scx src
+   # grep 'bpftool_commit =' ./meson.build
+   bpftools_src = fetchFromGitHub {
+@@ -26,6 +26,13 @@ let
+     inherit (versionInfo.bpftool) rev hash;
+     fetchSubmodules = true;
+   };
++  # grep 'libbpf_commit = ' ./meson.build
++  libbpf_src = fetchFromGitHub {
++    owner = "libbpf";
++    repo = "libbpf";
++    inherit (versionInfo.libbpf) rev hash;
++    fetchSubmodules = true;
++  };
+ 
+   # scx needs a specific commit of bpftool
+   # this imitates the fetch_bpftool script in src/meson-scripts
+@@ -34,6 +41,12 @@ let
+     cd "$1"
+     cp --no-preserve=mode,owner -r "${bpftools_src}/" ./bpftool
+   '';
++  fetchLibbpf = writeShellScript "fetch_libbpf" ''
++    [ "$2" == '${libbpf_src.rev}' ] || exit 1
++    cd "$1"
++    cp --no-preserve=mode,owner -r "${libbpf_src}/" ./libbpf
++    mkdir -p ./libbpf/src/usr/include
++  '';
+ 
+   # Fixes a bug with the meson build script where it specifies
+   # /bin/bash twice in the script
+@@ -42,24 +55,15 @@ let
+     exec ${lib.getExe bash} "$@"
+   '';
+ 
+-  # Won't build with stable libbpf, so use the latest commit
+-  libbpf-git = libbpf.overrideAttrs (oldAttrs: {
+-    src = fetchFromGitHub {
+-      owner = "libbpf";
+-      repo = "libbpf";
+-      inherit (versionInfo.libbpf) rev hash;
+-      fetchSubmodules = true;
+-    };
+-  });
+-
+ in
+ mkScxScheduler "c" {
+   schedulerName = "scx_cscheds";
+ 
+   postPatch = ''
+-    rm meson-scripts/fetch_bpftool
++    rm meson-scripts/fetch_bpftool meson-scripts/fetch_libbpf
+     patchShebangs ./meson-scripts
+     cp ${fetchBpftool} meson-scripts/fetch_bpftool
++    cp ${fetchLibbpf} meson-scripts/fetch_libbpf
+     substituteInPlace meson.build \
+       --replace-fail '[build_bpftool' "['${misbehaviorBash}', build_bpftool"
+   '';
+@@ -73,7 +77,7 @@ mkScxScheduler "c" {
+   buildInputs = [
+     elfutils
+     zlib
+-    libbpf-git
++    zstd
+   ];
+ 
+   mesonFlags = [
+@@ -82,8 +86,6 @@ mkScxScheduler "c" {
+       # upstream systemd files are a hassle to patch
+       "systemd" = false;
+       "openrc" = false;
+-      # libbpf is already fetched as FOD
+-      "libbpf_a" = false;
+       # not for nix
+       "libalpm" = false;
+     })
+diff --git a/pkgs/os-specific/linux/scx/update.sh b/pkgs/os-specific/linux/scx/update.sh
+index 4e8048d803e2..891c577491d0 100755
+--- a/pkgs/os-specific/linux/scx/update.sh
++++ b/pkgs/os-specific/linux/scx/update.sh
+@@ -26,7 +26,7 @@ pushd "$tmp/scx"
+ bpftoolRev=$(grep 'bpftool_commit =' ./meson.build | awk -F"'" '{print $2}')
+ bpftoolHash=$(nix-prefetch-git https://github.com/libbpf/bpftool.git --rev $bpftoolRev --fetch-submodules --quiet | jq -r .hash)
+ 
+-libbpfRev=$(curl -s "https://api.github.com/repos/libbpf/libbpf/commits/master" | jq -r '.sha')
++libbpfRev=$(grep 'libbpf_commit =' ./meson.build | awk -F"'" '{print $2}')
+ libbpfHash=$(nix-prefetch-git https://github.com/libbpf/libbpf.git --rev $libbpfRev --fetch-submodules --quiet | jq -r .hash)
+ 
+ jq \
+diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
+index 99148b7e3c73..1ec33382867b 100644
+--- a/pkgs/os-specific/linux/scx/version.json
++++ b/pkgs/os-specific/linux/scx/version.json
+@@ -8,7 +8,7 @@
+     "hash": "sha256-pItTVewlXgB97AC/WH9rW9J/eYSe2ZdBkJaAgGnDeUU="
+   },
+   "libbpf": {
+-    "rev": "09b9e83102eb8ab9e540d36b4559c55f3bcdb95d",
+-    "hash": "sha256-0PadA9OppNGmgSTLi8sXrh3syxPVkqrnTkBr8cyp+Ug="
++    "rev": "686f600bca59e107af4040d0838ca2b02c14ff50",
++    "hash": "sha256-uIu57gFkPhBCq3RqKb6J4r5OB4X5/V9q8HqIafUc+Do="
+   }
+ }

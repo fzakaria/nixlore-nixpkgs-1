@@ -1,60 +1,28 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squeak: fix build
-Date: Fri, 22 Nov 2024 14:38:49 +0000
-Message-ID: <358156.patch.ba1b15be08b1@nixpkgs.nixlore.dev>
-In-Reply-To: <358156@nixpkgs.nixlore.dev>
-References: <358156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
+Date: Fri, 22 Nov 2024 14:42:05 +0000
+Message-ID: <358115.rc1854019828@nixpkgs.nixlore.dev>
+In-Reply-To: <358115.rc1853905590@nixpkgs.nixlore.dev>
+References: <358115@nixpkgs.nixlore.dev> <358115.rc1853905590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358156/commits/ba1b15be08b15e1b8368fb0e7a392b4fc7c88697
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1854019828
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../squeak/cc-no-export-dynamic.patch         | 20 +++++++++++++++++++
- pkgs/development/compilers/squeak/default.nix |  3 +++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/compilers/squeak/cc-no-export-dynamic.patch
+> diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +      qt6.qtsvg
+> +      qt6.qttools
+> +      zlib
+> +    ]
+> +    ++ lib.optionals guiSupport [ dbus ]
+> +    ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
+> +    ++ lib.optionals trackerSearch [ python3 ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
-diff --git a/pkgs/development/compilers/squeak/cc-no-export-dynamic.patch b/pkgs/development/compilers/squeak/cc-no-export-dynamic.patch
-new file mode 100644
-index 000000000000..d4a1047d80d5
---- /dev/null
-+++ b/pkgs/development/compilers/squeak/cc-no-export-dynamic.patch
-@@ -0,0 +1,20 @@
-+diff --git a/platforms/unix/config/make.prg.in b/platforms/unix/config/make.prg.in
-+index 96a64a1..05f6114 100644
-+--- a/platforms/unix/config/make.prg.in
-++++ b/platforms/unix/config/make.prg.in
-+@@ -8,13 +8,13 @@ o		= .o
-+ a		= .a
-+ x		=
-+ COMPILE		= $(CC) $(CFLAGS) $(CPPFLAGS) $(XCFLAGS) \
-+-		  $(LDFLAGS) $(XLDFLAGS) $(TARGET_ARCH) -export-dynamic -c -o
-++		  $(LDFLAGS) $(XLDFLAGS) $(TARGET_ARCH) -c -o
-+ COMPILEIFP	= $(CC) $(CFLAGS) $(XCFLAGS) \
-+ 		  $(LDFLAGS) $(XLDFLAGS) $(TARGET_ARCH) -export-dynamic -fno-omit-frame-pointer -c -o
-+ CXXFLAGS	= $(CFLAGS) # Hack; can't be bothered to add CXXFLAGS to the configure mess
-+ COMPILE.cpp = $(COMPILE.cc)
-+ COMPILE.cc	= $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(XCFLAGS) \
-+-		  $(LDFLAGS) $(XLDFLAGS) $(TARGET_ARCH) -export-dynamic -c -o
-++		  $(LDFLAGS) $(XLDFLAGS) $(TARGET_ARCH) -c -o
-+ LINK		= $(LIBTOOL) --mode=link \
-+ 		  $(CC) $(CFLAGS) $(XCFLAGS) \
-+ 		  $(LDFLAGS) $(XLDFLAGS) $(TARGET_ARCH) -export-dynamic -o
-diff --git a/pkgs/development/compilers/squeak/default.nix b/pkgs/development/compilers/squeak/default.nix
-index 0494539c4435..d10a2cc2e594 100644
---- a/pkgs/development/compilers/squeak/default.nix
-+++ b/pkgs/development/compilers/squeak/default.nix
-@@ -135,6 +135,9 @@ in stdenv.mkDerivation {
-     ./squeak-configure-version.patch
-     ./squeak-plugins-discovery.patch
-     ./squeak-squeaksh-nixpkgs.patch
-+    # it looks like -export-dynamic is being passed erroneously to the compiler,
-+    # as it is a linker flag and at this step the build is just compiling notice the -c flag.
-+    ./cc-no-export-dynamic.patch
-   ];
- 
-   postPatch = ''
+So shouldn't the newer apple-sdk_15 be fine as well? or is it too new for x86_64-darwin?
+Let's see if ofborg builds and if not, I'll downgrade to apple-sdk_11 since on aarch64-darwin it built and ran just fine with the newer sdk even if not on macos 15.

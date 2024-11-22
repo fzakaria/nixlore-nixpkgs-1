@@ -1,28 +1,33 @@
-From: "KSJ2000" <KSJ2000@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
-Date: Fri, 22 Nov 2024 14:42:05 +0000
-Message-ID: <358115.rc1854019828@nixpkgs.nixlore.dev>
-In-Reply-To: <358115.rc1853905590@nixpkgs.nixlore.dev>
-References: <358115@nixpkgs.nixlore.dev> <358115.rc1853905590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.12.08.02.stable_02 -> 0.2024.11.19.08.02.stable_01
+Date: Fri, 22 Nov 2024 14:42:15 +0000
+Message-ID: <358149.c2493918765@nixpkgs.nixlore.dev>
+In-Reply-To: <358149@nixpkgs.nixlore.dev>
+References: <358149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1854019828
-X-GitHub-Login: KSJ2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358149#issuecomment-2493918765
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +      qt6.qtsvg
-> +      qt6.qttools
-> +      zlib
-> +    ]
-> +    ++ lib.optionals guiSupport [ dbus ]
-> +    ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
-> +    ++ lib.optionals trackerSearch [ python3 ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+## `nixpkgs-review` result
 
-So shouldn't the newer apple-sdk_15 be fine as well? or is it too new for x86_64-darwin?
-Let's see if ofborg builds and if not, I'll downgrade to apple-sdk_11 since on aarch64-darwin it built and ran just fine with the newer sdk even if not on macos 15.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358149`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal

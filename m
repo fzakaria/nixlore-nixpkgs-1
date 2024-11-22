@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: init at 5.16.1
-Date: Fri, 22 Nov 2024 08:53:57 +0000
-Message-ID: <338744.merged.1732265637@nixpkgs.nixlore.dev>
-In-Reply-To: <338744@nixpkgs.nixlore.dev>
-References: <338744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snis: update to the newest commits and add assets
+Date: Fri, 22 Nov 2024 12:46:01 +0000
+Message-ID: <338667.merged.1732279561@nixpkgs.nixlore.dev>
+In-Reply-To: <338667@nixpkgs.nixlore.dev>
+References: <338667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338744
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338667
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe2b858f1f145e67c39af109211515485f0a37a5.
+Merged into master as 0ce35d30142ce880832054ffcd8edd7840a677cd.

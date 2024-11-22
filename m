@@ -1,30 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] libretro: refactor infrastructure
-Date: Fri, 22 Nov 2024 13:07:31 +0000
-Message-ID: <357228.c2493725776@nixpkgs.nixlore.dev>
-In-Reply-To: <357228@nixpkgs.nixlore.dev>
-References: <357228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.24 -> 2.25
+Date: Fri, 22 Nov 2024 13:33:04 +0000
+Message-ID: <357155.r2454464931@nixpkgs.nixlore.dev>
+In-Reply-To: <357155@nixpkgs.nixlore.dev>
+References: <357155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228#issuecomment-2493725776
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357155#pullrequestreview-2454464931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 100 packages built
+Approved.
 
-Finally it is working correctly.
-
----
-
-Tested:
-- Gambatte
-- Sameboy
-- 2048
-- snes9x
-- bsnes
-- PCSX-Rearmed
-- SwanStation
-
-CC @aanderse for review.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

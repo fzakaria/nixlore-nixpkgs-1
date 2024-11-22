@@ -1,34 +1,20 @@
-From: "lolbinarycat" <binarycat@envs.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] improve error handling flags to curl
+Subject: [PATCH 0/1] [Backport release-24.11] perf_data_converter: fix fixed derivation hash.
 Date: Fri, 22 Nov 2024 02:55:05 +0000
-Message-ID: <358042.patch.4d7a4fbd9f63@nixpkgs.nixlore.dev>
-In-Reply-To: <358042@nixpkgs.nixlore.dev>
-References: <358042@nixpkgs.nixlore.dev>
+Message-ID: <358043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358042/commits/4d7a4fbd9f634d0c2f1e660d3981e965b3513466
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358043
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-current invocation is extremely fragile if tcp sockets are spuriously shutdown (this can happen when changing networks, or just due to a bad ISP)
+Bot-based backport to `release-24.11`, triggered by a label in #356599.
 
---retry-all-errors is the only way to make curl robust against this type of failure.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/build-support/fetchurl/builder.sh | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
-index a82728ef1025..ff8ece36fea2 100644
---- a/pkgs/build-support/fetchurl/builder.sh
-+++ b/pkgs/build-support/fetchurl/builder.sh
-@@ -14,6 +14,8 @@ curl=(
-     --location
-     --max-redirs 20
-     --retry 3
-+    --retry-all-errors
-+    --continue-at -
-     --disable-epsv
-     --cookie-jar cookies
-     --user-agent "curl/$curlVersion Nixpkgs/$nixpkgsVersion"
+GitHub: https://github.com/NixOS/nixpkgs/pull/358043
+base-commit: 9bbcb9a5a7e54369faaced5fb0ddad1fda21b751

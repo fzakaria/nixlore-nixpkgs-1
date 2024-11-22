@@ -1,15 +1,15 @@
-From: "Deathraymind" <Deathraymind@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Contribute to nixos formated the list
-Date: Fri, 22 Nov 2024 22:47:08 +0000
-Message-ID: <357848.closed.1732315628@nixpkgs.nixlore.dev>
-In-Reply-To: <357848@nixpkgs.nixlore.dev>
-References: <357848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plfit: 0.9.6 -> 1.0.0
+Date: Fri, 22 Nov 2024 22:48:49 +0000
+Message-ID: <357921.c2495003869@nixpkgs.nixlore.dev>
+In-Reply-To: <357921@nixpkgs.nixlore.dev>
+References: <357921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357848
-X-GitHub-Login: Deathraymind
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357921#issuecomment-2495003869
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval

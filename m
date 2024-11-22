@@ -1,16 +1,125 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: Build as a standalone without Python
-Date: Fri, 22 Nov 2024 12:45:39 +0000
-Message-ID: <357113.c2493680510@nixpkgs.nixlore.dev>
-In-Reply-To: <357113@nixpkgs.nixlore.dev>
-References: <357113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/93] libretro: refactor infrastructure
+Date: Fri, 22 Nov 2024 12:53:08 +0000
+Message-ID: <357228.c2493696464@nixpkgs.nixlore.dev>
+In-Reply-To: <357228@nixpkgs.nixlore.dev>
+References: <357228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357113#issuecomment-2493680510
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357228#issuecomment-2493696464
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for submitting this change. I was quite skeptical about https://github.com/NixOS/nixpkgs/pull/350654 but didn't have a better idea at the time.
-Your solution seems the best to me.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357228`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 100 packages built:
+
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-supafaust
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.dosbox-pure
+- libretro.easyrpg
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.fuse
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mrboom
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed (libretro.pcsx_rearmed)
+- libretro.pcsx2
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.puae
+- libretro.quicknes
+- libretro.same_cdi
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.twenty-fortyeight
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarchFull

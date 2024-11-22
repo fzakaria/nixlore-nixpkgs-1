@@ -1,17 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zettlr: 3.2.0 -> 3.3.1 and make it possible to take commandLineArgs
-Date: Fri, 22 Nov 2024 05:22:57 +0000
-Message-ID: <357759.r2453354333@nixpkgs.nixlore.dev>
-In-Reply-To: <357759@nixpkgs.nixlore.dev>
-References: <357759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.0.6 -> 2.1.1
+Date: Fri, 22 Nov 2024 05:45:37 +0000
+Message-ID: <357942.c2492919164@nixpkgs.nixlore.dev>
+In-Reply-To: <357942@nixpkgs.nixlore.dev>
+References: <357942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759#pullrequestreview-2453354333
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357942#issuecomment-2492919164
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+build successfully finished

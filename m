@@ -1,27 +1,48 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "LukaDeka" <LukaDeka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
-Date: Fri, 22 Nov 2024 11:37:45 +0000
-Message-ID: <352558.rc1853778288@nixpkgs.nixlore.dev>
-In-Reply-To: <352558.rc1853650838@nixpkgs.nixlore.dev>
-References: <352558@nixpkgs.nixlore.dev> <352558.rc1853650838@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: seaf-server installing unstable branch fails (Unsupported upgrade)
+Date: Fri, 22 Nov 2024 12:36:04 +0000
+Message-ID: <352657.c2493662546@nixpkgs.nixlore.dev>
+In-Reply-To: <352657@nixpkgs.nixlore.dev>
+References: <352657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1853778288
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352657#issuecomment-2493662546
+X-GitHub-Login: LukaDeka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    homepage = "https://gitlab.com/dbohdan/jimlib/";
-> +    description = "Personal standard library for Jim Tcl";
-> +    license = [
-> +      lib.licenses.mit
-> +      lib.licenses.tcltk
-> +      lib.licenses.bsd3
-> +    ];
-> +    platforms = lib.platforms.all;
+Thanks for your feedback, but I'm unable to log in with my admin credentials declared in `packages/seafile.nix`:
+```nix
+    adminEmail = email;
+    initialAdminPassword = "password";
+ ```
+I get "Incorrect email or password" every time.
 
-It depends on (jim)tcl, so it's going to be restricted to its platforms anyways, and jimlib itself doesn't look platform-dependent to me (except for a few commands), so I think `all` is fine
+This is the output of `journalctl -f`, every time I try to login and it fails:
+```
+Nov 22 13:27:17 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/views/file.py:2039: SyntaxWarning: invalid escape sequence '\('
+Nov 22 13:27:17 berlin gunicorn[268590]:   image_file_name = image_file_name.replace('(', '\(')
+Nov 22 13:27:17 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/views/file.py:2040: SyntaxWarning: invalid escape sequence '\)'
+Nov 22 13:27:17 berlin gunicorn[268590]:   image_file_name = image_file_name.replace(')', '\)')
+Nov 22 13:27:17 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/views/file.py:2043: SyntaxWarning: invalid escape sequence '\?'
+Nov 22 13:27:17 berlin gunicorn[268590]:   p = re.compile('(%s)/lib/(%s)/file(.*?)%s\?raw=1' % (serviceURL, repo_id, encoded_image_file_name))
+Nov 22 13:27:17 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/wiki/utils.py:62: SyntaxWarning: invalid escape sequence '\w'
+Nov 22 13:27:17 berlin gunicorn[268590]:   return True if re.match('^[\w\s-]+$', name, re.U) else False
+Nov 22 13:27:17 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/utils/slugify/__init__.py:23: SyntaxWarning: invalid escape sequence '\s'
+Nov 22 13:27:17 berlin gunicorn[268590]:   new = re.sub('[-\s]+', '-', new)
+Nov 22 13:27:18 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/api2/endpoints/file_tag.py:226: SyntaxWarning: invalid escape sequence '\.'
+Nov 22 13:27:18 berlin gunicorn[268590]:   return True if re.match('^[\.\w-]+$', tagname, re.U) else False
+Nov 22 13:27:18 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/api2/endpoints/revision_tag.py:67: SyntaxWarning: invalid escape sequence '\.'
+Nov 22 13:27:18 berlin gunicorn[268590]:   return True if re.match('^[\.\w-]+$', tagname, re.U) else False
+Nov 22 13:27:18 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/thirdpart/registration/views.py:21: SyntaxWarning: invalid escape sequence '\*'
+Nov 22 13:27:18 berlin gunicorn[268590]:   """
+Nov 22 13:27:18 berlin gunicorn[268590]: /nix/store/w2zi0i65bc64rh3kqnnnlglh070pnbr3-seahub-11.0.12/seahub/avatar/urls.py:8: SyntaxWarning: invalid escape sequence '\d'
+Nov 22 13:27:18 berlin gunicorn[268590]:   re_path('^render_primary/(?P<user>[^/]+)/(?P<size>[\d]+)/$', render_primary, name='avatar_render_primary'),
+```
+Something Is most likely broken here, right? Or am I missing a configuration step...
+
+I copied your configuration and adjusted it here:
+> https://github.com/LukaDeka/NixOS/blob/main/packages/seafile.nix
+
+Thanks for your feedback!

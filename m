@@ -1,15 +1,23 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.9.3 -> 2.9.4
-Date: Fri, 22 Nov 2024 01:02:50 +0000
-Message-ID: <357512.c2492660604@nixpkgs.nixlore.dev>
-In-Reply-To: <357512@nixpkgs.nixlore.dev>
-References: <357512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitqlient: 1.6.2 -> 1.6.3
+Date: Fri, 22 Nov 2024 01:10:16 +0000
+Message-ID: <357365.r2453116260@nixpkgs.nixlore.dev>
+In-Reply-To: <357365@nixpkgs.nixlore.dev>
+References: <357365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357512#issuecomment-2492660604
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357365#pullrequestreview-2453116260
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! :chess_pawn:
+Approved.
+
+Result of `nixpkgs-review pr 357365` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gitqlient
+
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>

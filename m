@@ -1,43 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.hahomematic: 2024.11.7 -> 2024.11.8
-Date: Fri, 22 Nov 2024 04:53:24 +0000
-Message-ID: <358058.patch.0eb3e2aebd87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.homematicip_local: 1.71.0 -> 1.72.0
+Date: Fri, 22 Nov 2024 04:53:25 +0000
+Message-ID: <358058.patch.156366e7fd6b@nixpkgs.nixlore.dev>
 In-Reply-To: <358058@nixpkgs.nixlore.dev>
 References: <358058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358058/commits/0eb3e2aebd8761e780a1475811b096f2b761ec3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358058/commits/156366e7fd6bbdbc7c574ae68c34c12c48cb7a96
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2024.11.7...2024.11.8
+Diff: https://github.com/danielperna84/custom_homematic/compare/refs/tags/1.71.0...1.72.0
 
-Changelog: https://github.com/danielperna84/hahomematic/blob/refs/tags/2024.11.8/changelog.md
+Changelog: https://github.com/danielperna84/custom_homematic/blob/1.72.0/changelog.md
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
+ .../custom-components/homematicip_local/package.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index a2513b2ff295..8f36797f2619 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+index 40b99c6301f9..a06c1896d66b 100644
+--- a/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/homematicip_local/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "danielperna84";
+   domain = "homematicip_local";
+-  version = "1.71.0";
++  version = "1.72.0";
  
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2024.11.7";
-+  version = "2024.11.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "danielperna84";
-     repo = "hahomematic";
+     repo = "custom_homematic";
      rev = "refs/tags/${version}";
--    hash = "sha256-9sCsddVgzfObmhSwfayuf7n7VNlDKKCLM8/dsMH91GA=";
-+    hash = "sha256-fDHt9D2Lr3yVLhWYar4ANeq3W4A1lhAxSLTjWqJzJNE=";
+-    hash = "sha256-KJ9sckKOWHY2E1V/BmBxrg/1oStQ3h7iwQJ4fnV5yuc=";
++    hash = "sha256-K46rlurJCFliCphoIdE2z9Zhpo8sJ4Wq/+xSfHJoPRc=";
    };
  
-   __darwinAllowLocalNetworking = true;
+   dependencies = [

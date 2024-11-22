@@ -1,15 +1,15 @@
-From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zapret: extra features
-Date: Fri, 22 Nov 2024 16:46:11 +0000
-Message-ID: <356339.c2494234152@nixpkgs.nixlore.dev>
-In-Reply-To: <356339@nixpkgs.nixlore.dev>
-References: <356339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] boost: 1.81 -> 1.86
+Date: Fri, 22 Nov 2024 16:48:14 +0000
+Message-ID: <356102.c2494247582@nixpkgs.nixlore.dev>
+In-Reply-To: <356102@nixpkgs.nixlore.dev>
+References: <356102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2494234152
-X-GitHub-Login: ReLoneR1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356102#issuecomment-2494247582
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure, add it to this pr, i don`t need to author on it. Did you think about how a QUIC parameters could be added?
+Thanks! I'd say let's just give it a shot and revert if it causes too much breakage downstream.

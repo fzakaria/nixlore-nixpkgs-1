@@ -1,25 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-postfix-exporter: add package option and format
-Date: Fri, 22 Nov 2024 13:11:48 +0000
-Message-ID: <356564.rc1853895492@nixpkgs.nixlore.dev>
-In-Reply-To: <356564.patch.7df67599ea83@nixpkgs.nixlore.dev>
-References: <356564@nixpkgs.nixlore.dev> <356564.patch.7df67599ea83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-init: refactor with nixfmt-rfc-style, passthru.tests.version and removing darwin sdk
+Date: Fri, 22 Nov 2024 13:24:29 +0000
+Message-ID: <356985.rc1853910801@nixpkgs.nixlore.dev>
+In-Reply-To: <356985.patch.ee2d6d1ea425@nixpkgs.nixlore.dev>
+References: <356985@nixpkgs.nixlore.dev> <356985.patch.ee2d6d1ea425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356564#discussion_r1853895492
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356985#discussion_r1853910801
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
-> @@ -88,18 +94,26 @@ in
->        RestrictAddressFamilies = [ "AF_UNIX" ];
->        SupplementaryGroups = mkIf cfg.systemd.enable [ "systemd-journal" ];
->        ExecStart = ''
-> -        ${pkgs.prometheus-postfix-exporter}/bin/postfix_exporter \
-> +        ${cfg.package}/bin/postfix_exporter \
+> diff --git a/pkgs/by-name/ni/nix-init/package.nix b/pkgs/by-name/ni/nix-init/package.nix
+> @@ -1,20 +1,23 @@
+> [...]
+> +  pkg-config,
+> +  bzip2,
+> +  libgit2,
+> +  openssl,
+> +  zlib,
+> +  zstd,
+> +  stdenv,
+> +  darwin,
 
+Ah sorry and you can remove this as well now that it isn't used below.
 ```suggestion
-        ${lib.getExe cfg.package} \
 ```

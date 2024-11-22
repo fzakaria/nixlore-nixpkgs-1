@@ -1,23 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
-Date: Fri, 22 Nov 2024 21:30:52 +0000
-Message-ID: <355053.r2455671105@nixpkgs.nixlore.dev>
-In-Reply-To: <355053@nixpkgs.nixlore.dev>
-References: <355053@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 21:38:16 +0000
+Message-ID: <355053.rc1854749571@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.rc1854703397@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.rc1854703397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#pullrequestreview-2455671105
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1854749571
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-berry-supported-archs.json b/pkgs/build-support/node/fetch-yarn-deps/yarn-berry-supported-archs.json
+> @@ -0,0 +1,16 @@
+> +{
 
-In general, I am very against adding these kinds of fetchers. (I was too burnt out to comment much on the pnpm situation, and I wish I had the spoons to object more there.)
-
-Upstream makes no guarantees as to the stability of this, and as [we've seen with Rust](https://github.com/NixOS/nixpkgs/pull/217084), this is a ticking time bomb.
-
-As an alternative, we could try to e.g. create our own PnP-based fetcher or something? It takes [a](https://github.com/NixOS/nixpkgs/pull/189539) [lot](https://github.com/NixOS/nixpkgs/pull/200470) [of](https://github.com/NixOS/nixpkgs/pull/206476) [time](https://github.com/NixOS/nixpkgs/pull/206477) to do things properly as various edge cases are discovered, though, and time isn't something I have a lot of at the moment.
-
-*If* this is to be merged in its current state, please address the issues I've commented on in this review. However, I would strongly recommend against doing so.
+This file means that we can never expand our platform support without mass FOD breaks across the tree? That seems very bad. There are already platforms you can boot NixOS on that would be ruled out by this file. At the very least we should try to list every value already used in npm here so that it’s relatively safe to expand in future?

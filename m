@@ -1,15 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_treewide:_don=E2=80=99t_set_`ulimit_-n`_in_buil?= =?utf-8?q?ds?=
-Date: Fri, 22 Nov 2024 07:35:32 +0000
-Message-ID: <351783.r2453510879@nixpkgs.nixlore.dev>
-In-Reply-To: <351783@nixpkgs.nixlore.dev>
-References: <351783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: 2.4.1 -> 2.5.3
+Date: Fri, 22 Nov 2024 11:26:01 +0000
+Message-ID: <351673.r2454194408@nixpkgs.nixlore.dev>
+In-Reply-To: <351673@nixpkgs.nixlore.dev>
+References: <351673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351783#pullrequestreview-2453510879
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351673#pullrequestreview-2454194408
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good sans the change to setup.sh
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

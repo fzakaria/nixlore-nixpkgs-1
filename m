@@ -1,88 +1,93 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] deno.setupHook: init
-Date: Fri, 22 Nov 2024 20:53:59 +0000
-Message-ID: <358252.patch.f75ba56dbbff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] deno.compileHook: init
+Date: Fri, 22 Nov 2024 20:54:00 +0000
+Message-ID: <358252.patch.47ebca5fe22f@nixpkgs.nixlore.dev>
 In-Reply-To: <358252@nixpkgs.nixlore.dev>
 References: <358252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252/commits/f75ba56dbbff160b11ec80d1fff80054e10b4508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252/commits/47ebca5fe22ffc9566e7d2ec11245a9db0135716
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a simple setup hook that would add any fetched Deno deps to the
-node_modules folder at the root source directory.
 ---
- pkgs/by-name/de/deno/hooks/setup-hook.sh | 36 ++++++++++++++++++++++++
- pkgs/by-name/de/deno/package.nix         |  6 ++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/de/deno/hooks/setup-hook.sh
+ pkgs/by-name/de/deno/hooks/compile-hook.sh | 51 ++++++++++++++++++++++
+ pkgs/by-name/de/deno/package.nix           |  5 +++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/de/deno/hooks/compile-hook.sh
 
-diff --git a/pkgs/by-name/de/deno/hooks/setup-hook.sh b/pkgs/by-name/de/deno/hooks/setup-hook.sh
+diff --git a/pkgs/by-name/de/deno/hooks/compile-hook.sh b/pkgs/by-name/de/deno/hooks/compile-hook.sh
 new file mode 100644
-index 000000000000..43f6ad9dd0a6
+index 000000000000..6db8f80a7f8a
 --- /dev/null
-+++ b/pkgs/by-name/de/deno/hooks/setup-hook.sh
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/de/deno/hooks/compile-hook.sh
+@@ -0,0 +1,51 @@
 +# shellcheck shell=bash
 +
-+denoConfigHook() {
-+    echo "Executing denoConfigHook"
++denoCompileBuildPhase() {
++    export DENORT_BIN="@deno@/bin/denort"
++    export DENO_COMPILE_OUT=$(mktemp -d)
 +
-+    if [[ -n "${denoRoot-}" ]]; then
-+      pushd "$denoRoot"
++    if [[ -z "${denoCompileEntrypoints[@]}" ]]; then
++        if [[ -z "${denoEntrypoints[@]}" ]]; then
++            echo "error: neither denoEntrypoints nor denoCompileEntrypoints is set - can't compile anything!" >&2
++            exit 1
++        fi
++
++        denoCompileEntrypoints=("${denoEntrypoints[@]}")
 +    fi
++    for entrypoint in "${denoCompileEntrypoints[@]}"; do
++      if [[ -n "$entrypoint" && ! -f "$entrypoint" ]]; then
++        echo "error: entrypoint '$entrypoint' is specified but not found" >&2
++        exit 1
++      fi
++    done
 +
-+    if [[ -z "${denoDeps-}" ]]; then
-+      echo "denoDeps not set - skipping"
-+      exit 0
-+    fi
++    deno compile \
++        --output $DENO_COMPILE_OUT/ \
++        --cached-only \
++        --vendor \
++        --node-modules-dir \
++        ${denoCompileFlags[@]} \
++        ${denoCompileEntrypoints[@]}
 +
-+    export DENO_DIR=$(mktemp -d)
-+
-+    if [[ -d $denoDeps/node_modules ]]; then
-+        cp -a $denoDeps/node_modules -t .
-+        chmod -R +w node_modules
-+
-+        echo "Patching scripts"
-+        patchShebangs node_modules/{*,.*}
-+    fi
-+
-+    [[ -d $denoDeps/vendor ]] && cp -a $denoDeps/vendor -t . || true
-+    [[ -f $denoDeps/deno.json ]] && cp $denoDeps/deno.json deno.json || true
-+    [[ -f $denoDeps/deno.lock ]] && cp $denoDeps/deno.lock deno.lock || true
-+
-+    if [[ -n "${denoRoot-}" ]]; then
-+      popd
-+    fi
-+
-+    echo "Finished denoConfigHook"
++    # `deno compile` works by inserting JavaScript in the data segments of the executables.
++    # Stripping them would just completely defeat the point and render the executable unusable.
++    for file in $DENO_COMPILE_OUT/*; do
++        stripExclude+=("${file#"$DENO_COMPILE_OUT/"}")
++    done
 +}
 +
-+postConfigureHooks+=(denoConfigHook)
++denoCompileInstallPhase() {
++    mkdir -p $out/bin
++    cp -a $DENO_COMPILE_OUT/. -t $out/bin
++}
++
++# Why don't we have any kind of dontDenoCompile flag? Because if you don't want to run `deno compile`,
++# you shouldn't include this hook in your nativeBuildInputs. Simple as.
++if [[ -z "${buildPhase-}" ]]; then
++    setOutputFlags=
++    buildPhase=denoCompileBuildPhase
++fi
++if [[ -z "${installPhase-}" ]]; then
++    setOutputFlags=
++    installPhase=denoCompileInstallPhase
++fi
 diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 71fee5829ff0..6a1d63cc036e 100644
+index 6a1d63cc036e..9ddbd7f56484 100644
 --- a/pkgs/by-name/de/deno/package.nix
 +++ b/pkgs/by-name/de/deno/package.nix
-@@ -12,6 +12,8 @@
-   librusty_v8 ? callPackage ./librusty_v8.nix {
-     inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
-   },
-+  makeSetupHook,
-+  deno,
- }:
- 
- let
-@@ -87,6 +89,10 @@ rustPlatform.buildRustPackage rec {
-     updateScript = ./update/update.ts;
-     tests = callPackage ./tests { };
-     fetchDeps = callPackage ./fetch-deps { };
-+    setupHook = makeSetupHook {
-+      name = "deno-setup-hook";
+@@ -93,6 +93,11 @@ rustPlatform.buildRustPackage rec {
+       name = "deno-setup-hook";
+       propagatedBuildInputs = [ deno ];
+     } ./hooks/setup-hook.sh;
++    compileHook = makeSetupHook {
++      name = "deno-compile-hook";
 +      propagatedBuildInputs = [ deno ];
-+    } ./hooks/setup-hook.sh;
++      substitutions.deno = deno;
++    } ./hooks/compile-hook.sh;
    };
  
    meta = with lib; {

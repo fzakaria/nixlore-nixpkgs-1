@@ -1,17 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Release Schedule for 24.11
-Date: Thu, 21 Nov 2024 12:02:17 +0000
-Message-ID: <339153.c2490951831@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 18:44:16 +0000
+Message-ID: <339153.c2494518934@nixpkgs.nixlore.dev>
 In-Reply-To: <339153@nixpkgs.nixlore.dev>
 References: <339153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339153#issuecomment-2490951831
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339153#issuecomment-2494518934
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been managing these manually now.  More big 24.11 evals at this point didn't seem worth the delay of https://github.com/NixOS/nixpkgs/pull/356895 and thus the whole release.
+If it's too late already it's too late, but I've been trying to get #357105 merged and backported before release. Is that still realistically possible, or would there be additional evals for the backport PR that would delay things?
+I'm fine either way, but I'd like to know since if it's been missed I'll need to edit the PR.
 
-EDIT: 24.05 is a bit off topic, but its big channel is blocked on https://hydra.nixos.org/build/279608174#tabs-buildsteps anyway, so we'd again delay other stuff that is not blocked.
+Edit: Merged, thanks!

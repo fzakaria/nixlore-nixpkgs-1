@@ -1,42 +1,40 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] openpgp-card-tools: use new darwin sdk pattern
-Date: Fri, 22 Nov 2024 22:27:40 +0000
-Message-ID: <358263.patch.6b7f41b40356@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] sequoia-chameleon-gnupg: use new darwin sdk pattern
+Date: Fri, 22 Nov 2024 22:27:41 +0000
+Message-ID: <358263.patch.fa0ec055fb3b@nixpkgs.nixlore.dev>
 In-Reply-To: <358263@nixpkgs.nixlore.dev>
 References: <358263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/6b7f41b403569812de6668fae5c1098a8725a2ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358263/commits/fa0ec055fb3b7155b4c0de478b5030f52bd6c609
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openpgp-card-tools/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/op/openpgp-card-tools/package.nix b/pkgs/by-name/op/openpgp-card-tools/package.nix
-index 08f64ba4547a..f58d31470029 100644
---- a/pkgs/by-name/op/openpgp-card-tools/package.nix
-+++ b/pkgs/by-name/op/openpgp-card-tools/package.nix
-@@ -8,7 +8,6 @@
- , dbus
- , testers
- , openpgp-card-tools
+diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+index 0ea596c07ab8..8d93ec1087bd 100644
+--- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
++++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
+@@ -6,7 +6,6 @@
+ , nettle
+ , openssl
+ , sqlite
 -, darwin
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -27,10 +26,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ installShellFiles pkg-config rustPlatform.bindgenHook ];
- 
--  buildInputs = [ pcsclite dbus ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    darwin.apple_sdk.frameworks.PCSC
+@@ -31,9 +30,6 @@ rustPlatform.buildRustPackage rec {
+     nettle
+     openssl
+     sqlite
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    darwin.apple_sdk.frameworks.Security
--  ];
-+  buildInputs = [ pcsclite dbus ];
+-    darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
  
-   passthru = {
-     tests.version = testers.testVersion {
+   # gpgconf: error creating socket directory

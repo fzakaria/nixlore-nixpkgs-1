@@ -1,15 +1,20 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-winrm: add support for ssl legacy provider
-Date: Tue, 19 Nov 2024 14:51:32 +0000
-Message-ID: <324530.c2485932656@nixpkgs.nixlore.dev>
-In-Reply-To: <324530@nixpkgs.nixlore.dev>
-References: <324530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devhub: init at 0.120.0
+Date: Fri, 22 Nov 2024 11:46:50 +0000
+Message-ID: <324499.rc1853791535@nixpkgs.nixlore.dev>
+In-Reply-To: <324499.patch.9ae5c4310534@nixpkgs.nixlore.dev>
+References: <324499@nixpkgs.nixlore.dev> <324499.patch.9ae5c4310534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324530#issuecomment-2485932656
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324499#discussion_r1853791535
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to latest master
+> diff --git a/pkgs/by-name/de/devhub/package.nix b/pkgs/by-name/de/devhub/package.nix
+> @@ -0,0 +1,53 @@
+> +{ lib
+> +, stdenv
+
+Please format with the new formatter.

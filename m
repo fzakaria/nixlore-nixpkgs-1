@@ -1,42 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] postgresql: add bonjourSupport option
-Date: Fri, 22 Nov 2024 19:46:02 +0000
-Message-ID: <358238.patch.4aa1cda21f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <358238@nixpkgs.nixlore.dev>
-References: <358238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ugrep: 7.0.3 -> 7.1.0
+Date: Fri, 22 Nov 2024 19:46:44 +0000
+Message-ID: <358239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358238/commits/4aa1cda21f5a82e96f4a18d9c8c423b13ad3a3d6
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358239
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/generic.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Changes: https://github.com/Genivia/ugrep/releases/tag/v7.1.0
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 5b90c2206327..5904cd93fc75 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -45,6 +45,9 @@ let
-       , stdenvNoCC
-       , testers
- 
-+      # bonjour
-+      , bonjourSupport ? false
-+
-       # GSSAPI
-       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
-       , libkrb5
-@@ -211,7 +214,8 @@ let
-       ++ lib.optionals ldapSupport [ "--with-ldap" ]
-       ++ lib.optionals tclSupport [ "--with-tcl" ]
-       ++ lib.optionals selinuxSupport [ "--with-selinux" ]
--      ++ lib.optionals nlsSupport [ "--enable-nls" ];
-+      ++ lib.optionals nlsSupport [ "--enable-nls" ]
-+      ++ lib.optionals bonjourSupport [ "--with-bonjour" ];
- 
-     patches = [
-       (if atLeast "16" then ./patches/relative-to-symlinks-16+.patch else ./patches/relative-to-symlinks.patch)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358239
+base-commit: ad02ccaae2c232846f00c4e01e49ebb120791884

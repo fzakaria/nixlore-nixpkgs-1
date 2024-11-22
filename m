@@ -1,8 +1,8 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/test-driver: apply ruff check suggestions
-Date: Fri, 22 Nov 2024 15:14:20 +0000
-Message-ID: <358150.closed.1732288460@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 15:14:39 +0000
+Message-ID: <358150.reopened.1732288479@nixpkgs.nixlore.dev>
 In-Reply-To: <358150@nixpkgs.nixlore.dev>
 References: <358150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

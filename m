@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.28 -> 0.4.32
-Date: Sun, 17 Nov 2024 03:08:22 +0000
-Message-ID: <318995.c2480905095@nixpkgs.nixlore.dev>
-In-Reply-To: <318995@nixpkgs.nixlore.dev>
-References: <318995@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustc on staging
+Date: Fri, 22 Nov 2024 09:04:32 +0000
+Message-ID: <318674.c2493250388@nixpkgs.nixlore.dev>
+In-Reply-To: <318674@nixpkgs.nixlore.dev>
+References: <318674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318995#issuecomment-2480905095
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318674#issuecomment-2493250388
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up @mweinelt! 
+I noticed the workaround for this is still in ffmpeg.
 
-Has anyone tried the suggestion in https://github.com/jax-ml/jax/issues/22216#issuecomment-2201096628 yet? If so, what was the result?
+Is this still an issue?

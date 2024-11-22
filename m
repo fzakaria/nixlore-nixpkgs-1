@@ -1,17 +1,15 @@
-From: "epilys" <epilys@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: 0.8.7 -> 0.8.8
-Date: Fri, 22 Nov 2024 09:52:36 +0000
-Message-ID: <357356.c2493359606@nixpkgs.nixlore.dev>
-In-Reply-To: <357356@nixpkgs.nixlore.dev>
-References: <357356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] entangled: init at 2.1.12
+Date: Fri, 22 Nov 2024 10:06:31 +0000
+Message-ID: <357554.c2493386836@nixpkgs.nixlore.dev>
+In-Reply-To: <357554@nixpkgs.nixlore.dev>
+References: <357554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357356#issuecomment-2493359606
-X-GitHub-Login: epilys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357554#issuecomment-2493386836
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto I'm sorry about your experience :( FWIW I don't get those problems in kitty or wezterm, so I am obviously unsuccessfully setting up the environment on my end. I would certainly appreciate help in that area since I'm only one person and it's difficult to solve bugs across different use setups (that is the reason solving these kinds of bugs takes longer than usual, unfortunately)
-
-Thanks for letting me know!
+So I don't know the issue with the failing ofborg eval. I suspect it's about changing the `argh` version. How is this usually done?

@@ -1,27 +1,84 @@
-From: "nimish-ks" <nimish-ks@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phase: init at 1.18.6
-Date: Fri, 22 Nov 2024 07:54:47 +0000
-Message-ID: <357946.rc1853428218@nixpkgs.nixlore.dev>
-In-Reply-To: <357946.rc1852568067@nixpkgs.nixlore.dev>
-References: <357946@nixpkgs.nixlore.dev> <357946.rc1852568067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: fix cursor issues
+Date: Fri, 22 Nov 2024 07:58:03 +0000
+Message-ID: <358010.c2493105415@nixpkgs.nixlore.dev>
+In-Reply-To: <358010@nixpkgs.nixlore.dev>
+References: <358010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357946#discussion_r1853428218
-X-GitHub-Login: nimish-ks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358010#issuecomment-2493105415
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/phase/default.nix b/pkgs/development/tools/phase/default.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +  buildInputs = runtimeDeps;
-> +
-> +  unpackPhase = ''
-> +    runHook preUnpack
-> +    unzip $src
-> +    runHook postUnpack
-> +  '';
+If you are using flakes, another way to test this would be:
 
-removed.
+============================== flake.nix ===============================
+```
+{
+  ......................................................................
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    heroicfix.url = "github:Steinhagen/nixpkgs/heroic-xorg-mouse-fix";
+  ......................................................................
+  };
+  outputs =
+    {
+      self,
+      nixpkgs,
+      ...
+    }@inputs:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages."x86_64-linux";
+      pkgs-heroicfix = import inputs.heroicfix {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    in
+    {
+      nixosConfigurations = {
+        test-machine = nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            inherit
+              system
+              inputs
+              pkgs-heroicfix
+              ;
+          ..............................................................
+          };
+          modules = [
+            ./configuration.nix
+  ......................................................................
+```
+
+=========================== configuration.nix ==========================
+```
+{
+  pkgs,
+  pkgs-heroicfix,
+  ...
+}:
+{
+  ......................................................................
+  users.users = {
+    demouser = {
+      ..................................................................
+      packages =
+        (with pkgs; [
+          ..............................................................
+        ])
+        ++ (with pkgs-heroicfix; [
+          (heroic.override {
+            extraPkgs = pkgs-heroicfix: [
+              wineWowPackages.staging
+              winetricks
+              wineWowPackages.waylandFull
+            ];
+          })
+        ]);
+    };
+  };
+}
+```

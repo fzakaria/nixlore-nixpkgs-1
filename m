@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] frigate: coral tpu support, audio model, nvidia ffmpeg hwaccel, other fixes
-Date: Fri, 22 Nov 2024 15:08:07 +0000
-Message-ID: <357717.rc1854059274@nixpkgs.nixlore.dev>
-In-Reply-To: <357717.rc1854057097@nixpkgs.nixlore.dev>
-References: <357717@nixpkgs.nixlore.dev> <357717.rc1854057097@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 15:08:18 +0000
+Message-ID: <357717.c2493973305@nixpkgs.nixlore.dev>
+In-Reply-To: <357717@nixpkgs.nixlore.dev>
+References: <357717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#discussion_r1854059274
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357717#issuecomment-2493973305
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -114,6 +132,20 @@ in
-> [...]
-> +      example = "radeonsi";
-> +      description = ''
-> +        VA-API driver to use for video acceleration. Use together with `settings.ffmpeg.hwaccel_args`.
-> +
-> +        - https://docs.frigate.video/configuration/hardware_acceleration
-> +        - https://docs.frigate.video/configuration/ffmpeg_presets#hwaccel-presets
-> +
-> +        Requires a VA-API driver to be installed through `hardware.graphics.extraPackages`.
+> the rendering of admonitions on s.n.o. is non-existent
 
-Again, are option descriptions rendered with admonitions *anywhere at all*?
+If it renders fine in the options manual, that's good enough IMHO. It will get the point across to s.n.o users, even if it's a little janky.

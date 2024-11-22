@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] headscale: backport BaseDomain and ServerURL checks
+Subject: Re: nuget-to-nix: Generated file not formatted
 Date: Fri, 22 Nov 2024 16:19:13 +0000
-Message-ID: <357969.c2494137160@nixpkgs.nixlore.dev>
-In-Reply-To: <357969@nixpkgs.nixlore.dev>
-References: <357969@nixpkgs.nixlore.dev>
+Message-ID: <358025.c2494137109@nixpkgs.nixlore.dev>
+In-Reply-To: <358025@nixpkgs.nixlore.dev>
+References: <358025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357969#issuecomment-2494137160
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358025#issuecomment-2494137109
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is merged upstream can we fetchpatch the upstream commit please. Plus a comment to remove next release.
-
-Also could you make the PR against master and we can backport to 24.11 from there.
+Related discussion at: https://github.com/NixOS/nixpkgs/pull/325053

@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
-Date: Fri, 22 Nov 2024 20:41:55 +0000
-Message-ID: <357414.c2494761736@nixpkgs.nixlore.dev>
-In-Reply-To: <357414@nixpkgs.nixlore.dev>
-References: <357414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.3.35 -> 0.4.3
+Date: Fri, 22 Nov 2024 20:51:54 +0000
+Message-ID: <357540.c2494775461@nixpkgs.nixlore.dev>
+In-Reply-To: <357540@nixpkgs.nixlore.dev>
+References: <357540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357414#issuecomment-2494761736
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357540#issuecomment-2494775461
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New PR : https://github.com/NixOS/nixpkgs/pull/358194
+This is simply not sustainable. Merging this since it's working locally now.

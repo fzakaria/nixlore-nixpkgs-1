@@ -1,54 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scx: 1.0.5 -> 1.0.6; build all rust subpackages together
-Date: Fri, 22 Nov 2024 19:23:41 +0000
-Message-ID: <358154.c2494628681@nixpkgs.nixlore.dev>
-In-Reply-To: <358154@nixpkgs.nixlore.dev>
-References: <358154@nixpkgs.nixlore.dev>
+Subject: `buildLuarocksPackage`: `build_dependencies` and `test_dependencies` not available to luarocks during `checkPhase`
+Date: Fri, 22 Nov 2024 19:25:15 +0000
+Message-ID: <358233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358154#issuecomment-2494628681
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358233
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+When building a luarocks package with a custom build backend (e.g. luarocks-build-rust-mlua), or that has test dependencies (e.g. `nlua`), luarocks does not pick up these dependencies from the `LUAROCKS_CONFIG` in the checkPhase.
 
-Command: `nixpkgs-review pr 358154`
+For build backends like `luarocks-build-rust-mlua`, it is necessary to run `luarocks make` in the `preCheck` hook. This fails because luarocks tries to download the build backend from luarocks org.
 
----
-### `x86_64-linux`
+The only workaround I've found so far is to add the test dependencies and build backends to the `propagatedBuildInputs`, but this means that build/test dependencies will unnecessarily be propagated.
 
-  :white_check_mark: 7 packages built:
+## Steps To Reproduce
 
-- scx.cscheds
-- scx.cscheds.bin
-- scx.cscheds.dev
-- scx.full
-- scx.full.bin
-- scx.full.dev
-- scx.rustscheds
+See for example [this overlay](https://github.com/Saghen/blink.cmp/pull/356/files#diff-206b9ce276ab5971a2489d75eb1b12999d4bf3843b7988cbe8d687cfde61dea0R73).
 
----
-### `aarch64-linux`
+## Expected behavior
 
-  :x: 4 packages failed to build:
+luarocks should pick up `test_dependencies` and `build_dependencies` from the `nativeCheckInputs` or `nativeBuildInputs`.
 
-- scx.full
-- scx.full.bin
-- scx.full.dev
-- scx.rustscheds
+## Notify maintainers
 
-  :white_check_mark: 3 packages built:
-
-- scx.cscheds
-- scx.cscheds.bin
-- scx.cscheds.dev
+cc @teto 
 
 ---
-### `x86_64-darwin`
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `aarch64-darwin`
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358233

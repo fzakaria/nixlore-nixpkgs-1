@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python312Packages.monai-label: init at 0.8.4
-Date: Fri, 22 Nov 2024 17:50:37 +0000
-Message-ID: <352534.rc1854393913@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 17:57:48 +0000
+Message-ID: <352534.rc1854404337@nixpkgs.nixlore.dev>
 In-Reply-To: <352534.rc1853646629@nixpkgs.nixlore.dev>
 References: <352534@nixpkgs.nixlore.dev> <352534.rc1853646629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534#discussion_r1854393913
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534#discussion_r1854404337
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ++ d.torchvision
 > +      ++ d.tqdm
 
-The latter should be fine
+Perfect, done.

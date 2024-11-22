@@ -1,15 +1,19 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty - finder does not have permission to open null
-Date: Fri, 22 Nov 2024 21:00:24 +0000
-Message-ID: <358208.c2494791278@nixpkgs.nixlore.dev>
-In-Reply-To: <358208@nixpkgs.nixlore.dev>
-References: <358208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] deno.fetchDeps: init
+Date: Fri, 22 Nov 2024 21:16:02 +0000
+Message-ID: <358252.r2455667354@nixpkgs.nixlore.dev>
+In-Reply-To: <358252@nixpkgs.nixlore.dev>
+References: <358252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358208#issuecomment-2494791278
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252#pullrequestreview-2455667354
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly same issue as what was addressed in https://github.com/NixOS/nixpkgs/pull/352795 ?
+Changes requested.
+
+This will break the FODs almost instantly if Deno changes anything in how they pull deps, and also is probably not reproducible between platforms when platform-specific dependencies are used.
+
+Does Deno have a flag that can mitigate at least the second issue?

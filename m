@@ -1,32 +1,71 @@
 From: "DataHearth" <dev@antoine-langlois.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: update DataHearth's GPG fingerprint
-Date: Fri, 22 Nov 2024 20:44:34 +0000
-Message-ID: <358250.patch.2f204ba2e478@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvim-lsp-file-operations: init at 2024-10-24
+Date: Fri, 22 Nov 2024 20:44:35 +0000
+Message-ID: <358250.patch.4fdc3370b7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <358250@nixpkgs.nixlore.dev>
 References: <358250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358250/commits/2f204ba2e478077e99e58ac7a11e0d0a39158747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358250/commits/4fdc3370b7e1fef71679126aaecd8cb5c2c56357
 X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e1f60b5be9dd..7a3ad8c221db 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4975,8 +4975,7 @@
-     githubId = 28595242;
-     name = "DataHearth";
-     keys = [
--      { fingerprint = "A129 2547 0298 BFEE 7EE0 92B3 946E 2D0C 410C 7B3D"; }
--      { fingerprint = "FFC4 92C1 5320 B05D 0F8D 7D58 ABF6 737C 6339 6D35"; }
-+      { fingerprint = "E8F9 0B80 908E 723D 0EDF  0916 5803 CDA5 9C26 A96A"; }
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 80bd2774d127..d6d70b4f2be5 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9078,6 +9078,18 @@ final: prev:
+     meta.homepage = "https://github.com/mfussenegger/nvim-lint/";
+   };
+ 
++  nvim-lsp-file-operations = buildVimPlugin {
++    pname = "nvim-lsp-file-operations";
++    version = "2024-10-24";
++    src = fetchFromGitHub {
++      owner = "antosha417";
++      repo = "nvim-lsp-file-operations";
++      rev = "9744b738183a5adca0f916527922078a965515ed";
++      sha256 = "0xmcvg5ks9n44aldk6aywvx4jshsdwxrsq44y0wph0wd9v88v7kk";
++    };
++    meta.homepage = "https://github.com/antosha417/nvim-lsp-file-operations/";
++  };
++
+   nvim-lsp-notify = buildVimPlugin {
+     pname = "nvim-lsp-notify";
+     version = "2023-12-07";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 2a114eb3bfee..f5343e6fcb0a 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1826,6 +1826,11 @@ in
      ];
    };
-   davegallant = {
+ 
++  nvim-lsp-file-operations = super.nvim-lsp-file-operations.overrideAttrs {
++    dependencies = [ self.plenary-nvim ];
++    nvimRequireCheck = "lsp-file-operations";
++  };
++
+   nvim-lsputils = super.nvim-lsputils.overrideAttrs {
+     dependencies = with self; [ popfix ];
+     nvimRequireCheck = "lsputil.codeAction";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 61248af3c14a..ece3173c87fa 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -754,6 +754,7 @@ https://github.com/kosayoda/nvim-lightbulb/,,
+ https://github.com/josa42/nvim-lightline-lsp/,,
+ https://github.com/martineausimon/nvim-lilypond-suite/,HEAD,
+ https://github.com/mfussenegger/nvim-lint/,,
++https://github.com/antosha417/nvim-lsp-file-operations/,HEAD,
+ https://github.com/mrded/nvim-lsp-notify/,HEAD,
+ https://github.com/jose-elias-alvarez/nvim-lsp-ts-utils/,,
+ https://github.com/neovim/nvim-lspconfig/,,

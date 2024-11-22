@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] boost: 1.81 -> 1.86
-Date: Fri, 22 Nov 2024 16:40:36 +0000
-Message-ID: <356102.r2455017661@nixpkgs.nixlore.dev>
-In-Reply-To: <356102@nixpkgs.nixlore.dev>
-References: <356102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: extra features
+Date: Fri, 22 Nov 2024 16:42:40 +0000
+Message-ID: <356339.c2494207268@nixpkgs.nixlore.dev>
+In-Reply-To: <356339@nixpkgs.nixlore.dev>
+References: <356339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356102#pullrequestreview-2455017661
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356339#issuecomment-2494207268
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Hello @Nishimara, @voronind-com . I wanted to add --ipset option. I created #358168, could you please review it
 
-Seems like a good idea; 1.81 has issues with GCC 14. We should probably backport fixes, but it seems indicative.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+Hello! I see. I'll research that option a bit and sure will add it in this PR, okay? Or do you want to author on it?

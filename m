@@ -1,17 +1,25 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
-Date: Fri, 22 Nov 2024 12:33:05 +0000
-Message-ID: <356763.r2454326480@nixpkgs.nixlore.dev>
-In-Reply-To: <356763@nixpkgs.nixlore.dev>
-References: <356763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-postfix-exporter: add package option and format
+Date: Fri, 22 Nov 2024 13:11:48 +0000
+Message-ID: <356564.rc1853895492@nixpkgs.nixlore.dev>
+In-Reply-To: <356564.patch.7df67599ea83@nixpkgs.nixlore.dev>
+References: <356564@nixpkgs.nixlore.dev> <356564.patch.7df67599ea83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763#pullrequestreview-2454326480
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356564#discussion_r1853895492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix b/nixos/modules/services/monitoring/prometheus/exporters/postfix.nix
+> @@ -88,18 +94,26 @@ in
+>        RestrictAddressFamilies = [ "AF_UNIX" ];
+>        SupplementaryGroups = mkIf cfg.systemd.enable [ "systemd-journal" ];
+>        ExecStart = ''
+> -        ${pkgs.prometheus-postfix-exporter}/bin/postfix_exporter \
+> +        ${cfg.package}/bin/postfix_exporter \
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+```suggestion
+        ${lib.getExe cfg.package} \
+```

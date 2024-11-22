@@ -1,29 +1,44 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "bclement-ocp" <bclement-ocp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
-Date: Fri, 22 Nov 2024 13:54:09 +0000
-Message-ID: <358115.rc1853951864@nixpkgs.nixlore.dev>
-In-Reply-To: <358115.rc1853905590@nixpkgs.nixlore.dev>
-References: <358115@nixpkgs.nixlore.dev> <358115.rc1853905590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.menhir: support --suggest-menhirLib
+Date: Fri, 22 Nov 2024 13:54:29 +0000
+Message-ID: <358146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1853951864
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358146
+X-GitHub-Login: bclement-ocp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +      qt6.qtsvg
-> +      qt6.qttools
-> +      zlib
-> +    ]
-> +    ++ lib.optionals guiSupport [ dbus ]
-> +    ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
-> +    ++ lib.optionals trackerSearch [ python3 ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+menhir provides a `--suggest-menhirLib` option that tries to infer the path of the menhir library from the path of the menhir binary.
 
-You don't need to add frameworks to inputs now, they're parts of the stdenv in the new SDK pattern.
+Since the menhir library and the menhir binary are built as different derivations, this does not work.
 
-See https://discourse.nixos.org/t/the-darwin-sdks-have-been-updated/55295
+This patch hardcodes the location of the menhir library into the menhir binary, making `--suggest-menhirLib` work.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358146
+base-commit: 6b30f651769dbd466c7bfc4eb0b3af2f593fd142

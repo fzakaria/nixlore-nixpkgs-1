@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-pass-search-provider: init at 1.4.0
-Date: Wed, 20 Nov 2024 08:05:34 +0000
-Message-ID: <323291.r2447795059@nixpkgs.nixlore.dev>
-In-Reply-To: <323291@nixpkgs.nixlore.dev>
-References: <323291@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Fri, 22 Nov 2024 17:20:36 +0000
+Message-ID: <323144.c2494335274@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323291#pullrequestreview-2447795059
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2494335274
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+@niklaskorz, @samrose, @azuwis, invited. Welcome to the team!

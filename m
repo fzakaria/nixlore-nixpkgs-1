@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] new python package spectra: init at 0.0.11
-Date: Fri, 22 Nov 2024 10:07:38 +0000
-Message-ID: <347979.rc1853667808@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 10:07:50 +0000
+Message-ID: <347979.rc1853668054@nixpkgs.nixlore.dev>
 In-Reply-To: <347979.patch.2af25d1f4083@nixpkgs.nixlore.dev>
 References: <347979@nixpkgs.nixlore.dev> <347979.patch.2af25d1f4083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347979#discussion_r1853667808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347979#discussion_r1853668054
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
 > @@ -0,0 +1,122 @@
 > [...]
-> +    description = "Aggregate bioinformatics results across many samples into a single report";
 > +    longDescription = ''
 > +      MultiQC is a tool to create a single report with interactive plots for multiple bioinformatics analyses across many samples.
 > +
@@ -23,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    homepage = "https://multiqc.info";
 > +    changelog = "https://github.com/MultiQC/MultiQC/blob/main/CHANGELOG.md";
+> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 
-Changelog should point to the current, not latest version
+This is the default anyway
 ```suggestion
-    changelog = "https://github.com/MultiQC/MultiQC/blob/refs/tags/${version}/CHANGELOG.md";
 ```

@@ -1,26 +1,17 @@
-From: "simon-bueler" <simon-bueler@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
-Date: Fri, 22 Nov 2024 14:51:47 +0000
-Message-ID: <357119.c2493938129@nixpkgs.nixlore.dev>
-In-Reply-To: <357119@nixpkgs.nixlore.dev>
-References: <357119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: Build as a standalone without Python
+Date: Fri, 22 Nov 2024 15:01:01 +0000
+Message-ID: <357113.c2493957928@nixpkgs.nixlore.dev>
+In-Reply-To: <357113@nixpkgs.nixlore.dev>
+References: <357113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#issuecomment-2493938129
-X-GitHub-Login: simon-bueler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357113#issuecomment-2493957928
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I was able to build this on apple silicon by checking out the pull request and running `nix build .#uv`. This worked (while still slow). However I am having trouble getting `Nixpkgs-review pr --checkout commit 357113` to work as it seems to build all of the world (including gfortran and friends).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357119`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lunarvim
+I would like to check that this pull request works on apple silicon - can somebody give me a hint how I can do so without having a compile farm?

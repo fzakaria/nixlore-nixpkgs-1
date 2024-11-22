@@ -1,19 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitimasu: init at 0-unstable-2023-10-24
-Date: Fri, 22 Nov 2024 07:01:47 +0000
-Message-ID: <357618.r2453461869@nixpkgs.nixlore.dev>
-In-Reply-To: <357618@nixpkgs.nixlore.dev>
-References: <357618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shntool: 3.0.10 -> 3.0.10+git20130108.4ca41f4-1
+Date: Fri, 22 Nov 2024 07:06:43 +0000
+Message-ID: <357635.c2493017592@nixpkgs.nixlore.dev>
+In-Reply-To: <357635@nixpkgs.nixlore.dev>
+References: <357635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357618#pullrequestreview-2453461869
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357635#issuecomment-2493017592
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please change the PR title accordingly
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

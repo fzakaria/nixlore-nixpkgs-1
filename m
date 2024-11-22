@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: add news app
-Date: Fri, 22 Nov 2024 08:31:38 +0000
-Message-ID: <357640.c2493170950@nixpkgs.nixlore.dev>
-In-Reply-To: <357640@nixpkgs.nixlore.dev>
-References: <357640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghstack: 0.9.3 -> 0.9.4
+Date: Fri, 22 Nov 2024 08:45:55 +0000
+Message-ID: <357740.r2453716937@nixpkgs.nixlore.dev>
+In-Reply-To: <357740@nixpkgs.nixlore.dev>
+References: <357740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357640#issuecomment-2493170950
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357740#pullrequestreview-2453716937
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Approved.
+
+Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>

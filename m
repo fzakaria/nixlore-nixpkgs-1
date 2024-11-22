@@ -1,15 +1,17 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_jellyfin{,-web}:_10.10.1_=E2=86=92_10.10.2_?= =?utf-8?q?=E2=86=92_10.10.3?=
-Date: Fri, 22 Nov 2024 19:28:31 +0000
-Message-ID: <356897.c2494636136@nixpkgs.nixlore.dev>
-In-Reply-To: <356897@nixpkgs.nixlore.dev>
-References: <356897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] treewide: remove deprecations up until 24.11
+Date: Fri, 22 Nov 2024 20:22:32 +0000
+Message-ID: <356732.r2455568183@nixpkgs.nixlore.dev>
+In-Reply-To: <356732@nixpkgs.nixlore.dev>
+References: <356732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356897#issuecomment-2494636136
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356732#pullrequestreview-2455568183
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson done! should I squash, or leave two commits sequentially updating the version?
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

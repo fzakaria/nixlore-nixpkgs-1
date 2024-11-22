@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snac2: 2.59 -> 2.63
-Date: Fri, 22 Nov 2024 06:14:21 +0000
-Message-ID: <356647.c2492948066@nixpkgs.nixlore.dev>
-In-Reply-To: <356647@nixpkgs.nixlore.dev>
-References: <356647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] containerd: 1.7.23 -> 2.0.0
+Date: Fri, 22 Nov 2024 07:23:18 +0000
+Message-ID: <356618.c2493044406@nixpkgs.nixlore.dev>
+In-Reply-To: <356618@nixpkgs.nixlore.dev>
+References: <356618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356647#issuecomment-2492948066
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356618#issuecomment-2493044406
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358072
+@getchoo `CONFLICT (content): Merge conflict in nixos/doc/manual/release-notes/rl-2505.section.md`

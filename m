@@ -1,35 +1,23 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ciscoPacketTracer8: fix script modules
-Date: Fri, 22 Nov 2024 20:42:20 +0000
-Message-ID: <356289.c2494762264@nixpkgs.nixlore.dev>
+Date: Fri, 22 Nov 2024 20:49:48 +0000
+Message-ID: <356289.c2494772563@nixpkgs.nixlore.dev>
 In-Reply-To: <356289@nixpkgs.nixlore.dev>
 References: <356289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289#issuecomment-2494762264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289#issuecomment-2494772563
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Minor complaint but the way the `-unwrapped` package is currently defined makes it kinda hard to override the source; what if i do not want to use the stateful/non-reproducible `prefetch-url`?
+> Another thing: my cursor looks weird whenever i hover over the Packet tracer window
 > 
-> the only thing i was able to come up with is
+> ![image](https://private-user-images.githubusercontent.com/45996170/389082005-e1d21363-d7ae-42bf-a4e2-153d771bf7fa.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzIzMDg0NjgsIm5iZiI6MTczMjMwODE2OCwicGF0aCI6Ii80NTk5NjE3MC8zODkwODIwMDUtZTFkMjEzNjMtZDdhZS00MmJmLWE0ZTItMTUzZDc3MWJmN2ZhLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDExMjIlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQxMTIyVDIwNDI0OFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTc1MDFmMTY4N2QxNWI3NTUxZTgxZGRhMjZmY2ZhODVjYzRiYWE3M2EwZmE5YTJhNTA5YmM5MGM5MzFjNmExZDMmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.B0TeAlwbCa7O8nAOOphuESUQtvWPOMnpxAHwD6CEpv8)
 > 
->     * copy the `ciscoPacketTracer8` derivation into my repo
+> Actually the same weird cursor as i see in Steam.. huh
 > 
->     * call `callPackage` on it and override `requireFile` with `fetchurl` (hacky~)
-> 
-> 
-> ```nix
-> ciscoPacketTracer8' = (callPackage ./ciscoPacketTracer8.nix {
->   requireFile = _: fetchurl {
->     url = "https://.../cisco/Packet_Tracer822_amd64_signed.deb";
->     sha256 = "6cd2b8891df92d2cad8b6fdc47480fc089de085c4f3fe95eb80d5450a2a7f72d";
->   };
-> });
-> ```
+> and under KDE Plasma (aka the Qt GUI), it runs under x11 instead of Wayland, even without any env vars
 
-Thanks for feedback! I'm not sure what's the best way to allow overriding, wrapping `unwrapped` and `fhs-env` with a function that takes in `src` should do the job but its a bit ugly, what do you think? (I intentionally didn't format the file to make the diff easier to read, here is that: https://github.com/NixOS/nixpkgs/pull/356289/commits/26471410b63ed3ce3e69661e85d5d30cf8e84327)
-
-Edit: what about putting `packetTracerSource ? null` at the top (next to `version ? "8.2.2`)? Then later using the provided `packetTracerSource` as a `src` if not null, otherwise the already defined `requireFile` (https://github.com/NixOS/nixpkgs/pull/356289/commits/a1ee67c96c0a383e200eed81195164c8f9a83980).
+That looks normal to me as I see that cursor everywhere on my own system. I haven't looked into cursor themes, but could be that packet tracer is trying to use some other cursor icon that is not in your cursor theme. Do you also experience it with PT on master?

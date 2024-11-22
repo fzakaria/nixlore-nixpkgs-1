@@ -1,46 +1,70 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nushellPlugins.hcl: init at 0.100.0
-Date: Fri, 22 Nov 2024 16:32:26 +0000
-Message-ID: <358184@nixpkgs.nixlore.dev>
+Subject: `talosctl cluster create --provisioner qemu` stuck at "waiting for API"
+Date: Fri, 22 Nov 2024 16:35:13 +0000
+Message-ID: <358185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358184
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358185
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added package for [nu_plugin_hcl](https://github.com/yethal/nu_plugin_hcl).
-## Things done
+## Describe the bug
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. `sudo -E talosctl cluster create --provisioner qemu --extra-uefi-search-paths /nix/store/2g4hqgl1sia9qa1ndj4pqwss9w6aakj0-OVMF-202408.01-fd/FV`
+```
+validating CIDR and reserving IPs
+generating PKI and tokens
+creating state directory in "/home/bbigras/.talos/clusters/talos-default"
+creating network talos-default
+creating load balancer
+creating dhcpd
+creating controlplane nodes
+creating worker nodes
+renamed talosconfig context "talos-default" -> "talos-default-2"
+waiting for API
+bootstrap error: 3 error(s) occurred:
+        rpc error: code = DeadlineExceeded desc = received context error while waiting for new LB policy update: context deadline exceeded
+        rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp 10.5.0.2:50000: connect: no route to host"
+        timeout
+```
+## Expected behavior
+
+## Screenshots
+
+## Additional context
+
+There's a comment from @nazarewk https://github.com/siderolabs/talos/issues/5548#issuecomment-1768643751 that
+`networking.firewall.enable = false;` should help but it doesn't seem to fix it for me.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.20241111.dc460ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0-lixpre20240527-0b91a4b`
+ - nixpkgs: `/run/current-system/nixpkgs`
+
+## Notify maintainers
+
+@flokli
 
 ---
 
-Add a :+1: [reaction] to [pull requests you find important].
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358184
-base-commit: d163a0ea76f7fecd3f72b3746487823d61d208dc
+GitHub: https://github.com/NixOS/nixpkgs/issues/358185

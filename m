@@ -1,26 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] dprint: 0.47.2 -> 0.47.6 and add version test
-Date: Fri, 22 Nov 2024 13:30:07 +0000
-Message-ID: <354977.c2493774255@nixpkgs.nixlore.dev>
-In-Reply-To: <354977@nixpkgs.nixlore.dev>
-References: <354977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add yarn-berry3 and yarn-berry4 to fetch and use version 2 yarn.lock files
+Date: Fri, 22 Nov 2024 13:30:15 +0000
+Message-ID: <355053.rc1853917921@nixpkgs.nixlore.dev>
+In-Reply-To: <355053.patch.aef15357994b@nixpkgs.nixlore.dev>
+References: <355053@nixpkgs.nixlore.dev> <355053.patch.aef15357994b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354977#issuecomment-2493774255
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355053#discussion_r1853917921
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+> @@ -132,22 +138,61 @@ in
+> [...]
+> -              mkdir -p $out
+> -              (cd $out; prefetch-yarn-deps --verbose --builder $yarnLock)
+> +              DIR=$(dirname $yarnLock)
+> +              if [ $DIR = "/nix/store" ]; then
+> +                echo "Only a yarn.lock file has been passed (e.g. yarnLock = ./yarn.lock;)"
+> +                echo "Please change this so a directory can be deduced (e.g. yarnLock = finalAttrs.src + "/yarn.lock";)"
+> +                exit 1
+> +              fi
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354977`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dprint
+LGTM.

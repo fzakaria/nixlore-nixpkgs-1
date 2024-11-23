@@ -1,40 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Arne Keller" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.uvloop: disable flaky test
-Date: Sat, 23 Nov 2024 13:48:40 +0000
-Message-ID: <358435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.uvloop: disable flaky test
+Date: Sat, 23 Nov 2024 13:48:41 +0000
+Message-ID: <358435.patch.0b109d021ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <358435@nixpkgs.nixlore.dev>
+References: <358435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358435/commits/0b109d021ffc82fb3630e07d76a37c7eb6474777
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another instance of the classic "do something + assume it is done after X ms"
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358435
-base-commit: 9347b536d69d6e6865bc7b50e2bcce2ceb51d665
+ pkgs/development/python-modules/uvloop/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 881be880d9d9..5bfc3509d174 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -67,6 +67,8 @@ buildPythonPackage rec {
+       # AssertionError: b'' != b'out\n'
+       "--deselect=tests/test_process.py::Test_UV_Process::test_process_streams_redirect"
+       "--deselect=tests/test_process.py::Test_AIO_Process::test_process_streams_redirect"
++      # Depends on performance of builder
++      "--deselect=tests/test_base.py::TestBaseUV.test_call_at"
+     ]
+     ++ lib.optionals (pythonOlder "3.11") [
+       "--deselect=tests/test_tcp.py::Test_UV_TCPSSL::test_create_connection_ssl_failed_certificat"

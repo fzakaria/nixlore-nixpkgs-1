@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ben-Miller0" <Ben-Miller0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.85 -> 1.11.86
-Date: Sat, 23 Nov 2024 19:51:23 +0000
-Message-ID: <357842.c2495635707@nixpkgs.nixlore.dev>
-In-Reply-To: <357842@nixpkgs.nixlore.dev>
-References: <357842@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: avrlibc
+Date: Sat, 23 Nov 2024 20:32:37 +0000
+Message-ID: <357993.c2495646860@nixpkgs.nixlore.dev>
+In-Reply-To: <357993@nixpkgs.nixlore.dev>
+References: <357993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357842#issuecomment-2495635707
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357993#issuecomment-2495646860
+X-GitHub-Login: Ben-Miller0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358554
+doesn't work

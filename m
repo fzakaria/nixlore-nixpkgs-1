@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "secobarbital" <secobarbital@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_SweetHome3D_7.3_=E2=86=92_7.5?=
-Date: Thu, 21 Nov 2024 22:35:21 +0000
-Message-ID: <343279.closed.1732228521@nixpkgs.nixlore.dev>
-In-Reply-To: <343279@nixpkgs.nixlore.dev>
-References: <343279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elasticsearchPlugins.analysis-smartcn: init at 7.17.16
+Date: Sat, 23 Nov 2024 04:01:43 +0000
+Message-ID: <343320.c2495286126@nixpkgs.nixlore.dev>
+In-Reply-To: <343320@nixpkgs.nixlore.dev>
+References: <343320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343279
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343320#issuecomment-2495286126
+X-GitHub-Login: secobarbital
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you. Reworded the commits.

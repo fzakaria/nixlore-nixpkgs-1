@@ -1,15 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inject: init at 5.2.1
-Date: Sat, 23 Nov 2024 07:13:59 +0000
-Message-ID: <356609.merged.1732346039@nixpkgs.nixlore.dev>
-In-Reply-To: <356609@nixpkgs.nixlore.dev>
-References: <356609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
+Date: Sat, 23 Nov 2024 07:30:02 +0000
+Message-ID: <356622.c2495382355@nixpkgs.nixlore.dev>
+In-Reply-To: <356622@nixpkgs.nixlore.dev>
+References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356609
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2495382355
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fa87fea664455138adbb1b5561949d5efb74438.
+it should be good now
+thank you all for the support and guidance in getting this one in good shape!
+
+@Daholli get better!

@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Internal compiler error (Segmentation fault) in GCC when building z3, qtwebengine
-Date: Sat, 23 Nov 2024 11:46:59 +0000
-Message-ID: <355935.c2495452094@nixpkgs.nixlore.dev>
-In-Reply-To: <355935@nixpkgs.nixlore.dev>
-References: <355935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libpwquality: fix build
+Date: Sat, 23 Nov 2024 13:09:24 +0000
+Message-ID: <355674.c2495474866@nixpkgs.nixlore.dev>
+In-Reply-To: <355674@nixpkgs.nixlore.dev>
+References: <355674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355935#issuecomment-2495452094
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355674#issuecomment-2495474866
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/bugzilla/show_bug.cgi?id=78216 seems related, especially the last comment.
+I guess if I throw the patch on just the python module rather than normal libpwquality that might cut the dependents.
+
+Is there a good script to check the nixpgkgs tree for dependents?

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imewlconverter: init at 3.1.1
-Date: Sat, 23 Nov 2024 11:55:49 +0000
-Message-ID: <354935.merged.1732362949@nixpkgs.nixlore.dev>
-In-Reply-To: <354935@nixpkgs.nixlore.dev>
-References: <354935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ffmpeg-headless: uplift
+Date: Sat, 23 Nov 2024 12:33:54 +0000
+Message-ID: <354952.c2495464609@nixpkgs.nixlore.dev>
+In-Reply-To: <354952@nixpkgs.nixlore.dev>
+References: <354952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354935
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354952#issuecomment-2495464609
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bbdfc101a384487449a5cbd26fb61f1897c1c9f.
+I'm not entirely sure what it's useful for because it seems that's for stuff from before I was born but if it's important enough for jellyfin to activate, it probably is for us too. The [Wikipedia page](https://en.wikipedia.org/wiki/Module_file) also says that it's expected of media players to support this format, so I think it would be the least surprising behaviour if e.g. mpv (using ffmpeg/libav) supported it.

@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rucola: init at 0.4.1
-Date: Fri, 22 Nov 2024 22:49:16 +0000
-Message-ID: <341286.c2495006036@nixpkgs.nixlore.dev>
-In-Reply-To: <341286@nixpkgs.nixlore.dev>
-References: <341286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.29.0 -> 0.31.0
+Date: Sat, 23 Nov 2024 17:21:20 +0000
+Message-ID: <341513.closed.1732382480@nixpkgs.nixlore.dev>
+In-Reply-To: <341513@nixpkgs.nixlore.dev>
+References: <341513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341286#issuecomment-2495006036
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341513
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status on this PR?
+Closed without merging.

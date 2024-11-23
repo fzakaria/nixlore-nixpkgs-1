@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uuu: 1.5.182 -> 1.5.191
-Date: Sat, 23 Nov 2024 14:11:26 +0000
-Message-ID: <358376.merged.1732371086@nixpkgs.nixlore.dev>
-In-Reply-To: <358376@nixpkgs.nixlore.dev>
-References: <358376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.slack-sdk: 3.33.3 -> 3.33.4
+Date: Sat, 23 Nov 2024 14:11:28 +0000
+Message-ID: <358119.r2456413353@nixpkgs.nixlore.dev>
+In-Reply-To: <358119@nixpkgs.nixlore.dev>
+References: <358119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358376
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358119#pullrequestreview-2456413353
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d6f312bbcd71ddd305b0068d3ddeb042d823f3e.
+Approved.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

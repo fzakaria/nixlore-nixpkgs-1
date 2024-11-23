@@ -1,15 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
-Date: Sat, 23 Nov 2024 14:17:24 +0000
-Message-ID: <358316.c2495494361@nixpkgs.nixlore.dev>
-In-Reply-To: <358316@nixpkgs.nixlore.dev>
-References: <358316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] zlog: fix build
+Date: Sat, 23 Nov 2024 14:17:27 +0000
+Message-ID: <358447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#issuecomment-2495494361
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358447
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-will rebase
+Bot-based backport to `release-24.11`, triggered by a label in #358363.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358447
+base-commit: 53f8faeef31c6a38fb934fe54c876ce1cb1f3141

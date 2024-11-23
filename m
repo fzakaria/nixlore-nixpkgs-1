@@ -1,15 +1,15 @@
-From: "p4p4j0hn" <p4p4j0hn@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brother-dcpl2550dw: init at 4.0.0-1
-Date: Mon, 18 Nov 2024 05:36:33 +0000
-Message-ID: <321125.closed.1731908193@nixpkgs.nixlore.dev>
-In-Reply-To: <321125@nixpkgs.nixlore.dev>
-References: <321125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.7.1 -> 0.7.2
+Date: Sat, 23 Nov 2024 08:44:21 +0000
+Message-ID: <321406.merged.1732351461@nixpkgs.nixlore.dev>
+In-Reply-To: <321406@nixpkgs.nixlore.dev>
+References: <321406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321125
-X-GitHub-Login: p4p4j0hn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321406
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1b1578268d4c29934f0695217c3f10cc893d78a6.

@@ -1,53 +1,47 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-measurement: 3.2.2 -> 4.0a8
-Date: Sat, 23 Nov 2024 10:40:10 +0000
-Message-ID: <358385.patch.95f91ad41d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.myfitnesspal: fix build
+Date: Sat, 23 Nov 2024 10:40:11 +0000
+Message-ID: <358385.patch.fa0bf4eb4ce7@nixpkgs.nixlore.dev>
 In-Reply-To: <358385@nixpkgs.nixlore.dev>
 References: <358385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358385/commits/95f91ad41d246647fcd696c0c758814d0ff9c34b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358385/commits/fa0bf4eb4ce7ad7c0e1e4950e83cd491a7ece258
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eef4b68dd0406f1c2978ae565522ec9299e6c2ce)
+(cherry picked from commit b01b12dcce52b29e67046f8b9d52266be03de0ac)
 ---
- .../development/python-modules/measurement/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/myfitnesspal/default.nix           | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/measurement/default.nix b/pkgs/development/python-modules/measurement/default.nix
-index d69e8d4532dc..67a7d1b10761 100644
---- a/pkgs/development/python-modules/measurement/default.nix
-+++ b/pkgs/development/python-modules/measurement/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
+index 47eb87233ce1..5572ff0d69b0 100644
+--- a/pkgs/development/python-modules/myfitnesspal/default.nix
++++ b/pkgs/development/python-modules/myfitnesspal/default.nix
+@@ -55,6 +55,11 @@ buildPythonPackage rec {
+   postPatch = ''
+     # Remove overly restrictive version constraints
+     sed -i -e "s/>=.*//" requirements.txt
++
++    # https://github.com/coddingtonbear/python-measurement/pull/8
++    substituteInPlace tests/test_client.py \
++      --replace-fail "Weight" "Mass" \
++      --replace-fail '"Mass"' '"Weight"'
+   '';
  
- buildPythonPackage rec {
-   pname = "measurement";
--  version = "3.2.2";
-+  version = "4.0a8";
-   format = "pyproject";
+   disabledTests = [
+@@ -64,11 +69,11 @@ buildPythonPackage rec {
  
-   disabled = !isPy3k;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "coddingtonbear";
-     repo = "python-measurement";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ULId0W10FaAtSgVY5ctQL3FPETVr+oq6TKWd/W53viM=";
-+    hash = "sha256-QxXxx9Jbx7ykQFaw/3S6ANPUmw3mhvSa4np6crsfVtE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,11 +39,11 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+   pythonImportsCheck = [ "myfitnesspal" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Use and manipulate unit-aware measurement objects in Python";
-     homepage = "https://github.com/coddingtonbear/python-measurement";
-     changelog = "https://github.com/coddingtonbear/python-measurement/releases/tag/${version}";
+     description = "Python module to access meal tracking data stored in MyFitnessPal";
+     mainProgram = "myfitnesspal";
+     homepage = "https://github.com/coddingtonbear/python-myfitnesspal";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ bhipple ];
 +    license = lib.licenses.mit;

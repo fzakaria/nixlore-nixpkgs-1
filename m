@@ -1,40 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.prometheus_sensor: 1.1.0 -> 1.1.2
-Date: Sat, 23 Nov 2024 13:50:51 +0000
-Message-ID: <358438.patch.d009666448b2@nixpkgs.nixlore.dev>
-In-Reply-To: <358438@nixpkgs.nixlore.dev>
-References: <358438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
+Date: Sat, 23 Nov 2024 13:51:48 +0000
+Message-ID: <358316.rc1855198204@nixpkgs.nixlore.dev>
+In-Reply-To: <358316.patch.caa61788635a@nixpkgs.nixlore.dev>
+References: <358316@nixpkgs.nixlore.dev> <358316.patch.caa61788635a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358438/commits/d009666448b2a0d680fe04b8c9f0e666f1400280
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855198204
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mweinelt/ha-prometheus-sensor/blob/ecc3cb42e9b8cd7df684a329e528faa127161b18/CHANGELOG.md
-(cherry picked from commit ddc51f709f0a84fa78231e56b5b15e98da620afa)
----
- .../custom-components/prometheus_sensor/package.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/go/gocovsh/package.nix b/pkgs/by-name/go/gocovsh/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    "-X main.date=19700101T000000Z"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Go Coverage in your terminal: a tool for exploring Go Coverage reports from the command line";
+> +    homepage = "https://github.com/orlangure/gocovsh";
+> +    changelog = "https://github.com/orlangure/gocovsh/releases";
+> +    license = lib.licenses.gpl3Only;
 
-diff --git a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-index 769e01bff5b2..812ee1445d07 100644
---- a/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/prometheus_sensor/package.nix
-@@ -6,13 +6,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mweinelt";
-   domain = "prometheus_sensor";
--  version = "1.1.0";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "mweinelt";
-     repo = "ha-prometheus-sensor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xfLAfTBgJjrRU1EFcbRvzUSq4m+dd6izaxP9DMisz/0=";
-+    hash = "sha256-+28mMvzNKVInknnDh++YolXR+/b1wsve1VEn4olR7Fs=";
-   };
- 
-   dontBuild = true;
+:heavy_check_mark: They clarified `only` in release definition https://github.com/orlangure/gocovsh/blob/8880bc63283c13a1d630ce3817c7165a6c210d46/.goreleaser.yaml#L33

@@ -1,50 +1,52 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] woof-doom: 14.5.0 -> 15.0.0
-Date: Sat, 23 Nov 2024 22:44:43 +0000
-Message-ID: <358579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] woof-doom: 14.5.0 -> 15.0.0
+Date: Sat, 23 Nov 2024 22:44:44 +0000
+Message-ID: <358579.patch.0d7512f7d616@nixpkgs.nixlore.dev>
+In-Reply-To: <358579@nixpkgs.nixlore.dev>
+References: <358579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358579/commits/0d7512f7d6161c63c3acc550eae3303499063869
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps to woof-doom 15.0.0.
-
-Release notes: https://github.com/fabiangreffrath/woof/releases/tag/woof_15.0.0
-Compare: https://github.com/fabiangreffrath/woof/compare/woof_14.5.0...woof_15.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wo/woof-doom/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358579
-base-commit: 0c4555b60e2b7a388d2996dc067f6ea5e350d06c
+diff --git a/pkgs/by-name/wo/woof-doom/package.nix b/pkgs/by-name/wo/woof-doom/package.nix
+index 06d51d2cd1ce..0e09f0506c5b 100644
+--- a/pkgs/by-name/wo/woof-doom/package.nix
++++ b/pkgs/by-name/wo/woof-doom/package.nix
+@@ -10,18 +10,19 @@
+   fluidsynth,
+   alsa-lib,
+   libxmp,
++  libebur128,
+   python3,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "woof-doom";
+-  version = "14.5.0";
++  version = "15.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fabiangreffrath";
+     repo = "woof";
+     rev = "woof_${finalAttrs.version}";
+-    hash = "sha256-LA4blTlee0+nRK066hj19Zm/FL2qhaZ9Y5JMfMj3IRU=";
++    hash = "sha256-YLkQ2Hv+lO5wqFBqwmj0jwd/XHN3tj6fMh6x7c1PpMw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fluidsynth
+     libsndfile
+     libxmp
++    libebur128
+     openal
+   ];
+ 

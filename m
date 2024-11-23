@@ -1,59 +1,15 @@
-From: "Simon Menke" <simon.menke@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-httpbin: init at 2.15.0
-Date: Sat, 23 Nov 2024 19:35:11 +0000
-Message-ID: <358551.patch.b2c278a0826c@nixpkgs.nixlore.dev>
-In-Reply-To: <358551@nixpkgs.nixlore.dev>
-References: <358551@nixpkgs.nixlore.dev>
+Subject: Re: `buildLuarocksPackage`: `build_dependencies` and `test_dependencies` not available to luarocks during `checkPhase`
+Date: Sat, 23 Nov 2024 19:36:18 +0000
+Message-ID: <358233.c2495631960@nixpkgs.nixlore.dev>
+In-Reply-To: <358233@nixpkgs.nixlore.dev>
+References: <358233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358551/commits/b2c278a0826c27109f07781524e0aaf48b9c3fcb
-X-GitHub-Login: fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358233#issuecomment-2495631960
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-httpbin/package.nix | 34 ++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/go/go-httpbin/package.nix
-
-diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
-new file mode 100644
-index 000000000000..572422969f23
---- /dev/null
-+++ b/pkgs/by-name/go/go-httpbin/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+let
-+  version = "2.15.0";
-+in
-+buildGoModule {
-+  inherit version;
-+  pname = "go-httpbin";
-+
-+  src = fetchFromGitHub {
-+    owner = "mccutchen";
-+    repo = "go-httpbin";
-+    rev = "v${version}";
-+    hash = "sha256-B2tStlaFM48jxI7UEE9vK4aOTQZf9/UKBhPdgCQSq5Y=";
-+  };
-+
-+  vendorHash = null;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    platforms = lib.platforms.all;
-+    mainProgram = "go-httpbin";
-+    description = "A reasonably complete and well-tested golang port of httpbin, with zero dependencies outside the go stdlib.";
-+    homepage = "https://httpbingo.org/";
-+    changelog = "https://github.com/mccutchen/go-httpbin/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fd ];
-+  };
-+}
+agreed. In fact I see some reverted attempts of doing so in my nixpkgs fork. Go ahead :)

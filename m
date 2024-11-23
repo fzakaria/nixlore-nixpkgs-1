@@ -1,26 +1,27 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvim-lsp-file-operations: init at 2024-10-24
-Date: Sat, 23 Nov 2024 14:45:01 +0000
-Message-ID: <358250.rc1855205815@nixpkgs.nixlore.dev>
-In-Reply-To: <358250.patch.4fdc3370b7e1@nixpkgs.nixlore.dev>
-References: <358250@nixpkgs.nixlore.dev> <358250.patch.4fdc3370b7e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 4.8.2 -> 4.9.0
+Date: Sat, 23 Nov 2024 14:47:11 +0000
+Message-ID: <358406.c2495502553@nixpkgs.nixlore.dev>
+In-Reply-To: <358406@nixpkgs.nixlore.dev>
+References: <358406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358250#discussion_r1855205815
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358406#issuecomment-2495502553
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -1826,6 +1826,10 @@ in
->      ];
->    };
->  
-> +  nvim-lsp-file-operations = super.nvim-lsp-file-operations.overrideAttrs {
-> +    dependencies = [ self.plenary-nvim ];
+## `nixpkgs-review` result
 
-```suggestion
-    dependencies = [ self.plenary-nvim ];
-    nvimRequireCheck = "lsp-file-operations";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358406`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- git-cola
+- git-cola.dist

@@ -1,20 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-24.11 no ordering with samba module settings
-Date: Sat, 23 Nov 2024 21:00:44 +0000
-Message-ID: <357829.c2495653544@nixpkgs.nixlore.dev>
-In-Reply-To: <357829@nixpkgs.nixlore.dev>
-References: <357829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd: Add support for aarch64
+Date: Sat, 23 Nov 2024 21:45:30 +0000
+Message-ID: <358053.rc1855274250@nixpkgs.nixlore.dev>
+In-Reply-To: <358053.rc1855229838@nixpkgs.nixlore.dev>
+References: <358053@nixpkgs.nixlore.dev> <358053.rc1855229838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357829#issuecomment-2495653544
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855274250
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not familiar enough with Nix to tell. The DAG-based solution from that thread looks like a good idea, but then I don't think you would get merge rules if you do go that way (e.g. services.samba.settings.global."invalid users" merging from multiple modules). I think for now a good solution would be to just add an option to allow smb.conf override for more complicated use cases. Or maybe rfc-042 shouldn't be used for packages that care about ordering like samba.
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix
+> @@ -10,11 +11,15 @@ mkDerivation {
+> [...]
+> +    [
+> +      "contrib/libc-vis"
+> +      "etc/mtree/BSD.include.dist"
+> +      "sys"
+> +    ]
+> +    ++ lib.optionals stdenv.isAarch64 [
+> +      "lib/msun/arm"
+> +    ];
 
-The only real change I would want to see is to use `environment.etc."samba/smb.conf".source` instead of configFile so it's overrideable. Right now if you override `smb.conf` the restartTriggers don't get updated.
-
-EDIT:
-I see it like this, the issue currently is the mapping function `settings -> text`, the `settings` idea itself is good. Since we need a order-preserving mapping function for more complex setups (which is not possible without changing the `settings` format or adding out-of-band information), letting the end-user do the mapping himself is the easiest solution until we revisit that RFC or drop it.
+We've been doing things conditionally to reduce rebuilds. It would also reduce the scope of the tree that would cause mass rebuilds if we make filtered source fixed-output (I had a prototype a while ago but it was more complexity than I wanted to merge int)

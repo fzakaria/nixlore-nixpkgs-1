@@ -1,63 +1,68 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] starlark: 0-unstable-2024-05-21 -> 0-unstable-2024-11-19
-Date: Sat, 23 Nov 2024 03:14:37 +0000
-Message-ID: <358298.patch.c92e61cbc797@nixpkgs.nixlore.dev>
-In-Reply-To: <358298@nixpkgs.nixlore.dev>
-References: <358298@nixpkgs.nixlore.dev>
+Subject: Module feature request: `fonts.fontconfig.localConf` as attrset
+Date: Sat, 23 Nov 2024 03:16:02 +0000
+Message-ID: <358299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358298/commits/c92e61cbc797a394577c1c5d7264c42654cc5474
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358299
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/starlark/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+## Issue description
 
-diff --git a/pkgs/by-name/st/starlark/package.nix b/pkgs/by-name/st/starlark/package.nix
-index df511ee0c419..302a0950232b 100644
---- a/pkgs/by-name/st/starlark/package.nix
-+++ b/pkgs/by-name/st/starlark/package.nix
-@@ -2,16 +2,17 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  nix-update-script,
- }:
--buildGoModule rec {
-+buildGoModule {
-   pname = "starlark";
--  version = "0-unstable-2024-05-21";
-+  version = "0-unstable-2024-11-19";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "starlark-go";
--    rev = "046347dcd1044f5e568fcf64884b0344f27910c0";
--    hash = "sha256-qpJPCcMxrsspiN5FeQDZRaNchYPawMNJHtKK8fmrRug=";
-+    rev = "d4d7611b175970714abca4efdc91692ee958a80f";
-+    hash = "sha256-1/nDuO7i9NVKUt5OSemQfE0TO78gvKBfHFoYC1u0VOQ=";
-   };
- 
-   vendorHash = "sha256-8drlCBy+KROyqXzm/c+HBe/bMVOyvwRoLHxOApJhMfo=";
-@@ -21,11 +22,15 @@ buildGoModule rec {
-     "-w"
-   ];
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-     homepage = "https://github.com/google/starlark-go";
-     description = "Interpreter for Starlark, implemented in Go";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ aaronjheng ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ aaronjheng ];
-     mainProgram = "starlark";
-   };
- }
+As a NixOS user, it would be good to be able to specify structured configuration like `fonts.fontconfig.localConf` as an attrset, rather than as raw XML.
+
+Example of current configuration:
+```nix
+{
+  fonts.fontconfig.localConf = ''
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <alias binding="same">
+        <family>Helvetica</family>
+        <accept>
+          <family>Liberation Sans</family>
+        </accept>
+      </alias>
+      <alias binding="same">
+        <family>Zapf Dingbats</family>
+        <accept>
+          <family>FreeSerif</family>
+        </accept>
+      </alias>
+    </fontconfig>
+  '';
+};
+```
+Suggested alternative structure:
+```nix
+{
+  fonts.fontconfig.aliases = {
+    Helvetica = "Liberation Sans";
+    "Zapf Dingbats" = "FreeSerif";
+  };
+};
+```
+I don't know enough of `man 5 fonts-conf` or `fonts.dtd` to see whether there are any major issues with this structure. For example, is the `binding` attribute set to something other than `same` often enough to warrant that being configurable as well? We probably wouldn't want to end up with something which is basically a mirror of the XML structure, like this (or possibly even more complex, depending on whether any of these values could be arrays):
+```nix
+{
+  fonts.fontconfig.aliases = [
+    {
+      binding = "same";
+      family = "Helvetica";
+      accept.family = "Liberation Sans";
+    }
+    {
+      binding = "same";
+      family = "Zapf Dingbats";
+      accept.family = "FreeSerif";
+    }    
+  ];
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358299

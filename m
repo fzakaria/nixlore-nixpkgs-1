@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.home-assistant-chip-wheels: 2024.9.0 -> 2024.11.0
-Date: Sat, 23 Nov 2024 02:17:45 +0000
-Message-ID: <358293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.home-assistant-chip-wheels: 2024.9.0 -> 2024.11.0
+Date: Sat, 23 Nov 2024 02:17:46 +0000
+Message-ID: <358293.patch.f2e2829a190c@nixpkgs.nixlore.dev>
+In-Reply-To: <358293@nixpkgs.nixlore.dev>
+References: <358293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358293/commits/f2e2829a190c684f42d74b0fffaf36d84b6f0d11
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,36 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/home-assistant-libs/chip-wheels/releases/tag/2024.11.0
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use the correct interpreter version relative to the package set.
 ---
+ .../home-assistant-chip-wheels/default.nix         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358293
-base-commit: 0d509f76348df0f2ef9c913bbbdec30d2e69f2e3
+diff --git a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+index 469905525324..03f0aa6725ca 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-wheels/default.nix
+@@ -1,4 +1,5 @@
+ {
++  aiohttp,
+   appdirs,
+   appnope,
+   black,
+@@ -42,7 +43,7 @@
+   pylint,
+   pyperclip,
+   pyserial,
+-  python3,
++  python,
+   python-daemon,
+   pyyaml,
+   requests,
+@@ -68,14 +69,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "home-assistant-chip-wheels";
+-  version = "2024.9.0";
++  version = "2024.11.0";
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "chip-wheels";
+     rev = version;
+     fetchSubmodules = false;
+     leaveDotGit = true;
+-    hash = "sha256-T0G6mxb/5wFOxPLL92Ay34oP+9Xvk9w0YV9VSzWJuzw=";
++    hash = "sha256-5sAznU/GdiVTtA46oQKqUpxAaIRr5NeCNlI2IzDLb1c=";
+     postFetch = ''
+       cd $out
+       # Download connectedhomeip.
+@@ -85,7 +86,7 @@ stdenv.mkDerivation rec {
+ 
+       # Initialize only necessary submodules.
+       cd connectedhomeip
+-      ${python3}/bin/python3 scripts/checkout_submodules.py --platform linux --shallow
++      ${python.interpreter} scripts/checkout_submodules.py --platform linux --shallow
+ 
+       # Keep the output deterministic.
+       cd $out
+@@ -105,7 +106,7 @@ stdenv.mkDerivation rec {
+     zap-chip
+     # gdbus-codegen
+     glib
+-    python3
++    python
+     # dependencies of build scripts
+     click
+     jinja2
+@@ -169,6 +170,7 @@ stdenv.mkDerivation rec {
+   env.PIP_FIND_LINKS =
+     let
+       dependencies = [
++        aiohttp
+         appdirs
+         appnope
+         black
+@@ -254,7 +256,7 @@ stdenv.mkDerivation rec {
+     ''chip_config_memory_debug_dmalloc=false''
+     ''chip_mdns="minimal"''
+     ''chip_minmdns_default_policy="libnl"''
+-    ''chip_python_version="${lib.versions.majorMinor python3.version}"''
++    ''chip_python_version="${lib.versions.majorMinor python.version}"''
+     ''chip_python_platform_tag="any"''
+     ''chip_python_package_prefix="home-assistant-chip"''
+     ''custom_toolchain="custom"''

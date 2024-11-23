@@ -1,30 +1,19 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alist: add update.nix
-Date: Sat, 23 Nov 2024 14:39:32 +0000
-Message-ID: <358335.rc1855204991@nixpkgs.nixlore.dev>
-In-Reply-To: <358335.rc1855160814@nixpkgs.nixlore.dev>
-References: <358335@nixpkgs.nixlore.dev> <358335.rc1855160814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Openjpeg disable ia32 failing tests
+Date: Sat, 23 Nov 2024 14:39:35 +0000
+Message-ID: <358443.r2456417097@nixpkgs.nixlore.dev>
+In-Reply-To: <358443@nixpkgs.nixlore.dev>
+References: <358443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358335#discussion_r1855204991
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358443#pullrequestreview-2456417097
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
-> @@ -45,14 +46,12 @@ buildGoModule rec {
-> [...]
->    ];
-> 
->    preConfigure = ''
-> -    # use matched web files
->      rm -rf public/dist
-> -    tar -xzf ${web}
-> -    mv -f dist public
-> +    cp -r ${web} public/dist
+Approved.
 
-```
-public/public.go:5:12: pattern all:dist: cannot embed irregular file dist
-```
-It doesn’t seem to work.
+That fixes `pkgsi686Linux.openjpeg` tests for me. Thank you!
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

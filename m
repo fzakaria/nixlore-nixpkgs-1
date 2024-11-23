@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscap: 1.3.10 -> 1.4.0
-Date: Sat, 23 Nov 2024 08:29:50 +0000
-Message-ID: <358281.r2456369938@nixpkgs.nixlore.dev>
-In-Reply-To: <358281@nixpkgs.nixlore.dev>
-References: <358281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] snac2: 2.59 -> 2.63
+Date: Sat, 23 Nov 2024 08:29:51 +0000
+Message-ID: <358072.merged.1732350591@nixpkgs.nixlore.dev>
+In-Reply-To: <358072@nixpkgs.nixlore.dev>
+References: <358072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358281#pullrequestreview-2456369938
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358072
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gador <gador@users.noreply.github.com>
+Merged into release-24.11 as bd739fcf9f57fc86337b6cee0445973e4b190270.

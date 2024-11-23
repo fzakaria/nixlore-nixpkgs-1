@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] handheld-daemon-ui: init at 3.2.3
-Date: Sat, 23 Nov 2024 08:34:56 +0000
-Message-ID: <357308.merged.1732350896@nixpkgs.nixlore.dev>
-In-Reply-To: <357308@nixpkgs.nixlore.dev>
-References: <357308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: fix FreeBSD build
+Date: Sat, 23 Nov 2024 09:20:43 +0000
+Message-ID: <357471.merged.1732353643@nixpkgs.nixlore.dev>
+In-Reply-To: <357471@nixpkgs.nixlore.dev>
+References: <357471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357308
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357471
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0c582677378f2d9ffcb01490af2f2c678dcb29d3.
+Merged into master as a54e87a254189ba56f6af00079584acf35fa45f9.

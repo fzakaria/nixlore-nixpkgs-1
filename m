@@ -1,19 +1,19 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/redlib: format, add maintainer, add cfg.settings, use upstream systemd unit
-Date: Sat, 23 Nov 2024 17:46:15 +0000
-Message-ID: <345715.c2495556059@nixpkgs.nixlore.dev>
-In-Reply-To: <345715@nixpkgs.nixlore.dev>
-References: <345715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/filesystems: fix special file-systems for systemd-nspawn
+Date: Sat, 23 Nov 2024 19:16:30 +0000
+Message-ID: <345899.r2456464920@nixpkgs.nixlore.dev>
+In-Reply-To: <345899@nixpkgs.nixlore.dev>
+References: <345899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345715#issuecomment-2495556059
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345899#pullrequestreview-2456464920
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be better to use redlib.toml instead?
+Approved.
 
-I don't think that would really change anything, as the only downside, to my knowledge, of the environment variable approach is the fact, that their number is limited (but to such a degree, that it should not matter).
+Sorry I dropped the ball on this. Looks good to me.
 
-Besides, the nixos interface will stay the same, so we can easily change that in the future.
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

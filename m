@@ -1,286 +1,221 @@
 From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chirpstack: init at 4.10.2
-Date: Sat, 23 Nov 2024 22:52:11 +0000
-Message-ID: <358582.patch.49ac91fa8afb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/chirpstack: init module
+Date: Sat, 23 Nov 2024 22:52:12 +0000
+Message-ID: <358582.patch.c2203f555eff@nixpkgs.nixlore.dev>
 In-Reply-To: <358582@nixpkgs.nixlore.dev>
 References: <358582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358582/commits/49ac91fa8afb9afc272d541c2d3132eb4b81adae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358582/commits/c2203f555eff198114f9a5cc1874f692329e3062
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chirpstack/package.nix | 261 +++++++++++++++++++++++++
- 1 file changed, 261 insertions(+)
- create mode 100644 pkgs/by-name/ch/chirpstack/package.nix
+ nixos/modules/misc/ids.nix                    |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/chirpstack.nix        | 162 ++++++++++++++++++
+ 3 files changed, 165 insertions(+)
+ create mode 100644 nixos/modules/services/networking/chirpstack.nix
 
-diff --git a/pkgs/by-name/ch/chirpstack/package.nix b/pkgs/by-name/ch/chirpstack/package.nix
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index d1347766420a..021e9cb0ba47 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -356,6 +356,7 @@ in
+       localtimed = 325;
+       automatic-timezoned = 326;
+       whisparr = 328;
++      chirpstack = 329;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid.
+       #
+@@ -685,6 +686,7 @@ in
+       automatic-timezoned = 326;
+       uinput = 327;
+       whisparr = 328;
++      chirpstack = 329;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d3963d6114cc..44ce99592526 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1023,6 +1023,7 @@
+   ./services/networking/centrifugo.nix
+   ./services/networking/cgit.nix
+   ./services/networking/charybdis.nix
++  ./services/networking/chirpstack.nix
+   ./services/networking/chisel-server.nix
+   ./services/networking/cjdns.nix
+   ./services/networking/clatd.nix
+diff --git a/nixos/modules/services/networking/chirpstack.nix b/nixos/modules/services/networking/chirpstack.nix
 new file mode 100644
-index 000000000000..6180d9b1ad96
+index 000000000000..0b02a6b3198f
 --- /dev/null
-+++ b/pkgs/by-name/ch/chirpstack/package.nix
-@@ -0,0 +1,261 @@
++++ b/nixos/modules/services/networking/chirpstack.nix
+@@ -0,0 +1,162 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  yarnConfigHook,
-+  yarnBuildHook,
-+  fetchYarnDeps,
-+  rustPlatform,
-+  nix-update-script,
-+  pnpm,
-+  typescript,
-+  nodejs,
-+  protobuf,
-+  protoc-gen-js,
-+  protoc-gen-grpc-web,
-+  gnumake,
-+  cmake,
-+  rdkafka,
++  pkgs,
++  utils,
++  ...
 +}:
 +let
-+  version = "4.10.2";
++  cfg = config.services.chirpstack;
++  pidfile = "/run/chirpstack/chirpstack.pid";
++  configFile = "";
++  settingsFormat = pkgs.formats.toml { };
++in
++{
++  options = {
++    services.chirpstack = {
++      enable = lib.mkEnableOption "Chirpstack LoRaWAN network server";
 +
-+  src = fetchFromGitHub {
-+    owner = "chirpstack";
-+    repo = "chirpstack";
-+    rev = "v${version}";
-+    hash = "sha256-XVwPz2mT5a1E0z/SIQNZkzdPQ/M75dRILDPiW23BgOs=";
++      api-secret-file = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
++        default = null;
++        description = ''
++          This secret is used for generating login and API tokens, make sure this
++          is never exposed. Changing this secret will invalidate all login and API
++          tokens. The following command can be used to generate a random secret:
++            openssl rand -base64 32
++        '';
++      };
++
++      settings = lib.mkOption {
++        type = settingsFormat.type;
++        default = { };
++        example = lib.literalExpression ''
++          {
++            postgresql = {
++              dsn = "postgres://<USERNAME>:<PASSWORD>@<HOSTNAME>/<DATABASE>?sslmode=<SSLMODE>";
++              max_open_connections = 10;
++              min_idle_connections = 0;
++            };
++
++            redis = {
++              servers = ["redis://localhost/"];
++              cluster = false;
++            };
++
++            network = {
++              net_id = "000000";
++
++              enabled_regions = [
++                "eu433"
++                "eu868"
++              ];
++            };
++
++            api = {
++              bind = "0.0.0.0:8080";
++
++              secret = "you-must-replace-this";
++            };
++
++            integration = {
++              enabled = ["mqtt"];
++
++              mqtt = {
++                server = "tcp://localhost:1883/";
++                json = true;
++              };
++            };
++          }
++        '';
++
++        description = ''
++          Configuration for Chirpstack, see <https://www.chirpstack.io/docs/chirpstack/configuration.html>
++          for more information.
++        '';
++      };
++
++      configFile = lib.mkOption {
++        default = settingsFormat.generate "chirpstack.toml" cfg.settings;
++        defaultText = "A Chirpstack configuration file automatically generated by values from services.chirpstack.settings";
++        type = lib.types.path;
++        description = "Path to Chirpstack TOML configuration file.";
++      };
++
++      package = lib.mkPackageOption pkgs "chirpstack" { };
++    };
 +  };
 +
-+  grpc-web = stdenv.mkDerivation (finalAttrs: {
-+    pname = "chirpstack-grpc-web";
-+    inherit version;
-+    src = "${src}/api/grpc-web";
-+
-+    offlineCache = fetchYarnDeps {
-+      yarnLock = "${finalAttrs.src}/yarn.lock";
-+      hash = "sha256-T2+N2U0QAVXQBXIvSgpOpO/XLNyAGmvH67VQbTkm2kk=";
++  config = lib.mkIf cfg.enable {
++    users.users.chirpstack = {
++      uid = config.ids.uids.chirpstack;
++      group = "chirpstack";
++      description = "Chirpstack user";
++    };
++    users.groups.chirpstack = {
++      gid = config.ids.gids.chirpstack;
++      members = [ "chirpstack" ];
 +    };
 +
-+    buildPhase = ''
-+      runHook preBuild
++    systemd.services.chirpstack = {
++      description = "Chirpstack LoRaWAN network server";
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+      substituteInPlace Makefile \
-+      --replace-fail "../proto" "${src}/api/proto" \
-+      --replace-fail "./node_modules/grpc-tools" "${protobuf}"
++      unitConfig = {
++        Documentation = "https://www.chirpstack.io/docs/";
++      };
 +
-+      make common gw api integration google-api
++      serviceConfig = rec {
++        Type = "simple";
++        ExecStartPre = pkgs.writeShellScript "chirpstack-pre-start" ''
++          ln -s ${cfg.configFile} $RUNTIME_DIRECTORY/chirpstack.toml
++        '';
++        ExecStart = "${cfg.package}/bin/chirpstack --config $RUNTIME_DIRECTORY";
++        User = "chirpstack";
++        Group = "chirpstack";
++        RuntimeDirectory = [
++          "chirpstack"
++        ];
++        RuntimeDirectoryMode = "0700";
++        Restart = "on-abort";
 +
-+      runHook postBuild
-+    '';
-+
-+    nativeBuildInputs = [
-+      yarnConfigHook
-+      nodejs
-+      protobuf
-+      protoc-gen-js
-+      protoc-gen-grpc-web
-+      gnumake
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r . $out
-+
-+      runHook postInstall
-+    '';
-+  });
-+
-+  ui = stdenv.mkDerivation (finalAttrs: {
-+    pname = "chirpstack-ui";
-+    inherit version;
-+    src = "${src}/ui";
-+
-+    offlineCache = fetchYarnDeps {
-+      yarnLock = "${finalAttrs.src}/yarn.lock";
-+      hash = "sha256-aUlVQMH2jtY5pYrQNFmOLM3GJG0/oH4glE4nFU0PE+A=";
++        # Hardening
++        AmbientCapabilities = [ "" ];
++        CapabilityBoundingSet = AmbientCapabilities;
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_NETLINK"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged @resources"
++        ];
++        UMask = "0077";
++      };
 +    };
-+
-+    preConfigure = ''
-+      substituteInPlace package.json \
-+        --replace-fail "../api/grpc-web" "${grpc-web}"
-+    '';
-+
-+    preBuild = ''
-+      PATH=$PATH:$PWD/node_modules/.bin
-+    '';
-+
-+    nativeBuildInputs = [
-+      yarnConfigHook
-+      yarnBuildHook
-+      typescript
-+      nodejs
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mv build $out
-+
-+      runHook postInstall
-+    '';
-+  });
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "chirpstack";
-+  inherit src version;
-+
-+  cargoHash = "sha256-seYQEHjmKzdAcZ9uBNv7qDnpdQLHq/nHzND3Y3k+O9E=";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    protobuf
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    rdkafka
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace chirpstack/src/api/mod.rs \
-+      --replace-fail "../ui/build" "${ui}"
-+  '';
-+
-+  # Skip database dependend tests
-+  checkFlags = [
-+    "--skip adr::default::test::test_handle"
-+    "--skip adr::lora_lr_fhss::test::test_handle"
-+    "--skip adr::lr_fhss::test::test_handle"
-+    "--skip api::application::test::test_application"
-+    "--skip api::application::test::test_aws_sns_integration"
-+    "--skip api::application::test::test_azure_service_bus_integration"
-+    "--skip api::application::test::test_gcp_pub_sub_integration"
-+    "--skip api::application::test::test_http_integration"
-+    "--skip api::application::test::test_ifttt_integration"
-+    "--skip api::application::test::test_influx_db_integration"
-+    "--skip api::application::test::test_lora_cloud_integration"
-+    "--skip api::application::test::test_my_devices_integration"
-+    "--skip api::application::test::test_pilot_things_integration"
-+    "--skip api::application::test::test_things_board_integration"
-+    "--skip api::auth::validator::test::application"
-+    "--skip api::auth::validator::test::device"
-+    "--skip api::auth::validator::test::device_profile"
-+    "--skip api::auth::validator::test::device_profile_test"
-+    "--skip api::auth::validator::test::device_queue"
-+    "--skip api::auth::validator::test::gateway"
-+    "--skip api::auth::validator::test::multicast_group"
-+    "--skip api::auth::validator::test::tenant_user"
-+    "--skip api::auth::validator::test::validate_active_user"
-+    "--skip api::auth::validator::test::validate_active_user_or_key"
-+    "--skip api::auth::validator::test::validate_is_admin"
-+    "--skip api::auth::validator::test::validate_tenant"
-+    "--skip api::backend::test::test_async_response"
-+    "--skip api::device::test::test_device"
-+    "--skip api::device_profile::test::test_device_profile"
-+    "--skip api::device_profile_template::test::test_device_profile_template"
-+    "--skip api::gateway::test::test_gateway"
-+    "--skip api::gateway::test::test_gateway_duty_cycle_stats"
-+    "--skip api::gateway::test::test_gateway_stats"
-+    "--skip api::multicast::test::test_multicast_group"
-+    "--skip api::relay::test::test_relay"
-+    "--skip api::tenant::test::test_tenant"
-+    "--skip api::user::test::test_user"
-+    "--skip downlink::data::test::test_configure_fwd_limit_req"
-+    "--skip downlink::data::test::test_get_next_device_queue_item"
-+    "--skip downlink::data::test::test_request_ctrl_uplink_list"
-+    "--skip downlink::data::test::test_update_end_device_conf"
-+    "--skip downlink::data::test::test_update_filter_list"
-+    "--skip downlink::data::test::test_update_relay_conf"
-+    "--skip downlink::data::test::test_update_uplink_list"
-+    "--skip downlink::helpers::tests::test_select_downlink_gateway"
-+    "--skip integration::redis::test::test_redis"
-+    "--skip maccommand::ctrl_uplink_list::test::test_response"
-+    "--skip maccommand::dev_status::test::test_handle"
-+    "--skip maccommand::device_mode_ind::test::test_handle"
-+    "--skip maccommand::notify_new_end_device::test::test_handle"
-+    "--skip storage::api_key::test::api_key"
-+    "--skip storage::application::test::test_application"
-+    "--skip storage::device::test::test_device"
-+    "--skip storage::device::test::test_device_session"
-+    "--skip storage::device::test::test_get_with_class_b_c_queue_items"
-+    "--skip storage::device_gateway::test::test_rx_info"
-+    "--skip storage::device_keys::test::test_device_keys"
-+    "--skip storage::device_profile::test::test_device_profile"
-+    "--skip storage::device_profile_template::test::test_device_profile_test"
-+    "--skip storage::device_queue::test::test_flush_queue"
-+    "--skip storage::device_queue::test::test_get_max_f_cnt_down"
-+    "--skip storage::device_queue::test::test_queue_item"
-+    "--skip storage::downlink_frame::test::test_downlink_frame"
-+    "--skip storage::gateway::test::test_gateway"
-+    "--skip storage::gateway::test::test_relay_gateway"
-+    "--skip storage::mac_command::test::test_mac_command"
-+    "--skip storage::metrics::test::test_absolute"
-+    "--skip storage::metrics::test::test_counter"
-+    "--skip storage::metrics::test::test_day"
-+    "--skip storage::metrics::test::test_day_dst_transition"
-+    "--skip storage::metrics::test::test_gauge"
-+    "--skip storage::metrics::test::test_hour"
-+    "--skip storage::metrics::test::test_minute"
-+    "--skip storage::metrics::test::test_month"
-+    "--skip storage::multicast::test::test_device"
-+    "--skip storage::multicast::test::test_gateway"
-+    "--skip storage::multicast::test::test_get_schedulable_queue_items"
-+    "--skip storage::multicast::test::test_multicast_group"
-+    "--skip storage::multicast::test::test_queue"
-+    "--skip storage::relay::test::test_relay"
-+    "--skip storage::search::test::test_global_search"
-+    "--skip storage::tenant::test::test_tenant"
-+    "--skip storage::tenant::test::test_tenant_user"
-+    "--skip storage::user::test::test_user"
-+    "--skip stream::api_request::tests::test_log_request"
-+    "--skip test::class_a_pr_test::test_fns_uplink"
-+    "--skip test::class_a_pr_test::test_sns_dev_not_found"
-+    "--skip test::class_a_pr_test::test_sns_roaming_not_allowed"
-+    "--skip test::class_a_pr_test::test_sns_uplink"
-+    "--skip test::class_a_test::test_gateway_filtering"
-+    "--skip test::class_a_test::test_lorawan_10_adr"
-+    "--skip test::class_a_test::test_lorawan_10_device_disabled"
-+    "--skip test::class_a_test::test_lorawan_10_device_queue"
-+    "--skip test::class_a_test::test_lorawan_10_device_status_request"
-+    "--skip test::class_a_test::test_lorawan_10_end_to_end_enc"
-+    "--skip test::class_a_test::test_lorawan_10_errors"
-+    "--skip test::class_a_test::test_lorawan_10_mac_commands"
-+    "--skip test::class_a_test::test_lorawan_10_rx_delay"
-+    "--skip test::class_a_test::test_lorawan_10_skip_f_cnt"
-+    "--skip test::class_a_test::test_lorawan_10_uplink"
-+    "--skip test::class_a_test::test_lorawan_11_device_queue"
-+    "--skip test::class_a_test::test_lorawan_11_errors"
-+    "--skip test::class_a_test::test_lorawan_11_mac_commands"
-+    "--skip test::class_a_test::test_lorawan_11_receive_window_selection"
-+    "--skip test::class_a_test::test_lorawan_11_uplink"
-+    "--skip test::class_a_test::test_region_config_id_filtering"
-+    "--skip test::class_b_test::test_downlink_scheduler"
-+    "--skip test::class_b_test::test_uplink"
-+    "--skip test::class_c_test::test_downlink_scheduler"
-+    "--skip test::multicast_test::test_multicast"
-+    "--skip test::otaa_js_test::test_js"
-+    "--skip test::otaa_pr_test::test_fns"
-+    "--skip test::otaa_pr_test::test_sns"
-+    "--skip test::otaa_pr_test::test_sns_roaming_not_allowed"
-+    "--skip test::otaa_test::test_gateway_filtering"
-+    "--skip test::otaa_test::test_lorawan_10"
-+    "--skip test::otaa_test::test_lorawan_11"
-+    "--skip test::relay_class_a_test::test_lorawan_10"
-+    "--skip test::relay_otaa_test::test_lorawan_10"
-+    "--skip test::test_integration"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "LoRaWAN Network Server";
-+    homepage = "https://www.chirpstack.io";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ stv0g ];
-+    platforms = platforms.linux;
-+    mainProgram = "chirpstack";
 +  };
 +}

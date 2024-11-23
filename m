@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.ovirt-engine-sdk: set meta.broken
-Date: Sat, 23 Nov 2024 08:17:26 +0000
-Message-ID: <356544.c2495396142@nixpkgs.nixlore.dev>
-In-Reply-To: <356544@nixpkgs.nixlore.dev>
-References: <356544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gurk-rs: add passthru.tests.version
+Date: Sat, 23 Nov 2024 09:04:40 +0000
+Message-ID: <356356.merged.1732352680@nixpkgs.nixlore.dev>
+In-Reply-To: <356356@nixpkgs.nixlore.dev>
+References: <356356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356544#issuecomment-2495396142
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356356
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358341
+Merged into master as 39e9566b32096e3c48fb0bf2ad5e40db6ab7dfb1.

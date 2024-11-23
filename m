@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overturemaps: 0.9.0 -> 0.10.0
-Date: Sat, 23 Nov 2024 04:02:01 +0000
-Message-ID: <358141.c2495286237@nixpkgs.nixlore.dev>
-In-Reply-To: <358141@nixpkgs.nixlore.dev>
-References: <358141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] Pantheon updates 2024-11-21
+Date: Sat, 23 Nov 2024 04:02:45 +0000
+Message-ID: <358306.c2495286476@nixpkgs.nixlore.dev>
+In-Reply-To: <358306@nixpkgs.nixlore.dev>
+References: <358306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358141#issuecomment-2495286237
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358306#issuecomment-2495286476
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+Removed backports for fwupd 2.0.0, not useful for 24.11
+
+@ofborg test pantheon

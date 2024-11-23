@@ -1,73 +1,52 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: fix pgxs Makefile for darwin
-Date: Sat, 23 Nov 2024 20:46:07 +0000
-Message-ID: <358566.patch.b924334c41be@nixpkgs.nixlore.dev>
-In-Reply-To: <358566@nixpkgs.nixlore.dev>
-References: <358566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.127.05 -> 550.135
+Date: Sat, 23 Nov 2024 20:50:34 +0000
+Message-ID: <358567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358566/commits/b924334c41be96907f1fb6019a729227e4efd165
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358567
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darwin specific Makefile contains a reference to the postgres
-binary. Some extensions are able to set bindir to their own output
-correctly for installation and will then fail to find the postgres
-binaryin their own output during linking.
+- In Linux kernel 6.11, drm_fbdev_generic was renamed to drm_fbdev_ttm.Use drm_fbdev_ttm when present to keep supporting direct framebufferaccess needed for Wayland compositors to present content on newerkernels.
+- In linux-next commit 446d0f4849b1, output_poll_changed is removedfrom struct drm_mode_config_funcs. Do not implement the functionpointer member when not present to ensure the driver can compile withnewer kernels. The driver now supports enumerating modes on hotplugevents through the DRM fbdev API.
+- Updated the kernel module build process to use CONFIG_CC_VERSION_TEXTfrom the Linux kernel's Kconfig to detect the compiler used to buildthe kernel. This may help select the correct compiler on systems wherethe kernel was built with a compiler other than the default one.
+- Fixed a bug that prevented kernel modules linked using precompiledkernel interface files from loading on recent Debian systems.
 
-PostGIS worked around this by faking a postgres binary in their own
-output, but we can do better by hardcoding the proper path in the
-Makefile when PostgreSQL is built.
+~Slight hack to get the open driver from nvidia's CDN while it isn't on github yet: https://github.com/NVIDIA/open-gpu-kernel-modules/discussions/745~
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/postgresql/ext/postgis.nix | 11 -----------
- pkgs/servers/sql/postgresql/generic.nix     |  6 ++++++
- 2 files changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index 673ddf4b9eac..1611fe05600e 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -89,14 +89,6 @@ buildPostgresqlExtension (finalAttrs: {
-     "--disable-extension-upgrades-install"
-   ];
- 
--  postConfigure = ''
--    mkdir -p $out/bin
--
--    # postgis' build system assumes it is being installed to the same place as postgresql, and looks
--    # for the postgres binary relative to $PREFIX. We gently support this system using an illusion.
--    ln -s ${postgresql}/bin/postgres $out/bin/postgres
--  '';
--
-   makeFlags = [
-     "PERL=${perl}/bin/perl"
-   ];
-@@ -111,9 +103,6 @@ buildPostgresqlExtension (finalAttrs: {
- 
-   # create aliases for all commands adding version information
-   postInstall = ''
--    # Teardown the illusory postgres used for building; see postConfigure.
--    rm $out/bin/postgres
--
-     for prog in $out/bin/*; do # */
-       ln -s $prog $prog-${finalAttrs.version}
-     done
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index e8cc44240835..01fa8e647f9a 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -284,6 +284,12 @@ let
- 
-         # Stop lib depending on the -dev output of llvm
-         remove-references-to -t ${llvmPackages.llvm.dev} "$out/lib/llvmjit${dlSuffix}"
-+      '' + lib.optionalString stdenv'.hostPlatform.isDarwin ''
-+        # The darwin specific Makefile for PGXS contains a reference to the postgres
-+        # binary. Some extensions (here: postgis), which are able to set bindir correctly
-+        # to their own output for installation, will then fail to find "postgres" during linking.
-+        substituteInPlace "$dev/lib/pgxs/src/Makefile.port" \
-+          --replace-fail '-bundle_loader $(bindir)/postgres' "-bundle_loader $out/bin/postgres"
-       '';
- 
-     postFixup = lib.optionalString stdenv'.hostPlatform.isGnu
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358567
+base-commit: 58334e683a65cf19cde748d4275fe2a2ee243125

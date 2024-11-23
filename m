@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] golds: init at 0.7.1
-Date: Sat, 23 Nov 2024 05:01:37 +0000
-Message-ID: <358316.patch.daec649173fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gocovsh: init at 0.6.1
+Date: Sat, 23 Nov 2024 05:01:38 +0000
+Message-ID: <358316.patch.caa61788635a@nixpkgs.nixlore.dev>
 In-Reply-To: <358316@nixpkgs.nixlore.dev>
 References: <358316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316/commits/daec649173fa3637cd25c79b83b84803ef5d35c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316/commits/caa61788635afc5164a1a75760dff38cc0ab93d6
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,88 +15,54 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 Co-authored-by: Kenichi Kamiya <kachick1@gmail.com>
 ---
- pkgs/by-name/go/golds/info_module-gover.patch | 25 +++++++++++
- pkgs/by-name/go/golds/package.nix             | 42 +++++++++++++++++++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/go/golds/info_module-gover.patch
- create mode 100644 pkgs/by-name/go/golds/package.nix
+ pkgs/by-name/go/gocovsh/package.nix | 41 +++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/go/gocovsh/package.nix
 
-diff --git a/pkgs/by-name/go/golds/info_module-gover.patch b/pkgs/by-name/go/golds/info_module-gover.patch
+diff --git a/pkgs/by-name/go/gocovsh/package.nix b/pkgs/by-name/go/gocovsh/package.nix
 new file mode 100644
-index 000000000000..4b219779336e
+index 000000000000..8662e1176329
 --- /dev/null
-+++ b/pkgs/by-name/go/golds/info_module-gover.patch
-@@ -0,0 +1,25 @@
-+diff --git a/internal/server/info_module.go b/internal/server/info_module.go
-+index d2513bd..ad2921e 100644
-+--- a/internal/server/info_module.go
-++++ b/internal/server/info_module.go
-+@@ -8,6 +8,7 @@ import (
-+ 	"io/ioutil"
-+ 	"log"
-+ 	"os"
-++	"os/exec"
-+ 	"path/filepath"
-+ 	"regexp"
-+ 	"strings"
-+@@ -756,7 +757,11 @@ func findGoToolchainVersionFromGoRoot(goroot string) (string, error) {
-+ 		versionData, err = ioutil.ReadFile(filepath.Join(goroot, "VERSION.cache"))
-+ 	}
-+ 	if err != nil {
-+-		return "", fmt.Errorf("failed to get Go toolchain version in GOROOT (%s)", goroot)
-++		cmd := exec.Command("go", "env", "GOVERSION")
-++		versionData, err = cmd.Output()
-++		if err != nil {
-++			return "", fmt.Errorf("failed to get Go toolchain version in GOROOT (%s)", goroot)
-++		}
-+ 	}
-+ 	matches := findGoVersionRegexp.FindSubmatch(versionData)
-+ 	if len(matches) >= 1 {
-diff --git a/pkgs/by-name/go/golds/package.nix b/pkgs/by-name/go/golds/package.nix
-new file mode 100644
-index 000000000000..dee5d2a7b72b
---- /dev/null
-+++ b/pkgs/by-name/go/golds/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/go/gocovsh/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
 +  testers,
-+  golds, # self
++  gocovsh, # self
 +}:
 +
 +buildGoModule rec {
-+  pname = "golds";
-+  version = "0.7.1";
++  pname = "gocovsh";
++  version = "0.6.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "go101";
-+    repo = "golds";
++    owner = "orlangure";
++    repo = "gocovsh";
 +    tag = "v${version}";
-+    hash = "sha256-6YkyKJtSAFFYidMlZXSjNpjyIIaTlibg/QMMin/NbU0=";
++    hash = "sha256-VZNu1uecFVVDgF4xDLTgkCahUWbM+1XASV02PEUfmr0=";
 +  };
 +
-+  # nixpkgs is not using the go distpack archive and missing a VERSION file in the source
-+  # but we can use go env to get the same information
-+  # https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855322027
-+  patches = [ ./info_module-gover.patch ];
++  vendorHash = "sha256-Fb7BIWojOSUIlBdjIt57CSvF1a+x33sB45Z0a86JMUg=";
 +
-+  vendorHash = "sha256-omjHRZB/4VzPhc6RrFY11s6BRD69+Y4RRZ2XdeKbZf0=";
++  ldflags = [
++    "-s"
++    "-X main.version=${version}"
++    "-X main.commit=v${version}"
++    "-X main.date=19700101T000000Z"
++  ];
 +
-+  ldflags = [ "-s" ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = golds;
-+    version = "v${version}";
-+  };
++  passthru.tests.version = testers.testVersion { package = gocovsh; };
 +
 +  meta = {
-+    description = "Experimental Go local docs server/generator and code reader implemented with some fresh ideas";
-+    homepage = "https://github.com/go101/golds";
-+    license = lib.licenses.mit;
++    description = "Go Coverage in your terminal: a tool for exploring Go Coverage reports from the command line";
++    homepage = "https://github.com/orlangure/gocovsh";
++    changelog = "https://github.com/orlangure/gocovsh/releases";
++    # https://github.com/orlangure/gocovsh/blob/8880bc63283c13a1d630ce3817c7165a6c210d46/.goreleaser.yaml#L33
++    license = lib.licenses.gpl3Only;
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ phanirithvij ];
-+    mainProgram = "golds";
++    mainProgram = "gocovsh";
 +  };
 +}

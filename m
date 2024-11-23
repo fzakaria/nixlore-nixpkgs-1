@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta.open: fix compatibility with linux 6.12
-Date: Sat, 23 Nov 2024 15:43:06 +0000
-Message-ID: <358047.c2495518126@nixpkgs.nixlore.dev>
-In-Reply-To: <358047@nixpkgs.nixlore.dev>
-References: <358047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: allow darwin builds
+Date: Sat, 23 Nov 2024 15:45:43 +0000
+Message-ID: <357903.c2495518796@nixpkgs.nixlore.dev>
+In-Reply-To: <357903@nixpkgs.nixlore.dev>
+References: <357903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358047#issuecomment-2495518126
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357903#issuecomment-2495518796
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358470
+> Needs [nixos.org/manual/nixpkgs/unstable#sec-darwin-troubleshooting-using-deployment-targets](https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-troubleshooting-using-deployment-targets) for 10.13
+
+Are you saying @Aleksanaa that beets can't work on Darwin platforms older then a certain version?

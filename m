@@ -1,27 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] retroarch: refactor
-Date: Sat, 23 Nov 2024 14:14:54 +0000
-Message-ID: <358405.rc1855201321@nixpkgs.nixlore.dev>
-In-Reply-To: <358405.rc1855190078@nixpkgs.nixlore.dev>
-References: <358405@nixpkgs.nixlore.dev> <358405.rc1855190078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
+Date: Sat, 23 Nov 2024 14:15:32 +0000
+Message-ID: <358316.rc1855201368@nixpkgs.nixlore.dev>
+In-Reply-To: <358316.rc1855196561@nixpkgs.nixlore.dev>
+References: <358316@nixpkgs.nixlore.dev> <358316.rc1855196561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405#discussion_r1855201321
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855201368
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/retroarch-bare/package.nix b/pkgs/by-name/re/retroarch-bare/package.nix
-> @@ -0,0 +1,208 @@
+> diff --git a/pkgs/by-name/ga/gama-tui/package.nix b/pkgs/by-name/ga/gama-tui/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    homepage = "https://libretro.com";
-> +    description = "Multi-platform emulator frontend for libretro cores";
-> +    license = licenses.gpl3Plus;
-> +    platforms = platforms.unix;
-> +    changelog = "https://github.com/libretro/RetroArch/blob/v${version}/CHANGES.md";
-> +    maintainers =
-> +      with maintainers;
-> +      teams.libretro.members
+> +
+> +  passthru.updateScript = unstableGitUpdater { };
+> +
+> +  meta = {
+> +    description = "Manage your GitHub Actions from Terminal with great UI";
+> +    homepage = "https://github.com/termkit/gama";
+> +    changelog = "https://github.com/termkit/gama/releases";
+> +    license = lib.licenses.gpl3Only;
 
-Reversed the order so it compiles.
+Used [nix-init](https://github.com/nix-community/nix-init) thanks for catching it

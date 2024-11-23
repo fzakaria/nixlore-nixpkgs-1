@@ -1,22 +1,27 @@
-From: "aurecchia" <aurecchia@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myst-docutils: fix failure in amsmath test
-Date: Sat, 23 Nov 2024 14:48:35 +0000
-Message-ID: <358446.rc1855206322@nixpkgs.nixlore.dev>
-In-Reply-To: <358446.rc1855205443@nixpkgs.nixlore.dev>
-References: <358446@nixpkgs.nixlore.dev> <358446.rc1855205443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otree: init at 0.3.0
+Date: Sat, 23 Nov 2024 14:49:56 +0000
+Message-ID: <358397.rc1855206521@nixpkgs.nixlore.dev>
+In-Reply-To: <358397.rc1855177847@nixpkgs.nixlore.dev>
+References: <358397@nixpkgs.nixlore.dev> <358397.rc1855177847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358446#discussion_r1855206322
-X-GitHub-Login: aurecchia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358397#discussion_r1855206521
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/myst-docutils/default.nix b/pkgs/development/python-modules/myst-docutils/default.nix
-> @@ -33,6 +33,8 @@ buildPythonPackage rec {
->      hash = "sha256-QbFENC/Msc4pkEOPdDztjyl+2TXtAbMTHPJNAsUB978=";
->    };
->  
-> +  patches = [ ./fix-amsmath-test.patch ];
+> diff --git a/pkgs/by-name/ot/otree/package.nix b/pkgs/by-name/ot/otree/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = "otree";
+> +    rev = version;
+> +    hash = "sha256-WvoiTu6erNI5Cb9PSoHgL6+coIGWLe46pJVXBZHOLTE=";
+> +  };
+> +
+> +  cargoHash = "sha256-2eFGTpI4yevcxtgtGH+AufMDqsuhOH9CiyXUpjtdTDE=";
+> +
+> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.IOKit;
 
-No, will give it a try now! :+1:
+thanks! pushed an update now

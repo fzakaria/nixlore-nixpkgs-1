@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rubyPackages.ncursesw: 1.4.10 -> 1.4.11
-Date: Sat, 23 Nov 2024 15:10:53 +0000
-Message-ID: <358359.merged.1732374653@nixpkgs.nixlore.dev>
-In-Reply-To: <358359@nixpkgs.nixlore.dev>
-References: <358359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] Fix zug and lager builds on darwin
+Date: Sat, 23 Nov 2024 15:12:33 +0000
+Message-ID: <358449.merged.1732374753@nixpkgs.nixlore.dev>
+In-Reply-To: <358449@nixpkgs.nixlore.dev>
+References: <358449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358359
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358449
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 868d29298f7bad670dabdac1f3ed47cc1033748e.
+Merged into release-24.11 as 364a504d15526c4d7539982b5f833dde96757793.

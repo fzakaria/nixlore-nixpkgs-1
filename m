@@ -1,16 +1,17 @@
-From: "pelikanade" <pelikanade@users.noreply.github.com>
+From: "celesrenata" <celesrenata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlitestudio: 3.4.4 -> 3.4.5
-Date: Sat, 23 Nov 2024 02:37:25 +0000
-Message-ID: <357760.c2495234410@nixpkgs.nixlore.dev>
-In-Reply-To: <357760@nixpkgs.nixlore.dev>
-References: <357760@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nixStatic (bash: Argument list too long)
+Date: Sat, 23 Nov 2024 03:13:30 +0000
+Message-ID: <357949.c2495264113@nixpkgs.nixlore.dev>
+In-Reply-To: <357949@nixpkgs.nixlore.dev>
+References: <357949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357760#issuecomment-2495234410
-X-GitHub-Login: pelikanade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357949#issuecomment-2495264113
+X-GitHub-Login: celesrenata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v3.4.5 contains mostly bug fixes.
-Tested on x86_64 and it worked fine for me
+Looks like our error is showing up in hydra.
+
+https://hydra.nixos.org/build/278785914/nixlog/1

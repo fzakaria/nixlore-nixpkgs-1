@@ -1,114 +1,127 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] retroarch-joypad-autoconfig: move to pkgs/by-name, format by nixfmt-rfc-style
-Date: Sat, 23 Nov 2024 11:44:49 +0000
-Message-ID: <358405.patch.859926a5b57e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] kodi-retroarch-advanced-launchers: move to pkgs/by-name, format with nixfmt-rfc-style
+Date: Sat, 23 Nov 2024 11:44:50 +0000
+Message-ID: <358405.patch.b65ca14edeb3@nixpkgs.nixlore.dev>
 In-Reply-To: <358405@nixpkgs.nixlore.dev>
 References: <358405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/859926a5b57eb00669a344b6a59c56853cdd2d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/b65ca14edeb3375f2ed97b3217c5952d71b161da
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../retroarch/retroarch-joypad-autoconfig.nix | 33 ------------------
- .../retroarch-joypad-autoconfig/package.nix   | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 34 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/applications/emulators/retroarch/retroarch-joypad-autoconfig.nix
- create mode 100644 pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix
+ .../retroarch/kodi-advanced-launchers.nix     | 36 ----------------
+ .../package.nix                               | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 --
+ 3 files changed, 43 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix
+ create mode 100644 pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix
 
-diff --git a/pkgs/applications/emulators/retroarch/retroarch-joypad-autoconfig.nix b/pkgs/applications/emulators/retroarch/retroarch-joypad-autoconfig.nix
+diff --git a/pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix b/pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix
 deleted file mode 100644
-index 36bc02c43f7d..000000000000
---- a/pkgs/applications/emulators/retroarch/retroarch-joypad-autoconfig.nix
+index 9d83c46396c3..000000000000
+--- a/pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib
--, stdenvNoCC
--, fetchFromGitHub
--, gitUpdater
--}:
+@@ -1,36 +0,0 @@
+-{ stdenv, pkgs, lib, runtimeShell, cores ? [ ] }:
 -
--stdenvNoCC.mkDerivation rec {
--  pname = "retroarch-joypad-autoconfig";
--  version = "1.19.0";
+-let
 -
--  src = fetchFromGitHub {
--    owner = "libretro";
--    repo = "retroarch-joypad-autoconfig";
--    rev = "v${version}";
--    hash = "sha256-iwxTMwGHix2K5UyjBWFamyo3nVULxwbIF+djyQWz5L0=";
--  };
+-  script = exec: ''
+-    #!${runtimeShell}
+-    nohup sh -c "pkill -SIGTSTP kodi" &
+-    # https://forum.kodi.tv/showthread.php?tid=185074&pid=1622750#pid1622750
+-    nohup sh -c "sleep 10 && ${exec} '$@' -f;pkill -SIGCONT kodi"
+-  '';
+-  scriptSh = exec: pkgs.writeScript ("kodi-"+exec.name) (script exec.path);
+-  execs = map (core: rec { name = core.core; path = core+"/bin/retroarch-"+name;}) cores;
 -
--  makeFlags = [
--    "PREFIX=$(out)"
--  ];
+-in
 -
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--  };
+-stdenv.mkDerivation {
+-  pname = "kodi-retroarch-advanced-launchers";
+-  version = "0.2";
 -
--  meta = with lib; {
--    description = "Joypad autoconfig files";
--    homepage = "https://www.libretro.com/";
--    license = licenses.mit;
--    maintainers = with maintainers; teams.libretro.members ++ [ ];
--    platforms = platforms.all;
+-  dontBuild = true;
+-
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-    ${lib.concatMapStrings (exec: "ln -s ${scriptSh exec} $out/bin/kodi-${exec.name};") execs}
+-  '';
+-
+-  meta = {
+-    description = "Kodi retroarch advanced launchers";
+-    longDescription = ''
+-      These retroarch launchers are intended to be used with
+-      advanced (emulation) launcher for Kodi since device input is
+-      otherwise caught by both Kodi and the retroarch process.
+-    '';
+-    license = lib.licenses.gpl3;
 -  };
 -}
-diff --git a/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix b/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix
+diff --git a/pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix b/pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix
 new file mode 100644
-index 000000000000..4f30dbf97d8b
+index 000000000000..25046e03b9e7
 --- /dev/null
-+++ b/pkgs/by-name/re/retroarch-joypad-autoconfig/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix
+@@ -0,0 +1,43 @@
 +{
++  stdenv,
++  pkgs,
 +  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gitUpdater,
++  runtimeShell,
++  cores ? [ ],
 +}:
 +
-+stdenvNoCC.mkDerivation rec {
-+  pname = "retroarch-joypad-autoconfig";
-+  version = "1.19.0";
++let
++  script = exec: ''
++    #!${runtimeShell}
++    nohup sh -c "pkill -SIGTSTP kodi" &
++    # https://forum.kodi.tv/showthread.php?tid=185074&pid=1622750#pid1622750
++    nohup sh -c "sleep 10 && ${exec} '$@' -f;pkill -SIGCONT kodi"
++  '';
++  scriptSh = exec: pkgs.writeScript ("kodi-" + exec.name) (script exec.path);
++  execs = map (core: rec {
++    name = core.core;
++    path = core + "/bin/retroarch-" + name;
++  }) cores;
++in
 +
-+  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "retroarch-joypad-autoconfig";
-+    rev = "v${version}";
-+    hash = "sha256-iwxTMwGHix2K5UyjBWFamyo3nVULxwbIF+djyQWz5L0=";
-+  };
++stdenv.mkDerivation {
++  pname = "kodi-retroarch-advanced-launchers";
++  version = "0.2";
 +
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+  ];
++  dontBuild = true;
 +
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+  };
++  buildCommand = ''
++    mkdir -p $out/bin
++    ${lib.concatMapStrings (exec: "ln -s ${scriptSh exec} $out/bin/kodi-${exec.name};") execs}
++  '';
 +
-+  meta = with lib; {
-+    description = "Joypad autoconfig files";
-+    homepage = "https://www.libretro.com/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; teams.libretro.members ++ [ ];
-+    platforms = platforms.all;
++  meta = {
++    description = "Kodi retroarch advanced launchers";
++    longDescription = ''
++      These retroarch launchers are intended to be used with
++      advanced (emulation) launcher for Kodi since device input is
++      otherwise caught by both Kodi and the retroarch process.
++    '';
++    license = lib.licenses.gpl3;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70de999c1ba1..509453bdf9a1 100644
+index 509453bdf9a1..a9e2dacb6ae1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1476,8 +1476,6 @@ with pkgs;
-     };
-   };
+@@ -1478,9 +1478,6 @@ with pkgs;
  
--  retroarch-joypad-autoconfig = callPackage ../applications/emulators/retroarch/retroarch-joypad-autoconfig.nix { };
--
    libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
  
-   kodi-retroarch-advanced-launchers =
+-  kodi-retroarch-advanced-launchers =
+-    callPackage ../applications/emulators/retroarch/kodi-advanced-launchers.nix { };
+-
+   # Aliases kept here because they are easier to use
+   x16-emulator = x16.emulator;
+   x16-rom = x16.rom;

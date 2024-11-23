@@ -1,30 +1,15 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-multiversion: fix build
-Date: Sat, 23 Nov 2024 15:23:17 +0000
-Message-ID: <358468.patch.a5c236e30d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <358468@nixpkgs.nixlore.dev>
-References: <358468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] taizen: fix build
+Date: Sat, 23 Nov 2024 15:23:18 +0000
+Message-ID: <358369.merged.1732375398@nixpkgs.nixlore.dev>
+In-Reply-To: <358369@nixpkgs.nixlore.dev>
+References: <358369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358468/commits/a5c236e30d3d3ad60be1d3c990462ee8d898c5dc
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358369
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-multiversion/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/sphinx-multiversion/default.nix b/pkgs/development/python-modules/sphinx-multiversion/default.nix
-index 9b6d60c7b139..6febaecc3f5d 100644
---- a/pkgs/development/python-modules/sphinx-multiversion/default.nix
-+++ b/pkgs/development/python-modules/sphinx-multiversion/default.nix
-@@ -22,7 +22,6 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
-   dependencies = [ sphinx ];
--  nativeCheckInputs = [ unittestCheckHook ];
- 
-   pythonImportsCheck = [ "sphinx_multiversion" ];
- 
+Merged into release-24.11 as 722d5cdb22d2c0389a9d91d3b6c9d4924b4d105b.

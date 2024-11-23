@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftpm2nix: fix prefetch regression by downgrading nix
-Date: Sat, 23 Nov 2024 17:17:19 +0000
-Message-ID: <358352.c2495546161@nixpkgs.nixlore.dev>
-In-Reply-To: <358352@nixpkgs.nixlore.dev>
-References: <358352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix flaky test
+Date: Sat, 23 Nov 2024 17:19:07 +0000
+Message-ID: <358227.c2495546629@nixpkgs.nixlore.dev>
+In-Reply-To: <358227@nixpkgs.nixlore.dev>
+References: <358227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358352#issuecomment-2495546161
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358227#issuecomment-2495546629
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.19 is not supported by the Nix team, so this feels a bit iffy to me. Can we fix the issue in `swiftpm2nix` or Nix instead?
+> If it's caused by [nodejs/node#54918](https://github.com/nodejs/node/issues/54918) (and my guess is that it is), increasing the timeout won't help.
+
+It is not, I think. My fix https://github.com/nodejs/node/pull/55959 seems to work.

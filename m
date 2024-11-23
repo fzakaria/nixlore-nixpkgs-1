@@ -1,49 +1,286 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chirpstack: init at 4.10.2
-Date: Sat, 23 Nov 2024 22:52:10 +0000
-Message-ID: <358582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chirpstack: init at 4.10.2
+Date: Sat, 23 Nov 2024 22:52:11 +0000
+Message-ID: <358582.patch.49ac91fa8afb@nixpkgs.nixlore.dev>
+In-Reply-To: <358582@nixpkgs.nixlore.dev>
+References: <358582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358582/commits/49ac91fa8afb9afc272d541c2d3132eb4b81adae
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChirpStack is an open-source LoRaWAN Network Server which can be used to setup LoRaWAN networks. ChirpStack provides a web-interface for the management of gateways, devices and tenants as well to setup data integrations with the major cloud providers, databases and services commonly used for handling device data. ChirpStack provides a gRPC based API that can be used to integrate or extend ChirpStack.
-
-https://www.chirpstack.io/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chirpstack/package.nix | 261 +++++++++++++++++++++++++
+ 1 file changed, 261 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chirpstack/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358582
-base-commit: 3e8ad285ed054229aa23281c3504cb6df7995826
+diff --git a/pkgs/by-name/ch/chirpstack/package.nix b/pkgs/by-name/ch/chirpstack/package.nix
+new file mode 100644
+index 000000000000..6180d9b1ad96
+--- /dev/null
++++ b/pkgs/by-name/ch/chirpstack/package.nix
+@@ -0,0 +1,261 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  yarnConfigHook,
++  yarnBuildHook,
++  fetchYarnDeps,
++  rustPlatform,
++  nix-update-script,
++  pnpm,
++  typescript,
++  nodejs,
++  protobuf,
++  protoc-gen-js,
++  protoc-gen-grpc-web,
++  gnumake,
++  cmake,
++  rdkafka,
++}:
++let
++  version = "4.10.2";
++
++  src = fetchFromGitHub {
++    owner = "chirpstack";
++    repo = "chirpstack";
++    rev = "v${version}";
++    hash = "sha256-XVwPz2mT5a1E0z/SIQNZkzdPQ/M75dRILDPiW23BgOs=";
++  };
++
++  grpc-web = stdenv.mkDerivation (finalAttrs: {
++    pname = "chirpstack-grpc-web";
++    inherit version;
++    src = "${src}/api/grpc-web";
++
++    offlineCache = fetchYarnDeps {
++      yarnLock = "${finalAttrs.src}/yarn.lock";
++      hash = "sha256-T2+N2U0QAVXQBXIvSgpOpO/XLNyAGmvH67VQbTkm2kk=";
++    };
++
++    buildPhase = ''
++      runHook preBuild
++
++      substituteInPlace Makefile \
++      --replace-fail "../proto" "${src}/api/proto" \
++      --replace-fail "./node_modules/grpc-tools" "${protobuf}"
++
++      make common gw api integration google-api
++
++      runHook postBuild
++    '';
++
++    nativeBuildInputs = [
++      yarnConfigHook
++      nodejs
++      protobuf
++      protoc-gen-js
++      protoc-gen-grpc-web
++      gnumake
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      cp -r . $out
++
++      runHook postInstall
++    '';
++  });
++
++  ui = stdenv.mkDerivation (finalAttrs: {
++    pname = "chirpstack-ui";
++    inherit version;
++    src = "${src}/ui";
++
++    offlineCache = fetchYarnDeps {
++      yarnLock = "${finalAttrs.src}/yarn.lock";
++      hash = "sha256-aUlVQMH2jtY5pYrQNFmOLM3GJG0/oH4glE4nFU0PE+A=";
++    };
++
++    preConfigure = ''
++      substituteInPlace package.json \
++        --replace-fail "../api/grpc-web" "${grpc-web}"
++    '';
++
++    preBuild = ''
++      PATH=$PATH:$PWD/node_modules/.bin
++    '';
++
++    nativeBuildInputs = [
++      yarnConfigHook
++      yarnBuildHook
++      typescript
++      nodejs
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mv build $out
++
++      runHook postInstall
++    '';
++  });
++in
++rustPlatform.buildRustPackage {
++  pname = "chirpstack";
++  inherit src version;
++
++  cargoHash = "sha256-seYQEHjmKzdAcZ9uBNv7qDnpdQLHq/nHzND3Y3k+O9E=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    protobuf
++    cmake
++  ];
++
++  buildInputs = [
++    rdkafka
++  ];
++
++  postPatch = ''
++    substituteInPlace chirpstack/src/api/mod.rs \
++      --replace-fail "../ui/build" "${ui}"
++  '';
++
++  # Skip database dependend tests
++  checkFlags = [
++    "--skip adr::default::test::test_handle"
++    "--skip adr::lora_lr_fhss::test::test_handle"
++    "--skip adr::lr_fhss::test::test_handle"
++    "--skip api::application::test::test_application"
++    "--skip api::application::test::test_aws_sns_integration"
++    "--skip api::application::test::test_azure_service_bus_integration"
++    "--skip api::application::test::test_gcp_pub_sub_integration"
++    "--skip api::application::test::test_http_integration"
++    "--skip api::application::test::test_ifttt_integration"
++    "--skip api::application::test::test_influx_db_integration"
++    "--skip api::application::test::test_lora_cloud_integration"
++    "--skip api::application::test::test_my_devices_integration"
++    "--skip api::application::test::test_pilot_things_integration"
++    "--skip api::application::test::test_things_board_integration"
++    "--skip api::auth::validator::test::application"
++    "--skip api::auth::validator::test::device"
++    "--skip api::auth::validator::test::device_profile"
++    "--skip api::auth::validator::test::device_profile_test"
++    "--skip api::auth::validator::test::device_queue"
++    "--skip api::auth::validator::test::gateway"
++    "--skip api::auth::validator::test::multicast_group"
++    "--skip api::auth::validator::test::tenant_user"
++    "--skip api::auth::validator::test::validate_active_user"
++    "--skip api::auth::validator::test::validate_active_user_or_key"
++    "--skip api::auth::validator::test::validate_is_admin"
++    "--skip api::auth::validator::test::validate_tenant"
++    "--skip api::backend::test::test_async_response"
++    "--skip api::device::test::test_device"
++    "--skip api::device_profile::test::test_device_profile"
++    "--skip api::device_profile_template::test::test_device_profile_template"
++    "--skip api::gateway::test::test_gateway"
++    "--skip api::gateway::test::test_gateway_duty_cycle_stats"
++    "--skip api::gateway::test::test_gateway_stats"
++    "--skip api::multicast::test::test_multicast_group"
++    "--skip api::relay::test::test_relay"
++    "--skip api::tenant::test::test_tenant"
++    "--skip api::user::test::test_user"
++    "--skip downlink::data::test::test_configure_fwd_limit_req"
++    "--skip downlink::data::test::test_get_next_device_queue_item"
++    "--skip downlink::data::test::test_request_ctrl_uplink_list"
++    "--skip downlink::data::test::test_update_end_device_conf"
++    "--skip downlink::data::test::test_update_filter_list"
++    "--skip downlink::data::test::test_update_relay_conf"
++    "--skip downlink::data::test::test_update_uplink_list"
++    "--skip downlink::helpers::tests::test_select_downlink_gateway"
++    "--skip integration::redis::test::test_redis"
++    "--skip maccommand::ctrl_uplink_list::test::test_response"
++    "--skip maccommand::dev_status::test::test_handle"
++    "--skip maccommand::device_mode_ind::test::test_handle"
++    "--skip maccommand::notify_new_end_device::test::test_handle"
++    "--skip storage::api_key::test::api_key"
++    "--skip storage::application::test::test_application"
++    "--skip storage::device::test::test_device"
++    "--skip storage::device::test::test_device_session"
++    "--skip storage::device::test::test_get_with_class_b_c_queue_items"
++    "--skip storage::device_gateway::test::test_rx_info"
++    "--skip storage::device_keys::test::test_device_keys"
++    "--skip storage::device_profile::test::test_device_profile"
++    "--skip storage::device_profile_template::test::test_device_profile_test"
++    "--skip storage::device_queue::test::test_flush_queue"
++    "--skip storage::device_queue::test::test_get_max_f_cnt_down"
++    "--skip storage::device_queue::test::test_queue_item"
++    "--skip storage::downlink_frame::test::test_downlink_frame"
++    "--skip storage::gateway::test::test_gateway"
++    "--skip storage::gateway::test::test_relay_gateway"
++    "--skip storage::mac_command::test::test_mac_command"
++    "--skip storage::metrics::test::test_absolute"
++    "--skip storage::metrics::test::test_counter"
++    "--skip storage::metrics::test::test_day"
++    "--skip storage::metrics::test::test_day_dst_transition"
++    "--skip storage::metrics::test::test_gauge"
++    "--skip storage::metrics::test::test_hour"
++    "--skip storage::metrics::test::test_minute"
++    "--skip storage::metrics::test::test_month"
++    "--skip storage::multicast::test::test_device"
++    "--skip storage::multicast::test::test_gateway"
++    "--skip storage::multicast::test::test_get_schedulable_queue_items"
++    "--skip storage::multicast::test::test_multicast_group"
++    "--skip storage::multicast::test::test_queue"
++    "--skip storage::relay::test::test_relay"
++    "--skip storage::search::test::test_global_search"
++    "--skip storage::tenant::test::test_tenant"
++    "--skip storage::tenant::test::test_tenant_user"
++    "--skip storage::user::test::test_user"
++    "--skip stream::api_request::tests::test_log_request"
++    "--skip test::class_a_pr_test::test_fns_uplink"
++    "--skip test::class_a_pr_test::test_sns_dev_not_found"
++    "--skip test::class_a_pr_test::test_sns_roaming_not_allowed"
++    "--skip test::class_a_pr_test::test_sns_uplink"
++    "--skip test::class_a_test::test_gateway_filtering"
++    "--skip test::class_a_test::test_lorawan_10_adr"
++    "--skip test::class_a_test::test_lorawan_10_device_disabled"
++    "--skip test::class_a_test::test_lorawan_10_device_queue"
++    "--skip test::class_a_test::test_lorawan_10_device_status_request"
++    "--skip test::class_a_test::test_lorawan_10_end_to_end_enc"
++    "--skip test::class_a_test::test_lorawan_10_errors"
++    "--skip test::class_a_test::test_lorawan_10_mac_commands"
++    "--skip test::class_a_test::test_lorawan_10_rx_delay"
++    "--skip test::class_a_test::test_lorawan_10_skip_f_cnt"
++    "--skip test::class_a_test::test_lorawan_10_uplink"
++    "--skip test::class_a_test::test_lorawan_11_device_queue"
++    "--skip test::class_a_test::test_lorawan_11_errors"
++    "--skip test::class_a_test::test_lorawan_11_mac_commands"
++    "--skip test::class_a_test::test_lorawan_11_receive_window_selection"
++    "--skip test::class_a_test::test_lorawan_11_uplink"
++    "--skip test::class_a_test::test_region_config_id_filtering"
++    "--skip test::class_b_test::test_downlink_scheduler"
++    "--skip test::class_b_test::test_uplink"
++    "--skip test::class_c_test::test_downlink_scheduler"
++    "--skip test::multicast_test::test_multicast"
++    "--skip test::otaa_js_test::test_js"
++    "--skip test::otaa_pr_test::test_fns"
++    "--skip test::otaa_pr_test::test_sns"
++    "--skip test::otaa_pr_test::test_sns_roaming_not_allowed"
++    "--skip test::otaa_test::test_gateway_filtering"
++    "--skip test::otaa_test::test_lorawan_10"
++    "--skip test::otaa_test::test_lorawan_11"
++    "--skip test::relay_class_a_test::test_lorawan_10"
++    "--skip test::relay_otaa_test::test_lorawan_10"
++    "--skip test::test_integration"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "LoRaWAN Network Server";
++    homepage = "https://www.chirpstack.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ stv0g ];
++    platforms = platforms.linux;
++    mainProgram = "chirpstack";
++  };
++}

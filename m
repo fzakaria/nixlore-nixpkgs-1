@@ -1,38 +1,20 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscad-unstable: 2024-11-10 -> 2024-11-18
-Date: Sat, 23 Nov 2024 10:39:50 +0000
-Message-ID: <358384.patch.ed4d769d9ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <358384@nixpkgs.nixlore.dev>
-References: <358384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] python3Packages.measurement: 3.2.2 -> 4.0a8
+Date: Sat, 23 Nov 2024 10:40:09 +0000
+Message-ID: <358385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358384/commits/ed4d769d9ea106ef36eb329f7ae4f1fe88d2e7da
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358385
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openscad-unstable/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #356137.
 
-diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
-index 3c61c0d1835b..98f3c2a961e3 100644
---- a/pkgs/by-name/op/openscad-unstable/package.nix
-+++ b/pkgs/by-name/op/openscad-unstable/package.nix
-@@ -43,12 +43,12 @@
- # clang consume much less RAM than GCC
- clangStdenv.mkDerivation rec {
-   pname = "openscad-unstable";
--  version = "2024-11-10";
-+  version = "2024-11-18";
-   src = fetchFromGitHub {
-     owner = "openscad";
-     repo = "openscad";
--    rev = "681fff1cdcd5f67253958c39d9fefdc3762b38d8";
--    hash = "sha256-aFrlFFbpEBt4JJ3HCZLmaptomZBpCTqLD7vKIspDX74=";
-+    rev = "d65040e820ace5685554c40a7e584125b7df409e";
-+    hash = "sha256-dIZhye1tycDMpJxjIUPioeTah2XS95jkr8HgGgZc5CU=";
-     fetchSubmodules = true;  # Only really need sanitizers-cmake and MCAD
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358385
+base-commit: 38f6e197be8f9d29a944119bbc7cd56844410c3e

@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bidsschematools: 0.11.3 -> 0.11.3.post3
-Date: Sat, 23 Nov 2024 14:04:50 +0000
-Message-ID: <357423.c2495490462@nixpkgs.nixlore.dev>
-In-Reply-To: <357423@nixpkgs.nixlore.dev>
-References: <357423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] perlPackages.Imager: 1.019 -> 1.025
+Date: Sat, 23 Nov 2024 14:45:26 +0000
+Message-ID: <357379.c2495501959@nixpkgs.nixlore.dev>
+In-Reply-To: <357379@nixpkgs.nixlore.dev>
+References: <357379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357423#issuecomment-2495490462
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357379#issuecomment-2495501959
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,38 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 357423`
+Command: `nixpkgs-review pr 357379`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 28 packages built:
+  :white_check_mark: 8 packages built:
 
-- python311Packages.bids-validator
-- python311Packages.bids-validator.dist
-- python311Packages.bidsschematools
-- python311Packages.bidsschematools.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.nipype
-- python311Packages.nipype.dist
-- python311Packages.niworkflows
-- python311Packages.niworkflows.dist
-- python311Packages.pybids
-- python311Packages.pybids.dist
-- python311Packages.templateflow
-- python311Packages.templateflow.dist
-- python312Packages.bids-validator
-- python312Packages.bids-validator.dist
-- python312Packages.bidsschematools
-- python312Packages.bidsschematools.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.nipype
-- python312Packages.nipype.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.pybids
-- python312Packages.pybids.dist
-- python312Packages.templateflow
-- python312Packages.templateflow.dist
+- perl538Packages.Imager
+- perl538Packages.Imager.devdoc
+- perl538Packages.ImagerQRCode
+- perl538Packages.ImagerQRCode.devdoc
+- perl540Packages.Imager
+- perl540Packages.Imager.devdoc
+- perl540Packages.ImagerQRCode
+- perl540Packages.ImagerQRCode.devdoc

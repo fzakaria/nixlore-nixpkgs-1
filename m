@@ -1,27 +1,39 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orcania: fix build by ignoring clang errors
-Date: Sat, 23 Nov 2024 14:35:15 +0000
-Message-ID: <358427.c2495499245@nixpkgs.nixlore.dev>
-In-Reply-To: <358427@nixpkgs.nixlore.dev>
-References: <358427@nixpkgs.nixlore.dev>
+Subject: Module request: crowdsec firewall bouncer
+Date: Sat, 23 Nov 2024 14:35:54 +0000
+Message-ID: <358457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358427#issuecomment-2495499245
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358457
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Configuration modules for:
+- `crowdsec` (aka the Security Engine)
+- Automatic firewall configuration (aka the Remediation Component)
+  - Using appropriate bouncer depending on the system firewall configuration:
+    - `crowdsec-firewall-bouncer-iptables`
+    - `crowdsec-firewall-bouncer-nftables`
 
-Command: `nixpkgs-review pr 358427`
+## Notify maintainers
+
+@06kellyjac
+@urandom2
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- orcania
-- yder
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358457

@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport staging-24.11] postgresql: 13.17 -> 13.18, 14.14 -> 14.15, 15.9 -> 15.10, 16.5 -> 16.6, 17.1 -> 17.2
-Date: Sat, 23 Nov 2024 10:49:46 +0000
-Message-ID: <358377.r2456386820@nixpkgs.nixlore.dev>
-In-Reply-To: <358377@nixpkgs.nixlore.dev>
-References: <358377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] torq: Pin Go to version 1.22
+Date: Sat, 23 Nov 2024 10:50:41 +0000
+Message-ID: <358383.c2495437266@nixpkgs.nixlore.dev>
+In-Reply-To: <358383@nixpkgs.nixlore.dev>
+References: <358383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358377#pullrequestreview-2456386820
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358383#issuecomment-2495437266
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe @mmilata or @prusnak know where the source is now located?
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Torq went closed source. Maybe we should remove it from nixpkgs? What do you think @mmilata? Or should we just package the newest (closed source) binaries?

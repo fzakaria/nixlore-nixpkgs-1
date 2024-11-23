@@ -1,15 +1,21 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ciscoPacketTracer8: fix script modules
-Date: Sat, 23 Nov 2024 05:33:37 +0000
-Message-ID: <356289.c2495325773@nixpkgs.nixlore.dev>
-In-Reply-To: <356289@nixpkgs.nixlore.dev>
-References: <356289@nixpkgs.nixlore.dev>
+Subject: Re: [Bug] Custom tree-sitter grammars broken
+Date: Sat, 23 Nov 2024 06:04:56 +0000
+Message-ID: <356274.c2495348154@nixpkgs.nixlore.dev>
+In-Reply-To: <356274@nixpkgs.nixlore.dev>
+References: <356274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289#issuecomment-2495325773
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356274#issuecomment-2495348154
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested this out.  seems to work well.  also seems to fix some issues with certain pka files causing PT to crash.  ( haven't tested extensively, just surface level )
+> I ended up solving the problem on my side by getting rid of the neorg overlay since it is no longer needed (Nixvim supports neorg again out of the box).
+
+To be fair, didnt it always?
+
+The reason the overlay exists is because the flake is meant to give the most up to date version of the grammars wheras the nixpkgs one is slower to update. But the grammars are already on nixpkgs just maybe not the newest version.
+
+If there was a bug without the overlay that was fixed by the overlay, it would have been a runtime bug just due to the grammars at the time in nixpkgs being too old.

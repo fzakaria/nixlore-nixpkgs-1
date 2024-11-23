@@ -1,68 +1,30 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.{pgvecto-rs,timescaledb_toolkit}: fix build on darwin
-Date: Sat, 23 Nov 2024 11:38:27 +0000
-Message-ID: <358403.patch.62b175ed2190@nixpkgs.nixlore.dev>
-In-Reply-To: <358403@nixpkgs.nixlore.dev>
-References: <358403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] otree: init at 0.3.0
+Date: Sat, 23 Nov 2024 11:39:16 +0000
+Message-ID: <358397.rc1855177847@nixpkgs.nixlore.dev>
+In-Reply-To: <358397.patch.1c005b9bf455@nixpkgs.nixlore.dev>
+References: <358397@nixpkgs.nixlore.dev> <358397.patch.1c005b9bf455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358403/commits/62b175ed21902437539a1903d95cd299a4af1c51
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358397#discussion_r1855177847
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cargo-pgrx runs a temporary PostgreSQL cluster when building. This needs
-to run with unix sockets only, otherwise it breaks in the darwin
-sandbox.
----
- .../tools/rust/cargo-pgrx/buildPgrxExtension.nix     | 12 +++++++++---
- .../sql/postgresql/ext/pgvecto-rs/default.nix        |  5 ++---
- 2 files changed, 11 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ot/otree/package.nix b/pkgs/by-name/ot/otree/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = "otree";
+> +    rev = version;
+> +    hash = "sha256-WvoiTu6erNI5Cb9PSoHgL6+coIGWLe46pJVXBZHOLTE=";
+> +  };
+> +
+> +  cargoHash = "sha256-2eFGTpI4yevcxtgtGH+AufMDqsuhOH9CiyXUpjtdTDE=";
+> +
+> +  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.IOKit;
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-index 89293ab62ef8..785a500c3917 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-@@ -85,15 +85,21 @@ let
- 
-   pgrxPostgresMajor = lib.versions.major postgresql.version;
-   preBuildAndTest = ''
--    export PGRX_HOME=$(mktemp -d)
-+    export PGRX_HOME="$(mktemp -d)"
-     export PGDATA="$PGRX_HOME/data-${pgrxPostgresMajor}/"
-     cargo-pgrx pgrx init "--pg${pgrxPostgresMajor}" ${lib.getDev postgresql}/bin/pg_config
--    echo "unix_socket_directories = '$(mktemp -d)'" > "$PGDATA/postgresql.conf"
-+
-+    # unix sockets work in sandbox, too.
-+    export PGHOST="$(mktemp -d)"
-+    cat > "$PGDATA/postgresql.conf" <<EOF
-+    listen_addresses = ''\''
-+    unix_socket_directories = '$PGHOST'
-+    EOF
- 
-     # This is primarily for Mac or other Nix systems that don't use the nixbld user.
-     export USER="$(whoami)"
-     pg_ctl start
--    createuser -h localhost --superuser --createdb "$USER" || true
-+    createuser --superuser --createdb "$USER" || true
-     pg_ctl stop
-   '';
- 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
-index 729eb7425ea7..7af27a8300bd 100644
---- a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
-@@ -92,10 +92,9 @@ in
-     };
- 
-     meta = with lib; {
--      # Upstream removed support for PostgreSQL 12 and 13 on 0.3.0: https://github.com/tensorchord/pgvecto.rs/issues/343
-+      # Upstream removed support for PostgreSQL 13 on 0.3.0: https://github.com/tensorchord/pgvecto.rs/issues/343
-       broken =
--        stdenv.hostPlatform.isDarwin
--        || (versionOlder postgresql.version "14")
-+        (versionOlder postgresql.version "14")
-         ||
-           # PostgreSQL 17 support issue upstream: https://github.com/tensorchord/pgvecto.rs/issues/607
-           # Check after next package update.
+```suggestion
+```
+
+Should not be needed now after sdk rework

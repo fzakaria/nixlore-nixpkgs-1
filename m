@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jianpu-ly: init at 1.801
-Date: Fri, 22 Nov 2024 13:32:20 +0000
-Message-ID: <328894.merged.1732282340@nixpkgs.nixlore.dev>
-In-Reply-To: <328894@nixpkgs.nixlore.dev>
-References: <328894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat9: 9.0.95 -> 9.0.97
+Date: Sat, 23 Nov 2024 17:03:16 +0000
+Message-ID: <328932.r2456441796@nixpkgs.nixlore.dev>
+In-Reply-To: <328932@nixpkgs.nixlore.dev>
+References: <328932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328894
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328932#pullrequestreview-2456441796
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489a187705dfb7049a7deb4fbe795678e88835f9.
+Approved.
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

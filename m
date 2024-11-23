@@ -1,27 +1,30 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.monai-label: init at 0.8.4
-Date: Fri, 22 Nov 2024 18:59:01 +0000
-Message-ID: <352534.rc1854509125@nixpkgs.nixlore.dev>
-In-Reply-To: <352534.rc1853648038@nixpkgs.nixlore.dev>
-References: <352534@nixpkgs.nixlore.dev> <352534.rc1853648038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ocrmypdf: 16.5.0 -> 16.6.2
+Date: Sat, 23 Nov 2024 04:49:55 +0000
+Message-ID: <352270.c2495310036@nixpkgs.nixlore.dev>
+In-Reply-To: <352270@nixpkgs.nixlore.dev>
+References: <352270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534#discussion_r1854509125
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352270#issuecomment-2495310036
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpymaxflow/default.nix b/pkgs/development/python-modules/numpymaxflow/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    owner = "masadcv";
-> +    repo = "numpymaxflow";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-s1Pbab3vK0Co1KQev+/4+IRqyLzqUXBixz4b0ndq+5k=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml --replace-fail "numpy==1.26.0" "numpy"
+## `nixpkgs-review` result
 
-Missed it. Fixed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 352270`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ocrmypdf (python312Packages.ocrmypdf)
+- ocrmypdf.dist (python312Packages.ocrmypdf.dist)
+- paperless-ngx
+- python311Packages.ocrmypdf
+- python311Packages.ocrmypdf.dist

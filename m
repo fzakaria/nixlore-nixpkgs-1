@@ -1,15 +1,21 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs/nh: allow flake uris to be set
-Date: Sat, 23 Nov 2024 21:02:58 +0000
-Message-ID: <358462.c2495654147@nixpkgs.nixlore.dev>
-In-Reply-To: <358462@nixpkgs.nixlore.dev>
-References: <358462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscap: 1.3.10 -> 1.4.0
+Date: Sat, 23 Nov 2024 21:08:03 +0000
+Message-ID: <358281.rc1855268995@nixpkgs.nixlore.dev>
+In-Reply-To: <358281.patch.7b3680457aed@nixpkgs.nixlore.dev>
+References: <358281@nixpkgs.nixlore.dev> <358281.patch.7b3680457aed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358462#issuecomment-2495654147
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358281#discussion_r1855268995
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already approved the PR, just wanted to add that remark
+> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
+> @@ -139,7 +134,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    postBuild = ''
+
+What about `buildFlags = [ "docs" ];`?

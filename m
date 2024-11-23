@@ -1,17 +1,18 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redlib: 0.35.1-unstable-2024-11-01 -> 0.35.1-unstable-2024-11-22
-Date: Sat, 23 Nov 2024 17:48:10 +0000
-Message-ID: <358226.r2456448538@nixpkgs.nixlore.dev>
-In-Reply-To: <358226@nixpkgs.nixlore.dev>
-References: <358226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] postgresql: add new feature options
+Date: Sat, 23 Nov 2024 17:49:03 +0000
+Message-ID: <358238.c2495557295@nixpkgs.nixlore.dev>
+In-Reply-To: <358238@nixpkgs.nixlore.dev>
+References: <358238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358226#pullrequestreview-2456448538
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358238#issuecomment-2495557295
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We already do have GHA‐based evaluation; that’s what the “Outpaths” jobs on this PR are.
 
-Reviewed-by: soispha <soispha@users.noreply.github.com>
+Yep, seen those.
+To me the proposal sounded like a full-blown ofborg replacement though, i.e. tooling to also tell me the rebuild count sooner or later, hence the wording.

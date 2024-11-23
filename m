@@ -1,15 +1,17 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-ninja: 1.3.0 -> 1.3.0-unstable-2024-11-13
-Date: Sat, 23 Nov 2024 15:44:44 +0000
-Message-ID: <356206.c2495518514@nixpkgs.nixlore.dev>
-In-Reply-To: <356206@nixpkgs.nixlore.dev>
-References: <356206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.20.37 -> 2.21.1
+Date: Sat, 23 Nov 2024 15:53:48 +0000
+Message-ID: <356287.r2456426669@nixpkgs.nixlore.dev>
+In-Reply-To: <356287@nixpkgs.nixlore.dev>
+References: <356287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356206#issuecomment-2495518514
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356287#pullrequestreview-2456426669
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or the bot does it. Thanks everyone.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

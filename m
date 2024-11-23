@@ -1,15 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: init at unstable-2024-07-11
-Date: Tue, 19 Nov 2024 09:02:27 +0000
-Message-ID: <326358.closed.1732006947@nixpkgs.nixlore.dev>
-In-Reply-To: <326358@nixpkgs.nixlore.dev>
-References: <326358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Python venv creation
+Date: Sat, 23 Nov 2024 12:33:35 +0000
+Message-ID: <326094.rc1855186065@nixpkgs.nixlore.dev>
+In-Reply-To: <326094.rc1682551020@nixpkgs.nixlore.dev>
+References: <326094@nixpkgs.nixlore.dev> <326094.rc1682551020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326358
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#discussion_r1855186065
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
+> @@ -61,27 +69,48 @@ let
+> [...]
+> +          ${python.interpreter} -m venv --system-site-packages --symlinks --without-pip $out
+> +        '';
+> +        interpreter = "${env}/bin/${python.executable}";
+> +        is_venv = "True";
+> +        is_nixenv = "False";
+> +        is_virtualenv = "False";
+> +      };
+> +    } // lib.optionalAttrs (python.pythonAtLeast "3.8" && (!python.isPyPy)) {
+
+The reason for python 3.8 is probably because python 2 doesn't support `venv`. Quoting from `virtualenv`s website:
+
+> Since Python 3.3, a subset of it has been integrated into the standard library under the [venv module](https://docs.python.org/3/library/venv.html).

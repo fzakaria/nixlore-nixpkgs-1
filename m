@@ -1,23 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-multiversion: fix build
-Date: Sat, 23 Nov 2024 15:29:14 +0000
-Message-ID: <358468.rc1855212456@nixpkgs.nixlore.dev>
-In-Reply-To: <358468.patch.a5c236e30d3d@nixpkgs.nixlore.dev>
-References: <358468@nixpkgs.nixlore.dev> <358468.patch.a5c236e30d3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tplay: 0.5.0 -> 0.6.0
+Date: Sat, 23 Nov 2024 15:29:58 +0000
+Message-ID: <358390.c2495514643@nixpkgs.nixlore.dev>
+In-Reply-To: <358390@nixpkgs.nixlore.dev>
+References: <358390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358468#discussion_r1855212456
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358390#issuecomment-2495514643
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-multiversion/default.nix b/pkgs/development/python-modules/sphinx-multiversion/default.nix
-> @@ -24,6 +24,8 @@ buildPythonPackage rec {
->    dependencies = [ sphinx ];
->    nativeCheckInputs = [ unittestCheckHook ];
->  
-> +  doCheck = false; # because of "NO TESTS RAN" error
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358390`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tplay

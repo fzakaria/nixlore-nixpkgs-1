@@ -1,15 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus: 6.6.0 -> 6.7.0
-Date: Sat, 23 Nov 2024 23:45:17 +0000
-Message-ID: <356230.c2495694896@nixpkgs.nixlore.dev>
-In-Reply-To: <356230@nixpkgs.nixlore.dev>
-References: <356230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add 'autoconfigure' setting
+Date: Sat, 23 Nov 2024 23:48:02 +0000
+Message-ID: <356271.r2456515458@nixpkgs.nixlore.dev>
+In-Reply-To: <356271@nixpkgs.nixlore.dev>
+References: <356271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356230#issuecomment-2495694896
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356271#pullrequestreview-2456515458
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much.
+Approved.
+
+LGTM
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

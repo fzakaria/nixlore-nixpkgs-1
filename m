@@ -1,30 +1,23 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
-Date: Sat, 23 Nov 2024 07:51:41 +0000
-Message-ID: <357162.c2495388400@nixpkgs.nixlore.dev>
-In-Reply-To: <357162@nixpkgs.nixlore.dev>
-References: <357162@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 08:11:23 +0000
+Message-ID: <357162.rc1855147038@nixpkgs.nixlore.dev>
+In-Reply-To: <357162.r2456367588@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev> <357162.r2456367588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-2495388400
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#discussion_r1855147038
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully much more reviewable now 🙂
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -30,6 +30,7 @@
+>  
+>  - Support for CUDA 10 has been dropped, as announced in the 24.11 release notes.
+>  
+> +
 
-Result of `nixpkgs-review pr 357162` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  6 packages built:
-
-- jffi
-- jing
-- mkgmap-splitter
-- nixpkgs-manual
-- openrocket
-- xmloscopy
+```suggestion
+```

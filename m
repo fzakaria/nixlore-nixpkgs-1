@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.2.3 -> 4.3.0
-Date: Sat, 23 Nov 2024 20:03:04 +0000
-Message-ID: <358085.c2495638827@nixpkgs.nixlore.dev>
-In-Reply-To: <358085@nixpkgs.nixlore.dev>
-References: <358085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: enable tests on darwin
+Date: Sat, 23 Nov 2024 20:04:12 +0000
+Message-ID: <358248.merged.1732392252@nixpkgs.nixlore.dev>
+In-Reply-To: <358248@nixpkgs.nixlore.dev>
+References: <358248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358085#issuecomment-2495638827
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358248
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clamydo Ah yes thanks for the testing. Added an inline comment. …need to think of a good way to assert the srcs are aligned going forward—guess should really write an updateScript but dunno of any that handle multiple srcs well…
+Merged into staging as 5ec5cdaffa3834ab6a8fb93214c94d0716c5327a.

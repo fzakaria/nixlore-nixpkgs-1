@@ -1,17 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "UnderTheCarpet" <UnderTheCarpet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] signal-desktop: move to pkgs/by-name; signal-desktop{x86_64-linux, aarch64-linux, darwin}: 7.33.0 -> 7.34.0; add myself to maintainers
-Date: Sat, 23 Nov 2024 19:01:56 +0000
-Message-ID: <358187.r2456463212@nixpkgs.nixlore.dev>
-In-Reply-To: <358187@nixpkgs.nixlore.dev>
-References: <358187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.2.3 -> 4.3.0
+Date: Sat, 23 Nov 2024 19:06:47 +0000
+Message-ID: <358085.c2495623879@nixpkgs.nixlore.dev>
+In-Reply-To: <358085@nixpkgs.nixlore.dev>
+References: <358085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358187#pullrequestreview-2456463212
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358085#issuecomment-2495623879
+X-GitHub-Login: UnderTheCarpet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+There seems to be an issue with the newly shipped assets for grease pencil? After building this PR locally, running blender and trying to draw something there are no brushes available and in the console I get:
+```
+./result/bin/blender
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_vertex.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+Warning: Unable to open '/nix/store/hhs3b7gdwa9wfzkgz6d3q9b6bzxgazf9-blender-4.3.0/share/blender/4.3/datafiles/assets/brushes/essentials_brushes-gp_draw.blend': No such file or directory
+```

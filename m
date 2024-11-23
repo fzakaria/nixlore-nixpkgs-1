@@ -1,17 +1,29 @@
-From: "jdev082" <jdev082@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm: black screen on nvidia with kernel 6.12
-Date: Sat, 23 Nov 2024 15:14:51 +0000
-Message-ID: <358262.c2495510493@nixpkgs.nixlore.dev>
-In-Reply-To: <358262@nixpkgs.nixlore.dev>
-References: <358262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
+Date: Sat, 23 Nov 2024 15:16:41 +0000
+Message-ID: <358316.rc1855210635@nixpkgs.nixlore.dev>
+In-Reply-To: <358316.patch.daec649173fa@nixpkgs.nixlore.dev>
+References: <358316@nixpkgs.nixlore.dev> <358316.patch.daec649173fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2495510493
-X-GitHub-Login: jdev082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855210635
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it work when you use ```open=true;``` in Nvidia instead? The open kernel module is the supported one on newer drivers
+> diff --git a/pkgs/by-name/go/golds/info_module-gover.patch b/pkgs/by-name/go/golds/info_module-gover.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> + 	}
+> + 	if err != nil {
+> +-		return "", fmt.Errorf("failed to get Go toolchain version in GOROOT (%s)", goroot)
+> ++		cmd := exec.Command("go", "env", "GOVERSION")
+> ++		versionData, err = cmd.Output()
+> ++		if err != nil {
+> ++			return "", fmt.Errorf("failed to get Go toolchain version in GOROOT (%s)", goroot)
+> ++		}
 
-I have a GTX 1050ti, doesn't nvidia open require a 1660 or later? I forgot to include this information in the issue. I'll add it.
+I don't have confidence in whether these patches are reasonable or not.
+Is this patch only provided for Nix?
+Don't we need to send it upstream and wait for it?

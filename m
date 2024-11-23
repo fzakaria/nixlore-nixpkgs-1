@@ -1,26 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "azmeuk" <azmeuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Sat, 23 Nov 2024 10:57:56 +0000
-Message-ID: <333545.rc1855171931@nixpkgs.nixlore.dev>
-In-Reply-To: <333545.patch.bf14b9fdbabc@nixpkgs.nixlore.dev>
-References: <333545@nixpkgs.nixlore.dev> <333545.patch.bf14b9fdbabc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
+Date: Sat, 23 Nov 2024 11:11:48 +0000
+Message-ID: <333225.c2495442786@nixpkgs.nixlore.dev>
+In-Reply-To: <333225@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1855171931
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#issuecomment-2495442786
+X-GitHub-Login: azmeuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1,11 +1,17 @@
-> -/* The top-level package collection of nixpkgs.
-> - * It is sorted by categories corresponding to the folder names in the /pkgs
-> - * folder. Inside the categories packages are roughly sorted by alphabet, but
-> - * strict sorting has been long lost due to merges. Please use the full-text
-> - * search of your editor. ;)
-> - * Hint: ### starts category names.
-> - */
-> -{ lib, noSysDirs, config, overlays }:
-
-accidental nixfmt?
+Thank you all for your hard work!

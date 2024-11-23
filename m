@@ -1,15 +1,15 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: calibre
-Date: Sat, 23 Nov 2024 08:26:42 +0000
-Message-ID: <357463.c2495398538@nixpkgs.nixlore.dev>
-In-Reply-To: <357463@nixpkgs.nixlore.dev>
-References: <357463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] github-runner: 2.320.0 -> 2.321.0
+Date: Sat, 23 Nov 2024 08:33:56 +0000
+Message-ID: <357340.merged.1732350836@nixpkgs.nixlore.dev>
+In-Reply-To: <357340@nixpkgs.nixlore.dev>
+References: <357340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357463#issuecomment-2495398538
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes have been backported to `nixos-24.11` via [#356515](https://nixpk.gs/pr-tracker.html?pr=356515). The pull request was merged a week ago, so it should reach the channel shortly. You can track its progress [here](https://nixpk.gs/pr-tracker.html?pr=356515).
+Merged into release-24.11 as 45da43fd552db6ba25b6ae039f8eba56bfcb5d59.

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mastoca" <mastoca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sphinx-intl: 2.2.0 -> 2.3.0
-Date: Sat, 23 Nov 2024 16:06:23 +0000
-Message-ID: <355044.merged.1732377983@nixpkgs.nixlore.dev>
-In-Reply-To: <355044@nixpkgs.nixlore.dev>
-References: <355044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Sat, 23 Nov 2024 16:19:47 +0000
+Message-ID: <354969.r2456430174@nixpkgs.nixlore.dev>
+In-Reply-To: <354969@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355044
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#pullrequestreview-2456430174
+X-GitHub-Login: mastoca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b87ba53f99bf1f6fdb34474f282f171ddd8612.
+Approved.
+
+Reviewed-by: mastoca <mastoca@users.noreply.github.com>

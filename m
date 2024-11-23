@@ -1,17 +1,19 @@
-From: "VitalyAnkh" <VitalyAnkh@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta.open: fix compatibility with linux 6.12
-Date: Sat, 23 Nov 2024 01:20:59 +0000
-Message-ID: <358047.r2456116907@nixpkgs.nixlore.dev>
-In-Reply-To: <358047@nixpkgs.nixlore.dev>
-References: <358047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/stage-1.init.sh: Prevent unsafe remount and correct fstab syntax
+Date: Sat, 23 Nov 2024 01:41:52 +0000
+Message-ID: <358035.r2456145095@nixpkgs.nixlore.dev>
+In-Reply-To: <358035@nixpkgs.nixlore.dev>
+References: <358035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358047#pullrequestreview-2456116907
-X-GitHub-Login: VitalyAnkh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358035#pullrequestreview-2456145095
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: VitalyAnkh <VitalyAnkh@users.noreply.github.com>
+Looks good! I'd like a second set of eyes on it though before it's merged.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

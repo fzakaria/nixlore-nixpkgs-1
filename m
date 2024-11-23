@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uwekamper" <uwekamper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansel: 0-unstable-2024-09-29 -> 0-unstable-2024-10-28
-Date: Sat, 23 Nov 2024 23:06:25 +0000
-Message-ID: <358584.patch.4b848193dadd@nixpkgs.nixlore.dev>
-In-Reply-To: <358584@nixpkgs.nixlore.dev>
-References: <358584@nixpkgs.nixlore.dev>
+Subject: Package request: crun-krun
+Date: Sat, 23 Nov 2024 23:18:23 +0000
+Message-ID: <358585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358584/commits/4b848193daddaf3701c93a9b037f82ebfb507027
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358585
+X-GitHub-Login: uwekamper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/an/ansel/package.nix b/pkgs/by-name/an/ansel/package.nix
-index 67ee8d878706..347de4913af7 100644
---- a/pkgs/by-name/an/ansel/package.nix
-+++ b/pkgs/by-name/an/ansel/package.nix
-@@ -77,13 +77,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "ansel";
--  version = "0-unstable-2024-09-29";
-+  version = "0-unstable-2024-10-28";
- 
-   src = fetchFromGitHub {
-     owner = "aurelienpierreeng";
-     repo = "ansel";
--    rev = "0e942648c4f9b1fd89fee8ca91d6e9bd5e06344c";
--    hash = "sha256-gzIZwbTdGE0+uLScV/JfGW0ZxXIbnnSrYO1OxPS5Xz0=";
-+    rev = "7f23d9d38630629e559e76073ec4dbe71733c225";
-+    hash = "sha256-2AEQlt75nnVD8ZFpVUEvgxRV94NtWDK0R+zVd/ytXuU=";
-     fetchSubmodules = true;
-   };
- 
+krun is part of the crun project. It is a OCI container runtime that spawns an isolated, minimal KVM virtual machine when a container is started.
+
+The `crun` main package is already packaged, see:
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/cr/crun
+
+The `krun` sub package though is not packaged, yet.
+
+## Metadata
+
+* homepage URL: https://github.com/containers/crun/blob/main/krun.1.md
+* source URL: https://github.com/containers/crun/tree/main
+* license: GPL-2.0, LGPL-2.1
+* platforms: linux, podman
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358585

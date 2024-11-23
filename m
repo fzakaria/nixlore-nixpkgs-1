@@ -1,26 +1,19 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "FlyingWombat" <FlyingWombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Sat, 23 Nov 2024 21:13:24 +0000
-Message-ID: <333545.rc1855269886@nixpkgs.nixlore.dev>
-In-Reply-To: <333545.rc1855171931@nixpkgs.nixlore.dev>
-References: <333545@nixpkgs.nixlore.dev> <333545.rc1855171931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] util-linux: 2.39.4 -> 2.40.2
+Date: Sat, 23 Nov 2024 22:11:16 +0000
+Message-ID: <333467.c2495669709@nixpkgs.nixlore.dev>
+In-Reply-To: <333467@nixpkgs.nixlore.dev>
+References: <333467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1855269886
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333467#issuecomment-2495669709
+X-GitHub-Login: FlyingWombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1,11 +1,17 @@
-> -/* The top-level package collection of nixpkgs.
-> - * It is sorted by categories corresponding to the folder names in the /pkgs
-> - * folder. Inside the categories packages are roughly sorted by alphabet, but
-> - * strict sorting has been long lost due to merges. Please use the full-text
-> - * search of your editor. ;)
-> - * Hint: ### starts category names.
-> - */
-> -{ lib, noSysDirs, config, overlays }:
+Would it be reasonable to apply the Darwin build fix https://github.com/util-linux/util-linux/pull/3013 as a patch until it gets merged upstream?
 
-I rebased on master now, and the conflict is resolved
+I've run a full system rebuild on my machine (NixOS) with this change, with no issues.
+
+Is there anything else blocking moving forward with this update?

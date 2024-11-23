@@ -1,27 +1,15 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alist: add update.nix
-Date: Sat, 23 Nov 2024 09:57:59 +0000
-Message-ID: <358335.rc1855162632@nixpkgs.nixlore.dev>
-In-Reply-To: <358335.r2456380408@nixpkgs.nixlore.dev>
-References: <358335@nixpkgs.nixlore.dev> <358335.r2456380408@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 09:58:03 +0000
+Message-ID: <358335.r2456380408@nixpkgs.nixlore.dev>
+In-Reply-To: <358335@nixpkgs.nixlore.dev>
+References: <358335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358335#discussion_r1855162632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358335#pullrequestreview-2456380408
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alist/update.sh b/pkgs/by-name/al/alist/update.sh
-> @@ -0,0 +1,27 @@
-> [...]
-> +if [[ "$oldVersion" == "$version" ]]; then
-> +    echo "Already up to date!"
-> +    exit 0
-> +fi
-> +
-> +update-source-version alist $webVersion --source-key=web --version-key=webVersion
-> +
-> +update-source-version alist $version
-
-I do not think `update-source-version` updates `vendorHash`.  IIRC, only `nix-update-script` supports updating `vendorHash`.
+Changes requested.

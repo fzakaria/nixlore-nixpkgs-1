@@ -1,29 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-ls: init at 0.4.0
-Date: Sat, 23 Nov 2024 12:03:00 +0000
-Message-ID: <351508.rc1855181888@nixpkgs.nixlore.dev>
-In-Reply-To: <351508.patch.f8d40e267717@nixpkgs.nixlore.dev>
-References: <351508@nixpkgs.nixlore.dev> <351508.patch.f8d40e267717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix cross-compilation for fwupd
+Date: Sat, 23 Nov 2024 14:28:06 +0000
+Message-ID: <351182.c2495497041@nixpkgs.nixlore.dev>
+In-Reply-To: <351182@nixpkgs.nixlore.dev>
+References: <351182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351508#discussion_r1855181888
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351182#issuecomment-2495497041
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-ls/package.nix b/pkgs/by-name/ri/rime-ls/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  # Set RIME_DATA_DIR to work around test_get_candidates during checkPhase
-> +  env.RIME_DATA_DIR = "${rime-data}/share/rime-data";
-> +
-> +  passthru.updateScript = gitUpdater { };
-> +
-> +  meta = {
-> +    description = "A language server for Rime input method engine";
-
-```suggestion
-    description = "Language server for Rime input method engine";
-```
+@jmbaur would it be possible to rebase this on top of #351772?
+We should be able to merge that one very soon now, I just need to rebase it on top of master but I was traveling today and didn't get to it.

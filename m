@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.11] scx: 1.0.5 -> 1.0.6; build all rust subpackages together
-Date: Sat, 23 Nov 2024 09:43:40 +0000
-Message-ID: <358340.c2495419312@nixpkgs.nixlore.dev>
-In-Reply-To: <358340@nixpkgs.nixlore.dev>
-References: <358340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alist: add update.nix
+Date: Sat, 23 Nov 2024 09:45:16 +0000
+Message-ID: <358335.rc1855160814@nixpkgs.nixlore.dev>
+In-Reply-To: <358335.patch.67015516a998@nixpkgs.nixlore.dev>
+References: <358335@nixpkgs.nixlore.dev> <358335.patch.67015516a998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358340#issuecomment-2495419312
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358335#discussion_r1855160814
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build scx.full
+> diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
+> @@ -45,14 +46,12 @@ buildGoModule rec {
+> [...]
+>    ];
+> 
+>    preConfigure = ''
+> -    # use matched web files
+>      rm -rf public/dist
+> -    tar -xzf ${web}
+> -    mv -f dist public
+> +    cp -r ${web} public/dist
+
+`ln` is better if it works.

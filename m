@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stravaweblib: use nix-update-script
-Date: Sat, 23 Nov 2024 20:09:05 +0000
-Message-ID: <358503.r2456471047@nixpkgs.nixlore.dev>
-In-Reply-To: <358503@nixpkgs.nixlore.dev>
-References: <358503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-openssl: use nix-update-script
+Date: Sat, 23 Nov 2024 20:09:16 +0000
+Message-ID: <358504.r2456471070@nixpkgs.nixlore.dev>
+In-Reply-To: <358504@nixpkgs.nixlore.dev>
+References: <358504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358503#pullrequestreview-2456471047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358504#pullrequestreview-2456471070
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

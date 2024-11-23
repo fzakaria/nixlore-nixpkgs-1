@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khronos-ocl-icd-loader: 2024.05.08 -> 2024.10.24
-Date: Sat, 23 Nov 2024 16:09:28 +0000
-Message-ID: <354479.merged.1732378168@nixpkgs.nixlore.dev>
-In-Reply-To: <354479@nixpkgs.nixlore.dev>
-References: <354479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/open-webui: update doc link url
+Date: Sat, 23 Nov 2024 22:09:04 +0000
+Message-ID: <354446.c2495669228@nixpkgs.nixlore.dev>
+In-Reply-To: <354446@nixpkgs.nixlore.dev>
+References: <354446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354479
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354446#issuecomment-2495669228
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5d1a150678a3db0b676ff2b0c97b5f0add9fa3c.
+Can you please amend your commit and then force-push? This re-triggers the CI after the change of the PR target branch.

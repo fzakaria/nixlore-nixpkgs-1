@@ -1,34 +1,20 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.11.9 -> 6.11.10
-Date: Sat, 23 Nov 2024 18:10:56 +0000
-Message-ID: <358524.patch.1f4b198a8690@nixpkgs.nixlore.dev>
-In-Reply-To: <358524@nixpkgs.nixlore.dev>
-References: <358524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2024-11-22
+Date: Sat, 23 Nov 2024 18:11:07 +0000
+Message-ID: <358525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358524/commits/1f4b198a86906740ded2c9009b4a4a87e7704959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358525
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8f89eb9e52fa80e76e782618ec7ab1a5add811c4)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #358228.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 81f4f0dc0c35..c603f0194374 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-     };
- 
-     main = {
--      version = "6.11.9";
--      hash = "sha256-lR7GXFy3eYq75+LwVlXScPYWbdVW6wAV+He0YZ+5AF4=";
-+      version = "6.11.10";
-+      hash = "sha256-WNzMM+P8c8Mv+FdrwcEPHwv/ppvgN2fiM+SHMmlAPYw=";
-     };
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358525
+base-commit: 747409cc85c406cd152b01b14f65d3b761b747af

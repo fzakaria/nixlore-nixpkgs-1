@@ -1,33 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
-Date: Sat, 23 Nov 2024 13:41:53 +0000
-Message-ID: <358316.rc1855196561@nixpkgs.nixlore.dev>
-In-Reply-To: <358316.patch.97748fc9a517@nixpkgs.nixlore.dev>
-References: <358316@nixpkgs.nixlore.dev> <358316.patch.97748fc9a517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python3Packages.pdf2image: fix providing of `poppler_utils`
+Date: Sat, 23 Nov 2024 13:45:18 +0000
+Message-ID: <358433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855196561
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358433
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/gama-tui/package.nix b/pkgs/by-name/ga/gama-tui/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  passthru.updateScript = unstableGitUpdater { };
-> +
-> +  meta = {
-> +    description = "Manage your GitHub Actions from Terminal with great UI";
-> +    homepage = "https://github.com/termkit/gama";
-> +    changelog = "https://github.com/termkit/gama/releases";
-> +    license = lib.licenses.gpl3Only;
+Bot-based backport to `release-24.11`, triggered by a label in #348783.
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-?
-
-https://github.com/termkit/gama/blob/5063d35e48f3118fa793965fcbb931ef3b330f02/README.md?plain=1#L99
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358433
+base-commit: e4fe881aecd47262283f35a119e16d511bcab75c

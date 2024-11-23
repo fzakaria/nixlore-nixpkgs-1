@@ -1,17 +1,20 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvmCEPackages.graaljs: 24.0.1 -> 24.1.1
-Date: Sat, 23 Nov 2024 16:29:51 +0000
-Message-ID: <358485.r2456431457@nixpkgs.nixlore.dev>
-In-Reply-To: <358485@nixpkgs.nixlore.dev>
-References: <358485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: use numpy 1.x
+Date: Sat, 23 Nov 2024 16:30:59 +0000
+Message-ID: <358375.c2495531506@nixpkgs.nixlore.dev>
+In-Reply-To: <358375@nixpkgs.nixlore.dev>
+References: <358375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358485#pullrequestreview-2456431457
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358375#issuecomment-2495531506
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No, that PR only builds because the default Python version is still 3.12.
+`numpy = if self.pythonOlder "3.13" then numpy_1 else numpy_2;`
 
-Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
+(I should also mention that I built on the staging branch, where this is no longer conditional on the Python version)
+
+The relevant file has also not been updated upstream https://github.com/blender/blender/commits/v4.3.0/extern/audaspace/bindings/python/PySound.cpp

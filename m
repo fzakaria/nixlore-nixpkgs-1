@@ -1,32 +1,19 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mackerel-agent: fix pkgs
-Date: Sat, 23 Nov 2024 16:53:38 +0000
-Message-ID: <358497.patch.679f9fdf7c24@nixpkgs.nixlore.dev>
-In-Reply-To: <358497@nixpkgs.nixlore.dev>
-References: <358497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
+Date: Sat, 23 Nov 2024 16:54:30 +0000
+Message-ID: <358316.c2495539029@nixpkgs.nixlore.dev>
+In-Reply-To: <358316@nixpkgs.nixlore.dev>
+References: <358316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358497/commits/679f9fdf7c2414240397b7d1f72e0daeec3447dc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#issuecomment-2495539029
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae94b60d543bd178e2a5aeb8eed030d2d1fd6ce6)
----
- nixos/modules/services/monitoring/mackerel-agent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+>  I don't know the details of the nixpkgs convention. However, if there are different packages in one PR, I want to know the reason. 🙏
 
-diff --git a/nixos/modules/services/monitoring/mackerel-agent.nix b/nixos/modules/services/monitoring/mackerel-agent.nix
-index d218c18c4354..0908ea9ca68e 100644
---- a/nixos/modules/services/monitoring/mackerel-agent.nix
-+++ b/nixos/modules/services/monitoring/mackerel-agent.nix
-@@ -98,7 +98,7 @@ in {
-         RuntimeDirectory = "mackerel-agent";
-         StateDirectory = "mackerel-agent";
-         ExecStart = "${pkgs.mackerel-agent}/bin/mackerel-agent supervise";
--        ExecStopPost = mkIf cfg.autoRetirement "${pkg.mackerel-agent}/bin/mackerel-agent retire -force";
-+        ExecStopPost = mkIf cfg.autoRetirement "${pkgs.mackerel-agent}/bin/mackerel-agent retire -force";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         LimitNOFILE = mkDefault 65536;
-         LimitNPROC = mkDefault 65536;
+I didn't want to make 5 prs when these all could be reviewed together, since the commits are all are self-contained. I've read the [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) but didn't find anything which restricts each package update to a pr. But you are correct, if there was a relation between these it would be more reasonable. Also my previous similar pr was accepted https://github.com/NixOS/nixpkgs/pull/332765.
+
+I still feel that it would be inefficient and take forever with multiple prs, but I will consider doing it separately from now on. (especially the stuck ofborg-eval)

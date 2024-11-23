@@ -1,32 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems: ensure native `emulator` is a string
-Date: Sat, 23 Nov 2024 17:26:38 +0000
-Message-ID: <358507.patch.2b1f3bb34262@nixpkgs.nixlore.dev>
-In-Reply-To: <358507@nixpkgs.nixlore.dev>
-References: <358507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.0.5 -> 26.0.6
+Date: Sat, 23 Nov 2024 17:26:45 +0000
+Message-ID: <358153.merged.1732382805@nixpkgs.nixlore.dev>
+In-Reply-To: <358153@nixpkgs.nixlore.dev>
+References: <358153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358507/commits/2b1f3bb3426204135e750d7967cf04859e1d4383
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358153
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes eval of `mesonEmulatorHook.crossFile`.
----
- lib/systems/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 8c48f507bbad..edd728dcee29 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -283,7 +283,7 @@ let
-           # to an emulator program. That is, if an emulator requires additional
-           # arguments, a wrapper should be used.
-           if pkgs.stdenv.hostPlatform.canExecute final
--          then pkgs.writeShellScript "exec" ''exec "$@"''
-+          then lib.getExe (pkgs.writeShellScriptBin "exec" ''exec "$@"'')
-           else if final.isWindows
-           then "${wine}/bin/wine${optionalString (final.parsed.cpu.bits == 64) "64"}"
-           else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux && final.qemuArch != null
+Merged into master as 07a6bfbd39f2b5bab229c256f027ae549f7dbf2d.

@@ -1,72 +1,49 @@
-From: "Karolis Stasaitis" <contact@carlossless.io>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] common-updater-scripts: update-source-version option to update SOURCE_DATE_EPOCH
-Date: Sat, 23 Nov 2024 21:02:25 +0000
-Message-ID: <358569.patch.2a37ed22649e@nixpkgs.nixlore.dev>
-In-Reply-To: <358569@nixpkgs.nixlore.dev>
-References: <358569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] suricata: move to pkgs/by-name, link tests
+Date: Sat, 23 Nov 2024 21:04:24 +0000
+Message-ID: <358570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358569/commits/2a37ed22649e183028bd877d571726cade4a6d2a
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358570
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an option to conveniently update the SOURCE_DATE_EPOCH attr
----
- .../scripts/update-source-version             | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
-index 626c8f8261c0..c6e68d32c368 100755
---- a/pkgs/common-updater/scripts/update-source-version
-+++ b/pkgs/common-updater/scripts/update-source-version
-@@ -12,7 +12,8 @@ usage() {
-     echo "Usage: $scriptName <attr> <version> [<new-source-hash>] [<new-source-url>]"
-     echo "                              [--version-key=<version-key>] [--source-key=<source-key>]"
-     echo "                              [--system=<system>] [--file=<file-to-update>] [--rev=<revision>]"
--    echo "                              [--ignore-same-hash] [--ignore-same-version] [--print-changes]"
-+    echo "                              [--source-date-epoch=<source-date-epoch>] [--ignore-same-hash]"
-+    echo "                              [--ignore-same-version] [--print-changes]"
-     echo ""
-     echo "The <version> positional argument is also optional when passing --ignore-same-version."
- }
-@@ -41,6 +42,9 @@ for arg in "$@"; do
-         --rev=*)
-             newRevision="${arg#*=}"
-         ;;
-+        --source-date-epoch=*)
-+            newSourceDateEpoch="${arg#*=}"
-+        ;;
-         --ignore-same-hash)
-             ignoreSameHash="true"
-         ;;
-@@ -170,6 +174,13 @@ if [[ -n "$newRevision" ]]; then
-     fi
- fi
- 
-+if [[ -n "$newSourceDateEpoch" ]]; then
-+    oldSourceDateEpoch=$(nix-instantiate $systemArg --eval -E "with $importTree; $attr.SOURCE_DATE_EPOCH" | tr -d '"')
-+    if [[ -z "$oldSourceDateEpoch" ]]; then
-+        die "Couldn't evaluate source SOURCE_DATE_EPOCH from '$attr'!"
-+    fi
-+fi
-+
- # Escape regex metacharacter that are allowed in store path names
- oldVersionEscaped=$(echo "$oldVersion" | sed -re 's|[.+]|\\&|g')
- 
-@@ -251,6 +262,14 @@ if [[ -n "$newRevision" ]]; then
-     fi
- fi
- 
-+# Replace new SOURCE_DATE_EPOCH, if given
-+if [[ -n "$newSourceDateEpoch" ]]; then
-+    sed -i.cmp "$nixFile" -re "s|$oldSourceDateEpoch|$newSourceDateEpoch|"
-+    if cmp -s "$nixFile" "$nixFile.cmp"; then
-+        die "Failed to replace source SOURCE_DATE_EPOCH '$oldSourceDateEpoch' to '$newSourceDateEpoch' in '$attr'!"
-+    fi
-+fi
-+
- # If new hash not given on the command line, recalculate it ourselves.
- if [[ -z "$newHash" ]]; then
-     nix-build $systemArg --no-out-link -A "$attr.$sourceKey" 2>"$attr.fetchlog" >/dev/null || true
+- **suricata: take versioned params instead of overriding at top-level**
+- **suricata: move to pkgs/by-name**
+- **suricata: link nixosTests.suricata to passthru.tests**
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358570
+base-commit: f4bcc2592ba6b51fb63efd2cc9cefa4a0d143f0f

@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent QGIS can only be run as root on non-NixOS
-Date: Sat, 23 Nov 2024 16:23:05 +0000
-Message-ID: <356000.c2495529495@nixpkgs.nixlore.dev>
-In-Reply-To: <356000@nixpkgs.nixlore.dev>
-References: <356000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sliding-sync: improve assertion/deprecation message
+Date: Sat, 23 Nov 2024 16:34:15 +0000
+Message-ID: <355938.merged.1732379655@nixpkgs.nixlore.dev>
+In-Reply-To: <355938@nixpkgs.nixlore.dev>
+References: <355938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356000#issuecomment-2495529495
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355938
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schmidtnz are you on wayland or x11 btw?
+Merged into master as c8eb734b5af2d836058f836e1a66e0c22a2b93b8.

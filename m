@@ -1,35 +1,20 @@
-From: "Linus Vettiger" <lv@vlot.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orcania: fix build by ignoring clang errors
-Date: Sat, 23 Nov 2024 13:19:44 +0000
-Message-ID: <358427.patch.20db00824f87@nixpkgs.nixlore.dev>
-In-Reply-To: <358427@nixpkgs.nixlore.dev>
-References: <358427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] wordpress: 6.6.2 -> 6.7
+Date: Sat, 23 Nov 2024 13:20:22 +0000
+Message-ID: <358428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358427/commits/20db00824f87a75a9ff933d93cec69c890f98835
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358428
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orcania/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #356449.
 
-diff --git a/pkgs/by-name/or/orcania/package.nix b/pkgs/by-name/or/orcania/package.nix
-index 14cc99622755..e0e3775531df 100644
---- a/pkgs/by-name/or/orcania/package.nix
-+++ b/pkgs/by-name/or/orcania/package.nix
-@@ -16,6 +16,12 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DBUILD_ORCANIA_TESTING=on" ];
- 
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optionals stdenv.cc.isClang [
-+      "-Wno-error=constant-conversion"
-+    ]
-+  );
-+
-   doCheck = true;
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358428
+base-commit: 4b37b40ea21e691732d3a1d2a95fd7a102e289ca

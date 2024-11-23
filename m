@@ -1,37 +1,36 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "x6ufeng" <x6ufeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chickenPackages_5.chickenEggs.medea: fix build
-Date: Sat, 23 Nov 2024 14:30:30 +0000
-Message-ID: <358453.patch.11f190df1473@nixpkgs.nixlore.dev>
-In-Reply-To: <358453@nixpkgs.nixlore.dev>
-References: <358453@nixpkgs.nixlore.dev>
+Subject: Package request: any-sync
+Date: Sat, 23 Nov 2024 14:32:33 +0000
+Message-ID: <358454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358453/commits/11f190df14737196ceb249c36973b74520c28bac
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358454
+X-GitHub-Login: x6ufeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fbbf8d36c267f08dacf9e074a0baf7f928d880e5)
----
- pkgs/development/compilers/chicken/5/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Project description
 
-diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
-index ec465aa8d783..876f41809f7a 100644
---- a/pkgs/development/compilers/chicken/5/overrides.nix
-+++ b/pkgs/development/compilers/chicken/5/overrides.nix
-@@ -95,6 +95,13 @@ in
-         "-Wno-error=implicit-int"
-       ];
-     };
-+  medea = old: {
-+    # For some reason comparse gets interpreted as comparse 0.0.0
-+    postPatch = ''
-+      substituteInPlace medea.egg \
-+        --replace-fail 'comparse "0.3.0"' 'comparse "0.0.0"'
-+    '';
-+  };
-   # missing dependency in upstream egg
-   mistie = addToPropagatedBuildInputs (with chickenEggs; [ srfi-1 ]);
-   mosquitto = addToPropagatedBuildInputs ([ pkgs.mosquitto ]);
+An open-source protocol designed to create high-performance, local-first, peer-to-peer, end-to-end encrypted applications that facilitate seamless collaboration among multiple users and devices.
+
+## Metadata
+
+* homepage URL: https://github.com/anyproto/any-sync
+* source URL: https://github.com/anyproto/any-sync
+* license: mit
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358454

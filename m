@@ -1,27 +1,22 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "aurecchia" <aurecchia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.8.2 -> 4.9.0
-Date: Sat, 23 Nov 2024 14:47:11 +0000
-Message-ID: <358406.c2495502553@nixpkgs.nixlore.dev>
-In-Reply-To: <358406@nixpkgs.nixlore.dev>
-References: <358406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myst-docutils: fix failure in amsmath test
+Date: Sat, 23 Nov 2024 14:48:35 +0000
+Message-ID: <358446.rc1855206322@nixpkgs.nixlore.dev>
+In-Reply-To: <358446.rc1855205443@nixpkgs.nixlore.dev>
+References: <358446@nixpkgs.nixlore.dev> <358446.rc1855205443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358406#issuecomment-2495502553
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358446#discussion_r1855206322
+X-GitHub-Login: aurecchia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/myst-docutils/default.nix b/pkgs/development/python-modules/myst-docutils/default.nix
+> @@ -33,6 +33,8 @@ buildPythonPackage rec {
+>      hash = "sha256-QbFENC/Msc4pkEOPdDztjyl+2TXtAbMTHPJNAsUB978=";
+>    };
+>  
+> +  patches = [ ./fix-amsmath-test.patch ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358406`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- git-cola
-- git-cola.dist
+No, will give it a try now! :+1:

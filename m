@@ -1,17 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jruby: 9.4.8.0 -> 9.4.9.0
-Date: Sat, 23 Nov 2024 22:56:03 +0000
-Message-ID: <358224.r2456491920@nixpkgs.nixlore.dev>
-In-Reply-To: <358224@nixpkgs.nixlore.dev>
-References: <358224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.85 -> 1.11.86
+Date: Sat, 23 Nov 2024 22:59:14 +0000
+Message-ID: <358553.c2495680553@nixpkgs.nixlore.dev>
+In-Reply-To: <358553@nixpkgs.nixlore.dev>
+References: <358553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358224#pullrequestreview-2456491920
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358553#issuecomment-2495680553
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fzakaria <fzakaria@users.noreply.github.com>
+What Linux kernel are you running? I read something about a kernel bug.

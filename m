@@ -1,17 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "aftix" <aftix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.85 -> 1.11.86
-Date: Sat, 23 Nov 2024 23:19:21 +0000
-Message-ID: <358553.r2456505274@nixpkgs.nixlore.dev>
-In-Reply-To: <358553@nixpkgs.nixlore.dev>
-References: <358553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nushellPlugins.hcl: init at 0.100.0
+Date: Sat, 23 Nov 2024 23:19:58 +0000
+Message-ID: <358184.rc1855290376@nixpkgs.nixlore.dev>
+In-Reply-To: <358184.r2456505333@nixpkgs.nixlore.dev>
+References: <358184@nixpkgs.nixlore.dev> <358184.r2456505333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358553#pullrequestreview-2456505274
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358184#discussion_r1855290376
+X-GitHub-Login: aftix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/shells/nushell/plugins/hcl.nix b/pkgs/shells/nushell/plugins/hcl.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Nushell plugin for parsing Hashicorp Configuration Language files";
+> +    mainProgram = "nu_plugin_hcl";
+> +    homepage = "https://github.com/yethal/nu_plugin_hcl";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ aftix ];
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I shouldn't be the maintainer

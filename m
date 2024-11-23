@@ -1,89 +1,47 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Out of memory error from Cairo when creating PDF from Xournal++
-Date: Sat, 23 Nov 2024 01:26:29 +0000
-Message-ID: <358284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mdx: disable test for darwin sandbox
+Date: Sat, 23 Nov 2024 01:27:38 +0000
+Message-ID: <358285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358284
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358285
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+nice(0) returns EPERM in the darwin sandbox. Remove the call to `Unix.nice` on darwin to just return 0
 
-This has only happened for a single file, but is 100% reproducible.
+## Things done
 
-Workaround:
-
-1. Click the "Print" button
-2. Select "Print to PDF"
-3. Select output format "Postscript"
-4. Click "Print"
-5. Use `nix-shell --packages ghostscript_headless --run 'ps2pdf IN.ps OUT.pdf'` to convert to PDF
-
-## Steps To Reproduce
-
-1. Open a .xopp file in Xournal++
-3. Click the "Export as PDF" button
-4. Click "Save"
-
-At this point I get the following error:
-
-> Error while finalizing the Cairo surface
-> Cairo error: out of memory
-
-The broken output PDF is on the order of 200 kB. If I try to open it using Evince, it says "PDF document is damaged", with no further details.
-
-Alternatively:
-
-1. Open a .xopp file in Xournal++
-2. Click the "Print" button
-3. Select "Print to PDF"
-6. Click "Print"
-
-At this point I get no error message, but the output PDF is also broken.
-
-## Expected behavior
-
-The PDF file should be created successfully.
-
-## Screenshots
-
-![image](https://github.com/user-attachments/assets/026370c0-e8e4-44f9-a87c-6f787c1f6206)
-
-## Additional context
-
-Unfortunately the PDF has personal info, so I can't post it here. But some relevant pieces of information:
-
-- I had to add some [font substitutions](https://gitlab.com/engmark/root/-/commit/0e1892040ef8c526669b7118d7efdb735601b571) for the contents to render properly. This is my best bet for what could be causing this issue.
-- I am able to export other .xopp files to PDF without issues.
-- The input PDF is less than 350 kB, and the .xopp file is less than 40 kB. The output PDF size after using the workaround above is 101 kB.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.62, NixOS, 25.05 (Warbler), 25.05beta710087.23e89b7da85c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"home-manager, nixos, nixos-hardware, nixos-stable-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-Ping @trofi @alyssais @figsoda  as recent contributors.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/358284
+GitHub: https://github.com/NixOS/nixpkgs/pull/358285
+base-commit: 41153887f033e82e9d2b3470282d6b5c1246c201

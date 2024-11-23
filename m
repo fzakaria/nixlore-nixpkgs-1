@@ -1,49 +1,84 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] suricata: move to pkgs/by-name, link tests
-Date: Sat, 23 Nov 2024 21:04:24 +0000
-Message-ID: <358570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] suricata: take versioned params instead of overriding at top-level
+Date: Sat, 23 Nov 2024 21:04:25 +0000
+Message-ID: <358570.patch.026c45fe315b@nixpkgs.nixlore.dev>
+In-Reply-To: <358570@nixpkgs.nixlore.dev>
+References: <358570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358570/commits/026c45fe315b67a7035e86dc5d524176c25c5212
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **suricata: take versioned params instead of overriding at top-level**
-- **suricata: move to pkgs/by-name**
-- **suricata: link nixosTests.suricata to passthru.tests**
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+In preparation for moving to ./pkgs/by-name.
 ---
+ pkgs/applications/networking/ids/suricata/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                       |  5 +----
+ 2 files changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358570
-base-commit: f4bcc2592ba6b51fb63efd2cc9cefa4a0d143f0f
+diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
+index f346b1148a30..f06ab310d04f 100644
+--- a/pkgs/applications/networking/ids/suricata/default.nix
++++ b/pkgs/applications/networking/ids/suricata/default.nix
+@@ -9,7 +9,7 @@
+ , file
+ , hyperscan
+ , jansson
+-, libbpf
++, libbpf_0
+ , libcap_ng
+ , libevent
+ , libmaxminddb
+@@ -23,7 +23,7 @@
+ , lz4
+ , nspr
+ , pcre2
+-, python
++, python3
+ , zlib
+ , redisSupport ? true, redis, hiredis
+ , rustSupport ? true, rustc, cargo
+@@ -49,14 +49,14 @@ stdenv.mkDerivation rec {
+   ++ lib.optionals rustSupport [ rustc cargo ]
+   ;
+ 
+-  propagatedBuildInputs = with python.pkgs; [
++  propagatedBuildInputs = with python3.pkgs; [
+     pyyaml
+   ];
+ 
+   buildInputs = [
+     elfutils
+     jansson
+-    libbpf
++    libbpf_0
+     libcap_ng
+     libevent
+     libmagic
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+     lz4
+     nspr
+     pcre2
+-    python
++    python3
+     zlib
+   ]
+   ++ lib.optional hyperscanSupport hyperscan
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03c9fcccf3b6..6aa61fac18e1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5304,10 +5304,7 @@ with pkgs;
+ 
+   spoof-mac = python3Packages.callPackage ../tools/networking/spoof-mac { };
+ 
+-  suricata = callPackage ../applications/networking/ids/suricata {
+-    python = python3;
+-    libbpf = libbpf_0;
+-  };
++  suricata = callPackage ../applications/networking/ids/suricata { };
+ 
+   softhsm = callPackage ../tools/security/softhsm {
+     inherit (darwin) libobjc;

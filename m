@@ -1,36 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Eddio0141" <Eddio0141@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler.yml: add more paths to Java
-Date: Sat, 23 Nov 2024 18:14:59 +0000
-Message-ID: <358523.rc1855243647@nixpkgs.nixlore.dev>
-In-Reply-To: <358523.patch.2342cc1a4062@nixpkgs.nixlore.dev>
-References: <358523@nixpkgs.nixlore.dev> <358523.patch.2342cc1a4062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-termfilechooser: init at 0-unstable-2021-07-14
+Date: Sat, 23 Nov 2024 18:15:21 +0000
+Message-ID: <358205.c2495575404@nixpkgs.nixlore.dev>
+In-Reply-To: <358205@nixpkgs.nixlore.dev>
+References: <358205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358523#discussion_r1855243647
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358205#issuecomment-2495575404
+X-GitHub-Login: Eddio0141
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/labeler.yml b/.github/labeler.yml
-> @@ -176,13 +176,27 @@
-> [...]
->      - changed-files:
->        - any-glob-to-any-file:
-> -        - nixos/modules/programs/java.nix
-> +        # Distributions
->          - pkgs/development/compilers/graalvm/**/*
->          - pkgs/development/compilers/openjdk/**/*
->          - pkgs/development/compilers/temurin-bin/**/*
->          - pkgs/development/compilers/zulu/**/*
+The original repository is not maintained for a while now
+This fork seems to be active, and it would be great to have this repo merged instead since it also offers more customisations and such
+With this fork, I easily got yazi to run with kitty without any patches
 
-```suggestion
-        - pkgs/development/compilers/adoptopenjdk-icedtea-web/**/*
-        - pkgs/development/compilers/corretto/**/*
-        - pkgs/development/compilers/graalvm/**/*
-        - pkgs/development/compilers/openjdk/**/*
-        - pkgs/development/compilers/semeru-bin/**/*
-        - pkgs/development/compilers/temurin-bin/**/*
-        - pkgs/development/compilers/zulu/**/*
-```
-Unless there is a reason to not include these.
+https://github.com/boydaihungst/xdg-desktop-portal-termfilechooser

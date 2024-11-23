@@ -1,127 +1,353 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] kodi-retroarch-advanced-launchers: move to pkgs/by-name, format with nixfmt-rfc-style
-Date: Sat, 23 Nov 2024 11:44:50 +0000
-Message-ID: <358405.patch.b65ca14edeb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] retroarch: format with nixfmt-rfc-style
+Date: Sat, 23 Nov 2024 11:44:51 +0000
+Message-ID: <358405.patch.7ae7e0df8611@nixpkgs.nixlore.dev>
 In-Reply-To: <358405@nixpkgs.nixlore.dev>
 References: <358405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/b65ca14edeb3375f2ed97b3217c5952d71b161da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/7ae7e0df8611b2f3d86ffa4f333a0a7a91d037fd
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../retroarch/kodi-advanced-launchers.nix     | 36 ----------------
- .../package.nix                               | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 43 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix
- create mode 100644 pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix
+ .../emulators/retroarch/default.nix           | 214 ++++++++++--------
+ .../emulators/retroarch/wrapper.nix           |  66 ++++--
+ 2 files changed, 156 insertions(+), 124 deletions(-)
 
-diff --git a/pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix b/pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix
-deleted file mode 100644
-index 9d83c46396c3..000000000000
---- a/pkgs/applications/emulators/retroarch/kodi-advanced-launchers.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, pkgs, lib, runtimeShell, cores ? [ ] }:
--
--let
--
--  script = exec: ''
--    #!${runtimeShell}
--    nohup sh -c "pkill -SIGTSTP kodi" &
--    # https://forum.kodi.tv/showthread.php?tid=185074&pid=1622750#pid1622750
--    nohup sh -c "sleep 10 && ${exec} '$@' -f;pkill -SIGCONT kodi"
--  '';
--  scriptSh = exec: pkgs.writeScript ("kodi-"+exec.name) (script exec.path);
--  execs = map (core: rec { name = core.core; path = core+"/bin/retroarch-"+name;}) cores;
--
--in
--
--stdenv.mkDerivation {
--  pname = "kodi-retroarch-advanced-launchers";
--  version = "0.2";
--
--  dontBuild = true;
--
--  buildCommand = ''
--    mkdir -p $out/bin
--    ${lib.concatMapStrings (exec: "ln -s ${scriptSh exec} $out/bin/kodi-${exec.name};") execs}
--  '';
--
--  meta = {
--    description = "Kodi retroarch advanced launchers";
--    longDescription = ''
--      These retroarch launchers are intended to be used with
--      advanced (emulation) launcher for Kodi since device input is
--      otherwise caught by both Kodi and the retroarch process.
--    '';
--    license = lib.licenses.gpl3;
--  };
--}
-diff --git a/pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix b/pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix
-new file mode 100644
-index 000000000000..25046e03b9e7
---- /dev/null
-+++ b/pkgs/by-name/ko/kodi-retroarch-advanced-launchers/package.nix
-@@ -0,0 +1,43 @@
+diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
+index 378f514c95eb..0b9863f54a50 100644
+--- a/pkgs/applications/emulators/retroarch/default.nix
++++ b/pkgs/applications/emulators/retroarch/default.nix
+@@ -1,50 +1,51 @@
+-{ lib
+-, stdenv
+-, nixosTests
+-, enableNvidiaCgToolkit ? false
+-, withGamemode ? stdenv.hostPlatform.isLinux
+-, withVulkan ? stdenv.hostPlatform.isLinux
+-, withWayland ? stdenv.hostPlatform.isLinux
+-, alsa-lib
+-, dbus
+-, fetchFromGitHub
+-, ffmpeg
+-, flac
+-, freetype
+-, gamemode
+-, gitUpdater
+-, libdrm
+-, libGL
+-, libGLU
+-, libpulseaudio
+-, libv4l
+-, libX11
+-, libXdmcp
+-, libXext
+-, libxkbcommon
+-, libxml2
+-, libXxf86vm
+-, makeWrapper
+-, mbedtls_2
+-, mesa
+-, nvidia_cg_toolkit
+-, pkg-config
+-, python3
+-, qtbase
+-, SDL2
+-, spirv-tools
+-, udev
+-, vulkan-loader
+-, wayland
+-, wayland-scanner
+-, wrapQtAppsHook
+-, zlib
 +{
-+  stdenv,
-+  pkgs,
 +  lib,
-+  runtimeShell,
-+  cores ? [ ],
-+}:
-+
-+let
-+  script = exec: ''
-+    #!${runtimeShell}
-+    nohup sh -c "pkill -SIGTSTP kodi" &
-+    # https://forum.kodi.tv/showthread.php?tid=185074&pid=1622750#pid1622750
-+    nohup sh -c "sleep 10 && ${exec} '$@' -f;pkill -SIGCONT kodi"
-+  '';
-+  scriptSh = exec: pkgs.writeScript ("kodi-" + exec.name) (script exec.path);
-+  execs = map (core: rec {
-+    name = core.core;
-+    path = core + "/bin/retroarch-" + name;
-+  }) cores;
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "kodi-retroarch-advanced-launchers";
-+  version = "0.2";
-+
-+  dontBuild = true;
-+
-+  buildCommand = ''
-+    mkdir -p $out/bin
-+    ${lib.concatMapStrings (exec: "ln -s ${scriptSh exec} $out/bin/kodi-${exec.name};") execs}
-+  '';
-+
-+  meta = {
-+    description = "Kodi retroarch advanced launchers";
-+    longDescription = ''
-+      These retroarch launchers are intended to be used with
-+      advanced (emulation) launcher for Kodi since device input is
-+      otherwise caught by both Kodi and the retroarch process.
++  stdenv,
++  nixosTests,
++  enableNvidiaCgToolkit ? false,
++  withGamemode ? stdenv.hostPlatform.isLinux,
++  withVulkan ? stdenv.hostPlatform.isLinux,
++  withWayland ? stdenv.hostPlatform.isLinux,
++  alsa-lib,
++  dbus,
++  fetchFromGitHub,
++  ffmpeg,
++  flac,
++  freetype,
++  gamemode,
++  gitUpdater,
++  libdrm,
++  libGL,
++  libGLU,
++  libpulseaudio,
++  libv4l,
++  libX11,
++  libXdmcp,
++  libXext,
++  libxkbcommon,
++  libxml2,
++  libXxf86vm,
++  makeWrapper,
++  mbedtls_2,
++  mesa,
++  nvidia_cg_toolkit,
++  pkg-config,
++  python3,
++  qtbase,
++  SDL2,
++  spirv-tools,
++  udev,
++  vulkan-loader,
++  wayland,
++  wayland-scanner,
++  wrapQtAppsHook,
++  zlib,
+ }:
+ 
+ let
+   runtimeLibs =
+-    lib.optional withVulkan vulkan-loader ++
+-    lib.optional withGamemode (lib.getLib gamemode);
++    lib.optional withVulkan vulkan-loader
++    ++ lib.optional withGamemode (lib.getLib gamemode);
+ in
+ stdenv.mkDerivation rec {
+   pname = "retroarch-bare";
+@@ -57,67 +58,74 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config wrapQtAppsHook ] ++
+-    lib.optional withWayland wayland ++
+-    lib.optional (runtimeLibs != [ ]) makeWrapper;
++  nativeBuildInputs = [
++    pkg-config
++    wrapQtAppsHook
++  ] ++ lib.optional withWayland wayland ++ lib.optional (runtimeLibs != [ ]) makeWrapper;
+ 
+-  buildInputs = [
+-    ffmpeg
+-    flac
+-    freetype
+-    libGL
+-    libGLU
+-    libxml2
+-    mbedtls_2
+-    python3
+-    qtbase
+-    SDL2
+-    spirv-tools
+-    zlib
+-  ] ++
+-  lib.optional enableNvidiaCgToolkit nvidia_cg_toolkit ++
+-  lib.optional withVulkan vulkan-loader ++
+-  lib.optionals withWayland [wayland wayland-scanner] ++
+-  lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-    dbus
+-    libX11
+-    libXdmcp
+-    libXext
+-    libXxf86vm
+-    libdrm
+-    libpulseaudio
+-    libv4l
+-    libxkbcommon
+-    mesa
+-    udev
+-  ];
++  buildInputs =
++    [
++      ffmpeg
++      flac
++      freetype
++      libGL
++      libGLU
++      libxml2
++      mbedtls_2
++      python3
++      qtbase
++      SDL2
++      spirv-tools
++      zlib
++    ]
++    ++ lib.optional enableNvidiaCgToolkit nvidia_cg_toolkit
++    ++ lib.optional withVulkan vulkan-loader
++    ++ lib.optionals withWayland [
++      wayland
++      wayland-scanner
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++      dbus
++      libX11
++      libXdmcp
++      libXext
++      libXxf86vm
++      libdrm
++      libpulseaudio
++      libv4l
++      libxkbcommon
++      mesa
++      udev
++    ];
+ 
+   enableParallelBuilding = true;
+ 
+-  configureFlags = [
+-    "--disable-update_cores"
+-    "--disable-builtinmbedtls"
+-    "--enable-systemmbedtls"
+-    "--disable-builtinzlib"
+-    "--disable-builtinflac"
+-    "--disable-update_assets"
+-    "--disable-update_core_info"
+-  ] ++
+-  lib.optionals stdenv.hostPlatform.isLinux [
+-    "--enable-dbus"
+-    "--enable-egl"
+-    "--enable-kms"
+-  ];
++  configureFlags =
++    [
++      "--disable-update_cores"
++      "--disable-builtinmbedtls"
++      "--enable-systemmbedtls"
++      "--disable-builtinzlib"
++      "--disable-builtinflac"
++      "--disable-update_assets"
++      "--disable-update_core_info"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      "--enable-dbus"
++      "--enable-egl"
++      "--enable-kms"
++    ];
+ 
+-  postInstall = lib.optionalString (runtimeLibs != [ ]) ''
+-    wrapProgram $out/bin/retroarch \
+-      --prefix LD_LIBRARY_PATH ':' ${lib.makeLibraryPath runtimeLibs}
+-  '' +
+-  lib.optionalString enableNvidiaCgToolkit ''
+-    wrapProgram $out/bin/retroarch-cg2glsl \
+-      --prefix PATH ':' ${lib.makeBinPath [ nvidia_cg_toolkit ]}
+-  '';
++  postInstall =
++    lib.optionalString (runtimeLibs != [ ]) ''
++      wrapProgram $out/bin/retroarch \
++        --prefix LD_LIBRARY_PATH ':' ${lib.makeLibraryPath runtimeLibs}
++    ''
++    + lib.optionalString enableNvidiaCgToolkit ''
++      wrapProgram $out/bin/retroarch-cg2glsl \
++        --prefix PATH ':' ${lib.makeBinPath [ nvidia_cg_toolkit ]}
 +    '';
-+    license = lib.licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 509453bdf9a1..a9e2dacb6ae1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1478,9 +1478,6 @@ with pkgs;
  
-   libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
+   preFixup = lib.optionalString (!enableNvidiaCgToolkit) ''
+     rm $out/bin/retroarch-cg2glsl
+@@ -137,7 +145,13 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     changelog = "https://github.com/libretro/RetroArch/blob/v${version}/CHANGES.md";
+-    maintainers = with maintainers; teams.libretro.members ++ [ matthewbauer kolbycrouch ];
++    maintainers =
++      with maintainers;
++      teams.libretro.members
++      ++ [
++        matthewbauer
++        kolbycrouch
++      ];
+     mainProgram = "retroarch";
+     # If you want to (re)-add support for macOS, see:
+     # https://docs.libretro.com/development/retroarch/compilation/osx/
+diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
+index ab1ffb2bb00c..0aa608174a64 100644
+--- a/pkgs/applications/emulators/retroarch/wrapper.nix
++++ b/pkgs/applications/emulators/retroarch/wrapper.nix
+@@ -1,28 +1,38 @@
+-{ lib
+-, makeWrapper
+-, retroarch
+-, symlinkJoin
+-, runCommand
+-, cores ? [ ]
+-, settings ? { }
++{
++  lib,
++  makeWrapper,
++  retroarch,
++  symlinkJoin,
++  runCommand,
++  cores ? [ ],
++  settings ? { },
+ }:
  
--  kodi-retroarch-advanced-launchers =
--    callPackage ../applications/emulators/retroarch/kodi-advanced-launchers.nix { };
--
-   # Aliases kept here because they are easier to use
-   x16-emulator = x16.emulator;
-   x16-rom = x16.rom;
+ let
+-  settingsPath = runCommand "declarative-retroarch.cfg"
+-    {
+-      value = lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = \"${v}\"") settings);
+-      passAsFile = [ "value" ];
+-    }
+-    ''
+-      cp "$valuePath" "$out"
+-    '';
++  settingsPath =
++    runCommand "declarative-retroarch.cfg"
++      {
++        value = lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n} = \"${v}\"") settings);
++        passAsFile = [ "value" ];
++      }
++      ''
++        cp "$valuePath" "$out"
++      '';
+ 
+   # All cores should be located in the same path after symlinkJoin,
+   # but let's be safe here
+   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
+   wrapperArgs = lib.strings.escapeShellArgs (
+-    (lib.lists.flatten (map (p: [ "--add-flags" "-L ${placeholder "out" + p}" ]) coresPath))
+-    ++ [ "--add-flags" "--appendconfig=${settingsPath}" ]
++    (lib.lists.flatten (
++      map (p: [
++        "--add-flags"
++        "-L ${placeholder "out" + p}"
++      ]) coresPath
++    ))
++    ++ [
++      "--add-flags"
++      "--appendconfig=${settingsPath}"
++    ]
+   );
+ in
+ symlinkJoin {
+@@ -46,13 +56,21 @@ symlinkJoin {
+   '';
+ 
+   meta = with retroarch.meta; {
+-    inherit changelog description homepage license maintainers platforms;
+-    longDescription = ''
+-      RetroArch is the reference frontend for the libretro API.
+-    ''
+-    + lib.optionalString (cores != [ ]) ''
+-      The following cores are included: ${lib.concatStringsSep ", " (map (c: c.core) cores)}
+-    '';
++    inherit
++      changelog
++      description
++      homepage
++      license
++      maintainers
++      platforms
++      ;
++    longDescription =
++      ''
++        RetroArch is the reference frontend for the libretro API.
++      ''
++      + lib.optionalString (cores != [ ]) ''
++        The following cores are included: ${lib.concatStringsSep ", " (map (c: c.core) cores)}
++      '';
+     mainProgram = "retroarch";
+   };
+ }

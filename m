@@ -1,20 +1,17 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.2.3 -> 4.3.0
-Date: Sat, 23 Nov 2024 11:48:39 +0000
-Message-ID: <358085.rc1855179403@nixpkgs.nixlore.dev>
-In-Reply-To: <358085.rc1855012790@nixpkgs.nixlore.dev>
-References: <358085@nixpkgs.nixlore.dev> <358085.rc1855012790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json2ts: fix build on darwin; allow case insensitive import
+Date: Sat, 23 Nov 2024 11:49:51 +0000
+Message-ID: <358398.c2495452691@nixpkgs.nixlore.dev>
+In-Reply-To: <358398@nixpkgs.nixlore.dev>
+References: <358398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358085#discussion_r1855179403
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358398#issuecomment-2495452691
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/draco.patch b/pkgs/applications/misc/blender/draco.patch
-> @@ -1,26 +1,33 @@
-> +diff --git a/CMakeLists.txt b/CMakeLists.txt
-> +index 97596dbee8d..d1ad6ac5de0 100644
+Fiy: https://github.com/bcherny/json-schema-to-typescript/pull/644
 
-Would we want to expand the scope of this pr to add LTS?
+We can remove the fix once this is fixed upstream.

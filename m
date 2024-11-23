@@ -1,92 +1,28 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencl-clhpp: 2024.05.08 -> 2024.10.24
-Date: Sat, 23 Nov 2024 03:35:49 +0000
-Message-ID: <354458.c2495274371@nixpkgs.nixlore.dev>
-In-Reply-To: <354458@nixpkgs.nixlore.dev>
-References: <354458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
+Date: Sat, 23 Nov 2024 06:38:06 +0000
+Message-ID: <354543.rc1855133530@nixpkgs.nixlore.dev>
+In-Reply-To: <354543.rc1852405793@nixpkgs.nixlore.dev>
+References: <354543@nixpkgs.nixlore.dev> <354543.rc1852405793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354458#issuecomment-2495274371
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#discussion_r1855133530
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/data/fonts/nerd-fonts/default.nix b/pkgs/data/fonts/nerd-fonts/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    }:
+> +    stdenvNoCC.mkDerivation {
+> +      pname = lib.strings.toLower caskName;
+> +      version =
+> +        if builtins.match "[[:digit:]].*" version != null then
+> +          version
+> +        else
+> +          "0-unstable-" + builtins.head (lib.strings.splitString "T" releaseInfo.published_at);
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 354458`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- arrayfire
-- forge
-
-  :x: 2 packages failed to build:
-
-- clpeak <https://gist.github.com/natsukium/bfd9d184f6bb170197ddee11796e6a15>
-- mandelbulber <https://gist.github.com/natsukium/188a4b5115d172390392f9cbae855ba5>
-
-  :white_check_mark: 5 packages built:
-
-- clfft
-- opencl-clhpp
-- sanjuuni
-- virtualgl
-- virtualglLib
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- arrayfire
-- forge
-
-  :x: 2 packages failed to build:
-
-- clpeak <https://gist.github.com/natsukium/e5c550541794f8fe99154c2d2c5f0a4d>
-- mandelbulber <https://gist.github.com/natsukium/b40d566710000991a629ad1d573924d4>
-
-  :white_check_mark: 6 packages built:
-
-- bumblebee
-- clfft
-- opencl-clhpp
-- sanjuuni
-- virtualgl
-- virtualglLib
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- sanjuuni
-
-  :x: 1 package failed to build:
-
-- clpeak <https://gist.github.com/natsukium/d8d3480ce053f02a1a785b321ae8f485>
-
-  :white_check_mark: 1 package built:
-
-- opencl-clhpp
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- sanjuuni
-
-  :x: 1 package failed to build:
-
-- clpeak <https://gist.github.com/natsukium/0e31ab3846df38a08d5e9b925e0ed57c>
-
-  :white_check_mark: 1 package built:
-
-- opencl-clhpp
+This would break the consistency among versions of different fonts. And if the upstream does not want to specify some of the individual versions, why do we care about them?
+The size does not matter, because there is only one `published_at` in the response.

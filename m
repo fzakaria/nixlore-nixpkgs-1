@@ -1,17 +1,23 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "znd4" <znd4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goread: 1.6.5 -> 1.7.0
-Date: Sat, 23 Nov 2024 21:48:32 +0000
-Message-ID: <358294.r2456483490@nixpkgs.nixlore.dev>
-In-Reply-To: <358294@nixpkgs.nixlore.dev>
-References: <358294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.12.6 -> 2.13.1; add fish completions
+Date: Sat, 23 Nov 2024 21:51:28 +0000
+Message-ID: <358264.rc1855275379@nixpkgs.nixlore.dev>
+In-Reply-To: <358264.rc1855264041@nixpkgs.nixlore.dev>
+References: <358264@nixpkgs.nixlore.dev> <358264.rc1855264041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358294#pullrequestreview-2456483490
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358264#discussion_r1855275379
+X-GitHub-Login: znd4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
+> @@ -2,17 +2,17 @@
+>  
+>  buildGoModule rec {
+>    pname = "argocd";
+> -  version = "2.12.6";
+> +  version = "2.13.1";
 
-Reviewed-by: schnow265 <schnow265@users.noreply.github.com>
+Oh sorry the commit message is wrong. I'll fix it later when I can use my laptop

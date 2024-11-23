@@ -1,15 +1,17 @@
-From: "anthraxx" <anthraxx@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-smash: init at 0.1.1
-Date: Fri, 22 Nov 2024 23:06:25 +0000
-Message-ID: <351949.c2495065069@nixpkgs.nixlore.dev>
-In-Reply-To: <351949@nixpkgs.nixlore.dev>
-References: <351949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/version: allow overriding, use 24-bit colour code
+Date: Sat, 23 Nov 2024 03:47:50 +0000
+Message-ID: <351736.r2456250243@nixpkgs.nixlore.dev>
+In-Reply-To: <351736@nixpkgs.nixlore.dev>
+References: <351736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351949#issuecomment-2495065069
-X-GitHub-Login: anthraxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351736#pullrequestreview-2456250243
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for working on this. It's much appreciated and motivating.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

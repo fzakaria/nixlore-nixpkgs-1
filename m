@@ -1,69 +1,15 @@
-From: "nikolaizombie1" <fabio.matos999@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] color-scheme-generator: init at v0.9.2
-Date: Sat, 23 Nov 2024 19:58:33 +0000
-Message-ID: <358557.patch.d42e6bab469a@nixpkgs.nixlore.dev>
-In-Reply-To: <358557@nixpkgs.nixlore.dev>
-References: <358557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] bambu-studio: 01.09.07.52 > 01.10.01.50
+Date: Sat, 23 Nov 2024 20:04:39 +0000
+Message-ID: <358556.merged.1732392279@nixpkgs.nixlore.dev>
+In-Reply-To: <358556@nixpkgs.nixlore.dev>
+References: <358556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358557/commits/d42e6bab469a5b1d4cea0518134cc7b65c7df024
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358556
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../co/color-scheme-generator/package.nix     | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/co/color-scheme-generator/package.nix
-
-diff --git a/pkgs/by-name/co/color-scheme-generator/package.nix b/pkgs/by-name/co/color-scheme-generator/package.nix
-new file mode 100644
-index 000000000000..812b0cc597d1
---- /dev/null
-+++ b/pkgs/by-name/co/color-scheme-generator/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  rustPlatform,
-+  fetchFromGitHub,
-+  lib,
-+  perl,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "color-scheme-generator";
-+  version = "0.9.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nikolaizombie1";
-+    repo = "color_scheme_generator";
-+    rev = "v${version}";
-+    hash = "sha256-dumIf5W09BVJ0vjqxRETAvWPQ9cxHtD0v/jhV/Kd3cA=";
-+  };
-+
-+  cargoHash = "sha256-L/JGIrLqi7FQYWPUGdMl45GwAIKZq4K8yKK8TXdF4TQ=";
-+
-+  nativeBuildInputs = [ perl ];
-+
-+  meta = with lib; {
-+    description = "Quickly generate color schemes for waybar from an image.";
-+    longDescription = ''
-+      color_scheme_generator is a command line utility used to analyze images and generate color themes from them given a path to an image.
-+
-+      This command line utility behaves like a standard UNIX utility where the path to the image can be either piped in or sent a command line argument.
-+
-+      The intended purpose of this application is to automatically create color themes for Waybar, but it can be used for the bar in AwesomeWM or other applications to theme based on the on an image. This utility has a cache for the image analysis. This means that once an image has been analyzed once, the result will be saved in the cache and when an image is analyzed again, the results will be returned instantly
-+
-+    '';
-+    homepage = "https://github.com/nikolaizombie1/color_scheme_generator";
-+    license = licenses.gpl3;
-+    maintainers = [
-+      {
-+        name = "Fabio J. Matos Nieves";
-+        email = "fabio.matos999@gmail.com";
-+        githubId = "70602908";
-+        github = "nikolaizombie1";
-+      }
-+    ];
-+  };
-+}
+Merged into release-24.11 as e6675b84045b27ec7809da0f57d87f20a8c63b68.

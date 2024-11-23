@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmc-viewer: init at 3.8
-Date: Sat, 23 Nov 2024 09:11:39 +0000
-Message-ID: <306266.c2495410876@nixpkgs.nixlore.dev>
-In-Reply-To: <306266@nixpkgs.nixlore.dev>
-References: <306266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pre-commit: fix meta hooks
+Date: Sat, 23 Nov 2024 16:55:22 +0000
+Message-ID: <306444.merged.1732380922@nixpkgs.nixlore.dev>
+In-Reply-To: <306444@nixpkgs.nixlore.dev>
+References: <306444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306266#issuecomment-2495410876
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306444
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Merged into master as 2911adffc79d81f5d65eb55ed9664d03bd288591.

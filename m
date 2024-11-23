@@ -1,86 +1,213 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] retroarch-{bare,full}: renamed from retroarch{Bare,Full}
-Date: Sat, 23 Nov 2024 11:44:52 +0000
-Message-ID: <358405.patch.006b13c56c74@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] retroarch-bare: add passthru.wrapper, refactor derivation to use it
+Date: Sat, 23 Nov 2024 11:44:53 +0000
+Message-ID: <358405.patch.bc078e1e31f0@nixpkgs.nixlore.dev>
 In-Reply-To: <358405@nixpkgs.nixlore.dev>
 References: <358405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/006b13c56c744ba6ea7d867bcc67c7726e7bf335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/bc078e1e31f041f3a43985a0d9352d128eba0421
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/retroarch.nix                                | 2 +-
- pkgs/applications/emulators/retroarch/mkLibretroCore.nix | 8 ++++----
- pkgs/top-level/aliases.nix                               | 2 ++
- 3 files changed, 7 insertions(+), 5 deletions(-)
+ .../emulators/retroarch/default.nix           | 46 +++++++++++++++----
+ .../emulators/retroarch/wrapper.nix           | 17 +++----
+ pkgs/top-level/all-packages.nix               | 17 ++-----
+ 3 files changed, 50 insertions(+), 30 deletions(-)
 
-diff --git a/nixos/tests/retroarch.nix b/nixos/tests/retroarch.nix
-index d13ed074b9c9..ac03cbffefea 100644
---- a/nixos/tests/retroarch.nix
-+++ b/nixos/tests/retroarch.nix
-@@ -15,7 +15,7 @@ import ./make-test-python.nix (
-         services.xserver.enable = true;
-         services.xserver.desktopManager.retroarch = {
-           enable = true;
--          package = pkgs.retroarchBare;
-+          package = pkgs.retroarch-bare;
-         };
-         services.xserver.displayManager = {
-           sddm.enable = true;
-diff --git a/pkgs/applications/emulators/retroarch/mkLibretroCore.nix b/pkgs/applications/emulators/retroarch/mkLibretroCore.nix
-index 42124cb23609..d8fb8879e7f5 100644
---- a/pkgs/applications/emulators/retroarch/mkLibretroCore.nix
-+++ b/pkgs/applications/emulators/retroarch/mkLibretroCore.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
+index 0b9863f54a50..96696f8659d8 100644
+--- a/pkgs/applications/emulators/retroarch/default.nix
++++ b/pkgs/applications/emulators/retroarch/default.nix
+@@ -1,11 +1,7 @@
+ {
    lib,
    stdenv,
+-  nixosTests,
+-  enableNvidiaCgToolkit ? false,
+-  withGamemode ? stdenv.hostPlatform.isLinux,
+-  withVulkan ? stdenv.hostPlatform.isLinux,
+-  withWayland ? stdenv.hostPlatform.isLinux,
++  # deps
+   alsa-lib,
+   dbus,
+   fetchFromGitHub,
+@@ -28,18 +24,30 @@
    makeWrapper,
--  retroarchBare,
-+  retroarch-bare,
-   unstableGitUpdater,
+   mbedtls_2,
+   mesa,
++  nixosTests,
+   nvidia_cg_toolkit,
+   pkg-config,
+   python3,
+-  qtbase,
++  qt5,
+   SDL2,
+   spirv-tools,
+   udev,
+   vulkan-loader,
+   wayland,
+   wayland-scanner,
+-  wrapQtAppsHook,
    zlib,
-   # Params
-@@ -28,7 +28,7 @@ let
-     "lib"
-     "stdenv"
-     "makeWrapper"
--    "retroarchBare"
-+    "retroarch-bare"
-     "unstableGitUpdater"
-     "zlib"
++  # wrapper deps
++  libretro-core-info,
++  retroarch-assets,
++  retroarch-bare,
++  retroarch-joypad-autoconfig,
++  runCommand,
++  symlinkJoin,
++  # params
++  enableNvidiaCgToolkit ? false,
++  withGamemode ? stdenv.hostPlatform.isLinux,
++  withVulkan ? stdenv.hostPlatform.isLinux,
++  withWayland ? stdenv.hostPlatform.isLinux,
+ }:
  
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (
-       runHook preInstall
+ let
+@@ -60,7 +68,7 @@ stdenv.mkDerivation rec {
  
-       install -Dt ${coreDir} ${coreFilename}
--      makeWrapper ${retroarchBare}/bin/retroarch $out/bin/${mainProgram} \
-+      makeWrapper ${retroarch-bare}/bin/retroarch $out/bin/${mainProgram} \
-         --add-flags "-L ${coreDir}/${coreFilename}"
+   nativeBuildInputs = [
+     pkg-config
+-    wrapQtAppsHook
++    qt5.wrapQtAppsHook
+   ] ++ lib.optional withWayland wayland ++ lib.optional (runtimeLibs != [ ]) makeWrapper;
  
-       runHook postInstall
-@@ -90,7 +90,7 @@ stdenv.mkDerivation (
-       with lib;
-       {
-         inherit mainProgram;
--        inherit (retroarchBare.meta) platforms;
-+        inherit (retroarch-bare.meta) platforms;
-         homepage = "https://www.libretro.com/";
-         maintainers = with maintainers; teams.libretro.members;
-       }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4efab55ea533..adeff4374024 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1073,6 +1073,8 @@ mapAliases {
-   relibc = throw "relibc has been removed due to lack of maintenance"; # Added 2024-09-02
-   replay-sorcery = throw "replay-sorcery has been removed as it is unmaintained upstream. Consider using gpu-screen-recorder or obs-studio instead."; # Added 2024-07-13
-   restinio_0_6 = throw "restinio_0_6 has been removed from nixpkgs as it's not needed by downstream packages"; # Added 2024-07-04
-+  retroarchBare = retroarch-bare; # Added 2024-11-23
-+  retroarchFull = retroarch-full; # Added 2024-11-23
-   retroshare06 = retroshare;
-   rigsofrods = rigsofrods-bin; # Added 2023-03-22
-   ring-daemon = throw "'ring-daemon' has been renamed to/replaced by 'jami-daemon'"; # Converted to throw 2024-10-17
+   buildInputs =
+@@ -73,7 +81,7 @@ stdenv.mkDerivation rec {
+       libxml2
+       mbedtls_2
+       python3
+-      qtbase
++      qt5.qtbase
+       SDL2
+       spirv-tools
+       zlib
+@@ -137,6 +145,26 @@ stdenv.mkDerivation rec {
+     updateScript = gitUpdater {
+       rev-prefix = "v";
+     };
++    wrapper =
++      {
++        cores ? [ ],
++        settings ? { },
++      }:
++      import ./wrapper.nix {
++        inherit
++          lib
++          makeWrapper
++          retroarch-bare
++          runCommand
++          symlinkJoin
++          cores
++          ;
++        settings = {
++          assets_directory = "${retroarch-assets}/share/retroarch/assets";
++          joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
++          libretro_info_path = "${libretro-core-info}/share/retroarch/cores";
++        } // settings;
++      };
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
+index 0aa608174a64..bdfaabcfbfc8 100644
+--- a/pkgs/applications/emulators/retroarch/wrapper.nix
++++ b/pkgs/applications/emulators/retroarch/wrapper.nix
+@@ -1,9 +1,9 @@
+ {
+   lib,
+   makeWrapper,
+-  retroarch,
+-  symlinkJoin,
++  retroarch-bare,
+   runCommand,
++  symlinkJoin,
+   cores ? [ ],
+   settings ? { },
+ }:
+@@ -36,15 +36,15 @@ let
+   );
+ in
+ symlinkJoin {
+-  name = "retroarch-with-cores-${lib.getVersion retroarch}";
++  name = "retroarch-with-cores-${lib.getVersion retroarch-bare}";
+ 
+-  paths = [ retroarch ] ++ cores;
++  paths = [ retroarch-bare ] ++ cores;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   passthru = {
+     inherit cores;
+-    unwrapped = retroarch;
++    unwrapped = retroarch-bare;
+   };
+ 
+   postBuild = ''
+@@ -55,15 +55,17 @@ symlinkJoin {
+     wrapProgram $out/bin/retroarch ${wrapperArgs}
+   '';
+ 
+-  meta = with retroarch.meta; {
+-    inherit
++  meta = {
++    inherit (retroarch-bare.meta)
+       changelog
+       description
+       homepage
+       license
++      mainProgram
+       maintainers
+       platforms
+       ;
++
+     longDescription =
+       ''
+         RetroArch is the reference frontend for the libretro API.
+@@ -71,6 +73,5 @@ symlinkJoin {
+       + lib.optionalString (cores != [ ]) ''
+         The following cores are included: ${lib.concatStringsSep ", " (map (c: c.core) cores)}
+       '';
+-    mainProgram = "retroarch";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9e2dacb6ae1..339703815acc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1454,27 +1454,18 @@ with pkgs;
+ 
+   ### APPLICATIONS/EMULATORS/RETROARCH
+ 
+-  retroarchBare = qt5.callPackage ../applications/emulators/retroarch { };
++  retroarch-bare = qt5.callPackage ../applications/emulators/retroarch { };
+ 
+-  retroarchFull = retroarch.override {
++  retroarch-full = wrapRetroArch {
+     cores = builtins.filter
+       # Remove cores not supported on platform
+       (c: c ? libretroCore && (lib.meta.availableOn stdenv.hostPlatform c))
+       (builtins.attrValues libretro);
+   };
+ 
+-  wrapRetroArch = { retroarch, settings ? {} }:
+-    callPackage ../applications/emulators/retroarch/wrapper.nix
+-      { inherit retroarch settings; };
++  wrapRetroArch = retroarch-bare.wrapper;
+ 
+-  retroarch = wrapRetroArch {
+-    retroarch = retroarchBare;
+-    settings = {
+-      assets_directory = "${retroarch-assets}/share/retroarch/assets";
+-      joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
+-      libretro_info_path = "${libretro-core-info}/share/retroarch/cores";
+-    };
+-  };
++  retroarch = retroarch-bare.wrapper;
+ 
+   libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
+ 

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runInLinuxVM: fix for structured attrs
-Date: Sat, 23 Nov 2024 08:35:18 +0000
-Message-ID: <354535.merged.1732350918@nixpkgs.nixlore.dev>
-In-Reply-To: <354535@nixpkgs.nixlore.dev>
-References: <354535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] clanlib: 4.1.0 -> 4.2.0; methane: 2.0.1 -> 2.1.0
+Date: Sat, 23 Nov 2024 10:43:24 +0000
+Message-ID: <354481.merged.1732358604@nixpkgs.nixlore.dev>
+In-Reply-To: <354481@nixpkgs.nixlore.dev>
+References: <354481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354481
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6deea16edca9edbc358d307fe35e1ee54690844a.
+Merged into master as b26dcdde27d2969b28432be833e778dbcca880dd.

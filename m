@@ -1,41 +1,35 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mbedtls: add OpenWrt patch for GCC 14
-Date: Sat, 23 Nov 2024 01:43:32 +0000
-Message-ID: <358287.patch.9ff0e609fe7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mbedtls: remove obsolete GCC 14 warning flag
+Date: Sat, 23 Nov 2024 01:43:33 +0000
+Message-ID: <358287.patch.30ebe557e44b@nixpkgs.nixlore.dev>
 In-Reply-To: <358287@nixpkgs.nixlore.dev>
 References: <358287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358287/commits/9ff0e609fe7a6bd61e9f289b3f5c0bed3f55e751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358287/commits/30ebe557e44b2775ab9686e70ec4583c7424f1d9
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was fixed upstream by
+<https://github.com/Mbed-TLS/mbedtls/pull/8751>.
 ---
- pkgs/development/libraries/mbedtls/3.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/mbedtls/generic.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
-index 9655393615b9..0722638c274b 100644
---- a/pkgs/development/libraries/mbedtls/3.nix
-+++ b/pkgs/development/libraries/mbedtls/3.nix
-@@ -1,6 +1,17 @@
--{ callPackage }:
-+{ callPackage, fetchurl }:
+diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
+index 14545a2710fc..e87a133eb2a1 100644
+--- a/pkgs/development/libraries/mbedtls/generic.nix
++++ b/pkgs/development/libraries/mbedtls/generic.nix
+@@ -47,10 +47,6 @@ stdenv.mkDerivation rec {
+     "-DGEN_FILES=off"
+   ];
  
- callPackage ./generic.nix {
-   version = "3.6.2";
-   hash = "sha256-tSWhF8i0Tx9QSFmyDEHdd2xveZvpyd+HXR+8xYj2Syo=";
-+  patches = [
-+    # Fixes the build with GCC 14.
-+    #
-+    # See:
-+    # * <https://github.com/openwrt/openwrt/pull/15479>
-+    # * <https://github.com/Mbed-TLS/mbedtls/issues/9003>
-+    (fetchurl {
-+      url = "https://raw.githubusercontent.com/openwrt/openwrt/52b6c9247997e51a97f13bb9e94749bc34e2d52e/package/libs/mbedtls/patches/100-fix-gcc14-build.patch";
-+      hash = "sha256-20bxGoUHkrOEungN3SamYKNgj95pM8IjbisNRh68Wlw=";
-+    })
-+  ];
- }
+-  env = lib.optionalAttrs (stdenv.cc.isGNU && (lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "14")) {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=calloc-transposed-args";
+-  };
+-
+   doCheck = true;
+ 
+   # Parallel checking causes test failures

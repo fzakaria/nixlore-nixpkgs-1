@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.0.5 -> 26.0.6
-Date: Sat, 23 Nov 2024 17:26:45 +0000
-Message-ID: <358153.merged.1732382805@nixpkgs.nixlore.dev>
-In-Reply-To: <358153@nixpkgs.nixlore.dev>
-References: <358153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] postgresql: add new feature options
+Date: Sat, 23 Nov 2024 17:27:31 +0000
+Message-ID: <358238.r2456444920@nixpkgs.nixlore.dev>
+In-Reply-To: <358238@nixpkgs.nixlore.dev>
+References: <358238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358153
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358238#pullrequestreview-2456444920
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07a6bfbd39f2b5bab229c256f027ae549f7dbf2d.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

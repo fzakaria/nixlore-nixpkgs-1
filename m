@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: migrate to by-name
-Date: Sat, 23 Nov 2024 15:46:17 +0000
-Message-ID: <358295.c2495518958@nixpkgs.nixlore.dev>
-In-Reply-To: <358295@nixpkgs.nixlore.dev>
-References: <358295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.django-ninja: 1.3.0 -> 1.3.0-unstable-2024-11-13
+Date: Sat, 23 Nov 2024 15:46:25 +0000
+Message-ID: <358378.merged.1732376785@nixpkgs.nixlore.dev>
+In-Reply-To: <358378@nixpkgs.nixlore.dev>
+References: <358378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358295#issuecomment-2495518958
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358378
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this looks convoluted and having both qt5 and qt6 as args looks odd. 
-The doc recommands this approach https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#recommendation-for-new-packages-with-multiple-versions
+Merged into release-24.11 as 9c6f4692400d0c9ca39eeca11722ec7e7f8590a2.

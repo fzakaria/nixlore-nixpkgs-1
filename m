@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildFHSEnv: `meta.mainProgram` is not set
-Date: Sat, 23 Nov 2024 12:36:07 +0000
-Message-ID: <358345.c2495465210@nixpkgs.nixlore.dev>
-In-Reply-To: <358345@nixpkgs.nixlore.dev>
-References: <358345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uuu: 1.5.182 -> 1.5.191
+Date: Sat, 23 Nov 2024 12:36:14 +0000
+Message-ID: <358376.c2495465251@nixpkgs.nixlore.dev>
+In-Reply-To: <358376@nixpkgs.nixlore.dev>
+References: <358376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358345#issuecomment-2495465210
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358376#issuecomment-2495465251
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to PR that.
+@NixOS/nixpkgs-merge-bot merge

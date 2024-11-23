@@ -1,17 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mackerel-agent: fix pkgs
-Date: Sat, 23 Nov 2024 16:19:05 +0000
-Message-ID: <358476.r2456430073@nixpkgs.nixlore.dev>
-In-Reply-To: <358476@nixpkgs.nixlore.dev>
-References: <358476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos-containers: fix enableTun option
+Date: Sat, 23 Nov 2024 16:19:24 +0000
+Message-ID: <358484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358476#pullrequestreview-2456430073
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358484
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #357276.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358484
+base-commit: 47754142d482f3d12d1d271429097ee2f50d1cad

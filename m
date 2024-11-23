@@ -1,15 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_15: 15.4.21 -> 15.4.22, teleport_16: 16.4.6 -> 16.4.8, teleport_17: init at 17.0.1
-Date: Sat, 23 Nov 2024 22:30:58 +0000
-Message-ID: <358048.c2495673746@nixpkgs.nixlore.dev>
-In-Reply-To: <358048@nixpkgs.nixlore.dev>
-References: <358048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd: Add support for aarch64
+Date: Sat, 23 Nov 2024 22:38:26 +0000
+Message-ID: <358053.rc1855281898@nixpkgs.nixlore.dev>
+In-Reply-To: <358053.rc1855229838@nixpkgs.nixlore.dev>
+References: <358053@nixpkgs.nixlore.dev> <358053.rc1855229838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358048#issuecomment-2495673746
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855281898
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @justinas, I've adjusted this PR based on your feedback :)
+> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix
+> @@ -10,11 +11,15 @@ mkDerivation {
+> [...]
+> +    [
+> +      "contrib/libc-vis"
+> +      "etc/mtree/BSD.include.dist"
+> +      "sys"
+> +    ]
+> +    ++ lib.optionals stdenv.isAarch64 [
+> +      "lib/msun/arm"
+> +    ];
+
+Conditionals to reduce rebuilds are okay as long as they’re followed up by a `staging` PR that removes the condition.

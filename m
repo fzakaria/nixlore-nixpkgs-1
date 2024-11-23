@@ -1,121 +1,108 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] libretro-core-info: move to pkgs/by-name, format with nixfmt-rfc-style
-Date: Sat, 23 Nov 2024 11:44:47 +0000
-Message-ID: <358405.patch.e34cd11e1dce@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] retroarch-assets: move to pkgs/by-name, format with nixfmt-rfc-style
+Date: Sat, 23 Nov 2024 11:44:48 +0000
+Message-ID: <358405.patch.1a6115afb561@nixpkgs.nixlore.dev>
 In-Reply-To: <358405@nixpkgs.nixlore.dev>
 References: <358405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/e34cd11e1dce71f9f5696e261ffdd6aafb44d804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/1a6115afb56189cc573bfbb2b1c9ed87551529ea
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emulators/retroarch/cores.nix             |  1 -
- .../retroarch/libretro-core-info.nix          | 38 ------------------
- .../by-name/li/libretro-core-info/package.nix | 39 +++++++++++++++++++
+ .../emulators/retroarch/retroarch-assets.nix  | 38 ------------------
+ pkgs/by-name/re/retroarch-assets/package.nix  | 39 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 4 files changed, 39 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/applications/emulators/retroarch/libretro-core-info.nix
- create mode 100644 pkgs/by-name/li/libretro-core-info/package.nix
+ 3 files changed, 39 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/retroarch/retroarch-assets.nix
+ create mode 100644 pkgs/by-name/re/retroarch-assets/package.nix
 
-diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
-index 61097042e33f..6db990141d88 100644
---- a/pkgs/applications/emulators/retroarch/cores.nix
-+++ b/pkgs/applications/emulators/retroarch/cores.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   newScope,
--  fetchFromGitHub,
- }:
- 
- lib.makeScope newScope (self: {
-diff --git a/pkgs/applications/emulators/retroarch/libretro-core-info.nix b/pkgs/applications/emulators/retroarch/libretro-core-info.nix
+diff --git a/pkgs/applications/emulators/retroarch/retroarch-assets.nix b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
 deleted file mode 100644
-index 3e11deb4b40f..000000000000
---- a/pkgs/applications/emulators/retroarch/libretro-core-info.nix
+index 5b0dc2f882f2..000000000000
+--- a/pkgs/applications/emulators/retroarch/retroarch-assets.nix
 +++ /dev/null
 @@ -1,38 +0,0 @@
 -{ lib
 -, stdenvNoCC
 -, fetchFromGitHub
--, gitUpdater
+-, unstableGitUpdater
 -}:
 -
--stdenvNoCC.mkDerivation rec {
--  pname = "libretro-core-info";
--  version = "1.19.0";
+-stdenvNoCC.mkDerivation {
+-  pname = "retroarch-assets";
+-  version = "1.19.0-unstable-2024-10-19";
 -
 -  src = fetchFromGitHub {
 -    owner = "libretro";
--    repo = "libretro-core-info";
--    rev = "v${version}";
--    hash = "sha256-dMMX9i2xPKay6BKC52fYxElcGSllHkSZyOXX/t3l6Io=";
+-    repo = "retroarch-assets";
+-    rev = "19d9ff76710dafa6dcb32c3e707b09a787798e26";
+-    hash = "sha256-mT22FkfSRtPFqRatX7szPf25v84TxYXrKKh7aLuvoiA=";
 -  };
 -
 -  makeFlags = [
 -    "PREFIX=$(out)"
--    # By default install in $(PREFIX)/share/libretro/info
--    # that is not in RetroArch's core info path
--    "INSTALLDIR=$(PREFIX)/share/retroarch/cores"
+-    # By default install in $(PREFIX)/share/libretro/assets
+-    # that is not in RetroArch's assets path
+-    "INSTALLDIR=$(PREFIX)/share/retroarch/assets"
 -  ];
 -
 -  dontBuild = true;
 -
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
+-  passthru.updateScript = unstableGitUpdater {
+-    tagPrefix = "v";
 -  };
 -
 -  meta = with lib; {
--    description = "Libretro's core info files";
+-    description = "Assets needed for RetroArch";
 -    homepage = "https://libretro.com";
 -    license = licenses.mit;
 -    maintainers = with maintainers; teams.libretro.members ++ [ ];
 -    platforms = platforms.all;
 -  };
 -}
-diff --git a/pkgs/by-name/li/libretro-core-info/package.nix b/pkgs/by-name/li/libretro-core-info/package.nix
+diff --git a/pkgs/by-name/re/retroarch-assets/package.nix b/pkgs/by-name/re/retroarch-assets/package.nix
 new file mode 100644
-index 000000000000..cf9e84832c73
+index 000000000000..dd48b0f49381
 --- /dev/null
-+++ b/pkgs/by-name/li/libretro-core-info/package.nix
++++ b/pkgs/by-name/re/retroarch-assets/package.nix
 @@ -0,0 +1,39 @@
 +{
 +  lib,
 +  stdenvNoCC,
 +  fetchFromGitHub,
-+  gitUpdater,
++  unstableGitUpdater,
 +}:
 +
-+stdenvNoCC.mkDerivation rec {
-+  pname = "libretro-core-info";
-+  version = "1.19.0";
++stdenvNoCC.mkDerivation {
++  pname = "retroarch-assets";
++  version = "1.19.0-unstable-2024-10-19";
 +
 +  src = fetchFromGitHub {
 +    owner = "libretro";
-+    repo = "libretro-core-info";
-+    rev = "v${version}";
-+    hash = "sha256-dMMX9i2xPKay6BKC52fYxElcGSllHkSZyOXX/t3l6Io=";
++    repo = "retroarch-assets";
++    rev = "19d9ff76710dafa6dcb32c3e707b09a787798e26";
++    hash = "sha256-mT22FkfSRtPFqRatX7szPf25v84TxYXrKKh7aLuvoiA=";
 +  };
 +
 +  makeFlags = [
 +    "PREFIX=$(out)"
-+    # By default install in $(PREFIX)/share/libretro/info
-+    # that is not in RetroArch's core info path
-+    "INSTALLDIR=$(PREFIX)/share/retroarch/cores"
++    # By default install in $(PREFIX)/share/libretro/assets
++    # that is not in RetroArch's assets path
++    "INSTALLDIR=$(PREFIX)/share/retroarch/assets"
 +  ];
 +
 +  dontBuild = true;
 +
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "v";
 +  };
 +
 +  meta = with lib; {
-+    description = "Libretro's core info files";
++    description = "Assets needed for RetroArch";
 +    homepage = "https://libretro.com";
 +    license = licenses.mit;
 +    maintainers = with maintainers; teams.libretro.members ++ [ ];
@@ -123,15 +110,15 @@ index 000000000000..cf9e84832c73
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7543000e7961..e776a47db688 100644
+index e776a47db688..70de999c1ba1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1482,8 +1482,6 @@ with pkgs;
+@@ -1476,8 +1476,6 @@ with pkgs;
+     };
+   };
+ 
+-  retroarch-assets = callPackage ../applications/emulators/retroarch/retroarch-assets.nix { };
+-
+   retroarch-joypad-autoconfig = callPackage ../applications/emulators/retroarch/retroarch-joypad-autoconfig.nix { };
  
    libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
- 
--  libretro-core-info = callPackage ../applications/emulators/retroarch/libretro-core-info.nix { };
--
-   kodi-retroarch-advanced-launchers =
-     callPackage ../applications/emulators/retroarch/kodi-advanced-launchers.nix { };
- 

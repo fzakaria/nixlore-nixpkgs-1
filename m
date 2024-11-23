@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virtualisation: fix rendering of example in diskSize
-Date: Sat, 23 Nov 2024 16:07:29 +0000
-Message-ID: <355944.c2495525088@nixpkgs.nixlore.dev>
-In-Reply-To: <355944@nixpkgs.nixlore.dev>
-References: <355944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stl-to-obj: init at 0.3
+Date: Sat, 23 Nov 2024 16:18:18 +0000
+Message-ID: <355988.rc1855220083@nixpkgs.nixlore.dev>
+In-Reply-To: <355988.rc1855204258@nixpkgs.nixlore.dev>
+References: <355988@nixpkgs.nixlore.dev> <355988.rc1855204258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355944#issuecomment-2495525088
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355988#discussion_r1855220083
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358477
+> diff --git a/pkgs/by-name/st/stl-to-obj/package.nix b/pkgs/by-name/st/stl-to-obj/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Neizvestnyj";
+> +    repo = "stl-to-obj";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-+R7rNpMxKFC7sLYQXZX3Ikb5MqNd57r1M8gma73kCcg=";
+> +  };
+> +
+> +  patches = [
+
+I did replace those with simple bash things, if this is OK for you

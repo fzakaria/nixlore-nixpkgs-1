@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.halohome: 0.5.0 -> 0.6.0
-Date: Sat, 23 Nov 2024 14:01:23 +0000
-Message-ID: <358304.r2456412016@nixpkgs.nixlore.dev>
-In-Reply-To: <358304@nixpkgs.nixlore.dev>
-References: <358304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gphoto2: Include upstream type cast fix as patch
+Date: Sat, 23 Nov 2024 14:01:25 +0000
+Message-ID: <358441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358304#pullrequestreview-2456412016
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358441
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #358431.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358441
+base-commit: e4fe881aecd47262283f35a119e16d511bcab75c

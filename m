@@ -1,26 +1,17 @@
 From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
-Date: Sat, 23 Nov 2024 13:10:42 +0000
-Message-ID: <356622.c2495475252@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 13:20:04 +0000
+Message-ID: <356622.c2495477795@nixpkgs.nixlore.dev>
 In-Reply-To: <356622@nixpkgs.nixlore.dev>
 References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2495475252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2495477795
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Yeah works flawless, tried esi auth, importing exporting, creating new fittings.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356622`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pyfa
+Lets get this merged :D

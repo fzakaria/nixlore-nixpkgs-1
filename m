@@ -1,29 +1,40 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "VitalyAnkh" <VitalyAnkh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rmfakecloud: 0.0.21 -> 0.0.23
-Date: Sat, 23 Nov 2024 05:50:06 +0000
-Message-ID: <358324.rc1855102022@nixpkgs.nixlore.dev>
-In-Reply-To: <358324.rc1855091405@nixpkgs.nixlore.dev>
-References: <358324@nixpkgs.nixlore.dev> <358324.rc1855091405@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_clash-verge-rev_1.7.7_=E2=86=92_2.0.0?=
+Date: Sat, 23 Nov 2024 05:52:37 +0000
+Message-ID: <358326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358324#discussion_r1855102022
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358326
+X-GitHub-Login: VitalyAnkh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmfakecloud/webui.nix b/pkgs/by-name/rm/rmfakecloud/webui.nix
-> @@ -1,37 +1,46 @@
-> [...]
-> +    nodejs
-> +    pnpm_9.configHook
-> +  ];
-> +
->    meta = with lib; {
->      description = "Only the webui files for rmfakecloud";
->      homepage = "https://ddvk.github.io/rmfakecloud/";
->      license = licenses.agpl3Only;
+## Package Information
 
-That derivation cannot be eused as is so I'd ather remove all the meta fluff instead (it's a build dep of rmfakecloud itself which has maintainers)
+- Package name: clash-verge-rev
+- Latest released version: 2.0.0 https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.0.0
+- Current version on the unstable channel: 1.7.7
+- Current version on the stable/release channel: 1.7.7
 
-Is that ok?
+## Checklist
+
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@Guanran928
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358326

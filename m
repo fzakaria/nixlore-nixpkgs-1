@@ -1,15 +1,15 @@
-From: "gregorburger" <gregorburger@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: set up /etc/ipsec.secrets as required by the L2TP plugin
-Date: Wed, 20 Nov 2024 20:01:59 +0000
-Message-ID: <340325.c2489440795@nixpkgs.nixlore.dev>
-In-Reply-To: <340325@nixpkgs.nixlore.dev>
-References: <340325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 118 -> 119
+Date: Sat, 23 Nov 2024 14:59:22 +0000
+Message-ID: <340130.c2495506276@nixpkgs.nixlore.dev>
+In-Reply-To: <340130@nixpkgs.nixlore.dev>
+References: <340130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340325#issuecomment-2489440795
-X-GitHub-Login: gregorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340130#issuecomment-2495506276
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks that worked! system builds and the VPN works as expected!
+Thanks to @wirew0rm and @uncenter, #343743 looks unblocked at this point!

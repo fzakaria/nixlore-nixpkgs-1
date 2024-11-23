@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.2.3 -> 4.3.0
-Date: Sat, 23 Nov 2024 20:02:19 +0000
-Message-ID: <358085.r2456470232@nixpkgs.nixlore.dev>
-In-Reply-To: <358085@nixpkgs.nixlore.dev>
-References: <358085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: enable tests on darwin
+Date: Sat, 23 Nov 2024 20:02:27 +0000
+Message-ID: <358248.r2456470259@nixpkgs.nixlore.dev>
+In-Reply-To: <358248@nixpkgs.nixlore.dev>
+References: <358248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358085#pullrequestreview-2456470232
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358248#pullrequestreview-2456470259
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,39 +1,17 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost: fix build for non x86_64 hostPlatforms
-Date: Sat, 23 Nov 2024 23:44:00 +0000
-Message-ID: <358590.patch.3e2ceab20157@nixpkgs.nixlore.dev>
-In-Reply-To: <358590@nixpkgs.nixlore.dev>
-References: <358590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suricata: move to pkgs/by-name, link tests
+Date: Sat, 23 Nov 2024 23:44:41 +0000
+Message-ID: <358570.r2456517097@nixpkgs.nixlore.dev>
+In-Reply-To: <358570@nixpkgs.nixlore.dev>
+References: <358570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590/commits/3e2ceab20157c37566df2f2ea35d4a6dac95732c
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358570#pullrequestreview-2456517097
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/boost/generic.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 94ee8c236423..eca05e4fcf7a 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -64,6 +64,16 @@ let
-     "link=${link}"
-     "-sEXPAT_INCLUDE=${expat.dev}/include"
-     "-sEXPAT_LIBPATH=${expat.out}/lib"
-+    (
-+      # The stacktrace from exception feature causes memory leaks when built
-+      # with libc++. For all other standard library implementations, i.e.
-+      # libstdc++, we must aknowledge this or stacktrace refuses to compile.
-+      # Issue upstream: https://github.com/boostorg/stacktrace/issues/163
-+      if (stdenv.cc.libcxx != null) then
-+        "boost.stacktrace.from_exception=off"
-+      else
-+        "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
-+    )
- 
-     # TODO: make this unconditional
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform ||
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>

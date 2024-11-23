@@ -1,109 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] nixos/frigate: stop enabling recommendedProxySettings globally
-Date: Sat, 23 Nov 2024 00:05:52 +0000
-Message-ID: <358277.patch.2b70df74d3b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] frigate: provide the tflite audio model
+Date: Sat, 23 Nov 2024 00:05:53 +0000
+Message-ID: <358277.patch.a7fcb556e32d@nixpkgs.nixlore.dev>
 In-Reply-To: <358277@nixpkgs.nixlore.dev>
 References: <358277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358277/commits/2b70df74d3b7ef7db8222e080a2da73c19e257dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358277/commits/a7fcb556e32dba6b2522c010a37047a0d1e516f5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #320512
-(cherry picked from commit d31bf00e2baf9144de90e24a508b3bec79bbcd26)
+(cherry picked from commit 4abc3dfc2811e49e4f79c874cba7460b0e22fc60)
 ---
- nixos/modules/services/video/frigate.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/fr/frigate/package.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 754c2b00f2c6..6e8f78029a5a 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -181,7 +181,6 @@ in
-         set-misc
-         vod
-       ];
--      recommendedProxySettings = mkDefault true;
-       recommendedGzipSettings = mkDefault true;
-       mapHashBucketSize = mkDefault 128;
-       upstreams = {
-@@ -212,6 +211,7 @@ in
-           # auth_location.conf
-           "/auth" = {
-             proxyPass = "http://frigate-api/auth";
-+            recommendedProxySettings = true;
-             extraConfig = ''
-               internal;
+diff --git a/pkgs/by-name/fr/frigate/package.nix b/pkgs/by-name/fr/frigate/package.nix
+index 7ee4f6eba606..03229c25c5f9 100644
+--- a/pkgs/by-name/fr/frigate/package.nix
++++ b/pkgs/by-name/fr/frigate/package.nix
+@@ -29,6 +29,12 @@ let
+     };
+   };
  
-@@ -316,11 +316,13 @@ in
-           };
-           "/ws" = {
-             proxyPass = "http://frigate-mqtt-ws/";
-+            recommendedProxySettings = true;
-             proxyWebsockets = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings;
-           };
-           "/live/jsmpeg" = {
-             proxyPass = "http://frigate-jsmpeg/";
-+            recommendedProxySettings = true;
-             proxyWebsockets = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings;
-           };
-@@ -328,6 +330,7 @@ in
-           "/live/mse/api/ws" = {
-             proxyPass = "http://frigate-go2rtc/api/ws";
-             proxyWebsockets = true;
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               limit_except GET {
-                   deny  all;
-@@ -337,6 +340,7 @@ in
-           "/live/webrtc/api/ws" = {
-             proxyPass = "http://frigate-go2rtc/api/ws";
-             proxyWebsockets = true;
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               limit_except GET {
-                   deny  all;
-@@ -346,6 +350,7 @@ in
-           # pass through go2rtc player
-           "/live/webrtc/webrtc.html" = {
-             proxyPass = "http://frigate-go2rtc/webrtc.html";
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               limit_except GET {
-                   deny  all;
-@@ -355,6 +360,7 @@ in
-           # frontend uses this to fetch the version
-           "/api/go2rtc/api" = {
-             proxyPass = "http://frigate-go2rtc/api";
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               limit_except GET {
-                   deny  all;
-@@ -365,6 +371,7 @@ in
-           "/api/go2rtc/webrtc" = {
-             proxyPass = "http://frigate-go2rtc/api/webrtc";
-             proxyWebsockets = true;
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               limit_except GET {
-                   deny  all;
-@@ -373,12 +380,14 @@ in
-           };
-           "~* /api/.*\.(jpg|jpeg|png|webp|gif)$" = {
-             proxyPass = "http://frigate-api";
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               rewrite ^/api/(.*)$ $1 break;
-             '';
-           };
-           "/api/" = {
-             proxyPass = "http://frigate-api/";
-+            recommendedProxySettings = true;
-             extraConfig = nginxAuthRequest + nginxProxySettings + ''
-               add_header Cache-Control "no-store";
-               expires off;
++  # Tensorflow audio model
++  tflite_audio_model = fetchurl {
++    url = "https://www.kaggle.com/api/v1/models/google/yamnet/tfLite/classification-tflite/1/download";
++    hash = "sha256-G5cbITJ2AnOl+49dxQToZ4OyeFO7MTXVVa4G8eHjZfM=";
++  };
++
+   # Tensorflow Lite models
+   # https://github.com/blakeblackshear/frigate/blob/v0.13.0/docker/main/Dockerfile#L96-L97
+   tflite_cpu_model = fetchurl {
+@@ -76,10 +82,15 @@ python.pkgs.buildPythonApplication rec {
+     substituteInPlace frigate/ptz/onvif.py \
+       --replace-fail dist-packages site-packages
+ 
++    # provide default paths for models and maps that are shipped with frigate
+     substituteInPlace frigate/config.py \
+       --replace-fail "/cpu_model.tflite" "${tflite_cpu_model}" \
+       --replace-fail "/edgetpu_model.tflite" "${tflite_edgetpu_model}"
+ 
++    substituteInPlace frigate/events/audio.py \
++      --replace-fail "/cpu_audio_model.tflite" "${placeholder "out"}/share/frigate/cpu_audio_model.tflite" \
++      --replace-fail "/audio-labelmap.txt" "${placeholder "out"}/share/frigate/audio-labelmap.txt"
++
+     substituteInPlace frigate/test/test_config.py \
+       --replace-fail "(MODEL_CACHE_DIR" "('/build/model_cache'" \
+       --replace-fail "/config/model_cache" "/build/model_cache"
+@@ -131,7 +142,10 @@ python.pkgs.buildPythonApplication rec {
+     cp -R frigate/* $out/${python.sitePackages}/frigate/
+ 
+     mkdir -p $out/share/frigate
+-    cp -R {migrations,labelmap.txt} $out/share/frigate/
++    cp -R {migrations,labelmap.txt,audio-labelmap.txt} $out/share/frigate/
++
++    tar --extract --gzip --file ${tflite_audio_model}
++    cp --no-preserve=mode ./1.tflite $out/share/frigate/cpu_audio_model.tflite
+ 
+     cp --no-preserve=mode ${openvino_model} $out/share/frigate/coco_91cl_bkgr.txt
+     sed -i 's/truck/car/g' $out/share/frigate/coco_91cl_bkgr.txt

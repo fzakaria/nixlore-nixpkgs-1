@@ -1,15 +1,16 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Fri, 22 Nov 2024 18:39:40 +0000
-Message-ID: <333545.c2494511955@nixpkgs.nixlore.dev>
-In-Reply-To: <333545@nixpkgs.nixlore.dev>
-References: <333545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] canaille: init at 0.0.56, add module
+Date: Sat, 23 Nov 2024 09:03:42 +0000
+Message-ID: <333225.c2495408611@nixpkgs.nixlore.dev>
+In-Reply-To: <333225@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#issuecomment-2494511955
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225#issuecomment-2495408611
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@beardhatcode I've been following this PR since it's inception. Thank you so much for investing so much time into packaging this app for NixOS :heart:
+Successfully created backport PR for `release-24.11`:
+- #358353

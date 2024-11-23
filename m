@@ -1,69 +1,17 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pantheon.granite7: 7.5.0 -> 7.6.0
-Date: Sat, 23 Nov 2024 04:36:13 +0000
-Message-ID: <358311.patch.7ef33d8610e9@nixpkgs.nixlore.dev>
-In-Reply-To: <358311@nixpkgs.nixlore.dev>
-References: <358311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuze: drop
+Date: Sat, 23 Nov 2024 04:36:40 +0000
+Message-ID: <358309.r2456277445@nixpkgs.nixlore.dev>
+In-Reply-To: <358309@nixpkgs.nixlore.dev>
+References: <358309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358311/commits/7ef33d8610e9d88657aa3a89c0858ed98912201d
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358309#pullrequestreview-2456277445
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/granite/compare/7.5.0...7.6.0
----
- pkgs/desktops/pantheon/granite/7/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/pantheon/granite/7/default.nix b/pkgs/desktops/pantheon/granite/7/default.nix
-index 2c266b8ab152..1d7bddbc0687 100644
---- a/pkgs/desktops/pantheon/granite/7/default.nix
-+++ b/pkgs/desktops/pantheon/granite/7/default.nix
-@@ -2,7 +2,6 @@
- , stdenv
- , fetchFromGitHub
- , nix-update-script
--, python3
- , meson
- , ninja
- , sassc
-@@ -19,7 +18,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "granite";
--  version = "7.5.0";
-+  version = "7.6.0";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -27,7 +26,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-mwivme79zsPcS+Ol8iApECjpQz+fYcBLZwkULagXVvI=";
-+    sha256 = "sha256-bv2rOq16xg9lCWfcLzAFN4LjBTJBxPhXvEJzutkdYzs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,7 +35,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    python3
-     sassc
-     vala
-     wrapGAppsHook4
-@@ -49,11 +47,6 @@ stdenv.mkDerivation rec {
-     libgee
-   ];
- 
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

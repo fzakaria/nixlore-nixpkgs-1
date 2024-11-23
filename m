@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] teal-language-server: dev-1 -> 0.0.5.1
-Date: Sat, 23 Nov 2024 13:48:24 +0000
-Message-ID: <356677.merged.1732369704@nixpkgs.nixlore.dev>
-In-Reply-To: <356677@nixpkgs.nixlore.dev>
-References: <356677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
+Date: Sat, 23 Nov 2024 13:58:02 +0000
+Message-ID: <356622.r2456411567@nixpkgs.nixlore.dev>
+In-Reply-To: <356622@nixpkgs.nixlore.dev>
+References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356677
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#pullrequestreview-2456411567
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ac1f15e2c47244f9174a2e03f4515fbfd74d742.
+Approved.
+
+Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>

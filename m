@@ -1,36 +1,20 @@
-From: "Linus Vettiger" <lv@vlot.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rep-gtk: fix build by ignoring clang errors
-Date: Sat, 23 Nov 2024 12:38:57 +0000
-Message-ID: <358417.patch.4d1e1e51d154@nixpkgs.nixlore.dev>
-In-Reply-To: <358417@nixpkgs.nixlore.dev>
-References: <358417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] check_interfaces: fix overuse of with lib
+Date: Sat, 23 Nov 2024 12:39:55 +0000
+Message-ID: <358418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358417/commits/4d1e1e51d154415d6264330ff9d6ae32ef3bcd57
-X-GitHub-Login: Linschlager
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358418
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rep-gtk/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #357244.
 
-diff --git a/pkgs/by-name/re/rep-gtk/package.nix b/pkgs/by-name/re/rep-gtk/package.nix
-index 4d8cfc0a7699..872eacb5011e 100644
---- a/pkgs/by-name/re/rep-gtk/package.nix
-+++ b/pkgs/by-name/re/rep-gtk/package.nix
-@@ -29,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  env.NIX_CFLAGS_COMPILE = toString (
-+    lib.optionals stdenv.cc.isClang [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=int-conversion"
-+    ]
-+  );
-+
-   patchPhase = ''
-     sed -e 's|installdir=$(repexecdir)|installdir=$(libdir)/rep|g' -i Makefile.in
-   '';
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358418
+base-commit: e65b456571275573e8df43cf7d7c3b2a3c4e9781

@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anvil-editor: init at 0.4
-Date: Sat, 23 Nov 2024 08:59:48 +0000
-Message-ID: <356629.c2495407048@nixpkgs.nixlore.dev>
-In-Reply-To: <356629@nixpkgs.nixlore.dev>
-References: <356629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.ncursesw: 1.4.10 -> 1.4.11
+Date: Sat, 23 Nov 2024 09:11:03 +0000
+Message-ID: <357011.c2495410713@nixpkgs.nixlore.dev>
+In-Reply-To: <357011@nixpkgs.nixlore.dev>
+References: <357011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356629#issuecomment-2495407048
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357011#issuecomment-2495410713
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build anvil-editor
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357011`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- rubyPackages.ncursesw (rubyPackages_3_3.ncursesw)
+- rubyPackages_3_1.ncursesw
+- rubyPackages_3_2.ncursesw
+- rubyPackages_3_4.ncursesw

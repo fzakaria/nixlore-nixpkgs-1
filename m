@@ -1,23 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alist: add update.nix
-Date: Sat, 23 Nov 2024 09:53:07 +0000
-Message-ID: <358335.rc1855161847@nixpkgs.nixlore.dev>
-In-Reply-To: <358335.patch.67015516a998@nixpkgs.nixlore.dev>
-References: <358335@nixpkgs.nixlore.dev> <358335.patch.67015516a998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.momepy: 0.8.1 -> 0.9.0
+Date: Sat, 23 Nov 2024 09:55:02 +0000
+Message-ID: <358322.c2495422063@nixpkgs.nixlore.dev>
+In-Reply-To: <358322@nixpkgs.nixlore.dev>
+References: <358322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358335#discussion_r1855161847
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358322#issuecomment-2495422063
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alist/package.nix b/pkgs/by-name/al/alist/package.nix
-> @@ -89,6 +88,10 @@ buildGoModule rec {
->      versionCheckHook
->    ];
->  
-> +  passthru = {
-> +    updateScript = ./update.sh;
+## `nixpkgs-review` result
 
-`writeShellApplication` is better because it does shellcheck.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358322`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.momepy
+- python311Packages.momepy.dist
+- python312Packages.momepy
+- python312Packages.momepy.dist

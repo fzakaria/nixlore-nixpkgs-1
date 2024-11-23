@@ -1,49 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cutter
-Date: Sat, 23 Nov 2024 16:18:55 +0000
-Message-ID: <358483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mackerel-agent: fix pkgs
+Date: Sat, 23 Nov 2024 16:19:05 +0000
+Message-ID: <358476.r2456430073@nixpkgs.nixlore.dev>
+In-Reply-To: <358476@nixpkgs.nixlore.dev>
+References: <358476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358483
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358476#pullrequestreview-2456430073
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-
-1. build *cutter*
-
-## Build log
-see https://hydra.nixos.org/build/279519010
-
-Build Log
-```
-/build/source/src/common/PythonManager.cpp: In member function 'void PythonManager::shutdown()':
-/build/source/src/common/PythonManager.cpp:136:28: error: 'instance' is not a member of 'PySide::SignalManager'
-  136 |     PySide::SignalManager::instance().clear();
-      |                            ^~~~~~~~
-```
-## Additional context
-
-## Metadata
-
-## Notify maintainers
-
-@Mic92 @dtzWill
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/358483
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

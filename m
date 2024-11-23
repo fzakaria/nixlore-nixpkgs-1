@@ -1,26 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json2ts: fix build on darwin; allow case insensitive import
-Date: Sat, 23 Nov 2024 11:45:54 +0000
-Message-ID: <358398.r2456393931@nixpkgs.nixlore.dev>
-In-Reply-To: <358398@nixpkgs.nixlore.dev>
-References: <358398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.2.3 -> 4.3.0
+Date: Sat, 23 Nov 2024 11:48:39 +0000
+Message-ID: <358085.rc1855179403@nixpkgs.nixlore.dev>
+In-Reply-To: <358085.rc1855012790@nixpkgs.nixlore.dev>
+References: <358085@nixpkgs.nixlore.dev> <358085.rc1855012790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358398#pullrequestreview-2456393931
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358085#discussion_r1855179403
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/blender/draco.patch b/pkgs/applications/misc/blender/draco.patch
+> @@ -1,26 +1,33 @@
+> +diff --git a/CMakeLists.txt b/CMakeLists.txt
+> +index 97596dbee8d..d1ad6ac5de0 100644
 
-Diff looks good.
-
-Manually tested on darwin
-
-```
-nix-build --argstr system aarch64-darwin -A json2ts
-/nix/store/g6s4342v2n0x4bg88c6r1j343xdh5vkk-json2ts
-```
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Would we want to expand the scope of this pr to add LTS?

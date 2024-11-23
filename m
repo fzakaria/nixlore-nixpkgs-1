@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.uvicorn: 0.32.0 -> 0.32.1
-Date: Sat, 23 Nov 2024 17:49:15 +0000
-Message-ID: <358517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.uvicorn: 0.32.0 -> 0.32.1
+Date: Sat, 23 Nov 2024 17:49:16 +0000
+Message-ID: <358517.patch.bb803f62eac4@nixpkgs.nixlore.dev>
+In-Reply-To: <358517@nixpkgs.nixlore.dev>
+References: <358517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358517/commits/bb803f62eac433c81ff1f17e412815f7a0f8c51a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,50 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/encode/uvicorn/compare/refs/tags/0.32.0...0.32.1
 
 Changelog: https://github.com/encode/uvicorn/blob/refs/tags/0.32.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/uvicorn/default.nix | 4 ++--
+ pkgs/development/python-modules/uvicorn/tests.nix   | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358517
-base-commit: 6d8541b69c850cbb3accae50f16da8c5c1547d34
+diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
+index ab72df02971f..aded817044b3 100644
+--- a/pkgs/development/python-modules/uvicorn/default.nix
++++ b/pkgs/development/python-modules/uvicorn/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "uvicorn";
+-  version = "0.32.0";
++  version = "0.32.1";
+   disabled = pythonOlder "3.8";
+ 
+   pyproject = true;
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = "uvicorn";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-LTioJNDq1zsy/FO6lBgRW8Ow5qyxUD8NjNCj4nIrVDM=";
++    hash = "sha256-Kx5OwIMqstiFCkqE2wunKSkttd9C8gM+a2KWJuhBN1c=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/python-modules/uvicorn/tests.nix b/pkgs/development/python-modules/uvicorn/tests.nix
+index b5d7cee2f7c5..62fc83d21fb1 100644
+--- a/pkgs/development/python-modules/uvicorn/tests.nix
++++ b/pkgs/development/python-modules/uvicorn/tests.nix
+@@ -7,6 +7,7 @@
+   pytestCheckHook,
+   pytest-mock,
+   trustme,
++  typing-extensions,
+   watchgod,
+   wsproto,
+ }:
+@@ -27,6 +28,7 @@ buildPythonPackage {
+     pytestCheckHook
+     pytest-mock
+     trustme
++    typing-extensions
+ 
+     # strictly optional dependencies
+     a2wsgi

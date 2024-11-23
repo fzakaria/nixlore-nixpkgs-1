@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cbat98" <cbat98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] python312Packages.mypy-boto3-*: updates
-Date: Sat, 23 Nov 2024 07:35:40 +0000
-Message-ID: <358104.merged.1732347340@nixpkgs.nixlore.dev>
-In-Reply-To: <358104@nixpkgs.nixlore.dev>
-References: <358104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] prusa-slicer: 2.8.0 -> 2.8.1
+Date: Sat, 23 Nov 2024 07:35:43 +0000
+Message-ID: <358215.c2495384183@nixpkgs.nixlore.dev>
+In-Reply-To: <358215@nixpkgs.nixlore.dev>
+References: <358215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358104
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358215#issuecomment-2495384183
+X-GitHub-Login: cbat98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b739296b3242a6c4879afcf02f525f6f2e39efff.
+Result of `nixpkgs-review pr 358215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- super-slicer
+- super-slicer-beta
+- super-slicer-beta.debug
+- super-slicer.debug
+
+  4 packages built:
+
+- prusa-slicer
+- prusa-slicer.debug
+- super-slicer-latest
+- super-slicer-latest.debug

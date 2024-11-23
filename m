@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Sat, 23 Nov 2024 20:16:48 +0000
-Message-ID: <333545.rc1855261738@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 21:13:24 +0000
+Message-ID: <333545.rc1855269886@nixpkgs.nixlore.dev>
 In-Reply-To: <333545.rc1855171931@nixpkgs.nixlore.dev>
 References: <333545@nixpkgs.nixlore.dev> <333545.rc1855171931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1855261738
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1855269886
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > - */
 > -{ lib, noSysDirs, config, overlays }:
 
-GitHub still shows a merge conflict though?
+I rebased on master now, and the conflict is resolved

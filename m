@@ -1,49 +1,99 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Openjpeg disable ia32 failing tests
-Date: Sat, 23 Nov 2024 14:05:32 +0000
-Message-ID: <358443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjpeg: sort exculded tests
+Date: Sat, 23 Nov 2024 14:05:33 +0000
+Message-ID: <358443.patch.a6069343b404@nixpkgs.nixlore.dev>
+In-Reply-To: <358443@nixpkgs.nixlore.dev>
+References: <358443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358443/commits/a6069343b404aa3be884555253ab1b63e47d61e8
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disable tests that fail on ia32 as reported by https://github.com/NixOS/nixpkgs/pull/354107#issuecomment-2495449910
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openjpeg/exclude-tests | 52 +++++++++++++-------------
+ 1 file changed, 26 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@emilazy @trofi
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358443
-base-commit: 9347b536d69d6e6865bc7b50e2bcce2ceb51d665
+diff --git a/pkgs/by-name/op/openjpeg/exclude-tests b/pkgs/by-name/op/openjpeg/exclude-tests
+index 060c48e8fe85..5649e988a97e 100644
+--- a/pkgs/by-name/op/openjpeg/exclude-tests
++++ b/pkgs/by-name/op/openjpeg/exclude-tests
+@@ -1,3 +1,5 @@
++Found-But-No-Test-issue1472-bigloop.j2k
++Found-But-No-Test-small_world_non_consecutive_tilepart_tlm.jp2
+ NR-C1P0-p0_04.j2k-compare2base
+ NR-C1P0-p0_05.j2k-compare2base
+ NR-C1P0-p0_06.j2k-compare2base
+@@ -5,29 +7,34 @@ NR-C1P1-p1_02.j2k-compare2base
+ NR-C1P1-p1_03.j2k-compare2base
+ NR-C1P1-p1_04.j2k-compare2base
+ NR-C1P1-p1_05.j2k-compare2base
+-NR-JP2-file2.jp2-compare2base
+-NR-RIC-subsampling_1.jp2-compare2base
+-NR-RIC-subsampling_2.jp2-compare2base
+-NR-RIC-zoo1.jp2-compare2base
+-NR-RIC-zoo2.jp2-compare2base
+-NR-DEC-_00042.j2k-2-decode-md5
+-NR-DEC-buxI.j2k-9-decode-md5
++NR-DEC-Bretagne1_ht_lossy.j2k-311-decode-md5
+ NR-DEC-CT_Phillips_JPEG2K_Decompr_Problem.j2k-13-decode-md5
+ NR-DEC-Marrin.jp2-18-decode-md5
+-NR-DEC-kodak_2layers_lrcp.j2c-31-decode-md5
+-NR-DEC-kodak_2layers_lrcp.j2c-32-decode-md5
++NR-DEC-_00042.j2k-2-decode-md5
++NR-DEC-buxI.j2k-9-decode-md5
++NR-DEC-db11217111510058.jp2-306-decode-md5
+ NR-DEC-file409752.jp2-40-decode-md5
+-NR-DEC-issue188_beach_64bitsbox.jp2-41-decode-md5
+-NR-DEC-issue206_image-000.jp2-42-decode-md5
+-NR-DEC-issue205.jp2-43-decode-md5
+-NR-DEC-issue228.j2k-60-decode-md5
+-NR-DEC-issue142.j2k-66-decode-md5
+ NR-DEC-issue134.jp2-67-decode-md5
+ NR-DEC-issue135.j2k-68-decode-md5
++NR-DEC-issue142.j2k-66-decode-md5
++NR-DEC-issue188_beach_64bitsbox.jp2-41-decode-md5
++NR-DEC-issue205.jp2-253-decode-md5
++NR-DEC-issue205.jp2-43-decode-md5
++NR-DEC-issue206_image-000.jp2-42-decode-md5
+ NR-DEC-issue208.jp2-69-decode-md5
+ NR-DEC-issue211.jp2-70-decode-md5
+ NR-DEC-issue226.j2k-74-decode
+ NR-DEC-issue226.j2k-74-decode-md5
++NR-DEC-issue228.j2k-60-decode-md5
++NR-DEC-issue236-ESYCC-CDEF.jp2-254-decode-md5
++NR-DEC-issue559-eci-090-CIELab.jp2-255-decode-md5
++NR-DEC-issue559-eci-091-CIELab.jp2-256-decode-md5
++NR-DEC-kodak_2layers_lrcp.j2c-31-decode-md5
++NR-DEC-kodak_2layers_lrcp.j2c-32-decode-md5
++NR-DEC-p0_04.j2k-166-decode-md5
++NR-DEC-p0_04.j2k-167-decode-md5
++NR-DEC-p0_04.j2k-168-decode-md5
++NR-DEC-p0_04.j2k-172-decode-md5
+ NR-DEC-p1_04.j2k-124-decode-md5
+ NR-DEC-p1_04.j2k-125-decode-md5
+ NR-DEC-p1_04.j2k-126-decode-md5
+@@ -37,16 +44,9 @@ NR-DEC-p1_04.j2k-129-decode-md5
+ NR-DEC-p1_04.j2k-131-decode-md5
+ NR-DEC-p1_04.j2k-138-decode-md5
+ NR-DEC-p1_04.j2k-140-decode-md5
+-NR-DEC-p0_04.j2k-166-decode-md5
+-NR-DEC-p0_04.j2k-167-decode-md5
+-NR-DEC-p0_04.j2k-168-decode-md5
+-NR-DEC-p0_04.j2k-172-decode-md5
+-NR-DEC-issue205.jp2-253-decode-md5
+-NR-DEC-issue236-ESYCC-CDEF.jp2-254-decode-md5
+-NR-DEC-issue559-eci-090-CIELab.jp2-255-decode-md5
+-NR-DEC-issue559-eci-091-CIELab.jp2-256-decode-md5
+-NR-DEC-db11217111510058.jp2-306-decode-md5
+ NR-DEC-tnsot_zero.jp2-307-decode-md5
+-NR-DEC-Bretagne1_ht_lossy.j2k-311-decode-md5
+-Found-But-No-Test-issue1472-bigloop.j2k
+-Found-But-No-Test-small_world_non_consecutive_tilepart_tlm.jp2
++NR-JP2-file2.jp2-compare2base
++NR-RIC-subsampling_1.jp2-compare2base
++NR-RIC-subsampling_2.jp2-compare2base
++NR-RIC-zoo1.jp2-compare2base
++NR-RIC-zoo2.jp2-compare2base

@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ThePirateWhoSmellsOfSunflowers" <ThePirateWhoSmellsOfSunflowers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] autofs: enable NIS support
-Date: Sat, 23 Nov 2024 14:46:22 +0000
-Message-ID: <357833.merged.1732373182@nixpkgs.nixlore.dev>
-In-Reply-To: <357833@nixpkgs.nixlore.dev>
-References: <357833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pywerview: 0.7.0 -> 0.7.1
+Date: Sat, 23 Nov 2024 14:47:06 +0000
+Message-ID: <357799.c2495502527@nixpkgs.nixlore.dev>
+In-Reply-To: <357799@nixpkgs.nixlore.dev>
+References: <357799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357833
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357799#issuecomment-2495502527
+X-GitHub-Login: ThePirateWhoSmellsOfSunflowers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4276a717a02a15af4457b5bd64e6d99b2bcdf0fb.
+> Why did they remove all the install_requires?
+
+I thought putting dependencies within setup.py was deprecated. I'm not very familiar with packaging, is it better if I put them back ?
+
+🌻

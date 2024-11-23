@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] retroarch: refactor
-Date: Sat, 23 Nov 2024 18:01:01 +0000
-Message-ID: <358405.c2495561468@nixpkgs.nixlore.dev>
-In-Reply-To: <358405@nixpkgs.nixlore.dev>
-References: <358405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] deno.fetchDeps: init
+Date: Sat, 23 Nov 2024 18:02:41 +0000
+Message-ID: <358252.c2495562236@nixpkgs.nixlore.dev>
+In-Reply-To: <358252@nixpkgs.nixlore.dev>
+References: <358252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405#issuecomment-2495561468
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252#issuecomment-2495562236
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @aanderse for review.
+I'd suggest opening an issue upstream and establish some reproducibility guarantees (if upstream is willing)

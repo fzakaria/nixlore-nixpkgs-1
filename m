@@ -1,47 +1,53 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.11] gpgme: 1.23.2 -> 1.24.0
-Date: Sat, 23 Nov 2024 21:02:15 +0000
-Message-ID: <358568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gpgme: add python3.13 support
+Date: Sat, 23 Nov 2024 21:02:16 +0000
+Message-ID: <358568.patch.9e3f6fcf1601@nixpkgs.nixlore.dev>
+In-Reply-To: <358568@nixpkgs.nixlore.dev>
+References: <358568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358568/commits/9e3f6fcf1601ca04740c04df164be928b2893e3b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of https://github.com/NixOS/nixpkgs/pull/354635
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit ddc3140a998c002f9d20e12ccca1c65127d4626b)
 ---
+ pkgs/development/libraries/gpgme/default.nix        |  2 ++
+ .../libraries/gpgme/python313-support.patch         | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/gpgme/python313-support.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358568
-base-commit: 693167a9b15cd28f8298a6383b4f7537e6d52b95
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index 45df332bc0ca..d9b2f9cdb182 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -43,6 +43,8 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Support Python 3.10-3.12, remove distutils, https://dev.gnupg.org/D545
+     ./python-310-312-remove-distutils.patch
++    # Support Python 3.13
++    ./python313-support.patch
+     # Fix a test after disallowing compressed signatures in gpg (PR #180336)
+     ./test_t-verify_double-plaintext.patch
+     # Don't use deprecated LFS64 APIs (removed in musl 1.2.4)
+diff --git a/pkgs/development/libraries/gpgme/python313-support.patch b/pkgs/development/libraries/gpgme/python313-support.patch
+new file mode 100644
+index 000000000000..0ddfca9a0ded
+--- /dev/null
++++ b/pkgs/development/libraries/gpgme/python313-support.patch
+@@ -0,0 +1,13 @@
++diff --git a/configure.ac b/configure.ac
++index ae4c7da0..9a0401aa 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -591,7 +591,7 @@ if test "$found_py" = "1"; then
++          # Reset everything, so that we can look for another Python.
++           m4_foreach([mym4pythonver],
++                      [[2.7],[3.4],[3.5],[3.6],[3.7],[3.8],[3.9],[3.10],
++-                      [3.11],[3.12],[all]],
+++                      [3.11],[3.12],[3.13],[all]],
++            [unset PYTHON
++            unset PYTHON_VERSION
++            unset PYTHON_CPPFLAGS

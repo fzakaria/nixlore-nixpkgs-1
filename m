@@ -1,49 +1,56 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json2ts: fix build on darwin; allow case insensitive import
+Subject: [PATCH 0/1] tree-sitter: update webui fix-paths.patch
 Date: Sat, 23 Nov 2024 14:26:14 +0000
-Message-ID: <358450.patch.8369a54436d3@nixpkgs.nixlore.dev>
-In-Reply-To: <358450@nixpkgs.nixlore.dev>
-References: <358450@nixpkgs.nixlore.dev>
+Message-ID: <358451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358450/commits/8369a54436d3a3f5417c708705ed4076d2211f8c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358451
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36f68a9471e1bbf4d1c1f746104b2d5ea26ccb3d)
----
- pkgs/by-name/js/json2ts/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Currently, if you enable `webUISupport`, you'll get the following error:
+```
+applying patch /nix/store/j2x51yqkckjmm8yn4s9nm66ba3d187y2-fix-paths.patch
+patching file cli/loader/src/lib.rs
+Hunk #1 FAILED at 747.
+1 out of 1 hunk FAILED -- saving rejects to file cli/loader/src/lib.rs.rej
+```
+This PR updates the patch to work on the latest version. There is also the option of using like a sed instead of a patch to be more reliable? Just going with what is already here though.
 
-diff --git a/pkgs/by-name/js/json2ts/package.nix b/pkgs/by-name/js/json2ts/package.nix
-index 1518898b3de4..afd374da6e2a 100644
---- a/pkgs/by-name/js/json2ts/package.nix
-+++ b/pkgs/by-name/js/json2ts/package.nix
-@@ -2,6 +2,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   lib,
-+  jq,
- }:
- buildNpmPackage {
-   name = "json2ts";
-@@ -12,8 +13,17 @@ buildNpmPackage {
-     rev = "118d6a8e7a5a9397d1d390ce297f127ae674a623";
-     hash = "sha256-ldAFfw3E0A0lIJyDSsshgPRPR7OmV/FncPsDhC3waT8=";
-   };
-+
-+  nativeBuildInputs = [ jq ];
-   npmDepsHash = "sha256-kLKau4SBxI9bMAd7X8/FQfCza2sYl/+0bg2LQcOQIJo=";
- 
-+  # forceConsistentCasingInFileNames: false is needed for typescript on darwin
-+  # https://www.typescriptlang.org/tsconfig/#forceConsistentCasingInFileNames
-+  postConfigure = ''
-+    jq '.compilerOptions.forceConsistentCasingInFileNames = false' tsconfig.json > temp.json
-+    mv temp.json tsconfig.json
-+  '';
-+
-   meta = with lib; {
-     mainProgram = "json2ts";
-     description = "Compile JSON Schema to TypeScript type declarations";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc maintainer @Profpatsch
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358451
+base-commit: 296063131cd1542ef2ed5d14d0859a0465a20c8d

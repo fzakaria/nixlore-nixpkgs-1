@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pgbouncer: rework RFC42 integration
-Date: Sat, 23 Nov 2024 08:20:37 +0000
-Message-ID: <356965.c2495396935@nixpkgs.nixlore.dev>
-In-Reply-To: <356965@nixpkgs.nixlore.dev>
-References: <356965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bambu-studio: 01.09.07.52 > 01.10.01.50
+Date: Sat, 23 Nov 2024 08:38:42 +0000
+Message-ID: <356673.c2495401557@nixpkgs.nixlore.dev>
+In-Reply-To: <356673@nixpkgs.nixlore.dev>
+References: <356673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356965#issuecomment-2495396935
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356673#issuecomment-2495401557
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358344
+@ofborg build orca-slicer

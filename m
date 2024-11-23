@@ -1,91 +1,68 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rich: 13.8.1 -> 13.9.4
+Subject: [PATCH 1/7] glfw3: fix library name overrides
 Date: Sat, 23 Nov 2024 18:00:39 +0000
-Message-ID: <358520.patch.04c719766afc@nixpkgs.nixlore.dev>
-In-Reply-To: <358520@nixpkgs.nixlore.dev>
-References: <358520@nixpkgs.nixlore.dev>
+Message-ID: <358521.patch.c7bbd77f40c4@nixpkgs.nixlore.dev>
+In-Reply-To: <358521@nixpkgs.nixlore.dev>
+References: <358521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358520/commits/04c719766afc1053ba84f4fe55b5355952b6df6c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358521/commits/c7bbd77f40c4af9c72247f1c8ac3f651449ef345
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/rich/compare/refs/tags/v13.8.1...v13.9.4
+CMAKE_C_FLAGS did not work previously, as it was defined multiple times.
+Instead of fixing it, it is much more readable to use NIX_CFLAGS_COMPILE
+instead of having to escape special characters across Nix, Bash and
+CMake
 
-Changelog: https://github.com/Textualize/rich/blob/v13.9.4/CHANGELOG.md
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit a913a8d655dcf1ecccd8ce7853478ee2fe332c5e)
 ---
- .../python-modules/rich/default.nix           | 32 +++++--------------
- 1 file changed, 8 insertions(+), 24 deletions(-)
+ pkgs/by-name/gl/glfw3/package.nix | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 34913e526d78..7ba12b6311d9 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -18,7 +18,6 @@
-   # tests
-   attrs,
-   pytestCheckHook,
--  setuptools,
-   which,
+diff --git a/pkgs/by-name/gl/glfw3/package.nix b/pkgs/by-name/gl/glfw3/package.nix
+index 08a7aef50665..b098896a9859 100644
+--- a/pkgs/by-name/gl/glfw3/package.nix
++++ b/pkgs/by-name/gl/glfw3/package.nix
+@@ -61,14 +61,6 @@ stdenv.mkDerivation {
+       libXext
+     ];
  
-   # for passthru.tests
-@@ -30,24 +29,24 @@
- 
- buildPythonPackage rec {
-   pname = "rich";
--  version = "13.8.1";
--  format = "pyproject";
-+  version = "13.9.4";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "Textualize";
--    repo = pname;
-+    repo = "rich";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-k+a64GDGzRDprvJz7s9Sm4z8jDV5TZ+CZLMgXKXXonM=";
-+    hash = "sha256-Zaop9zR+Sz9lMQjQP1ddJSid5jEmf0tQYuTeLuWNGA8=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     markdown-it-py
-     pygments
--  ] ++ lib.optionals (pythonOlder "3.9") [ typing-extensions ];
-+  ] ++ lib.optionals (pythonOlder "3.11") [ typing-extensions ];
- 
-   optional-dependencies = {
-     jupyter = [ ipywidgets ];
-@@ -56,24 +55,9 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     attrs
-     pytestCheckHook
--    setuptools
-     which
-   ];
- 
--  disabledTests = [
--    # pygments 2.16 compat
--    # https://github.com/Textualize/rich/issues/3088
--    "test_card_render"
--    "test_markdown_render"
--    "test_markdown_render"
--    "test_python_render"
--    "test_python_render_simple"
--    "test_python_render_simple_passing_lexer_instance"
--    "test_python_render_indent_guides"
--    "test_option_no_wrap"
--    "test_syntax_highlight_ranges"
+-  cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
+-  ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows) [
+-    "-DCMAKE_C_FLAGS=-D_GLFW_GLX_LIBRARY='\"${lib.getLib libGL}/lib/libGL.so.1\"'"
+-    "-DCMAKE_C_FLAGS=-D_GLFW_EGL_LIBRARY='\"${lib.getLib libGL}/lib/libEGL.so.1\"'"
+-    "-DCMAKE_C_FLAGS=-D_GLFW_VULKAN_LIBRARY='\"${lib.getLib vulkan-loader}/lib/libvulkan.so.1\"'"
 -  ];
 -
-   pythonImportsCheck = [ "rich" ];
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+     substituteInPlace src/wl_init.c \
+       --replace-fail "libxkbcommon.so.0" "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0" \
+@@ -83,6 +75,23 @@ stdenv.mkDerivation {
+     patchelf ''${!outputLib}/lib/libglfw.so --add-rpath ${lib.getLib wayland}/lib
+   '';
  
-   passthru.tests = {
++  cmakeFlags = [
++    # Static linking isn't supported
++    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++  ];
++
++  env = lib.optionalAttrs (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isWindows) {
++    NIX_CFLAGS_COMPILE = toString [
++      "-D_GLFW_GLX_LIBRARY=\"${lib.getLib libGL}/lib/libGLX.so.0\""
++      "-D_GLFW_EGL_LIBRARY=\"${lib.getLib libGL}/lib/libEGL.so.1\""
++      "-D_GLFW_OPENGL_LIBRARY=\"${lib.getLib libGL}/lib/libGL.so.1\""
++      "-D_GLFW_GLESV1_LIBRARY=\"${lib.getLib libGL}/lib/libGLESv1_CM.so.1\""
++      "-D_GLFW_GLESV2_LIBRARY=\"${lib.getLib libGL}/lib/libGLESv2.so.2\""
++      "-D_GLFW_VULKAN_LIBRARY=\"${lib.getLib vulkan-loader}/lib/libvulkan.so.1\""
++      # This currently omits _GLFW_OSMESA_LIBRARY. Is it even used?
++    ];
++  };
++
+   meta = with lib; {
+     description = "Multi-platform library for creating OpenGL contexts and managing input, including keyboard, mouse, joystick and time";
+     homepage = "https://www.glfw.org/";

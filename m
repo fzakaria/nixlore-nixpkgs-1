@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.moderngl-window: support NumPy 2
-Date: Fri, 22 Nov 2024 23:44:47 +0000
-Message-ID: <357982.merged.1732319087@nixpkgs.nixlore.dev>
-In-Reply-To: <357982@nixpkgs.nixlore.dev>
-References: <357982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] samba: resurrect cross compilation patch
+Date: Sat, 23 Nov 2024 00:24:03 +0000
+Message-ID: <357988.r2456066502@nixpkgs.nixlore.dev>
+In-Reply-To: <357988@nixpkgs.nixlore.dev>
+References: <357988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357988#pullrequestreview-2456066502
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 77aaee1a060faeed56496d43993f45a8c0c9338c.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

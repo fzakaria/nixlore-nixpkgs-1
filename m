@@ -1,18 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: enable tests on darwin
-Date: Sat, 23 Nov 2024 16:56:53 +0000
-Message-ID: <358248.r2456440947@nixpkgs.nixlore.dev>
-In-Reply-To: <358248@nixpkgs.nixlore.dev>
-References: <358248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuinfo: 0-unstable-2024-09-26 -> 0-unstable-2024-11-14
+Date: Sat, 23 Nov 2024 16:57:11 +0000
+Message-ID: <358269.r2456440994@nixpkgs.nixlore.dev>
+In-Reply-To: <358269@nixpkgs.nixlore.dev>
+References: <358269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358248#pullrequestreview-2456440947
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358269#pullrequestreview-2456440994
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw postgresql 13 to 17 build fine for me on this branch with system integrity protection enabled on macos 15.1.1.
+Approved.
 
-I have no way to test macos <15 though.
-If this only happens with pg <15, I'd say let's skip the tests for darwin on <15, the issue will resolve itself in two years then ;-)
+no new build failures
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

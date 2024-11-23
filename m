@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tyler Langlois" <tjl@byu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] kernelPackages.ivsc-driver: mark as broken on kernels >= 6.9
-Date: Sat, 23 Nov 2024 08:18:34 +0000
-Message-ID: <358342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernelPackages.ivsc-driver: mark as broken on kernels >= 6.9
+Date: Sat, 23 Nov 2024 08:18:35 +0000
+Message-ID: <358342.patch.74b71adcb18c@nixpkgs.nixlore.dev>
+In-Reply-To: <358342@nixpkgs.nixlore.dev>
+References: <358342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358342/commits/74b71adcb18c9dd8db596d2ceab1575391bde6de
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357033.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f0119d67e47a75b4579ae707cebeec66f34de80b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358342
-base-commit: 36ba4e09eecf1603ce8716638c1a5e29f50bd112
+ pkgs/os-specific/linux/ivsc-driver/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/ivsc-driver/default.nix b/pkgs/os-specific/linux/ivsc-driver/default.nix
+index d9fa513ede87..65733d99a659 100644
+--- a/pkgs/os-specific/linux/ivsc-driver/default.nix
++++ b/pkgs/os-specific/linux/ivsc-driver/default.nix
+@@ -38,6 +38,8 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+     platforms = [ "x86_64-linux" ];
+-    broken = kernel.kernelOlder "5.15";
++    # This module is in mainline now and upstream suggests using that
++    # with recent kernels rather than the out-of-tree module.
++    broken = kernel.kernelOlder "5.15" || kernel.kernelAtLeast "6.9";
+   };
+ }

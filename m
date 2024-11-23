@@ -1,15 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.64 -> 3.1.73
-Date: Sat, 23 Nov 2024 04:48:27 +0000
-Message-ID: <343743.c2495309545@nixpkgs.nixlore.dev>
-In-Reply-To: <343743@nixpkgs.nixlore.dev>
-References: <343743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mamelon: init at 3.3.5
+Date: Sat, 23 Nov 2024 11:31:41 +0000
+Message-ID: <343995.rc1855176759@nixpkgs.nixlore.dev>
+In-Reply-To: <343995.rc1772483559@nixpkgs.nixlore.dev>
+References: <343995@nixpkgs.nixlore.dev> <343995.rc1772483559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343743#issuecomment-2495309545
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343995#discussion_r1855176759
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wirew0rm would you like to maybe add those changes into a new PR instead of this? Looks like OP hasn't been actively recently, really hoping we can get this through.
+> diff --git a/pkgs/data/fonts/mamelon/default.nix b/pkgs/data/fonts/mamelon/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    description = "Mamelon Hi-Regular";
+> +    longDescription = ''
+> +      マメロン Hi Regularは、デジタル時代の日常語と俗語の文章表現の視覚化と共有を目的とした書体です。令和2年の昨今、スマホやタブレット端末、PC環境では明朝体やゴシック体を用いることがもっぱら。そこに「丸形書体」という選択肢を導入することで、これまでアナログとデジタルの間で抜け落ちてしまっていた感情表現や、漢字が多いだけで苦痛と感じる状況に何かしらの変化が生まれることを期待しています。
+> +    '';
+> +    homepage = "https://moji-waku.com";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = lib.platforms.all;
+> +    maintainers = [ ];
+
+`0-unstable-yyyy-mm-dd` in publishing date, or whatever if you don't really know.

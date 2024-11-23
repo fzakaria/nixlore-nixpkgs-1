@@ -1,27 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
-Date: Fri, 22 Nov 2024 10:46:06 +0000
-Message-ID: <332658.rc1853718393@nixpkgs.nixlore.dev>
-In-Reply-To: <332658.rc1853618828@nixpkgs.nixlore.dev>
-References: <332658@nixpkgs.nixlore.dev> <332658.rc1853618828@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 04:01:58 +0000
+Message-ID: <332658.r2456253930@nixpkgs.nixlore.dev>
+In-Reply-To: <332658@nixpkgs.nixlore.dev>
+References: <332658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1853718393
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#pullrequestreview-2456253930
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeshow/package.nix b/pkgs/by-name/fr/freeshow/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +          hash = "sha256-OO0uQ6oS1GKiBGz3Qt9jDCY+qdWlgTOY+SiLJB5xQ3c=";
-> +        };
-> +        x86_64-linux = {
-> +          url = "https://github.com/ChurchApps/FreeShow/releases/download/v${version}/FreeShow-${version}.AppImage";
-> +          hash = "sha256-RBI8IkxY6Xd36vCVDJy9sqpEisB/48hwQo+mg5XTCOs=";
-> +        };
-> +      }
-> +      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.system}");
+Changes requested.
 
-It's common, but not necessary. See #314224
+I maintain my original review; I'd rather not have more `sourceProvenance = binaryNativeCode` FOSS apps in Nixpkgs. I'm sure this could become a source build. The [Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#language-javascript) has a pretty good section on JS apps, and there are a few examples of similar GUI packages in the tree.
+
+Once more, while I'm confident that you can turn this into a source build, if it proves too difficult or overly time-consuming, then feel free to reply as such and disregard this comment.

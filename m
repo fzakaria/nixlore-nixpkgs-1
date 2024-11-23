@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elikoga" <elikoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curtail: 1.11.0 -> 1.11.1
-Date: Sat, 23 Nov 2024 10:10:14 +0000
-Message-ID: <358370.patch.2ca6859d93e8@nixpkgs.nixlore.dev>
-In-Reply-To: <358370@nixpkgs.nixlore.dev>
-References: <358370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.duet: disable failing test due to builder being too busy
+Date: Sat, 23 Nov 2024 10:12:36 +0000
+Message-ID: <358371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358370/commits/2ca6859d93e8e121c18c61b9ac1453177639a106
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358371
+X-GitHub-Login: elikoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curtail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Disables failing test `test_repeated_sleep` that fails because the builder is too busy and takes more than 0.3s more than expected.
 
-diff --git a/pkgs/by-name/cu/curtail/package.nix b/pkgs/by-name/cu/curtail/package.nix
-index 88f0a64df13a..591394d76a06 100644
---- a/pkgs/by-name/cu/curtail/package.nix
-+++ b/pkgs/by-name/cu/curtail/package.nix
-@@ -20,14 +20,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "curtail";
--  version = "1.11.0";
-+  version = "1.11.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "Huluti";
-     repo = "Curtail";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-bN901v2M644EN7tBKN9/kv12AE2XuIPjDSCoohfevFI=";
-+    sha256 = "sha256-IpN1NMIT13icYnflkcZW+aSzw0Nau8UIOP38Kzji3bg=";
-   };
- 
-   nativeBuildInputs = [
+Should fix https://hydra.nixos.org/build/277923804 and https://hydra.nixos.org/build/277926928
+
+Needs 24.11 backport for ZHF #ZurichZHF
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/352882
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358371
+base-commit: 29d19ea0228b22b43a746fd4930cbc23d57043d5

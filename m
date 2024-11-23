@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
-Date: Sat, 23 Nov 2024 19:57:39 +0000
-Message-ID: <357052.c2495637299@nixpkgs.nixlore.dev>
-In-Reply-To: <357052@nixpkgs.nixlore.dev>
-References: <357052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uarray: 0.9.0 -> 0.9.1
+Date: Sat, 23 Nov 2024 21:46:59 +0000
+Message-ID: <356907.merged.1732398419@nixpkgs.nixlore.dev>
+In-Reply-To: <356907@nixpkgs.nixlore.dev>
+References: <356907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#issuecomment-2495637299
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356907
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No idea why [Outpaths (aarch64-darwin)](https://github.com/NixOS/nixpkgs/actions/runs/11986760929/job/33420184004?pr=357052#logs) suddenly fails after rebasing.
-
-Just running it once more fixed it.
+Merged into master as 571df58ae398d27f89a1d4a6e3b662a19b36dc41.

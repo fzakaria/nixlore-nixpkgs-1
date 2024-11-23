@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.tensorly: unbreak (incorrect source hash)
-Date: Sat, 23 Nov 2024 10:01:35 +0000
-Message-ID: <358357.merged.1732356095@nixpkgs.nixlore.dev>
-In-Reply-To: <358357@nixpkgs.nixlore.dev>
-References: <358357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] taizen: fix build
+Date: Sat, 23 Nov 2024 10:02:44 +0000
+Message-ID: <358369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358357
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358369
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 801f67cb6ca2f176ea17e2dc7c0e57f2ee95d61d.
+Bot-based backport to `release-24.11`, triggered by a label in #356288.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358369
+base-commit: 801f67cb6ca2f176ea17e2dc7c0e57f2ee95d61d

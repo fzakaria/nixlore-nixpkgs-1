@@ -1,15 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 13.17 -> 13.18, 14.14 -> 14.15, 15.9 -> 15.10, 16.5 -> 16.6, 17.1 -> 17.2
-Date: Sat, 23 Nov 2024 11:40:52 +0000
-Message-ID: <358213.c2495450505@nixpkgs.nixlore.dev>
-In-Reply-To: <358213@nixpkgs.nixlore.dev>
-References: <358213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-env-json: init at 0.9.1
+Date: Sat, 23 Nov 2024 11:41:12 +0000
+Message-ID: <358140.rc1855178287@nixpkgs.nixlore.dev>
+In-Reply-To: <358140.patch.3dbaadcc5479@nixpkgs.nixlore.dev>
+References: <358140@nixpkgs.nixlore.dev> <358140.patch.3dbaadcc5479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358213#issuecomment-2495450505
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358140#discussion_r1855178287
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do this afternoon. Kinda crowded review queue here :D
+> diff --git a/pkgs/by-name/ba/bash-env-json/package.nix b/pkgs/by-name/ba/bash-env-json/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Export Bash environment as JSON for import into modern shells like Elvish and Nushell ";
+> +    homepage = "https://github.com/tesujimath/bash-env-json";
+> +    mainProgram = "bash-env-json";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ jaredmontoya ];
+
+```suggestion
+    maintainers = with lib.maintainers; [ jaredmontoya ];
+    platforms = lib.platforms.all;
+```

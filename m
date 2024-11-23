@@ -1,49 +1,56 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftpm2nix: fix prefetch regression by downgrading nix
-Date: Sat, 23 Nov 2024 08:50:31 +0000
-Message-ID: <358352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftpm2nix: fix prefetch regression by downgrading nix
+Date: Sat, 23 Nov 2024 08:50:32 +0000
+Message-ID: <358352.patch.11f90295a682@nixpkgs.nixlore.dev>
+In-Reply-To: <358352@nixpkgs.nixlore.dev>
+References: <358352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358352/commits/11f90295a6822c1c1eefc3ad69a7dcc125b78b8e
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Ref: https://github.com/NixOS/nix/issues/11681
-
-I tested multiple Nix versions and 2.19 seems to be the latest working one.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/swift/swiftpm2nix/default.nix   | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358352
-base-commit: 1fb3496b1e5415c1f90a92d3a9de6006b76e043a
+diff --git a/pkgs/development/compilers/swift/swiftpm2nix/default.nix b/pkgs/development/compilers/swift/swiftpm2nix/default.nix
+index 26713860e198..96d1490e8630 100644
+--- a/pkgs/development/compilers/swift/swiftpm2nix/default.nix
++++ b/pkgs/development/compilers/swift/swiftpm2nix/default.nix
+@@ -1,5 +1,17 @@
+-{ lib, stdenv, callPackage, makeWrapper, jq, nix-prefetch-git }:
++{
++  lib,
++  stdenv,
++  callPackage,
++  makeWrapper,
++  jq,
++  nix-prefetch-git,
++  nixVersions,
++}:
+ 
++let
++  # https://github.com/NixOS/nix/issues/11681
++  nix-prefetch-git' = nix-prefetch-git.override { nix = nixVersions.nix_2_19; };
++in
+ stdenv.mkDerivation {
+   name = "swiftpm2nix";
+ 
+@@ -10,7 +22,12 @@ stdenv.mkDerivation {
+   installPhase = ''
+     install -vD ${./swiftpm2nix.sh} $out/bin/swiftpm2nix
+     wrapProgram $out/bin/$name \
+-      --prefix PATH : ${lib.makeBinPath [ jq nix-prefetch-git ]} \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          jq
++          nix-prefetch-git'
++        ]
++      } \
+   '';
+ 
+   preferLocalBuild = true;

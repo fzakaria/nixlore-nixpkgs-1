@@ -1,13 +1,13 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE/SDDM fails to start on NVIDIA proprietary driver v560.35.03 + Kernel 6.11.0 (Could not initialize egl/EGL not available)
-Date: Fri, 22 Nov 2024 16:58:02 +0000
-Message-ID: <344167.closed.1732294682@nixpkgs.nixlore.dev>
-In-Reply-To: <344167@nixpkgs.nixlore.dev>
-References: <344167@nixpkgs.nixlore.dev>
+Subject: Re: frigate requires ffmpeg-full
+Date: Sat, 23 Nov 2024 00:05:22 +0000
+Message-ID: <344114.closed.1732320322@nixpkgs.nixlore.dev>
+In-Reply-To: <344114@nixpkgs.nixlore.dev>
+References: <344114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344167
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344114
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

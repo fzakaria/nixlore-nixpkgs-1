@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_15: 15.4.21 -> 15.4.22, teleport_16: 16.4.6 -> 16.4.8, teleport_17: init at 17.0.1
-Date: Sat, 23 Nov 2024 22:49:54 +0000
-Message-ID: <358048.r2456491233@nixpkgs.nixlore.dev>
-In-Reply-To: <358048@nixpkgs.nixlore.dev>
-References: <358048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quake-injector: init at 06
+Date: Sat, 23 Nov 2024 22:50:10 +0000
+Message-ID: <358031.r2456491251@nixpkgs.nixlore.dev>
+In-Reply-To: <358031@nixpkgs.nixlore.dev>
+References: <358031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358048#pullrequestreview-2456491233
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358031#pullrequestreview-2456491251
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

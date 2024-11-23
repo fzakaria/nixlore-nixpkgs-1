@@ -1,23 +1,17 @@
 From: "rytswd" <rytswd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubernetes-kcp: init at 0.26.0
-Date: Sat, 23 Nov 2024 22:50:38 +0000
-Message-ID: <357444.c2495678819@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 22:59:19 +0000
+Message-ID: <357444.c2495680583@nixpkgs.nixlore.dev>
 In-Reply-To: <357444@nixpkgs.nixlore.dev>
 References: <357444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357444#issuecomment-2495678819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357444#issuecomment-2495680583
 X-GitHub-Login: rytswd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer, @steeleduncan -- regarding your points:
+@Aleksanaa Thanks for the review! I made the suggested changes and a few adjustments (namely argument for `stdenv` ~~and additional binaries of kubectl plugins~~).
 
-> By the way, it probably makes sense to
-> 
-> - remove the various TODOs and comments in the derivation
-> - specify platforms in the meta? (I don't know if this is common for go derivations)
-
-I kept the TODO items as those are something we should handle for proper feature parity (it may be a stretch to call this a feature, but nonetheless a difference from the official binary).
-As to the platform, this should work on both nixos and darwin, so I suppose this can be left as is.
+I also went ahead to squash the code change commits into a single commit. My understanding is that I will need to keep the contributor addition commit separate, so that was kept as is. Rebase / squash / force-push made it difficult to see the diff, but I hope this one is simple enough to wrap your head around the change 🙏

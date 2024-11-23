@@ -1,21 +1,23 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nixos/lxc/container: allow useDhcp with LXC containers
-Date: Sat, 23 Nov 2024 17:59:43 +0000
-Message-ID: <358519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.rich: 13.8.1 -> 13.9.4
+Date: Sat, 23 Nov 2024 18:00:38 +0000
+Message-ID: <358520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358519
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358520
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/347283 changed the default to exclude non-physical network Kind, but that unfortunately also includes `veth` which LXC uses for its network interfaces. Re-enable that functionality so users can use networkd with useDHCP.
+Diff: https://github.com/Textualize/rich/compare/refs/tags/v13.8.1...v13.9.4
+
+Changelog: https://github.com/Textualize/rich/blob/v13.9.4/CHANGELOG.md
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,7 +35,7 @@ https://github.com/NixOS/nixpkgs/pull/347283 changed the default to exclude non-
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -43,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358519
-base-commit: 4343b4f09f82db643d5882ce5116c69476189c3e
+GitHub: https://github.com/NixOS/nixpkgs/pull/358520
+base-commit: 6d8541b69c850cbb3accae50f16da8c5c1547d34

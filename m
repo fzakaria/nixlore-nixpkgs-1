@@ -1,15 +1,40 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzfse: modernize derivation
-Date: Fri, 22 Nov 2024 16:18:54 +0000
-Message-ID: <348766.merged.1732292334@nixpkgs.nixlore.dev>
-In-Reply-To: <348766@nixpkgs.nixlore.dev>
-References: <348766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdf2image: fix providing of `poppler_utils`
+Date: Sat, 23 Nov 2024 13:44:40 +0000
+Message-ID: <348783.c2495484735@nixpkgs.nixlore.dev>
+In-Reply-To: <348783@nixpkgs.nixlore.dev>
+References: <348783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348766
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348783#issuecomment-2495484735
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 964bdaac30576b11095b3a7105791259d86c6283.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 348783`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- open-webui
+- open-webui.dist
+- paperless-ngx
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pdf2image
+- python311Packages.pdf2image.dist
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdf2image
+- python312Packages.pdf2image.dist
+- python312Packages.unstructured
+- python312Packages.unstructured.dist

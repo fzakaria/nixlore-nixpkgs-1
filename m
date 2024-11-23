@@ -1,17 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "schnow265" <schnow265@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] deno.fetchDeps: init
-Date: Sat, 23 Nov 2024 21:46:10 +0000
-Message-ID: <358252.c2495663625@nixpkgs.nixlore.dev>
-In-Reply-To: <358252@nixpkgs.nixlore.dev>
-References: <358252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goread: 1.6.5 -> 1.7.0
+Date: Sat, 23 Nov 2024 21:48:32 +0000
+Message-ID: <358294.r2456483490@nixpkgs.nixlore.dev>
+In-Reply-To: <358294@nixpkgs.nixlore.dev>
+References: <358294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358252#issuecomment-2495663625
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358294#pullrequestreview-2456483490
+X-GitHub-Login: schnow265
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd suggest opening an issue upstream and establish some reproducibility guarantees (if upstream is willing)
+Approved.
 
-The author of the previous PR has already made upstream incorporate a number of reproducibility guarantees. Now I'm just testing whether it is completely reliable just yet
+Reviewed-by: schnow265 <schnow265@users.noreply.github.com>

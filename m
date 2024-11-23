@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "30be" <30be@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.murmurhash: 1.0.10 -> 1.0.11
-Date: Sat, 23 Nov 2024 14:02:31 +0000
-Message-ID: <358301.merged.1732370551@nixpkgs.nixlore.dev>
-In-Reply-To: <358301@nixpkgs.nixlore.dev>
-References: <358301@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lunarvim - Alias neovim is still in node-packages.nix
+Date: Sat, 23 Nov 2024 14:03:02 +0000
+Message-ID: <358317.closed.1732370582@nixpkgs.nixlore.dev>
+In-Reply-To: <358317@nixpkgs.nixlore.dev>
+References: <358317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358301
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358317
+X-GitHub-Login: 30be
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a507fe86c632db1e3aace783df726d889828496e.
+Closed.

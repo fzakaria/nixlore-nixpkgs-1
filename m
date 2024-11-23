@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: enable tests on darwin
-Date: Sat, 23 Nov 2024 20:04:12 +0000
-Message-ID: <358248.merged.1732392252@nixpkgs.nixlore.dev>
-In-Reply-To: <358248@nixpkgs.nixlore.dev>
-References: <358248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix MKL build
+Date: Sat, 23 Nov 2024 20:04:29 +0000
+Message-ID: <358555.r2456470567@nixpkgs.nixlore.dev>
+In-Reply-To: <358555@nixpkgs.nixlore.dev>
+References: <358555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358248
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358555#pullrequestreview-2456470567
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5ec5cdaffa3834ab6a8fb93214c94d0716c5327a.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

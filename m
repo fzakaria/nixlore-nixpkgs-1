@@ -1,50 +1,137 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] retroarch: refactor
-Date: Sat, 23 Nov 2024 11:44:46 +0000
-Message-ID: <358405@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] libretro-core-info: move to pkgs/by-name, format with nixfmt-rfc-style
+Date: Sat, 23 Nov 2024 11:44:47 +0000
+Message-ID: <358405.patch.e34cd11e1dce@nixpkgs.nixlore.dev>
+In-Reply-To: <358405@nixpkgs.nixlore.dev>
+References: <358405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405/commits/e34cd11e1dce71f9f5696e261ffdd6aafb44d804
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Move all RetroArch related packages to `pkgs/by-name`
-- Rename `retroarchFull` to `retroarch-full` and `retroarchBare` to `retroarch-bare` (also add aliases to the old names)
-- Add `retroarch.withCores` helper to make it easier to add cores to RetroArch and it is more inline with e.g.: `python3.withPackages`
-- Add `retroarch-free`, a derivation of RetroArch with only free cores (e.g.: can be built in OfBorg)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/retroarch/cores.nix             |  1 -
+ .../retroarch/libretro-core-info.nix          | 38 ------------------
+ .../by-name/li/libretro-core-info/package.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 39 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/retroarch/libretro-core-info.nix
+ create mode 100644 pkgs/by-name/li/libretro-core-info/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358405
-base-commit: f22e732cda2a2ec84d81a9e4ee8e8be1f5265ff2
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index 61097042e33f..6db990141d88 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   newScope,
+-  fetchFromGitHub,
+ }:
+ 
+ lib.makeScope newScope (self: {
+diff --git a/pkgs/applications/emulators/retroarch/libretro-core-info.nix b/pkgs/applications/emulators/retroarch/libretro-core-info.nix
+deleted file mode 100644
+index 3e11deb4b40f..000000000000
+--- a/pkgs/applications/emulators/retroarch/libretro-core-info.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, gitUpdater
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "libretro-core-info";
+-  version = "1.19.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "libretro";
+-    repo = "libretro-core-info";
+-    rev = "v${version}";
+-    hash = "sha256-dMMX9i2xPKay6BKC52fYxElcGSllHkSZyOXX/t3l6Io=";
+-  };
+-
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    # By default install in $(PREFIX)/share/libretro/info
+-    # that is not in RetroArch's core info path
+-    "INSTALLDIR=$(PREFIX)/share/retroarch/cores"
+-  ];
+-
+-  dontBuild = true;
+-
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
+-
+-  meta = with lib; {
+-    description = "Libretro's core info files";
+-    homepage = "https://libretro.com";
+-    license = licenses.mit;
+-    maintainers = with maintainers; teams.libretro.members ++ [ ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/by-name/li/libretro-core-info/package.nix b/pkgs/by-name/li/libretro-core-info/package.nix
+new file mode 100644
+index 000000000000..cf9e84832c73
+--- /dev/null
++++ b/pkgs/by-name/li/libretro-core-info/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "libretro-core-info";
++  version = "1.19.0";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "libretro-core-info";
++    rev = "v${version}";
++    hash = "sha256-dMMX9i2xPKay6BKC52fYxElcGSllHkSZyOXX/t3l6Io=";
++  };
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    # By default install in $(PREFIX)/share/libretro/info
++    # that is not in RetroArch's core info path
++    "INSTALLDIR=$(PREFIX)/share/retroarch/cores"
++  ];
++
++  dontBuild = true;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = with lib; {
++    description = "Libretro's core info files";
++    homepage = "https://libretro.com";
++    license = licenses.mit;
++    maintainers = with maintainers; teams.libretro.members ++ [ ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7543000e7961..e776a47db688 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1482,8 +1482,6 @@ with pkgs;
+ 
+   libretro = recurseIntoAttrs (callPackage ../applications/emulators/retroarch/cores.nix { });
+ 
+-  libretro-core-info = callPackage ../applications/emulators/retroarch/libretro-core-info.nix { };
+-
+   kodi-retroarch-advanced-launchers =
+     callPackage ../applications/emulators/retroarch/kodi-advanced-launchers.nix { };
+ 

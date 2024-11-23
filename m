@@ -1,27 +1,26 @@
-From: "james-atkins" <james-atkins@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] WIP: archivebox: 0.7.2 -> 0.8.6rc3; nixos/archivebox: init
-Date: Sat, 23 Nov 2024 05:38:16 +0000
-Message-ID: <354836.rc1855090276@nixpkgs.nixlore.dev>
-In-Reply-To: <354836.patch.d868e315fa43@nixpkgs.nixlore.dev>
-References: <354836@nixpkgs.nixlore.dev> <354836.patch.d868e315fa43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikoplay: init at 1.0.3
+Date: Sat, 23 Nov 2024 06:21:01 +0000
+Message-ID: <354929.rc1855130910@nixpkgs.nixlore.dev>
+In-Reply-To: <354929.rc1853442592@nixpkgs.nixlore.dev>
+References: <354929@nixpkgs.nixlore.dev> <354929.rc1853442592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354836#discussion_r1855090276
-X-GitHub-Login: james-atkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354929#discussion_r1855130910
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/archivebox.nix b/nixos/modules/services/web-apps/archivebox.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +
-> +        RestrictAddressFamilies = [
-> +          "AF_UNIX"
-> +          "AF_INET"
-> +          "AF_INET6"
-> +          "AF_NETLINK"
-> +        ];
-> +        RestrictNamespaces = true;
+> diff --git a/pkgs/by-name/ki/kikoplay/qhttpengine.nix b/pkgs/by-name/ki/kikoplay/qhttpengine.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  lib,
+> +  cmake,
+> +  qt5,
+> +}:
+> +stdenv.mkDerivation rec {
 
-From past experience, RestrictNamespaces = true breaks the chromium sandbox so that extractor won't run. I think MemoryDenyWriteExecute = true breaks chromium too.
+The `qhttpengine` package hasn't had an update over the last 6 years. It should not be used in any other package than KikoPlay.

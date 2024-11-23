@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05] vuze: mark insecure
-Date: Sat, 23 Nov 2024 04:49:02 +0000
-Message-ID: <358314.merged.1732337342@nixpkgs.nixlore.dev>
-In-Reply-To: <358314@nixpkgs.nixlore.dev>
-References: <358314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-nixhash: 2023-01-09 -> 2024-11-20
+Date: Sat, 23 Nov 2024 04:50:49 +0000
+Message-ID: <358261.r2456286138@nixpkgs.nixlore.dev>
+In-Reply-To: <358261@nixpkgs.nixlore.dev>
+References: <358261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358314
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358261#pullrequestreview-2456286138
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 9fc8d2f9896fc7121868e8b3a378423b61be2a39.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

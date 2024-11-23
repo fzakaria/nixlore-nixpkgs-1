@@ -1,57 +1,39 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hyprland: 0.45.0 -> 0.45.2
-Date: Sat, 23 Nov 2024 11:43:53 +0000
-Message-ID: <358404.patch.5af83619bbf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hyprlandPlugins.hyprscroller: 0-unstable-2024-11-09 -> 0-unstable-2024-11-23
+Date: Sat, 23 Nov 2024 11:43:54 +0000
+Message-ID: <358404.patch.4e305c3a5454@nixpkgs.nixlore.dev>
 In-Reply-To: <358404@nixpkgs.nixlore.dev>
 References: <358404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358404/commits/5af83619bbf5998bcbc28e80342b754c2574a538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358404/commits/4e305c3a5454b91fb2ef955d466d3f912ec980f7
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
- pkgs/by-name/hy/hyprland/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ .../hyprwm/hyprland-plugins/hyprscroller.nix                | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index c7170f8c905e..c12aedc68e49 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "main",
--  "commit_hash": "a425fbebe4cf4238e48a42f724ef2208959d66cf",
--  "commit_message": "version: bump to 0.45.0",
--  "date": "2024-11-09",
--  "tag": "v0.45.0"
-+  "branch": "v0.45.2-b",
-+  "commit_hash": "12f9a0d0b93f691d4d9923716557154d74777b0a",
-+  "commit_message": "[gha] Nix: update inputs",
-+  "date": "2024-11-19",
-+  "tag": "v0.45.2"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index 7fdf15bf59e8..d144b31b1031 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -82,14 +82,14 @@ assert assertMsg (!hidpiXWayland)
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
+index d530a462060c..438f3bc989e7 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
+@@ -9,13 +9,13 @@
  
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.45.0";
-+  version = "0.45.2";
+ mkHyprlandPlugin hyprland {
+   pluginName = "hyprscroller";
+-  version = "0-unstable-2024-11-09";
++  version = "0-unstable-2024-11-23";
  
    src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-//Ib7gXCA8jq8c+QGTTIO0oH0rUYYBXGp8sqpI1jlhA=";
-+    hash = "sha256-1pNsLGNStCFjXiBc2zMUxKzKk45CePTf+GwKlzTmrCY=";
+     owner = "dawsers";
+     repo = "hyprscroller";
+-    rev = "556e01458ba26aa63253ae590a6aa8b2601ecf03";
+-    hash = "sha256-lILkkTNwPxMvfYNpusbakl2BW4lvNUZcIputwAfHHAE=";
++    rev = "f1e09fd86d0fff30aff0b9ca2e429c7331bab5ac";
++    hash = "sha256-5j7IqHKiXfmaq193ltGX4/150NA1YWNXNB1GIFwEfuc=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ cmake ];

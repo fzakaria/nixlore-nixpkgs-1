@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue: 0.10.1 -> 0.11.0
-Date: Sat, 23 Nov 2024 02:24:52 +0000
-Message-ID: <357449.c2495226332@nixpkgs.nixlore.dev>
-In-Reply-To: <357449@nixpkgs.nixlore.dev>
-References: <357449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.forecast-solar: 3.1.0 -> 4.0.0
+Date: Sat, 23 Nov 2024 04:11:23 +0000
+Message-ID: <357438.merged.1732335083@nixpkgs.nixlore.dev>
+In-Reply-To: <357438@nixpkgs.nixlore.dev>
+References: <357438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357449#issuecomment-2495226332
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357438
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4869
+Merged into master as d2c8c3a358c92ac5edadbed23ce8b31986e7a473.

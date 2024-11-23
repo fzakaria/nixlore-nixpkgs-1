@@ -1,22 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
-Date: Sat, 23 Nov 2024 14:27:28 +0000
-Message-ID: <358316.c2495496864@nixpkgs.nixlore.dev>
-In-Reply-To: <358316@nixpkgs.nixlore.dev>
-References: <358316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/postgresql: update docs with extraPlugins to extensions rename
+Date: Sat, 23 Nov 2024 14:28:45 +0000
+Message-ID: <358162.merged.1732372125@nixpkgs.nixlore.dev>
+In-Reply-To: <358162@nixpkgs.nixlore.dev>
+References: <358162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#issuecomment-2495496864
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358162
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ nix build -f default.nix gama-tui tcount gocovsh golds pkgsite --print-out-paths --no-link
-/nix/store/xmx7bg5rlpfgd24bn9z9g2052plhyh3p-gama-tui-1.1.4-unstable-2024-09-05
-/nix/store/wma3fhfnynykr5ynwhq2h5jcpkh275bd-tcount-0-unstable-2023-04-20
-/nix/store/wr7xwn521xqc99shc7mjgzshjpjs3818-gocovsh-0.6.1
-/nix/store/v6l3qa58lmam0nvng32xp7a1rnn5382f-golds-0.7.1
-/nix/store/injqnlfzczjrzx0lap3s29v1rggk1jhs-pkgsite-0-unstable-2024-11-13
-```
+Merged into release-24.11 as 0aabe80743b7497323e8ecd7288d43c2b96288f0.

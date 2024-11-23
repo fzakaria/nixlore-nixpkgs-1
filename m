@@ -1,15 +1,17 @@
-From: "klausweiss" <klausweiss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: steam-fhsenv-rootfs
-Date: Sat, 23 Nov 2024 02:08:44 +0000
-Message-ID: <357426.closed.1732327724@nixpkgs.nixlore.dev>
-In-Reply-To: <357426@nixpkgs.nixlore.dev>
-References: <357426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cue: 0.10.1 -> 0.11.0
+Date: Sat, 23 Nov 2024 02:24:52 +0000
+Message-ID: <357449.c2495226332@nixpkgs.nixlore.dev>
+In-Reply-To: <357449@nixpkgs.nixlore.dev>
+References: <357449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357426
-X-GitHub-Login: klausweiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357449#issuecomment-2495226332
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4869

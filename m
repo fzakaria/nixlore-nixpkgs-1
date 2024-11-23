@@ -1,27 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lnav: add a few missing dependencies
-Date: Sat, 23 Nov 2024 17:02:44 +0000
-Message-ID: <357675.rc1855227872@nixpkgs.nixlore.dev>
-In-Reply-To: <357675.rc1855226974@nixpkgs.nixlore.dev>
-References: <357675@nixpkgs.nixlore.dev> <357675.rc1855226974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: use pandoc 3.5
+Date: Sat, 23 Nov 2024 17:54:42 +0000
+Message-ID: <357687.rc1855237716@nixpkgs.nixlore.dev>
+In-Reply-To: <357687.rc1853628572@nixpkgs.nixlore.dev>
+References: <357687@nixpkgs.nixlore.dev> <357687.rc1853628572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357675#discussion_r1855227872
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357687#discussion_r1855237716
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
-> @@ -1,17 +1,21 @@
-> [...]
-> +  autoconf,
-> +  automake,
-> +  curl,
-> +  buildPackages,
-> +  re2c,
-> +  gpm,
-> +  libarchive,
-> +  nix-update-script,
+> diff --git a/pkgs/by-name/pa/pandoc/package.nix b/pkgs/by-name/pa/pandoc/package.nix
+> @@ -1,8 +1,8 @@
+> -{ stdenv, lib, haskellPackages, haskell, removeReferencesTo, installShellFiles }:
+> +{ stdenv, lib, haskellPackages, haskell, removeReferencesTo, installShellFiles, pandoc-cli ? haskellPackages.pandoc-cli }:
 
-done
+True. Then I guess the current state of the PR is basically fine?

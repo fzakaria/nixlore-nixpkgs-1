@@ -1,15 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gst-plugins-rs on aarch64-linux
-Date: Mon, 18 Nov 2024 01:40:38 +0000
-Message-ID: <299612.closed.1731894038@nixpkgs.nixlore.dev>
-In-Reply-To: <299612@nixpkgs.nixlore.dev>
-References: <299612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hydrogram: init at 0.1.4
+Date: Sat, 23 Nov 2024 11:17:04 +0000
+Message-ID: <299966.c2495444040@nixpkgs.nixlore.dev>
+In-Reply-To: <299966@nixpkgs.nixlore.dev>
+References: <299966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299612
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966#issuecomment-2495444040
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build python311Packages.hydrogram python312Packages.hydrogram

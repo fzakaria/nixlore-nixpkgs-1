@@ -1,49 +1,83 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <vincent.haupert@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] codecov-cli: init at 9.1.1
-Date: Sat, 23 Nov 2024 16:39:40 +0000
-Message-ID: <358490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.test-results-parser: init at 0.5.1
+Date: Sat, 23 Nov 2024 16:39:41 +0000
+Message-ID: <358490.patch.1182f0c3e2d9@nixpkgs.nixlore.dev>
+In-Reply-To: <358490@nixpkgs.nixlore.dev>
+References: <358490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358490/commits/1182f0c3e2d9a2fbfc50e189d8aabf19c5126a5a
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds two packages, `codecov-cli` and its dependency `test-results-parser`. NB: `codecov-cli` is free software, while `test-results-parser` is not.
-
-Tested with the `binary` option of the [Codecov GitHub action](https://github.com/codecov/codecov-action) using a NixOS self-hosted GitHub runner.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../test-results-parser/default.nix           | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/test-results-parser/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358490
-base-commit: d74689ac642e8e35522030e54a64d44ed2391ab9
+diff --git a/pkgs/development/python-modules/test-results-parser/default.nix b/pkgs/development/python-modules/test-results-parser/default.nix
+new file mode 100644
+index 000000000000..c14c5cff4180
+--- /dev/null
++++ b/pkgs/development/python-modules/test-results-parser/default.nix
+@@ -0,0 +1,44 @@
++{
++  buildPythonPackage,
++  fetchPypi,
++  lib,
++  pytestCheckHook,
++  rustPlatform,
++}:
++
++buildPythonPackage rec {
++  pname = "test-results-parser";
++  version = "0.5.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "test_results_parser";
++    hash = "sha256-DaUSTu4Hg9SbJwBd3PlMcIAm/o63Q1yM5E7dVxbOwM8=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit pname version src;
++    hash = "sha256-dhreAWm/Hses/N3XocYX7IZru9nYJqDrmTnJPkKaOwY=";
++  };
++
++  nativeBuildInputs = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ];
++
++  pythonImpotsCheck = [
++    "test_results_parser"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Codecov test results parser";
++    homepage = "https://github.com/codecov/test-results-parser";
++    license = lib.licenses.fsl11Asl20;
++    maintainers = with lib.maintainers; [ veehaitch ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 27e56d5cfedb..fe4356581467 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15767,6 +15767,8 @@ self: super: with self; {
+ 
+   tesserocr = callPackage ../development/python-modules/tesserocr { };
+ 
++  test-results-parser = callPackage ../development/python-modules/test-results-parser { };
++
+   testcontainers = callPackage ../development/python-modules/testcontainers { };
+ 
+   testfixtures = callPackage ../development/python-modules/testfixtures { };

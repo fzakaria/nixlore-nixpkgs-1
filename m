@@ -1,8 +1,8 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.11.12.08.02.stable_02 -> 0.2024.11.19.08.02.stable_01
-Date: Sat, 23 Nov 2024 13:55:47 +0000
-Message-ID: <358422.closed.1732370147@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 13:55:51 +0000
+Message-ID: <358422.reopened.1732370151@nixpkgs.nixlore.dev>
 In-Reply-To: <358422@nixpkgs.nixlore.dev>
 References: <358422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

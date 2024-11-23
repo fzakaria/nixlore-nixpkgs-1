@@ -1,88 +1,39 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.flask-webtest: init at 0.1.4
+Subject: [PATCH 1/1] squeezelite: 2.0.0.1488 -> 2.0.0.1504
 Date: Sat, 23 Nov 2024 09:03:44 +0000
-Message-ID: <358353.patch.e459940e24a3@nixpkgs.nixlore.dev>
-In-Reply-To: <358353@nixpkgs.nixlore.dev>
-References: <358353@nixpkgs.nixlore.dev>
+Message-ID: <358354.patch.096089fe4785@nixpkgs.nixlore.dev>
+In-Reply-To: <358354@nixpkgs.nixlore.dev>
+References: <358354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358353/commits/e459940e24a329aae5d8d921a64486a3772ba4f0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358354/commits/096089fe47850f9049e8fdda08d4aab2803f481e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45cc7f418109740a59d000a10b6490898e65be13)
 ---
- .../python-modules/flask-webtest/default.nix  | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-webtest/default.nix
+ pkgs/by-name/sq/squeezelite/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-webtest/default.nix b/pkgs/development/python-modules/flask-webtest/default.nix
-new file mode 100644
-index 000000000000..48fad5c4ebe8
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-webtest/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  flask,
-+  webtest,
-+  blinker,
-+  flask-sqlalchemy,
-+  greenlet,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flask-webtest";
-+  version = "0.1.4";
-+  pyproject = true;
-+
-+  # Pypi tarball doesn't include version.py
-+  src = fetchFromGitHub {
-+    owner = "level12";
-+    repo = "flask-webtest";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-4USNT6HYh49v+euCePYkL1gR6Ul8C0+/xanuYGxKpfM=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    flask
-+    webtest
-+    blinker
-+  ];
-+
-+  nativeCheckInputs = [
-+    flask-sqlalchemy
-+    greenlet
-+  ];
-+
-+  pythonImportsCheck = [ "flask_webtest" ];
-+
-+  meta = with lib; {
-+    description = "Utilities for testing Flask applications with WebTest";
-+    homepage = "https://github.com/level12/flask-webtest";
-+    changelog = "https://github.com/level12/flask-webtest/blob/${src.rev}/changelog.rst";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ erictapen ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfa1e95418c4..a23d41d033e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4692,6 +4692,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/sq/squeezelite/package.nix b/pkgs/by-name/sq/squeezelite/package.nix
+index 5a07d3da948d..2640f3675c54 100644
+--- a/pkgs/by-name/sq/squeezelite/package.nix
++++ b/pkgs/by-name/sq/squeezelite/package.nix
+@@ -40,13 +40,13 @@ stdenv.mkDerivation {
+   pname = binName;
+   # versions are specified in `squeezelite.h`
+   # see https://github.com/ralph-irving/squeezelite/issues/29
+-  version = "2.0.0.1488";
++  version = "2.0.0.1504";
  
-   flask-versioned = callPackage ../development/python-modules/flask-versioned { };
+   src = fetchFromGitHub {
+     owner = "ralph-irving";
+     repo = "squeezelite";
+-    rev = "0e85ddfd79337cdc30b7d29922b1d790600bb6b4";
+-    hash = "sha256-FGqo/c74JN000w/iRnvYUejqnYGDzHNZu9pEmR7yR3s=";
++    rev = "54e39690d9882d56c56fbdced4661abce7d8beff";
++    hash = "sha256-+NjCykWlru8y1Iy3uLvO87NcoFvcggCaEnajXRxKYno=";
+   };
  
-+  flask-webtest = callPackage ../development/python-modules/flask-webtest { };
-+
-   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
- 
-   flatbuffers = callPackage ../development/python-modules/flatbuffers {
+   buildInputs =

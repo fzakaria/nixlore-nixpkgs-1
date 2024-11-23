@@ -1,38 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gdal: remove unnecessary disabled tests
-Date: Sat, 23 Nov 2024 10:46:12 +0000
-Message-ID: <358389.patch.b317c4ab2e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gdal: disable flaky tests
+Date: Sat, 23 Nov 2024 10:46:13 +0000
+Message-ID: <358389.patch.50f4cea4603e@nixpkgs.nixlore.dev>
 In-Reply-To: <358389@nixpkgs.nixlore.dev>
 References: <358389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358389/commits/b317c4ab2e60ce78ce4a604e3473dc34d19cef51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358389/commits/50f4cea4603e2752bb0ecadf9e8b3c75e40d774b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Were fixed in previous versions.
+Disabling a few tests that have been reported by various users and
+upstream to be inconsistent to avoid transient failures and triggering
+rebuilds.
 
-(cherry picked from commit 15b9239b091307d0d319d46f7adf75e9153f179f)
+(cherry picked from commit a413763d8856a7a49ee777ac076b28c8502fba69)
 ---
- pkgs/development/libraries/gdal/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/libraries/gdal/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 2085d2f2e14e..a339951b7294 100644
+index a339951b7294..b33641a3442a 100644
 --- a/pkgs/development/libraries/gdal/default.nix
 +++ b/pkgs/development/libraries/gdal/default.nix
-@@ -285,12 +285,6 @@ stdenv.mkDerivation (finalAttrs: {
-       "test_sentinel2_zipped"
-       # tries to call unwrapped executable
-       "test_SetPROJAuxDbPaths"
--      # fixed and renamed in 3.8.0RC1
--      # https://github.com/OSGeo/gdal/commit/c8b471ca1e6318866ff668d2b57bb6f076e3ae29
--      "test_visoss_6"
--      # failing with PROJ 9.3.1
--      # https://github.com/OSGeo/gdal/issues/8908
--      "test_osr_esri_28"
+@@ -288,6 +288,11 @@ stdenv.mkDerivation (finalAttrs: {
        # failing for unknown reason
        # https://github.com/OSGeo/gdal/pull/10806#issuecomment-2362054085
        "test_ogr_gmlas_billion_laugh"
++      # Flaky on hydra, collected in https://github.com/NixOS/nixpkgs/pull/327323.
++      "test_ogr_gmlas_huge_processing_time"
++      "test_ogr_gpkg_background_rtree_build"
++      "test_vsiaz_fake_write"
++      "test_vsioss_6"
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
+       # likely precision-related expecting x87 behaviour

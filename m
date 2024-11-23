@@ -1,22 +1,17 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "rwxg" <rwxg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iterm2: 3.5.4 -> 3.5.10
-Date: Sat, 23 Nov 2024 19:35:10 +0000
-Message-ID: <357721.c2495631663@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 19:42:34 +0000
+Message-ID: <357721.c2495633617@nixpkgs.nixlore.dev>
 In-Reply-To: <357721@nixpkgs.nixlore.dev>
 References: <357721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357721#issuecomment-2495631663
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357721#issuecomment-2495633617
+X-GitHub-Login: rwxg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 335 commits from the release-24.11 branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the release-24.11 branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to release-24.11
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-24.11 HEAD)
-  git rebase --onto 1d95cb5fa7a38717172e090d54338ca8daef8a86 8d48200ead5adea71485965f92405575c66dab04
-  git push --force-with-lease
-  ```
+> Please change the target branch of the PR to `master`. You are currently targeting a release-branch.
+
+I based my change off of the `24.11-darwin` release branch, changing the target to `master` added all commits in the darwin-branch to this PR as you see. This doesn't seem right, please advise - should I have done something different since this is a darwin-specific package?

@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftpm2nix: use nurl instead of nix-prefetch-git
-Date: Sat, 23 Nov 2024 20:16:10 +0000
-Message-ID: <358546.c2495642831@nixpkgs.nixlore.dev>
-In-Reply-To: <358546@nixpkgs.nixlore.dev>
-References: <358546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwall: 0.1.8 -> 0.1.9
+Date: Sat, 23 Nov 2024 20:16:17 +0000
+Message-ID: <358466.c2495642863@nixpkgs.nixlore.dev>
+In-Reply-To: <358466@nixpkgs.nixlore.dev>
+References: <358466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358546#issuecomment-2495642831
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358466#issuecomment-2495642863
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+@NixOS/nixpkgs-merge-bot merge

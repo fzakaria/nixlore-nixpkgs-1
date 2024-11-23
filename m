@@ -1,16 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] patchance, raysession: fix pipewire compatibility
-Date: Sat, 23 Nov 2024 09:29:43 +0000
-Message-ID: <353201.c2495415847@nixpkgs.nixlore.dev>
-In-Reply-To: <353201@nixpkgs.nixlore.dev>
-References: <353201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] contour: 0.4.3.6442 -> 0.5.1.7247
+Date: Sat, 23 Nov 2024 10:39:23 +0000
+Message-ID: <353255.c2495433916@nixpkgs.nixlore.dev>
+In-Reply-To: <353255@nixpkgs.nixlore.dev>
+References: <353255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353201#issuecomment-2495415847
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353255#issuecomment-2495433916
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358362
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353255`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- contour
+- contour.terminfo
+- glaze
+- libunicode
+- termbench-pro

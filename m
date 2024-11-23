@@ -1,42 +1,15 @@
-From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.eio:_1.1_=E2=86=92_1.2?=
-Date: Sat, 23 Nov 2024 13:26:09 +0000
-Message-ID: <358430.patch.af0407520874@nixpkgs.nixlore.dev>
-In-Reply-To: <358430@nixpkgs.nixlore.dev>
-References: <358430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] moonlight-qt: fix build on x86_64-darwin
+Date: Sat, 23 Nov 2024 13:26:33 +0000
+Message-ID: <358413.c2495479562@nixpkgs.nixlore.dev>
+In-Reply-To: <358413@nixpkgs.nixlore.dev>
+References: <358413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358430/commits/af0407520874cb3491f865ba26cdf8dbb5c9b99b
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358413#issuecomment-2495479562
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/eio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
-index 3b3c728fb0c3..422f3449f1e6 100644
---- a/pkgs/development/ocaml-modules/eio/default.nix
-+++ b/pkgs/development/ocaml-modules/eio/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , ocaml
--, version ? if lib.versionAtLeast ocaml.version "5.1" then "1.1" else "0.12"
-+, version ? if lib.versionAtLeast ocaml.version "5.1" then "1.2" else "0.12"
- , buildDunePackage
- , bigstringaf
- , cstruct
-@@ -23,9 +23,9 @@ let
-       minimalOCamlVersion = "5.0";
-       hash = "sha256-2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
-     };
--    "1.1" = {
-+    "1.2" = {
-       minimalOCamlVersion = "5.1";
--      hash = "sha256-NGEEiEB38UCzV04drMwCISlgxu/reTyAPj5ri6/qD6s=";
-+      hash = "sha256-N5LpEr2NSUuy449zCBgl5NISsZcM8sHxspZsqp/WvEA=";
-     };
-   }."${version}";
- in
+Fix moonlight-qt x86_64-darwin build on nixpkgs-24.11-darwin branch https://hydra.nixos.org/build/278965892/nixlog/1

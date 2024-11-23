@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.halohome: 0.5.0 -> 0.6.0
-Date: Sat, 23 Nov 2024 14:01:32 +0000
-Message-ID: <358304.merged.1732370492@nixpkgs.nixlore.dev>
-In-Reply-To: <358304@nixpkgs.nixlore.dev>
-References: <358304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.app-model: 0.3.0 -> 0.3.1
+Date: Sat, 23 Nov 2024 14:01:41 +0000
+Message-ID: <358237.r2456412053@nixpkgs.nixlore.dev>
+In-Reply-To: <358237@nixpkgs.nixlore.dev>
+References: <358237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358304
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358237#pullrequestreview-2456412053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c5bea9bd233b1a10f63b783a6f25c04f06d8d7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

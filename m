@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] postgresql: add new feature options
-Date: Sat, 23 Nov 2024 17:27:41 +0000
-Message-ID: <358238.merged.1732382861@nixpkgs.nixlore.dev>
-In-Reply-To: <358238@nixpkgs.nixlore.dev>
-References: <358238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-bitcoinlib: rename from bitcoinlib
+Date: Sat, 23 Nov 2024 17:28:15 +0000
+Message-ID: <358492.r2456445045@nixpkgs.nixlore.dev>
+In-Reply-To: <358492@nixpkgs.nixlore.dev>
+References: <358492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358238
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358492#pullrequestreview-2456445045
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b2d36329d5e6ab4911644337e6c041cc8b1a5e34.
+Please also change the attribute name in `pkgs/top-level/python-packages.nix` and replace all occurrences treewide.

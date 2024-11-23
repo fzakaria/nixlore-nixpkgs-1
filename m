@@ -1,29 +1,33 @@
-From: "jmickelin" <jmickelin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prusa-slicer: 2.8.0 -> 2.8.1
-Date: Sat, 23 Nov 2024 19:13:43 +0000
-Message-ID: <358215.c2495625578@nixpkgs.nixlore.dev>
-In-Reply-To: <358215@nixpkgs.nixlore.dev>
-References: <358215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytenable: 1.5.3 -> 1.6.0
+Date: Sat, 23 Nov 2024 19:17:06 +0000
+Message-ID: <358542.c2495626465@nixpkgs.nixlore.dev>
+In-Reply-To: <358542@nixpkgs.nixlore.dev>
+References: <358542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358215#issuecomment-2495625578
-X-GitHub-Login: jmickelin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358542#issuecomment-2495626465
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading through your patch, it seems you arrived at pretty much the same conclusions, although we solved them differently: Disabling the broken `FindEigen3` module, adding the right include directories for `dbus-1` and fixing the linking issues with `boost`, and then linking to `OpenSSL` as per the patches in the previous version. 
+## `nixpkgs-review` result
 
-For the `boost` one, note that using `BOOST_LOG_DYN_LINK` just happens to solve the error by chance (I think because it's deferring the compile-time linking to runtime, where the `.so` is available), and that the main cause is that CMake just isn't aware that the libraries are needed in some of the files. For the record, Nix has an easier method to define such flags: Rather than patching the CMake files, you can add it to `cmakeFlags` in the derivation:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-  cmakeFlags = ... ++ [ "-DCMAKE_CXX_FLAGS=-DBOOST_LOG_DYN_LINK" ];
-```
+Command: `nixpkgs-review pr 358542`
 
-I also suggest we turn off building of tests:
+---
+### `x86_64-linux`
 
-```
-  cmakeFlags = ... ++ [ "-DSLIC3R_BUILD_TESTS=0" ];
-```
+  :white_check_mark: 8 packages built:
 
-This is what the derivation for e.g. `bambu-studio` is doing: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/bambu-studio/default.nix#L156
+- audiness
+- audiness.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- python311Packages.pytenable
+- python311Packages.pytenable.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist

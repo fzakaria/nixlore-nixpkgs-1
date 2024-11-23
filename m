@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] tcount: init at 0-unstable-2023-04-20
-Date: Sat, 23 Nov 2024 05:01:35 +0000
-Message-ID: <358316.patch.e0431c7d4f74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pkgsite: init at 0-unstable-2024-12-06
+Date: Sat, 23 Nov 2024 05:01:36 +0000
+Message-ID: <358316.patch.5627b82bfb40@nixpkgs.nixlore.dev>
 In-Reply-To: <358316@nixpkgs.nixlore.dev>
 References: <358316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316/commits/e0431c7d4f74d61eeb245f0a1f6bc946b6bf5173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316/commits/5627b82bfb402ce7cac79516f3ff26fb23f8f24f
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,45 +15,47 @@ Content-Transfer-Encoding: 8bit
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 Co-authored-by: Kenichi Kamiya <kachick1@gmail.com>
 ---
- pkgs/by-name/tc/tcount/package.nix | 32 ++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/tc/tcount/package.nix
+ pkgs/by-name/pk/pkgsite/package.nix | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/pk/pkgsite/package.nix
 
-diff --git a/pkgs/by-name/tc/tcount/package.nix b/pkgs/by-name/tc/tcount/package.nix
+diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
 new file mode 100644
-index 000000000000..747e34c7a879
+index 000000000000..69862a8b2e42
 --- /dev/null
-+++ b/pkgs/by-name/tc/tcount/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/pk/pkgsite/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
-+  rustPlatform,
++  buildGoModule,
 +  fetchFromGitHub,
 +  nix-update-script,
 +}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "tcount";
-+  version = "0-unstable-2023-04-20";
++buildGoModule rec {
++  pname = "pkgsite";
++  version = "0-unstable-2024-12-06";
 +
 +  src = fetchFromGitHub {
-+    owner = "rrethy";
-+    repo = "tcount";
-+    rev = "341d9aa29512257bf7dfd7e843d02fdcfd583387";
-+    hash = "sha256-M4EvaX9qDBYeapeegp6Ki7FJLFosVR1B42QRAh5Eugo=";
++    owner = "golang";
++    repo = "pkgsite";
++    rev = "37884bfc1a9e2aa46989ac56e671bcbd240bb4f7";
++    hash = "sha256-RZTRfB1mEM13x/vLrxu7877C7Zh/kJxpYMP9xR2OOXw=";
 +  };
 +
-+  useFetchCargoVendor = true;
++  vendorHash = "sha256-Ijcj1Nq4WjXcUqmoDkpO9I4rl/4/TMXFMQVAlEK11R8=";
 +
-+  cargoHash = "sha256-Sn7hu+2jQFd2u8tpfTxnEO+syrO96gfgz6ouHxJnpLg=";
++  subPackages = [ "cmd/pkgsite" ];
++
++  ldflags = [ "-s" ];
 +
 +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 +
 +  meta = {
-+    description = "Count your code by tokens and patterns in the syntax tree. A tokei/scc/cloc alternative";
-+    homepage = "https://github.com/rrethy/tcount";
-+    license = lib.licenses.mit;
++    description = "Official tool to extract and generate documentation for Go projects like pkg.go.dev";
++    homepage = "https://github.com/golang/pkgsite";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ phanirithvij ];
-+    mainProgram = "tcount";
++    mainProgram = "pkgsite";
 +  };
 +}

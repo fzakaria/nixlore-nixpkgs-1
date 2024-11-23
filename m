@@ -1,41 +1,27 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-nixhash: 2023-01-09 -> 2024-11-20
-Date: Sat, 23 Nov 2024 09:57:43 +0000
-Message-ID: <358367.patch.8bef33e658e2@nixpkgs.nixlore.dev>
-In-Reply-To: <358367@nixpkgs.nixlore.dev>
-References: <358367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alist: add update.nix
+Date: Sat, 23 Nov 2024 09:57:59 +0000
+Message-ID: <358335.rc1855162632@nixpkgs.nixlore.dev>
+In-Reply-To: <358335.r2456380408@nixpkgs.nixlore.dev>
+References: <358335@nixpkgs.nixlore.dev> <358335.r2456380408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358367/commits/8bef33e658e23aaa1ebc859e459ae424237ac616
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358335#discussion_r1855162632
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the plugins with current version of nix
+> diff --git a/pkgs/by-name/al/alist/update.sh b/pkgs/by-name/al/alist/update.sh
+> @@ -0,0 +1,27 @@
+> [...]
+> +if [[ "$oldVersion" == "$version" ]]; then
+> +    echo "Already up to date!"
+> +    exit 0
+> +fi
+> +
+> +update-source-version alist $webVersion --source-key=web --version-key=webVersion
+> +
+> +update-source-version alist $version
 
-(cherry picked from commit b789043d3d9544579255dbc3b684466184db6ece)
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 5a7f3b511e3d..a189d49959eb 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -16020,12 +16020,12 @@ final: prev:
- 
-   vim-nixhash = buildVimPlugin {
-     pname = "vim-nixhash";
--    version = "2023-01-09";
-+    version = "2024-11-20";
-     src = fetchFromGitHub {
-       owner = "symphorien";
-       repo = "vim-nixhash";
--      rev = "71676294bcb22c52d372bd8850b1bd3d7173bfac";
--      sha256 = "14chq3c5dhkvllkmrrnpd8lbmlbm8ji1gqxn686bnh0d1w2r9hyk";
-+      rev = "3b4d3f2742b168decc2281033b9c5c2c700c9ceb";
-+      sha256 = "04208x1q846ddh61dcdgxylnqxmbkh1vh3qizwq0i5mb55pdrxpc";
-     };
-     meta.homepage = "https://github.com/symphorien/vim-nixhash/";
-   };
+I do not think `update-source-version` updates `vendorHash`.  IIRC, only `nix-update-script` supports updating `vendorHash`.

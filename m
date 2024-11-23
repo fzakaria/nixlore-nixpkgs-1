@@ -1,15 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: outlook-for-linux
-Date: Sat, 23 Nov 2024 10:00:14 +0000
-Message-ID: <358275.c2495423284@nixpkgs.nixlore.dev>
-In-Reply-To: <358275@nixpkgs.nixlore.dev>
-References: <358275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.tensorly: unbreak (incorrect source hash)
+Date: Sat, 23 Nov 2024 10:01:35 +0000
+Message-ID: <358357.merged.1732356095@nixpkgs.nixlore.dev>
+In-Reply-To: <358357@nixpkgs.nixlore.dev>
+References: <358357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358275#issuecomment-2495423284
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358357
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You added a fork of https://github.com/IsmaelMartinez/teams-for-linux which seams to be pretty old, would the actual repository fit your needs too?
+Merged into release-24.11 as 801f67cb6ca2f176ea17e2dc7c0e57f2ee95d61d.

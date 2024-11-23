@@ -1,33 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.106 -> 3.107
-Date: Sat, 23 Nov 2024 13:49:35 +0000
-Message-ID: <358437.patch.d3c9b91f3f8c@nixpkgs.nixlore.dev>
-In-Reply-To: <358437@nixpkgs.nixlore.dev>
-References: <358437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlog: fix build
+Date: Sat, 23 Nov 2024 13:49:37 +0000
+Message-ID: <358363.rc1855197770@nixpkgs.nixlore.dev>
+In-Reply-To: <358363.rc1855172538@nixpkgs.nixlore.dev>
+References: <358363@nixpkgs.nixlore.dev> <358363.rc1855172538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358437/commits/d3c9b91f3f8cd8ea56336e1c79e8253463d3c228
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358363#discussion_r1855197770
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/WH8hT2HA7RM
-(cherry picked from commit 29dd200c1b480a5a1ce173eb0448e6136468cfed)
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/zl/zlog/package.nix b/pkgs/by-name/zl/zlog/package.nix
+> @@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
+>  
+>    makeFlags = [ "PREFIX=${placeholder "out"}" ];
+>  
+> +  preBuild = ''
+> +    makeFlagsArray+=(CFLAGS="-Wno-pointer-to-int-cast -Wno-newline-eof")
+> +  '';
+> +
+> +
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index a6c5e3dd4c2b..fcc739b1c567 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.106";
--  hash = "sha256-j8B5RgEdBbtqPmIUniNF8ToGPIrPJ8gVTMplcv72fD0=";
-+  version = "3.107";
-+  hash = "sha256-c6ks/pBvZHipNkmBy784s96zMYP+D9q3VlVrPVSohLw=";
- }
+@wegank done

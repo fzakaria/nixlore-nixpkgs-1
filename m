@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: 2.3 -> 2.4
-Date: Sat, 23 Nov 2024 10:57:22 +0000
-Message-ID: <358387.merged.1732359442@nixpkgs.nixlore.dev>
-In-Reply-To: <358387@nixpkgs.nixlore.dev>
-References: <358387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.18.2 -> 0.20.2
+Date: Sat, 23 Nov 2024 10:58:17 +0000
+Message-ID: <358093.c2495439416@nixpkgs.nixlore.dev>
+In-Reply-To: <358093@nixpkgs.nixlore.dev>
+References: <358093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358387
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358093#issuecomment-2495439416
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66ecaffd13d29c95a71a605bce8f17897d00ae43.
+Seems like the deps hash is platform dependent now 🤢

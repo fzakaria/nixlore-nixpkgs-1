@@ -1,25 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: add 'autoconfigure' setting
-Date: Sat, 23 Nov 2024 18:33:39 +0000
-Message-ID: <356271.c2495602237@nixpkgs.nixlore.dev>
-In-Reply-To: <356271@nixpkgs.nixlore.dev>
-References: <356271@nixpkgs.nixlore.dev>
+Date: Sat, 23 Nov 2024 18:41:14 +0000
+Message-ID: <356271.rc1855247398@nixpkgs.nixlore.dev>
+In-Reply-To: <356271.patch.0e67d166f0a7@nixpkgs.nixlore.dev>
+References: <356271@nixpkgs.nixlore.dev> <356271.patch.0e67d166f0a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356271#issuecomment-2495602237
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356271#discussion_r1855247398
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disabled by default to let users test first for instance with `neovim.overrideAttrs({ autoconfigure = true;})`. 
-The only concern I have is with the naming. I would like us to address the autoaddition of plugin runtimeDeps in the neovim wrapper see https://github.com/NixOS/nixpkgs/issues/352738. This will start disabled by default as well. Is this going to be a different flag or the same for simplicity ?
-Maybe something like that ?
-```
-wrapper = {
-autoconfigure ? false
-autoconfigureRuntimeDeps ? autoconfigure
-...
-}:
-...
-```
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -87,11 +91,19 @@ let
+>      packpathDirs.myNeovimPackages = myVimPackage;
+>      finalPackdir = neovimUtils.packDir packpathDirs;
+>  
+> +    luaPluginRC = let
+> +      op = acc: normalizedPlugin:
+> +           acc ++ lib.optional (finalAttrs.autoconfigure && normalizedPlugin.plugin.passthru ? initLua) normalizedPlugin.plugin.passthru.initLua;
+> +      in
+> +        lib.foldl' op [] pluginsNormalized;
+
+question: `foldl'` will reverse the order (correct me if mistaken). Do we care about this?

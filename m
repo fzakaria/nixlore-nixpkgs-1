@@ -1,26 +1,40 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscap: 1.3.10 -> 1.4.0
-Date: Sat, 23 Nov 2024 21:10:36 +0000
-Message-ID: <358281.rc1855269312@nixpkgs.nixlore.dev>
-In-Reply-To: <358281.patch.7b3680457aed@nixpkgs.nixlore.dev>
-References: <358281@nixpkgs.nixlore.dev> <358281.patch.7b3680457aed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.pdf2image: fix providing of `poppler_utils`
+Date: Sat, 23 Nov 2024 21:14:46 +0000
+Message-ID: <358433.c2495656535@nixpkgs.nixlore.dev>
+In-Reply-To: <358433@nixpkgs.nixlore.dev>
+References: <358433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358281#discussion_r1855269312
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358433#issuecomment-2495656535
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
-> @@ -139,7 +134,7 @@ stdenv.mkDerivation rec {
->    ];
->  
->    postBuild = ''
-> -    make docs
-> +    make $makeFlags docs
->    '';
->  
->    installPhase = ''
+## `nixpkgs-review` result
 
-Consider using `postInstall` instead of `make install`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358433`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- open-webui
+- open-webui.dist
+- paperless-ngx
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pdf2image
+- python311Packages.pdf2image.dist
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdf2image
+- python312Packages.pdf2image.dist
+- python312Packages.unstructured
+- python312Packages.unstructured.dist

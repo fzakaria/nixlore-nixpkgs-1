@@ -1,27 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-upgrade: init at 1.22.2
-Date: Sat, 23 Nov 2024 12:19:32 +0000
-Message-ID: <358407.rc1855184013@nixpkgs.nixlore.dev>
-In-Reply-To: <358407@nixpkgs.nixlore.dev>
-References: <358407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] moonlight-qt: fix build on x86_64-darwin
+Date: Sat, 23 Nov 2024 12:20:04 +0000
+Message-ID: <358413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358407#discussion_r1855184013
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358413
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-upgrade/default.nix b/pkgs/development/python-modules/django-upgrade/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    rev = version;
-> +    hash = "sha256-EelVe2OdfiKzNRXeu72WvGxNrMZrKevGoJCoUc5VbJA=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [ tokenize-rt ];
-> +
+Bot-based backport to `release-24.11`, triggered by a label in #358201.
 
-Could you enable `pythonImportsCheck`?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358413
+base-commit: 38f6e197be8f9d29a944119bbc7cd56844410c3e

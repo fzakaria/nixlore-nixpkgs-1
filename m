@@ -1,49 +1,49 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-storages: Enable one test
-Date: Sat, 23 Nov 2024 13:23:35 +0000
-Message-ID: <358429.patch.9464799e8e37@nixpkgs.nixlore.dev>
-In-Reply-To: <358429@nixpkgs.nixlore.dev>
-References: <358429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.eio:_1.1_=E2=86=92_1.2?=
+Date: Sat, 23 Nov 2024 13:26:08 +0000
+Message-ID: <358430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358429/commits/9464799e8e37c359c3d57712e98c2a59cec897d2
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358430
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-storages/default.nix      | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/django-storages/default.nix b/pkgs/development/python-modules/django-storages/default.nix
-index 161012236047..b5e1aa5e2546 100644
---- a/pkgs/development/python-modules/django-storages/default.nix
-+++ b/pkgs/development/python-modules/django-storages/default.nix
-@@ -41,6 +41,13 @@ buildPythonPackage rec {
-       hash = "sha256-jSb/uJ0RXvPsXl+WUAzAgDvJl9Y3ad2F30X1SbsCc04=";
-       name = "add_moto_5_support.patch";
-     })
-+    # Fix Google Cloud tests
-+    # https://github.com/jschneier/django-storages/pull/1476
-+    (fetchpatch {
-+      url = "https://github.com/jschneier/django-storages/commit/fda4e2375bfc5b400593ce01f6516dc3264d0357.patch";
-+      hash = "sha256-Dga4xvCjeKEwuH0ynyJeM0criBtKT6Z+4gINXMKh4Ng=";
-+      name = "fix_google_cloud_tests.patch";
-+    })
-   ];
- 
-   build-system = [ setuptools ];
-@@ -70,12 +77,6 @@ buildPythonPackage rec {
- 
-   env.DJANGO_SETTINGS_MODULE = "tests.settings";
- 
--  disabledTests = [
--    # AttributeError: 'str' object has no attribute 'universe_domain'
--    # https://github.com/jschneier/django-storages/issues/1463
--    "test_storage_save_gzip"
--  ];
--
-   meta = {
-     description = "Collection of custom storage backends for Django";
-     changelog = "https://github.com/jschneier/django-storages/blob/${version}/CHANGELOG.rst";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358430
+base-commit: 340d52007bf64226c46ee40a523c98bf07ec1b86

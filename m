@@ -1,47 +1,69 @@
-From: "crschnick" <crschnick@users.noreply.github.com>
+From: "Christopher Schnick" <crschnick@xpipe.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpipe: 12.0 -> 13.2
-Date: Sat, 23 Nov 2024 16:45:10 +0000
-Message-ID: <358493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpipe: 12.0 -> 13.2
+Date: Sat, 23 Nov 2024 16:45:11 +0000
+Message-ID: <358493.patch.14ce5a5a3d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <358493@nixpkgs.nixlore.dev>
+References: <358493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358493/commits/14ce5a5a3d7fc74beb24ec6f456ead2e04b5269f
 X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason rryan did not create PRs for a while, so I'm doing this one manually.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xp/xpipe/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358493
-base-commit: 836aba16120bb166626370942efb3fde44d88593
+diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
+index 4011c7c29eaf..0434acd9ba12 100644
+--- a/pkgs/by-name/xp/xpipe/package.nix
++++ b/pkgs/by-name/xp/xpipe/package.nix
+@@ -21,6 +21,8 @@
+ , libXrender
+ , libXtst
+ , libXxf86vm
++, util-linux
++, socat
+ }:
+ 
+ let
+@@ -33,14 +35,14 @@ let
+   }.${system} or throwSystem;
+ 
+   hash = {
+-    x86_64-linux = "sha256-0Cdu1ntG8ZPHbLOIFvVFO6Dj8ZBHl4Rb+MM46luRKj4=";
++    x86_64-linux = "sha256-up0iDqqQ4vnkFX/gWwhLijY6qBIyDuXCDiyoWm5YuFM=";
+   }.${system} or throwSystem;
+ 
+   displayname = "XPipe";
+ 
+ in stdenvNoCC.mkDerivation rec {
+   pname = "xpipe";
+-  version = "12.0";
++  version = "13.2";
+ 
+   src = fetchzip {
+     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
+@@ -74,6 +76,8 @@ in stdenvNoCC.mkDerivation rec {
+       libXrender
+       libXtst
+       libXxf86vm
++      util-linux
++      socat
+     ];
+ 
+   desktopItem = makeDesktopItem {
+@@ -110,9 +114,9 @@ in stdenvNoCC.mkDerivation rec {
+     mv "$out/opt/$pkg/app/scripts/xpiped_debug.sh" "$out/opt/$pkg/app/scripts/xpiped_debug_raw.sh"
+ 
+     makeShellWrapper "$out/opt/$pkg/app/bin/xpiped_raw" "$out/opt/$pkg/app/bin/xpiped" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev ]}"
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev util-linux socat ]}"
+     makeShellWrapper "$out/opt/$pkg/app/scripts/xpiped_debug_raw.sh" "$out/opt/$pkg/app/scripts/xpiped_debug.sh" \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev ]}"
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev util-linux socat ]}"
+ 
+     runHook postInstall
+   '';

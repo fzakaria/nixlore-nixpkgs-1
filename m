@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
-Date: Sat, 23 Nov 2024 21:47:18 +0000
-Message-ID: <354823.c2495663893@nixpkgs.nixlore.dev>
-In-Reply-To: <354823@nixpkgs.nixlore.dev>
-References: <354823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux config: enable cp15 barrier emulation on aarch64
+Date: Sat, 23 Nov 2024 21:54:46 +0000
+Message-ID: <354867.c2495665567@nixpkgs.nixlore.dev>
+In-Reply-To: <354867@nixpkgs.nixlore.dev>
+References: <354867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823#issuecomment-2495663893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354867#issuecomment-2495665567
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just done, thanks for the input.
-
-@octvs I had force-pushed some (mostly cosmetic) changes to your branch. In your last-push you got rid of those changes.
-Do you mind if I add them back ?
+@alyssais @k900 wdyt? The change seems fine, but I don't really have an opinion here.

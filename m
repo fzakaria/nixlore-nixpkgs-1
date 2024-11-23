@@ -1,42 +1,17 @@
-From: "seth" <getchoo@tuta.io>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turtle: 0.10 -> 0.11
-Date: Sat, 23 Nov 2024 00:28:04 +0000
-Message-ID: <358280.patch.76c9e6b5a195@nixpkgs.nixlore.dev>
-In-Reply-To: <358280@nixpkgs.nixlore.dev>
-References: <358280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] television: init at 0.5.0
+Date: Sat, 23 Nov 2024 00:28:38 +0000
+Message-ID: <358065.r2456073378@nixpkgs.nixlore.dev>
+In-Reply-To: <358065@nixpkgs.nixlore.dev>
+References: <358065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358280/commits/76c9e6b5a1955258f5ce3316b29174221e7b7163
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358065#pullrequestreview-2456073378
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/philippun1/turtle/-/compare/0.10...0.11
----
- pkgs/by-name/tu/turtle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tu/turtle/package.nix b/pkgs/by-name/tu/turtle/package.nix
-index 2bf54ee525fd..77a4e279558e 100644
---- a/pkgs/by-name/tu/turtle/package.nix
-+++ b/pkgs/by-name/tu/turtle/package.nix
-@@ -9,15 +9,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "turtle";
--  version = "0.10";
-+  version = "0.11";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "philippun1";
-     repo = "turtle";
--    rev = version;
--    hash = "sha256-hWjxNAf0qy/aJ4Y7nLA5m69k3mEn3/1XaJ58aHQrWug=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-st6Y2hIaMiApoAG7IFoyQC9hKXdvothkv+5toXsUdVA=";
-   };
- 
-   postPatch = ''
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

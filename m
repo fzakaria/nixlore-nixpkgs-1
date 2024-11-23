@@ -1,54 +1,36 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] programs/nh: allow flake uris to be set
-Date: Sat, 23 Nov 2024 15:02:31 +0000
-Message-ID: <358462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] programs/nh: allow flake uris to be set
+Date: Sat, 23 Nov 2024 15:02:32 +0000
+Message-ID: <358462.patch.2f0c1ca85559@nixpkgs.nixlore.dev>
+In-Reply-To: <358462@nixpkgs.nixlore.dev>
+References: <358462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358462/commits/2f0c1ca8555930611c47473184a3726d5ee0c1c9
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows a configuration like
-```nix
-  programs.nh = {
-    enable = true;
-    flake = "github:shawn8901/nix-configuration";
-  };
-```
-which lets the user use nh module even when the flake is not available locally (nh itself supports that anyways already).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/nh.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358462
-base-commit: fb42deb6615ac2101add65996c7fb78f41c06f73
+diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+index c42fb2fc724a..e67975499851 100644
+--- a/nixos/modules/programs/nh.nix
++++ b/nixos/modules/programs/nh.nix
+@@ -15,10 +15,11 @@ in
+     package = lib.mkPackageOption pkgs "nh" { };
+ 
+     flake = lib.mkOption {
+-      type = lib.types.nullOr lib.types.path;
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       description = ''
+-        The path that will be used for the `FLAKE` environment variable.
++        Any type of flake refereneces like `github:user/nixos-config` or a path like `/home/user/nixos-config`.
++        The input will be used for the `FLAKE` environment variable.
+ 
+         `FLAKE` is used by nh as the default flake for performing actions, like `nh os switch`.
+       '';

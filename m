@@ -1,29 +1,15 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix Python venv creation
-Date: Sat, 23 Nov 2024 12:33:35 +0000
-Message-ID: <326094.rc1855186065@nixpkgs.nixlore.dev>
-In-Reply-To: <326094.rc1682551020@nixpkgs.nixlore.dev>
-References: <326094@nixpkgs.nixlore.dev> <326094.rc1682551020@nixpkgs.nixlore.dev>
+Subject: Re: .NET 6/7 are EOL
+Date: Sat, 23 Nov 2024 18:56:54 +0000
+Message-ID: <326335.c2495621214@nixpkgs.nixlore.dev>
+In-Reply-To: <326335@nixpkgs.nixlore.dev>
+References: <326335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#discussion_r1855186065
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-2495621214
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-> @@ -61,27 +69,48 @@ let
-> [...]
-> +          ${python.interpreter} -m venv --system-site-packages --symlinks --without-pip $out
-> +        '';
-> +        interpreter = "${env}/bin/${python.executable}";
-> +        is_venv = "True";
-> +        is_nixenv = "False";
-> +        is_virtualenv = "False";
-> +      };
-> +    } // lib.optionalAttrs (python.pythonAtLeast "3.8" && (!python.isPyPy)) {
-
-The reason for python 3.8 is probably because python 2 doesn't support `venv`. Quoting from `virtualenv`s website:
-
-> Since Python 3.3, a subset of it has been integrated into the standard library under the [venv module](https://docs.python.org/3/library/venv.html).
+Related: https://github.com/NixOS/nixpkgs/pull/358533

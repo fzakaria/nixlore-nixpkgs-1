@@ -1,17 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-tasks: init at 0.4.0
-Date: Sat, 23 Nov 2024 09:24:13 +0000
-Message-ID: <354744.r2456376262@nixpkgs.nixlore.dev>
-In-Reply-To: <354744@nixpkgs.nixlore.dev>
-References: <354744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cyrus-imapd: fix wrong mainProgram; remove unused inputs
+Date: Sat, 23 Nov 2024 09:24:56 +0000
+Message-ID: <354680.rc1855157423@nixpkgs.nixlore.dev>
+In-Reply-To: <354680.patch.5445bd068e7b@nixpkgs.nixlore.dev>
+References: <354680@nixpkgs.nixlore.dev> <354680.patch.5445bd068e7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354744#pullrequestreview-2456376262
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354680#discussion_r1855157423
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
+> @@ -192,9 +190,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    meta = {
+>      homepage = "https://www.cyrusimap.org";
+> +    changelog = "";
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Why is blank changelog?

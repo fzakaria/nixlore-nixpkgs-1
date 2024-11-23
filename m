@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acme-sh: 3.0.9 -> 3.1.0
-Date: Sat, 23 Nov 2024 17:29:05 +0000
-Message-ID: <358510.patch.236e31deb941@nixpkgs.nixlore.dev>
-In-Reply-To: <358510@nixpkgs.nixlore.dev>
-References: <358510@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] python312Packages.mypy-boto3-elbv2: 1.35.67 -> 1.35.68
+Date: Sat, 23 Nov 2024 17:29:06 +0000
+Message-ID: <358509.patch.2a29b401f3b1@nixpkgs.nixlore.dev>
+In-Reply-To: <358509@nixpkgs.nixlore.dev>
+References: <358509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358510/commits/236e31deb941bd675d3f333e4348e07820f99fb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358509/commits/2a29b401f3b1ff805b125668ee9abd62d8bf2250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ac/acme-sh/package.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ac/acme-sh/package.nix b/pkgs/by-name/ac/acme-sh/package.nix
-index d0b8eadbbd00..35224cd62bff 100644
---- a/pkgs/by-name/ac/acme-sh/package.nix
-+++ b/pkgs/by-name/ac/acme-sh/package.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 2dcbfc1aaad0..d6ca62046622 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -494,8 +494,8 @@ rec {
+       "sha256-fw/vfzKXXQSG7xj9FolkJgzciHBz4ELlFh2MlEJ6wQI=";
  
- stdenv.mkDerivation rec {
-   pname = "acme.sh";
--  version = "3.0.9";
-+  version = "3.1.0";
+   mypy-boto3-elbv2 =
+-    buildMypyBoto3Package "elbv2" "1.35.67"
+-      "sha256-S0G/DN8gJUv94kvgfBi6VyY/V2LPe573BZ6tKE/lWQI=";
++    buildMypyBoto3Package "elbv2" "1.35.68"
++      "sha256-z+biZDKiB+Bemi7ATIpcRIb+JbVtZWU/pMo736Orjv4=";
  
-   src = fetchFromGitHub {
-     owner = "acmesh-official";
-     repo = "acme.sh";
-     rev = "refs/tags/${version}";
--    hash = "sha256-GJNaY5Dxis/x5bCvOPnIvJ4VrJkjjaaOFq68JYXxDf0=";
-+    hash = "sha256-BPZ+5xvKqEaz+tkccVL0hEDAxLkICW5O+qPf73bOqRU=";
-   };
- 
-   nativeBuildInputs = [
+   mypy-boto3-emr =
+     buildMypyBoto3Package "emr" "1.35.39"

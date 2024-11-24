@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: remove deprecations after 24.11 branch-off
-Date: Sun, 24 Nov 2024 19:47:40 +0000
-Message-ID: <358735.c2496200492@nixpkgs.nixlore.dev>
-In-Reply-To: <358735@nixpkgs.nixlore.dev>
-References: <358735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivebox: fix build and add singlefile
+Date: Sun, 24 Nov 2024 19:54:49 +0000
+Message-ID: <358588.r2456782023@nixpkgs.nixlore.dev>
+In-Reply-To: <358588@nixpkgs.nixlore.dev>
+References: <358588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358735#issuecomment-2496200492
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358588#pullrequestreview-2456782023
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can do the 25.05 ones that don’t have immediate blockers too (e.g. CUDA stuff needs some work); better to get it over with early in the release cycle. (But non‐blocking.)
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

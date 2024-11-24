@@ -1,25 +1,26 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dafny` is not reproducible
-Date: Sun, 24 Nov 2024 22:01:54 +0000
-Message-ID: <358804.c2496256481@nixpkgs.nixlore.dev>
-In-Reply-To: <358804@nixpkgs.nixlore.dev>
-References: <358804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdcat: 2.6.1 -> 2.7.0
+Date: Sun, 24 Nov 2024 22:05:19 +0000
+Message-ID: <358801.c2496257716@nixpkgs.nixlore.dev>
+In-Reply-To: <358801@nixpkgs.nixlore.dev>
+References: <358801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358804#issuecomment-2496256481
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358801#issuecomment-2496257716
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is interesting. Do you have the diffoscope output lying around ?
+## `nixpkgs-review` result
 
-The comment you mention is about one feature of dafny, probably not the most useful one. It does not mean that dafny is broken, but that we lost some extra features.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I have no idea how dotnet works, but I would assume that most of the randomness comes from there. Except maybe some timestamps from the logs.
+Command: `nixpkgs-review pr 358801`
 
-I do not have the bandwidth to address this, and I am pretty certain all the versions of the package are functionally equivalent. 
+---
+### `x86_64-darwin`
 
-Not sure if anyone wants to work on this (it is probably an interesting one leading to fixes in the dotnet ecosystem as a whole), and whether the issue should be left open. I would rather mark it as WONTFIX or something like that.
+  :white_check_mark: 1 package built:
 
-WDYT ?
+- mdcat

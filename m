@@ -1,15 +1,21 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "adminy" <adminy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/lxc/container: allow useDhcp with LXC containers
-Date: Sun, 24 Nov 2024 21:04:24 +0000
-Message-ID: <358519.closed.1732482264@nixpkgs.nixlore.dev>
-In-Reply-To: <358519@nixpkgs.nixlore.dev>
-References: <358519@nixpkgs.nixlore.dev>
+Subject: Re: sddm: black screen on nvidia with kernel 6.12
+Date: Sun, 24 Nov 2024 21:05:14 +0000
+Message-ID: <358262.c2496236447@nixpkgs.nixlore.dev>
+In-Reply-To: <358262@nixpkgs.nixlore.dev>
+References: <358262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358519
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2496236447
+X-GitHub-Login: adminy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+can you try out Ly session manager? I also had black screen issues on 6.12 but it seems that with Ly its working.
+```nix
+services.displayManager = {
+  enable = true;
+  ly.enable = true;
+};
+```

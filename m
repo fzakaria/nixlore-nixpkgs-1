@@ -1,13 +1,13 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.textblob: init at 0.18.0
-Date: Sun, 24 Nov 2024 08:30:50 +0000
-Message-ID: <334134.rc1855394162@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 09:37:24 +0000
+Message-ID: <334134.rc1855405991@nixpkgs.nixlore.dev>
 In-Reply-To: <334134.rc1855226001@nixpkgs.nixlore.dev>
 References: <334134@nixpkgs.nixlore.dev> <334134.rc1855226001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134#discussion_r1855394162
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134#discussion_r1855405991
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-I have made the changes, should I make new pr for it? or is there other way?
+Yes, you need to make a new PR

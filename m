@@ -1,26 +1,54 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Murazaki" <Murazaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
-Date: Sun, 24 Nov 2024 01:33:44 +0000
-Message-ID: <358316.rc1855325435@nixpkgs.nixlore.dev>
-In-Reply-To: <358316.patch.5627b82bfb40@nixpkgs.nixlore.dev>
-References: <358316@nixpkgs.nixlore.dev> <358316.patch.5627b82bfb40@nixpkgs.nixlore.dev>
+Subject: Re: sddm: black screen on nvidia with kernel 6.12
+Date: Sun, 24 Nov 2024 01:54:15 +0000
+Message-ID: <358262.c2495748996@nixpkgs.nixlore.dev>
+In-Reply-To: <358262@nixpkgs.nixlore.dev>
+References: <358262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855325435
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2495748996
+X-GitHub-Login: Murazaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
-> @@ -0,0 +1,35 @@
-> +{
-> +  lib,
-> +  buildGo123Module,
-> +  fetchFromGitHub,
-> +  unstableGitUpdater,
-> +}:
-> +
-> +buildGo123Module rec {
+I have a RTX 3080, I use `open: true;`. Still can't start sddm.
 
-Did you intentionally choose buildGo123Module for this package? Other Go packages in this PR are using buildGoModule.
+```nix
+  hardware.nvidia = {
+    # Modesetting is required.
+    modesetting.enable = true;
+
+    # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
+    # Enable this if you have graphical corruption issues or application crashes after waking
+    # up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead
+    # of just the bare essentials.
+    powerManagement.enable = true;
+
+    # Fine-grained power management. Turns off GPU when not in use.
+    # Experimental and only works on modern Nvidia GPUs (Turing or newer).
+    powerManagement.finegrained = false;
+
+    # Use the NVidia open source kernel module (not to be confused with the
+    # independent third-party "nouveau" open source driver).
+    # Support is limited to the Turing and later architectures. Full list of
+    # supported GPUs is at:
+    # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus 
+    # Only available from driver 515.43.04+
+    # Currently alpha-quality/buggy, so false is currently the recommended setting.
+    open = true;
+
+    # Enable the Nvidia settings menu,
+    # accessible via `nvidia-settings`.
+    nvidiaSettings = true;
+
+    # Optionally, you may need to select the appropriate driver version for your specific GPU.
+    package = config.boot.kernelPackages.nvidiaPackages.beta;
+  };
+  
+  boot.initrd.kernelModules = [ "nvidia" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11_beta ];
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+```

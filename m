@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collect and add to PATH runtimeinputs of neovim plugin dependencies
-Date: Sat, 23 Nov 2024 23:26:53 +0000
-Message-ID: <352738.c2495688274@nixpkgs.nixlore.dev>
-In-Reply-To: <352738@nixpkgs.nixlore.dev>
-References: <352738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bencodetools,uade: Fix build, update, modernise
+Date: Sun, 24 Nov 2024 15:38:00 +0000
+Message-ID: <352867.c2496067656@nixpkgs.nixlore.dev>
+In-Reply-To: <352867@nixpkgs.nixlore.dev>
+References: <352867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352738#issuecomment-2495688274
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352867#issuecomment-2496067656
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-started https://github.com/NixOS/nixpkgs/pull/358587
+Successfully created backport PR for `release-24.11`:
+- #358742

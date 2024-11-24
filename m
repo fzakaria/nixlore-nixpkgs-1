@@ -1,15 +1,15 @@
-From: "jmickelin" <jmickelin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] prusa-slicer: 2.8.0 -> 2.8.1
-Date: Sun, 24 Nov 2024 12:54:01 +0000
-Message-ID: <358215.c2495985214@nixpkgs.nixlore.dev>
-In-Reply-To: <358215@nixpkgs.nixlore.dev>
-References: <358215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] keycloak: 26.0.5 -> 26.0.6
+Date: Sun, 24 Nov 2024 13:05:53 +0000
+Message-ID: <358508.merged.1732453553@nixpkgs.nixlore.dev>
+In-Reply-To: <358508@nixpkgs.nixlore.dev>
+References: <358508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358215#issuecomment-2495985214
-X-GitHub-Login: jmickelin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358508
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to you too! I was deliberating on creating a PR for nixpkgs, since I've never done it before. Actually I am kind of relieved that you beat me to it :D
+Merged into release-24.11 as 4585682b637b04b504666dd778480723f89e3934.

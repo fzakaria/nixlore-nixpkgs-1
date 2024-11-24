@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onefetch: 2.21.0 -> 2.22.0, migrate to by-name
-Date: Sun, 24 Nov 2024 16:08:52 +0000
-Message-ID: <355063.merged.1732464532@nixpkgs.nixlore.dev>
-In-Reply-To: <355063@nixpkgs.nixlore.dev>
-References: <355063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cbmc: 6.0.1 -> 6.4.0
+Date: Sun, 24 Nov 2024 16:44:52 +0000
+Message-ID: <355122.rc1855490345@nixpkgs.nixlore.dev>
+In-Reply-To: <355122.rc1855464249@nixpkgs.nixlore.dev>
+References: <355122@nixpkgs.nixlore.dev> <355122.rc1855464249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355063
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355122#discussion_r1855490345
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0cefba4f74ce7ae760a7011e1190a138f6e3491.
+> diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+> @@ -36,17 +53,32 @@ stdenv.mkDerivation rec {
+> [...]
+> -        --replace "gcc" "$CC" \
+> -        --replace "g++" "$CXX"
+> -      # fix library_check.sh interpreter error
+> -      patchShebangs .
+> +        # do not hardcode gcc
+> +        substituteInPlace "scripts/bash-autocomplete/extract_switches.sh" \
+> +          --replace "gcc" "$CC" \
+> +          --replace "g++" "$CXX"
+
+I think you forgot to push your changes.

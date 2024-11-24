@@ -1,17 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamcontroller: fix 1.5.0-beta.7 hash
-Date: Sun, 24 Nov 2024 03:20:27 +0000
-Message-ID: <356610.c2495777476@nixpkgs.nixlore.dev>
-In-Reply-To: <356610@nixpkgs.nixlore.dev>
-References: <356610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: 0.13.0 -> 0.15.0
+Date: Sun, 24 Nov 2024 03:34:43 +0000
+Message-ID: <356855.merged.1732419283@nixpkgs.nixlore.dev>
+In-Reply-To: <356855@nixpkgs.nixlore.dev>
+References: <356855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356610#issuecomment-2495777476
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356855
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds thanks for looking at this!
-
-Unfortunately I just realized that upstream force-pushed to a tag that they have already released, again, after I opened this PR. So the build breaks again.. I opened #358608 to address this.
+Merged into master as 36e24daa942afa4ff496b1116093846a7eaaf881.

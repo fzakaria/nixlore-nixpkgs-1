@@ -1,30 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "JManch" <JManch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arftracksat: init at 1.0
-Date: Tue, 29 Oct 2024 12:40:51 +0000
-Message-ID: <288171.rc1820719828@nixpkgs.nixlore.dev>
-In-Reply-To: <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
-References: <288171@nixpkgs.nixlore.dev> <288171.patch.15a3516073a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] broadcast-box: init at 0-unstable-2025-06-04
+Date: Sun, 24 Nov 2024 14:24:39 +0000
+Message-ID: <288443.c2496032102@nixpkgs.nixlore.dev>
+In-Reply-To: <288443@nixpkgs.nixlore.dev>
+References: <288443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288171#discussion_r1820719828
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288443#issuecomment-2496032102
+X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arftracksat/package.nix b/pkgs/by-name/ar/arftracksat/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    install -D ../config.json $out/etc/arftracksat/config.json
-> +    install -d $out/share/arftracksat/
-> +    install -D ../assets/* $out/share/arftracksat/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-
-```suggestion
-  meta = {
-```
-Add `lib.` where needed
+I've added separate `openFirewall` and `web.openFirewall` options

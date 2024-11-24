@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyphic: 1.1.0 -> 2.1.0
-Date: Sun, 24 Nov 2024 04:07:25 +0000
-Message-ID: <357401.rc1855350575@nixpkgs.nixlore.dev>
-In-Reply-To: <357401.rc1852116097@nixpkgs.nixlore.dev>
-References: <357401@nixpkgs.nixlore.dev> <357401.rc1852116097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intentrace: 0.2.5 -> 0.2.6
+Date: Sun, 24 Nov 2024 05:21:57 +0000
+Message-ID: <357441.merged.1732425717@nixpkgs.nixlore.dev>
+In-Reply-To: <357441@nixpkgs.nixlore.dev>
+References: <357441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357401#discussion_r1855350575
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357441
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hi/hieroglyphic/package.nix b/pkgs/by-name/hi/hieroglyphic/package.nix
-> @@ -19,18 +19,18 @@
-> [...]
-> +  version = "2.0.0";
->  
->    src = fetchFromGitHub {
->      owner = "FineFindus";
->      repo = "Hieroglyphic";
->      rev = "refs/tags/v${finalAttrs.version}";
-> -    hash = "sha256-8UUFatJwtxqumhHd0aiPk6nKsaaF/jIIqMFxXye0X8U=";
-> +    hash = "sha256-bRxG+NHwHPJ2J/zTFks6M/Uy7XQ0cm8FBzlBC4yORm4=";
-
-Also don't think it is...
+Merged into master as d2c66ead4165c09557b13b30147915bbfe4724cd.

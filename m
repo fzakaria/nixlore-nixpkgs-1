@@ -1,22 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: fix build for non x86_64 hostPlatforms
-Date: Sun, 24 Nov 2024 09:58:19 +0000
-Message-ID: <358590.rc1855410951@nixpkgs.nixlore.dev>
-In-Reply-To: <358590.rc1855335885@nixpkgs.nixlore.dev>
-References: <358590@nixpkgs.nixlore.dev> <358590.rc1855335885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] fwupd: 1.9.25 -> 2.0.1
+Date: Sun, 24 Nov 2024 10:04:49 +0000
+Message-ID: <358659.c2495916637@nixpkgs.nixlore.dev>
+In-Reply-To: <358659@nixpkgs.nixlore.dev>
+References: <358659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590#discussion_r1855410951
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358659#issuecomment-2495916637
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-> @@ -64,6 +64,7 @@ let
->      "link=${link}"
->      "-sEXPAT_INCLUDE=${expat.dev}/include"
->      "-sEXPAT_LIBPATH=${expat.out}/lib"
-> +    "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
-
-I wonder if this is a 32‐bit thing specifically? I’ve been doing testing on `aarch64-linux` with no issues.
+@ofborg eval

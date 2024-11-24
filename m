@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.95.2 -> 1.95.3
-Date: Sun, 24 Nov 2024 14:24:30 +0000
-Message-ID: <358512.merged.1732458270@nixpkgs.nixlore.dev>
-In-Reply-To: <358512@nixpkgs.nixlore.dev>
-References: <358512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2024-11-22
+Date: Sun, 24 Nov 2024 14:39:54 +0000
+Message-ID: <358525.merged.1732459194@nixpkgs.nixlore.dev>
+In-Reply-To: <358525@nixpkgs.nixlore.dev>
+References: <358525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358512
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358525
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f9ad9986ac9aa99a2673e4b6e2892474be30b5.
+Merged into release-24.11 as fc0a7fa2cb5787166adf8d4cd2c444e85a5e0414.

@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] torq: drop
-Date: Sun, 24 Nov 2024 13:41:55 +0000
-Message-ID: <358683.merged.1732455715@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 13:42:20 +0000
+Message-ID: <358683.c2496010328@nixpkgs.nixlore.dev>
 In-Reply-To: <358683@nixpkgs.nixlore.dev>
 References: <358683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358683
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358683#issuecomment-2496010328
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dc3b902a6e7caa590b01de4a2049a5b72fbb1ca.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-358683-to-release-24.11 origin/release-24.11
+cd .worktree/backport-358683-to-release-24.11
+git switch --create backport-358683-to-release-24.11
+git cherry-pick -x ce7cc9146eeee38df2b0160828b29b11c803bd45
+```

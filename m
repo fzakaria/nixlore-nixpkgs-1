@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add package sm64coopdx
-Date: Sat, 23 Nov 2024 14:04:40 +0000
-Message-ID: <344305.merged.1732370680@nixpkgs.nixlore.dev>
-In-Reply-To: <344305@nixpkgs.nixlore.dev>
-References: <344305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ams-lv2: Mark broken
+Date: Sun, 24 Nov 2024 12:09:45 +0000
+Message-ID: <344543.merged.1732450185@nixpkgs.nixlore.dev>
+In-Reply-To: <344543@nixpkgs.nixlore.dev>
+References: <344543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344305
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344543
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf111d08268514afd527eb6857cd41f8a8f7d91.
+Merged into master as 3ded5887a27bd0f8bb2a1affc206ca04b20ba235.

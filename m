@@ -1,49 +1,153 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "Ingo Reitz" <9l@9lo.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coreboot-utils: turn into package set
-Date: Sun, 24 Nov 2024 17:17:43 +0000
-Message-ID: <358769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreboot-utils: turn into package set
+Date: Sun, 24 Nov 2024 17:17:44 +0000
+Message-ID: <358769.patch.ab22b9661864@nixpkgs.nixlore.dev>
+In-Reply-To: <358769@nixpkgs.nixlore.dev>
+References: <358769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358769/commits/ab22b9661864491c71feda9bdd691e115a37bdaf
 X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After discussing it with @felixsinger, we came to the conclusion that coreboot-utils should be a package set.
-
-Looking for feedback on the implementation as well as how I should handle the breaking changes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/coreboot-configurator/default.nix |  6 +++---
+ pkgs/tools/misc/coreboot-utils/default.nix        | 13 +++++++------
+ pkgs/tools/misc/diffoscope/default.nix            |  4 ++--
+ pkgs/top-level/all-packages.nix                   | 14 +-------------
+ 4 files changed, 13 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358769
-base-commit: 1bda1e50be0d0ae1ecd4f4b707c680bc3ec6c22b
+diff --git a/pkgs/tools/misc/coreboot-configurator/default.nix b/pkgs/tools/misc/coreboot-configurator/default.nix
+index d8e322421c75..f1c5d6083cdc 100644
+--- a/pkgs/tools/misc/coreboot-configurator/default.nix
++++ b/pkgs/tools/misc/coreboot-configurator/default.nix
+@@ -11,7 +11,7 @@
+ , pkexecPath ? "pkexec"
+ , pkg-config
+ , yaml-cpp
+-, nvramtool
++, coreboot-utils
+ , systemd
+ , qtbase
+ , qtsvg
+@@ -36,10 +36,10 @@ mkDerivation {
+     substituteInPlace src/application/*.cpp \
+       --replace '/usr/bin/pkexec' '${pkexecPath}' \
+       --replace '/usr/bin/systemctl' '${lib.getBin systemd}/systemctl' \
+-      --replace '/usr/sbin/nvramtool' '${lib.getExe nvramtool}'
++      --replace '/usr/sbin/nvramtool' '${lib.getExe coreboot-utils.nvramtool}'
+ 
+     substituteInPlace src/resources/org.coreboot.nvramtool.policy \
+-      --replace '/usr/sbin/nvramtool' '${lib.getExe nvramtool}'
++      --replace '/usr/sbin/nvramtool' '${lib.getExe coreboot-utils.nvramtool}'
+ 
+     substituteInPlace src/resources/org.coreboot.reboot.policy \
+       --replace '/usr/sbin/reboot' '${lib.getBin systemd}/reboot'
+diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
+index 7f2777b3a5d4..d73459d20685 100644
+--- a/pkgs/tools/misc/coreboot-utils/default.nix
++++ b/pkgs/tools/misc/coreboot-utils/default.nix
+@@ -56,6 +56,8 @@ let
+           patchShebangs .
+         '';
+ 
++        postFixup = "rm -rf $out/sbin";
++
+         makeFlags = [
+           "INSTALL=install"
+           "PREFIX=${placeholder "out"}"
+@@ -128,7 +130,6 @@ let
+         "x86_64-linux"
+         "i686-linux"
+       ];
+-      preInstall = "mkdir -p $out/sbin";
+     };
+     inteltool = generic {
+       pname = "inteltool";
+@@ -168,7 +169,7 @@ let
+ 
+         runHook postInstall
+       '';
+-      postFixup = ''
++      fixupPhase = ''
+         wrapProgram $out/bin/acpidump-all \
+           --set PATH ${
+             lib.makeBinPath [
+@@ -179,21 +180,21 @@ let
+               file
+             ]
+           }
++        runHook postFixup
+       '';
+     };
+   };
+ 
+ in
+-utils
+-// {
+-  coreboot-utils =
++{
++  full =
+     (buildEnv {
+       name = "coreboot-utils-${version}";
+       paths = lib.filter (lib.meta.availableOn stdenv.hostPlatform) (lib.attrValues utils);
+-      postBuild = "rm -rf $out/sbin";
+     })
+     // {
+       inherit version;
+       meta = commonMeta;
+     };
+ }
++// utils
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 55666e349a0d..9968f480fc52 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -9,10 +9,10 @@
+   apktool,
+   binutils-unwrapped-all-targets,
+   bzip2,
+-  cbfstool,
+   cdrkit,
+   colord,
+   colordiff,
++  coreboot-utils,
+   coreutils,
+   cpio,
+   db,
+@@ -211,7 +211,7 @@ python.pkgs.buildPythonApplication rec {
+         apksigcopier
+         apksigner
+         apktool
+-        cbfstool
++        coreboot-utils.cbfstool
+         colord
+         enjarify
+         ffmpeg
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 886f3fee91b2..36760bda5a95 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2111,19 +2111,7 @@ with pkgs;
+     protobuf = protobuf_21;
+   };
+ 
+-  inherit (callPackages ../tools/misc/coreboot-utils { })
+-    msrtool
+-    cbmem
+-    ifdtool
+-    intelmetool
+-    cbfstool
+-    nvramtool
+-    superiotool
+-    ectool
+-    inteltool
+-    amdfwtool
+-    acpidump-all
+-    coreboot-utils;
++  coreboot-utils = callPackage ../tools/misc/coreboot-utils { };
+ 
+   coreboot-configurator = libsForQt5.callPackage ../tools/misc/coreboot-configurator { };
+ 

@@ -1,36 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aider-chat: 0.62.0 -> 0.65.0
-Date: Sun, 24 Nov 2024 22:43:21 +0000
-Message-ID: <358832.c2496293029@nixpkgs.nixlore.dev>
-In-Reply-To: <358832@nixpkgs.nixlore.dev>
-References: <358832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-tasks: 0.4.0 -> 0.5.0
+Date: Sun, 24 Nov 2024 22:46:55 +0000
+Message-ID: <358758.merged.1732488415@nixpkgs.nixlore.dev>
+In-Reply-To: <358758@nixpkgs.nixlore.dev>
+References: <358758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358832#issuecomment-2496293029
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358758
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358832`
-
----
-### `x86_64-linux`
-
-  :x: 11 packages failed to build:
-
-- aider-chat
-- aider-chat.dist
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.open-interpreter
-- python311Packages.open-interpreter.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- vimPlugins.aider-nvim
+Merged into master as 3a37944f58d9dd234b2c9b6a4e0b8f391d49eac2.

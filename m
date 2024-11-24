@@ -1,27 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snmpsim: init at 1.1.7
-Date: Sun, 24 Nov 2024 10:13:58 +0000
-Message-ID: <357596.rc1855413942@nixpkgs.nixlore.dev>
-In-Reply-To: <357596.rc1855182119@nixpkgs.nixlore.dev>
-References: <357596@nixpkgs.nixlore.dev> <357596.rc1855182119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] keypunch: 3.1 -> 4.0; adopt
+Date: Sun, 24 Nov 2024 10:18:38 +0000
+Message-ID: <357661.merged.1732443518@nixpkgs.nixlore.dev>
+In-Reply-To: <357661@nixpkgs.nixlore.dev>
+References: <357661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357596#discussion_r1855413942
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357661
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snmpsim/default.nix b/pkgs/development/python-modules/snmpsim/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-ku2u6/sMGf4P716B9qlhCNerslZ3txQh7V+Bq7DUvVk=";
-> +  };
-> +
-> +  build-system = [ poetry-core ];
-> +
-> +  dependencies = [ pysnmp ];
-> +
-
-Yes, but I do not know what module to import. There is no root module. Should I import-check every submodule?
+Merged into release-24.11 as 1c330e88b9b59351e8c21018cd461186f7035e12.

@@ -1,42 +1,62 @@
-From: "john-rodewald" <john-rodewald@users.noreply.github.com>
+From: "John Rodewald" <jnrodewald99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoconf-archive: patch `ax_check_gl.m4`
-Date: Sun, 24 Nov 2024 13:35:14 +0000
-Message-ID: <358713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoconf-archive: patch ax_check_gl.m4
+Date: Sun, 24 Nov 2024 13:35:15 +0000
+Message-ID: <358713.patch.7fb8f0821a91@nixpkgs.nixlore.dev>
+In-Reply-To: <358713@nixpkgs.nixlore.dev>
+References: <358713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358713/commits/7fb8f0821a91aa354b4cf4b3f469349f175bcbc8
 X-GitHub-Login: john-rodewald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same diff is already present [upstream](https://git.savannah.gnu.org/gitweb/?p=autoconf-archive.git;a=commitdiff;h=427e226a2fe3980388abffd6de25ed6b9591cce3), but a new version of `autoconf-archive` has not yet been released. I'm currently aware of [this build failure](https://hydra.nixos.org/build/277982737) that the patch would mitigate.
-
-#ZurichZHF
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358713
-base-commit: e348df2e77482aa819d216704a789cee32d1ecb4
+ .../au/autoconf-archive/ax_check_gl.patch     | 22 +++++++++++++++++++
+ pkgs/by-name/au/autoconf-archive/package.nix  |  3 +++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/au/autoconf-archive/ax_check_gl.patch
+
+diff --git a/pkgs/by-name/au/autoconf-archive/ax_check_gl.patch b/pkgs/by-name/au/autoconf-archive/ax_check_gl.patch
+new file mode 100644
+index 000000000000..58388d0eced6
+--- /dev/null
++++ b/pkgs/by-name/au/autoconf-archive/ax_check_gl.patch
+@@ -0,0 +1,22 @@
++diff --git a/m4/ax_check_gl.m4 b/m4/ax_check_gl.m4
++index 850d407..4c2e4ef 100644
++--- a/m4/ax_check_gl.m4
+++++ b/m4/ax_check_gl.m4
++@@ -85,7 +85,7 @@
++ #   modified version of the Autoconf Macro, you may extend this special
++ #   exception to the GPL to apply to your modified version as well.
++ 
++-#serial 23
+++#serial 24
++ 
++ # example gl program
++ m4_define([_AX_CHECK_GL_PROGRAM],
++@@ -187,7 +187,7 @@ AC_DEFUN([_AX_CHECK_GL_LINK_CV],
++ AC_DEFUN([_AX_CHECK_GL_MANUAL_LIBS_GENERIC], [
++   AS_IF([test -n "$GL_LIBS"],[], [
++     ax_check_gl_manual_libs_generic_extra_libs="$1"
++-    m4_if($1, [], m4_fatal([$0: argument must not be empty]))
+++    m4_if($1, [], [m4_fatal([$0: argument must not be empty])])
++ 
++     _AX_CHECK_GL_SAVE_FLAGS([CFLAGS])
++     AC_SEARCH_LIBS([glBegin],[$ax_check_gl_manual_libs_generic_extra_libs], [
+diff --git a/pkgs/by-name/au/autoconf-archive/package.nix b/pkgs/by-name/au/autoconf-archive/package.nix
+index a507fd8094ef..d4915db01b8f 100644
+--- a/pkgs/by-name/au/autoconf-archive/package.nix
++++ b/pkgs/by-name/au/autoconf-archive/package.nix
+@@ -13,6 +13,9 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   buildInputs = [ xz ];
++  patches = [
++    ./ax_check_gl.patch
++  ];
+ 
+   meta = with lib; {
+     description = "Archive of autoconf m4 macros";

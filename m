@@ -1,17 +1,17 @@
-From: "cooparo" <cooparo@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-bitcoinlib: rename from bitcoinlib
-Date: Sun, 24 Nov 2024 12:34:27 +0000
-Message-ID: <358492.c2495978629@nixpkgs.nixlore.dev>
-In-Reply-To: <358492@nixpkgs.nixlore.dev>
-References: <358492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent-enhanced: 4.6.7.10 -> 5.0.2.10; add nox variant
+Date: Sun, 24 Nov 2024 12:48:08 +0000
+Message-ID: <358112.r2456704290@nixpkgs.nixlore.dev>
+In-Reply-To: <358112@nixpkgs.nixlore.dev>
+References: <358112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358492#issuecomment-2495978629
-X-GitHub-Login: cooparo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358112#pullrequestreview-2456704290
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you make the commit message say something like "rename to python-bitcoinlib"?
+Approved.
 
-I dont't understand, the commit message is "refactor pname to python-bitcoinlib" already, what else should I write?
+Reviewed-by: ByteSudoer <ByteSudoer@users.noreply.github.com>

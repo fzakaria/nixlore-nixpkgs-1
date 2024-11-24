@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rubyPackages.ovirt-engine-sdk: set meta.broken
-Date: Sun, 24 Nov 2024 10:09:53 +0000
-Message-ID: <358341.merged.1732442993@nixpkgs.nixlore.dev>
-In-Reply-To: <358341@nixpkgs.nixlore.dev>
-References: <358341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.85 -> 1.11.86
+Date: Sun, 24 Nov 2024 10:10:44 +0000
+Message-ID: <358553.c2495918730@nixpkgs.nixlore.dev>
+In-Reply-To: <358553@nixpkgs.nixlore.dev>
+References: <358553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358341
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358553#issuecomment-2495918730
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 954947b72b4211b996403348d82005face8cb47a.
+> What Linux kernel are you running? I read something about a kernel bug.
+
+6.6.57. (IIRC, the default linux on NixOS 24.05.)

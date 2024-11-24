@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bend: 0.2.36 -> 0.2.37
-Date: Sun, 24 Nov 2024 03:19:05 +0000
-Message-ID: <355621.c2495777047@nixpkgs.nixlore.dev>
-In-Reply-To: <355621@nixpkgs.nixlore.dev>
-References: <355621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dezoomify-rs: migrate to new apple-sdk pattern
+Date: Sun, 24 Nov 2024 03:20:52 +0000
+Message-ID: <355561.merged.1732418452@nixpkgs.nixlore.dev>
+In-Reply-To: <355561@nixpkgs.nixlore.dev>
+References: <355561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355621#issuecomment-2495777047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355561
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build failure on ofborg
+Merged into master as d924e070ea2381d0347705a2abc2a3e49f4c2dcd.

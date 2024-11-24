@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evaluated: introduce nixpkgs package list evaluation as a package
-Date: Sun, 24 Nov 2024 13:30:01 +0000
-Message-ID: <357934.rc1855451140@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 13:32:27 +0000
+Message-ID: <357934.rc1855451620@nixpkgs.nixlore.dev>
 In-Reply-To: <357934.rc1855450396@nixpkgs.nixlore.dev>
 References: <357934@nixpkgs.nixlore.dev> <357934.rc1855450396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#discussion_r1855451140
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#discussion_r1855451620
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        else if isDerivation tree then
 > +          builtins.trace (builtins.unsafeDiscardStringContext ":tree: derivation ${pathStr} ${tree.drvPath} :tree:") null
 
-In this case we can also diff added functions, not only derivations
-
-IDK exactly how nix-env traverses packages so I don't know the differences in approach
+What would we do with the function diff? We cannot test those directly, can we? Should be added function not also obvious from reading the diff?

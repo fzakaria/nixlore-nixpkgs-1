@@ -1,129 +1,49 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] duckdb: 1.1.2 -> 1.1.3
-Date: Sun, 24 Nov 2024 14:25:38 +0000
-Message-ID: <358619.c2496032405@nixpkgs.nixlore.dev>
-In-Reply-To: <358619@nixpkgs.nixlore.dev>
-References: <358619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/installer: Allow setting a password on cmdline for pxe boot
+Date: Sun, 24 Nov 2024 14:25:46 +0000
+Message-ID: <358722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358619#issuecomment-2496032405
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358722
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Copied isoImage-functionality for setting a password on boot for the nixos-user to the pxe image.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The pxe images come without passwords for the `nixos` and `root` accounts. This works great when doing local installations, but it prevents you from using ssh into the live-system without setting a password first. Adding `live.nixos.passwd=somesecretpassword` to the cmdline in any pxe configuration eliminates this requirement. This change also eliminates the need to build own images to achive this goal.
 
-Command: `nixpkgs-review pr 358619`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- private-gpt
-- private-gpt.dist
-- python311Packages.skops
-- python311Packages.skops.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 95 packages built:
-
-- acquire (python312Packages.acquire)
-- acquire.dist (python312Packages.acquire.dist)
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- duckdb
-- duckdb.dev
-- duckdb.lib
-- harlequin
-- harlequin.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- mycli
-- mycli.dist
-- python311Packages.altair
-- python311Packages.altair.dist
-- python311Packages.dissect-cobaltstrike
-- python311Packages.dissect-cobaltstrike.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.flow-record
-- python311Packages.flow-record.dist
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
-- python311Packages.great-expectations
-- python311Packages.great-expectations.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.jupysql
-- python311Packages.jupysql.dist
-- python311Packages.lancedb
-- python311Packages.lancedb.dist
-- python311Packages.langgraph
-- python311Packages.langgraph-checkpoint-duckdb
-- python311Packages.langgraph-checkpoint-duckdb.dist
-- python311Packages.langgraph.dist
-- python311Packages.marimo
-- python311Packages.marimo.dist
-- python311Packages.narwhals
-- python311Packages.narwhals.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.pylance
-- python311Packages.pylance.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python311Packages.streamlit
-- python311Packages.streamlit.dist
-- python311Packages.vega
-- python311Packages.vega.dist
-- python312Packages.altair
-- python312Packages.altair.dist
-- python312Packages.dissect
-- python312Packages.dissect-cobaltstrike
-- python312Packages.dissect-cobaltstrike.dist
-- python312Packages.dissect-target
-- python312Packages.dissect-target.dist
-- python312Packages.dissect.dist
-- python312Packages.duckdb
-- python312Packages.duckdb-engine
-- python312Packages.duckdb-engine.dist
-- python312Packages.duckdb.dist
-- python312Packages.flow-record
-- python312Packages.flow-record.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.great-expectations
-- python312Packages.great-expectations.dist
-- python312Packages.ibis-framework
-- python312Packages.ibis-framework.dist
-- python312Packages.jupysql
-- python312Packages.jupysql.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-duckdb
-- python312Packages.langgraph-checkpoint-duckdb.dist
-- python312Packages.langgraph.dist
-- python312Packages.narwhals
-- python312Packages.narwhals.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python312Packages.skops
-- python312Packages.skops.dist
-- python312Packages.sqlglot
-- python312Packages.sqlglot.dist
-- streamlit (python312Packages.streamlit)
-- streamlit.dist (python312Packages.streamlit.dist)
-- python312Packages.vega
-- python312Packages.vega.dist
-- sbclPackages.duckdb
-- vimPlugins.nvim-dbee
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358722
+base-commit: 16f9ad9986ac9aa99a2673e4b6e2892474be30b5

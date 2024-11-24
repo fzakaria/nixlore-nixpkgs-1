@@ -1,17 +1,15 @@
-From: "smailbarkouch" <smailbarkouch@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lockbook: init at 0.9.15
-Date: Sun, 24 Nov 2024 23:15:48 +0000
-Message-ID: <358794.r2456834584@nixpkgs.nixlore.dev>
-In-Reply-To: <358794@nixpkgs.nixlore.dev>
-References: <358794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustus: 0.7.6-unstable -> 0.7.6
+Date: Sun, 24 Nov 2024 23:18:48 +0000
+Message-ID: <358838.c2496319259@nixpkgs.nixlore.dev>
+In-Reply-To: <358838@nixpkgs.nixlore.dev>
+References: <358838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358794#pullrequestreview-2456834584
-X-GitHub-Login: smailbarkouch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358838#issuecomment-2496319259
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smailbarkouch <smailbarkouch@users.noreply.github.com>
+Yeah, im marking this as draft, ive asked upstream to make a new release, lets see

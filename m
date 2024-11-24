@@ -1,15 +1,26 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.39.2 -> 3.40.0
-Date: Sun, 24 Nov 2024 02:59:52 +0000
-Message-ID: <356214.c2495771269@nixpkgs.nixlore.dev>
-In-Reply-To: <356214@nixpkgs.nixlore.dev>
-References: <356214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tex-fmt: 0.4.6 -> 0.4.7
+Date: Sun, 24 Nov 2024 03:02:32 +0000
+Message-ID: <356151.c2495772159@nixpkgs.nixlore.dev>
+In-Reply-To: <356151@nixpkgs.nixlore.dev>
+References: <356151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356214#issuecomment-2495771269
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356151#issuecomment-2495772159
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 356151`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tex-fmt

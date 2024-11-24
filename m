@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] haskellPackages.sym: mark broken on darwin
-Date: Sun, 24 Nov 2024 13:31:13 +0000
-Message-ID: <358712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.sym: mark broken on darwin
+Date: Sun, 24 Nov 2024 13:31:14 +0000
+Message-ID: <358693.c2496003656@nixpkgs.nixlore.dev>
+In-Reply-To: <358693@nixpkgs.nixlore.dev>
+References: <358693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358693#issuecomment-2496003656
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358693.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358712
-base-commit: 2088390b41ccafbb17140019b3f236322f0870ef
+Successfully created backport PR for `release-24.11`:
+- #358712

@@ -1,49 +1,40 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "Flo" <max06.net@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/installer: Allow setting a password on cmdline for pxe boot
-Date: Sun, 24 Nov 2024 14:25:46 +0000
-Message-ID: <358722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] feat: Allow setting a password on cmdline for pxe boot
+Date: Sun, 24 Nov 2024 14:25:47 +0000
+Message-ID: <358722.patch.65dc95e52f49@nixpkgs.nixlore.dev>
+In-Reply-To: <358722@nixpkgs.nixlore.dev>
+References: <358722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358722/commits/65dc95e52f4919423834efbbbbc8a94d9aefd2c4
 X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copied isoImage-functionality for setting a password on boot for the nixos-user to the pxe image.
-
-The pxe images come without passwords for the `nixos` and `root` accounts. This works great when doing local installations, but it prevents you from using ssh into the live-system without setting a password first. Adding `live.nixos.passwd=somesecretpassword` to the cmdline in any pxe configuration eliminates this requirement. This change also eliminates the need to build own images to achive this goal.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/netboot/netboot.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358722
-base-commit: 16f9ad9986ac9aa99a2673e4b6e2892474be30b5
+diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+index adcc10316fea..fa477a11a4f7 100644
+--- a/nixos/modules/installer/netboot/netboot.nix
++++ b/nixos/modules/installer/netboot/netboot.nix
+@@ -141,6 +141,17 @@ with lib;
+         # /etc/NIXOS tag.
+         touch /etc/NIXOS
+         ${config.nix.package}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
++
++        # Set password for user nixos if specified on cmdline
++        # Allows using nixos-anywhere in headless environments
++        for o in $(</proc/cmdline); do
++          case "$o" in
++            live.nixos.passwd=*)
++              set -- $(IFS==; echo $o)
++              echo "nixos:$2" | ${pkgs.shadow}/bin/chpasswd
++              ;;
++          esac
++        done
+       '';
+ 
+   };

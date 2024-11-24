@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.spacy-models: fix model builds
-Date: Sun, 24 Nov 2024 00:36:55 +0000
-Message-ID: <356705.rc1855318591@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 00:38:10 +0000
+Message-ID: <356705.rc1855318697@nixpkgs.nixlore.dev>
 In-Reply-To: <356705.patch.a1accfb8f504@nixpkgs.nixlore.dev>
 References: <356705@nixpkgs.nixlore.dev> <356705.patch.a1accfb8f504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#discussion_r1855318591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#discussion_r1855318697
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,40 @@
 > [...]
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "explosion";
-> +    repo = name;
-> +    rev = "release-v${version}";
-> +    hash = "sha256-3LL0ofVsyacMzLJtttg0Tl9SlkPex7TwWL/HVF4WkfI=";
-> +  };
+> +  # Unit tests are hard to use, since most tests rely on downloading
+> +  # models from Hugging Face Hub.
+> +  pythonImportCheck = [ "spacy_curated_transformers" ];
 > +
+> +  meta = with lib; {
+> +    description = "spaCy entry points for Curated Transformers";
+> +    homepage = "https://github.com/explosion/curated-tokenizers";
 
 ```suggestion
-  build-system = [ setuptools ];
+    homepage = "https://github.com/explosion/spacy-curated-transformers";
 ```

@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: let users specify configuration file paths
-Date: Sun, 24 Nov 2024 20:57:09 +0000
-Message-ID: <358559.rc1855533443@nixpkgs.nixlore.dev>
-In-Reply-To: <358559.patch.43caf2e0f96e@nixpkgs.nixlore.dev>
-References: <358559@nixpkgs.nixlore.dev> <358559.patch.43caf2e0f96e@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 21:01:51 +0000
+Message-ID: <358559.rc1855537427@nixpkgs.nixlore.dev>
+In-Reply-To: <358559.rc1855533443@nixpkgs.nixlore.dev>
+References: <358559@nixpkgs.nixlore.dev> <358559.rc1855533443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855533443
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855537427
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        # If the file exists, use hashes instead of contents since contents may be long.
 > +        ++ (map (file: if (builtins.pathExists file) then (builtins.hashFile "sha256" file) else file) [
 
-I don't understand what you're doing here.
+Hmm I thought reload/restart trigger items can be any comparable (usually a string or path), not strictly Nix store paths.
 
-restartTriggers can only be files on the nix store. Which by definition are already a hash .
-
-And there is no point in ever putting a non-existent nix store path in restart triggers.
+The new `configurationFile` option can take a path outside the Nix store (e.g. `/etc/amazon-cloudwatch-agent/config.json`). Since this is now a mutable path, we need to do a content (or hash) check.

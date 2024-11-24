@@ -1,25 +1,27 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support: fix nix-prefetch-* on macOS
-Date: Sun, 24 Nov 2024 21:49:10 +0000
-Message-ID: <358685.rc1855547568@nixpkgs.nixlore.dev>
-In-Reply-To: <358685.rc1855521474@nixpkgs.nixlore.dev>
-References: <358685@nixpkgs.nixlore.dev> <358685.rc1855521474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: let users specify configuration file paths
+Date: Sun, 24 Nov 2024 21:51:10 +0000
+Message-ID: <358559.rc1855547948@nixpkgs.nixlore.dev>
+In-Reply-To: <358559.rc1855533443@nixpkgs.nixlore.dev>
+References: <358559@nixpkgs.nixlore.dev> <358559.rc1855533443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358685#discussion_r1855547568
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855547948
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/nix-prefetch-docker b/pkgs/build-support/docker/nix-prefetch-docker
-> @@ -121,7 +121,7 @@ fi
->  
->  sourceUrl="docker://$imageName@$imageDigest"
->  
-> -tmpPath="$(mktemp -d "${TMPDIR:-/tmp}/skopeo-copy-tmp-XXXXXXXX")"
-> +tmpPath="$(mktemp -d "$(realpath "${TMPDIR:-/tmp}/skopeo-copy-tmp-XXXXXXXX")")"
+> diff --git a/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix b/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix
+> @@ -140,38 +193,39 @@ in
+> [...]
+> +      restartTriggers =
+> +        [
+> +          cfg.package
+> +          cfg.mode
+> +          configurationDirectory
+> +        ]
+> +        # If the file exists, use hashes instead of contents since contents may be long.
+> +        ++ (map (file: if (builtins.pathExists file) then (builtins.hashFile "sha256" file) else file) [
 
-This actually used to use --tmpdir over 10 years ago, but was changed to use TMPDIR in https://github.com/NixOS/nixpkgs/commit/5e7a1cf955e43e1fa3c1c157c0d6961e1bcf9801.
-
-It does look like my /usr/bin/mktemp does support --tmpdir on macOS 15.1.1, but I'm not sure how far back that goes. I could add coreutils to all the prefetch scripts to try & make sure we've always got a usable `mktemp --tempdir` ..?
+Swapped back to not accessing anything from the agent configuration files and added a warning about mutable paths to the options.

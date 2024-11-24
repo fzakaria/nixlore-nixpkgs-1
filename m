@@ -1,16 +1,17 @@
-From: "hrStephane" <hrStephane@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mission Center does not show GPU stats on NVIDIA GPU
-Date: Sun, 24 Nov 2024 08:12:53 +0000
-Message-ID: <342274.c2495865790@nixpkgs.nixlore.dev>
-In-Reply-To: <342274@nixpkgs.nixlore.dev>
-References: <342274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todo-md-rs: init at 1.0.0
+Date: Sun, 24 Nov 2024 18:08:45 +0000
+Message-ID: <342321.c2496143500@nixpkgs.nixlore.dev>
+In-Reply-To: <342321@nixpkgs.nixlore.dev>
+References: <342321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342274#issuecomment-2495865790
-X-GitHub-Login: hrStephane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342321#issuecomment-2496143500
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed for me after re-installing a newer version of nvidia proprietary driver : nvidia-driver-550
-I had the same problem on oct 6th (it worker before with older driver version)
+> I think it might be better suited for [nix-community/NUR](https://github.com/nix-community/NUR)
+
+What do you think? Then you can still install it the "proper way" through NUR.

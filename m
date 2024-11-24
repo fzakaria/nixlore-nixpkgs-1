@@ -1,15 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.sym: mark broken on darwin
-Date: Sun, 24 Nov 2024 17:12:42 +0000
-Message-ID: <358693.c2496114902@nixpkgs.nixlore.dev>
-In-Reply-To: <358693@nixpkgs.nixlore.dev>
-References: <358693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.posix-socket: fix build on darwin
+Date: Sun, 24 Nov 2024 17:14:48 +0000
+Message-ID: <358753.rc1855495970@nixpkgs.nixlore.dev>
+In-Reply-To: <358753.patch.5d1dedb96f61@nixpkgs.nixlore.dev>
+References: <358753@nixpkgs.nixlore.dev> <358753.patch.5d1dedb96f61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358693#issuecomment-2496114902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358753#discussion_r1855495970
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/akc/sym/issues/2
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -175,6 +175,19 @@ self: super: ({
+> [...]
+>    }) super.OpenGLRaw;
+> +
+> +  posix-socket = overrideCabal (drv: {
+> +    # By default, the wrong uio.h is picked up which doesn't expose the UIO_MAXIOV constant.
+> +    # This links the correct internal file that contains this constant
+> +    # The upstream version contains code that doesn't compile but is hidden behind compiler
+> +    # directives that are always set on Linux but not on darwin. Removing the lines containing
+> +    # the invalid code actually makes it compile and work
+
+This warrants opening an issue with upstream and linking it here, ideally.

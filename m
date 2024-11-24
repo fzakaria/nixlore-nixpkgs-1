@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: ensure native `emulator` is a string
-Date: Sun, 24 Nov 2024 20:36:51 +0000
-Message-ID: <358507.merged.1732480611@nixpkgs.nixlore.dev>
-In-Reply-To: <358507@nixpkgs.nixlore.dev>
-References: <358507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coolercontrol.*: 1.4.0 -> 1.4.4
+Date: Sun, 24 Nov 2024 21:03:40 +0000
+Message-ID: <358289.c2496235909@nixpkgs.nixlore.dev>
+In-Reply-To: <358289@nixpkgs.nixlore.dev>
+References: <358289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358507
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358289#issuecomment-2496235909
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as db05bc5dbc93672acb259da8b139fc3d9b32c352.
+![Bildschirmfoto_2024-11-24_21-55-41](https://github.com/user-attachments/assets/74077404-d0a4-46a2-96a6-7baffe778cab)
+
+Seems to work.

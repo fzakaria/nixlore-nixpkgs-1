@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suricata: move to pkgs/by-name, link tests
-Date: Sun, 24 Nov 2024 08:32:40 +0000
-Message-ID: <358570.c2495871698@nixpkgs.nixlore.dev>
-In-Reply-To: <358570@nixpkgs.nixlore.dev>
-References: <358570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] go-musicfox: 4.5.3 -> 4.5.7
+Date: Sun, 24 Nov 2024 08:33:07 +0000
+Message-ID: <358645.merged.1732437187@nixpkgs.nixlore.dev>
+In-Reply-To: <358645@nixpkgs.nixlore.dev>
+References: <358645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358570#issuecomment-2495871698
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358645
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Merged into release-24.11 as 829346c900814d5a3a02d827232f80852a465fa0.

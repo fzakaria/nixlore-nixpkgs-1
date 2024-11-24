@@ -1,51 +1,77 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] [backport 24.11] treewide: remove deprecations up until 24.11
-Date: Sun, 24 Nov 2024 20:03:03 +0000
-Message-ID: <358798@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] lib/options: remove mdDoc
+Date: Sun, 24 Nov 2024 20:03:04 +0000
+Message-ID: <358798.patch.789e04723046@nixpkgs.nixlore.dev>
+In-Reply-To: <358798@nixpkgs.nixlore.dev>
+References: <358798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358798/commits/789e04723046beae3494c263ecfeb908951f6865
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #356732
+Following through on message itself.
 
-I left out the conflicting commit 51da8b6b00c2b18b6a2fac9bc15e6fd67932396b. The conflict was because the redirects.json file doesn't exist in 24.11, yet. Thus I decided not to backport the removal of `writeReferencesToFile`, because that would leave us in the odd situation, that the hash for `#writeReferencesToFile` would lead nowhere for the 24.11 manual, but then be redirected properly for the 25.05 version again.
-
-@emilazy
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 73df63f8ef1e0a578ed047428491bd02588c9f11)
 ---
+ lib/default.nix                        |  2 +-
+ lib/options.nix                        |  7 -------
+ nixos/lib/make-options-doc/default.nix | 10 ----------
+ 3 files changed, 1 insertion(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358798
-base-commit: d7b510c05f417527850f7c23bf364c68844dc9f1
+diff --git a/lib/default.nix b/lib/default.nix
+index aff1df150f13..3fda156b75a9 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -152,7 +152,7 @@ let
+       scrubOptionValue literalExpression literalExample
+       showOption showOptionWithDefLocs showFiles
+       unknownModule mkOption mkPackageOption mkPackageOptionMD
+-      mdDoc literalMD;
++      literalMD;
+     inherit (self.types) isType setType defaultTypeMerge defaultFunctor
+       isOptionType mkOptionType;
+     inherit (self.asserts)
+diff --git a/lib/options.nix b/lib/options.nix
+index f4d0d9d36cfc..4f75da5ad51a 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -399,13 +399,6 @@ rec {
+ 
+   literalExample = lib.warn "lib.literalExample is deprecated, use lib.literalExpression instead, or use lib.literalMD for a non-Nix description." literalExpression;
+ 
+-  /* Transition marker for documentation that's already migrated to markdown
+-     syntax. Has been a no-op for some while and been removed from nixpkgs.
+-     Kept here to alert downstream users who may not be aware of the migration's
+-     completion that it should be removed from modules.
+-  */
+-  mdDoc = lib.warn "lib.mdDoc will be removed from nixpkgs in 24.11. Option descriptions are now in Markdown by default; you can remove any remaining uses of lib.mdDoc.";
+-
+   /* For use in the `defaultText` and `example` option attributes. Causes the
+      given MD text to be inserted verbatim in the documentation, for when
+      a `literalExpression` would be too hard to read.
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 210fbd1a0e99..84b965b149e3 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -111,18 +111,8 @@
+ # instead of printing warnings for eg options with missing descriptions (which may be lost
+ # by nix build unless -L is given), emit errors instead and fail the build
+ , warningsAreErrors ? true
+-# allow docbook option docs if `true`. only markdown documentation is allowed when set to
+-# `false`, and a different renderer may be used with different bugs and performance
+-# characteristics but (hopefully) indistinguishable output.
+-# deprecated since 23.11.
+-# TODO remove in a while.
+-, allowDocBook ? false
+-# TODO remove in a while (see https://github.com/NixOS/nixpkgs/issues/300735)
+-, markdownByDefault ? true
+ }:
+ 
+-assert markdownByDefault && ! allowDocBook;
+-
+ let
+   rawOpts = lib.optionAttrSetToDocList options;
+   transformedOpts = map transformOptions rawOpts;

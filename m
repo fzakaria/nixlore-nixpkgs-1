@@ -1,30 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rippled: fix build
-Date: Sun, 24 Nov 2024 11:53:42 +0000
-Message-ID: <358479.c2495962361@nixpkgs.nixlore.dev>
-In-Reply-To: <358479@nixpkgs.nixlore.dev>
-References: <358479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-kyocera-3500-4500: fix broken download URL
+Date: Sun, 24 Nov 2024 12:00:06 +0000
+Message-ID: <358536.merged.1732449606@nixpkgs.nixlore.dev>
+In-Reply-To: <358536@nixpkgs.nixlore.dev>
+References: <358536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358479#issuecomment-2495962361
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358536
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358479`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- rippled-validator-keys-tool
-
-  :white_check_mark: 1 package built:
-
-- rippled
+Merged into master as 2d84ab4d22d261130c2071f6a5126f4580f9bbc8.

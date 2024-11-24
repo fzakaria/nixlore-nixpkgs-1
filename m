@@ -1,15 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zrok: 0.4.39 -> 0.4.44
-Date: Sun, 24 Nov 2024 00:29:46 +0000
-Message-ID: <356822.merged.1732408186@nixpkgs.nixlore.dev>
-In-Reply-To: <356822@nixpkgs.nixlore.dev>
-References: <356822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.spacy-models: fix model builds
+Date: Sun, 24 Nov 2024 00:29:49 +0000
+Message-ID: <356705.rc1855317062@nixpkgs.nixlore.dev>
+In-Reply-To: <356705.patch.648c8933d33a@nixpkgs.nixlore.dev>
+References: <356705@nixpkgs.nixlore.dev> <356705.patch.648c8933d33a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356822
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#discussion_r1855317062
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6357f592127ca47fc21be5e8a11ec3e7b5572637.
+> diff --git a/pkgs/development/python-modules/curated-tokenizers/default.nix b/pkgs/development/python-modules/curated-tokenizers/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  name = "curated-tokenizers";
+> +  version = "0.0.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "explosion";
+> +    repo = name;
+
+```suggestion
+    repo = "curated-tokenizers";
+```

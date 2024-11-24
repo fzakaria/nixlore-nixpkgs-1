@@ -1,15 +1,22 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 24 Nov 2024 13:52:10 +0000
-Message-ID: <350069.c2496014377@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 19:57:01 +0000
+Message-ID: <350069.c2496203197@nixpkgs.nixlore.dev>
 In-Reply-To: <350069@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2496014377
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2496203197
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so egg on my face, turns out if I had actually properly read the log I would have been able to figure this out. NVENC doesn't work. like at all, its disabled according to the logs. I also have to still manually restart the server every time I want to use it
+> NVENC doesn't work. like at all, its disabled according to the logs.
+
+Do you have `config.nixpkgs.cudaSupport` set to true? This will enable build support for Nvenc. I should probably document that somewhere anyways
+
+You can't really use the dashboard with the WiVRn module since the module configures the server using your nixified json. The false update discrepancy with the client shouldn't be caused by the WiVRn package or module, since we don't configure that, not sure that happened
+
+As for the OpenComposite issues, that also shouldn't be an issue with this package/module, it is most likely a configuration issue and these can be hard to track. Just make sure that the openvrpaths.vrpaths file is correct (does not reference the SteamVR runtime), it should point to `libopenxr_wivrn.so` somewhere in the Nix store. The WiVRn does temporarily switch the active_runtime.json file at run time so you shouldn't need to worry about that.
+If you still can't get OC to work, I have a home-manager module in another repository (https://github.com/PassiveLemon/lemonake/blob/master/modules/home-manager/steamvr/README.md) that can manage this file, might be worth checking out

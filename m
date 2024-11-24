@@ -1,17 +1,24 @@
-From: "synq" <synq@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
-Date: Sun, 24 Nov 2024 13:32:17 +0000
-Message-ID: <358194.c2496004047@nixpkgs.nixlore.dev>
-In-Reply-To: <358194@nixpkgs.nixlore.dev>
-References: <358194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent-enhanced: 4.6.7.10 -> 5.0.2.10; add nox variant
+Date: Sun, 24 Nov 2024 13:32:47 +0000
+Message-ID: <358112.rc1855451701@nixpkgs.nixlore.dev>
+In-Reply-To: <358112.patch.612f8258d728@nixpkgs.nixlore.dev>
+References: <358112@nixpkgs.nixlore.dev> <358112.patch.612f8258d728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358194#issuecomment-2496004047
-X-GitHub-Login: synq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358112#discussion_r1855451701
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this PR will only build if this PR from the Peertube project has been fixed: https://github.com/Chocobozzz/PeerTube/pull/6548
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15462,6 +15462,8 @@ with pkgs;
+>    };
+>    qbittorrent-nox = qbittorrent.override { guiSupport = false; };
+>  
+> +  qbittorrent-enhanced-nox = callPackage ../by-name/qb/qbittorrent-enhanced/package.nix { guiSupport = false; };
 
-I have put a remark about this in that PR.
+```suggestion
+  qbittorrent-enhanced-nox = qbittorrent-enhanced.override { guiSupport = false; };
+```

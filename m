@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 8.2.25 -> 8.2.26, 8.1.30 -> 8.1.31, 8.3.13 -> 8.3.14
-Date: Sun, 24 Nov 2024 19:10:32 +0000
-Message-ID: <358600.c2496179081@nixpkgs.nixlore.dev>
-In-Reply-To: <358600@nixpkgs.nixlore.dev>
-References: <358600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: let users specify configuration file paths
+Date: Sun, 24 Nov 2024 19:25:58 +0000
+Message-ID: <358559.rc1855518149@nixpkgs.nixlore.dev>
+In-Reply-To: <358559.patch.43caf2e0f96e@nixpkgs.nixlore.dev>
+References: <358559@nixpkgs.nixlore.dev> <358559.patch.43caf2e0f96e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358600#issuecomment-2496179081
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855518149
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358787
+> diff --git a/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix b/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix
+> @@ -10,27 +10,52 @@ let
+> [...]
+>    # We don't use the multiple JSON configuration files feature,
+>    # but "config-translator" will log a benign error if the "-input-dir" option is omitted or is a non-existent directory.
+>    #
+>    # Create an empty directory to hide this benign error log. This prevents false-positives if users filter for "error" in the agent logs.
+>    configurationDirectory = pkgs.runCommand "amazon-cloudwatch-agent.d" { } "mkdir $out";
+> +
+> +  # Import the resolved configuration file to get "agent.run_as_user".
+> +  configuration = lib.importJSON configurationFile;
+
+Hmm we can't actually do this since the import happens at build time.
+
+User would need to become its own service option and we'd need to ignore `agent.run_as_user`.

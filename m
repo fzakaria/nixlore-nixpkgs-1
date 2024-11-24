@@ -1,41 +1,22 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcc: 0.31.0 -> 0.32.0
-Date: Sun, 24 Nov 2024 10:28:18 +0000
-Message-ID: <358662.patch.ea6620471625@nixpkgs.nixlore.dev>
-In-Reply-To: <358662@nixpkgs.nixlore.dev>
-References: <358662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix build for non x86_64 hostPlatforms
+Date: Sun, 24 Nov 2024 10:30:13 +0000
+Message-ID: <358590.rc1855417027@nixpkgs.nixlore.dev>
+In-Reply-To: <358590.rc1855335885@nixpkgs.nixlore.dev>
+References: <358590@nixpkgs.nixlore.dev> <358590.rc1855335885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358662/commits/ea6620471625a9b4d1db2cad73155e4bc4f98a42
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590#discussion_r1855417027
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iovisor/bcc/compare/refs/tags/v0.31.0...v0.32.0
----
- pkgs/by-name/bc/bcc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -64,6 +64,7 @@ let
+>      "link=${link}"
+>      "-sEXPAT_INCLUDE=${expat.dev}/include"
+>      "-sEXPAT_LIBPATH=${expat.out}/lib"
+> +    "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
 
-diff --git a/pkgs/by-name/bc/bcc/package.nix b/pkgs/by-name/bc/bcc/package.nix
-index 287effe90215..90b68f71cf78 100644
---- a/pkgs/by-name/bc/bcc/package.nix
-+++ b/pkgs/by-name/bc/bcc/package.nix
-@@ -20,7 +20,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bcc";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   disabled = !stdenv.hostPlatform.isLinux;
- 
-@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "iovisor";
-     repo = "bcc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ludgmHFOyBu1CwUiaqczmNui0J8bUBAA5QGBiado8yw=";
-+    hash = "sha256-urEHDDBBIdopQiT/QI5WtTbIO45pBk6bTNpfs8q/2hA=";
-   };
-   format = "other";
- 
+I guess it’s harmless? But this also suggests that another option would be to just disable the `backtrace` variant on the problematic platforms; not sure if that would be better or not.

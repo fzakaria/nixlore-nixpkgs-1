@@ -1,138 +1,74 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpxlab: migrate to by-name
-Date: Sun, 24 Nov 2024 11:44:56 +0000
-Message-ID: <358684.patch.bd4e8d2878d6@nixpkgs.nixlore.dev>
-In-Reply-To: <358684@nixpkgs.nixlore.dev>
-References: <358684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build-support: fix nix-prefetch-* on macOS
+Date: Sun, 24 Nov 2024 11:45:54 +0000
+Message-ID: <358685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358684/commits/bd4e8d2878d69676cecfc7b04fb9b651d5abde5d
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358685
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxlab/default.nix | 42 -------------------
- pkgs/by-name/gp/gpxlab/package.nix        | 49 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 -
- 3 files changed, 49 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/misc/gpxlab/default.nix
- create mode 100644 pkgs/by-name/gp/gpxlab/package.nix
+Since nix 2.20, `nix-store --add-fixed` doesn't accept paths where the parent directory is a symlink. On macOS, /tmp is a symlink to /private/tmp, which causes a `'/tmp' is a symlink` error:
+```
+$ nix run github:nixos/nixpkgs/24.11-beta#nix-prefetch-git -- --url https://github.com/IFTTT/polo.git --rev 316aa2ac210a45a7fc400ab921831493d5dd21b8 --hash sha256
+Initialized empty Git repository in /private/tmp/git-checkout-tmp-1Bf9bIv7/polo-316aa2a/.git/
+remote: Enumerating objects: 51, done.
+remote: Counting objects: 100% (51/51), done.
+remote: Compressing objects: 100% (42/42), done.
+remote: Total 51 (delta 8), reused 19 (delta 5), pack-reused 0 (from 0)
+Unpacking objects: 100% (51/51), 19.57 KiB | 541.00 KiB/s, done.
+From https://github.com/IFTTT/polo
+ * branch            HEAD       -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+removing `.git'...
+error: path '/tmp' is a symlink
+```
+Avoid this by resolving /tmp to a real directory in all the prefetch scripts
 
-diff --git a/pkgs/applications/misc/gpxlab/default.nix b/pkgs/applications/misc/gpxlab/default.nix
-deleted file mode 100644
-index 4f1e3abde2f9..000000000000
---- a/pkgs/applications/misc/gpxlab/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ stdenv, mkDerivation, lib, fetchFromGitHub
--, qmake, qttools
--}:
--
--mkDerivation rec {
--  pname = "gpxlab";
--  version = "0.7.0";
--
--  src = fetchFromGitHub {
--    owner = "BourgeoisLab";
--    repo = "GPXLab";
--    rev = "v${version}";
--    sha256 = "080vnwcciqblfrbfyz9gjhl2lqw1hkdpbgr5qfrlyglkd4ynjd84";
--  };
--
--  nativeBuildInputs = [ qmake qttools ];
--
--  preConfigure = ''
--    lrelease GPXLab/locale/*.ts
--  '';
--
--  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    mkdir -p $out/Applications
--    mv GPXLab/GPXLab.app $out/Applications
--
--    mkdir -p $out/bin
--    ln -s $out/Applications/GPXLab.app/Contents/MacOS/GPXLab $out/bin/gpxlab
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/BourgeoisLab/GPXLab";
--    description = "Program to show and manipulate GPS tracks";
--    mainProgram = "gpxlab";
--    longDescription = ''
--      GPXLab is an application to display and manage GPS tracks
--      previously recorded with a GPS tracker.
--    '';
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ sikmir ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/by-name/gp/gpxlab/package.nix b/pkgs/by-name/gp/gpxlab/package.nix
-new file mode 100644
-index 000000000000..07d09dd0edad
---- /dev/null
-+++ b/pkgs/by-name/gp/gpxlab/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  qt5,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gpxlab";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "BourgeoisLab";
-+    repo = "GPXLab";
-+    rev = "v${version}";
-+    sha256 = "080vnwcciqblfrbfyz9gjhl2lqw1hkdpbgr5qfrlyglkd4ynjd84";
-+  };
-+
-+  nativeBuildInputs = [
-+    qt5.qmake
-+    qt5.qttools
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  preConfigure = ''
-+    lrelease GPXLab/locale/*.ts
-+  '';
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv GPXLab/GPXLab.app $out/Applications
-+
-+    mkdir -p $out/bin
-+    ln -s $out/Applications/GPXLab.app/Contents/MacOS/GPXLab $out/bin/gpxlab
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/BourgeoisLab/GPXLab";
-+    description = "Program to show and manipulate GPS tracks";
-+    mainProgram = "gpxlab";
-+    longDescription = ''
-+      GPXLab is an application to display and manage GPS tracks
-+      previously recorded with a GPS tracker.
-+    '';
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ sikmir ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 98a076259d50..4e3d28d5916d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14294,8 +14294,6 @@ with pkgs;
- 
-   gpu-screen-recorder-gtk = callPackage ../applications/video/gpu-screen-recorder/gpu-screen-recorder-gtk.nix { };
- 
--  gpxlab = libsForQt5.callPackage ../applications/misc/gpxlab { };
--
-   gpxsee-qt5 = libsForQt5.callPackage ../applications/misc/gpxsee { };
- 
-   gpxsee-qt6 = qt6Packages.callPackage ../applications/misc/gpxsee { };
+Fixes #358113
+
+---
+
+I don't see mention of the symlink-change in the nix 2.20 release notes, but I tested with this to narrow down the point where things started breaking:
+```
+nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/8b27c1239e5c421a2bbc2c65d52e4a6fbf2ff296.tar.gz \
+  --packages 'nix-prefetch-git.override { nix = pkgs.nixVersions.nix_2_20; }' \
+  --command 'nix-prefetch-git --url https://github.com/IFTTT/polo.git --rev 316aa2ac210a45a7fc400ab921831493d5dd21b8 --hash sha256'
+```
+Substitute nix_2_20 with nix_2_19 to see the old behavior which happily accepted symlinked directories.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358685
+base-commit: 61aa4ba718e145c50aa01aa868fe52bf5f34cc29

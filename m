@@ -1,17 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
-Date: Sun, 24 Nov 2024 01:36:31 +0000
-Message-ID: <356622.r2456546603@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 02:20:50 +0000
+Message-ID: <356622.r2456557984@nixpkgs.nixlore.dev>
 In-Reply-To: <356622@nixpkgs.nixlore.dev>
 References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#pullrequestreview-2456546603
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#pullrequestreview-2456557984
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Daholli <Daholli@users.noreply.github.com>
+Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>

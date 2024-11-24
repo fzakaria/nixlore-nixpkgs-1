@@ -1,100 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Linschlager" <Linschlager@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.equinox: 0.11.8 -> 0.11.9
-Date: Sun, 24 Nov 2024 16:16:13 +0000
-Message-ID: <358731.c2496091739@nixpkgs.nixlore.dev>
-In-Reply-To: <358731@nixpkgs.nixlore.dev>
-References: <358731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.posix-socket: fix build on darwin
+Date: Sun, 24 Nov 2024 16:18:53 +0000
+Message-ID: <358753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358731#issuecomment-2496091739
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358753
+X-GitHub-Login: Linschlager
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The native dependencies that are included by default (`pkgs.apple_sdk`) don't include the internal Kernel.framework version of uio.h that exposes UIO_MAXIOV which is used by upstream posix-socket.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+#ZurichZHF
 
-Command: `nixpkgs-review pr 358731`
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :fast_forward: 12 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.lineax
-- python311Packages.lineax.dist
-- python311Packages.optimistix
-- python311Packages.optimistix.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.lineax
-- python312Packages.lineax.dist
-- python312Packages.optimistix
-- python312Packages.optimistix.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/358753
+base-commit: d4b1fcdbe64eedd4829db68b208ff0bf81e34b13

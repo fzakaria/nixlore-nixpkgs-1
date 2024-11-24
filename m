@@ -1,44 +1,24 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taterclient-ddnet: 8.6.1 -> 9.0.0
-Date: Sun, 24 Nov 2024 14:45:46 +0000
-Message-ID: <358727.patch.b2508395f1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <358727@nixpkgs.nixlore.dev>
-References: <358727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pinocchio: Disable test that fails on darwin
+Date: Sun, 24 Nov 2024 14:46:56 +0000
+Message-ID: <358668.r2456729347@nixpkgs.nixlore.dev>
+In-Reply-To: <358668@nixpkgs.nixlore.dev>
+References: <358668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358727/commits/b2508395f1c3d4c3da446c77bfe802e069236835
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358668#pullrequestreview-2456729347
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taterclient-ddnet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ta/taterclient-ddnet/package.nix b/pkgs/by-name/ta/taterclient-ddnet/package.nix
-index 0b46b3614771..9fc821cfc8a6 100644
---- a/pkgs/by-name/ta/taterclient-ddnet/package.nix
-+++ b/pkgs/by-name/ta/taterclient-ddnet/package.nix
-@@ -34,18 +34,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taterclient-ddnet";
--  version = "8.6.1";
-+  version = "9.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "sjrc6";
-     repo = "taterclient-ddnet";
-     rev = finalAttrs.version;
--    hash = "sha256-6LYXPYunhPhF9snkZLEEq7zDmyaaObb/DEqdthbcpuw=";
-+    hash = "sha256-2vWZ5RE65nJrKEtqD2/vK0RKnIK3mSYdlcS/OD9jFvw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-1T3Zza7nYKDW8pAJDUUWjw6Vh+dfHb11WsNk1dLyWMI=";
-+    hash = "sha256-+NY2g8WeuMxsh3WJHhn3ESLxIUnvaf73qjlWaLOYzuM=";
-   };
- 
-   nativeBuildInputs = [
+Thanks !
+I suggest to remove an extra (), but this is not blocking for me.
+
+The only difference with https://hydra.nixos.org/build/279617181 which was working is https://github.com/NixOS/nixpkgs/pull/357288, so I guess this is just a flaky test, which require too much resources on some infra. 
+
+Upstream deactivation was because of github actions runners, but I can't reproduce that on my hardware.
+
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

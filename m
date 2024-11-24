@@ -1,15 +1,17 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "synq" <synq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starlark: 0-unstable-2024-05-21 -> 0-unstable-2024-11-19
-Date: Sun, 24 Nov 2024 13:32:11 +0000
-Message-ID: <358298.merged.1732455131@nixpkgs.nixlore.dev>
-In-Reply-To: <358298@nixpkgs.nixlore.dev>
-References: <358298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
+Date: Sun, 24 Nov 2024 13:32:17 +0000
+Message-ID: <358194.c2496004047@nixpkgs.nixlore.dev>
+In-Reply-To: <358194@nixpkgs.nixlore.dev>
+References: <358194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358298
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358194#issuecomment-2496004047
+X-GitHub-Login: synq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 288987d8abd3421fb50a3ed94c05c3eebb580208.
+It looks like this PR will only build if this PR from the Peertube project has been fixed: https://github.com/Chocobozzz/PeerTube/pull/6548
+
+I have put a remark about this in that PR.

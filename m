@@ -1,17 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gphoto2: Include upstream type cast fix as patch
-Date: Sun, 24 Nov 2024 03:05:53 +0000
-Message-ID: <358431.c2495773078@nixpkgs.nixlore.dev>
-In-Reply-To: <358431@nixpkgs.nixlore.dev>
-References: <358431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.79 -> 550.40.80
+Date: Sun, 24 Nov 2024 03:06:14 +0000
+Message-ID: <358235.merged.1732417574@nixpkgs.nixlore.dev>
+In-Reply-To: <358235@nixpkgs.nixlore.dev>
+References: <358235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358431#issuecomment-2495773078
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358235
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this fix doesn't look correct. `pthread_t` are 64 bits on linux and the upper 32 bits are used.
-
-tho looking again the problematic code is not  with the patch but the surrounding code which expects a `pthread_t` to be 32 bits.
+Merged into master as 41262c1f433a133b6ee64e1bca2f8c851768092a.

@@ -1,51 +1,51 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] singularity-tools: enable __structuredAttrs and pass contents directly
-Date: Sun, 24 Nov 2024 14:33:04 +0000
-Message-ID: <358723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity-tools: enable __structuredAttrs and pass contents directly
+Date: Sun, 24 Nov 2024 14:33:05 +0000
+Message-ID: <358723.patch.eff53a213598@nixpkgs.nixlore.dev>
+In-Reply-To: <358723@nixpkgs.nixlore.dev>
+References: <358723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358723/commits/eff53a213598dae44cc92a1b82359eed44c69628
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pass image `contents` as a Bash array via `__structuredAttrs = true` instead of dumping all the paths into the script.
-
-Thanks, @Ma27 and @wolfgangwalther, for the `__structuredAttrs` support.
-
-Cc: @SomeoneSerge
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/singularity-tools/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358723
-base-commit: ae30ebbdb20849823450abfb8c9618bde45a4aa4
+diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+index f85e9745d782..b0addfc21a5f 100644
+--- a/pkgs/build-support/singularity-tools/default.nix
++++ b/pkgs/build-support/singularity-tools/default.nix
+@@ -83,12 +83,14 @@ lib.makeExtensible (final: {
+       result = vmTools.runInLinuxVM (
+         runCommand "${projectName}-image-${name}.sif"
+           {
++            __structuredAttrs = true;
+             nativeBuildInputs = [
+               singularity
+               e2fsprogs
+               util-linux
+             ];
+             strictDeps = true;
++            inherit contents;
+             layerClosure = writeClosure ([ bashInteractive ] ++ runScriptReferences ++ contents);
+             preVM = vmTools.createEmptyImage {
+               size = diskSize;
+@@ -121,12 +123,7 @@ lib.makeExtensible (final: {
+               cp -r "$f" "./$f"
+             done < "$layerClosure"
+ 
+-            # TODO(@ShamrockLee):
+-            # Once vmTools.runInLinuxVMm works with `__structuredAttrs = true` (#334705),
+-            # set __structuredAttrs = true and pass contents as an attribute
+-            # so that we could loop with `for c in ''${contents[@]}`
+-            # instead of expanding all the paths in contents into the Bash string.
+-            for c in ${lib.escapeShellArgs contents} ; do
++            for c in "''${contents[@]}"; do
+               for f in "$c"/bin/* ; do
+                 if [ ! -e "bin/$(basename "$f")" ] ; then
+                   ln -s "$f" bin/

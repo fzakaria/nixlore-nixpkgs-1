@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runInLinuxVM: fix for structured attrs
-Date: Sun, 24 Nov 2024 11:31:30 +0000
-Message-ID: <354535.c2495952369@nixpkgs.nixlore.dev>
-In-Reply-To: <354535@nixpkgs.nixlore.dev>
-References: <354535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: remove references also in CA-derivations
+Date: Sun, 24 Nov 2024 11:34:43 +0000
+Message-ID: <354451.c2495953596@nixpkgs.nixlore.dev>
+In-Reply-To: <354451@nixpkgs.nixlore.dev>
+References: <354451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354535#issuecomment-2495952369
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354451#issuecomment-2495953596
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know how to exclude forks, but I browsed through the results and randomly picked uses of `runInLinuxVM`. From what I can see nobody assumes that `$out` will be created for them - many have `mkdir -p $out` in their `preVM` script. Of course, in the preVM script `$out` was not created previously, yet. So anyone doing magic there needs to create it anyway.
-> 
-> I didn't see anyone removing the existing `$out`.
-
-I see. Thank you for checking it out.
+@emilazy you did some major refactoring recently to `openjdk`. Do you have time to have a look here? Should only be a small change, but a major rebuild

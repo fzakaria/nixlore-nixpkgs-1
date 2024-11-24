@@ -1,21 +1,47 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: Fix build on darwin
-Date: Sun, 24 Nov 2024 03:58:16 +0000
-Message-ID: <358601.c2495789357@nixpkgs.nixlore.dev>
-In-Reply-To: <358601@nixpkgs.nixlore.dev>
-References: <358601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] bite: 0.2.1 -> 0.3, fix x86_64-darwin build
+Date: Sun, 24 Nov 2024 04:01:04 +0000
+Message-ID: <358610.c2495790535@nixpkgs.nixlore.dev>
+In-Reply-To: <358610@nixpkgs.nixlore.dev>
+References: <358610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358601#issuecomment-2495789357
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358610#issuecomment-2495790535
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While devendoring is nice, but I think it won't fix the build because:
+## `nixpkgs-review` result
 
->     * -Wenum-constexpr-conversion: This is a downgradable error in clang 16, but it is planned 
->       to be made into a hard error in a future version of clang. Patches are not available for 
->       the version of v8 used by Chromium in Qt WebEngine, and fixing the code is non-trivial.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Need to figure out why `overrideLibcxx llvmPackages_15.stdenv` does not work.
+Command: `nixpkgs-review pr 358610`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bite
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bite
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bite

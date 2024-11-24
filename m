@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudquery: init at 6.11.2
-Date: Sun, 24 Nov 2024 09:50:49 +0000
-Message-ID: <357718.r2456665367@nixpkgs.nixlore.dev>
-In-Reply-To: <357718@nixpkgs.nixlore.dev>
-References: <357718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] clash-rs: 0.7.0 -> 0.7.1
+Date: Sun, 24 Nov 2024 10:07:32 +0000
+Message-ID: <357672.c2495917726@nixpkgs.nixlore.dev>
+In-Reply-To: <357672@nixpkgs.nixlore.dev>
+References: <357672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357718#pullrequestreview-2456665367
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357672#issuecomment-2495917726
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for your contribution, code mostly LGTM, just a few nits below.
-
-Also there's a  `gen` binary (which crashes but that's probably because I don't have any cloudquery data) and probably has a too generic name, consider renaming it to `cloudquery-gen`.
+`rustPlatform.fetchCargoVendor` isn't backported, so no.

@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewall: init at 1.2.0
-Date: Sun, 24 Nov 2024 13:20:03 +0000
-Message-ID: <357968.merged.1732454403@nixpkgs.nixlore.dev>
-In-Reply-To: <357968@nixpkgs.nixlore.dev>
-References: <357968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evaluated: introduce nixpkgs package list evaluation as a package
+Date: Sun, 24 Nov 2024 13:26:15 +0000
+Message-ID: <357934.rc1855450396@nixpkgs.nixlore.dev>
+In-Reply-To: <357934.patch.b2c82a46931f@nixpkgs.nixlore.dev>
+References: <357934@nixpkgs.nixlore.dev> <357934.patch.b2c82a46931f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357968
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#discussion_r1855450396
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73f20f3d661d02b42b6a0cb0d4b313800192a91e.
+> diff --git a/pkgs/by-name/ev/evaluated/evaluator.nix b/pkgs/by-name/ev/evaluated/evaluator.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +          evaluated = builtins.tryEval tree;
+> +        in
+> +        if isFunction tree then
+> +          builtins.trace ":tree: function ${pathStr} :tree:" null
+> +        else if !evaluated.success then
+> +          builtins.trace ":tree: exception ${pathStr} :tree:" null
+> +        else if isDerivation tree then
+> +          builtins.trace (builtins.unsafeDiscardStringContext ":tree: derivation ${pathStr} ${tree.drvPath} :tree:") null
+
+How does it compare to the existing approach using nix-env. That one seems to be faster in our current CI than the 10 minutes that you are describing?

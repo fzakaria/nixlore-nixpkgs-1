@@ -1,33 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.skops: disable flaky test
-Date: Sun, 24 Nov 2024 06:05:13 +0000
-Message-ID: <358630.patch.13981dc98c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <358630@nixpkgs.nixlore.dev>
-References: <358630@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: iptsd
+Date: Sun, 24 Nov 2024 06:10:17 +0000
+Message-ID: <358627.c2495832583@nixpkgs.nixlore.dev>
+In-Reply-To: <358627@nixpkgs.nixlore.dev>
+References: <358627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358630/commits/13981dc98c5d6e020db03c408cb751637222bcb3
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358627#issuecomment-2495832583
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/skops/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/skops/default.nix b/pkgs/development/python-modules/skops/default.nix
-index 70df89009fd3..47dfe464fbcd 100644
---- a/pkgs/development/python-modules/skops/default.nix
-+++ b/pkgs/development/python-modules/skops/default.nix
-@@ -45,6 +45,10 @@ buildPythonPackage rec {
-     streamlit
-   ];
-   pytestFlagsArray = [ "skops" ];
-+  disabledTests = [
-+    # flaky
-+    "test_base_case_works_as_expected"
-+  ];
-   disabledTestPaths =
-     [
-       # try to download data from Huggingface Hub:
+You're using an ancient version of nixos-hardware that doesn't include https://github.com/NixOS/nixos-hardware/commit/27487bcd12139b8b20442252e1fc3895d4394ce1.

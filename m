@@ -1,42 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_obs-studio-plugins.input-overlay_5.0.5_?= =?utf-8?q?=E2=86=92_5.0.6?=
-Date: Sun, 24 Nov 2024 21:42:49 +0000
-Message-ID: <358818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] [backport 24.11] treewide: remove deprecations up until 24.11
+Date: Sun, 24 Nov 2024 21:43:18 +0000
+Message-ID: <358798.c2496249670@nixpkgs.nixlore.dev>
+In-Reply-To: <358798@nixpkgs.nixlore.dev>
+References: <358798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358818
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358798#issuecomment-2496249670
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+> I think we ought to backport the rest of [51da8b6](https://github.com/NixOS/nixpkgs/commit/51da8b6b00c2b18b6a2fac9bc15e6fd67932396b) since it’s in the 24.11 release notes and all. Seems harmless to leave the paragraph in the manual for now though.
 
-- Package name: obs-studio-plugins.input-overlay
-- Latest released version: 5.0.6
-- Current version on the unstable channel: 5.0.5
-- Current version on the stable/release channel: 5.0.5
-
-https://github.com/univrsal/input-overlay/releases/tag/5.0.6
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-Seemingly abandoned
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/358818
+Ah, true. Release notes win. Pushed.

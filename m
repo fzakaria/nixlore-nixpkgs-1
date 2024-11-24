@@ -1,15 +1,20 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/mackerel-agent: fix pkgs
-Date: Sun, 24 Nov 2024 12:15:50 +0000
-Message-ID: <358678.merged.1732450550@nixpkgs.nixlore.dev>
-In-Reply-To: <358678@nixpkgs.nixlore.dev>
-References: <358678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] decent-sampler: 1.10.0 -> 1.12.1
+Date: Sun, 24 Nov 2024 12:16:28 +0000
+Message-ID: <358695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358678
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358695
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 0f3fa34b311ba1ecdb37951badb8a711a074a709.
+Bot-based backport to `release-24.11`, triggered by a label in #350026.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358695
+base-commit: 5d3b245433c8ad613ff2d5f3aaeef5e64d3887e4

@@ -1,40 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lan-mouse:_0.9.1_=E2=86=92_0.10.0?=
-Date: Sun, 24 Nov 2024 20:27:38 +0000
-Message-ID: <358745.r2456787439@nixpkgs.nixlore.dev>
-In-Reply-To: <358745@nixpkgs.nixlore.dev>
-References: <358745@nixpkgs.nixlore.dev>
+Subject: Re: Envision is missing packages
+Date: Sun, 24 Nov 2024 20:30:54 +0000
+Message-ID: <358664.c2496217669@nixpkgs.nixlore.dev>
+In-Reply-To: <358664@nixpkgs.nixlore.dev>
+References: <358664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358745#pullrequestreview-2456787439
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358664#issuecomment-2496217669
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-nixpkgs-review decided not to work here today, but, I built it without issues in my machines:
-
-```
-╰─λ nix build 'github:samueltardieu/nixpkgs/push-suxxzrtzwnmm#lan-mouse' --no-link --print-out-paths
-/nix/store/17sddinfsazy8zmy4d6vm9ri5siszwh0-lan-mouse-0.10.0
-╰─λ uname -om
-x86_64 GNU/Linux
-```
-
-```
-╰─λ nix build 'github:samueltardieu/nixpkgs/push-suxxzrtzwnmm#lan-mouse' --no-link --print-out-paths
-/nix/store/sa9nki734dyb57bhiqih183fdnxh5kdq-lan-mouse-0.10.0
-╰─λ uname -om
-Darwin arm64
-```
-
-```
-╰─λ nix build 'github:samueltardieu/nixpkgs/push-suxxzrtzwnmm#lan-mouse' --no-link --print-out-paths
-/nix/store/hsm98vwpzg93qbn5983chsshznbisi52-lan-mouse-0.10.0
-╰─λ uname -om
-aarch64 GNU/Linux
-```
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+The nixpkgs#envision-unwrapped package will always be missing dependencies by design; the package you should use is almost always nixpkgs#envision. Regardless, I can confirm that nearly all drivers report missing dependencies. I've opened https://gitlab.com/gabmus/envision/-/issues/144 which if implemented should help avoid this issue in the future.

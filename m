@@ -1,17 +1,21 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/lxc/container: allow useDhcp with LXC containers
-Date: Sun, 24 Nov 2024 21:07:26 +0000
-Message-ID: <358519.c2496237103@nixpkgs.nixlore.dev>
-In-Reply-To: <358519@nixpkgs.nixlore.dev>
-References: <358519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.menhir: support --suggest-menhirLib
+Date: Sun, 24 Nov 2024 21:34:23 +0000
+Message-ID: <358146.r2456802862@nixpkgs.nixlore.dev>
+In-Reply-To: <358146@nixpkgs.nixlore.dev>
+References: <358146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358519#issuecomment-2496237103
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358146#pullrequestreview-2456802862
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sigh. This is now here. https://github.com/NixOS/nixpkgs/pull/358806
+Approved.
 
-I suspect `phys` users of raw lxc are quite rare, but easy enough to support. :)
+I think I know why you're doing this, and it's much better than my hardcoded version [here](https://github.com/nix-ocaml/nix-overlays/blob/e0cc873ff270fea3ffb98f0b7e61cc2a5dbd64fe/ocaml/flambda2.patch).
+
+Thanks!
+
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>

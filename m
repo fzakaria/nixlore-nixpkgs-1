@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "cooparo" <cooparo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turtle: 0.10 -> 0.11
-Date: Sun, 24 Nov 2024 12:30:11 +0000
-Message-ID: <358280.c2495975082@nixpkgs.nixlore.dev>
-In-Reply-To: <358280@nixpkgs.nixlore.dev>
-References: <358280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-bitcoinlib: rename from bitcoinlib
+Date: Sun, 24 Nov 2024 12:34:27 +0000
+Message-ID: <358492.c2495978629@nixpkgs.nixlore.dev>
+In-Reply-To: <358492@nixpkgs.nixlore.dev>
+References: <358492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358280#issuecomment-2495975082
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358492#issuecomment-2495978629
+X-GitHub-Login: cooparo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358703
+> Could you make the commit message say something like "rename to python-bitcoinlib"?
+
+I dont't understand, the commit message is "refactor pname to python-bitcoinlib" already, what else should I write?

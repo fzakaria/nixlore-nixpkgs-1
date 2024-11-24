@@ -1,17 +1,15 @@
-From: "tani" <tani@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add mainProgram attribute to lisp compilers
-Date: Sun, 24 Nov 2024 09:14:56 +0000
-Message-ID: <358036.c2495884886@nixpkgs.nixlore.dev>
-In-Reply-To: <358036@nixpkgs.nixlore.dev>
-References: <358036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] sweethome3d.application: 7.3 -> 7.5
+Date: Sun, 24 Nov 2024 10:23:49 +0000
+Message-ID: <358011.merged.1732443829@nixpkgs.nixlore.dev>
+In-Reply-To: <358011@nixpkgs.nixlore.dev>
+References: <358011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358036#issuecomment-2495884886
-X-GitHub-Login: tani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358011
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @uninsane!
-
-I've updated the commit message as suggested and sorted the attributes alphabetically for better readability and consistency. Please have a look and let me know if there’s anything else to address!
+Merged into release-24.11 as 9580516f73b73fb3b7829bb7bfd59f2e7c0584be.

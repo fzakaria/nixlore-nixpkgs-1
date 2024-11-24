@@ -1,47 +1,61 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_lan-mouse:_0.9.1_=E2=86=92_0.10.0?=
-Date: Sun, 24 Nov 2024 15:46:47 +0000
-Message-ID: <358745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lan-mouse: reformat
+Date: Sun, 24 Nov 2024 15:46:48 +0000
+Message-ID: <358745.patch.73450ebccf10@nixpkgs.nixlore.dev>
+In-Reply-To: <358745@nixpkgs.nixlore.dev>
+References: <358745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358745/commits/73450ebccf101dc7263106057af6fa90b8737e7a
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ChangeLog for 0.10.0](https://github.com/feschber/lan-mouse/releases/tag/v0.10.0)
-
-Close #357629
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/la/lan-mouse/package.nix | 28 +++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358745
-base-commit: b14b10581ae8df3575a8d54f51c147ca2e960362
+diff --git a/pkgs/by-name/la/lan-mouse/package.nix b/pkgs/by-name/la/lan-mouse/package.nix
+index b9bf9b2ddb02..a6f9e88d1c9e 100644
+--- a/pkgs/by-name/la/lan-mouse/package.nix
++++ b/pkgs/by-name/la/lan-mouse/package.nix
+@@ -1,15 +1,16 @@
+-{ stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, lib
+-, darwin
+-, glib
+-, gtk4
+-, libadwaita
+-, libX11
+-, libXtst
+-, pkg-config
+-, wrapGAppsHook4
++{
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  lib,
++  darwin,
++  glib,
++  gtk4,
++  libadwaita,
++  libX11,
++  libXtst,
++  pkg-config,
++  wrapGAppsHook4,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -35,8 +36,7 @@ rustPlatform.buildRustPackage rec {
+     libadwaita
+     libX11
+     libXtst
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.CoreGraphics;
++  ] ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.CoreGraphics;
+ 
+   cargoHash = "sha256-pDdpmZPaClU8KjFHO7v3FDQp9D83GQN+SnFg53q2fjs=";
+ 

@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "PaulDance" <PaulDance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] ROS stuff: part 1
-Date: Sun, 24 Nov 2024 01:19:15 +0000
-Message-ID: <355629.c2495733009@nixpkgs.nixlore.dev>
-In-Reply-To: <355629@nixpkgs.nixlore.dev>
-References: <355629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.28.1 -> 0.30.0
+Date: Sun, 24 Nov 2024 01:30:50 +0000
+Message-ID: <355839.c2495738358@nixpkgs.nixlore.dev>
+In-Reply-To: <355839@nixpkgs.nixlore.dev>
+References: <355839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355629#issuecomment-2495733009
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355839#issuecomment-2495738358
+X-GitHub-Login: PaulDance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be implementing ROS over multiple PRs, as this PR seems pretty unwieldy to review already.
+Is there anything blocking this being merged? I'm not too familiar with the review process here, as it seems optional.

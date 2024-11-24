@@ -1,17 +1,37 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: mouse capture issue in World of Warcraft
-Date: Fri, 22 Nov 2024 08:03:04 +0000
-Message-ID: <333806.c2493114450@nixpkgs.nixlore.dev>
-In-Reply-To: <333806@nixpkgs.nixlore.dev>
-References: <333806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
+Date: Sun, 24 Nov 2024 09:01:55 +0000
+Message-ID: <333843.rc1855399687@nixpkgs.nixlore.dev>
+In-Reply-To: <333843.rc1712979592@nixpkgs.nixlore.dev>
+References: <333843@nixpkgs.nixlore.dev> <333843.rc1712979592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333806#issuecomment-2493114450
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843#discussion_r1855399687
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've left a note in the PR mentioning how you can test the Heroic application from the fix branch via flakes. Probably that's the best way so that you won't completely change your system on top of master.
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -108,14 +116,14 @@ rec {
+>  
+>              # Build /bin and copy across closure
+>              mkdir -p bin ./${builtins.storeDir}
+> -            for f in $(cat $layerClosure) ; do
+> -              cp -ar $f ./$f
+> -            done
+> +            while IFS= read -r f; do
+> +              cp -r "$f" "./$f"
 
-P.S.: The discussion should probably be continued on the PR request if there is any follow-up.
+> > It requires root privileges to create a file owned by root:root
+>
+> It doesn't? In particular, this works:
+>
+> ```
+> with import <nixpkgs> { };
+> 
+> runCommand "abc" { } ''
+>   cp -ar ${hello}/ $out/
+> ''
+> ```
+Oops! I remember that it wasn't when I first worked on it.

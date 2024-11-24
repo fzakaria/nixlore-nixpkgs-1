@@ -1,19 +1,22 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alist: split versions; 3.39.2 -> 3.40.0
-Date: Sun, 24 Nov 2024 09:58:12 +0000
-Message-ID: <358658.r2456671198@nixpkgs.nixlore.dev>
-In-Reply-To: <358658@nixpkgs.nixlore.dev>
-References: <358658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix build for non x86_64 hostPlatforms
+Date: Sun, 24 Nov 2024 09:58:19 +0000
+Message-ID: <358590.rc1855410951@nixpkgs.nixlore.dev>
+In-Reply-To: <358590.rc1855335885@nixpkgs.nixlore.dev>
+References: <358590@nixpkgs.nixlore.dev> <358590.rc1855335885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358658#pullrequestreview-2456671198
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590#discussion_r1855410951
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -64,6 +64,7 @@ let
+>      "link=${link}"
+>      "-sEXPAT_INCLUDE=${expat.dev}/include"
+>      "-sEXPAT_LIBPATH=${expat.out}/lib"
+> +    "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
 
-LGTM.  Let's wait for CI.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+I wonder if this is a 32‐bit thing specifically? I’ve been doing testing on `aarch64-linux` with no issues.

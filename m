@@ -1,29 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems: add various has* flags useful for embedded systems
-Date: Sun, 24 Nov 2024 17:50:41 +0000
-Message-ID: <352629.rc1855502275@nixpkgs.nixlore.dev>
-In-Reply-To: <352629.patch.d6e71a318d16@nixpkgs.nixlore.dev>
-References: <352629@nixpkgs.nixlore.dev> <352629.patch.d6e71a318d16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 1.8.3 -> 1.8.4
+Date: Sun, 24 Nov 2024 20:57:50 +0000
+Message-ID: <352823.c2496229721@nixpkgs.nixlore.dev>
+In-Reply-To: <352823@nixpkgs.nixlore.dev>
+References: <352823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352629#discussion_r1855502275
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352823#issuecomment-2496229721
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -183,6 +183,26 @@ let
->           || isWasm                                                     # WASM
->          ) && !isStatic;
->  
-> +      # Controls whether libunwind is enabled.
-> +      hasStackUnwinding = !(final.isWasm || final.isFreeBSD || final.isDarwin || final.isNone);
-> +
-> +      # You often don't want excepetions in an embedded setting, disable them by default.
-> +      hasExceptions = !(final.isNone || final.isWasm);
+This update broke gitstatus on x86_64-darwin:
 
-```suggestion
-      # You often don't want exceptions in an embedded setting, disable them by default.
-      hasExceptions = !(final.isNone || final.isWasm);
 ```
+gitstatus-x86_64-darwin> clang++  obj/tag_db.o  obj/arena.o  obj/strings.o  obj/gitstatus.o  obj/repo_cache.o  obj/repo.o  obj/thread_pool.o  obj/timer.o  obj/request.o  obj/response.o  obj/check_dir_mtime.o  obj/git.o  obj/logging.o  obj/options.o  obj/index.o  obj/dir.o -pthread  -lgit2  -o usrbin/gitstatusd
+gitstatus-x86_64-darwin> ld: library not found for -lgit2
+gitstatus-x86_64-darwin> clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+gitstatus-x86_64-darwin> make: *** [Makefile:25: usrbin/gitstatusd] Error 1
+```
+
+#358800 #358116

@@ -1,37 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/gdm: automatically enable services.displayManager
-Date: Sun, 24 Nov 2024 22:26:51 +0000
-Message-ID: <358825.r2456816358@nixpkgs.nixlore.dev>
-In-Reply-To: <358825@nixpkgs.nixlore.dev>
-References: <358825@nixpkgs.nixlore.dev>
+Subject: Re: `dafny` is not reproducible
+Date: Sun, 24 Nov 2024 22:27:09 +0000
+Message-ID: <358804.c2496278053@nixpkgs.nixlore.dev>
+In-Reply-To: <358804@nixpkgs.nixlore.dev>
+References: <358804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358825#pullrequestreview-2456816358
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358804#issuecomment-2496278053
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I only use C#, but my understanding is MSBuild handles most r13y problems when `$(ContinuousIntegrationBuild)` is `true`, which is set [here](https://github.com/NixOS/nixpkgs/blob/2ab65ea56b1e466138ac4e91301714ea88cfe70b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-build-hook.sh#L63-L64) (along with `$(Deterministic)` which I think only affects CSC?). But I'm seeing related issues still open in .NET repos, so maybe there's a bug in the SDK.
 
-Cherry-picking this patch solved the following issue:
-
-```
-....
-       … while evaluating the option `programs.dconf.profiles':
-
-       … while evaluating definitions from `/nix/store/xs9cr5sqahsa10hdbv7bpfj1yliky2x4-source/modules/audio.nix':
-
-       … while evaluating the option `services.displayManager.defaultSession':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: attribute 'sessionNames' missing
-       at /nix/store/5jy8s80aq81ih775hy9kf8g857xh9bdn-source/nixos/modules/services/display-managers/default.nix:116:78:
-          115|           check = d:
-          116|             lib.assertMsg (d != null -> (lib.types.str.check d && lib.elem d cfg.sessionData.sessionNames)) ''
-             |                                                                              ^
-          117|                 Default graphical session, '${d}', not found.
-```
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+I can put the assembly diffs in a Gist if you really want.

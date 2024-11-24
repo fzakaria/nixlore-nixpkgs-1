@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evaluated: introduce nixpkgs package list evaluation as a package
-Date: Sun, 24 Nov 2024 13:26:15 +0000
-Message-ID: <357934.rc1855450396@nixpkgs.nixlore.dev>
-In-Reply-To: <357934.patch.b2c82a46931f@nixpkgs.nixlore.dev>
-References: <357934@nixpkgs.nixlore.dev> <357934.patch.b2c82a46931f@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 13:26:55 +0000
+Message-ID: <357934.rc1855450570@nixpkgs.nixlore.dev>
+In-Reply-To: <357934.rc1855450396@nixpkgs.nixlore.dev>
+References: <357934@nixpkgs.nixlore.dev> <357934.rc1855450396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#discussion_r1855450396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#discussion_r1855450570
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        else if isDerivation tree then
 > +          builtins.trace (builtins.unsafeDiscardStringContext ":tree: derivation ${pathStr} ${tree.drvPath} :tree:") null
 
-How does it compare to the existing approach using nix-env. That one seems to be faster in our current CI than the 10 minutes that you are describing?
+This is what we also do in nixpkgs-review.

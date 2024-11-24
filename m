@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] fvwm3: remove libstroke from buildInputs
-Date: Sun, 24 Nov 2024 04:10:28 +0000
-Message-ID: <358618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fvwm3: remove libstroke from buildInputs
+Date: Sun, 24 Nov 2024 04:10:29 +0000
+Message-ID: <358618.patch.3ae32f1c8e95@nixpkgs.nixlore.dev>
+In-Reply-To: <358618@nixpkgs.nixlore.dev>
+References: <358618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358618/commits/3ae32f1c8e954912149d05abb758b2058f546b4b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358138.
+libstroke support was removed in 2020, drop it from buildInputs
+`https://github.com/fvwmorg/fvwm3/pull/166`
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 55bcff938bd8d6fb34e07378b1c6df3c931b53b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358618
-base-commit: 846cdd37b0a4341306e287271fd7a93a59c69ed3
+ pkgs/by-name/fv/fvwm3/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/fv/fvwm3/package.nix b/pkgs/by-name/fv/fvwm3/package.nix
+index b32691f1cbab..613334610316 100644
+--- a/pkgs/by-name/fv/fvwm3/package.nix
++++ b/pkgs/by-name/fv/fvwm3/package.nix
+@@ -19,7 +19,6 @@
+ , libintl
+ , libpng
+ , librsvg
+-, libstroke
+ , libxslt
+ , perl
+ , pkg-config
+@@ -65,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libintl
+     libpng
+     librsvg
+-    libstroke
+     libxslt
+     perl
+     python3Packages.python

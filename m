@@ -1,47 +1,45 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kubesec: format
-Date: Sun, 24 Nov 2024 21:39:25 +0000
-Message-ID: <358815.patch.e9152d08ad10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kubesec: 2.14.1 -> 2.14.2
+Date: Sun, 24 Nov 2024 21:39:26 +0000
+Message-ID: <358815.patch.14cce9dc0e49@nixpkgs.nixlore.dev>
 In-Reply-To: <358815@nixpkgs.nixlore.dev>
 References: <358815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358815/commits/e9152d08ad103989d6f1338f2ebbfb60857505cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358815/commits/14cce9dc0e49075c691c7a0efb4343863affc44d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 05bfa822d6d471fbca707e380d0f79c9e6fffce9)
+Diff: https://github.com/controlplaneio/kubesec/compare/v2.14.1...v2.14.2
+
+Changelog: https://github.com/controlplaneio/kubesec/blob/v2.14.2/CHANGELOG.md
+(cherry picked from commit 43988cfb991a399f1ae98d78841fae789ed53166)
 ---
- pkgs/by-name/ku/kubesec/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/ku/kubesec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ku/kubesec/package.nix b/pkgs/by-name/ku/kubesec/package.nix
-index 15485adf9b2f..4097c99419a5 100644
+index 4097c99419a5..88283b2ffcc9 100644
 --- a/pkgs/by-name/ku/kubesec/package.nix
 +++ b/pkgs/by-name/ku/kubesec/package.nix
-@@ -1,7 +1,8 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, installShellFiles
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
- }:
+@@ -7,15 +7,15 @@
  
  buildGoModule rec {
-@@ -50,6 +51,9 @@ buildGoModule rec {
-     homepage = "https://github.com/controlplaneio/kubesec";
-     changelog = "https://github.com/controlplaneio/kubesec/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ fab jk ];
-+    maintainers = with maintainers; [
-+      fab
-+      jk
-+    ];
+   pname = "kubesec";
+-  version = "2.14.1";
++  version = "2.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "controlplaneio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-FYYMCouZuG0EqvganPLSrLgaDZ+JowUcYXTnKMJ+6Us=";
++    sha256 = "sha256-4jVRd6XQekL4wMZ+Icoa2DEsTGzBISK2QPO+gu890kA=";
    };
- }
+-  vendorHash = "sha256-KTmsCbFRHMd1KnBYxwWWuETaTP0G3NYCK/ttgrFy59I=";
++  vendorHash = "sha256-6jXGc9tkqRTjzEiug8lGursPm9049THWlk8xY3pyVgo=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

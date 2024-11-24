@@ -1,25 +1,33 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cpp-pinyin
+Subject: nixos/modules/image/repart: Broken variable `sectorSize`
 Date: Sun, 24 Nov 2024 14:52:28 +0000
-Message-ID: <358728@nixpkgs.nixlore.dev>
+Message-ID: <358729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358728
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358729
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## Describe the bug
+I try to develop an ISO with `systemd repart` but using a sectorSize of 4096 breaks, so that no vaild GPT filesystem gets build.
+## Steps To Reproduce
 
-A C++ library for convert Chinese characters to their pinyin
+Steps to reproduce the behavior:
 
-## Metadata
+1. [mirror my fork of nixpkgs](https://github.com/makuru-dd/nixpkgs/blob/master)
+2. uncomment `sectorSize` variable.
+3. build it with `nix build -L --print-out-paths .#nixosConfigurations.`your config you want to input here`.config.system.build.image`
 
-* homepage URL: https://github.com/wolfgitpr/cpp-pinyin
-* source URL: https://github.com/wolfgitpr/cpp-pinyin
-* license: Apache-2.0
-* platforms: unix, linux, darwin, ...
+## Expected behavior
+That it builds a valid GPT Partition Table
+## Additional context
+https://github.com/makuru-dd/nixpkgs/blob/master/nixos/modules/virtualisation/lyratris-image.nix
+
+## Notify maintainers
+
+@nikstur @WilliButz
 
 ---
 
@@ -33,4 +41,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/358728
+GitHub: https://github.com/NixOS/nixpkgs/issues/358729

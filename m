@@ -1,15 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jperon" <jperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dbt-semantic-interfaces: 0.7.4 -> 0.8.1
-Date: Sun, 24 Nov 2024 06:14:19 +0000
-Message-ID: <356908.merged.1732428859@nixpkgs.nixlore.dev>
-In-Reply-To: <356908@nixpkgs.nixlore.dev>
-References: <356908@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: calibre
+Date: Sun, 24 Nov 2024 06:57:47 +0000
+Message-ID: <356556.c2495843502@nixpkgs.nixlore.dev>
+In-Reply-To: <356556@nixpkgs.nixlore.dev>
+References: <356556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356908
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356556#issuecomment-2495843502
+X-GitHub-Login: jperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87ed7eb7d3fdab66ebc47943967bdac03a453efa.
+@pSub @diogotcorreia  I still encounter this bug while upgrading to 24.11.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.20241116.057f63b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.05, nixos-unstable"`
+ - nixpkgs: `/nix/store/idq1bmwwy9rlkc21hccvx42wlwpxsx1f-source`
+```

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: switch to using fetchCargoVendor
-Date: Sun, 24 Nov 2024 22:14:29 +0000
-Message-ID: <358788.merged.1732486469@nixpkgs.nixlore.dev>
-In-Reply-To: <358788@nixpkgs.nixlore.dev>
-References: <358788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.05] php: 8.1.30 -> 8.1.31, 8.2.24 -> 8.2.26, 8.3.13 -> 8.3.14
+Date: Sun, 24 Nov 2024 22:16:16 +0000
+Message-ID: <358797.merged.1732486576@nixpkgs.nixlore.dev>
+In-Reply-To: <358797@nixpkgs.nixlore.dev>
+References: <358797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358788
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358797
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14654ec0d03093c49488b170747aeb19499a8594.
+Merged into release-24.05 as e38eb78fc2c57765024c7a2a7420f3784e6bbdcd.

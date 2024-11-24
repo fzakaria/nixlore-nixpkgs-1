@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twig-language-server: init at 0.5.1
-Date: Sun, 24 Nov 2024 13:58:06 +0000
-Message-ID: <355056.merged.1732456686@nixpkgs.nixlore.dev>
-In-Reply-To: <355056@nixpkgs.nixlore.dev>
-References: <355056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cbmc: 6.0.1 -> 6.4.0
+Date: Sun, 24 Nov 2024 14:34:32 +0000
+Message-ID: <355122.rc1855464249@nixpkgs.nixlore.dev>
+In-Reply-To: <355122.patch.0d7132079700@nixpkgs.nixlore.dev>
+References: <355122@nixpkgs.nixlore.dev> <355122.patch.0d7132079700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355056
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355122#discussion_r1855464249
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42ec1e396dd4649228ad2b754f76d289b17d34d7.
+> diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+> @@ -36,17 +53,32 @@ stdenv.mkDerivation rec {
+> [...]
+> -        --replace "gcc" "$CC" \
+> -        --replace "g++" "$CXX"
+> -      # fix library_check.sh interpreter error
+> -      patchShebangs .
+> +        # do not hardcode gcc
+> +        substituteInPlace "scripts/bash-autocomplete/extract_switches.sh" \
+> +          --replace "gcc" "$CC" \
+> +          --replace "g++" "$CXX"
+
+Please, use `--replace-fail` here.

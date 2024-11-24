@@ -1,28 +1,19 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_rabbitmq-server:_4.0.2_=E2=86=92_4.0.4?=
-Date: Sun, 24 Nov 2024 09:58:09 +0000
-Message-ID: <358653.c2495913692@nixpkgs.nixlore.dev>
-In-Reply-To: <358653@nixpkgs.nixlore.dev>
-References: <358653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alist: split versions; 3.39.2 -> 3.40.0
+Date: Sun, 24 Nov 2024 09:58:12 +0000
+Message-ID: <358658.r2456671198@nixpkgs.nixlore.dev>
+In-Reply-To: <358658@nixpkgs.nixlore.dev>
+References: <358658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358653#issuecomment-2495913692
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358658#pullrequestreview-2456671198
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.  Let's wait for CI.
 
-Command: `nixpkgs-review pr 358653`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

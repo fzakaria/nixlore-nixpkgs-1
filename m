@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.6.3 -> 3.6.4
-Date: Sun, 24 Nov 2024 12:14:51 +0000
-Message-ID: <354966.merged.1732450491@nixpkgs.nixlore.dev>
-In-Reply-To: <354966@nixpkgs.nixlore.dev>
-References: <354966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Sun, 24 Nov 2024 13:13:03 +0000
+Message-ID: <354969.c2495993518@nixpkgs.nixlore.dev>
+In-Reply-To: <354969@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354966
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2495993518
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 544f509f66bd6a7cd93ad46cb84f96124b1c10b3.
+Thank you @kaleocheng, @mastoca, and everyone else that helped to bring the most recent version of ollama to nixpkgs!

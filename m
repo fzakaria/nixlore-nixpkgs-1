@@ -1,15 +1,17 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.8.2 -> 4.9.0
-Date: Sun, 24 Nov 2024 13:13:57 +0000
-Message-ID: <358406.merged.1732454037@nixpkgs.nixlore.dev>
-In-Reply-To: <358406@nixpkgs.nixlore.dev>
-References: <358406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.solax: 3.1.1 -> 3.2.1
+Date: Sun, 24 Nov 2024 13:14:02 +0000
+Message-ID: <358541.r2456709505@nixpkgs.nixlore.dev>
+In-Reply-To: <358541@nixpkgs.nixlore.dev>
+References: <358541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358406
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358541#pullrequestreview-2456709505
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09b496addb78b5974db2e7e4b07169ef0d274627.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cloudquery: init at 6.11.2
-Date: Sun, 24 Nov 2024 09:37:10 +0000
-Message-ID: <357718.rc1855405952@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 09:45:05 +0000
+Message-ID: <357718.rc1855407534@nixpkgs.nixlore.dev>
 In-Reply-To: <357718.patch.d5a20c03aa47@nixpkgs.nixlore.dev>
 References: <357718@nixpkgs.nixlore.dev> <357718.patch.d5a20c03aa47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357718#discussion_r1855405952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357718#discussion_r1855407534
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "cloudquery";
-> +  version = "6.11.2";
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/cloudquery/cloudquery/cli/cmd.Version=${version}"
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "cloudquery";
-> +    repo = "cloudquery";
-> +    rev = "cli-v${version}";
+> +  postInstall = ''
+> +    mv $out/bin/cli $out/bin/$pname
 
 ```suggestion
-    rev = "refs/tags/cli-v${version}";
+    mv $out/bin/cli $out/bin/cloudquery
 ```

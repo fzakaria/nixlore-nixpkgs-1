@@ -1,25 +1,19 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pandera: init at 0.20.4
-Date: Sun, 24 Nov 2024 18:22:15 +0000
-Message-ID: <354391.c2496155066@nixpkgs.nixlore.dev>
-In-Reply-To: <354391@nixpkgs.nixlore.dev>
-References: <354391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.visualstudiotoolsforunity.vstuc: init at 1.0.4
+Date: Sun, 24 Nov 2024 18:24:34 +0000
+Message-ID: <354214.c2496155874@nixpkgs.nixlore.dev>
+In-Reply-To: <354214@nixpkgs.nixlore.dev>
+References: <354214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354391#issuecomment-2496155066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354214#issuecomment-2496155874
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests fail on Darwin
-```
-=========================== short test summary info ============================
-FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container0] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container1] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container2] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container3] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-FAILED tests/geopandas/test_geopandas.py::test_schema_dtype_crs_with_coerce[gdf_args2-False] - pandera.errors.SchemaError: Error while coercing 'geometry' to type geometr...
-= 5 failed, 3058 passed, 40 skipped, 6 xfailed, 6896 warnings in 152.70s (0:02:32) =
-```
-Please fix or disable these tests, if the error is not major.
+> Not sure about the license, as it seems to be [very custom](https://marketplace.visualstudio.com/items/VisualStudioToolsForUnity.vstuc/license). Should I just add another entry to `lib.licenses`?
+
+Custom licenses are usually just specified as `unfree` or `free`. In this case it is unfree. Just look at the very first clause
+
+> (a) Use with In-Scope Products and Services. **You may install and use the Software only with** Microsoft Visual Studio Code, vscode.dev, GitHub Codespaces (“Codespaces”) from GitHub, Inc. (“GitHub”), and successor Microsoft, GitHub, and other Microsoft affiliates’ products and services (collectively, the “In-Scope Products and Services”).

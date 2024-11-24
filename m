@@ -1,27 +1,15 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/installer: Allow setting a password on cmdline for pxe boot
-Date: Sun, 24 Nov 2024 22:01:39 +0000
-Message-ID: <358722.rc1855550650@nixpkgs.nixlore.dev>
-In-Reply-To: <358722.rc1855548211@nixpkgs.nixlore.dev>
-References: <358722@nixpkgs.nixlore.dev> <358722.rc1855548211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.castor: 0.20.0 -> 0.21.0
+Date: Sun, 24 Nov 2024 22:20:19 +0000
+Message-ID: <358583.merged.1732486819@nixpkgs.nixlore.dev>
+In-Reply-To: <358583@nixpkgs.nixlore.dev>
+References: <358583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358722#discussion_r1855550650
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358583
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
-> @@ -141,6 +141,21 @@ with lib;
-> [...]
-> +
-> +        # Set password for user nixos if specified on cmdline
-> +        # Allows using nixos-anywhere in headless environments
-> +        for o in $(</proc/cmdline); do
-> +          case "$o" in
-> +            live.nixos.passwordHash=*)
-> +              set -- $(IFS==; echo $o)
-> +              sed -i "s/nixos::/nixos:$2:/" /etc/shadow
-
-Stop scaring me, please 😂
+Merged into master as 85bc438264cc55839cd9c81c5cde9faee509efa3.

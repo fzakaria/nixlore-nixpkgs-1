@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.linuxpy: init at 0.20.0
-Date: Sun, 24 Nov 2024 15:51:50 +0000
-Message-ID: <353823.r2456742421@nixpkgs.nixlore.dev>
-In-Reply-To: <353823@nixpkgs.nixlore.dev>
-References: <353823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: include configure.xml (#353169)
+Date: Sun, 24 Nov 2024 17:57:52 +0000
+Message-ID: <353842.r2456763980@nixpkgs.nixlore.dev>
+In-Reply-To: <353842@nixpkgs.nixlore.dev>
+References: <353842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353823#pullrequestreview-2456742421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353842#pullrequestreview-2456763980
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

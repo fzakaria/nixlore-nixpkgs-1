@@ -1,27 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support: fix nix-prefetch-* on macOS
-Date: Sun, 24 Nov 2024 22:30:19 +0000
-Message-ID: <358685.rc1855558236@nixpkgs.nixlore.dev>
-In-Reply-To: <358685.rc1855521474@nixpkgs.nixlore.dev>
-References: <358685@nixpkgs.nixlore.dev> <358685.rc1855521474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.posix-socket: fix build on darwin
+Date: Sun, 24 Nov 2024 22:51:49 +0000
+Message-ID: <358753.rc1855566046@nixpkgs.nixlore.dev>
+In-Reply-To: <358753.rc1855496775@nixpkgs.nixlore.dev>
+References: <358753@nixpkgs.nixlore.dev> <358753.rc1855496775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358685#discussion_r1855558236
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358753#discussion_r1855566046
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/nix-prefetch-docker b/pkgs/build-support/docker/nix-prefetch-docker
-> @@ -121,7 +121,7 @@ fi
->  
->  sourceUrl="docker://$imageName@$imageDigest"
->  
-> -tmpPath="$(mktemp -d "${TMPDIR:-/tmp}/skopeo-copy-tmp-XXXXXXXX")"
-> +tmpPath="$(mktemp -d "$(realpath "${TMPDIR:-/tmp}/skopeo-copy-tmp-XXXXXXXX")")"
+> diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+> @@ -175,6 +175,19 @@ self: super: ({
+> [...]
+> +  posix-socket = overrideCabal (drv: {
+> +    # By default, the wrong uio.h is picked up which doesn't expose the UIO_MAXIOV constant.
+> +    # This links the correct internal file that contains this constant
+> +    # The upstream version contains code that doesn't compile but is hidden behind compiler
+> +    # directives that are always set on Linux but not on darwin. Removing the lines containing
+> +    # the invalid code actually makes it compile and work
+> +    postPatch = ''
+> +      substituteInPlace src/System/Posix/Socket.hsc --replace-fail '#include <sys/uio.h>' '#include "${pkgs.apple-sdk}/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.sdk/System/Library/Frameworks/Kernel.framework/Headers/sys/uio.h"'
 
-Ah, I knew I kept my trusty 10.12 VM around for something:
-
-![Screenshot of macOS 10.12 confirming that its `mktemp` doesn’t support `--tmpdir`.](https://github.com/user-attachments/assets/237df9f4-aaed-4974-a7ad-064a2a472b32)
-
-So this would be fine as‐is for 25.05 I think but not for 24.11. However, yes, we probably ought to just add `coreutils` to the list of common dependencies in `pkgs/tools/package-management/nix-prefetch-scripts/default.nix`; all our other Bash scripts assume GNU coreutils anyway.
+I guess via configureFlags and `--ghc-option=-v` or so. You can do a lot with e.g. `--extra-include-directories` via Cabal, I think. Depends on what turns out to be the problem.

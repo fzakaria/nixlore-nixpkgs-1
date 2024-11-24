@@ -1,47 +1,53 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gitlab-vim: init at 2024-11-22
-Date: Sun, 24 Nov 2024 17:14:14 +0000
-Message-ID: <358768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gitlab-vim: init at 2024-11-22
+Date: Sun, 24 Nov 2024 17:14:15 +0000
+Message-ID: <358768.patch.bbffc418d29a@nixpkgs.nixlore.dev>
+In-Reply-To: <358768@nixpkgs.nixlore.dev>
+References: <358768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358768/commits/bbffc418d29a8e8e4d77c3b8fa053fb135bde0b5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add vim plugin [gitlab.vim](https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim), the GitLab plugin for Neovim.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix   | 11 +++++++++++
+ .../applications/editors/vim/plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358768
-base-commit: 2d7c55054ac0993d1792a115791dc707805c4469
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 3756e70ad068..076bbe77dbcc 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4488,6 +4488,17 @@ final: prev:
+     meta.homepage = "https://github.com/vim-scripts/gitignore.vim/";
+   };
+ 
++  gitlab-vim = buildVimPlugin {
++    pname = "gitlab.vim";
++    version = "2024-11-22";
++    src = fetchgit {
++      url = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
++      rev = "5e129155341ccb94d4a93b336e6d936f11edb77d";
++      sha256 = "0nhhlcw716qhzhvqzc784xq2c104ahrzwhhzmasadk9c269s9vfd";
++    };
++    meta.homepage = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
++  };
++
+   gitlinker-nvim = buildVimPlugin {
+     pname = "gitlinker.nvim";
+     version = "2023-02-03";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 32aa554f295d..50a541629ffb 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -372,6 +372,7 @@ https://github.com/mikesmithgh/git-prompt-string-lualine.nvim/,HEAD,
+ https://github.com/ThePrimeagen/git-worktree.nvim/,,
+ https://github.com/wintermute-cell/gitignore.nvim/,HEAD,
+ https://github.com/vim-scripts/gitignore.vim/,,
++https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim,HEAD,
+ https://github.com/ruifm/gitlinker.nvim/,,
+ https://github.com/lewis6991/gitsigns.nvim/,,
+ https://github.com/gregsexton/gitv/,,

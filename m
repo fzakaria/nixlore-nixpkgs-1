@@ -1,47 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.68.7 -> 0.69.1
-Date: Sun, 24 Nov 2024 20:42:53 +0000
-Message-ID: <358803.patch.356af207229b@nixpkgs.nixlore.dev>
-In-Reply-To: <358803@nixpkgs.nixlore.dev>
-References: <358803@nixpkgs.nixlore.dev>
+Subject: `dafny` is not reproducible
+Date: Sun, 24 Nov 2024 20:48:24 +0000
+Message-ID: <358804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358803/commits/356af207229bf6f14eac9058ab90df9b905a1de4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358804
+X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index 964a95d4d725..ede6c2f25fbe 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.68.7";
-+  version = "0.69.1";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+66+qntwEILB0wbO/J5S6ED5W8JoE0C1KSGmGwIYGM0=";
-+    hash = "sha256-/fQOrxfxZOuECp093M90KQRrCUSAqtQ5icTDTw8SM6k=";
-   };
- 
-   nativeBuildInputs = [ go-mockery ];
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-MLIj+/FUw7C4sOWby9nmcQFAvjVNvnf6bKs3pmlhzRQ=";
-+  vendorHash = "sha256-HcN5TRPpKpMpy7OwM9MfRVrvw5zCbPny7X2HgY8Iu1U=";
- 
-   doCheck = false;
- 
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A dafny && nix-build '<nixpkgs>' -A dafny --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#dafny && nix build nixpkgs#dafny --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A dafny)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#dafny)
+```
+## Additional context
+```
+$> nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive \
+	/nix/store/zh56fwlxq2814yk8rdbibrx03sigwxqw-Dafny-4.6.0 /nix/store/zh56fwlxq2814yk8rdbibrx03sigwxqw-Dafny-4.6.0.check \
+	| wc -l
+24586
+$> # similar story at 06e8efb692de7a931f75289e01b6ee410aaf2e74
+$> nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive \
+	/nix/store/q82vzzyvwv9k9d2fal3vzf8iib0cvm6m-Dafny-4.8.0 /nix/store/q82vzzyvwv9k9d2fal3vzf8iib0cvm6m-Dafny-4.8.0.check \
+	| wc -l
+24591
+```
+https://github.com/NixOS/nixpkgs/pull/340877#issuecomment-2382377400 suggests the package isn't even working as intended right now.
+
+## Notify maintainers
+
+@layus
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358804

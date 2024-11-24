@@ -1,22 +1,17 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `buildDotnetPackage` should set `strictDeps` by default
-Date: Sun, 24 Nov 2024 22:11:14 +0000
-Message-ID: <358824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.05] php: 8.1.30 -> 8.1.31, 8.2.24 -> 8.2.26, 8.3.13 -> 8.3.14
+Date: Sun, 24 Nov 2024 22:12:28 +0000
+Message-ID: <358797.r2456811994@nixpkgs.nixlore.dev>
+In-Reply-To: <358797@nixpkgs.nixlore.dev>
+References: <358797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358824
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358797#pullrequestreview-2456811994
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting it tree-wide is an eventual goal (#178468), and as noted in #354949, several other languages' helpers are already setting it.
+Approved.
 
-I attempted to do it myself, but while I believe I had it working, it couldn't be overridden by a package. When moving it to the list of params [here](https://github.com/NixOS/nixpkgs/blob/dd7b1eb241fbf8e394fb2ff7146ecf3db41c2fd0/pkgs/build-support/dotnet/build-dotnet-module/default.nix#L57-L58) it stopped having any effect.
-During my testing, I noted at least 3 packages which failed to build with `strictDeps = true`:
-- `dafny`, which is probably due to #358804;
-- `github-runner`, which is probably due to #358808; and
-- `tagger` which I'm confused by. (Maybe `rec`? I haven't looked into it.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/358824
+Reviewed-by: drupol <drupol@users.noreply.github.com>

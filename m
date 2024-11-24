@@ -1,66 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "schmidtnz" <schmidtnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] magic-enum: 0.9.6 -> 0.9.7
-Date: Sun, 24 Nov 2024 18:49:14 +0000
-Message-ID: <355892.c2496168293@nixpkgs.nixlore.dev>
-In-Reply-To: <355892@nixpkgs.nixlore.dev>
-References: <355892@nixpkgs.nixlore.dev>
+Subject: Re: Recent QGIS can only be run as root on non-NixOS
+Date: Sun, 24 Nov 2024 20:53:27 +0000
+Message-ID: <356000.c2496227773@nixpkgs.nixlore.dev>
+In-Reply-To: <356000@nixpkgs.nixlore.dev>
+References: <356000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355892#issuecomment-2496168293
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356000#issuecomment-2496227773
+X-GitHub-Login: schmidtnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @schmidtnz are you on wayland or x11 btw?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355892`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- kemai
-- shadps4
-
-  :white_check_mark: 2 packages built:
-
-- basalt-monado
-- magic-enum
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- kemai
-
-  :white_check_mark: 2 packages built:
-
-- basalt-monado
-- magic-enum
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- kemai
-
-  :white_check_mark: 1 package built:
-
-- magic-enum
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- kemai
-
-  :white_check_mark: 1 package built:
-
-- magic-enum
+ should be x11. I've disabled wayland but it was the default for my OS.

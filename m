@@ -1,45 +1,54 @@
-From: "frectonz" <frectonz@users.noreply.github.com>
+From: "frectonz" <fraol0912@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sql-studio: 0.1.27 -> 0.1.32
-Date: Sun, 24 Nov 2024 16:53:49 +0000
-Message-ID: <358764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sql-studio: 0.1.27 -> 0.1.32
+Date: Sun, 24 Nov 2024 16:53:50 +0000
+Message-ID: <358764.patch.3a2ff8ac13d6@nixpkgs.nixlore.dev>
+In-Reply-To: <358764@nixpkgs.nixlore.dev>
+References: <358764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358764/commits/3a2ff8ac13d610b9f6a6bcabac85cf7356cc8d5b
 X-GitHub-Login: frectonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/sql-studio/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358764
-base-commit: 53bc18243bd244d063fde53c6008ef22e0e466ce
+diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
+index 9dbbd199041a..9e128b43e1c0 100644
+--- a/pkgs/by-name/sq/sql-studio/package.nix
++++ b/pkgs/by-name/sq/sql-studio/package.nix
+@@ -7,19 +7,19 @@
+ }:
+ let
+   pname = "sql-studio";
+-  version = "0.1.27";
++  version = "0.1.32";
+ 
+   src = fetchFromGitHub {
+     owner = "frectonz";
+     repo = "sql-studio";
+     rev = version;
+-    hash = "sha256-iSvxdqarHX0AvkMSzL2JFOm32OyMwVKt+Gn7odgwalU=";
++    hash = "sha256-PDNTOzzoJ3a/OljnZux9ttts/ntwep2rC01IxIfMU1k=";
+   };
+ 
+   ui = buildNpmPackage {
+     inherit version src;
+     pname = "${pname}-ui";
+-    npmDepsHash = "sha256-kGukH0PKF7MtIO5UH+55fddj6Tv2dNLmOC6oytEhP3c=";
++    npmDepsHash = "sha256-NCq8RuaC+dO6Zbgl1ucJxhJrVZ69Va3b2/gYn4fThAw=";
+     sourceRoot = "${src.name}/ui";
+     installPhase = ''
+       cp -pr --reflink=auto -- dist "$out/"
+@@ -29,7 +29,7 @@ in
+ rustPlatform.buildRustPackage {
+   inherit pname version src;
+ 
+-  cargoHash = "sha256-BlYFbJEDap/k3oi9tFl4JpTyYh8ce7F3NIlOtOid59s=";
++  cargoHash = "sha256-Hw7VbcU/Y8wl4KObHvQfUXRORlbsuLHTQDMzk3Qel20=";
+ 
+   preBuild = ''
+     cp -pr --reflink=auto -- ${ui} ui/dist

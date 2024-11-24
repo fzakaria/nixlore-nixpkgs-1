@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.7.14 -> 1.8
-Date: Sun, 24 Nov 2024 14:31:39 +0000
-Message-ID: <357546.merged.1732458699@nixpkgs.nixlore.dev>
-In-Reply-To: <357546@nixpkgs.nixlore.dev>
-References: <357546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.138.0 -> 3.140.0
+Date: Sun, 24 Nov 2024 14:40:05 +0000
+Message-ID: <357404.c2496040244@nixpkgs.nixlore.dev>
+In-Reply-To: <357404@nixpkgs.nixlore.dev>
+References: <357404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357546
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357404#issuecomment-2496040244
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae30ebbdb20849823450abfb8c9618bde45a4aa4.
+Closed due to #358725

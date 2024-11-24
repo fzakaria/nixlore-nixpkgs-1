@@ -1,29 +1,29 @@
 From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: let users specify configuration file paths
-Date: Sun, 24 Nov 2024 21:04:40 +0000
-Message-ID: <358559.rc1855537901@nixpkgs.nixlore.dev>
-In-Reply-To: <358559.rc1855533443@nixpkgs.nixlore.dev>
-References: <358559@nixpkgs.nixlore.dev> <358559.rc1855533443@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 21:05:42 +0000
+Message-ID: <358559.rc1855538038@nixpkgs.nixlore.dev>
+In-Reply-To: <358559.rc1855518149@nixpkgs.nixlore.dev>
+References: <358559@nixpkgs.nixlore.dev> <358559.rc1855518149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855537901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855538038
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix b/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix
-> @@ -140,38 +193,39 @@ in
+> @@ -10,27 +10,52 @@ let
 > [...]
-> +      restartTriggers =
-> +        [
-> +          cfg.package
-> +          cfg.mode
-> +          configurationDirectory
-> +        ]
-> +        # If the file exists, use hashes instead of contents since contents may be long.
-> +        ++ (map (file: if (builtins.pathExists file) then (builtins.hashFile "sha256" file) else file) [
+>    # We don't use the multiple JSON configuration files feature,
+>    # but "config-translator" will log a benign error if the "-input-dir" option is omitted or is a non-existent directory.
+>    #
+>    # Create an empty directory to hide this benign error log. This prevents false-positives if users filter for "error" in the agent logs.
+>    configurationDirectory = pkgs.runCommand "amazon-cloudwatch-agent.d" { } "mkdir $out";
+> +
+> +  # Import the resolved configuration file to get "agent.run_as_user".
+> +  configuration = lib.importJSON configurationFile;
 
-Forgot about restricted eval. :facepalm: 
+Nevermind, strict eval will break this.
 
-This won't work then. Need to swap back to making the user an explicit module option and stop trying to load it from the configuration file.
+https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855537499

@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.12.1 -> 0.12.2
-Date: Sun, 24 Nov 2024 13:00:00 +0000
-Message-ID: <358573.merged.1732453200@nixpkgs.nixlore.dev>
-In-Reply-To: <358573@nixpkgs.nixlore.dev>
-References: <358573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] bitwarden-desktop: 2024.9.0 -> 2024.11.1
+Date: Sun, 24 Nov 2024 13:00:50 +0000
+Message-ID: <358706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358573
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358706
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa2a9bfdbf2b14afee7849b5c4175026f58e9575.
+Bot-based backport to `release-24.11`, triggered by a label in #355978.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358706
+base-commit: e11d2ab275767e60b77088a0d51bd46eb61b5278

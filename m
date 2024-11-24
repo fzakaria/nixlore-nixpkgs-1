@@ -1,19 +1,28 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apollo-fpga: 1.1.0 -> 1.1.1
-Date: Sun, 24 Nov 2024 09:47:12 +0000
-Message-ID: <358636.r2456667546@nixpkgs.nixlore.dev>
-In-Reply-To: <358636@nixpkgs.nixlore.dev>
-References: <358636@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_rabbitmq-server:_4.0.2_=E2=86=92_4.0.4?=
+Date: Sun, 24 Nov 2024 09:50:26 +0000
+Message-ID: <358653.c2495907068@nixpkgs.nixlore.dev>
+In-Reply-To: <358653@nixpkgs.nixlore.dev>
+References: <358653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358636#pullrequestreview-2456667546
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358653#issuecomment-2495907068
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: karstx <karstx@users.noreply.github.com>
+Command: `nixpkgs-review pr 358653`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man

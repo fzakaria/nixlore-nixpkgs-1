@@ -1,102 +1,47 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "anooprh" <anooprh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.llvm-manpages: fix eval on Darwin
-Date: Sun, 24 Nov 2024 16:08:39 +0000
-Message-ID: <358750.patch.03bbfd5a81bd@nixpkgs.nixlore.dev>
-In-Reply-To: <358750@nixpkgs.nixlore.dev>
-References: <358750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update python uv package
+Date: Sun, 24 Nov 2024 16:08:53 +0000
+Message-ID: <358751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358750/commits/03bbfd5a81bddf44888009e4ce41b7748464875c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358751
+X-GitHub-Login: anooprh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin prevents curl from being used in the Darwin bootstrap. The man
-pages are built for darwin.binutils-unwrapped, but overrides are applied
-only there, leaving plain llvmPackages.llvm-manpages broken.
+## Update python uv package to 0.5.4
 
-The fix is to move the override to the llvmPackages package set.
+Change log : https://github.com/astral-sh/uv/releases/tag/0.5.4
 
-(cherry picked from commit 484eca6cecc8d6993f00bb9ca6e42991699302f2)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/darwin/default.nix | 43 ++++++++++++++++++++--------------
- 1 file changed, 25 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 2dfb34e40372..e6bad23bfacd 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -326,6 +326,7 @@ let
-       libllvm
-       lld
-       llvm
-+      llvm-manpages
-       ;
-   };
- 
-@@ -548,6 +549,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-                     '';
-                     passthru.isFromBootstrapFiles = true;
-                   };
-+                  llvm-manpages = self.llvmPackages.libllvm;
-                   lld = self.stdenv.mkDerivation {
-                     name = "bootstrap-stage0-lld";
-                     buildCommand = "";
-@@ -952,33 +954,38 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-               selfDarwin: superDarwin:
-               darwinPackages prevStage
-               // sdkDarwinPackages prevStage
-+              # Rebuild darwin.binutils with the new LLVM, so only inherit libSystem from the previous stage.
-               // {
-                 inherit (prevStage.darwin) libSystem;
--
--                # binutils-unwrapped needs to build the LLVM man pages, which requires a lot of Python stuff
--                # that ultimately ends up depending on git. Fortunately, the git dependency is only for check
--                # inputs. The following set of overrides allow the LLVM documentation to be built without
--                # pulling curl (and other packages like ffmpeg) into the stdenv bootstrap.
--                binutils-unwrapped = superDarwin.binutils-unwrapped.override (old: {
--                  llvm-manpages = super.llvmPackages.llvm-manpages.override {
--                    python3Packages = self.python3.pkgs.overrideScope (
--                      _: superPython: {
--                        hatch-vcs = superPython.hatch-vcs.overrideAttrs { doInstallCheck = false; };
--                        markdown-it-py = superPython.markdown-it-py.overrideAttrs { doInstallCheck = false; };
--                        mdit-py-plugins = superPython.mdit-py-plugins.overrideAttrs { doInstallCheck = false; };
--                        myst-parser = superPython.myst-parser.overrideAttrs { doInstallCheck = false; };
--                      }
--                    );
--                  };
--                });
-               }
-             );
- 
-             llvmPackages =
-               let
-+                tools = super.llvmPackages.tools.extend (
-+                  _: superTools: {
-+                    # darwin.binutils-unwrapped needs to build the LLVM man pages, which requires a lot of Python stuff
-+                    # that ultimately ends up depending on git. Fortunately, the git dependency is only for check
-+                    # inputs. The following set of overrides allow the LLVM documentation to be built without
-+                    # pulling curl (and other packages like ffmpeg) into the stdenv bootstrap.
-+                    #
-+                    # However, even without darwin.binutils-unwrapped, this has to be overriden in the LLVM package set
-+                    # because otherwise llvmPackages.llvm-manpages on its own is broken.
-+                    llvm-manpages = superTools.llvm-manpages.override {
-+                      python3Packages = self.python3.pkgs.overrideScope (
-+                        _: superPython: {
-+                          hatch-vcs = superPython.hatch-vcs.overrideAttrs { doInstallCheck = false; };
-+                          markdown-it-py = superPython.markdown-it-py.overrideAttrs { doInstallCheck = false; };
-+                          mdit-py-plugins = superPython.mdit-py-plugins.overrideAttrs { doInstallCheck = false; };
-+                          myst-parser = superPython.myst-parser.overrideAttrs { doInstallCheck = false; };
-+                        }
-+                      );
-+                    };
-+                  }
-+                );
-                 libraries = super.llvmPackages.libraries.extend (_: _: llvmLibrariesPackages prevStage);
-               in
--              super.llvmPackages // { inherit libraries; } // libraries;
-+              super.llvmPackages // { inherit tools libraries; } // tools // libraries;
-           }
-         ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358751
+base-commit: a0cefba4f74ce7ae760a7011e1190a138f6e3491

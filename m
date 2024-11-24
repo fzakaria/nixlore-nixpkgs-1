@@ -1,37 +1,79 @@
-From: "Enrico Fasoli" <enrico.fasoli1996@gmail.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-cursor: 0.42.5 -> 0.43.0
-Date: Sun, 24 Nov 2024 09:29:07 +0000
-Message-ID: <358654.patch.5883fb4ab6d1@nixpkgs.nixlore.dev>
-In-Reply-To: <358654@nixpkgs.nixlore.dev>
-References: <358654@nixpkgs.nixlore.dev>
+Subject: f3d (from nixpkgs) watch option seems to be ignored when set from the configuration file
+Date: Sun, 24 Nov 2024 09:29:54 +0000
+Message-ID: <358655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358654/commits/5883fb4ab6d1eb012c52ba7dc15b02a959603c43
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358655
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-index 1637066484ff..57264dba1359 100644
---- a/pkgs/by-name/co/code-cursor/package.nix
-+++ b/pkgs/by-name/co/code-cursor/package.nix
-@@ -8,11 +8,11 @@
- }:
- let
-   pname = "cursor";
--  version = "0.42.5";
-+  version = "0.43.0";
-   appKey = "230313mzl4w4u92";
-   src = fetchurl {
--    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.42.5-build-24111460bf2loz1-x86_64.AppImage";
--    hash = "sha256-fr2P4Na6Jvmhh7FA5JILxrmm8wfI7Ad2+IFeJrxCtmI=";
-+    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.43.0-build-24112423a8e6ct7-x86_64.AppImage";
-+    hash = "sha256-IcAUXGSMHxGd5Ak4cYA9/2YYg8UA+cRBGgnOupDuRXs=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit version pname src; };
- in
+This is related to f3d-app/f3d#1726.
+While investigating the issue, it seems that it only occurs for the f3d version from nixpkgs (master).
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Start viewing a 3MF file with f3d while using a configuration file enabling the `watch` option
+2. Modify the 3MF file, nothing happens
+3. press the up key, the modification is displayed
+
+## Expected behavior
+
+The nixpkgs version of f3d should update the view automatically when the 3MF file is modified.
+
+## Screenshots
+
+N/A
+
+## Additional context
+
+See f3d-app/f3d#1726.
+
+As for the version of f3d I compiled myself which is not reproducing the issue, it was build in a nix-shell environment:
+```nix
+{pkgs ? import <nixpkgs> {}}:
+pkgs.mkShell {
+  name = "custom-f3d";
+  buildInputs = with pkgs; [
+    assimp
+    cmake
+    vtk
+  ];
+}
+```
+The build occurred on my platform (`hepao`) which is installed with [this flake](https://github.com/gautaz/phoenix).
+
+## Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.62, NixOS, 25.05 (Warbler), 25.05.20241120.34d63c7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
+```
+## Notify maintainers
+
+@bcdarwin
+@pbsds
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358655

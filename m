@@ -1,54 +1,23 @@
-From: "Murazaki" <Murazaki@users.noreply.github.com>
+From: "znd4" <znd4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm: black screen on nvidia with kernel 6.12
-Date: Sun, 24 Nov 2024 01:54:15 +0000
-Message-ID: <358262.c2495748996@nixpkgs.nixlore.dev>
-In-Reply-To: <358262@nixpkgs.nixlore.dev>
-References: <358262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.12.6 -> 2.13.1; add fish completions
+Date: Sun, 24 Nov 2024 01:57:44 +0000
+Message-ID: <358264.rc1855327857@nixpkgs.nixlore.dev>
+In-Reply-To: <358264.rc1855264041@nixpkgs.nixlore.dev>
+References: <358264@nixpkgs.nixlore.dev> <358264.rc1855264041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2495748996
-X-GitHub-Login: Murazaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358264#discussion_r1855327857
+X-GitHub-Login: znd4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a RTX 3080, I use `open: true;`. Still can't start sddm.
+> diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
+> @@ -2,17 +2,17 @@
+>  
+>  buildGoModule rec {
+>    pname = "argocd";
+> -  version = "2.12.6";
+> +  version = "2.13.1";
 
-```nix
-  hardware.nvidia = {
-    # Modesetting is required.
-    modesetting.enable = true;
-
-    # Nvidia power management. Experimental, and can cause sleep/suspend to fail.
-    # Enable this if you have graphical corruption issues or application crashes after waking
-    # up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead
-    # of just the bare essentials.
-    powerManagement.enable = true;
-
-    # Fine-grained power management. Turns off GPU when not in use.
-    # Experimental and only works on modern Nvidia GPUs (Turing or newer).
-    powerManagement.finegrained = false;
-
-    # Use the NVidia open source kernel module (not to be confused with the
-    # independent third-party "nouveau" open source driver).
-    # Support is limited to the Turing and later architectures. Full list of
-    # supported GPUs is at:
-    # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus 
-    # Only available from driver 515.43.04+
-    # Currently alpha-quality/buggy, so false is currently the recommended setting.
-    open = true;
-
-    # Enable the Nvidia settings menu,
-    # accessible via `nvidia-settings`.
-    nvidiaSettings = true;
-
-    # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
-  };
-  
-  boot.initrd.kernelModules = [ "nvidia" ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.nvidia_x11_beta ];
-
-  services.xserver.videoDrivers = [ "nvidia" ];
-
-```
+mmkay, fixed!

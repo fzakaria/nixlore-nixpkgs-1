@@ -1,40 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sw3d15h-F1s4" <Sw3d15h-F1s4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.craft-parts: 2.1.2 -> 2.1.3
-Date: Sun, 24 Nov 2024 18:01:11 +0000
-Message-ID: <358777.patch.9d9693035c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <358777@nixpkgs.nixlore.dev>
-References: <358777@nixpkgs.nixlore.dev>
+Subject: Build failure: octavePackages.statistics
+Date: Sun, 24 Nov 2024 18:02:27 +0000
+Message-ID: <358778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358777/commits/9d9693035c1f088bf3e3b9798662dbd4b1ecebe6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358778
+X-GitHub-Login: Sw3d15h-F1s4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/craft-parts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-index f7dc9635df4e..2edba40f9465 100644
---- a/pkgs/development/python-modules/craft-parts/default.nix
-+++ b/pkgs/development/python-modules/craft-parts/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "craft-parts";
--  version = "2.1.2";
-+  version = "2.1.3";
- 
-   pyproject = true;
- 
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "canonical";
-     repo = "craft-parts";
-     rev = "refs/tags/${version}";
--    hash = "sha256-QSD43rTy0GsGoUymhoBv1gdS6TMoln5PNsmeycKnXnw=";
-+    hash = "sha256-ouvl4mIDIWHWp84E1I41g/XnP22kCV55CqsVLit5yb4=";
-   };
- 
-   patches = [ ./bash-path.patch ];
+Steps to reproduce the behavior:
+
+1. Include `octave` in your `environment.systemPackages`
+2. Include the `octavePackages.statistics` packages as follows:
+```nix
+(octaveFull.withPackages (ps: with ps; [
+  statistics
+  symbolic  # <- in this case this package works, just for reference
+]))
+```
+## Build log
+
+Build Log
+```
+octave-9.2.0-env> Use of uninitialized value in split at /nix/store/8mmriia5njgp50pxncfc8qc6ncdxgmlj-texinfo-7.1.1/share/texinfo/Texinfo/Translations.pm line 86.
+octave-9.2.0-env> Can't exec "locale": No such file or directory at /nix/store/8mmriia5njgp50pxncfc8qc6ncdxgmlj-texinfo-7.1.1/share/texinfo/Texinfo/Translations.pm line 86.
+```
+This infinitely repeats, I left it for about a minute and it didn't stop.
+
+## Additional context
+
+the build never finishes, rather it just infintely loops spitting the same two log lines out.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.62, NixOS, 25.05 (Warbler), 25.05.20241119.23e89b7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/c9wv7i0af6mysmy65x6nvyfw5izzxv4g-source`
+
+## Notify maintainers
+
+@KarlJoad
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358778

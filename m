@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freebsd: Add support for aarch64
-Date: Sun, 24 Nov 2024 03:12:50 +0000
-Message-ID: <358053.rc1855339034@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 03:18:35 +0000
+Message-ID: <358053.rc1855339605@nixpkgs.nixlore.dev>
 In-Reply-To: <358053.rc1855229838@nixpkgs.nixlore.dev>
 References: <358053@nixpkgs.nixlore.dev> <358053.rc1855229838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855339034
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855339605
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "lib/msun/arm"
 > +    ];
 
-The issue is specifically around `nixos-install`: evaluation of filesets gives inconsistent results with the chroot store used by `nixos-install` due to a Nix evaluation bug, so any fileset‐using package is messed up in an installer context. If that doesn’t apply to the stuff you’re doing here then great! Just wanted to flag it up as a potential issue.
+Oh, yeah, that bug, I've had issues with the installer on linux when referencing files relative to my modules. I don't recall having any more issues on freebsd than linux with that, though it was months ago.

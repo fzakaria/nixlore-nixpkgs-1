@@ -1,16 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dezoomify-rs: migrate to new apple-sdk pattern
-Date: Sun, 24 Nov 2024 03:21:17 +0000
-Message-ID: <355561.c2495777671@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 03:21:23 +0000
+Message-ID: <355561.c2495777699@nixpkgs.nixlore.dev>
 In-Reply-To: <355561@nixpkgs.nixlore.dev>
 References: <355561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355561#issuecomment-2495777671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355561#issuecomment-2495777699
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358609
+Git push to origin failed for release-24.11 with exitcode 1

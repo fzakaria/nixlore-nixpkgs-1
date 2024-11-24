@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] overturemaps: init at 0.9.0
-Date: Fri, 22 Nov 2024 04:45:45 +0000
-Message-ID: <338317.merged.1732250745@nixpkgs.nixlore.dev>
-In-Reply-To: <338317@nixpkgs.nixlore.dev>
-References: <338317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgxs-tools: init at version 0.8.6
+Date: Sun, 24 Nov 2024 18:10:38 +0000
+Message-ID: <338282.r2456765867@nixpkgs.nixlore.dev>
+In-Reply-To: <338282@nixpkgs.nixlore.dev>
+References: <338282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338317
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338282#pullrequestreview-2456765867
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 579f2539bccd1a30242c92251ff636d2b3398497.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

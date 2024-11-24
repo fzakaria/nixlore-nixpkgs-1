@@ -1,35 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: darkradiant
-Date: Sun, 24 Nov 2024 13:11:16 +0000
-Message-ID: <358707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] turtle: 0.10 -> 0.11
+Date: Sun, 24 Nov 2024 13:13:36 +0000
+Message-ID: <358703.merged.1732454016@nixpkgs.nixlore.dev>
+In-Reply-To: <358703@nixpkgs.nixlore.dev>
+References: <358703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358707
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358703
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Open-source level editor for Doom 3 and The Dark Mod
-## Metadata
-
-* homepage URL: https://www.darkradiant.net/
-* source URL: https://github.com/codereader/DarkRadiant
-* license: [DarkRadiant License](https://github.com/codereader/DarkRadiant/blob/master/LICENSE)
-* platforms: unix
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/358707
+Merged into release-24.11 as 71ddbf57e995354459813114079f465dd23246d0.

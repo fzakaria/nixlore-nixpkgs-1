@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] violet: 0.5.0 -> 0.5.1
-Date: Sun, 24 Nov 2024 13:09:14 +0000
-Message-ID: <358549.r2456708554@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 13:09:33 +0000
+Message-ID: <358549.merged.1732453773@nixpkgs.nixlore.dev>
 In-Reply-To: <358549@nixpkgs.nixlore.dev>
 References: <358549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358549#pullrequestreview-2456708554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358549
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ca5d2e6850868b4f59a66ab055de1c67dee0f824.

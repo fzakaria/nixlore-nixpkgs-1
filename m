@@ -1,29 +1,17 @@
-From: "vendion" <vendion@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssg: init at 0-unstable-2024-11-23
-Date: Sun, 24 Nov 2024 02:11:00 +0000
-Message-ID: <358312.rc1855329129@nixpkgs.nixlore.dev>
-In-Reply-To: <358312.patch.bb9fc9fba944@nixpkgs.nixlore.dev>
-References: <358312@nixpkgs.nixlore.dev> <358312.patch.bb9fc9fba944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] retroarch: refactor
+Date: Sun, 24 Nov 2024 02:29:07 +0000
+Message-ID: <358405.c2495762277@nixpkgs.nixlore.dev>
+In-Reply-To: <358405@nixpkgs.nixlore.dev>
+References: <358405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358312#discussion_r1855329129
-X-GitHub-Login: vendion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405#issuecomment-2495762277
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gs/gssg/package.nix b/pkgs/by-name/gs/gssg/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  buildGoModule,
-> +}:
-> +
-> +buildGoModule {
-> +  pname = "gssg";
-> +  version = "0-unstable-2024-11-23";
-> +
-> +  src = fetchFromGitea {
+> [`fa080ef` (#358405)](https://github.com/NixOS/nixpkgs/pull/358405/commits/fa080efee76ccb7b54fe80b3c1b57e0b4ed2e74a) contains more changes than just a by-name move, maybe you should split up the package rename changes. Similar things with [`31dc6a6` (#358405)](https://github.com/NixOS/nixpkgs/pull/358405/commits/31dc6a6dcb3e025098b5f2a31387e2ecc91e6706).
 
-I'm still new to building nix packages, but wouldn't `fetchFromSourcehut` be better?
-
-Example: https://git.sr.ht/~vendion/vendionOS/tree/master/item/pkgs/gssg/default.nix
+Done.

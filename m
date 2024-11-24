@@ -1,13 +1,13 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add iroh service
-Date: Fri, 22 Nov 2024 22:09:22 +0000
-Message-ID: <324648.closed.1732313362@nixpkgs.nixlore.dev>
-In-Reply-To: <324648@nixpkgs.nixlore.dev>
-References: <324648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: add option to load pool credentials into kernel keyring
+Date: Sun, 24 Nov 2024 08:14:33 +0000
+Message-ID: <324918.closed.1732436073@nixpkgs.nixlore.dev>
+In-Reply-To: <324918@nixpkgs.nixlore.dev>
+References: <324918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324648
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324918
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

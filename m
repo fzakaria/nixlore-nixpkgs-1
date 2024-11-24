@@ -1,15 +1,22 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: Fix build on darwin
-Date: Sun, 24 Nov 2024 02:42:39 +0000
-Message-ID: <358601.c2495766115@nixpkgs.nixlore.dev>
-In-Reply-To: <358601@nixpkgs.nixlore.dev>
-References: <358601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix build for non x86_64 hostPlatforms
+Date: Sun, 24 Nov 2024 02:43:20 +0000
+Message-ID: <358590.rc1855335885@nixpkgs.nixlore.dev>
+In-Reply-To: <358590.patch.3e2ceab20157@nixpkgs.nixlore.dev>
+References: <358590@nixpkgs.nixlore.dev> <358590.patch.3e2ceab20157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358601#issuecomment-2495766115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590#discussion_r1855335885
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that on Linux we devendor `harfbuzz-ng`, right? It would be really nice if we could do the same for Darwin.
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -64,6 +64,7 @@ let
+>      "link=${link}"
+>      "-sEXPAT_INCLUDE=${expat.dev}/include"
+>      "-sEXPAT_LIBPATH=${expat.out}/lib"
+> +    "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
+
+This is a little scary. Do we feel okay about the purported memory leak?

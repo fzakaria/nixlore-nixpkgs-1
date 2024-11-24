@@ -1,25 +1,17 @@
-From: "jperon" <jperon@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: calibre
-Date: Sun, 24 Nov 2024 06:57:47 +0000
-Message-ID: <356556.c2495843502@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 10:00:46 +0000
+Message-ID: <356556.c2495915045@nixpkgs.nixlore.dev>
 In-Reply-To: <356556@nixpkgs.nixlore.dev>
 References: <356556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356556#issuecomment-2495843502
-X-GitHub-Login: jperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356556#issuecomment-2495915045
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub @diogotcorreia  I still encounter this bug while upgrading to 24.11.
+@jperon The backported fix still hasn't reached the `nixos-24.11` channel: https://nixpk.gs/pr-tracker.html?pr=356515
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.7, NixOS, 24.11 (Vicuna), 24.11.20241116.057f63b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos-24.05, nixos-unstable"`
- - nixpkgs: `/nix/store/idq1bmwwy9rlkc21hccvx42wlwpxsx1f-source`
-```
+PR: https://github.com/NixOS/nixpkgs/pull/356515

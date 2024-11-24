@@ -1,66 +1,75 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/user-groups: add a toggle for user account creation
-Date: Sun, 24 Nov 2024 08:32:27 +0000
-Message-ID: <358646.patch.1dd23b5d7452@nixpkgs.nixlore.dev>
-In-Reply-To: <358646@nixpkgs.nixlore.dev>
-References: <358646@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-musicfox: format with nixfmt-rfc-style
+Date: Sun, 24 Nov 2024 08:32:28 +0000
+Message-ID: <358645.patch.2497a3f118d2@nixpkgs.nixlore.dev>
+In-Reply-To: <358645@nixpkgs.nixlore.dev>
+References: <358645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358646/commits/1dd23b5d74525ec5a093d43f73535a94aa5a9c86
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358645/commits/2497a3f118d2bd5da3e24123e5fe5ef9398ef5c2
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Microscopic change that allows users to toggle user accounts, per user, conditionally.
+(cherry picked from commit aec5f24fed9194acc1fe4789108db76ceea5393d)
 ---
- nixos/doc/manual/release-notes/rl-2505.section.md |  3 +++
- nixos/modules/config/users-groups.nix             | 12 +++++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ pkgs/by-name/go/go-musicfox/package.nix | 35 +++++++++++++++----------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index 3cc413fcac5e..7fda749b13ab 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -462,8 +462,11 @@
+diff --git a/pkgs/by-name/go/go-musicfox/package.nix b/pkgs/by-name/go/go-musicfox/package.nix
+index 401c4669b432..27508459ed77 100644
+--- a/pkgs/by-name/go/go-musicfox/package.nix
++++ b/pkgs/by-name/go/go-musicfox/package.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, pkg-config
+-, flac
+-, stdenv
+-, alsa-lib
+-, nix-update-script
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  pkg-config,
++  flac,
++  stdenv,
++  alsa-lib,
++  nix-update-script,
+ }:
  
- - `gerbera` now has wavpack support.
+ buildGoModule rec {
+@@ -35,11 +36,13 @@ buildGoModule rec {
+     pkg-config
+   ];
  
-+- A toggle has been added under `users.users.<name>.enable` to allow toggling individual users conditionally. If set to false, the user account will not be created.
-+
- - `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
+-  buildInputs = [
+-    flac
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-  ];
++  buildInputs =
++    [
++      flac
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++    ];
  
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+   passthru.updateScript = nix-update-script { };
  
- ```{=include=} sections
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index eb3c6c1bef7c..86d0ad9b41b7 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -124,6 +124,16 @@ let
- 
-     options = {
- 
-+      enable = mkOption {
-+        type = types.bool;
-+        default = true;
-+        example = false;
-+        description = ''
-+          If set to false, the user account will not be created. This is useful for when you wish to conditionally
-+          disable user accounts.
-+        '';
-+      };
-+
-       name = mkOption {
-         type = types.passwdEntry types.str;
-         apply = x: assert (stringLength x < 32 || abort "Username '${x}' is longer than 31 characters which is not allowed!"); x;
-@@ -557,7 +567,7 @@ let
-           autoSubUidGidRange subUidRanges subGidRanges
-           initialPassword initialHashedPassword expires;
-         shell = utils.toShellPath u.shell;
--      }) cfg.users;
-+      }) (filterAttrs (_: u: u.enable) cfg.users);
-     groups = attrValues cfg.groups;
-   });
- 
+@@ -48,6 +51,10 @@ buildGoModule rec {
+     homepage = "https://github.com/anhoder/go-musicfox";
+     license = lib.licenses.mit;
+     mainProgram = "musicfox";
+-    maintainers = with lib.maintainers; [ zendo Ruixi-rebirth aleksana ];
++    maintainers = with lib.maintainers; [
++      zendo
++      Ruixi-rebirth
++      aleksana
++    ];
+   };
+ }

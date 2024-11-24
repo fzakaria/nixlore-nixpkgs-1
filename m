@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.textblob: init at 0.18.0
-Date: Sat, 23 Nov 2024 16:53:16 +0000
-Message-ID: <334134.rc1855226001@nixpkgs.nixlore.dev>
-In-Reply-To: <334134.patch.dfd7c6738445@nixpkgs.nixlore.dev>
-References: <334134@nixpkgs.nixlore.dev> <334134.patch.dfd7c6738445@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 08:30:50 +0000
+Message-ID: <334134.rc1855394162@nixpkgs.nixlore.dev>
+In-Reply-To: <334134.rc1855226001@nixpkgs.nixlore.dev>
+References: <334134@nixpkgs.nixlore.dev> <334134.rc1855226001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134#discussion_r1855226001
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134#discussion_r1855394162
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-```suggestion
-  meta = {
-```
-https://github.com/NixOS/nixpkgs/issues/208242
+I have made the changes, should I make new pr for it? or is there other way?

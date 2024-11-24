@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bencodetools,uade: Fix build, update, modernise
-Date: Sun, 24 Nov 2024 15:38:00 +0000
-Message-ID: <352867.c2496067656@nixpkgs.nixlore.dev>
-In-Reply-To: <352867@nixpkgs.nixlore.dev>
-References: <352867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems: add various has* flags useful for embedded systems
+Date: Sun, 24 Nov 2024 17:50:41 +0000
+Message-ID: <352629.rc1855502275@nixpkgs.nixlore.dev>
+In-Reply-To: <352629.patch.d6e71a318d16@nixpkgs.nixlore.dev>
+References: <352629@nixpkgs.nixlore.dev> <352629.patch.d6e71a318d16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352867#issuecomment-2496067656
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352629#discussion_r1855502275
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #358742
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -183,6 +183,26 @@ let
+>           || isWasm                                                     # WASM
+>          ) && !isStatic;
+>  
+> +      # Controls whether libunwind is enabled.
+> +      hasStackUnwinding = !(final.isWasm || final.isFreeBSD || final.isDarwin || final.isNone);
+> +
+> +      # You often don't want excepetions in an embedded setting, disable them by default.
+> +      hasExceptions = !(final.isNone || final.isWasm);
+
+```suggestion
+      # You often don't want exceptions in an embedded setting, disable them by default.
+      hasExceptions = !(final.isNone || final.isWasm);
+```

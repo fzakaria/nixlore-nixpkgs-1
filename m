@@ -1,43 +1,20 @@
-From: "Ming-Chuan" <ming@culpring.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] streamcontroller: Use commit hash to fetch releases
-Date: Sun, 24 Nov 2024 03:17:11 +0000
-Message-ID: <358608.patch.6d0fee0f6c02@nixpkgs.nixlore.dev>
-In-Reply-To: <358608@nixpkgs.nixlore.dev>
-References: <358608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dezoomify-rs: migrate to new apple-sdk pattern
+Date: Sun, 24 Nov 2024 03:21:16 +0000
+Message-ID: <358609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358608/commits/6d0fee0f6c02fe96c5068e567915906107daff4f
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358609
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream force pushed the 1.5.0-beta.7 tag and created yet another
-GitHub release for this version number. Moving forward we should use
-commit hash to fetch source to avoid build broken by this.
----
- pkgs/by-name/st/streamcontroller/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #355561.
 
-diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
-index 619e270e7d49..e1f95c5ebf61 100644
---- a/pkgs/by-name/st/streamcontroller/package.nix
-+++ b/pkgs/by-name/st/streamcontroller/package.nix
-@@ -17,12 +17,15 @@ stdenv.mkDerivation rec {
-   pname = "streamcontroller";
- 
-   version = "1.5.0-beta.7";
-+  # We have to hardcode revision because upstream often create multiple releases for the same version number.
-+  # This is the commit hash that maps to 1.5.0-beta.7 released on 2024-11-20
-+  rev = "45b5bc72f617c5aea306450d6592da66ade53568";
- 
-   src = fetchFromGitHub {
-     repo = "StreamController";
-     owner = "StreamController";
--    rev = version;
--    hash = "sha256-w2ElVus0dgA375lv58q3H8ZmQ+8iBxC4vxtJSlKssoM=";
-+    inherit rev;
-+    hash = "sha256-tgbqURtqp1KbzOfXo4b4Dp3N8Sg8xcUSTwdEFXq+f6w=";
-   };
- 
-   # The installation method documented upstream
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358609
+base-commit: fd19344c2d6803a95b26efc059425be97fafc2d2

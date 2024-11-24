@@ -1,17 +1,17 @@
-From: "EsAu79p" <EsAu79p@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aw-watcher-window-wayland: 6108ad3df8e157965a43566fa35cdaf144b1c51b -> unstable-2024-10-08; switch to fetchCargoVendor
-Date: Sun, 24 Nov 2024 09:22:04 +0000
-Message-ID: <358396.r2456662384@nixpkgs.nixlore.dev>
-In-Reply-To: <358396@nixpkgs.nixlore.dev>
-References: <358396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-openssl: use nix-update-script
+Date: Sun, 24 Nov 2024 09:25:08 +0000
+Message-ID: <358504.r2456662940@nixpkgs.nixlore.dev>
+In-Reply-To: <358504@nixpkgs.nixlore.dev>
+References: <358504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358396#pullrequestreview-2456662384
-X-GitHub-Login: EsAu79p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358504#pullrequestreview-2456662940
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: EsAu79p <EsAu79p@users.noreply.github.com>
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

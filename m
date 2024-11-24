@@ -1,21 +1,17 @@
-From: "john-rodewald" <john-rodewald@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pinocchio: Disable test that fails on darwin
-Date: Sun, 24 Nov 2024 14:48:10 +0000
-Message-ID: <358668.c2496042928@nixpkgs.nixlore.dev>
-In-Reply-To: <358668@nixpkgs.nixlore.dev>
-References: <358668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] decent-sampler: 1.10.0 -> 1.12.1
+Date: Sun, 24 Nov 2024 14:49:50 +0000
+Message-ID: <358695.c2496043485@nixpkgs.nixlore.dev>
+In-Reply-To: <358695@nixpkgs.nixlore.dev>
+References: <358695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358668#issuecomment-2496042928
-X-GitHub-Login: john-rodewald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358695#issuecomment-2496043485
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks ! I suggest to remove an extra (), but this is not blocking for me.
+Let's not backport unless a specific need arises.
 
-Went for it as I have no preference. :) 
-
-> Upstream deactivation was because of github actions runners, but I can't reproduce that on my hardware.
-
-That's odd; on my `aarch64-darwin` machine the test does not pass.
+There's no "should have landed" w.r.t. backports as what's relevant is whether the change has enjoyed user testing on the unstable channel for a good while and the release is imminent (original timeline was two days ago).

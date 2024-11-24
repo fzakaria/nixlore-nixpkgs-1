@@ -1,17 +1,17 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
-Date: Tue, 19 Nov 2024 21:28:36 +0000
-Message-ID: <322970.c2486789560@nixpkgs.nixlore.dev>
-In-Reply-To: <322970@nixpkgs.nixlore.dev>
-References: <322970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-settings: add integration with colord and fix Upower
+Date: Sun, 24 Nov 2024 15:46:09 +0000
+Message-ID: <323010.c2496078444@nixpkgs.nixlore.dev>
+In-Reply-To: <323010@nixpkgs.nixlore.dev>
+References: <323010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2486789560
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323010#issuecomment-2496078444
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently the most recent version of zoom fixes this:
-https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222
-So after the next package update, it should work.
+Hey, I think I will disable upower again, it looks like this is disabled because it actually causes issue like https://gitlab.xfce.org/xfce/xfce4-settings/-/issues/222.
+
+https://github.com/NixOS/nixpkgs/pull/358747

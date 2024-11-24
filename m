@@ -1,48 +1,33 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/kimai: fix incorrect service name for PHP-FPM service mixin, set PHP package for PHP-FPM pool to Kimai's PHP package
-Date: Sun, 24 Nov 2024 15:41:00 +0000
-Message-ID: <358743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/kimai: fix incorrect service name for PHP-FPM service mixin
+Date: Sun, 24 Nov 2024 15:41:01 +0000
+Message-ID: <358743.patch.a1b3091db87e@nixpkgs.nixlore.dev>
+In-Reply-To: <358743@nixpkgs.nixlore.dev>
+References: <358743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358743/commits/a1b3091db87edbf8dc76b07a04e45d813c515395
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- 'systemd.services' will append '.service' suffix, so the extra '.service' shouldn't be there. This fixes setting environment file.
-- I've already made it so that Kimai's PHP package has all required extensions. So use that instead of the default PHP package. This fixes a warning in Kimai's doctor page.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+'systemd.services' will append '.service' suffix, so the extra
+'.service' shouldn't be there. This fixes setting environment file.
 ---
+ nixos/modules/services/web-apps/kimai.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358743
-base-commit: d25d4fbeac6c6cd19912b6701bd7251c4439938a
+diff --git a/nixos/modules/services/web-apps/kimai.nix b/nixos/modules/services/web-apps/kimai.nix
+index 06cb547b613a..23dfd1b1089e 100644
+--- a/nixos/modules/services/web-apps/kimai.nix
++++ b/nixos/modules/services/web-apps/kimai.nix
+@@ -335,7 +335,7 @@ in
+ 
+         (mapAttrs' (
+           hostName: cfg:
+-          (nameValuePair "phpfpm-kimai-${hostName}.service" {
++          (nameValuePair "phpfpm-kimai-${hostName}" {
+             serviceConfig = {
+               EnvironmentFile = [ cfg.environmentFile ];
+             };

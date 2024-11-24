@@ -1,28 +1,25 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Remove the nvim-cmp dependency on cmp-sources
-Date: Sun, 24 Nov 2024 21:55:53 +0000
-Message-ID: <358809.c2496254619@nixpkgs.nixlore.dev>
-In-Reply-To: <358809@nixpkgs.nixlore.dev>
-References: <358809@nixpkgs.nixlore.dev>
+Subject: Re: `dafny` is not reproducible
+Date: Sun, 24 Nov 2024 22:01:54 +0000
+Message-ID: <358804.c2496256481@nixpkgs.nixlore.dev>
+In-Reply-To: <358804@nixpkgs.nixlore.dev>
+References: <358804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358809#issuecomment-2496254619
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358804#issuecomment-2496256481
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, it would create problems for #352277. Maybe count this as edge-case, for which you have to use an overlay? It feels counter-intuitive to remove cmp from dependencies for plugins that were initially created for cmp, because of some another plugin that also implements cmp module.
-> 
-> The overlay would be something like this:
-> 
-> ```nix
-> final: prev:
-> {
->   vimPlugins = prev.vimPlugins // {
->     nvim-cmp = final.vimPlugins.blink-compat;
->   };
-> }
-> ```
+That is interesting. Do you have the diffoscope output lying around ?
 
-That could be an OK workaround
+The comment you mention is about one feature of dafny, probably not the most useful one. It does not mean that dafny is broken, but that we lost some extra features.
+
+I have no idea how dotnet works, but I would assume that most of the randomness comes from there. Except maybe some timestamps from the logs.
+
+I do not have the bandwidth to address this, and I am pretty certain all the versions of the package are functionally equivalent. 
+
+Not sure if anyone wants to work on this (it is probably an interesting one leading to fixes in the dotnet ecosystem as a whole), and whether the issue should be left open. I would rather mark it as WONTFIX or something like that.
+
+WDYT ?

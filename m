@@ -1,40 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.elementary-camera: 8.0.0 -> 8.0.1
-Date: Sun, 24 Nov 2024 11:41:21 +0000
-Message-ID: <358682.patch.fd5c0ac7c0e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.wingpanel-quick-settings: 1.0.0 -> 1.0.1
+Date: Sun, 24 Nov 2024 11:41:22 +0000
+Message-ID: <358682.patch.2e0b31de793d@nixpkgs.nixlore.dev>
 In-Reply-To: <358682@nixpkgs.nixlore.dev>
 References: <358682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358682/commits/fd5c0ac7c0e2c9deee6684ab04355f1ab4c94636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358682/commits/2e0b31de793df756edf34b5dcdcb25f2027ac28d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/camera/compare/8.0.0...8.0.1
-(cherry picked from commit 7986f15e98e39b60d5ee53148753bbecfa8e149b)
+https://github.com/elementary/quick-settings/compare/1.0.0...1.0.1
+(cherry picked from commit 373134e69213b6658ff0fc0bc5e214e692873a34)
 ---
- pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
+ .../desktop/wingpanel-indicators/quick-settings/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index c101f2b20e6a..9409b5a25c99 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix
+index 2a989fcc3aa1..1d895f11887b 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/quick-settings/default.nix
+@@ -22,13 +22,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "8.0.0";
-+  version = "8.0.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wingpanel-quick-settings";
+-  version = "1.0.0";
++  version = "1.0.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "camera";
-     rev = version;
--    sha256 = "sha256-c8wpo2oMkovZikzcWHfiUIUA/+L7iWEcUv6Cg/BMa+s=";
-+    sha256 = "sha256-PSUav16aU9TFX9Zb0TkqLxgn+yed86Qft0rQvbjbXtA=";
+     repo = "quick-settings";
+     rev = finalAttrs.version;
+-    hash = "sha256-k8K6zGTLYGSsi5NtohbaGg4oVVovktR7BInN8BUE5bQ=";
++    hash = "sha256-I5RCMd3lkWOkpoawCXYuGHDa49A+wVlIlM8U2hRfq/o=";
    };
  
    nativeBuildInputs = [

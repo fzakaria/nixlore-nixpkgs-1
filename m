@@ -1,48 +1,47 @@
-From: "TudbuT" <TudbuT@users.noreply.github.com>
+From: "TudbuT" <forge-public@mail.tudbut.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spl: 0.4.0 -> 0.4.1
-Date: Sun, 24 Nov 2024 22:17:56 +0000
-Message-ID: <358826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spl: 0.4.0 -> 0.4.1
+Date: Sun, 24 Nov 2024 22:17:57 +0000
+Message-ID: <358826.patch.8d8d408cb7b9@nixpkgs.nixlore.dev>
+In-Reply-To: <358826@nixpkgs.nixlore.dev>
+References: <358826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358826/commits/8d8d408cb7b9f2cea28e29954d3b09b46e0c6749
 X-GitHub-Login: TudbuT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add update script
-- [v0.4.1: Pattern matching, json, stdlib improvements](https://git.tudbut.de/TudbuT/spl/releases/tag/v0.4.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spl/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358826
-base-commit: 2ab65ea56b1e466138ac4e91301714ea88cfe70b
+diff --git a/pkgs/by-name/sp/spl/package.nix b/pkgs/by-name/sp/spl/package.nix
+index c3e517d86291..1d5e1401bff7 100644
+--- a/pkgs/by-name/sp/spl/package.nix
++++ b/pkgs/by-name/sp/spl/package.nix
+@@ -2,17 +2,21 @@
+   lib,
+   fetchgit,
+   rustPlatform,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "spl";
+-  version = "0.4.0";
++  version = "0.4.1";
++
++  passthru.updateScript = nix-update-script { };
++
+   src = fetchgit {
+     url = "https://git.tudbut.de/tudbut/spl";
+     rev = "v${version}";
+-    hash = "sha256-/WjrQeE3zI71pvCil2yE9ZMaWkmyRG/tNmZ+XFF0nYw=";
++    hash = "sha256-ZYx8KeJ6B7Dgf1RrTQbW6fI/DjuuZksiyEePMNmGigA=";
+   };
+ 
+-  cargoHash = "sha256-8xv7tXVklJDewnHqoRIMefsNWTD28+5WyV5ZI9imOh0=";
++  cargoHash = "sha256-2vDX7ltYT+bsVLNDslYzs6FZ6Mplsz9RRQpMg+nigtU=";
+ 
+   meta = {
+     description = "Simple, concise, concatenative scripting language";

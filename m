@@ -1,27 +1,27 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lan-mouse:_0.9.1_=E2=86=92_0.10.0?=
-Date: Sun, 24 Nov 2024 21:26:58 +0000
-Message-ID: <358745.rc1855541359@nixpkgs.nixlore.dev>
-In-Reply-To: <358745.rc1855540446@nixpkgs.nixlore.dev>
-References: <358745@nixpkgs.nixlore.dev> <358745.rc1855540446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/installer: Allow setting a password on cmdline for pxe boot
+Date: Sun, 24 Nov 2024 21:27:44 +0000
+Message-ID: <358722.rc1855541516@nixpkgs.nixlore.dev>
+In-Reply-To: <358722.rc1855488942@nixpkgs.nixlore.dev>
+References: <358722@nixpkgs.nixlore.dev> <358722.rc1855488942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358745#discussion_r1855541359
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358722#discussion_r1855541516
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lan-mouse/package.nix b/pkgs/by-name/la/lan-mouse/package.nix
-> @@ -1,30 +1,37 @@
+> diff --git a/nixos/modules/installer/netboot/netboot.nix b/nixos/modules/installer/netboot/netboot.nix
+> @@ -141,6 +141,17 @@ with lib;
 > [...]
->      owner = "feschber";
->      repo = "lan-mouse";
->      rev = "v${version}";
-> -    hash = "sha256-BadpYZnZJcifhe916/X+OGvTQ4FQeTLnoy0gP/i5cLA=";
-> +    hash = "sha256-ofiNgJbmf35pfRvZB3ZmMkCJuM7yYgNL+Dd5mZZqyNk=";
-> +  };
+>          touch /etc/NIXOS
+>          ${config.nix.package}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
 > +
-> +  prePatch = ''
+> +        # Set password for user nixos if specified on cmdline
+> +        # Allows using nixos-anywhere in headless environments
+> +        for o in $(</proc/cmdline); do
+> +          case "$o" in
+> +            live.nixos.passwd=*)
 
-I agree with the need for a comment and I'll add a note, but I'm not sure replacing `prePatch` by `postPatch` is such a good idea: I would prefer the overlay to fail if it touches `build.rs`, rather than have the effect of the patch canceled by the removal. WDYT?
+Another advantage of password hashes is, that you don't leak passwords to the nix store in case you build a configuration with nix.

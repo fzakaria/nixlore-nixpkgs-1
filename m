@@ -1,27 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cwtch-ui: init at 1.15.0
-Date: Sat, 23 Nov 2024 21:48:17 +0000
-Message-ID: <320396.rc1855274626@nixpkgs.nixlore.dev>
-In-Reply-To: <320396.rc1853635016@nixpkgs.nixlore.dev>
-References: <320396@nixpkgs.nixlore.dev> <320396.rc1853635016@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 13:39:17 +0000
+Message-ID: <320396.rc1855452894@nixpkgs.nixlore.dev>
+In-Reply-To: <320396.rc1853639995@nixpkgs.nixlore.dev>
+References: <320396@nixpkgs.nixlore.dev> <320396.rc1853639995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1855274626
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1855452894
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cw/cwtch-ui/package.nix b/pkgs/by-name/cw/cwtch-ui/package.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/by-name/cw/cwtch/package.nix b/pkgs/by-name/cw/cwtch/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +    tor
-> +    zenity
-> +  ];
-> +in
-> +flutter.buildFlutterApplication rec {
-> +  pname = "cwtch-ui";
-> +  version = "1.15.1";
-> +  src = fetchgit {
+> +      --replace-fail '$(shell git log -1 --format=%cd --date=format:%G-%m-%d-%H-%M)' 1980-01-01-00-00
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make linux
+> +    runHook postBuild
+> +  '';
 
-Would be a good idea to document that then
+Yes, `buildGoModule` doesn't support disabling go build phase.

@@ -1,17 +1,22 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptabase: 1.41.1 -> 1.46.1
-Date: Sun, 24 Nov 2024 10:06:22 +0000
-Message-ID: <358634.r2456672795@nixpkgs.nixlore.dev>
-In-Reply-To: <358634@nixpkgs.nixlore.dev>
-References: <358634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix build for non x86_64 hostPlatforms
+Date: Sun, 24 Nov 2024 10:10:51 +0000
+Message-ID: <358590.rc1855413301@nixpkgs.nixlore.dev>
+In-Reply-To: <358590.rc1855335885@nixpkgs.nixlore.dev>
+References: <358590@nixpkgs.nixlore.dev> <358590.rc1855335885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358634#pullrequestreview-2456672795
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590#discussion_r1855413301
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
+> @@ -64,6 +64,7 @@ let
+>      "link=${link}"
+>      "-sEXPAT_INCLUDE=${expat.dev}/include"
+>      "-sEXPAT_LIBPATH=${expat.out}/lib"
+> +    "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
 
-Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
+Strange, I thought this would come up everywhere except on x86_64. See my other comment here: https://github.com/NixOS/nixpkgs/pull/356102#issuecomment-2495469525.

@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: ensure native `emulator` is a string
-Date: Sun, 24 Nov 2024 17:30:12 +0000
-Message-ID: <358507.r2456759245@nixpkgs.nixlore.dev>
-In-Reply-To: <358507@nixpkgs.nixlore.dev>
-References: <358507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/lxc/container: allow useDhcp with LXC containers
+Date: Sun, 24 Nov 2024 17:49:17 +0000
+Message-ID: <358519.c2496134557@nixpkgs.nixlore.dev>
+In-Reply-To: <358519@nixpkgs.nixlore.dev>
+References: <358519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358507#pullrequestreview-2456759245
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358519#issuecomment-2496134557
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should clarify the comment above that “path” means string.
+Maybe when an interface is passed through (using `lxc.net.*.type = phys`)?

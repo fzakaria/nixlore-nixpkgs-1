@@ -1,28 +1,15 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_rabbitmq-server:_4.0.2_=E2=86=92_4.0.4?=
-Date: Sun, 24 Nov 2024 09:50:26 +0000
-Message-ID: <358653.c2495907068@nixpkgs.nixlore.dev>
-In-Reply-To: <358653@nixpkgs.nixlore.dev>
-References: <358653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: remove local `cargo.lock`, use `fetchCargoVendor`
+Date: Sun, 24 Nov 2024 09:55:59 +0000
+Message-ID: <358648.merged.1732442159@nixpkgs.nixlore.dev>
+In-Reply-To: <358648@nixpkgs.nixlore.dev>
+References: <358648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358653#issuecomment-2495907068
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358648
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358653`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
+Merged into master as 29f3cc5e81c5c7112d4bceaa146fb7821791e51a.

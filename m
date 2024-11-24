@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlauncher: 0.1.2 -> 0.2.2
-Date: Sun, 24 Nov 2024 03:21:49 +0000
-Message-ID: <355756.merged.1732418509@nixpkgs.nixlore.dev>
-In-Reply-To: <355756@nixpkgs.nixlore.dev>
-References: <355756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.33.17 -> 0.33.21
+Date: Sun, 24 Nov 2024 03:22:14 +0000
+Message-ID: <355691.c2495777930@nixpkgs.nixlore.dev>
+In-Reply-To: <355691@nixpkgs.nixlore.dev>
+References: <355691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355756
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355691#issuecomment-2495777930
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 328d190ab8f38c13d6757c6de5edb099085101cc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355691`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tilt

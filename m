@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: enable tests on darwin
-Date: Fri, 22 Nov 2024 20:40:45 +0000
-Message-ID: <318383.closed.1732308045@nixpkgs.nixlore.dev>
-In-Reply-To: <318383@nixpkgs.nixlore.dev>
-References: <318383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockstream-electrs: init at 0.4.1-unstable-2024-11-25
+Date: Sun, 24 Nov 2024 15:36:52 +0000
+Message-ID: <318195.r2456739285@nixpkgs.nixlore.dev>
+In-Reply-To: <318195@nixpkgs.nixlore.dev>
+References: <318195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318383
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318195#pullrequestreview-2456739285
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

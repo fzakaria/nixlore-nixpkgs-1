@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11] php: 8.2.25 -> 8.2.26, 8.1.30 -> 8.1.31, 8.3.13 -> 8.3.14
-Date: Sun, 24 Nov 2024 19:10:31 +0000
-Message-ID: <358787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] php82: 8.2.25 -> 8.2.26
+Date: Sun, 24 Nov 2024 19:10:32 +0000
+Message-ID: <358787.patch.02f981e412b2@nixpkgs.nixlore.dev>
+In-Reply-To: <358787@nixpkgs.nixlore.dev>
+References: <358787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358787/commits/02f981e412b270126830f71f4292ddd4e5c3b059
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358600.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c9ac44d1f1a304a6e671d6be82d06dff6ae328c3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/358787
-base-commit: 3dedd75853e1b2ca4965cc8f8c4a9b568dda05e5
+ pkgs/development/interpreters/php/8.2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
+index e1b8d2201e57..4fdcf60354f5 100644
+--- a/pkgs/development/interpreters/php/8.2.nix
++++ b/pkgs/development/interpreters/php/8.2.nix
+@@ -2,8 +2,8 @@
+ 
+ let
+   base = callPackage ./generic.nix (_args // {
+-    version = "8.2.25";
+-    hash = "sha256-B7QcXpbGDAllEORfAvgYQU0RvdDV2htoQN26K6colAE=";
++    version = "8.2.26";
++    hash = "sha256-vlfDR9RRyQW8tDNoMqhk2ZKN0OIJibhycF/qC6ZHbGs=";
+   });
+ in
+ base.withExtensions ({ all, ... }: with all; ([

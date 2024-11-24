@@ -1,23 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove overuse of with lib in pythonPackages.textblob
-Date: Sun, 24 Nov 2024 11:35:32 +0000
-Message-ID: <358680.rc1855427934@nixpkgs.nixlore.dev>
-In-Reply-To: <358680.patch.36c432e92d7f@nixpkgs.nixlore.dev>
-References: <358680@nixpkgs.nixlore.dev> <358680.patch.36c432e92d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] remnote: 1.16.127 -> 1.17.21
+Date: Sun, 24 Nov 2024 11:35:34 +0000
+Message-ID: <358681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358680#discussion_r1855427934
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358681
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textblob/default.nix b/pkgs/development/python-modules/textblob/default.nix
-> @@ -21,15 +21,15 @@ buildPythonPackage rec {
->  
->    dependencies = [ nltk ];
->  
-> -  doCheck = true;
-> +  nativeCheckInputs = [ pytestCheckHook ];
+Bot-based backport to `release-24.11`, triggered by a label in #357959.
 
-You need to add this to the inputs at the start
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358681
+base-commit: 19a8d53992e7b7bd0cc0e21d2dafb6830b2b5117

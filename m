@@ -1,15 +1,36 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] decent-sampler: 1.10.0 -> 1.12.1
-Date: Sun, 24 Nov 2024 14:51:25 +0000
-Message-ID: <358695.closed.1732459885@nixpkgs.nixlore.dev>
-In-Reply-To: <358695@nixpkgs.nixlore.dev>
-References: <358695@nixpkgs.nixlore.dev>
+Subject: Package request: cpp-pinyin
+Date: Sun, 24 Nov 2024 14:52:28 +0000
+Message-ID: <358728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358695
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358728
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## Project description
+
+A C++ library for convert Chinese characters to their pinyin
+
+## Metadata
+
+* homepage URL: https://github.com/wolfgitpr/cpp-pinyin
+* source URL: https://github.com/wolfgitpr/cpp-pinyin
+* license: Apache-2.0
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358728

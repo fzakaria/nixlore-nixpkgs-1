@@ -1,47 +1,119 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: fix compatibility with zlib-ng
-Date: Sun, 24 Nov 2024 21:36:27 +0000
-Message-ID: <358812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: fix compatibility with zlib-ng
+Date: Sun, 24 Nov 2024 21:36:28 +0000
+Message-ID: <358812.patch.5ae0b27ab985@nixpkgs.nixlore.dev>
+In-Reply-To: <358812@nixpkgs.nixlore.dev>
+References: <358812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812/commits/5ae0b27ab985cad18ca814d3a93fe35b028aeee7
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix #357522.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/generic.nix | 18 ++++++++++++++++--
+ pkgs/top-level/all-packages.nix     |  6 +-----
+ 2 files changed, 17 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358812
-base-commit: 26bdab53b81b8a2ffdbd2e6bebb5b0da7e8914dd
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index a9346c8e0fa2..e2f1bb3473e2 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -1,4 +1,4 @@
+-outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib, pcre2, libxml2, libxslt
++outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib-ng, pcre2, libxml2, libxslt
+ , nginx-doc
+ 
+ , nixosTests
+@@ -66,7 +66,7 @@ stdenv.mkDerivation {
+     removeReferencesTo
+   ] ++ nativeBuildInputs;
+ 
+-  buildInputs = [ openssl zlib pcre2 libxml2 libxslt perl ]
++  buildInputs = [ openssl zlib-ng pcre2 libxml2 libxslt perl ]
+     ++ buildInputs
+     ++ mapModules "inputs"
+     ++ lib.optional withGeoIP geoip
+@@ -126,6 +126,13 @@ stdenv.mkDerivation {
+   env.NIX_CFLAGS_COMPILE = toString ([
+     "-I${libxml2.dev}/include/libxml2"
+     "-Wno-error=implicit-fallthrough"
++    (
++      # zlig-ng patch needs this
++      if stdenv.cc.isGNU then
++        "-Wno-error=discarded-qualifiers"
++      else
++        "-Wno-error=incompatible-pointer-types-discards-qualifiers"
++    )
+   ] ++ lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11") [
+     # fix build vts module on gcc11
+     "-Wno-error=stringop-overread"
+@@ -155,6 +162,13 @@ stdenv.mkDerivation {
+       '';
+     })
+     ./nix-skip-check-logs-path.patch
++  ] ++ lib.optionals (pname != "openresty") [
++    # https://github.com/NixOS/nixpkgs/issues/357522
++    # https://github.com/zlib-ng/patches/blob/5a036c0a00120c75ee573b27f4f44ade80d82ff2/nginx/README.md
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/zlib-ng/patches/38756e6325a5d2cc32709b8e9549984c63a78815/nginx/1.26.2-zlib-ng.patch";
++      hash = "sha256-LX5kP6jFiqgt4ApKw5eqOAFJNkc5QI6kX8ZRvBYTi9k=";
++    })
+   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     (fetchpatch {
+       url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/102-sizeof_test_fix.patch";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f58581a16a0a..60e6f7cda898 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1610,7 +1610,6 @@ with pkgs;
+   android-tools = lowPrio (darwin.apple_sdk_11_0.callPackage ../tools/misc/android-tools { });
+ 
+   angie = callPackage ../servers/http/angie {
+-    zlib = zlib-ng.override { withZlibCompat = true; };
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+@@ -1618,7 +1617,6 @@ with pkgs;
+   };
+ 
+   angieQuic = callPackage ../servers/http/angie {
+-    zlib = zlib-ng.override { withZlibCompat = true; };
+     withPerl = false;
+     withQuic = true;
+     # We don't use `with` statement here on purpose!
+@@ -11843,7 +11841,6 @@ with pkgs;
+   nginx = nginxStable;
+ 
+   nginxQuic = callPackage ../servers/http/nginx/quic.nix {
+-    zlib = zlib-ng.override { withZlibCompat = true; };
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+@@ -11853,7 +11850,6 @@ with pkgs;
+   };
+ 
+   nginxStable = callPackage ../servers/http/nginx/stable.nix {
+-    zlib = zlib-ng.override { withZlibCompat = true; };
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+@@ -11861,7 +11857,6 @@ with pkgs;
+   };
+ 
+   nginxMainline = callPackage ../servers/http/nginx/mainline.nix {
+-    zlib = zlib-ng.override { withZlibCompat = true; };
+     withKTLS = true;
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+@@ -11890,6 +11885,7 @@ with pkgs;
+   openafs = callPackage ../servers/openafs/1.8 { };
+ 
+   openresty = callPackage ../servers/http/openresty {
++    zlib-ng = zlib;
+     withPerl = false;
+     modules = [];
+   };

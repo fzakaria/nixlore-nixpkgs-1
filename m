@@ -1,32 +1,20 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mackerel-agent: fix pkgs
-Date: Sun, 24 Nov 2024 11:32:50 +0000
-Message-ID: <358678.patch.653c0217c38c@nixpkgs.nixlore.dev>
-In-Reply-To: <358678@nixpkgs.nixlore.dev>
-References: <358678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] await: 1.0.5 -> 1.0.7
+Date: Sun, 24 Nov 2024 11:33:39 +0000
+Message-ID: <358679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358678/commits/653c0217c38c3ebcd2201d92bbb0a4ca28a2aff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358679
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae94b60d543bd178e2a5aeb8eed030d2d1fd6ce6)
----
- nixos/modules/services/monitoring/mackerel-agent.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #358211.
 
-diff --git a/nixos/modules/services/monitoring/mackerel-agent.nix b/nixos/modules/services/monitoring/mackerel-agent.nix
-index d218c18c4354..0908ea9ca68e 100644
---- a/nixos/modules/services/monitoring/mackerel-agent.nix
-+++ b/nixos/modules/services/monitoring/mackerel-agent.nix
-@@ -98,7 +98,7 @@ in {
-         RuntimeDirectory = "mackerel-agent";
-         StateDirectory = "mackerel-agent";
-         ExecStart = "${pkgs.mackerel-agent}/bin/mackerel-agent supervise";
--        ExecStopPost = mkIf cfg.autoRetirement "${pkg.mackerel-agent}/bin/mackerel-agent retire -force";
-+        ExecStopPost = mkIf cfg.autoRetirement "${pkgs.mackerel-agent}/bin/mackerel-agent retire -force";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         LimitNOFILE = mkDefault 65536;
-         LimitNPROC = mkDefault 65536;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358679
+base-commit: 20e70feebfdbc332fa23943b1d213cdb64d86d29

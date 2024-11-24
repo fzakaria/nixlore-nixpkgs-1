@@ -1,15 +1,15 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-kyocera-3500-4500: fix broken download URL
-Date: Sun, 24 Nov 2024 12:00:06 +0000
-Message-ID: <358536.merged.1732449606@nixpkgs.nixlore.dev>
-In-Reply-To: <358536@nixpkgs.nixlore.dev>
-References: <358536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goread: 1.6.5 -> 1.7.0
+Date: Sun, 24 Nov 2024 12:00:41 +0000
+Message-ID: <358294.merged.1732449641@nixpkgs.nixlore.dev>
+In-Reply-To: <358294@nixpkgs.nixlore.dev>
+References: <358294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358294
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d84ab4d22d261130c2071f6a5126f4580f9bbc8.
+Merged into master as de944af7f393e6c1eb39090e84bbf4cd7ad56124.

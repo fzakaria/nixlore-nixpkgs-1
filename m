@@ -1,51 +1,20 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pg_top: nixfmt
-Date: Sun, 24 Nov 2024 11:30:21 +0000
-Message-ID: <358676.patch.e36b87dce3d8@nixpkgs.nixlore.dev>
-In-Reply-To: <358676@nixpkgs.nixlore.dev>
-References: <358676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] lvtk: 1.2.0 -> 1.2.0-unstable-2024-11-06
+Date: Sun, 24 Nov 2024 11:30:48 +0000
+Message-ID: <358677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358676/commits/e36b87dce3d8e49c41c21613ae73b05b2b4b1f85
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358677
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pg_top/package.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #356644.
 
-diff --git a/pkgs/by-name/pg/pg_top/package.nix b/pkgs/by-name/pg/pg_top/package.nix
-index c3695574116a..14327c00c602 100644
---- a/pkgs/by-name/pg/pg_top/package.nix
-+++ b/pkgs/by-name/pg/pg_top/package.nix
-@@ -1,4 +1,13 @@
--{ lib, stdenv, fetchurl, ncurses, postgresql, cmake, libelf, libbsd }:
-+{
-+  cmake,
-+  fetchurl,
-+  lib,
-+  libbsd,
-+  libelf,
-+  ncurses,
-+  postgresql,
-+  stdenv,
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "pg_top";
-@@ -9,7 +18,12 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-WdSiQURJgtBCYoS/maImppcyM8wzUIJzLWmiSZPlx1Q=";
-   };
- 
--  buildInputs = [ libbsd libelf ncurses postgresql ];
-+  buildInputs = [
-+    libbsd
-+    libelf
-+    ncurses
-+    postgresql
-+  ];
- 
-   nativeBuildInputs = [ cmake ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358677
+base-commit: 20e70feebfdbc332fa23943b1d213cdb64d86d29

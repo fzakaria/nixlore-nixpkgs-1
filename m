@@ -1,33 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] php82: 8.2.25 -> 8.2.26
-Date: Sun, 24 Nov 2024 02:05:46 +0000
-Message-ID: <358600.patch.c9ac44d1f1a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] php83: 8.3.13 -> 8.3.14
+Date: Sun, 24 Nov 2024 02:05:47 +0000
+Message-ID: <358600.patch.6f6d0f283887@nixpkgs.nixlore.dev>
 In-Reply-To: <358600@nixpkgs.nixlore.dev>
 References: <358600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358600/commits/c9ac44d1f1a304a6e671d6be82d06dff6ae328c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358600/commits/6f6d0f283887fc8bcc466473e9d9bdc4997715cb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes
+* CVE-2024-8932
+* CVE-2024-8929
+* CVE-2024-11236
+* CVE-2024-11234
+* CVE-2024-11233
+* GHSA-4w77-75f9-2c8w
+
+ChangeLog: https://www.php.net/ChangeLog-8.php#8.3.14
 ---
- pkgs/development/interpreters/php/8.2.nix | 4 ++--
+ pkgs/development/interpreters/php/8.3.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.2.nix b/pkgs/development/interpreters/php/8.2.nix
-index e1b8d2201e57..4fdcf60354f5 100644
---- a/pkgs/development/interpreters/php/8.2.nix
-+++ b/pkgs/development/interpreters/php/8.2.nix
+diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
+index 43dbc2ce033d..c51dd4d01415 100644
+--- a/pkgs/development/interpreters/php/8.3.nix
++++ b/pkgs/development/interpreters/php/8.3.nix
 @@ -2,8 +2,8 @@
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "8.2.25";
--    hash = "sha256-B7QcXpbGDAllEORfAvgYQU0RvdDV2htoQN26K6colAE=";
-+    version = "8.2.26";
-+    hash = "sha256-vlfDR9RRyQW8tDNoMqhk2ZKN0OIJibhycF/qC6ZHbGs=";
+-    version = "8.3.13";
+-    hash = "sha256-x3kcguGlVMyvhKQLpxzBQXupr2f7Wzl4CDf9fH628SQ=";
++    version = "8.3.14";
++    hash = "sha256-9W+mac5MAUUqKSH0ADTXedjCuX0HSUk61HgYE7kiHPg=";
    });
  in
  base.withExtensions ({ all, ... }: with all; ([

@@ -1,15 +1,20 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alist: split versions; 3.39.2 -> 3.40.0
-Date: Sun, 24 Nov 2024 09:42:01 +0000
-Message-ID: <358658.c2495892847@nixpkgs.nixlore.dev>
-In-Reply-To: <358658@nixpkgs.nixlore.dev>
-References: <358658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] fwupd: 1.9.25 -> 2.0.1
+Date: Sun, 24 Nov 2024 09:44:34 +0000
+Message-ID: <358659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358658#issuecomment-2495892847
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358659
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was split off from the #358335.
+Bot-based backport to `release-24.11`, triggered by a label in #351772.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358659
+base-commit: 20e70feebfdbc332fa23943b1d213cdb64d86d29

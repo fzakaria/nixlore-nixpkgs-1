@@ -1,17 +1,15 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redlib: 0.35.1-unstable-2024-11-01 -> 0.35.1-unstable-2024-11-22
-Date: Sun, 24 Nov 2024 11:10:50 +0000
-Message-ID: <358226.r2456684371@nixpkgs.nixlore.dev>
-In-Reply-To: <358226@nixpkgs.nixlore.dev>
-References: <358226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-watcher-window-wayland: 6108ad3df8e157965a43566fa35cdaf144b1c51b -> unstable-2024-10-08; switch to fetchCargoVendor
+Date: Sun, 24 Nov 2024 11:12:24 +0000
+Message-ID: <358396.merged.1732446744@nixpkgs.nixlore.dev>
+In-Reply-To: <358396@nixpkgs.nixlore.dev>
+References: <358396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358226#pullrequestreview-2456684371
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358396
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: peperunas <peperunas@users.noreply.github.com>
+Merged into master as 2570b87e71ea16daadf0a93f1eae2d3ad4478a94.

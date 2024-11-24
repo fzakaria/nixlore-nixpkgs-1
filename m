@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add 'autoconfigure' setting
-Date: Sun, 24 Nov 2024 15:29:58 +0000
-Message-ID: <356271.merged.1732462198@nixpkgs.nixlore.dev>
-In-Reply-To: <356271@nixpkgs.nixlore.dev>
-References: <356271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: 8.10.2 -> 8.12
+Date: Sun, 24 Nov 2024 15:35:11 +0000
+Message-ID: <356109.r2456738996@nixpkgs.nixlore.dev>
+In-Reply-To: <356109@nixpkgs.nixlore.dev>
+References: <356109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356271
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356109#pullrequestreview-2456738996
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d11140fa35add4fc798643e9cd44b08bcbe23321.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

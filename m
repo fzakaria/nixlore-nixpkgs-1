@@ -1,29 +1,15 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: let users specify configuration file paths
-Date: Sun, 24 Nov 2024 19:25:58 +0000
-Message-ID: <358559.rc1855518149@nixpkgs.nixlore.dev>
-In-Reply-To: <358559.patch.43caf2e0f96e@nixpkgs.nixlore.dev>
-References: <358559@nixpkgs.nixlore.dev> <358559.patch.43caf2e0f96e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] suricata: move to pkgs/by-name, link tests
+Date: Sun, 24 Nov 2024 19:33:04 +0000
+Message-ID: <358644.merged.1732476784@nixpkgs.nixlore.dev>
+In-Reply-To: <358644@nixpkgs.nixlore.dev>
+References: <358644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#discussion_r1855518149
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358644
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix b/nixos/modules/services/monitoring/amazon-cloudwatch-agent.nix
-> @@ -10,27 +10,52 @@ let
-> [...]
->    # We don't use the multiple JSON configuration files feature,
->    # but "config-translator" will log a benign error if the "-input-dir" option is omitted or is a non-existent directory.
->    #
->    # Create an empty directory to hide this benign error log. This prevents false-positives if users filter for "error" in the agent logs.
->    configurationDirectory = pkgs.runCommand "amazon-cloudwatch-agent.d" { } "mkdir $out";
-> +
-> +  # Import the resolved configuration file to get "agent.run_as_user".
-> +  configuration = lib.importJSON configurationFile;
-
-Hmm we can't actually do this since the import happens at build time.
-
-User would need to become its own service option and we'd need to ignore `agent.run_as_user`.
+Merged into release-24.11 as 7023878d491092523fe704155469c48a78cfb432.

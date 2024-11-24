@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad-unstable: 2024-11-10 -> 2024-11-18
-Date: Sun, 24 Nov 2024 09:02:59 +0000
-Message-ID: <358384.c2495880407@nixpkgs.nixlore.dev>
-In-Reply-To: <358384@nixpkgs.nixlore.dev>
-References: <358384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stravaweblib: use nix-update-script
+Date: Sun, 24 Nov 2024 09:07:51 +0000
+Message-ID: <358503.r2456659688@nixpkgs.nixlore.dev>
+In-Reply-To: <358503@nixpkgs.nixlore.dev>
+References: <358503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358384#issuecomment-2495880407
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358503#pullrequestreview-2456659688
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg  build openscad-unstable
+Approved.
+
+Lgtm. Upstream tag convention matches the assumption made by the update script.
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

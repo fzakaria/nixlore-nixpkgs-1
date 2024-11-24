@@ -1,49 +1,122 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "Stefan Junker" <mail@stefanjunker.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logseq: add aarch64-linux support
-Date: Sun, 24 Nov 2024 13:28:19 +0000
-Message-ID: <358710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logseq: add aarch64-linux support
+Date: Sun, 24 Nov 2024 13:28:20 +0000
+Message-ID: <358710.patch.7b9fc940287b@nixpkgs.nixlore.dev>
+In-Reply-To: <358710@nixpkgs.nixlore.dev>
+References: <358710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358710/commits/7b9fc940287b0ffc9ccab66aecff74ebd090dee5
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use the released zip file for aarch64-linux support.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/logseq/package.nix | 49 ++++++++++++++++++++++++++----
+ 1 file changed, 43 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-#ZurichZHF
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358710
-base-commit: 687b5906f8e5ba76f5cfa1ee5bac2faef823d241
+diff --git a/pkgs/by-name/lo/logseq/package.nix b/pkgs/by-name/lo/logseq/package.nix
+index 0f56d5def56d..963a7008b406 100644
+--- a/pkgs/by-name/lo/logseq/package.nix
++++ b/pkgs/by-name/lo/logseq/package.nix
+@@ -11,6 +11,7 @@
+ , autoPatchelfHook
+ , git
+ , nix-update-script
++, makeDesktopItem
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs:
+@@ -21,11 +22,13 @@ let
+   suffix = selectSystem {
+     x86_64-linux = "linux-x64-${version}.AppImage";
+     x86_64-darwin = "darwin-x64-${version}.zip";
++    aarch64-linux = "linux-arm64-${version}.zip";
+     aarch64-darwin = "darwin-arm64-${version}.zip";
+   };
+   hash = selectSystem {
+     x86_64-linux = "sha256-XROuY2RlKnGvK1VNvzauHuLJiveXVKrIYPppoz8fCmc=";
+     x86_64-darwin = "sha256-0i9ozqBSeV/y8v+YEmQkbY0V6JHOv6tKub4O5Fdx2fQ=";
++    aarch64-linux = "sha256-/pgh1RChk/UEoh0F0T7Uc8ZDzLqdapaDovj5c3IcpLc=";
+     aarch64-darwin = "sha256-Uvv96XWxpFj14wPH0DwPT+mlf3Z2dy1g/z8iBt5Te7Q=";
+   };
+ in
+@@ -35,21 +38,21 @@ in
+   src = fetchurl {
+     inherit hash;
+     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-${suffix}";
+-    name = lib.optionalString stdenv.hostPlatform.isLinux "logseq-${version}.AppImage";
++    name = lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.isx86_64) "logseq-${version}.AppImage";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ unzip ];
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.isAarch64) [ unzip ];
+   buildInputs = [ (lib.getLib stdenv.cc.cc) ];
+ 
+-  dontUnpack = stdenv.hostPlatform.isLinux;
++  dontUnpack = stdenv.hostPlatform.isLinux && stdenv.isx86_64;
+   dontConfigure = true;
+   dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux (
++  '' + lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.isx86_64) (
+     let
+       appimageContents = appimageTools.extract { inherit pname src version; };
+     in
+@@ -71,7 +74,41 @@ in
+         --replace Exec=Logseq Exec=logseq \
+         --replace Icon=Logseq Icon=logseq
+     ''
+-  ) + lib.optionalString stdenv.hostPlatform.isDarwin ''
++  ) + lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.isAarch64) (
++    let
++    desktop = makeDesktopItem {
++      name = "logseq";
++      desktopName = "Logseq";
++      icon = "logseq";
++      tryExec = "my-program";
++      exec = "logseq";
++      terminal = false;
++      categories = [ "Utility" ];
++      startupNotify = false;
++      startupWMClass = "Logseq";
++      prefersNonDefaultGPU = false;
++    };
++    in
++    ''
++      mkdir -p $out/bin $out/share/logseq $out/share/applications
++
++      cp -a {locales,resources} $out/share/logseq
++      cp Logseq $out/bin/logseq
++
++      # remove the `git` in `dugite` because we want the `git` in `nixpkgs`
++      chmod +w -R $out/share/logseq/resources/app/node_modules/dugite/git
++      chmod +w $out/share/logseq/resources/app/node_modules/dugite
++      rm -rf $out/share/logseq/resources/app/node_modules/dugite/git
++      chmod -w $out/share/logseq/resources/app/node_modules/dugite
++
++      mkdir -p $out/share/pixmaps
++      ln -s $out/share/logseq/resources/app/icons/logseq.png $out/share/pixmaps/logseq.png
++
++      cp -r ${desktop}/share $out/
++    ''
++  )
++
++   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     mkdir -p $out/{Applications/Logseq.app,bin}
+     cp -R . $out/Applications/Logseq.app
+     makeWrapper $out/Applications/Logseq.app/Contents/MacOS/Logseq $out/bin/logseq
+@@ -96,7 +133,7 @@ in
+     license = lib.licenses.agpl3Plus;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [ cheeseecake ];
+-    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
++    platforms = [ "x86_64-linux" "aarch64-linux" ] ++ lib.platforms.darwin;
+     mainProgram = "logseq";
+   };
+ })

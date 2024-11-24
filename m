@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: fix pgxs Makefile for darwin
-Date: Sun, 24 Nov 2024 11:59:47 +0000
-Message-ID: <358566.merged.1732449587@nixpkgs.nixlore.dev>
-In-Reply-To: <358566@nixpkgs.nixlore.dev>
-References: <358566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] cups-kyocera-3500-4500: fix broken download URL
+Date: Sun, 24 Nov 2024 12:01:18 +0000
+Message-ID: <358688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358566
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358688
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f910c98b100369e3ce7467145d8aa3083d9997d9.
+Bot-based backport to `release-24.11`, triggered by a label in #358536.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358688
+base-commit: 4f871d8cf61d37a0e84b0624fd8243cfd65a7fa5

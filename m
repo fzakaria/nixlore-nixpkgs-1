@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos/monado: add forceDefaultRuntime option
-Date: Sun, 24 Nov 2024 20:32:31 +0000
-Message-ID: <358702.c2496218363@nixpkgs.nixlore.dev>
-In-Reply-To: <358702@nixpkgs.nixlore.dev>
-References: <358702@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lan-mouse:_0.9.1_=E2=86=92_0.10.0?=
+Date: Sun, 24 Nov 2024 20:33:11 +0000
+Message-ID: <358745.c2496218568@nixpkgs.nixlore.dev>
+In-Reply-To: <358745@nixpkgs.nixlore.dev>
+References: <358745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358702#issuecomment-2496218363
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358745#issuecomment-2496218568
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh... is this suitable for backport as long as the release hasn't, well, released yet?
+> nixpkgs-review decided not to work here today, but, I built it without issues in my machines:
+
+Great. I'll squash the last two commits together to avoid adding git just to remove it later, without content change.

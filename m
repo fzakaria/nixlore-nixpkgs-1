@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yalexs-ble: 2.5.0 -> 2.5.1
-Date: Sun, 24 Nov 2024 13:36:30 +0000
-Message-ID: <358657.merged.1732455390@nixpkgs.nixlore.dev>
-In-Reply-To: <358657@nixpkgs.nixlore.dev>
-References: <358657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 0.42.5 -> 0.43.0
+Date: Sun, 24 Nov 2024 13:36:43 +0000
+Message-ID: <358654.r2456714100@nixpkgs.nixlore.dev>
+In-Reply-To: <358654@nixpkgs.nixlore.dev>
+References: <358654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358654#pullrequestreview-2456714100
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11731f16408eac57e5fcd4e723d388861eae2534.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

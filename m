@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd: Add support for aarch64
-Date: Sun, 24 Nov 2024 02:32:17 +0000
-Message-ID: <358053.rc1855334815@nixpkgs.nixlore.dev>
-In-Reply-To: <358053.rc1855229838@nixpkgs.nixlore.dev>
-References: <358053@nixpkgs.nixlore.dev> <358053.rc1855229838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Gitnuro 1.3.1 -> 1.4.2
+Date: Sun, 24 Nov 2024 02:48:11 +0000
+Message-ID: <358051.merged.1732416491@nixpkgs.nixlore.dev>
+In-Reply-To: <358051@nixpkgs.nixlore.dev>
+References: <358051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855334815
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358051
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix
-> @@ -10,11 +11,15 @@ mkDerivation {
-> [...]
-> +    [
-> +      "contrib/libc-vis"
-> +      "etc/mtree/BSD.include.dist"
-> +      "sys"
-> +    ]
-> +    ++ lib.optionals stdenv.isAarch64 [
-> +      "lib/msun/arm"
-> +    ];
-
-How likely is an update where only the ARM headers change but nothing else?
+Merged into master as 86579c77258eac132c26b8a36e0635115a165001.

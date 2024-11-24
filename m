@@ -1,22 +1,33 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
-Date: Sun, 24 Nov 2024 05:43:32 +0000
-Message-ID: <358316.c2495826010@nixpkgs.nixlore.dev>
-In-Reply-To: <358316@nixpkgs.nixlore.dev>
-References: <358316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.streamlit: 1.39.0 -> 1.40.1, cleanup dependencies
+Date: Sun, 24 Nov 2024 05:45:40 +0000
+Message-ID: <358411.c2495826369@nixpkgs.nixlore.dev>
+In-Reply-To: <358411@nixpkgs.nixlore.dev>
+References: <358411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#issuecomment-2495826010
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358411#issuecomment-2495826369
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated passthru.updateScript to use `nix-update` instead of unstableGitUpdater, as I can run it myself from the command line.
+## `nixpkgs-review` result
 
-> Could you add passthru.tests?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Added version checks for gocovsh, golds.
-- gama-tui has no cli, so we can't check for version.
-- pkgsite has no version command in the cli.
-- tcount has no tags (but internally it is version `0.1.0`), `nix-update` will overwrite the version to be `0-unstable-*` instead of `0.1.0-unstable-*`. Thus it is not possible to do version check for this without hardcoding the version inside the derviation or writing a custom update script.
+Command: `nixpkgs-review pr 358411`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.skops
+- python311Packages.skops.dist
+- python311Packages.streamlit
+- python311Packages.streamlit.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- streamlit (python312Packages.streamlit)
+- streamlit.dist (python312Packages.streamlit.dist)

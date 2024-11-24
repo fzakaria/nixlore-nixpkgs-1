@@ -1,15 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dezoomify-rs: migrate to new apple-sdk pattern
-Date: Sun, 24 Nov 2024 03:21:23 +0000
-Message-ID: <355561.c2495777699@nixpkgs.nixlore.dev>
-In-Reply-To: <355561@nixpkgs.nixlore.dev>
-References: <355561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlauncher: 0.1.2 -> 0.2.2
+Date: Sun, 24 Nov 2024 03:21:34 +0000
+Message-ID: <355756.c2495777738@nixpkgs.nixlore.dev>
+In-Reply-To: <355756@nixpkgs.nixlore.dev>
+References: <355756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355561#issuecomment-2495777699
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355756#issuecomment-2495777738
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355756`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hyprlauncher

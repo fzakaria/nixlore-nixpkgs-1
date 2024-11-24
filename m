@@ -1,66 +1,66 @@
-From: "aleksana" <me@aleksana.moe>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-musicfox: 4.5.3 -> 4.5.7
+Subject: [PATCH 1/4] nixos/user-groups: add a toggle for user account creation
 Date: Sun, 24 Nov 2024 08:32:27 +0000
-Message-ID: <358645.patch.1c3b38f76144@nixpkgs.nixlore.dev>
-In-Reply-To: <358645@nixpkgs.nixlore.dev>
-References: <358645@nixpkgs.nixlore.dev>
+Message-ID: <358646.patch.1dd23b5d7452@nixpkgs.nixlore.dev>
+In-Reply-To: <358646@nixpkgs.nixlore.dev>
+References: <358646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358645/commits/1c3b38f76144a011569f2e4ca1123190d9fa6803
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358646/commits/1dd23b5d74525ec5a093d43f73535a94aa5a9c86
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/go-musicfox/go-musicfox/compare/v4.5.3...v4.5.7
-Changelog:
-https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.4
-https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.5
-https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.6
-https://github.com/go-musicfox/go-musicfox/releases/tag/v4.5.7
-(cherry picked from commit b79710e0affa31fb83a376801702acb6fb4906ab)
+Microscopic change that allows users to toggle user accounts, per user, conditionally.
 ---
- pkgs/by-name/go/go-musicfox/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/doc/manual/release-notes/rl-2505.section.md |  3 +++
+ nixos/modules/config/users-groups.nix             | 12 +++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/go-musicfox/package.nix b/pkgs/by-name/go/go-musicfox/package.nix
-index d0da4ce048b1..401c4669b432 100644
---- a/pkgs/by-name/go/go-musicfox/package.nix
-+++ b/pkgs/by-name/go/go-musicfox/package.nix
-@@ -10,18 +10,18 @@
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 3cc413fcac5e..7fda749b13ab 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -462,8 +462,11 @@
  
- buildGoModule rec {
-   pname = "go-musicfox";
--  version = "4.5.3";
-+  version = "4.5.7";
+ - `gerbera` now has wavpack support.
  
-   src = fetchFromGitHub {
-     owner = "go-musicfox";
-     repo = "go-musicfox";
-     rev = "v${version}";
--    hash = "sha256-qf4XAAfWWlHAnNGhXaYpnjj+2z+/lWOHaTyv8R4UDgQ=";
-+    hash = "sha256-x3j+gfPRPkDJq9dF2NZBqvRWhnthQ8Y1TUE6xV0qFVU=";
-   };
++- A toggle has been added under `users.users.<name>.enable` to allow toggling individual users conditionally. If set to false, the user account will not be created.
++
+ - `ddclient` was updated from 3.11.2 to 4.0.0 [Release notes](https://github.com/ddclient/ddclient/releases/tag/v4.0.0)
  
-   deleteVendor = true;
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
--  vendorHash = "sha256-oz/kVp/Jj2Lmo19UFOn2VPD/iWbSRCbmKy8fK8RdkYs=";
-+  vendorHash = "sha256-ItZMt6LLOQ/ZRBKAGjD72cTzK39l/ffXpXbODm9MCh8=";
+ ```{=include=} sections
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index eb3c6c1bef7c..86d0ad9b41b7 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -124,6 +124,16 @@ let
  
-   subPackages = [ "cmd/musicfox.go" ];
+     options = {
  
-@@ -43,11 +43,11 @@ buildGoModule rec {
++      enable = mkOption {
++        type = types.bool;
++        default = true;
++        example = false;
++        description = ''
++          If set to false, the user account will not be created. This is useful for when you wish to conditionally
++          disable user accounts.
++        '';
++      };
++
+       name = mkOption {
+         type = types.passwdEntry types.str;
+         apply = x: assert (stringLength x < 32 || abort "Username '${x}' is longer than 31 characters which is not allowed!"); x;
+@@ -557,7 +567,7 @@ let
+           autoSubUidGidRange subUidRanges subGidRanges
+           initialPassword initialHashedPassword expires;
+         shell = utils.toShellPath u.shell;
+-      }) cfg.users;
++      }) (filterAttrs (_: u: u.enable) cfg.users);
+     groups = attrValues cfg.groups;
+   });
  
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Terminal netease cloud music client written in Go";
-     homepage = "https://github.com/anhoder/go-musicfox";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     mainProgram = "musicfox";
--    maintainers = with maintainers; [ zendo Ruixi-rebirth aleksana ];
-+    maintainers = with lib.maintainers; [ zendo Ruixi-rebirth aleksana ];
-   };
- }

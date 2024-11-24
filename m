@@ -1,21 +1,20 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textblob: add reason for disabled checks
-Date: Sun, 24 Nov 2024 12:09:01 +0000
-Message-ID: <358687.c2495967566@nixpkgs.nixlore.dev>
-In-Reply-To: <358687@nixpkgs.nixlore.dev>
-References: <358687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ams-lv2: Mark broken
+Date: Sun, 24 Nov 2024 12:10:09 +0000
+Message-ID: <358694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358687#issuecomment-2495967566
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358694
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ohho, this is a stopper. It is not building due to nltk version.
+Bot-based backport to `release-24.11`, triggered by a label in #344543.
 
-You get `wordnet not found`
-` Attempted to load corpora/wordnet`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Upstream issues: https://github.com/sloria/TextBlob/issues/474
-https://github.com/sloria/TextBlob/issues/473
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358694
+base-commit: 4f871d8cf61d37a0e84b0624fd8243cfd65a7fa5

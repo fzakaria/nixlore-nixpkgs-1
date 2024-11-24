@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/redlib: format, add maintainer, add cfg.settings, use upstream systemd unit
-Date: Sun, 24 Nov 2024 16:13:17 +0000
-Message-ID: <345715.merged.1732464797@nixpkgs.nixlore.dev>
-In-Reply-To: <345715@nixpkgs.nixlore.dev>
-References: <345715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tatl: init at 1.0
+Date: Sun, 24 Nov 2024 18:13:05 +0000
+Message-ID: <345648.rc1855506053@nixpkgs.nixlore.dev>
+In-Reply-To: <345648.rc1824063432@nixpkgs.nixlore.dev>
+References: <345648@nixpkgs.nixlore.dev> <345648.rc1824063432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345715
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345648#discussion_r1855506053
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b1fcdbe64eedd4829db68b208ff0bf81e34b13.
+> diff --git a/pkgs/by-name/ta/tatl/package.nix b/pkgs/by-name/ta/tatl/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  fetchzip,
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  name = "TATL*";
+> +  version = "20241001"; # They have no version number so using the time of writing this package as version.
+> +  src = fetchzip {
+> +    url = "https://atila.ibisc.univ-evry.fr/tableau_ATL_star/bin/tatl_star.tar.gz";
+
+Did you get a response?

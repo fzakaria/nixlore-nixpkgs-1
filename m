@@ -1,68 +1,33 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib/customisation: remove overrideScope'
-Date: Sun, 24 Nov 2024 15:17:20 +0000
-Message-ID: <358735.patch.af10dd201409@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] addOpenGLRunpath: covert to throw
+Date: Sun, 24 Nov 2024 15:17:21 +0000
+Message-ID: <358735.patch.2425e26e4f67@nixpkgs.nixlore.dev>
 In-Reply-To: <358735@nixpkgs.nixlore.dev>
 References: <358735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358735/commits/af10dd201409ca9ba396507544f35d9dbaea2e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358735/commits/2425e26e4f6788e29eb601cf840a78b4b9e0dc56
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's follow through on the comment.
+Scheduled for 25.05.
 ---
- doc/languages-frameworks/chicken.section.md   | 4 ++--
- lib/customisation.nix                         | 4 ----
- pkgs/top-level/release-attrpaths-superset.nix | 1 -
- 3 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/top-level/aliases.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
-index 16b00b3f5b5d..d1e12e2cccbc 100644
---- a/doc/languages-frameworks/chicken.section.md
-+++ b/doc/languages-frameworks/chicken.section.md
-@@ -60,13 +60,13 @@ all the other eggs:
- 
- ```nix
- let
--  myChickenPackages = pkgs.chickenPackages.overrideScope' (self: super: {
-+  myChickenPackages = pkgs.chickenPackages.overrideScope (self: super: {
-       # The chicken package itself can be overridden to effect the whole ecosystem.
-       # chicken = super.chicken.overrideAttrs {
-       #   src = ...
-       # };
- 
--      chickenEggs = super.chickenEggs.overrideScope' (eggself: eggsuper: {
-+      chickenEggs = super.chickenEggs.overrideScope (eggself: eggsuper: {
-         srfi-180 = eggsuper.srfi-180.overrideAttrs {
-           # path to a local copy of srfi-180
-           src = <...>;
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index bcdc94f3c4c3..99c02ddeea89 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -543,10 +543,6 @@ rec {
-           newScope = scope: newScope (self // scope);
-           callPackage = self.newScope {};
-           overrideScope = g: makeScope newScope (extends g f);
--          # Remove after 24.11 is released.
--          overrideScope' = g: warnIf (isInOldestRelease 2311)
--            "`overrideScope'` (from `lib.makeScope`) has been renamed to `overrideScope`."
--            (makeScope newScope (extends g f));
-           packages = f;
-         };
-     in self;
-diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
-index 293c856488a2..22ebb4f6f920 100644
---- a/pkgs/top-level/release-attrpaths-superset.nix
-+++ b/pkgs/top-level/release-attrpaths-superset.nix
-@@ -80,7 +80,6 @@ let
-     mkDerivation = true;
-     overrideDerivation = true;
-     overrideScope = true;
--    overrideScope' = true;
- 
-     # Special case: lib/types.nix leaks into a lot of nixos-related
-     # derivations, and does not eval deeply.
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4efab55ea533..a46bd7c50b31 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -91,8 +91,7 @@ mapAliases {
+   adoptopenjdk-openj9-bin-15 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 15 is also EOL. Consider using `semeru-bin-17`."; # Added 2024-05-09
+   adoptopenjdk-openj9-bin-16 = throw "adoptopenjdk has been removed as the upstream project is deprecated. JDK 16 is also EOL. Consider using `semeru-bin-17`."; # Added 2024-05-09
+   adoptopenjdk-openj9-bin-8 = throw "adoptopenjdk has been removed as the upstream project is deprecated. Consider using `semeru-bin-8`."; # Added 2024-05-09
+-  # Post 24.11 branch-off, this should throw an error
+-  addOpenGLRunpath = addDriverRunpath; # Added 2024-05-25
++  addOpenGLRunpath = throw "addOpenGLRunpath has been removed. Use addDriverRunpath instead."; # Converted to throw 2024-11-17
+   aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
+   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"

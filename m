@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [backport 24.11] treewide: remove deprecations up until 24.11
-Date: Sun, 24 Nov 2024 21:43:18 +0000
-Message-ID: <358798.c2496249670@nixpkgs.nixlore.dev>
-In-Reply-To: <358798@nixpkgs.nixlore.dev>
-References: <358798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Remove the nvim-cmp dependency on cmp-sources
+Date: Sun, 24 Nov 2024 21:47:04 +0000
+Message-ID: <358809.c2496250861@nixpkgs.nixlore.dev>
+In-Reply-To: <358809@nixpkgs.nixlore.dev>
+References: <358809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358798#issuecomment-2496249670
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358809#issuecomment-2496250861
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we ought to backport the rest of [51da8b6](https://github.com/NixOS/nixpkgs/commit/51da8b6b00c2b18b6a2fac9bc15e6fd67932396b) since it’s in the 24.11 release notes and all. Seems harmless to leave the paragraph in the manual for now though.
+> Though, we should prevent adding `nvim-cmp` to dependencies somehow for the future.
 
-Ah, true. Release notes win. Pushed.
+Not sure how to do that :/

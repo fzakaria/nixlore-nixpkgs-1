@@ -1,43 +1,37 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmer: 5.0.1 -> 5.0.2
-Date: Sun, 24 Nov 2024 14:18:25 +0000
-Message-ID: <358718.patch.4f60875ee6fb@nixpkgs.nixlore.dev>
-In-Reply-To: <358718@nixpkgs.nixlore.dev>
-References: <358718@nixpkgs.nixlore.dev>
+Subject: Cannot use `desktopToDarwinBundle` with `libicns`
+Date: Sun, 24 Nov 2024 14:18:30 +0000
+Message-ID: <358719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358718/commits/4f60875ee6fb67680b75eb3e63245beca6a4224b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358719
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wasmerio/wasmer/compare/refs/tags/v5.0.1...v5.0.2
----
- pkgs/development/interpreters/wasmer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+With `darwinMinVersionHook "10.13"` added, the cli interface of `icnsutil` is changed, causing
 
-diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-index 46b687557920..c72f9e0919da 100644
---- a/pkgs/development/interpreters/wasmer/default.nix
-+++ b/pkgs/development/interpreters/wasmer/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmer";
--  version = "5.0.1";
-+  version = "5.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "wasmerio";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tfAGPBc36o5/XtVZ8IW6SFr+iWOkFzVTfe9jI4PpuA0=";
-+    hash = "sha256-u7O+EAhq1h96yWwQVY74vNKKaB+2r5nqhuD9Pktgqu0=";
-   };
- 
--  cargoHash = "sha256-zvQJpAjZNfa54se2xaRPWCWoCWsWw1btaHYrWlyUIZY=";
-+  cargoHash = "sha256-FLMGDD/o+gSPqX2dlHQP7zDx89B/MpjdWVpke9EPsBI=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+https://github.com/NixOS/nixpkgs/blob/10c475aeb9d30451786d9d4319b4861dce7febca/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh#L192-L197
+
+to be an invalid invocation.
+
+An example of failure: https://logs.ofborg.org/?key=nixos/nixpkgs.356629&attempt_id=7b8665be-9766-4f1f-8013-d48f86c537c4
+
+## Notify maintainers
+
+@NixOS/darwin-core
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358719

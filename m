@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipe: 0.24.2 -> 1.0.0
-Date: Sun, 24 Nov 2024 09:10:22 +0000
-Message-ID: <357207.c2495883282@nixpkgs.nixlore.dev>
-In-Reply-To: <357207@nixpkgs.nixlore.dev>
-References: <357207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2024.09.02 -> 2024-11-18
+Date: Sun, 24 Nov 2024 09:32:26 +0000
+Message-ID: <357072.merged.1732440746@nixpkgs.nixlore.dev>
+In-Reply-To: <357072@nixpkgs.nixlore.dev>
+References: <357072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357207#issuecomment-2495883282
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357072
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24.05 seems to be on 0.23.1. We would need to backport the previous PR(s) too
+Merged into master as 3bca3c099090ee6d162f990aaca8cd36e2cf0890.

@@ -1,22 +1,20 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: fix build for non x86_64 hostPlatforms
-Date: Sun, 24 Nov 2024 15:34:54 +0000
-Message-ID: <358590.rc1855477022@nixpkgs.nixlore.dev>
-In-Reply-To: <358590.rc1855335885@nixpkgs.nixlore.dev>
-References: <358590@nixpkgs.nixlore.dev> <358590.rc1855335885@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport release-24.11] bencodetools,uade: Fix build, update, modernise
+Date: Sun, 24 Nov 2024 15:37:59 +0000
+Message-ID: <358742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358590#discussion_r1855477022
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358742
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-> @@ -64,6 +64,7 @@ let
->      "link=${link}"
->      "-sEXPAT_INCLUDE=${expat.dev}/include"
->      "-sEXPAT_LIBPATH=${expat.out}/lib"
-> +    "define=BOOST_STACKTRACE_LIBCXX_RUNTIME_MAY_CAUSE_MEMORY_LEAK"
+Bot-based backport to `release-24.11`, triggered by a label in #352867.
 
-I regrouped the code so now either one or the other config option gets passed and everything is in one place.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358742
+base-commit: b700aeb1ab3d4d8ab982ca8ba5d162e4712a75df

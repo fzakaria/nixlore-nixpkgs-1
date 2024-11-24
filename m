@@ -1,24 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] retroarch: refactor
-Date: Sun, 24 Nov 2024 18:20:48 +0000
-Message-ID: <358405.c2496154307@nixpkgs.nixlore.dev>
-In-Reply-To: <358405@nixpkgs.nixlore.dev>
-References: <358405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvim-lsp-file-operations: init at 2024-10-24
+Date: Sun, 24 Nov 2024 18:42:25 +0000
+Message-ID: <358250.r2456770704@nixpkgs.nixlore.dev>
+In-Reply-To: <358250@nixpkgs.nixlore.dev>
+References: <358250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358405#issuecomment-2496154307
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358250#pullrequestreview-2456770704
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The reason for this is because when you open a content and close it
-> > (using `F1` -> `Close content`), RetroArch will reload the configs but
-> > will ignore `--appendconfig`. This definitely looks like a bug, but
-> > hardcoding the values works.
-> 
-> Submit issue upstream and link back here?
+Approved.
 
-It could be an issue with our wrapper or something else we do though, this is why I prefer to not report it right now.
+LGTM
 
-If I can reproduce this with vanilla RetroArch I could report it, but unless someone is willing to do the report I don't have time right now.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

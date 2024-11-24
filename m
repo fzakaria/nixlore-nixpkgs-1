@@ -1,28 +1,26 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] distant: init at 0.20.0
-Date: Sun, 24 Nov 2024 04:24:17 +0000
-Message-ID: <358612.rc1855352306@nixpkgs.nixlore.dev>
-In-Reply-To: <358612.rc1855342931@nixpkgs.nixlore.dev>
-References: <358612@nixpkgs.nixlore.dev> <358612.rc1855342931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamcontroller: Use commit hash to fetch releases
+Date: Sun, 24 Nov 2024 04:24:21 +0000
+Message-ID: <358608.c2495796478@nixpkgs.nixlore.dev>
+In-Reply-To: <358608@nixpkgs.nixlore.dev>
+References: <358608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358612#discussion_r1855352306
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358608#issuecomment-2495796478
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/distant/default.nix b/pkgs/tools/networking/distant/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  meta = {
-> +    description = "Distant - A fast, secure remote development tool";
-> +    homepage = "https://github.com/chipsenkbeil/distant";
-> +    license = lib.licenses.mit;
-> +    maintainers = [
-> +      "chipsenkbeil"
-> +      "westernwontons"
-> +    ];
+## `nixpkgs-review` result
 
-thank you so much, big help
-i just got done, tell me if i'm missing anything :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358608`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- streamcontroller

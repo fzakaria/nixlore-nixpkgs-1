@@ -1,17 +1,19 @@
-From: "schmidtnz" <schmidtnz@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent QGIS can only be run as root on non-NixOS
-Date: Sun, 24 Nov 2024 20:53:27 +0000
-Message-ID: <356000.c2496227773@nixpkgs.nixlore.dev>
-In-Reply-To: <356000@nixpkgs.nixlore.dev>
-References: <356000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.94.2 -> 1.95.2
+Date: Sun, 24 Nov 2024 22:00:52 +0000
+Message-ID: <355918.c2496256111@nixpkgs.nixlore.dev>
+In-Reply-To: <355918@nixpkgs.nixlore.dev>
+References: <355918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356000#issuecomment-2496227773
-X-GitHub-Login: schmidtnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355918#issuecomment-2496256111
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @schmidtnz are you on wayland or x11 btw?
+Thanks for updating.
+However this PR broke the update script, since the hash is now longer and the update script hardcodes the length of the hash. I would have expected it to print an error message but it just silently didn't update the hashes.
+This release also includes a nasty bug that causes VSCodium to crash if you try to open the file menu: https://github.com/VSCodium/vscodium/issues/2082.
 
- should be x11. I've disabled wayland but it was the default for my OS.
+I'll try to make a PR to resolve both issues.

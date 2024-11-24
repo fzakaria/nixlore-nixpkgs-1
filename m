@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vfosnar" <vfosnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replaceVars: allow exemptions
-Date: Sun, 24 Nov 2024 16:09:43 +0000
-Message-ID: <357395.c2496089255@nixpkgs.nixlore.dev>
-In-Reply-To: <357395@nixpkgs.nixlore.dev>
-References: <357395@nixpkgs.nixlore.dev>
+Subject: Re: Disk IO speed regression after upgrading from 24.05 to either 24.11 or unstable
+Date: Sun, 24 Nov 2024 16:41:52 +0000
+Message-ID: <357361.c2496101451@nixpkgs.nixlore.dev>
+In-Reply-To: <357361@nixpkgs.nixlore.dev>
+References: <357361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357395#issuecomment-2496089255
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357361#issuecomment-2496101451
+X-GitHub-Login: vfosnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you update the commit message to reflect the switch from `false` to `null`? I'll merge after that.
-
-Done, no changes except for the commit message.
+seems like it was fixed in kernel 6.11.8, nixos 24.11 just for some reason ships older kernel version than 24.05?

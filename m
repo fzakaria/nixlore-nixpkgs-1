@@ -1,17 +1,17 @@
-From: "kastermester" <kastermester@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FIDO2 LUKS using systemd-cryptenroll is broken
-Date: Thu, 21 Nov 2024 18:11:08 +0000
-Message-ID: <329135.c2491939334@nixpkgs.nixlore.dev>
-In-Reply-To: <329135@nixpkgs.nixlore.dev>
-References: <329135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg-gvm: init at 22.6.5
+Date: Sun, 24 Nov 2024 19:34:59 +0000
+Message-ID: <329501.c2496195353@nixpkgs.nixlore.dev>
+In-Reply-To: <329501@nixpkgs.nixlore.dev>
+References: <329501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329135#issuecomment-2491939334
-X-GitHub-Login: kastermester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329501#issuecomment-2496195353
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any way to unlock using a yubikey via FIDO2 without requiring pin or presence? As far as I can tell it is not possible to enroll such a key using systemd-cryptenroll with a yubikey (I'm using a Yubikey 5C NFC). I can enroll the key, and unlock it after boot just fine with FIDO2 + Yubikey, but not during boot. I don't know exactly where/how to get logs that can help show what is happening during boot. But the best guess I have is that something is not configuring the Yubikey for presence detection. I'm asked for a PIN, and then immediately after asked for the passphrase. I am never prompted for a presence verification. If I tab the Yubikey, then a whole bunch of text, around ~40 ish characters, (+ newline) is pasted, which I cannot see, and which is obviously NOT the passphrase I am then being prompted for.
+This seems to be a PostgreSQL extension. Can anyone explain why this was added as a standalone package, instead of in `pkgs/servers/sql/postgresql/ext/..` like all other postgresql extensions?
 
-Any help getting this working would be greatly appreciated, and if I can be of any help with logs, or testing, please let me know.
+I wouldn't even know how to use it properly this way. It certainly can't be used with `postgresql.withPackages`, right?

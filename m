@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evaluated: introduce nixpkgs package list evaluation as a package
-Date: Sun, 24 Nov 2024 13:34:10 +0000
-Message-ID: <357934.rc1855451974@nixpkgs.nixlore.dev>
-In-Reply-To: <357934.rc1855450396@nixpkgs.nixlore.dev>
-References: <357934@nixpkgs.nixlore.dev> <357934.rc1855450396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quake-injector: init at 06
+Date: Sun, 24 Nov 2024 14:01:03 +0000
+Message-ID: <358031.r2456719153@nixpkgs.nixlore.dev>
+In-Reply-To: <358031@nixpkgs.nixlore.dev>
+References: <358031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357934#discussion_r1855451974
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358031#pullrequestreview-2456719153
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/evaluated/evaluator.nix b/pkgs/by-name/ev/evaluated/evaluator.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +          evaluated = builtins.tryEval tree;
-> +        in
-> +        if isFunction tree then
-> +          builtins.trace ":tree: function ${pathStr} :tree:" null
-> +        else if !evaluated.success then
-> +          builtins.trace ":tree: exception ${pathStr} :tree:" null
-> +        else if isDerivation tree then
-> +          builtins.trace (builtins.unsafeDiscardStringContext ":tree: derivation ${pathStr} ${tree.drvPath} :tree:") null
+Approved.
 
-Here is what is currently done: https://github.com/NixOS/nixpkgs/blob/9bd1d5605fe165b2b247f0d2113fde590f393106/ci/eval/default.nix#L86
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

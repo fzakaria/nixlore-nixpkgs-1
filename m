@@ -1,39 +1,83 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Micheal129" <Micheal129@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-autosuggestions: 0.7.0 -> 0.7.1
-Date: Sun, 24 Nov 2024 16:25:05 +0000
-Message-ID: <358756.patch.813693b29964@nixpkgs.nixlore.dev>
-In-Reply-To: <358756@nixpkgs.nixlore.dev>
-References: <358756@nixpkgs.nixlore.dev>
+Subject: Build failure: mission-center
+Date: Sun, 24 Nov 2024 16:27:01 +0000
+Message-ID: <358757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358756/commits/813693b29964dbbb1acb418d245518157418ab77
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358757
+X-GitHub-Login: Micheal129
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zsh-users/zsh-autosuggestions/compare/v0.7.0...v0.7.1
----
- pkgs/by-name/zs/zsh-autosuggestions/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/zs/zsh-autosuggestions/package.nix b/pkgs/by-name/zs/zsh-autosuggestions/package.nix
-index b1df50a9c681..e20f6fa85dbb 100644
---- a/pkgs/by-name/zs/zsh-autosuggestions/package.nix
-+++ b/pkgs/by-name/zs/zsh-autosuggestions/package.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zsh-autosuggestions";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "zsh-users";
-     repo = "zsh-autosuggestions";
-     rev = "v${version}";
--    sha256 = "1g3pij5qn2j7v7jjac2a63lxd97mcsgw6xq6k5p7835q9fjiid98";
-+    sha256 = "sha256-vpTyYq9ZgfgdDsWzjxVAE7FZH4MALMNZIFyEOBLm5Qo=";
-   };
- 
-   strictDeps = true;
+Steps to reproduce the behavior:
+
+1. build mission center
+
+## Build log
+
+`nix-shell -p mission-center
+this derivation will be built:
+  /nix/store/jhr74v8dyzm38la54p98p521ap30ifhq-mission-center-0.6.2.drv
+building '/nix/store/jhr74v8dyzm38la54p98p521ap30ifhq-mission-center-0.6.2.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/pdzy121sbx8zgpqjfbgjd12sx02yxb08-source
+source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+substituteInPlace called without any files to operate on (files must come before options!)
+error: builder for '/nix/store/jhr74v8dyzm38la54p98p521ap30ifhq-mission-center-0.6.2.drv' failed with exit code 1;
+       last 8 log lines:
+       > Using versionCheckHook
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/pdzy121sbx8zgpqjfbgjd12sx02yxb08-source
+       > source root is source
+       > Executing cargoSetupPostUnpackHook
+       > Finished cargoSetupPostUnpackHook
+       > Running phase: patchPhase
+       > substituteInPlace called without any files to operate on (files must come before options!)`
+
+Build Log
+```
+error: builder for '/nix/store/jhr74v8dyzm38la54p98p521ap30ifhq-mission-center-0.6.2.drv' failed with exit code 1;
+       last 8 log lines:
+       > Using versionCheckHook
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/pdzy121sbx8zgpqjfbgjd12sx02yxb08-source
+       > source root is source
+       > Executing cargoSetupPostUnpackHook
+       > Finished cargoSetupPostUnpackHook
+       > Running phase: patchPhase
+       > substituteInPlace called without any files to operate on (files must come before options!)
+```
+## Additional context
+
+I am on unstable branch
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.0, NixOS, 25.05 (Warbler), 25.05beta710087.23e89b7da85c`
+
+## Notify maintainers
+
+  @GaetanLepage
+  @getchoo
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358757

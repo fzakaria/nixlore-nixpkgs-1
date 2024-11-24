@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgui: 0.1.8 -> 0.1.9
-Date: Sun, 24 Nov 2024 05:34:03 +0000
-Message-ID: <357029.c2495824021@nixpkgs.nixlore.dev>
-In-Reply-To: <357029@nixpkgs.nixlore.dev>
-References: <357029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gradio: fix build
+Date: Sun, 24 Nov 2024 05:37:48 +0000
+Message-ID: <356645.c2495824681@nixpkgs.nixlore.dev>
+In-Reply-To: <356645@nixpkgs.nixlore.dev>
+References: <356645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357029#issuecomment-2495824021
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356645#issuecomment-2495824681
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please patch out the `/usr/bin/` in `$out/usr/share/applications/hyprgui.desktop`
+Successfully created backport PR for `release-24.11`:
+- #358629

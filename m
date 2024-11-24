@@ -1,47 +1,43 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "Ming-Chuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] streamcontroller: Use commit hash to fetch releases
-Date: Sun, 24 Nov 2024 03:17:10 +0000
-Message-ID: <358608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] streamcontroller: Use commit hash to fetch releases
+Date: Sun, 24 Nov 2024 03:17:11 +0000
+Message-ID: <358608.patch.6d0fee0f6c02@nixpkgs.nixlore.dev>
+In-Reply-To: <358608@nixpkgs.nixlore.dev>
+References: <358608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358608/commits/6d0fee0f6c02fe96c5068e567915906107daff4f
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream force pushed the 1.5.0-beta.7 tag and created yet another GitHub release for this version number. Moving forward we should use commit hash to fetch source to avoid build broken by this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Upstream force pushed the 1.5.0-beta.7 tag and created yet another
+GitHub release for this version number. Moving forward we should use
+commit hash to fetch source to avoid build broken by this.
 ---
+ pkgs/by-name/st/streamcontroller/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358608
-base-commit: 0b701929992f526d815f0257b697798dcaff83c6
+diff --git a/pkgs/by-name/st/streamcontroller/package.nix b/pkgs/by-name/st/streamcontroller/package.nix
+index 619e270e7d49..e1f95c5ebf61 100644
+--- a/pkgs/by-name/st/streamcontroller/package.nix
++++ b/pkgs/by-name/st/streamcontroller/package.nix
+@@ -17,12 +17,15 @@ stdenv.mkDerivation rec {
+   pname = "streamcontroller";
+ 
+   version = "1.5.0-beta.7";
++  # We have to hardcode revision because upstream often create multiple releases for the same version number.
++  # This is the commit hash that maps to 1.5.0-beta.7 released on 2024-11-20
++  rev = "45b5bc72f617c5aea306450d6592da66ade53568";
+ 
+   src = fetchFromGitHub {
+     repo = "StreamController";
+     owner = "StreamController";
+-    rev = version;
+-    hash = "sha256-w2ElVus0dgA375lv58q3H8ZmQ+8iBxC4vxtJSlKssoM=";
++    inherit rev;
++    hash = "sha256-tgbqURtqp1KbzOfXo4b4Dp3N8Sg8xcUSTwdEFXq+f6w=";
+   };
+ 
+   # The installation method documented upstream

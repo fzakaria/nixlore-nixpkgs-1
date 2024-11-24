@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] streamcontroller: fix 1.5.0-beta.7 hash
-Date: Sun, 24 Nov 2024 02:52:33 +0000
-Message-ID: <356610.c2495769211@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 03:20:27 +0000
+Message-ID: <356610.c2495777476@nixpkgs.nixlore.dev>
 In-Reply-To: <356610@nixpkgs.nixlore.dev>
 References: <356610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356610#issuecomment-2495769211
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356610#issuecomment-2495777476
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+@pbsds thanks for looking at this!
+
+Unfortunately I just realized that upstream force-pushed to a tag that they have already released, again, after I opened this PR. So the build breaks again.. I opened #358608 to address this.

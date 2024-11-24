@@ -1,50 +1,57 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sublime-merge: set meta.mainProgram
-Date: Sun, 24 Nov 2024 14:41:30 +0000
-Message-ID: <358726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sublime-merge: set meta.mainProgram
+Date: Sun, 24 Nov 2024 14:41:31 +0000
+Message-ID: <358726.patch.ea8ced0c4c4c@nixpkgs.nixlore.dev>
+In-Reply-To: <358726@nixpkgs.nixlore.dev>
+References: <358726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358726/commits/ea8ced0c4c4c538e7e2c624cc6957c6969ffffbf
 X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes running Sublime Merge with `nix run`.
+This fixes running Sublime Merge with nix run.
 Run install hooks and remove excessive use of with lib.
-
-Run with `NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#sublime-merge`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/sublime-merge/common.nix          | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358726
-base-commit: ae30ebbdb20849823450abfb8c9618bde45a4aa4
+diff --git a/pkgs/applications/version-management/sublime-merge/common.nix b/pkgs/applications/version-management/sublime-merge/common.nix
+index 3c6edb20297f..5398fe6b781b 100644
+--- a/pkgs/applications/version-management/sublime-merge/common.nix
++++ b/pkgs/applications/version-management/sublime-merge/common.nix
+@@ -152,6 +152,7 @@ stdenv.mkDerivation (rec {
+ 
+   installPhase =
+     ''
++      runHook preInstall
+       mkdir -p "$out/bin"
+       makeWrapper "''$${primaryBinary}/${primaryBinary}" "$out/bin/${primaryBinary}"
+     ''
+@@ -171,6 +172,7 @@ stdenv.mkDerivation (rec {
+         mkdir -p "$out/share/icons/hicolor/$size/apps"
+         ln -s ''$${primaryBinary}/Icon/$size/* $out/share/icons/hicolor/$size/apps
+       done
++      runHook postInstall
+     '';
+ 
+   passthru = {
+@@ -205,12 +207,13 @@ stdenv.mkDerivation (rec {
+       ];
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Git client from the makers of Sublime Text";
+     homepage = "https://www.sublimemerge.com";
+-    maintainers = with maintainers; [ zookatron ];
++    mainProgram = "sublime_merge";
++    maintainers = with lib.maintainers; [ zookatron ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
++    license = lib.licenses.unfree;
+     platforms = [
+       "aarch64-linux"
+       "x86_64-linux"

@@ -1,101 +1,47 @@
-From: "michael-berg" <michael-berg@users.noreply.github.com>
+From: "muni-corn" <muni-corn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hickory-dns (trust-dns) zones.stores not supported
-Date: Sun, 24 Nov 2024 21:54:46 +0000
-Message-ID: <358821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ardour: 8.8 -> 8.10
+Date: Sun, 24 Nov 2024 21:54:50 +0000
+Message-ID: <358822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358821
-X-GitHub-Login: michael-berg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358822
+X-GitHub-Login: muni-corn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Updates Ardour to 8.10, which includes a bug fix for persistent crashing when rendering waveforms.
 
-The Nix options for hickory-dns (trust-dns) currently only support `file`-based zones (used with `type = "Primary"` or `type = "Secondary"`). When trying to specify `type = "Forward"` or `type = "Hint"` zones which require a `zones.stores` section, `nixos-rebuild` fails with the error message `The option [...].hickory-dns.settings.zones."[definition 1-entry 5]".stores does not exist`.
+## Things done
 
-## Steps To Reproduce
-
-The following minimal Nix config will produce the error:
-~~~
-services.hickory-dns = {
-  enable = true;
-  settings = {
-    listen_addrs_ipv4 = [ "0.0.0.0" ];
-    listen_addrs_ipv6 = [ "::" ];
-    zones = [
-      {
-        zone = ".";
-        zone_type = "Forward";
-        stores = {
-           type = "forward";
-           name_servers = [
-            { socket_addr = "9.9.9.9:53"; protocol = "udp"; }
-            { socket_addr = "9.9.9.9:53"; protocol = "tcp"; }
-          ];
-        };
-      }
-    ];
-  };
-};
-~~~
-
-Steps to reproduce the behavior:
-
-1. Add the above configuration for hickory-dns to `configuration.nix`.
-2. Run `nixos-rebuild build`, which will fail with an error message about `stores` not being supported.
-
-## Expected behavior
-
-Running `nixos-rebuild build` should succeed and should generate a `/nix/store/...-hickory.dns.toml` file that includes:
-~~~
-...
-[[zones]]
-zone = "."
-zone_type = "Forward"
-
-[[zones.stores]]
-type = "forward"
-
-[[zones.stores.name_servers]]
-socket_addr = "9.9.9.9:53"
-protocol = "udp"
-
-[[zones.stores.name_servers]]
-socket_addr = "9.9.9.9:53"
-protocol = "tcp"
-~~~
-
-The generated `/nix/store/...-hickory.dns.toml` should not include an automatic `file = ...` based on the `zone` option for the `stores` zones. No `file` should be specified for forward or recursor zones.
-
-## Additional context
-
-In the hickory-dns git repo test-data, [example_forwarder.toml](https://github.com/hickory-dns/hickory-dns/blob/main/tests/test-data/test_configs/example_forwarder.toml) and [example_recursor.toml](https://github.com/hickory-dns/hickory-dns/blob/main/tests/test-data/test_configs/example_recursor.toml) contain additional examples of what settings should be supported for forwarder or recursor configurations.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11beta708443.057f63b6dc1a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"home-manager-24.11.tar.gz, nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-@colinsane
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/358821
+GitHub: https://github.com/NixOS/nixpkgs/pull/358822
+base-commit: f958b757890a310e82ac9871df15fb99542e0dc0

@@ -1,17 +1,17 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Remove the nvim-cmp dependency on cmp-sources
-Date: Sun, 24 Nov 2024 21:47:04 +0000
-Message-ID: <358809.c2496250861@nixpkgs.nixlore.dev>
-In-Reply-To: <358809@nixpkgs.nixlore.dev>
-References: <358809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "singularity-tools: don't preserve store content ownership"
+Date: Sun, 24 Nov 2024 21:47:18 +0000
+Message-ID: <358817.r2456805479@nixpkgs.nixlore.dev>
+In-Reply-To: <358817@nixpkgs.nixlore.dev>
+References: <358817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358809#issuecomment-2496250861
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358817#pullrequestreview-2456805479
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though, we should prevent adding `nvim-cmp` to dependencies somehow for the future.
+Approved.
 
-Not sure how to do that :/
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

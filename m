@@ -1,15 +1,15 @@
-From: "jadc" <jadc@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CLion does not work when Nova engine is enabled
-Date: Sun, 24 Nov 2024 22:51:02 +0000
-Message-ID: <358012.c2496301799@nixpkgs.nixlore.dev>
-In-Reply-To: <358012@nixpkgs.nixlore.dev>
-References: <358012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] libresprite: 1.0 -> 1.1
+Date: Sun, 24 Nov 2024 23:00:54 +0000
+Message-ID: <357997.merged.1732489254@nixpkgs.nixlore.dev>
+In-Reply-To: <357997@nixpkgs.nixlore.dev>
+References: <357997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358012#issuecomment-2496301799
-X-GitHub-Login: jadc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357997
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing the same issue as well.
+Merged into release-24.11 as 11019d736c3c7acf725004fbe4c113d91569a9b4.

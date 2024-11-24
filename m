@@ -1,27 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-ls: init at 0.4.0
-Date: Sun, 24 Nov 2024 13:49:14 +0000
-Message-ID: <351508.rc1855455215@nixpkgs.nixlore.dev>
-In-Reply-To: <351508.patch.f8d40e267717@nixpkgs.nixlore.dev>
-References: <351508@nixpkgs.nixlore.dev> <351508.patch.f8d40e267717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotlight-downloader: init at 1.5.0
+Date: Sun, 24 Nov 2024 18:38:38 +0000
+Message-ID: <351095.rc1855510208@nixpkgs.nixlore.dev>
+In-Reply-To: <351095.patch.bdc67dec2470@nixpkgs.nixlore.dev>
+References: <351095@nixpkgs.nixlore.dev> <351095.patch.bdc67dec2470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351508#discussion_r1855455215
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351095#discussion_r1855510208
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/rime-ls/package.nix b/pkgs/by-name/ri/rime-ls/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/sp/spotlight-downloader/package.nix b/pkgs/by-name/sp/spotlight-downloader/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
+> +    makeWrapper ${mono}/bin/mono $out/bin/SpotlightDownloader \
+> +      --add-flags "$out/share/SpotlightDownloader/SpotlightDownloader.exe"
+> +
+> +    runHook postInstall
+> +  '';
 > +
 > +  meta = {
-> +    description = "Language server for Rime input method engine";
-> +    homepage = "https://github.com/wlh320/rime-ls";
-> +    license = lib.licenses.bsd3;
-> +    platforms = lib.platforms.linux;
-> +    maintainers = with lib.maintainers; [ definfo ];
-> +  };
+> +    description = "Retrieve Windows Spotlight images by requesting the Microsoft Spotlight API.";
 
-We should set meta.mainProgram, otherwise LGTM.
+```suggestion
+    description = "Retrieve Windows Spotlight images from the Microsoft Spotlight API";
+```

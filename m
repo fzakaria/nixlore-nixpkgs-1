@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aw-watcher-window-wayland: 6108ad3df8e157965a43566fa35cdaf144b1c51b -> unstable-2024-10-08; switch to fetchCargoVendor
-Date: Sun, 24 Nov 2024 11:12:24 +0000
-Message-ID: <358396.merged.1732446744@nixpkgs.nixlore.dev>
-In-Reply-To: <358396@nixpkgs.nixlore.dev>
-References: <358396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/lxc/container: allow useDhcp with LXC containers
+Date: Sun, 24 Nov 2024 11:27:22 +0000
+Message-ID: <358519.c2495950826@nixpkgs.nixlore.dev>
+In-Reply-To: <358519@nixpkgs.nixlore.dev>
+References: <358519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358396
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358519#issuecomment-2495950826
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2570b87e71ea16daadf0a93f1eae2d3ad4478a94.
+Wouldn't it be better to add a separate `99-veth-default-dhcp` that matches veth interfaces instead?

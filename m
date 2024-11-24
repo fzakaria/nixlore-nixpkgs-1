@@ -1,62 +1,33 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.streamlit: 1.39.0 -> 1.40.1, cleanup dependencies
-Date: Sun, 24 Nov 2024 00:25:44 +0000
-Message-ID: <358411.c2495716538@nixpkgs.nixlore.dev>
-In-Reply-To: <358411@nixpkgs.nixlore.dev>
-References: <358411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
+Date: Sun, 24 Nov 2024 00:38:18 +0000
+Message-ID: <358316.rc1855318708@nixpkgs.nixlore.dev>
+In-Reply-To: <358316.rc1855210635@nixpkgs.nixlore.dev>
+References: <358316@nixpkgs.nixlore.dev> <358316.rc1855210635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358411#issuecomment-2495716538
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1855318708
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/golds/info_module-gover.patch b/pkgs/by-name/go/golds/info_module-gover.patch
+> @@ -0,0 +1,25 @@
+> [...]
+> + 	}
+> + 	if err != nil {
+> +-		return "", fmt.Errorf("failed to get Go toolchain version in GOROOT (%s)", goroot)
+> ++		cmd := exec.Command("go", "env", "GOVERSION")
+> ++		versionData, err = cmd.Output()
+> ++		if err != nil {
+> ++			return "", fmt.Errorf("failed to get Go toolchain version in GOROOT (%s)", goroot)
+> ++		}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sure, so I understood that this patch should be required for nixpkgs.
 
-Command: `nixpkgs-review pr 358411`
+https://github.com/NixOS/nixpkgs/blob/6357f592127ca47fc21be5e8a11ec3e7b5572637/pkgs/README.md?plain=1#L510
 
----
-### `x86_64-linux`
+>only do this for patches that are unique to `nixpkgs`
 
-  :x: 1 package failed to build:
-
-- python311Packages.skops <https://gist.github.com/natsukium/1bc34d637fba2f206f27e8ce19241abb>
-
-  :white_check_mark: 3 packages built:
-
-- python311Packages.streamlit
-- python312Packages.skops
-- streamlit (python312Packages.streamlit)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.skops
-- python311Packages.streamlit
-- python312Packages.skops
-- streamlit (python312Packages.streamlit)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.skops
-- python311Packages.streamlit
-- python312Packages.skops
-- streamlit (python312Packages.streamlit)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.skops
-- python311Packages.streamlit
-- python312Packages.skops
-- streamlit (python312Packages.streamlit)
+:heavy_check_mark:

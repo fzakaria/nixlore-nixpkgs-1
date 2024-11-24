@@ -1,15 +1,25 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librenms: 24.9.1 -> 24.10.1
-Date: Sun, 24 Nov 2024 17:48:16 +0000
-Message-ID: <354216.merged.1732470496@nixpkgs.nixlore.dev>
-In-Reply-To: <354216@nixpkgs.nixlore.dev>
-References: <354216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pandera: init at 0.20.4
+Date: Sun, 24 Nov 2024 18:22:15 +0000
+Message-ID: <354391.c2496155066@nixpkgs.nixlore.dev>
+In-Reply-To: <354391@nixpkgs.nixlore.dev>
+References: <354391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354216
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354391#issuecomment-2496155066
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 924dd674814aaf618e329dd252e07f9a083c5f20.
+Tests fail on Darwin
+```
+=========================== short test summary info ============================
+FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container0] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
+FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container1] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
+FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container2] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
+FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container3] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
+FAILED tests/geopandas/test_geopandas.py::test_schema_dtype_crs_with_coerce[gdf_args2-False] - pandera.errors.SchemaError: Error while coercing 'geometry' to type geometr...
+= 5 failed, 3058 passed, 40 skipped, 6 xfailed, 6896 warnings in 152.70s (0:02:32) =
+```
+Please fix or disable these tests, if the error is not major.

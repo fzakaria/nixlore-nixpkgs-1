@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freebsd: Add support for aarch64
-Date: Sun, 24 Nov 2024 02:23:15 +0000
-Message-ID: <358053.rc1855333331@nixpkgs.nixlore.dev>
+Date: Sun, 24 Nov 2024 02:32:17 +0000
+Message-ID: <358053.rc1855334815@nixpkgs.nixlore.dev>
 In-Reply-To: <358053.rc1855229838@nixpkgs.nixlore.dev>
 References: <358053@nixpkgs.nixlore.dev> <358053.rc1855229838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855333331
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053#discussion_r1855334815
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "lib/msun/arm"
 > +    ];
 
-@emily oh this isn't about a temporary less rebuild, but a permanent one of some directories change but others don't.
+How likely is an update where only the ARM headers change but nothing else?

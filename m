@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] keycloak: 26.0.5 -> 26.0.6
-Date: Sun, 24 Nov 2024 13:05:53 +0000
-Message-ID: <358508.merged.1732453553@nixpkgs.nixlore.dev>
-In-Reply-To: <358508@nixpkgs.nixlore.dev>
-References: <358508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] violet: 0.5.0 -> 0.5.1
+Date: Sun, 24 Nov 2024 13:09:14 +0000
+Message-ID: <358549.r2456708554@nixpkgs.nixlore.dev>
+In-Reply-To: <358549@nixpkgs.nixlore.dev>
+References: <358549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358549#pullrequestreview-2456708554
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4585682b637b04b504666dd778480723f89e3934.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

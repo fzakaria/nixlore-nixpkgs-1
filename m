@@ -1,31 +1,17 @@
-From: "sodiboo" <git@sodi.boo>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutterPackages-source.*.engine: don't remove `gen`
-Date: Mon, 25 Nov 2024 21:36:55 +0000
-Message-ID: <359123.patch.edbb4903fa48@nixpkgs.nixlore.dev>
-In-Reply-To: <359123@nixpkgs.nixlore.dev>
-References: <359123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: don't discard string context from ContentAddressed derivations
+Date: Mon, 25 Nov 2024 21:38:17 +0000
+Message-ID: <359098.r2459687702@nixpkgs.nixlore.dev>
+In-Reply-To: <359098@nixpkgs.nixlore.dev>
+References: <359098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359123/commits/edbb4903fa48ac99c5af22b8bc3fb6c43f961394
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359098#pullrequestreview-2459687702
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/flutter/engine/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/flutter/engine/package.nix b/pkgs/development/compilers/flutter/engine/package.nix
-index 5c0e732f524f..fa11bfe01341 100644
---- a/pkgs/development/compilers/flutter/engine/package.nix
-+++ b/pkgs/development/compilers/flutter/engine/package.nix
-@@ -312,7 +312,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    rm -rf $out/out/$outName/{obj,gen,exe.unstripped,lib.unstripped,zip_archives}
-+    rm -rf $out/out/$outName/{obj,exe.unstripped,lib.unstripped,zip_archives}
-     rm $out/out/$outName/{args.gn,build.ninja,build.ninja.d,compile_commands.json,toolchain.ninja}
-     find $out/out/$outName -name '*_unittests' -delete
-     find $out/out/$outName -name '*_benchmarks' -delete
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

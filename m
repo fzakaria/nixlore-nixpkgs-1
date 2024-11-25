@@ -1,15 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos-rebuild fail: error: 'buf-language-server' was removed as its development has moved to the 'buf' package
-Date: Mon, 25 Nov 2024 19:12:10 +0000
-Message-ID: <358914.c2498831443@nixpkgs.nixlore.dev>
-In-Reply-To: <358914@nixpkgs.nixlore.dev>
-References: <358914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 1.18.1 -> 1.18.2
+Date: Mon, 25 Nov 2024 19:13:04 +0000
+Message-ID: <358889.closed.1732561984@nixpkgs.nixlore.dev>
+In-Reply-To: <358889@nixpkgs.nixlore.dev>
+References: <358889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358914#issuecomment-2498831443
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358889
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-more about remediation/switching to buf here: https://github.com/nix-community/nixvim/pull/2526
+Closed without merging.

@@ -1,45 +1,88 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pixi: 0.34.0 -> 0.38.0
-Date: Mon, 25 Nov 2024 07:16:37 +0000
-Message-ID: <358901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pixi: format with nixfmt
+Date: Mon, 25 Nov 2024 07:16:38 +0000
+Message-ID: <358901.patch.2e942b4805bc@nixpkgs.nixlore.dev>
+In-Reply-To: <358901@nixpkgs.nixlore.dev>
+References: <358901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358901/commits/2e942b4805bcfa7ce08fe65cf72dce3641e278b8
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/pixi/package.nix | 48 ++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358901
-base-commit: 14824c32cbc4f1b6f30be5249baf40d3ebba54a0
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index b82ae5bb76ab..c7fc869459d8 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -1,14 +1,15 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, libgit2
+-, openssl
+-, installShellFiles
+-, darwin
+-, testers
+-, pixi
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  libgit2,
++  openssl,
++  installShellFiles,
++  darwin,
++  testers,
++  pixi,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -38,12 +39,20 @@ rustPlatform.buildRustPackage rec {
+     installShellFiles
+   ];
+ 
+-  buildInputs = [
+-    libgit2
+-    openssl
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin (
+-    with darwin.apple_sdk_11_0.frameworks; [ CoreFoundation IOKit SystemConfiguration Security ]
+-  );
++  buildInputs =
++    [
++      libgit2
++      openssl
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin (
++      with darwin.apple_sdk_11_0.frameworks;
++      [
++        CoreFoundation
++        IOKit
++        SystemConfiguration
++        Security
++      ]
++    );
+ 
+   env = {
+     LIBGIT2_NO_VENDOR = 1;
+@@ -68,7 +77,10 @@ rustPlatform.buildRustPackage rec {
+     description = "Package management made easy";
+     homepage = "https://pixi.sh/";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ aaronjheng edmundmiller ];
++    maintainers = with maintainers; [
++      aaronjheng
++      edmundmiller
++    ];
+     mainProgram = "pixi";
+   };
+ }

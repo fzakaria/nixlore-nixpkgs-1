@@ -1,15 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc: 0.31.0 -> 0.32.0
-Date: Mon, 25 Nov 2024 01:36:58 +0000
-Message-ID: <358662.closed.1732498618@nixpkgs.nixlore.dev>
-In-Reply-To: <358662@nixpkgs.nixlore.dev>
-References: <358662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lock: 1.1.3 -> 1.2.0
+Date: Mon, 25 Nov 2024 01:45:26 +0000
+Message-ID: <358714.r2456953317@nixpkgs.nixlore.dev>
+In-Reply-To: <358714@nixpkgs.nixlore.dev>
+References: <358714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358662
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358714#pullrequestreview-2456953317
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

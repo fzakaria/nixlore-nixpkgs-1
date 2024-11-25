@@ -1,200 +1,45 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] [24.11] dotnet: november 2024 upgrades and infrastructure changes
-Date: Mon, 25 Nov 2024 16:39:38 +0000
-Message-ID: <359035.c2498512418@nixpkgs.nixlore.dev>
-In-Reply-To: <359035@nixpkgs.nixlore.dev>
-References: <359035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_opam:_2.2.0_=E2=86=92_2.3.0?=
+Date: Mon, 25 Nov 2024 16:41:19 +0000
+Message-ID: <359044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359035#issuecomment-2498512418
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359044
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359035`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixos-install-tools
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 1 package failed to build:
-
-- cavalier
-
-  :white_check_mark: 167 packages built:
-
-- ArchiSteamFarm
-- alcom
-- alttpr-opentracker
-- am2rlauncher
-- avalonia
-- avalonia-ilspy
-- azure-functions-core-tools
-- beatsabermodmanager
-- bicep
-- bililiverecorder
-- blendfarm
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- celeste64
-- certdump
-- clps2c-compiler
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- dependency-track
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore
-- dotnet-aspnetcore_6
-- dotnet-aspnetcore_7
-- dotnet-outdated
-- dotnet-repl
-- dotnet-runtime
-- dotnet-runtime_6
-- dotnet-runtime_7
-- dotnet-sdk
-- dotnet-sdk_6
-- dotnet-sdk_7
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.aspnetcore.man
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.runtime.man
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.man
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_8.vmr.man
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.aspnetcore.man
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.runtime.man
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.man
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.dotnet_9.vmr.man
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_7_0_1xx
-- dotnetCorePackages.sdk_7_0_3xx
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_8_0_3xx
-- dotnetCorePackages.sdk_9_0
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- godot_4-mono
-- godot_4-mono.debug
-- godot_4-mono.man
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- radarr
-- readarr
-- recyclarr
-- renode
-- renode-unstable
-- retrospy
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- seq-cli
-- skeditor
-- slskd
-- smtp4dev
-- sonarr
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- tone
-- torrentstream
-- upgrade-assistant
-- vintagestory
-- vrcadvert
-- wasabibackend
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wiseunpacker
-- xivlauncher
-- yafc-ce
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359044
+base-commit: af64a865e434a266032beabaaa1e00222cc16d8e

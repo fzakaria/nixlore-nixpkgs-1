@@ -1,17 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: fix build with GCC 14 and strictDeps
-Date: Mon, 25 Nov 2024 20:07:05 +0000
-Message-ID: <359083.r2459527069@nixpkgs.nixlore.dev>
-In-Reply-To: <359083@nixpkgs.nixlore.dev>
-References: <359083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] wordpress: 6.7 -> 6.7.1
+Date: Mon, 25 Nov 2024 20:08:02 +0000
+Message-ID: <359095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359083#pullrequestreview-2459527069
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359095
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #358426.
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359095
+base-commit: d9f46ff642547daf2463c330e21926d5517e8106

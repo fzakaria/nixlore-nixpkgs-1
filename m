@@ -1,12 +1,12 @@
 From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/buffyboard: init
-Date: Mon, 25 Nov 2024 21:02:51 +0000
-Message-ID: <358941.rc1857342412@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 21:04:48 +0000
+Message-ID: <358941.rc1857344364@nixpkgs.nixlore.dev>
 In-Reply-To: <358941.patch.900bd0d8e620@nixpkgs.nixlore.dev>
 References: <358941@nixpkgs.nixlore.dev> <358941.patch.900bd0d8e620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358941#discussion_r1857342412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358941#discussion_r1857344364
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/hardware/buffyboard.nix b/nixos/modules/services/hardware/buffyboard.nix
 > @@ -0,0 +1,122 @@
 > [...]
+> +# Hence special care is needed if running anything which claims ownership of the display (such as a desktop environment),
+> +# to avoid unwanted input events being triggered during normal desktop operation.
+> +#
+> +# Desktop users are recommended to either:
+> +# 1. Stop buffyboard once your DE is started.
 > +#   e.g. `services.buffyboard.unitConfig.Conflicts = [ "my-de.service" ];`
 > +# 2. Configure your DE to ignore input events from buffyboard (product-id=25209; vendor-id=26214; name=rd)
 > +#   e.g. `echo 'input "26214:25209:rd" events disabled' > ~/.config/sway/config`
-> +
-> +{
-> +  config,
-> +  lib,
-> +  pkgs,
 
-```suggestion
-  pkgs,
-  utils,
-```
+Would it be too much work to implement at least one of these options for every DE in Nixpkgs?

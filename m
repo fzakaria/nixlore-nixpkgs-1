@@ -1,15 +1,15 @@
-From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordzy-cursor-theme: 0.6.0 -> 2.3.0
-Date: Mon, 25 Nov 2024 10:40:47 +0000
-Message-ID: <354971.c2497636633@nixpkgs.nixlore.dev>
-In-Reply-To: <354971@nixpkgs.nixlore.dev>
-References: <354971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.papis: 0.13 -> 0.14
+Date: Mon, 25 Nov 2024 12:00:23 +0000
+Message-ID: <354823.merged.1732536023@nixpkgs.nixlore.dev>
+In-Reply-To: <354823@nixpkgs.nixlore.dev>
+References: <354823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354971#issuecomment-2497636633
-X-GitHub-Login: ejiektpobehuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354823
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexnortung can you take a look, please
+Merged into master as 6cd7910f1a47e6794deb4b839ef3372736ae5604.

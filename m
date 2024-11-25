@@ -1,24 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qt5.qtwebengine: fix build with clang
-Date: Mon, 25 Nov 2024 09:07:47 +0000
-Message-ID: <358759.rc1856186039@nixpkgs.nixlore.dev>
-In-Reply-To: <358759.rc1855951684@nixpkgs.nixlore.dev>
-References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951684@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_lightningcss:_1.28.0_=E2=86=92_1.28.2?=
+Date: Mon, 25 Nov 2024 09:07:49 +0000
+Message-ID: <358926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856186039
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358926
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -180,6 +180,17 @@ let
->        ./qtwebengine-darwin-no-platform-check.patch
->        ./qtwebengine-mac-dont-set-dsymutil-path.patch
->        ./qtwebengine-darwin-checks.patch
-> +    ] ++ lib.optionals stdenv.cc.isClang [
+## Things done
 
-With all that said, there is one main benefit to conditionals: they can avoid rebuilds so that things can go directly to `master`. In this case that could be beneficial as otherwise 24.11 will have a broken Qt 5 WebEngine for a few weeks after release. But frequently people will add conditionals to avoid rebuilds and then not get around to cleaning them up on `staging`, so it’s easier to just tell people to target `staging` directly and skip the conditionals :)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If you want to do the additional effort, then you could retarget this to `master`, keep the conditional, and then send a PR to `staging` after the periodic merge goes through to drop it. But usually things are not so time‐sensitive that they can’t wait a week or two to make the process simpler and avoid a pile‐up of conditionals.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358926
+base-commit: ff57eb8c6cf0980ed165e67c7dbb6ab8560f5a44

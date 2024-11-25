@@ -1,44 +1,49 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Should librocksdb.a include liburing.a?
-Date: Mon, 25 Nov 2024 18:27:18 +0000
-Message-ID: <359072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.fastapi-mail: 1.4.1 -> 1.4.2
+Date: Mon, 25 Nov 2024 18:32:33 +0000
+Message-ID: <359073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359072
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Diff: https://github.com/sabuhish/fastapi-mail/compare/refs/tags/1.4.1...1.4.2
 
-I have experienced a breakage when upgrading from `nixos-24.05` to `nixos-24.11-beta` with respect to `librocksdb.a` linking and `liburing` support. I have explained the issue in:
+Changelog: https://github.com/sabuhish/fastapi-mail/releases/tag/1.4.2
 
-https://github.com/rust-rocksdb/rust-rocksdb/issues/952
+## Things done
 
-which is the affected Rust's wrapper around rocksdb.
-
-In a nutshell, I'm not sure about transitive C/C++ static library linking best practices, and who should take care of `-luring` and where. This might require some coordination between people who understand it better than me.
-
-## Steps To Reproduce
-
-It's a bit complicated, but I hope the issue referenced above explains it well.
-
-
-## Notify maintainers
-
-@adev @magenbluten 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359072
+GitHub: https://github.com/NixOS/nixpkgs/pull/359073
+base-commit: 58334e683a65cf19cde748d4275fe2a2ee243125

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenon: 0.9.1 -> 0.9.3
-Date: Mon, 25 Nov 2024 13:57:25 +0000
-Message-ID: <358987.merged.1732543045@nixpkgs.nixlore.dev>
-In-Reply-To: <358987@nixpkgs.nixlore.dev>
-References: <358987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: fix versionCheckHook
+Date: Mon, 25 Nov 2024 13:58:24 +0000
+Message-ID: <358837.merged.1732543104@nixpkgs.nixlore.dev>
+In-Reply-To: <358837@nixpkgs.nixlore.dev>
+References: <358837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358987
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358837
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a0903c538b3aab2ac8efb8b939a694f57f2d4dc.
+Merged into staging as 4dda04a91a1e3976d25c4f634258f2778d7110e7.

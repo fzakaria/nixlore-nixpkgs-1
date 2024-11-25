@@ -1,13 +1,13 @@
-From: "boldikoller" <boldikoller@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
-Date: Mon, 25 Nov 2024 15:55:32 +0000
-Message-ID: <344225.rc1856862408@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 16:55:17 +0000
+Message-ID: <344225.rc1856954782@nixpkgs.nixlore.dev>
 In-Reply-To: <344225.rc1852970288@nixpkgs.nixlore.dev>
 References: <344225@nixpkgs.nixlore.dev> <344225.rc1852970288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1856862408
-X-GitHub-Login: boldikoller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1856954782
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  stdenv,
 > +  temurin-jre-bin-17,
 
-Alright then, in the name of uniformity I concede.
-
-It would be nice if there was a way to only include the JRE, however. Maybe as an argument to the `openjdk` package in the future? As an override? Ultimately, it's not a big deal, but in this case it basically doubles the download size, which is suboptimal.
+After doing some more digging, I think you might be able to make `jre_minimal` work by overriding it with more modules, like `jre17_minimal.override { modules = [ "java.base" "java.logging" ]; }`. Yes, this is undocumented, yes, this sucks, I'll probably make a separate issue about it

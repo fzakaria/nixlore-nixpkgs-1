@@ -1,83 +1,20 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: add additional tools
-Date: Mon, 25 Nov 2024 19:58:24 +0000
-Message-ID: <359089.patch.046286d6b959@nixpkgs.nixlore.dev>
-In-Reply-To: <359089@nixpkgs.nixlore.dev>
-References: <359089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.pinocchio: Disable test that fails on darwin
+Date: Mon, 25 Nov 2024 19:59:03 +0000
+Message-ID: <359090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359089/commits/046286d6b95930b01a5118844169794cce52e33a
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359090
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #358668.
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index b71bf958f32b..8b53e426a64c 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  aapt,
-   abootimg,
-   acl,
-   apksigcopier,
-@@ -54,6 +55,7 @@
-   openssh,
-   openssl,
-   pdftk,
-+  perl,
-   pgpdump,
-   poppler_utils,
-   procyon,
-@@ -63,6 +65,7 @@
-   sng,
-   sqlite,
-   squashfsTools,
-+  systemdUkify,
-   tcpdump,
-   ubootTools,
-   unzip,
-@@ -136,7 +139,6 @@ python.pkgs.buildPythonApplication rec {
-   #
-   # Still missing these tools:
-   # Android-specific tools:
--  # aapt2
-   # dexdump
-   # Darwin-specific tools:
-   # lipo
-@@ -204,6 +206,7 @@ python.pkgs.buildPythonApplication rec {
-     ])
-     ++ lib.optionals enableBloat (
-       [
-+        aapt
-         abootimg
-         apksigcopier
-         apksigner
-@@ -228,10 +231,12 @@ python.pkgs.buildPythonApplication rec {
-         odt2txt
-         openssh
-         pdftk
-+        perl
-         poppler_utils
-         procyon
-         qemu
-         R
-+        systemdUkify
-         tcpdump
-         ubootTools
-         wabt
-@@ -240,6 +245,7 @@ python.pkgs.buildPythonApplication rec {
-       ]
-       ++ (with python.pkgs; [
-         androguard
-+        black
-         guestfs
-         h5py
-         pdfminer-six
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359090
+base-commit: 55d0916a375421fc6220ce695a6a737865033271

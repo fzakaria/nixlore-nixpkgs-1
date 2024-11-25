@@ -1,17 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radicale: 3.3.0 -> 3.3.1
-Date: Mon, 25 Nov 2024 13:45:54 +0000
-Message-ID: <358813.r2458483593@nixpkgs.nixlore.dev>
-In-Reply-To: <358813@nixpkgs.nixlore.dev>
-References: <358813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.24.2 -> 0.24.3
+Date: Mon, 25 Nov 2024 13:46:29 +0000
+Message-ID: <358830.c2498066588@nixpkgs.nixlore.dev>
+In-Reply-To: <358830@nixpkgs.nixlore.dev>
+References: <358830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358813#pullrequestreview-2458483593
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358830#issuecomment-2498066588
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> License was changed to Apache-2.0 license (asl20).
 
-Reviewed-by: erictapen <erictapen@users.noreply.github.com>
+Fixed.

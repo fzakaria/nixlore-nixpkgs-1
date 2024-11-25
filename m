@@ -1,66 +1,47 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: FreshRSS shows a warning when no extensions are enabled
-Date: Mon, 25 Nov 2024 10:33:58 +0000
-Message-ID: <358947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orca-slicer: fix webkit2gtk
+Date: Mon, 25 Nov 2024 10:34:42 +0000
+Message-ID: <358948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358947
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358948
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Fix : https://github.com/NixOS/nixpkgs/issues/358666
 
-FreshRSS started to log a warning on the top of the page. I think it's because I have no extensions enabled.
-```
+## Things done
 
-Warning: scandir(/nix/store/0h8bgp76lxg0r0wmqsc3nzbv5b0966xc-freshrss-extensions/share/freshrss//extensions): Failed to open directory: No such file or directory in /nix/store/na0drzgsxbkhjfw1mr8i3ihzn79985gd-FreshRSS-1.24.3/lib/Minz/ExtensionManager.php on line 127
-
-Warning: scandir(): (errno 2): No such file or directory in /nix/store/na0drzgsxbkhjfw1mr8i3ihzn79985gd-FreshRSS-1.24.3/lib/Minz/ExtensionManager.php on line 127
-```
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. enable freshrss module without extensions
-2. login
-3. a warning appears
-
-## Expected behavior
-
-No warnings
-
-## Screenshots
-
-![immagine](https://github.com/user-attachments/assets/e9c975b8-7f69-419f-8ce1-6e20625750bf)
-
-## Additional context
-
-## Metadata
-```
-- system: `"x86_64-linux"`
-- host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11beta709319.20e70feebfdb`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.24.10`
-- channels(root): `"home-manager-24.11.tar.gz, nixos-24.11-small, nixos-unstable"`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-## Notify maintainers
-
-@etu @Stunkymonkey
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/358947
+GitHub: https://github.com/NixOS/nixpkgs/pull/358948
+base-commit: 258e563d2cb35cc9d7d9297263ea725791391be2

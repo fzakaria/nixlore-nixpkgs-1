@@ -1,165 +1,249 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] nixos-rebuild-ng: import nix module instead of each individual function
-Date: Mon, 25 Nov 2024 20:10:04 +0000
-Message-ID: <359097.patch.3a080abf135a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] nixos-rebuild-ng: set process.run_wrapper check=True by default
+Date: Mon, 25 Nov 2024 20:10:05 +0000
+Message-ID: <359097.patch.3ef018f5e3e8@nixpkgs.nixlore.dev>
 In-Reply-To: <359097@nixpkgs.nixlore.dev>
 References: <359097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097/commits/3a080abf135ab3b72bb7e4e33bf1a8819c37408c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097/commits/3ef018f5e3e871b388e4a4af6e929a88d18aae71
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/nixos_rebuild/__init__.py             | 49 +++++++------------
- 1 file changed, 18 insertions(+), 31 deletions(-)
+ .../nixos-rebuild-ng/src/nixos_rebuild/models.py |  1 -
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 10 ++--------
+ .../src/nixos_rebuild/process.py                 | 16 ++++++++--------
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py    | 13 -------------
+ 4 files changed, 10 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index d8a0fb4d97d1..a9a7d4d2bef3 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -8,21 +8,8 @@ from subprocess import run
- from tempfile import TemporaryDirectory
- from typing import assert_never
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+index 6fed37cd53ff..51cee3b7c517 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
+@@ -74,7 +74,6 @@ class Flake:
+                 try:
+                     return run_wrapper(
+                         ["uname", "-n"],
+-                        check=True,
+                         capture_output=True,
+                         remote=target_host,
+                     ).stdout.strip()
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 5ba29216b580..f0c328cff4c0 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -36,7 +36,6 @@ def copy_closure(
+             host.host,
+             closure,
+         ],
+-        check=True,
+         extra_env={"NIX_SSHOPTS": " ".join(host.opts)},
+     )
  
-+from . import nix
- from .models import Action, Flake, NRError, Profile
--from .nix import (
--    copy_closure,
--    edit,
--    find_file,
--    get_nixpkgs_rev,
--    list_generations,
--    nixos_build,
--    nixos_build_flake,
--    rollback,
--    rollback_temporary_profile,
--    set_profile,
--    switch_to_configuration,
--    upgrade_channels,
--)
- from .process import Remote, cleanup_ssh
- from .utils import flags_to_dict, info
+@@ -171,7 +170,6 @@ def get_generations(
+         r = run_wrapper(
+             ["nix-env", "-p", profile.path, "--list-generations"],
+             stdout=PIPE,
+-            check=True,
+             remote=target_host,
+             sudo=sudo,
+         )
+@@ -216,7 +214,6 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
+             configuration_revision = run_wrapper(
+                 [generation_path / "sw/bin/nixos-version", "--configuration-revision"],
+                 capture_output=True,
+-                check=True,
+             ).stdout.strip()
+         except (CalledProcessError, IOError):
+             configuration_revision = "Unknown"
+@@ -260,7 +257,7 @@ def nixos_build(
+     else:
+         run_args = ["nix-build", "<nixpkgs/nixos>", "--attr", attr]
+     run_args += dict_to_flags(nix_flags)
+-    r = run_wrapper(run_args, check=True, stdout=PIPE)
++    r = run_wrapper(run_args, stdout=PIPE)
+     return Path(r.stdout.strip())
  
-@@ -206,7 +193,7 @@ def execute(argv: list[str]) -> None:
-     flake = Flake.from_arg(args.flake, target_host)
  
-     if args.upgrade or args.upgrade_all:
--        upgrade_channels(bool(args.upgrade_all))
-+        nix.upgrade_channels(bool(args.upgrade_all))
+@@ -281,7 +278,7 @@ def nixos_build_flake(
+         f"{flake}.config.system.build.{attr}",
+         *dict_to_flags(flake_flags),
+     ]
+-    r = run_wrapper(run_args, check=True, stdout=PIPE)
++    r = run_wrapper(run_args, stdout=PIPE)
+     return Path(r.stdout.strip())
  
-     action = Action(args.action)
-     # Only run shell scripts from the Nixpkgs tree if the action is
-@@ -216,8 +203,8 @@ def execute(argv: list[str]) -> None:
-     # untrusted tree.
-     can_run = action in (Action.SWITCH, Action.BOOT, Action.TEST)
-     if can_run and not flake:
--        nixpkgs_path = find_file("nixpkgs", **build_flags)
--        rev = get_nixpkgs_rev(nixpkgs_path)
-+        nixpkgs_path = nix.find_file("nixpkgs", **build_flags)
-+        rev = nix.get_nixpkgs_rev(nixpkgs_path)
-         if nixpkgs_path and rev:
-             (nixpkgs_path / ".version-suffix").write_text(rev)
  
-@@ -225,26 +212,26 @@ def execute(argv: list[str]) -> None:
-         case Action.SWITCH | Action.BOOT:
-             info("building the system configuration...")
-             if args.rollback:
--                path_to_config = rollback(profile, target_host, sudo=args.sudo)
-+                path_to_config = nix.rollback(profile, target_host, sudo=args.sudo)
-             else:
-                 if flake:
--                    path_to_config = nixos_build_flake(
-+                    path_to_config = nix.nixos_build_flake(
-                         "toplevel",
-                         flake,
-                         no_link=True,
-                         **flake_build_flags,
-                     )
-                 else:
--                    path_to_config = nixos_build(
-+                    path_to_config = nix.nixos_build(
-                         "system",
-                         args.attr,
-                         args.file,
-                         no_out_link=True,
-                         **build_flags,
-                     )
--                copy_closure(path_to_config, target_host, **copy_flags)
--                set_profile(profile, path_to_config, target_host, sudo=args.sudo)
--            switch_to_configuration(
-+                nix.copy_closure(path_to_config, target_host, **copy_flags)
-+                nix.set_profile(profile, path_to_config, target_host, sudo=args.sudo)
-+            nix.switch_to_configuration(
-                 path_to_config,
-                 action,
-                 target_host,
-@@ -258,7 +245,7 @@ def execute(argv: list[str]) -> None:
-             if args.rollback:
-                 if action not in (Action.TEST, Action.BUILD):
-                     raise NRError(f"--rollback is incompatible with '{action}'")
--                maybe_path_to_config = rollback_temporary_profile(
-+                maybe_path_to_config = nix.rollback_temporary_profile(
-                     profile,
-                     target_host,
-                     sudo=args.sudo,
-@@ -268,7 +255,7 @@ def execute(argv: list[str]) -> None:
-                 else:
-                     raise NRError("could not find previous generation")
-             elif flake:
--                path_to_config = nixos_build_flake(
-+                path_to_config = nix.nixos_build_flake(
-                     "toplevel",
-                     flake,
-                     keep_going=True,
-@@ -276,7 +263,7 @@ def execute(argv: list[str]) -> None:
-                     **flake_build_flags,
-                 )
-             else:
--                path_to_config = nixos_build(
-+                path_to_config = nix.nixos_build(
-                     "system",
-                     args.attr,
-                     args.file,
-@@ -285,7 +272,7 @@ def execute(argv: list[str]) -> None:
-                     **build_flags,
-                 )
-             if action in (Action.TEST, Action.DRY_ACTIVATE):
--                switch_to_configuration(
-+                nix.switch_to_configuration(
-                     path_to_config,
-                     action,
-                     target_host,
-@@ -296,14 +283,14 @@ def execute(argv: list[str]) -> None:
-             info("building the system configuration...")
-             attr = "vm" if action == Action.BUILD_VM else "vmWithBootLoader"
-             if flake:
--                path_to_config = nixos_build_flake(
-+                path_to_config = nix.nixos_build_flake(
-                     attr,
-                     flake,
-                     keep_going=True,
-                     **flake_build_flags,
-                 )
-             else:
--                path_to_config = nixos_build(
-+                path_to_config = nix.nixos_build(
-                     attr,
-                     args.attr,
-                     args.file,
-@@ -313,11 +300,11 @@ def execute(argv: list[str]) -> None:
-             vm_path = next(path_to_config.glob("bin/run-*-vm"), "./result/bin/run-*-vm")
-             print(f"Done. The virtual machine can be started by running '{vm_path}'")
-         case Action.EDIT:
--            edit(flake, **flake_build_flags)
-+            nix.edit(flake, **flake_build_flags)
-         case Action.DRY_RUN:
-             assert False, "DRY_RUN should be a DRY_BUILD alias"
-         case Action.LIST_GENERATIONS:
--            generations = list_generations(profile)
-+            generations = nix.list_generations(profile)
-             if args.json:
-                 print(json.dumps(generations, indent=2))
-             else:
+@@ -289,7 +286,6 @@ def rollback(profile: Profile, target_host: Remote | None, sudo: bool) -> Path:
+     "Rollback Nix profile, like one created by `nixos-rebuild switch`."
+     run_wrapper(
+         ["nix-env", "--rollback", "-p", profile.path],
+-        check=True,
+         remote=target_host,
+         sudo=sudo,
+     )
+@@ -329,7 +325,6 @@ def set_profile(
+     "Set a path as the current active Nix profile."
+     run_wrapper(
+         ["nix-env", "-p", profile.path, "--set", path_to_config],
+-        check=True,
+         remote=target_host,
+         sudo=sudo,
+     )
+@@ -361,7 +356,6 @@ def switch_to_configuration(
+     run_wrapper(
+         [path_to_config / "bin/switch-to-configuration", str(action)],
+         extra_env={"NIXOS_INSTALL_BOOTLOADER": "1" if install_bootloader else "0"},
+-        check=True,
+         remote=target_host,
+         sudo=sudo,
+     )
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+index 2b23e88a2dbc..e53f46ff8626 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+@@ -8,13 +8,6 @@ from pathlib import Path
+ from typing import Self, Sequence, TypedDict, Unpack
+ 
+ 
+-# Not exhaustive, but we can always extend it later.
+-class RunKwargs(TypedDict, total=False):
+-    capture_output: bool
+-    stderr: int | None
+-    stdout: int | None
+-
+-
+ @dataclass(frozen=True)
+ class Remote:
+     host: str
+@@ -46,6 +39,13 @@ class Remote:
+             return None
+ 
+ 
++# Not exhaustive, but we can always extend it later.
++class RunKwargs(TypedDict, total=False):
++    capture_output: bool
++    stderr: int | None
++    stdout: int | None
++
++
+ def cleanup_ssh(tmp_dir: Path) -> None:
+     "Close SSH ControlMaster connection."
+     for ctrl in tmp_dir.glob("ssh-*"):
+@@ -55,7 +55,7 @@ def cleanup_ssh(tmp_dir: Path) -> None:
+ def run_wrapper(
+     args: Sequence[str | bytes | os.PathLike[str] | os.PathLike[bytes]],
+     *,
+-    check: bool,  # make it explicit so we always know if the code is handling errors
++    check: bool = True,
+     extra_env: dict[str, str] | None = None,
+     remote: Remote | None = None,
+     sudo: bool = False,
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index ac70bf00dfe8..8234f0ff98f9 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -22,7 +22,6 @@ def test_copy_closure(mock_run: Any) -> None:
+     n.copy_closure(closure, target_host)
+     mock_run.assert_called_with(
+         ["nix-copy-closure", "--to", "user@host", closure],
+-        check=True,
+         extra_env={"NIX_SSHOPTS": "--ssh opt"},
+     )
+ 
+@@ -220,7 +219,6 @@ def test_nixos_build_flake(mock_run: Any) -> None:
+             "--nix-flag",
+             "foo",
+         ],
+-        check=True,
+         stdout=PIPE,
+     )
+ 
+@@ -234,28 +232,24 @@ def test_nixos_build(mock_run: Any, monkeypatch: Any) -> None:
+     assert n.nixos_build("attr", None, None, nix_flag="foo") == Path("/path/to/file")
+     mock_run.assert_called_with(
+         ["nix-build", "<nixpkgs/nixos>", "--attr", "attr", "--nix-flag", "foo"],
+-        check=True,
+         stdout=PIPE,
+     )
+ 
+     n.nixos_build("attr", "preAttr", "file")
+     mock_run.assert_called_with(
+         ["nix-build", "file", "--attr", "preAttr.attr"],
+-        check=True,
+         stdout=PIPE,
+     )
+ 
+     n.nixos_build("attr", None, "file", no_out_link=True)
+     mock_run.assert_called_with(
+         ["nix-build", "file", "--attr", "attr", "--no-out-link"],
+-        check=True,
+         stdout=PIPE,
+     )
+ 
+     n.nixos_build("attr", "preAttr", None, no_out_link=False, keep_going=True)
+     mock_run.assert_called_with(
+         ["nix-build", "default.nix", "--attr", "preAttr.attr", "--keep-going"],
+-        check=True,
+         stdout=PIPE,
+     )
+ 
+@@ -270,7 +264,6 @@ def test_rollback(mock_run: Any, tmp_path: Path) -> None:
+     assert n.rollback(profile, None, False) == profile.path
+     mock_run.assert_called_with(
+         ["nix-env", "--rollback", "-p", path],
+-        check=True,
+         remote=None,
+         sudo=False,
+     )
+@@ -279,7 +272,6 @@ def test_rollback(mock_run: Any, tmp_path: Path) -> None:
+     assert n.rollback(profile, target_host, True) == profile.path
+     mock_run.assert_called_with(
+         ["nix-env", "--rollback", "-p", path],
+-        check=True,
+         remote=target_host,
+         sudo=True,
+     )
+@@ -312,7 +304,6 @@ def test_rollback_temporary_profile(tmp_path: Path) -> None:
+                 "--list-generations",
+             ],
+             stdout=PIPE,
+-            check=True,
+             remote=None,
+             sudo=False,
+         )
+@@ -330,7 +321,6 @@ def test_rollback_temporary_profile(tmp_path: Path) -> None:
+                 "--list-generations",
+             ],
+             stdout=PIPE,
+-            check=True,
+             remote=target_host,
+             sudo=True,
+         )
+@@ -353,7 +343,6 @@ def test_set_profile(mock_run: Any) -> None:
+ 
+     mock_run.assert_called_with(
+         ["nix-env", "-p", profile_path, "--set", config_path],
+-        check=True,
+         remote=None,
+         sudo=False,
+     )
+@@ -378,7 +367,6 @@ def test_switch_to_configuration(mock_run: Any, monkeypatch: Any) -> None:
+     mock_run.assert_called_with(
+         [profile_path / "bin/switch-to-configuration", "switch"],
+         extra_env={"NIXOS_INSTALL_BOOTLOADER": "0"},
+-        check=True,
+         sudo=False,
+         remote=None,
+     )
+@@ -416,7 +404,6 @@ def test_switch_to_configuration(mock_run: Any, monkeypatch: Any) -> None:
+             "test",
+         ],
+         extra_env={"NIXOS_INSTALL_BOOTLOADER": "1"},
+-        check=True,
+         sudo=True,
+         remote=target_host,
+     )

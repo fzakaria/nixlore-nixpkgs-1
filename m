@@ -1,63 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.librouteros: 3.2.1 -> 3.3.0
-Date: Mon, 25 Nov 2024 11:40:05 +0000
-Message-ID: <358963.patch.6c74308bfc5d@nixpkgs.nixlore.dev>
-In-Reply-To: <358963@nixpkgs.nixlore.dev>
-References: <358963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.cyclopts: 3.0.1 -> 3.1.0
+Date: Mon, 25 Nov 2024 11:40:12 +0000
+Message-ID: <358964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358963/commits/6c74308bfc5de56de1bede90bb4766ca193cf6c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358964
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/luqasz/librouteros/blob/3.3.0/CHANGELOG.rst
----
- .../python-modules/librouteros/default.nix          | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Diff: https://github.com/BrianPugh/cyclopts/compare/refs/tags/v3.0.1...v3.1.0
 
-diff --git a/pkgs/development/python-modules/librouteros/default.nix b/pkgs/development/python-modules/librouteros/default.nix
-index 8db1f4a3356e..c1892e247860 100644
---- a/pkgs/development/python-modules/librouteros/default.nix
-+++ b/pkgs/development/python-modules/librouteros/default.nix
-@@ -5,12 +5,13 @@
-   pytest-xdist,
-   pytest7CheckHook,
-   pythonOlder,
--  setuptools,
-+  poetry-core,
-+  toml,
- }:
- 
- buildPythonPackage rec {
-   pname = "librouteros";
--  version = "3.2.1";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,10 +20,12 @@ buildPythonPackage rec {
-     owner = "luqasz";
-     repo = "librouteros";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VwpZ1RY6Sul7xvWY7ZoOxZ7KgbRmKRwcVdF9e2b3f6Q=";
-+    hash = "sha256-dbeKJ3iG0eEW+sJJoZmQXyUad6mPhIlCAdJyQZT+CCQ=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [ toml ];
- 
-   nativeCheckInputs = [
-     pytest-xdist
-@@ -47,7 +50,7 @@ buildPythonPackage rec {
-     description = "Python implementation of the MikroTik RouterOS API";
-     homepage = "https://librouteros.readthedocs.io/";
-     changelog = "https://github.com/luqasz/librouteros/blob/${version}/CHANGELOG.rst";
--    license = with licenses; [ gpl2Only ];
-+    license = licenses.gpl2Only;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v3.1.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358964
+base-commit: 073e31e9b91e62423b0ad93cbd0b184b4f743092

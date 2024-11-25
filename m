@@ -1,70 +1,48 @@
-From: "yellowhat" <yellowhat46@gmail.com>
+From: "PauKaifler" <PauKaifler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wl-clipboard-rs: add man pages and shell completions
-Date: Mon, 25 Nov 2024 14:38:23 +0000
-Message-ID: <359015.patch.e01c3b9ff3ca@nixpkgs.nixlore.dev>
-In-Reply-To: <359015@nixpkgs.nixlore.dev>
-References: <359015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] typespec: init at 0.64.0
+Date: Mon, 25 Nov 2024 14:39:32 +0000
+Message-ID: <359016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359015/commits/e01c3b9ff3ca83f114daf4e6042c227430e893aa
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359016
+X-GitHub-Login: PauKaifler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-clipboard-rs/package.nix | 24 +++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+This PR adds [typespec](https://github.com/microsoft/typespec), a compiler with included language server for defining API shapes for REST, OpenAPI, gRPC and others.
+We have been using this derivation at work for some time and it worked well.
 
-diff --git a/pkgs/by-name/wl/wl-clipboard-rs/package.nix b/pkgs/by-name/wl/wl-clipboard-rs/package.nix
-index 326774c3ca42..2483c485be06 100644
---- a/pkgs/by-name/wl/wl-clipboard-rs/package.nix
-+++ b/pkgs/by-name/wl/wl-clipboard-rs/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
-+, installShellFiles
- , pkg-config
- , wayland
- , withNativeLibs ? false
-@@ -26,11 +27,15 @@ rustPlatform.buildRustPackage rec {
-     "--features=native_lib"
-   ];
- 
--  nativeBuildInputs = lib.optionals withNativeLibs [
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ] ++ lib.optionals withNativeLibs [
-     pkg-config
-   ];
- 
--  buildInputs = lib.optionals withNativeLibs [
-+  buildInputs = [
-+    installShellFiles
-+  ]++ lib.optionals withNativeLibs [
-     wayland
-   ];
- 
-@@ -47,6 +52,21 @@ rustPlatform.buildRustPackage rec {
-     "--skip=tests::copy::copy_test"
-   ];
- 
-+  postInstall = ''
-+    installManPage target/man/wl-copy.1
-+    installManPage target/man/wl-paste.1
-+
-+    installShellCompletion --cmd wl-copy \
-+      --bash target/completions/wl-copy.bash \
-+      --fish target/completions/wl-copy.fish \
-+      --zsh target/completions/_wl-copy
-+
-+    installShellCompletion --cmd wl-paste \
-+      --bash target/completions/wl-paste.bash \
-+      --fish target/completions/wl-paste.fish \
-+      --zsh target/completions/_wl-paste
-+  '';
-+
-   meta = with lib; {
-     description = "Command-line copy/paste utilities for Wayland, written in Rust";
-     homepage = "https://github.com/YaLTeR/wl-clipboard-rs";
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359016
+base-commit: 93480463fd440c923393316ab5b126448efd7689

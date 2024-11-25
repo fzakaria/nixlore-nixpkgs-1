@@ -1,15 +1,197 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ollama_0.3.12_=E2=86=92_0.4.0?=
-Date: Mon, 25 Nov 2024 10:16:08 +0000
-Message-ID: <354099.closed.1732529768@nixpkgs.nixlore.dev>
-In-Reply-To: <354099@nixpkgs.nixlore.dev>
-References: <354099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cachecontrol: 0.14.0 -> 0.14.1
+Date: Mon, 25 Nov 2024 14:35:03 +0000
+Message-ID: <354297.c2498190622@nixpkgs.nixlore.dev>
+In-Reply-To: <354297@nixpkgs.nixlore.dev>
+References: <354297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354099
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354297#issuecomment-2498190622
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354297`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- spring
+- springLobby
+
+  :white_check_mark: 167 packages built:
+
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- ayu-theme-gtk
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- cinnamon-screensaver
+- clevis
+- clevis.man
+- coreboot-configurator
+- cwltool
+- cwltool.dist
+- dblatexFull
+- diagrams-as-code
+- diagrams-as-code.dist
+- disorderfs
+- emojione
+- fim
+- find-billy
+- hackneyed
+- hikounomizu
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- iso-flags-png-320x240
+- k40-whisperer
+- kakounePlugins.rep
+- luksmeta
+- lyra-cursors
+- mate.mate-panel-with-applets
+- mate.mate-utils
+- material-cursors
+- mojave-gtk-theme
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- pop-gtk-theme
+- python311Packages.cachecontrol
+- python311Packages.cachecontrol.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.mkdocs-rss-plugin
+- python311Packages.mkdocs-rss-plugin.dist
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.osc-diagram
+- python311Packages.osc-diagram.dist
+- python311Packages.pywebcopy
+- python311Packages.pywebcopy.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python312Packages.cachecontrol
+- python312Packages.cachecontrol.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.mkdocs-rss-plugin
+- python312Packages.mkdocs-rss-plugin.dist
+- python312Packages.orange-canvas-core
+- python312Packages.orange-canvas-core.dist
+- python312Packages.orange-widget-base
+- python312Packages.orange-widget-base.dist
+- python312Packages.orange3
+- python312Packages.orange3.dist
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- python312Packages.pywebcopy
+- python312Packages.pywebcopy.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+- sherlock
+- sherlock.dist
+- tang
+- tang.man
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui

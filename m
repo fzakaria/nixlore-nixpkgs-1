@@ -1,23 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uwsm: prefer user env binaries at runtime
-Date: Mon, 25 Nov 2024 16:30:37 +0000
-Message-ID: <358883.r2458928993@nixpkgs.nixlore.dev>
-In-Reply-To: <358883@nixpkgs.nixlore.dev>
-References: <358883@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.eio:_1.1_?= =?utf-8?q?=E2=86=92_1.2?=
+Date: Mon, 25 Nov 2024 16:30:38 +0000
+Message-ID: <359041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358883#pullrequestreview-2458928993
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359041
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #358430.
 
-This is a clear improvement over the status quo but the PATH wrapping needs to go entirely. 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-If UWSM has runtime executable dependencies, their paths should be passed explicitly at configure time or taken from a separate PATH environment variable that is not passed to the compositor etc.
-
-Actually, why does UWSM pass PATH at all? That does not sound sane to me; the PATH for systemd services has nothing to do with what the PATH for the user session.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359041
+base-commit: a9330c1d44af174c63cc69d28dfe1098643d497c

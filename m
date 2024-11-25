@@ -1,47 +1,120 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] horizon-eda: fix build
-Date: Mon, 25 Nov 2024 08:04:16 +0000
-Message-ID: <358910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] horizon-eda: nixfmt
+Date: Mon, 25 Nov 2024 08:04:17 +0000
+Message-ID: <358910.patch.8f1334f790fc@nixpkgs.nixlore.dev>
+In-Reply-To: <358910@nixpkgs.nixlore.dev>
+References: <358910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358910/commits/8f1334f790fcb5ab0e23839828cb06cf5ecb1419
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ho/horizon-eda/base.nix    | 48 +++++++++++++------------
+ pkgs/by-name/ho/horizon-eda/package.nix | 23 +++++++-----
+ 2 files changed, 41 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358910
-base-commit: e15fcb16cfb999ed2e0315bea41b6d218ef1af35
+diff --git a/pkgs/by-name/ho/horizon-eda/base.nix b/pkgs/by-name/ho/horizon-eda/base.nix
+index d39fc83823a2..4e504a0027b8 100644
+--- a/pkgs/by-name/ho/horizon-eda/base.nix
++++ b/pkgs/by-name/ho/horizon-eda/base.nix
+@@ -1,21 +1,22 @@
+-{ lib
+-, cmake
+-, cppzmq
+-, curl
+-, fetchFromGitHub
+-, glm
+-, gtkmm3
+-, libarchive
+-, libepoxy
+-, libgit2
+-, librsvg
+-, libuuid
+-, meson
+-, ninja
+-, opencascade-occt_7_6
+-, pkg-config
+-, podofo
+-, sqlite
++{
++  lib,
++  cmake,
++  cppzmq,
++  curl,
++  fetchFromGitHub,
++  glm,
++  gtkmm3,
++  libarchive,
++  libepoxy,
++  libgit2,
++  librsvg,
++  libuuid,
++  meson,
++  ninja,
++  opencascade-occt_7_6,
++  pkg-config,
++  podofo,
++  sqlite,
+ }:
+ let
+   opencascade-occt = opencascade-occt_7_6;
+@@ -56,11 +57,14 @@ rec {
+ 
+   CASROOT = opencascade-occt;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Free EDA software to develop printed circuit boards";
+     homepage = "https://horizon-eda.org";
+-    maintainers = with maintainers; [ guserav jue89 ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [
++      guserav
++      jue89
++    ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
+   };
+ }
+diff --git a/pkgs/by-name/ho/horizon-eda/package.nix b/pkgs/by-name/ho/horizon-eda/package.nix
+index 40a91937f07f..92ebc186e8fa 100644
+--- a/pkgs/by-name/ho/horizon-eda/package.nix
++++ b/pkgs/by-name/ho/horizon-eda/package.nix
+@@ -1,17 +1,24 @@
+-{ stdenv
+-, boost
+-, callPackage
+-, coreutils
+-, libspnav
+-, python3
+-, wrapGAppsHook3
++{
++  stdenv,
++  boost,
++  callPackage,
++  coreutils,
++  libspnav,
++  python3,
++  wrapGAppsHook3,
+ }:
+ 
+ let
+   base = callPackage ./base.nix { };
+ in
+ stdenv.mkDerivation rec {
+-  inherit (base) pname version src meta CASROOT;
++  inherit (base)
++    pname
++    version
++    src
++    meta
++    CASROOT
++    ;
+ 
+   # provide base for python module
+   passthru = {

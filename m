@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.stable-baselines3: init at 2.3.2
-Date: Mon, 25 Nov 2024 17:01:59 +0000
-Message-ID: <359008.c2498563893@nixpkgs.nixlore.dev>
-In-Reply-To: <359008@nixpkgs.nixlore.dev>
-References: <359008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstdcxx5: remove
+Date: Mon, 25 Nov 2024 17:02:19 +0000
+Message-ID: <358909.r2459017181@nixpkgs.nixlore.dev>
+In-Reply-To: <358909@nixpkgs.nixlore.dev>
+References: <358909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359008#issuecomment-2498563893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358909#pullrequestreview-2459017181
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.stable-baselines3
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

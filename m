@@ -1,21 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Mon, 25 Nov 2024 22:03:53 +0000
-Message-ID: <357053.r2459663443@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_jellyfin{,-web}:_10.10.1_=E2=86=92_10.10.2_?= =?utf-8?q?=E2=86=92_10.10.3?=
+Date: Mon, 25 Nov 2024 22:31:26 +0000
+Message-ID: <356897.r2459760816@nixpkgs.nixlore.dev>
+In-Reply-To: <356897@nixpkgs.nixlore.dev>
+References: <356897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#pullrequestreview-2459663443
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356897#pullrequestreview-2459760816
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found a few more cases of `source $stdenv/setup` outside `pkgs/`. Added fixes for the simple ones, but still need to look into the last two commits I added.
+Approved.
 
-FTR: I can't make any sense of this at all, yet, will probably leave it out of this PR:
+Looks good, thanks!
 
-https://github.com/NixOS/nixpkgs/blob/d225878f0f482617b5388450932ade6ec6927149/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch#L53
+Tested by building the `smoke-test`, and running the smoke-test interactively for a few minutes.
 
-Putting in on draft until I looked at the last two commits again.
+---
+
+Result of `nixpkgs-review pr 356897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- jellyfin
+- jellyfin-web
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: set meta.mainProgram to systemctl
-Date: Mon, 25 Nov 2024 15:38:36 +0000
-Message-ID: <359011.r2458806143@nixpkgs.nixlore.dev>
-In-Reply-To: <359011@nixpkgs.nixlore.dev>
-References: <359011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zip: fix build with GCC 14
+Date: Mon, 25 Nov 2024 15:39:03 +0000
+Message-ID: <359020.c2498360398@nixpkgs.nixlore.dev>
+In-Reply-To: <359020@nixpkgs.nixlore.dev>
+References: <359020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359011#pullrequestreview-2458806143
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359020#issuecomment-2498360398
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is fine, if unlikely to be that useful.
+> Wouldn't just dropping the optimization flag work?
+
+That would be equivalent to `-O0`, right? Though it looks a bit cleaner.

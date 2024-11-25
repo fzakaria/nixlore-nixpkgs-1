@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] various: fix build with GCC 14
-Date: Sun, 24 Nov 2024 23:42:26 +0000
-Message-ID: <357774.rc1855583735@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 00:05:00 +0000
+Message-ID: <357774.rc1855634851@nixpkgs.nixlore.dev>
 In-Reply-To: <357774.rc1855572739@nixpkgs.nixlore.dev>
 References: <357774@nixpkgs.nixlore.dev> <357774.rc1855572739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#discussion_r1855583735
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#discussion_r1855634851
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      pkgs.zstd
 > +    ];
 
-Switching it over seems like the best idea. I think that we don’t want the MySQL server in the MariaDB server’s build closure, and probably don’t want MySQL stuff in the desktop closure at all :)
-
-Of course I’m assuming that `DBD::MariaDB` builds…
+it builds. I switched it over a a few days ago when building but thought that `mytop.sh` only supported the `mysql` version so didn't move forward -- looking over it again I misread the `mytop.sh` code, but like @FliegendeWurst implies, testing that it works is the hard part.

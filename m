@@ -1,29 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qt5.qtwebengine: fix build with clang
-Date: Mon, 25 Nov 2024 09:23:01 +0000
-Message-ID: <358759.rc1856212191@nixpkgs.nixlore.dev>
-In-Reply-To: <358759.rc1855951017@nixpkgs.nixlore.dev>
-References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codecompanion-nvim: init at 2024-11-24
+Date: Mon, 25 Nov 2024 09:23:02 +0000
+Message-ID: <358913.merged.1732526582@nixpkgs.nixlore.dev>
+In-Reply-To: <358913@nixpkgs.nixlore.dev>
+References: <358913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856212191
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358913
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -180,6 +180,17 @@ let
-> [...]
-> +      # to include the upstream fixes: https://github.com/harfbuzz/harfbuzz/commit/d88269c827895b38f99f7cf741fa60210d4d5169
-> +      # See https://trac.macports.org/ticket/70850
-> +      (fetchpatch {
-> +          name = "patch-qtwebengine_hb-ft.cc_error.patch";
-> +          url = "https://github.com/macports/macports-ports/commit/a9ba31ffe6bdd86b9c13737aa583e7c003f1fb58.patch";
-> +          sha256 = "sha256-8e5mi257MEDUrjYn1jb4VjHP8C3EYWXlNkkFTdpD+Oo=";
-> +          includes = [ "aqua/qt5/files/patch-qtwebengine_hb-ft.cc_error.diff" ];
-> +        })
-
-@emilazy Fetchurl also does not work, see latest commit again. I don't know why.
-
-EDIT: Is it because of the timestamps at the end of the path and thus it cannot find the correct file?
+Merged into master as 700701eb67d4cdfbe9f1d47aaa3dc9f5fcbd394a.

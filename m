@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.scrapy: 2.11.2 -> 2.12.0
-Date: Mon, 25 Nov 2024 20:30:27 +0000
-Message-ID: <357022.c2498972683@nixpkgs.nixlore.dev>
-In-Reply-To: <357022@nixpkgs.nixlore.dev>
-References: <357022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter_rust_bridge_codegen: init a 2.6.0
+Date: Mon, 25 Nov 2024 20:33:28 +0000
+Message-ID: <356576.rc1857311295@nixpkgs.nixlore.dev>
+In-Reply-To: <356576.patch.de031293aa0f@nixpkgs.nixlore.dev>
+References: <356576@nixpkgs.nixlore.dev> <356576.patch.de031293aa0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357022#issuecomment-2498972683
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356576#discussion_r1857311295
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait until https://github.com/scrapy-plugins/scrapy-deltafetch/pull/50 is merged.
+> diff --git a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  logLevel = "debug";
+> +  checkFlags = [
+> +    # Disabled because these tests need a different version of anyhow than the package itself
+> +    "--skip=tests::test_execute_generate_on_frb_example_dart_minimal"
+> +    "--skip=tests::test_execute_generate_on_frb_example_pure_dart"
+> +  ];
+> +
+> +  meta = {
+
+Please set `mainProgram` if applicable

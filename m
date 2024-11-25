@@ -1,132 +1,86 @@
-From: "Greaka" <git@greaka.de>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio: 2.0.20 -> 2.0.21
-Date: Mon, 25 Nov 2024 14:55:25 +0000
-Message-ID: <359022.patch.2d545bfee669@nixpkgs.nixlore.dev>
-In-Reply-To: <359022@nixpkgs.nixlore.dev>
-References: <359022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia-chameleon-gnupg: set meta.mainProgram
+Date: Mon, 25 Nov 2024 14:57:01 +0000
+Message-ID: <359023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359022/commits/2d545bfee669dbe76898b5fece34c63cb5f68379
-X-GitHub-Login: greaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359023
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/versions.json | 64 +++++++++++++-------------
- 1 file changed, 32 insertions(+), 32 deletions(-)
+As I understand the purpose of the package, sequoia-chameleon-gnupg will have a subset of features of gnupg.
+So, gnupg includes many programs but clarifies that `gpg` is the main one.
+Can we also specify `gpg-sq` by default?
 
-diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
-index eafd273d20ce..356cb38418ee 100644
---- a/pkgs/by-name/fa/factorio/versions.json
-+++ b/pkgs/by-name/fa/factorio/versions.json
-@@ -3,25 +3,25 @@
-     "alpha": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.20.tar.xz"
-+          "factorio_linux_2.0.21.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.20.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.21.tar.xz",
-         "needsAuth": true,
--        "sha256": "999247294680f67b29ea4758014e8337069dccc19f8f3808a99f45d8213972b0",
-+        "sha256": "275e0d78d0671da28cf1fbc8d07c99239600ba2fe475ea49ce93436258cf6901",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.20/alpha/linux64",
--        "version": "2.0.20"
-+        "url": "https://factorio.com/get-download/2.0.21/alpha/linux64",
-+        "version": "2.0.21"
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio_linux_2.0.20.tar.xz"
-+          "factorio_linux_2.0.21.tar.xz"
-         ],
--        "name": "factorio_alpha_x64-2.0.20.tar.xz",
-+        "name": "factorio_alpha_x64-2.0.21.tar.xz",
-         "needsAuth": true,
--        "sha256": "999247294680f67b29ea4758014e8337069dccc19f8f3808a99f45d8213972b0",
-+        "sha256": "275e0d78d0671da28cf1fbc8d07c99239600ba2fe475ea49ce93436258cf6901",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.20/alpha/linux64",
--        "version": "2.0.20"
-+        "url": "https://factorio.com/get-download/2.0.21/alpha/linux64",
-+        "version": "2.0.21"
-       }
-     },
-     "demo": {
-@@ -51,51 +51,51 @@
-     "expansion": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.20.tar.xz"
-+          "factorio-space-age_linux_2.0.21.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.20.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.21.tar.xz",
-         "needsAuth": true,
--        "sha256": "cbc6e70985295b078fec8b9ce759fbf8a68ac157fcc7bbead934a9c3108d997f",
-+        "sha256": "55a55ae2bca596b8f4a2b8f72deb543d9b494d8f030f394efa4fd6d9bb0a9802",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.20/expansion/linux64",
--        "version": "2.0.20"
-+        "url": "https://factorio.com/get-download/2.0.21/expansion/linux64",
-+        "version": "2.0.21"
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio-space-age_linux_2.0.20.tar.xz"
-+          "factorio-space-age_linux_2.0.21.tar.xz"
-         ],
--        "name": "factorio_expansion_x64-2.0.20.tar.xz",
-+        "name": "factorio_expansion_x64-2.0.21.tar.xz",
-         "needsAuth": true,
--        "sha256": "cbc6e70985295b078fec8b9ce759fbf8a68ac157fcc7bbead934a9c3108d997f",
-+        "sha256": "55a55ae2bca596b8f4a2b8f72deb543d9b494d8f030f394efa4fd6d9bb0a9802",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.20/expansion/linux64",
--        "version": "2.0.20"
-+        "url": "https://factorio.com/get-download/2.0.21/expansion/linux64",
-+        "version": "2.0.21"
-       }
-     },
-     "headless": {
-       "experimental": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.20.tar.xz",
--          "factorio_headless_x64_2.0.20.tar.xz"
-+          "factorio-headless_linux_2.0.21.tar.xz",
-+          "factorio_headless_x64_2.0.21.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.20.tar.xz",
-+        "name": "factorio_headless_x64-2.0.21.tar.xz",
-         "needsAuth": false,
--        "sha256": "c4a901f2f1dbedbb41654560db4c6fab683a30c20334e805d4ef740c0416515a",
-+        "sha256": "1d6d2785006d6a8d9d5fdcdaa7097a189ec35ba95f3521025dc4e046f7a1398e",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.20/headless/linux64",
--        "version": "2.0.20"
-+        "url": "https://factorio.com/get-download/2.0.21/headless/linux64",
-+        "version": "2.0.21"
-       },
-       "stable": {
-         "candidateHashFilenames": [
--          "factorio-headless_linux_2.0.20.tar.xz",
--          "factorio_headless_x64_2.0.20.tar.xz"
-+          "factorio-headless_linux_2.0.21.tar.xz",
-+          "factorio_headless_x64_2.0.21.tar.xz"
-         ],
--        "name": "factorio_headless_x64-2.0.20.tar.xz",
-+        "name": "factorio_headless_x64-2.0.21.tar.xz",
-         "needsAuth": false,
--        "sha256": "c4a901f2f1dbedbb41654560db4c6fab683a30c20334e805d4ef740c0416515a",
-+        "sha256": "1d6d2785006d6a8d9d5fdcdaa7097a189ec35ba95f3521025dc4e046f7a1398e",
-         "tarDirectory": "x64",
--        "url": "https://factorio.com/get-download/2.0.20/headless/linux64",
--        "version": "2.0.20"
-+        "url": "https://factorio.com/get-download/2.0.21/headless/linux64",
-+        "version": "2.0.21"
-       }
-     }
-   }
+* https://github.com/NixOS/nixpkgs/blob/9ec2da8299b47037735287ad70509d6b8ac74459/pkgs/tools/security/gnupg/1.nix#L38
+* https://github.com/NixOS/nixpkgs/blob/9ec2da8299b47037735287ad70509d6b8ac74459/pkgs/tools/security/gnupg/24.nix#L104
+* init: https://github.com/NixOS/nixpkgs/pull/206997
+```console
+> ls -alh /nix/store/4zisizdxx9liz7vr8w29zjf8d66g1bdn-gnupg-2.4.5/bin
+total 5.6M
+dr-xr-xr-x  2 root root 4.0K Jan  1  1970 .
+dr-xr-xr-x  5 root root 4.0K Jan  1  1970 ..
+-r-xr-xr-x  2 root root 3.1K Jan  1  1970 addgnupghome
+-r-xr-xr-x  2 root root 2.3K Jan  1  1970 applygnupgdefaults
+-r-xr-xr-x  2 root root 670K Jan  1  1970 dirmngr
+-r-xr-xr-x  2 root root 124K Jan  1  1970 dirmngr-client
+-r-xr-xr-x  2 root root 1.3M Jan  1  1970 gpg
+-r-xr-xr-x  2 root root 484K Jan  1  1970 gpg-agent
+-r-xr-xr-x  2 root root 287K Jan  1  1970 gpg-card
+-r-xr-xr-x  2 root root 162K Jan  1  1970 gpg-connect-agent
+-r-xr-xr-x  2 root root 243K Jan  1  1970 gpg-wks-client
+-r-xr-xr-x  2 root root 210K Jan  1  1970 gpg-wks-server
+lrwxrwxrwx 16 root root    3 Jan  1  1970 gpg2 -> gpg
+-r-xr-xr-x  2 root root 182K Jan  1  1970 gpgconf
+-r-xr-xr-x  2 root root  39K Jan  1  1970 gpgparsemail
+-r-xr-xr-x  2 root root 265K Jan  1  1970 gpgscm
+-r-xr-xr-x  2 root root 656K Jan  1  1970 gpgsm
+-r-xr-xr-x  2 root root  87K Jan  1  1970 gpgsplit
+-r-xr-xr-x  2 root root 144K Jan  1  1970 gpgtar
+-r-xr-xr-x  2 root root 604K Jan  1  1970 gpgv
+-r-xr-xr-x  2 root root 200K Jan  1  1970 kbxutil
+lrwxrwxrwx 16 root root   10 Jan  1  1970 libexec -> ../libexec
+-r-xr-xr-x  2 root root  26K Jan  1  1970 watchgnupg
+
+> ls -alh /nix/store/nlgxgzh3ybwfvmn10q6ah6wzap3p7jzf-sequoia-chameleon-gnupg-0.11.2/bin
+total 30M
+dr-xr-xr-x 2 root root 4.0K Jan  1  1970 .
+dr-xr-xr-x 3 root root 4.0K Jan  1  1970 ..
+-r-xr-xr-x 2 root root  19M Jan  1  1970 gpg-sq
+-r-xr-xr-x 2 root root  11M Jan  1  1970 gpgv-sq
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359023
+base-commit: ba4c0e502ac93b33e0a3d4ad662fe02c3a51ea3d

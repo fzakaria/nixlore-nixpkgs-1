@@ -1,49 +1,50 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_digikam:_8.4.0_=E2=86=92_8.5.0?=
-Date: Mon, 25 Nov 2024 09:54:24 +0000
-Message-ID: <358934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_digikam:_8.4.0_=E2=86=92_8.5.0?=
+Date: Mon, 25 Nov 2024 09:54:25 +0000
+Message-ID: <358934.patch.1e7b94dac5c7@nixpkgs.nixlore.dev>
+In-Reply-To: <358934@nixpkgs.nixlore.dev>
+References: <358934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358934/commits/1e7b94dac5c7eb2ae2c0062adb44549378d51a8e
 X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://invent.kde.org/graphics/digikam/-/blob/master/project/NEWS.8.5.0)
-
-Close #358816
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/digikam/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358934
-base-commit: 61aa4ba718e145c50aa01aa868fe52bf5f34cc29
+diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
+index 39a61d7e0eb5..ab1220d9f5bc 100644
+--- a/pkgs/by-name/di/digikam/package.nix
++++ b/pkgs/by-name/di/digikam/package.nix
+@@ -62,25 +62,18 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "digikam";
+-  version = "8.4.0";
++  version = "8.5.0";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "graphics";
+     repo = "digikam";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-GJYlxJkvFEXppVk0yC9ojszylfAGt3eBMAjNUu60XDY=";
++    hash = "sha256-KO6kq0SlYzu7sh6+7JQWhIeHNowy3fx03OFTdDwyR10=";
+   };
+ 
+   patches = [
+     ./disable-tests-download.patch
+-
+-    # Fix build with Qt 6.8
+-    # FIXME: remove in next update
+-    (fetchpatch {
+-      url = "https://invent.kde.org/graphics/digikam/-/commit/a8b49ed8df676cae0f48b3369831edde2b74903e.patch";
+-      hash = "sha256-93kQ/Dg/A9FR83ChyiUaRwyelE1Iq14eIecUteVbnqI=";
+-    })
+   ];
+ 
+   strictDeps = true;

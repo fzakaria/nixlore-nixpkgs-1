@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.11.0 -> 6.12.0
-Date: Mon, 25 Nov 2024 02:44:13 +0000
-Message-ID: <357483.merged.1732502653@nixpkgs.nixlore.dev>
-In-Reply-To: <357483@nixpkgs.nixlore.dev>
-References: <357483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.0 -> 0.12.4
+Date: Mon, 25 Nov 2024 06:24:11 +0000
+Message-ID: <357498.c2496964602@nixpkgs.nixlore.dev>
+In-Reply-To: <357498@nixpkgs.nixlore.dev>
+References: <357498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357483
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357498#issuecomment-2496964602
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e3d30c276fe71063e57042f7e7d0fea2a000c2d5.
+Yes... We should also report them upstream...

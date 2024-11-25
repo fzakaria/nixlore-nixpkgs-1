@@ -1,43 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.lxmf: 0.5.7 -> 0.5.8
-Date: Mon, 25 Nov 2024 11:45:08 +0000
-Message-ID: <358969.patch.5d33f18b8b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <358969@nixpkgs.nixlore.dev>
-References: <358969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241123 -> 1.0.2.20241124
+Date: Mon, 25 Nov 2024 11:45:11 +0000
+Message-ID: <358965.c2497787740@nixpkgs.nixlore.dev>
+In-Reply-To: <358965@nixpkgs.nixlore.dev>
+References: <358965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358969/commits/5d33f18b8b6fea6125b7311058b434be938f5f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358965#issuecomment-2497787740
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/lxmf/compare/refs/tags/0.5.7...0.5.8
+## `nixpkgs-review` result
 
-Changelog: https://github.com/markqvist/LXMF/releases/tag/0.5.8
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358965`
+
 ---
- pkgs/development/python-modules/lxmf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index b5e957b54d65..c5ddfe44736a 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "lxmf";
--  version = "0.5.7";
-+  version = "0.5.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "lxmf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ekemsCs3Ils8ovDTzyi6aQ4Z0bnfTKpuQYBeh1MA94Q=";
-+    hash = "sha256-68c4KrXudjs6YGi282pa31XwbvjsXgKVQ2e+zPBYHf4=";
-   };
- 
-   build-system = [ setuptools ];
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

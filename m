@@ -1,47 +1,66 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llama-cpp: 3887 -> 4154
-Date: Mon, 25 Nov 2024 07:46:00 +0000
-Message-ID: <358908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llama-cpp: 3887 -> 4154
+Date: Mon, 25 Nov 2024 07:46:01 +0000
+Message-ID: <358908.patch.f0d9bf64cd2f@nixpkgs.nixlore.dev>
+In-Reply-To: <358908@nixpkgs.nixlore.dev>
+References: <358908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358908/commits/f0d9bf64cd2f319ee9eee6d3b732e4c216fe56dd
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update path of patched file `ggml/src/ggml-metal/ggml-metal.m` so that build on latest version succeeds. Note that I don't have a Mac, so I did not test if metal acceleration still works.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ll/llama-cpp/package.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358908
-base-commit: f746a84075201f1c42e9081748a37c6f12b4de39
+diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+index d9e5f3096a73..a6db3cfce3b5 100644
+--- a/pkgs/by-name/ll/llama-cpp/package.nix
++++ b/pkgs/by-name/ll/llama-cpp/package.nix
+@@ -69,13 +69,13 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "llama-cpp";
+-  version = "3887";
++  version = "4154";
+ 
+   src = fetchFromGitHub {
+     owner = "ggerganov";
+     repo = "llama.cpp";
+     rev = "refs/tags/b${finalAttrs.version}";
+-    hash = "sha256-uyZ/uyuLzXAeZ8TQK8e6+zf+ZTFRSJJ1Doqw8Cd10+A=";
++    hash = "sha256-rttgk8mF9s3R53+TN5+PdDtkTG5cohn/9wz9Z5gRpdM=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C "$out" rev-parse --short HEAD > $out/COMMIT
+@@ -84,8 +84,16 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace ./ggml/src/ggml-metal.m \
+-      --replace-fail '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
++    # Workaround for local-ai package which overrides this package to an older llama-cpp
++    if [ -f ./ggml/src/ggml-metal.m ]; then
++      substituteInPlace ./ggml/src/ggml-metal.m \
++        --replace-fail '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
++    fi
++
++    if [ -f ./ggml/src/ggml-metal/ggml-metal.m ]; then
++      substituteInPlace ./ggml/src/ggml-metal/ggml-metal.m \
++        --replace-fail '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
++    fi
+ 
+     substituteInPlace ./scripts/build-info.sh \
+       --replace-fail 'build_number="0"' 'build_number="${finalAttrs.version}"' \
+@@ -160,7 +168,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/ggerganov/llama.cpp/";
+     license = licenses.mit;
+     mainProgram = "llama";
+-    maintainers = with maintainers; [ dit7ya elohmeier philiptaron ];
++    maintainers = with maintainers; [ dit7ya elohmeier philiptaron xddxdd ];
+     platforms = platforms.unix;
+     badPlatforms = optionals (cudaSupport || openclSupport) lib.platforms.darwin;
+     broken = (metalSupport && !effectiveStdenv.hostPlatform.isDarwin);

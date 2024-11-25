@@ -1,27 +1,15 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gose: init at 0.8.0
-Date: Mon, 25 Nov 2024 21:01:33 +0000
-Message-ID: <354159.rc1857340966@nixpkgs.nixlore.dev>
-In-Reply-To: <354159.rc1857277921@nixpkgs.nixlore.dev>
-References: <354159@nixpkgs.nixlore.dev> <354159.rc1857277921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.52.1 -> 1.54.5
+Date: Mon, 25 Nov 2024 21:50:20 +0000
+Message-ID: <354068.merged.1732571420@nixpkgs.nixlore.dev>
+In-Reply-To: <354068@nixpkgs.nixlore.dev>
+References: <354068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354159#discussion_r1857340966
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354068
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gose/package.nix b/pkgs/by-name/go/gose/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  prePatch = ''
-> +    cp -r ${frontend} frontend/dist
-> +  '';
-> +
-> +  passthru = {
-> +    updateScript = gitUpdater {
-
-@FliegendeWurst Thanks, should be now addressed in 6347c8ba51d0
+Merged into master as f590fcc053aff04014ad496095be3d800b220b1a.

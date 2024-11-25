@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melody: 0.19.0 -> 0.20.0
-Date: Mon, 25 Nov 2024 02:55:18 +0000
-Message-ID: <358873.patch.1fcc0e1569e1@nixpkgs.nixlore.dev>
-In-Reply-To: <358873@nixpkgs.nixlore.dev>
-References: <358873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rippled: drop
+Date: Mon, 25 Nov 2024 02:57:03 +0000
+Message-ID: <358864.r2457006965@nixpkgs.nixlore.dev>
+In-Reply-To: <358864@nixpkgs.nixlore.dev>
+References: <358864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358873/commits/1fcc0e1569e147ec9de64a92bbfbb12520f50433
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358864#pullrequestreview-2457006965
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melody/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/me/melody/package.nix b/pkgs/by-name/me/melody/package.nix
-index 89316b183fdd..f7865646c891 100644
---- a/pkgs/by-name/me/melody/package.nix
-+++ b/pkgs/by-name/me/melody/package.nix
-@@ -2,15 +2,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "melody";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchCrate {
-     pname = "melody_cli";
-     inherit version;
--    hash = "sha256-sJVZ4dRP6mAx9g7iqwI3L2cMa5x4qQuzKWPXvOOq6q8=";
-+    hash = "sha256-u+d16jc7GqT2aK2HzP+OXFUBkVodwcW+20sKqmxzYhk=";
-   };
- 
--  cargoHash = "sha256-8UWz+gYUxf2UNWZCnhQlGiSX6kPsHPlYcdl7wD3Rchs=";
-+  cargoHash = "sha256-UpKv7hLPdsitZGgIegy7ZGEQcxGHGIHj2H4Ac7mG+xY=";
- 
-   meta = with lib; {
-     description = "Language that compiles to regular expressions";
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

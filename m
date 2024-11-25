@@ -1,33 +1,82 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] saunafs: unpin Boost
-Date: Mon, 25 Nov 2024 08:30:56 +0000
-Message-ID: <358919.patch.f918349b900f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] liblangtag: 0.6.3 -> 0.6.7
+Date: Mon, 25 Nov 2024 08:30:57 +0000
+Message-ID: <358919.patch.1bf8a5b6e888@nixpkgs.nixlore.dev>
 In-Reply-To: <358919@nixpkgs.nixlore.dev>
 References: <358919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358919/commits/f918349b900f52d5c135a5f53479a7a9103259ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358919/commits/1bf8a5b6e888eb65d2d801aeba3f3b2ce80cc912
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Includes fixes for GCC 14.
 ---
- pkgs/top-level/all-packages.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/li/liblangtag/package.nix | 30 +++++++-------------------
+ 1 file changed, 8 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 71757dfc349b..2cf2079412b4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1513,10 +1513,6 @@ with pkgs;
-     inherit (darwin) autoSignDarwinBinariesHook;
+diff --git a/pkgs/by-name/li/liblangtag/package.nix b/pkgs/by-name/li/liblangtag/package.nix
+index 38f1cc03cac4..5684c18ae009 100644
+--- a/pkgs/by-name/li/liblangtag/package.nix
++++ b/pkgs/by-name/li/liblangtag/package.nix
+@@ -1,42 +1,28 @@
+-{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, gtk-doc, gettext
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, autoconf-archive, gtk-doc, gettext
+ , pkg-config, glib, libxml2, gobject-introspection, gnome-common, unzip
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liblangtag";
+-  version = "0.6.3";
++  version = "0.6.7";
+ 
+   # Artifact tarball contains lt-localealias.h needed for darwin
+   src = fetchurl {
+     url = "https://bitbucket.org/tagoh/liblangtag/downloads/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-HxKiCgLsOo0i5U3tuLaDpDycFgvaG6M3vxBgYHrnM70=";
++    hash = "sha256-Xta81K4/PAXJEuYvIWzRpEEjhGFH9ymkn7VmjaUeAw4=";
    };
  
--  saunafs = callPackage ../by-name/sa/saunafs/package.nix {
--    boost = boost185;
--  };
+   core_zip = fetchurl {
+     # please update if an update is available
+-    url = "http://www.unicode.org/Public/cldr/37/core.zip";
+-    sha256 = "0myswkvvaxvrz9zwq4zh65sygfd9n72cd5rk4pwacqba4nxgb4xs";
++    url = "http://www.unicode.org/Public/cldr/46/core.zip";
++    hash = "sha256-+86cInWGKtJmaPs0eD/mwznz2S3f61oQoXdftYGBoV0=";
+   };
+ 
+   language_subtag_registry = fetchurl {
+-    url = "http://www.iana.org/assignments/language-subtag-registry";
+-    sha256 = "0y9x5gra6jri4sk16f0dp69p06almnsl48rs85605f035kf539qm";
++    url = "https://web.archive.org/web/20241120202537id_/https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry";
++    hash = "sha256-xy94jbBKP0Ig7yOPutSviCA6uryx7PW2b1lBIPk2+6Q=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for gcc-13 build compatibility
+-    (fetchpatch {
+-      name = "gcc-13-p1.patch";
+-      url = "https://bitbucket.org/tagoh/liblangtag/commits/0b6e9f4616a34146e7443c4e9a7197153645e40b/raw";
+-      hash = "sha256-69wJDVwDCP5OPHKoRn9WZNrvfCvmlX3SwtRmcpJHn2o=";
+-    })
+-    (fetchpatch {
+-      name = "gcc-13-p1.patch";
+-      url = "https://bitbucket.org/tagoh/liblangtag/commits/1497c4477d0fa0b7df1886951b953dd3cea54427/raw";
+-      hash = "sha256-k0Uaeg6YLxVze4fgf0kiyuiZJ5wh2Jq3h7cFPQPtwyo=";
+-    })
+-  ];
 -
-   vifm-full = vifm.override {
-     mediaSupport = true;
-     inherit lib udisks2 python3;
+   postPatch = ''
+     gtkdocize
+     cp "${core_zip}" data/core.zip
+@@ -50,7 +36,7 @@ stdenv.mkDerivation rec {
+       "--with-locale-alias=${stdenv.cc.libc}/share/locale/locale.alias";
+ 
+   buildInputs = [ gettext glib libxml2 gnome-common ];
+-  nativeBuildInputs = [ autoreconfHook gtk-doc gettext pkg-config unzip gobject-introspection ];
++  nativeBuildInputs = [ autoreconfHook autoconf-archive gtk-doc gettext pkg-config unzip gobject-introspection ];
+ 
+   meta = with lib; {
+     description = "Interface library to access tags for identifying languages";

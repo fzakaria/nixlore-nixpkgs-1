@@ -1,24 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-lang: 3.0 -> 7.0
-Date: Mon, 25 Nov 2024 08:17:04 +0000
-Message-ID: <355401.r2457572594@nixpkgs.nixlore.dev>
-In-Reply-To: <355401@nixpkgs.nixlore.dev>
-References: <355401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okms-cli: init at 0.1.2
+Date: Mon, 25 Nov 2024 08:17:55 +0000
+Message-ID: <355475.rc1856064970@nixpkgs.nixlore.dev>
+In-Reply-To: <355475.patch.d6aa244edf62@nixpkgs.nixlore.dev>
+References: <355475@nixpkgs.nixlore.dev> <355475.patch.d6aa244edf62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355401#pullrequestreview-2457572594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355475#discussion_r1856064970
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ok/okms-cli/package.nix b/pkgs/by-name/ok/okms-cli/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  vendorHash = "sha256-DyIqsvqTi6Yq8MADty/iSiDLgdd2vP/IDyCOm0yaQzk=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=${version}"
+> +    "-X main.commit=${src.rev}"
 
-Please mark as broken for Darwin or fix
-```
-Error while scanning dependencies for /tmp/nix-build-sv-lang-7.0.drv-0/source/build/source/AllSyntax.cpp:
-In file included from /tmp/nix-build-sv-lang-7.0.drv-0/source/build/source/AllSyntax.cpp:8:
-In file included from /tmp/nix-build-sv-lang-7.0.drv-0/source/build/source/slang/syntax/AllSyntax.h:10:
-In file included from /tmp/nix-build-sv-lang-7.0.drv-0/source/source/../include/slang/parsing/Token.h:10:
-/tmp/nix-build-sv-lang-7.0.drv-0/source/source/../include/slang/numeric/SVInt.h:10:10: fatal error: 'bit' file not found
-```
+Note: this will not be the commit hash. It is just the same rev value as set above.

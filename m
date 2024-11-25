@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: Make targetLlvmLibraries overridable
-Date: Mon, 25 Nov 2024 15:25:50 +0000
-Message-ID: <355001.merged.1732548350@nixpkgs.nixlore.dev>
-In-Reply-To: <355001@nixpkgs.nixlore.dev>
-References: <355001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.53 -> 0.107.54
+Date: Mon, 25 Nov 2024 23:59:44 +0000
+Message-ID: <355011.r2459859382@nixpkgs.nixlore.dev>
+In-Reply-To: <355011@nixpkgs.nixlore.dev>
+References: <355011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355001
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355011#pullrequestreview-2459859382
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c18ea34a228ac43c72d90df989912b05cccd3d0.
+Approved.
+
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>

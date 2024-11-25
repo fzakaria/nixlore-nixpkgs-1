@@ -1,42 +1,59 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldeep: 1.0.73 -> 1.0.75
-Date: Mon, 25 Nov 2024 08:04:20 +0000
-Message-ID: <358911.patch.4ae22ca15cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <358911@nixpkgs.nixlore.dev>
-References: <358911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dask-ml: disable broken tests
+Date: Mon, 25 Nov 2024 08:04:26 +0000
+Message-ID: <358849.c2497162811@nixpkgs.nixlore.dev>
+In-Reply-To: <358849@nixpkgs.nixlore.dev>
+References: <358849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358911/commits/4ae22ca15cddac78d28a92e051a9ea6368cdb4ce
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358849#issuecomment-2497162811
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/franc-pentest/ldeep/compare/refs/tags/1.0.73...1.0.75
+## `nixpkgs-review` result
 
-Changelog: https://github.com/franc-pentest/ldeep/releases/tag/1.0.75
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358849`
+
 ---
- pkgs/by-name/ld/ldeep/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ld/ldeep/package.nix b/pkgs/by-name/ld/ldeep/package.nix
-index bf5f0fa97207..1a6c3ddd93fc 100644
---- a/pkgs/by-name/ld/ldeep/package.nix
-+++ b/pkgs/by-name/ld/ldeep/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ldeep";
--  version = "1.0.73";
-+  version = "1.0.75";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "franc-pentest";
-     repo = "ldeep";
-     rev = "refs/tags/${version}";
--    hash = "sha256-rFcl7Zf8Q6eugcEL79xpKIvXuhDdI6iEyAPDtqGX6xw=";
-+    hash = "sha256-WdEOhyWZZRqBZQCNl2vqYiy+sT/gPk3xDpMFVILxmK4=";
-   };
- 
-   pythonRelaxDeps = [
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist

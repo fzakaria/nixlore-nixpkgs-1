@@ -1,140 +1,49 @@
-From: "cafrays" <cafrays@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Step-CA systemd is using wrong user
-Date: Mon, 25 Nov 2024 18:54:20 +0000
-Message-ID: <359076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.11] ossia-score: 3.2.4 -> 3.3.2
+Date: Mon, 25 Nov 2024 18:57:10 +0000
+Message-ID: <359077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359076
-X-GitHub-Login: cafrays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359077
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-Unable to get Step-CA to run via SystemD
-`Nov 25 13:36:43 StepCA step-ca[36518]: Error opening database of Type badgerv2: error opening Badger database: Invalid Dir: "/root/.step/db": stat /root/.step/db: permission denied`
+Includes fixes for GCC 14.
 
-## Steps To Reproduce
-Package installed from nix store
-nixos https://nixos.org/channels/nixos-24.05
-```
-step-ca --version
-Smallstep CA/0.26.2 (linux/amd64)
-Release Date: 2024-11-25 18:41 UTC
-```
-Steps to reproduce the behavior:
+(cherry picked from commit 7e6c1813fe3165969ba1e909501ce19133f2edc9)
 
-1. Install package
-2. Fails to build due to error above.
+## Things done
 
-## Expected behavior
-Step-ca to be able to run from systemd.
-
-## Screenshots
-```
-[root@StepCA:/]# cat /etc/systemd/system/step-ca.service
-[Unit]
-Description=step-ca service
-Documentation=https://smallstep.com/docs/step-ca
-Documentation=https://smallstep.com/docs/step-ca/certificate-authority-server-production
-After=network-online.target
-Wants=network-online.target
-StartLimitIntervalSec=30
-StartLimitBurst=3
-ConditionFileNotEmpty=/etc/step-ca/config/ca.json
-ConditionFileNotEmpty=/etc/step-ca/password.txt
-
-[Service]
-Type=simple
-User=step <<<<<<<<<<<< should be step-ca
-Group=step <<<<<<<<<<<< should be step-ca
-Environment=STEPPATH=/etc/step-ca
-WorkingDirectory=/etc/step-ca
-ExecStart=/usr/bin/step-ca config/ca.json --password-file password.txt
-ExecReload=/nix/store/hazsx60lrysd393fw7z7vpy4g6gn4acd-coreutils-9.5/bin/kill --signal HUP $MAINPID
-Restart=on-failure
-RestartSec=5
-TimeoutStopSec=30
-StartLimitInterval=30
-StartLimitBurst=3
-
-; Process capabilities & privileges
-AmbientCapabilities=CAP_NET_BIND_SERVICE
-CapabilityBoundingSet=CAP_NET_BIND_SERVICE
-SecureBits=keep-caps
-NoNewPrivileges=yes
-
-; Sandboxing
-; This sandboxing works with YubiKey PIV (via pcscd HTTP API), but it is likely
-; too restrictive for PKCS#11 HSMs.
-;
-; NOTE: Comment out the rest of this section for troubleshooting.
-ProtectSystem=full
-ProtectHome=true
-RestrictNamespaces=true
-RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
-PrivateTmp=true
-ProtectClock=true
-ProtectControlGroups=true
-ProtectKernelTunables=true
-ProtectKernelLogs=true
-ProtectKernelModules=true
-LockPersonality=true
-RestrictSUIDSGID=true
-RemoveIPC=true
-RestrictRealtime=true
-PrivateDevices=true
-SystemCallFilter=@system-service
-SystemCallArchitectures=native
-MemoryDenyWriteExecute=true
-ReadWriteDirectories=/etc/step-ca/db
-
-[Install]
-WantedBy=multi-user.target
-
-[root@StepCA:/]# id step
-id: ‘step’: no such user
-
-[root@StepCA:/]# id step-ca
-uid=995(step-ca) gid=994(step-ca) groups=994(step-ca)
-```
-## Additional context
-Module shows step-ca user should be used.
-https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/services/security/step-ca.nix
-```
-serviceConfig = {
-          User = "step-ca";
-          Group = "step-ca";
-          UMask = "0077";
-          Environment = "HOME=%S/step-ca";
-          WorkingDirectory = ""; # override upstream
-          ReadWritePaths = ""; # override upstream
-
-          # LocalCredential handles file permission problems arising from the use of DynamicUser.
-          LoadCredential = "intermediate_password:${cfg.intermediatePasswordFile}";
-
-          ExecStart = [
-            "" # override upstream
-            "${cfg.package}/bin/step-ca /etc/smallstep/ca.json --password-file \${CREDENTIALS_DIRECTORY}/intermediate_password"
-          ];
-```
-## Metadata
-
-## Notify maintainers
-@CMCDragonkai
-@mohe2015
-@techknowlogick
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359076
+GitHub: https://github.com/NixOS/nixpkgs/pull/359077
+base-commit: 146aa3932144b59851c9d75e9b52c6f203d536bf

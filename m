@@ -1,16 +1,19 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Jamalam360" <Jamalam360@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.18.2 -> 0.20.2
-Date: Mon, 25 Nov 2024 12:05:06 +0000
-Message-ID: <358093.c2497834300@nixpkgs.nixlore.dev>
-In-Reply-To: <358093@nixpkgs.nixlore.dev>
-References: <358093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilite: 3.5.18 -> 3.5.19
+Date: Mon, 25 Nov 2024 12:12:14 +0000
+Message-ID: <358380.r2458265978@nixpkgs.nixlore.dev>
+In-Reply-To: <358380@nixpkgs.nixlore.dev>
+References: <358380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358093#issuecomment-2497834300
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358380#pullrequestreview-2458265978
+X-GitHub-Login: Jamalam360
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hum, maybe something went wrong when ofborg tried to download stuff ?
-I'd be in favor of just trying a second time, yes
+Approved.
+
+lgtm, thanks
+
+Reviewed-by: Jamalam360 <Jamalam360@users.noreply.github.com>

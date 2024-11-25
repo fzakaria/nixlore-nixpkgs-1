@@ -1,182 +1,51 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lib.types: init types.annotated.
-Date: Mon, 25 Nov 2024 07:43:18 +0000
-Message-ID: <358906.patch.77cc156e9fed@nixpkgs.nixlore.dev>
-In-Reply-To: <358906@nixpkgs.nixlore.dev>
-References: <358906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freeplane: 1.11.14 -> 1.12.8, use Gradle 8
+Date: Mon, 25 Nov 2024 07:43:23 +0000
+Message-ID: <358907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358906/commits/77cc156e9fed4d74306481c4bce4a47e66bb600f
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358907
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrap types with arbitrary annotations
+Changelog: https://github.com/freeplane/freeplane/blob/1.12.x/freeplane/doc/history_en.txt
 
-Example:
+Moved to Gradle 8 as part of #358845; it was upgraded upstream in https://github.com/freeplane/freeplane/commit/dc4421370c8e17b9a79f2218a579a1b8b7afd650.
 
-types.annotated { uiElement = password; } types.str
+"Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/types.nix | 67 +++++++++++++++++++++++++++++++++++++++++++++++++--
- test.nix      | 58 ++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 123 insertions(+), 2 deletions(-)
- create mode 100644 test.nix
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 859782308084..5436a40352e7 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -730,7 +730,7 @@ rec {
-             else throw "The option `${showOption loc}` is defined as ${lib.strings.escapeNixIdentifier choice}, but ${lib.strings.escapeNixIdentifier choice} is not among the valid choices (${choicesStr}). Value ${choice} was defined in ${showFiles (getFiles defs)}.";
-         nestedTypes = tags;
-         functor = defaultFunctor "attrTag" // {
--          type = { tags, ... }: types.attrTag tags;
-+          type = { tags }: types.attrTag tags;
-           payload = { inherit tags; };
-           binOp =
-             let
-@@ -872,6 +872,69 @@ rec {
-         in mergedOption.type;
-     };
- 
-+
-+    # Adds annotations to the type
-+    # Those are stored internally in `functor.payload.annotation`
-+    # Merge behavior:
-+    # The annotation in itself is not merged in any way.
-+    # Both types have exact same annotation -> ok
-+    # Only one type has annotation -> ok (the annotation is propagated)
-+    # Two differing annotations -> fail
-+    annotated = annotation: elemType: mkOptionType {
-+      # Inherit all attributes from the original type
-+      inherit (elemType)
-+        name
-+        description
-+        descriptionClass
-+        check
-+        getSubModules
-+        substSubModules
-+        emptyValue
-+        getSubOptions
-+        merge
-+        nestedTypes
-+        deprecationMessage;
-+
-+      # Add the annotation into the functor
-+      functor = (fOrig:
-+        let
-+          origPayload = if fOrig.payload == null then {} else fOrig.payload;
-+
-+          # Add the annotation
-+          payload = origPayload // {
-+            inherit annotation;
-+          };
-+
-+          isTrivial = fOrig.payload == null;
-+          origBinOp = if fOrig.payload == null then (a: b: a) else fOrig.binOp;
-+          # Wrapp the original binOp with an 'annotation' merging one.
-+          binOp = a: b:
-+            (
-+            let
-+              mergedAnnotation = if a.annotation == b.annotation
-+              then a.annotation
-+              else null;
-+              mergedOrigPayload = (origBinOp a b);
-+            in mergedOrigPayload // {
-+              annotation = mergedAnnotation;
-+            });
-+
-+          finalFunctor = fOrig // {
-+            # This function is called by defaultTypeMerge
-+            # with the mergedPayload to construct a new type.
-+            type = payload:
-+              if isTrivial then
-+                annotated payload.annotation (types.${elemType.name})
-+              else
-+                annotated payload.annotation (types.${elemType.name} payload.elemType);
-+
-+            inherit binOp payload;
-+          };
-+        in
-+          finalFunctor
-+      ) elemType.functor;
-+    };
-+
-     submoduleWith =
-       { modules
-       , specialArgs ? {}
-@@ -1047,7 +1110,7 @@ rec {
-            then functor.type mt1 mt2
-            else null;
-       functor = (defaultFunctor name) // {
--        type = { elemType, ... }: types.${name} elemType;
-+        type = { elemType }: types.${name} elemType;
-         payload = {
-           wrapped = deprecatedWrappedAt "Unknown location";
-           elemType = [ t1 t2 ];
-diff --git a/test.nix b/test.nix
-new file mode 100644
-index 000000000000..1f9a1c41ff9b
---- /dev/null
-+++ b/test.nix
-@@ -0,0 +1,58 @@
-+let
-+  pkgs = import ./. {} ;
-+  inherit (pkgs) lib;
-+  inherit (lib) types;
-+  inherit (pkgs.lib.types) annotated;
-+in
-+  {
-+    test_has_annotation_trivial_type = let
-+      type = annotated { test = 1;} (types.str);
-+    in
-+    {
-+      expr = type.functor.payload.annotation;
-+      expected = { test = 1; };
-+    };
-+    test_merge_annotation_trivial_type = let
-+      typeA = annotated { test = 1;} (types.str);
-+      typeB = annotated { test = 1;} (types.str);
-+      mergedType = types.defaultTypeMerge "" typeA.functor typeB.functor;
-+    in
-+    {
-+      expr = mergedType.functor.payload.annotation;
-+      expected = { test = 1; };
-+    };
-+    test_has_annotation_composed_type = let
-+      type = annotated { test = 1;} (types.attrsOf types.int);
-+    in
-+    {
-+      expr = type.functor.payload.annotation;
-+      expected = { test = 1; };
-+    };
-+    test_merge_annotation_composed_type = let
-+      typeA = annotated { test = 1;} (types.attrsOf types.int);
-+      typeB = annotated { test = 1;} (types.attrsOf types.int);
-+      mergedType = types.defaultTypeMerge "" typeA.functor typeB.functor;
-+    in
-+    {
-+      expr = mergedType.functor.payload.annotation;
-+      expected = { test = 1; };
-+    };
-+    test_merge_annotation_composed_type_2 = let
-+      typeA = annotated { test = 1;} (types.listOf types.int);
-+      typeB = annotated { test = 1;} (types.listOf types.int);
-+      mergedType = types.defaultTypeMerge "" typeA.functor typeB.functor;
-+    in
-+    {
-+      expr = mergedType.functor.payload.annotation;
-+      expected = { test = 1; };
-+    };
-+    test_merge_annotation_composed_type_3 = let
-+      typeA = annotated { test = 1;} (types.enum ["foo" "bar"]);
-+      typeB = annotated { test = 1;} (types.enum ["foo" "bar"]);
-+      mergedType = types.defaultTypeMerge "" typeA.functor typeB.functor;
-+    in
-+    {
-+      expr = mergedType.functor.payload.annotation;
-+      expected = { test = 1; };
-+    };
-+  }
-\ No newline at end of file
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358907
+base-commit: 47f1ce82e5d33c5d737c7fb2b3e83036f0f8963a

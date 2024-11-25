@@ -1,49 +1,40 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-kyocera-3500-4500: reorder source URLs
-Date: Mon, 25 Nov 2024 11:19:32 +0000
-Message-ID: <358959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-kyocera-3500-4500: reorder source URLs
+Date: Mon, 25 Nov 2024 11:19:33 +0000
+Message-ID: <358959.patch.e522510ef5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <358959@nixpkgs.nixlore.dev>
+References: <358959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358959/commits/e522510ef5ee8ee0a2b571d39dea93a404d0e026
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-List the URL that is least likely to silently change its target first, to avoid future builds breaking because the vendor released a new package using the same URL.
-
-Suggested by @bjornfor in post-merge review at #358536.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+List the URL that is least likely to silently change its target first,
+to avoid future builds breaking because the vendor released a new
+package using the same URL.
 ---
+ pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358959
-base-commit: 3a2d84ad3374a38f8f13323a95f6f2bbfb5fb605
+diff --git a/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix b/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
+index d02c7b63913b..690437256547 100644
+--- a/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
++++ b/pkgs/by-name/cu/cups-kyocera-3500-4500/package.nix
+@@ -27,9 +27,13 @@ stdenv.mkDerivation rec {
+     # 1. Go to https://www.kyoceradocumentsolutions.us/en/support/downloads.html
+     # 2. Search for printer model, e.g. "TASKalfa 6053ci"
+     # 3. Locate e.g. "Linux Print Driver (9.3)" in the list
++    #
++    # Where there's no version encoded in the vendor URL, prefer a
++    # web.archive.org URL.  That means that if the vendor updates the package
++    # at this URL, the package won't suddenly stop building.
+     urls = [
+-      "https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/MA_PA_4500ci_Linux_gz.download.gz"
+       "https://web.archive.org/web/20241123173620/https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/MA_PA_4500ci_Linux_gz.download.gz"
++      "https://www.kyoceradocumentsolutions.us/content/download-center-americas/us/drivers/drivers/MA_PA_4500ci_Linux_gz.download.gz"
+     ];
+     hash = "sha256-pqBtfKiQo/+cF8fG5vsEQvr8UdxjGsSShXI+6bun03c=";
+     recursiveHash = true;

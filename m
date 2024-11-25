@@ -1,45 +1,42 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "yellowhat" <yellowhat46@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wl-clipboard-rs: 0.9.0 -> 0.9.1
-Date: Mon, 25 Nov 2024 14:38:21 +0000
-Message-ID: <359015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wl-clipboard-rs: 0.9.0 -> 0.9.1
+Date: Mon, 25 Nov 2024 14:38:22 +0000
+Message-ID: <359015.patch.2c4fbc03139f@nixpkgs.nixlore.dev>
+In-Reply-To: <359015@nixpkgs.nixlore.dev>
+References: <359015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359015/commits/2c4fbc03139fc1f3df74f1b64f9a594d838db093
 X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wl/wl-clipboard-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359015
-base-commit: 504e3ecdd9553f0cd5af3305bb7d30d766fbada1
+diff --git a/pkgs/by-name/wl/wl-clipboard-rs/package.nix b/pkgs/by-name/wl/wl-clipboard-rs/package.nix
+index 2b881a35d256..326774c3ca42 100644
+--- a/pkgs/by-name/wl/wl-clipboard-rs/package.nix
++++ b/pkgs/by-name/wl/wl-clipboard-rs/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wl-clipboard-rs";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "YaLTeR";
+     repo = "wl-clipboard-rs";
+     rev = "v${version}";
+-    hash = "sha256-qwlR/PJivCgQTXe027zuQxq0iVJ3/BLg6LAD3w5tb9Y=";
++    hash = "sha256-jGTWcVR6atkEeEUunystJ4B6I3GzYiCOMs0MC6pvPfI=";
+   };
+ 
+-  cargoHash = "sha256-C3vhZq5IHtbfg2mYYdQRqaLSA0iSER8zRaKi72FCd+E=";
++  cargoHash = "sha256-P0WLYHNLN8ZqoDRszsgfQTiWeVpfBpFHiEWpQMBjNJM=";
+ 
+   cargoBuildFlags = [
+     "--package=wl-clipboard-rs"

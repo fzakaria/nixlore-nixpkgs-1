@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rucola: init at 0.4.1
-Date: Sun, 24 Nov 2024 21:00:35 +0000
-Message-ID: <341286.rc1855536520@nixpkgs.nixlore.dev>
-In-Reply-To: <341286.rc1855391861@nixpkgs.nixlore.dev>
-References: <341286@nixpkgs.nixlore.dev> <341286.rc1855391861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add option addMimeTypes
+Date: Mon, 25 Nov 2024 16:33:20 +0000
+Message-ID: <341414.c2498498204@nixpkgs.nixlore.dev>
+In-Reply-To: <341414@nixpkgs.nixlore.dev>
+References: <341414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341286#discussion_r1855536520
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341414#issuecomment-2498498204
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rucola/package.nix b/pkgs/by-name/ru/rucola/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +      oniguruma
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin (
-> +      with darwin.apple_sdk.frameworks;
-> +      [
-> +        CoreServices
-> +        SystemConfiguration
-> +      ]
-
-Used `apple-sdk_11`
+cc @fpletz

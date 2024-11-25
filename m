@@ -1,27 +1,30 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fend: 1.5.3 -> 1.5.5
-Date: Mon, 25 Nov 2024 15:21:09 +0000
-Message-ID: <358850.rc1856803924@nixpkgs.nixlore.dev>
-In-Reply-To: <358850.patch.2d59c247599f@nixpkgs.nixlore.dev>
-References: <358850@nixpkgs.nixlore.dev> <358850.patch.2d59c247599f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lockbook: init at 0.9.15
+Date: Mon, 25 Nov 2024 15:21:13 +0000
+Message-ID: <358794.rc1856804020@nixpkgs.nixlore.dev>
+In-Reply-To: <358794.patch.9b0e7e5e504f@nixpkgs.nixlore.dev>
+References: <358794@nixpkgs.nixlore.dev> <358794.patch.9b0e7e5e504f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358850#discussion_r1856803924
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358794#discussion_r1856804020
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fend/package.nix b/pkgs/by-name/fe/fend/package.nix
-> @@ -1,36 +1,44 @@
+> diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    pkg-config
-> +    copyDesktopItems
+> +  doCheck = false;
+> +  cargoBuildFlags = [
+> +    "--package"
+> +    "lockbook-cli"
 > +  ];
 > +
-> +  buildInputs = [
-> +    pkg-config
-> +    openssl
-> +  ];
+> +  # Optional: Declare metadata
+> +  meta = with lib; {
 
-The additional dependency for Darwin was lost from here.
+Avoid `with lib;`. Also, meta is customarily placed last in a derivation
+```suggestion
+  meta = {
+```

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.12.0 -> 0.12.4
-Date: Mon, 25 Nov 2024 06:24:11 +0000
-Message-ID: <357498.c2496964602@nixpkgs.nixlore.dev>
-In-Reply-To: <357498@nixpkgs.nixlore.dev>
-References: <357498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 0.30.1 -> 0.33.1
+Date: Mon, 25 Nov 2024 07:45:10 +0000
+Message-ID: <357412.merged.1732520710@nixpkgs.nixlore.dev>
+In-Reply-To: <357412@nixpkgs.nixlore.dev>
+References: <357412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357498#issuecomment-2496964602
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357412
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes... We should also report them upstream...
+Merged into master as a7f52c590569bbd0dd4a752818efdddc9f29b8a9.

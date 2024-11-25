@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nav: init at 1.2.1
-Date: Mon, 25 Nov 2024 20:55:47 +0000
-Message-ID: <356071.r2459605544@nixpkgs.nixlore.dev>
-In-Reply-To: <356071@nixpkgs.nixlore.dev>
-References: <356071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-powerline: init at 3.0.0
+Date: Mon, 25 Nov 2024 20:59:42 +0000
+Message-ID: <356160.rc1857339210@nixpkgs.nixlore.dev>
+In-Reply-To: <356160.rc1857305579@nixpkgs.nixlore.dev>
+References: <356160@nixpkgs.nixlore.dev> <356160.rc1857305579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356071#pullrequestreview-2459605544
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356160#discussion_r1857339210
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -772,6 +772,26 @@ in rec {
+> [...]
+> +      repo = "tmux-powerline";
+> +      rev = "2480e5531e0027e49a90eaf540f973e624443937";
+> +      hash = "sha256-25uG7OI8OHkdZ3GrTxG1ETNeDtW1K+sHu2DfJtVHVbk=";
+> +    };
+> +    rtpFilePath = "main.tmux";
+> +    meta = {
+> +      homepage = "https://github.com/erikw/tmux-powerline";
+> +      description = "Use fzf to manage your tmux work environment! ";
+
+Oops, thanks for noticing that. Fixed

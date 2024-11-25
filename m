@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.12.6 -> 2.13.1; add fish completions
-Date: Mon, 25 Nov 2024 12:32:58 +0000
-Message-ID: <358264.r2458312129@nixpkgs.nixlore.dev>
-In-Reply-To: <358264@nixpkgs.nixlore.dev>
-References: <358264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-{sdk,runtime,aspnetcore}_{6,7}: mark as EOL
+Date: Mon, 25 Nov 2024 13:02:19 +0000
+Message-ID: <358533.r2458378392@nixpkgs.nixlore.dev>
+In-Reply-To: <358533@nixpkgs.nixlore.dev>
+References: <358533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358264#pullrequestreview-2458312129
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358533#pullrequestreview-2458378392
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+Reviewed-by: corngood <corngood@users.noreply.github.com>

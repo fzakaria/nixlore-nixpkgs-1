@@ -1,49 +1,50 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cairo: pull upstream fix for "out of memory" errors
-Date: Mon, 25 Nov 2024 15:40:50 +0000
-Message-ID: <359029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cairo: pull upstream fix for "out of memory" errors
+Date: Mon, 25 Nov 2024 15:40:51 +0000
+Message-ID: <359029.patch.6b576a6964f7@nixpkgs.nixlore.dev>
+In-Reply-To: <359029@nixpkgs.nixlore.dev>
+References: <359029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359029/commits/6b576a6964f7bd4aa84ce508be1ad8cc3d90007c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Issue #358284 Victor Engmark reports that some PDF conversions are failing with "out of memory" errors from `cairo`. ppenguin found the upstream fix that handles it. Let's pull it in.
+In Issue #358284 Victor Engmark reports that some PDF conversions are
+failing with "out of memory" errors from `cairo`. ppenguin found the
+upstream fix that handles it. Let's pull it in.
 
 Closes: https://github.com/NixOS/nixpkgs/issues/358284
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cairo/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359029
-base-commit: 5196464c7ea69ef675e5a2fc24026158fee2bfa4
+diff --git a/pkgs/by-name/ca/cairo/package.nix b/pkgs/by-name/ca/cairo/package.nix
+index 8ed46ae3efb5..8507d9f28667 100644
+--- a/pkgs/by-name/ca/cairo/package.nix
++++ b/pkgs/by-name/ca/cairo/package.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gtk-doc, meson, ninja, pkg-config, python3
++{ lib, stdenv, fetchurl, fetchpatch, gtk-doc, meson, ninja, pkg-config, python3
+ , docbook_xsl, fontconfig, freetype, libpng, pixman, zlib
+ , x11Support? !stdenv.hostPlatform.isDarwin || true, libXext, libXrender
+ , gobjectSupport ? true, glib
+@@ -41,6 +41,16 @@ in {
+     Carbon
+   ]);
+ 
++  patches = [
++    # Pull upstream fix to fix "out of memory" errors:
++    #   https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/595
++    (fetchpatch {
++      name = "fix-oom.patch";
++      url = "https://gitlab.freedesktop.org/cairo/cairo/-/commit/b9eed915f9a67380e7ef9d8746656455c43f67e2.patch";
++      hash = "sha256-iWYxMVeNpseClSTf7BfU9GBe+tJWc+DUJWTWE5MnGh4=";
++    })
++  ];
++
+   propagatedBuildInputs = [ fontconfig freetype pixman libpng zlib ]
+     ++ optionals x11Support [ libXext libXrender ]
+     ++ optionals xcbSupport [ libxcb ]

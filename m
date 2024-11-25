@@ -1,36 +1,27 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3Packages.local-attention
-Date: Mon, 25 Nov 2024 20:52:19 +0000
-Message-ID: <359108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [DRAFT] Bump unl0kr to 3.2.0
+Date: Mon, 25 Nov 2024 20:52:36 +0000
+Message-ID: <359105.rc1857331824@nixpkgs.nixlore.dev>
+In-Reply-To: <359105.rc1857317525@nixpkgs.nixlore.dev>
+References: <359105@nixpkgs.nixlore.dev> <359105.rc1857317525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359108
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359105#discussion_r1857331824
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> diff --git a/pkgs/by-name/un/unl0kr/package.nix b/pkgs/by-name/un/unl0kr/package.nix
+> @@ -1,30 +1,33 @@
+> [...]
+> +  version = "3.2.0";
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.com";
+> -    owner = "cherrypicker";
+> -    repo = "unl0kr";
+> +    owner = "postmarketOS";
+> +    repo = "buffybox";
 
-Local attention, window with lookback, for language modeling
-
-## Metadata
-
-* homepage URL: https://github.com/lucidrains/local-attention
-* source URL: https://github.com/lucidrains/local-attention
-* license: mit
-* platforms: unix, linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359108
+Right, it's on their own instance now, gonna correct once tests come through

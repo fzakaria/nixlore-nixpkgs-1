@@ -1,45 +1,89 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] audacious: move to pkgs/by-name
-Date: Mon, 25 Nov 2024 17:31:14 +0000
-Message-ID: <359063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] audacious-bare: init at 4.4.2
+Date: Mon, 25 Nov 2024 17:31:15 +0000
+Message-ID: <359063.patch.13020da8a870@nixpkgs.nixlore.dev>
+In-Reply-To: <359063@nixpkgs.nixlore.dev>
+References: <359063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359063/commits/13020da8a870fd0b898aa5e1039f643c854b3741
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/audacious/plugins.nix | 6 +++---
+ pkgs/by-name/vg/vgmstream/package.nix         | 4 ++--
+ pkgs/top-level/all-packages.nix               | 6 ++----
+ 3 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359063
-base-commit: e2f8979c6161d359c999749a5069ca77ac536e26
+diff --git a/pkgs/applications/audio/audacious/plugins.nix b/pkgs/applications/audio/audacious/plugins.nix
+index 53026e3fa267..65286b33d593 100644
+--- a/pkgs/applications/audio/audacious/plugins.nix
++++ b/pkgs/applications/audio/audacious/plugins.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , fetchFromGitHub
+ , alsa-lib
+-, audacious
++, audacious-bare
+ , curl
+ , faad2
+ , ffmpeg
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    audacious
++    audacious-bare
+     alsa-lib
+     curl
+     faad2
+@@ -114,7 +114,7 @@ stdenv.mkDerivation rec {
+     ln -s ${vgmstream.override { buildAudaciousPlugin = true; }}/lib/audacious/Input/* $out/lib/audacious/Input
+   '';
+ 
+-  meta = audacious.meta // {
++  meta = audacious-bare.meta // {
+     description = "Plugins for Audacious music player";
+     downloadPage = "https://github.com/audacious-media-player/audacious-plugins";
+   };
+diff --git a/pkgs/by-name/vg/vgmstream/package.nix b/pkgs/by-name/vg/vgmstream/package.nix
+index 17ad8025789a..b8e470883ec4 100644
+--- a/pkgs/by-name/vg/vgmstream/package.nix
++++ b/pkgs/by-name/vg/vgmstream/package.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, cmake, pkg-config, gtk3
+-, audacious, mpg123, ffmpeg, libvorbis, libao, jansson, speex
++, audacious-bare, mpg123, ffmpeg, libvorbis, libao, jansson, speex
+ , nix-update-script
+ , buildAudaciousPlugin ? false  # only build cli by default, pkgs.audacious-plugins sets this to enable plugin support
+ }:
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     libao
+     jansson
+     speex
+-  ] ++ lib.optional buildAudaciousPlugin (audacious.override { audacious-plugins = null; });
++  ] ++ lib.optional buildAudaciousPlugin audacious-bare;
+ 
+   preConfigure = ''
+     substituteInPlace cmake/dependencies/audacious.cmake \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 882196e53a13..9e924eb7f29c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13382,11 +13382,9 @@ with pkgs;
+     protobuf = protobuf_21;
+   };
+ 
++  audacious-bare = audacious.override { audacious-plugins = null; };
+   audacious = qt6Packages.callPackage ../applications/audio/audacious { };
+-  audacious-plugins = qt6Packages.callPackage ../applications/audio/audacious/plugins.nix {
+-    # Avoid circular dependency
+-    audacious = audacious.override { audacious-plugins = null; };
+-  };
++  audacious-plugins = qt6Packages.callPackage ../applications/audio/audacious/plugins.nix { };
+ 
+   av-98 = callPackage ../applications/networking/browsers/av-98 { };
+ 

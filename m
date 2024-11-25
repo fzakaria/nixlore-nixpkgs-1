@@ -1,15 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torq: drop
-Date: Mon, 25 Nov 2024 01:08:11 +0000
-Message-ID: <358683.c2496479687@nixpkgs.nixlore.dev>
-In-Reply-To: <358683@nixpkgs.nixlore.dev>
-References: <358683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] alist: split versions; 3.39.2 -> 3.40.0
+Date: Mon, 25 Nov 2024 01:16:03 +0000
+Message-ID: <358658.c2496485747@nixpkgs.nixlore.dev>
+In-Reply-To: <358658@nixpkgs.nixlore.dev>
+References: <358658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358683#issuecomment-2496479687
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358658#issuecomment-2496485747
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+CI error is not relevant.

@@ -1,22 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: switch to new sdk pattern on darwin
-Date: Mon, 25 Nov 2024 07:13:58 +0000
-Message-ID: <358790.rc1855954407@nixpkgs.nixlore.dev>
-In-Reply-To: <358790.patch.71fbdd81909d@nixpkgs.nixlore.dev>
-References: <358790@nixpkgs.nixlore.dev> <358790.patch.71fbdd81909d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: switch to new sdk pattern on darwin and fixes build
+Date: Mon, 25 Nov 2024 07:14:34 +0000
+Message-ID: <358792.rc1855954907@nixpkgs.nixlore.dev>
+In-Reply-To: <358792.patch.1fb09cba7f56@nixpkgs.nixlore.dev>
+References: <358792@nixpkgs.nixlore.dev> <358792.patch.1fb09cba7f56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358790#discussion_r1855954407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358792#discussion_r1855954907
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -94,7 +78,6 @@ in stdenv.mkDerivation {
->    ] ++ optionals enableQt [
->      "-DVTK_GROUP_ENABLE_Qt:STRING=YES"
->    ]
-> -    ++ optionals stdenv.hostPlatform.isDarwin [ "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks" ]
+> diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+> @@ -60,11 +58,8 @@ stdenv.mkDerivation rec {
+> [...]
+>    ] ++ lib.optionals enableVTK [
+>      vtk
+> -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> -    ApplicationServices
+> -    Cocoa
+> -    libiconv
+> -  ] ++ lib.optionals enablePython [ swig python ];
+> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk ]
 
-Does the build still find the OpenGL framework successfully? (If so, then this is fine.)
+(Unnecessary, as noted on the `vtk` PR.)

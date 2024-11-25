@@ -1,15 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {gst_all_1.*,python3Packages.gst-python}: 1.24.7 -> 1.24.9
-Date: Mon, 25 Nov 2024 14:55:27 +0000
-Message-ID: <358564.c2498245902@nixpkgs.nixlore.dev>
-In-Reply-To: <358564@nixpkgs.nixlore.dev>
-References: <358564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] distant: init at 0.20.0
+Date: Mon, 25 Nov 2024 14:58:33 +0000
+Message-ID: <358612.rc1856765028@nixpkgs.nixlore.dev>
+In-Reply-To: <358612.patch.7a8594b9e0cb@nixpkgs.nixlore.dev>
+References: <358612@nixpkgs.nixlore.dev> <358612.patch.7a8594b9e0cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358564#issuecomment-2498245902
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358612#discussion_r1856765028
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I’m sorry, I just reacted to the commit message before checking the diff :) We generally prefer one package bump per commit, `nix-update --commit -f .` should help automate that when there’s a bunch of them like here.
+> diff --git a/pkgs/by-name/di/distant/package.nix b/pkgs/by-name/di/distant/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "distant";
+> +  version = "0.20.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "chipsenkbeil";
+> +    repo = pname;
+
+`repo = pname` is an anti-pattern
+```suggestion
+    repo = "distant";
+```

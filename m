@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.h5netcdf: 1.4.0 -> 1.4.1
-Date: Mon, 25 Nov 2024 14:05:32 +0000
-Message-ID: <358784.merged.1732543532@nixpkgs.nixlore.dev>
-In-Reply-To: <358784@nixpkgs.nixlore.dev>
-References: <358784@nixpkgs.nixlore.dev>
+Subject: Re: `buildDotnetPackage` should set `strictDeps` by default
+Date: Mon, 25 Nov 2024 14:05:34 +0000
+Message-ID: <358824.c2498113464@nixpkgs.nixlore.dev>
+In-Reply-To: <358824@nixpkgs.nixlore.dev>
+References: <358824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358784
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358824#issuecomment-2498113464
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95030d2e236f1beb3022ce9af29fc84271a63cf5.
+I'll try to get this in with my next batch of .net changes.  Here's what I'm thinking:
+
+https://github.com/NixOS/nixpkgs/commit/6055356591bf5365b81f540fdae7b24955ae1e86
+
+I verified that `strictDeps = false` works for `dafny`, but I'll try to properly fix it, and the other failures.

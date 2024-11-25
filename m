@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gitstatus on x86_64-darwin
-Date: Mon, 25 Nov 2024 21:52:30 +0000
-Message-ID: <358116.c2499111266@nixpkgs.nixlore.dev>
-In-Reply-To: <358116@nixpkgs.nixlore.dev>
-References: <358116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.18.2 -> 0.20.2
+Date: Mon, 25 Nov 2024 21:57:08 +0000
+Message-ID: <358093.c2499118807@nixpkgs.nixlore.dev>
+In-Reply-To: <358093@nixpkgs.nixlore.dev>
+References: <358093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358116#issuecomment-2499111266
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358093#issuecomment-2499118807
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, poking at the environment is a good point. I tried to rebuild the `libgit2` locally and it built fine (and failed reproducibility check). It indeed looks like a problem of a poisoned cached build (like a GC in the middle of the build, or an occasionally failing build).
+@nim65s same error: https://github.com/NixOS/nixpkgs/pull/358093/checks?check_run_id=33483089572
+
+I would guess you must've got sha256-APo3AjKM3n/lS5QZg0VEW83RAZIm6T5/itADPQ4qSNs= cached in the local store (can be verified by `--rebuild`ing the fod)?

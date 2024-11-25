@@ -1,47 +1,45 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] various: unpin Boost (round 2)
-Date: Mon, 25 Nov 2024 10:32:13 +0000
-Message-ID: <358944@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] localproxy: unpin Boost
+Date: Mon, 25 Nov 2024 10:32:14 +0000
+Message-ID: <358944.patch.989a9e84a518@nixpkgs.nixlore.dev>
+In-Reply-To: <358944@nixpkgs.nixlore.dev>
+References: <358944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944/commits/989a9e84a518835487d8245375e3008abacda400
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More things that pin an old Boost but don’t need to, this time without leading to a Boost version getting GC’d (yet). Everything here builds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (`hpx`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin (everything else)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/localproxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358944
-base-commit: 4fc4c42a856a450b225124b636196e01073479ef
+diff --git a/pkgs/by-name/lo/localproxy/package.nix b/pkgs/by-name/lo/localproxy/package.nix
+index f693bcb12c04..895f8796fe40 100644
+--- a/pkgs/by-name/lo/localproxy/package.nix
++++ b/pkgs/by-name/lo/localproxy/package.nix
+@@ -6,11 +6,11 @@
+ , openssl
+ , protobuf_21
+ , catch2
+-, boost181
++, boost
+ , icu
+ }:
+ let
+-  boost = boost181.override { enableStatic = true; };
++  boost' = boost.override { enableStatic = true; };
+   protobuf = protobuf_21.override { enableShared = false; };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ openssl protobuf catch2 boost icu ];
++  buildInputs = [ openssl protobuf catch2 boost' icu ];
+ 
+   postPatch = ''
+     sed -i '/set(OPENSSL_USE_STATIC_LIBS TRUE)/d' CMakeLists.txt

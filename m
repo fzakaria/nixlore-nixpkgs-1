@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "captainepoch" <captainepoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siketyan-ghr: init at 0.4.4
-Date: Mon, 25 Nov 2024 21:11:32 +0000
-Message-ID: <356529.r2459641796@nixpkgs.nixlore.dev>
-In-Reply-To: <356529@nixpkgs.nixlore.dev>
-References: <356529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: 2024.2.1.9 -> 2024.2.1.11
+Date: Mon, 25 Nov 2024 21:13:19 +0000
+Message-ID: <356454.c2499047712@nixpkgs.nixlore.dev>
+In-Reply-To: <356454@nixpkgs.nixlore.dev>
+References: <356454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356529#pullrequestreview-2459641796
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356454#issuecomment-2499047712
+X-GitHub-Login: captainepoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> LGTM. It is a bit odd that our stable version is newer than the beta.
+
+It is. I can open another PR updating those to the latest versions.

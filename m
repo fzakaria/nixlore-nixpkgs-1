@@ -1,17 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cbmc: 6.0.1 -> 6.4.0
-Date: Mon, 25 Nov 2024 07:53:47 +0000
-Message-ID: <355122.c2497137315@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 07:55:57 +0000
+Message-ID: <355122.c2497140742@nixpkgs.nixlore.dev>
 In-Reply-To: <355122@nixpkgs.nixlore.dev>
 References: <355122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355122#issuecomment-2497137315
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355122#issuecomment-2497140742
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy Do you mean this?
-
-@GaetanLepage Could you try this again?
+Looks correct if it builds.

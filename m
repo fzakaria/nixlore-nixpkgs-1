@@ -1,54 +1,49 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "dvishal485" <dvishal485@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cloudflare-warp: add versionCheckHook
-Date: Mon, 25 Nov 2024 11:15:00 +0000
-Message-ID: <358956.patch.191f38e09634@nixpkgs.nixlore.dev>
-In-Reply-To: <358956@nixpkgs.nixlore.dev>
-References: <358956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scrcpy: 2.7 -> 3.0
+Date: Mon, 25 Nov 2024 11:16:48 +0000
+Message-ID: <358957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358956/commits/191f38e09634ccf0159a3d57eb958385fe401e67
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358957
+X-GitHub-Login: dvishal485
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preferred hook rather than passthru.tests.version here.
-Especially this package is unfree and ofboard skips.
+Updated `scrcpy` package to latest `3.0`, tested it on my device, all features work as intended. https://github.com/Genymobile/scrcpy/releases/tag/v3.0
 
-- https://github.com/NixOS/nixpkgs/pull/358956#discussion_r1871002548
-- f42d4debf076b03f48b24fb59a7a75d0d8c29363
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Maintainers: @DeltaEvo @ryand56
+
 ---
- pkgs/by-name/cl/cloudflare-warp/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
-index cc629fb850a0..a20d7bf95ddc 100644
---- a/pkgs/by-name/cl/cloudflare-warp/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-warp/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   autoPatchelfHook,
-+  versionCheckHook,
-   copyDesktopItems,
-   dbus,
-   dpkg,
-@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     dpkg
-     autoPatchelfHook
-+    versionCheckHook
-     makeWrapper
-     copyDesktopItems
-   ];
-@@ -99,6 +101,10 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/warp-svc --prefix PATH : ${lib.makeBinPath [ nftables ]}
-   '';
- 
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgramArg = [ "--version" ];
-+
-   meta = with lib; {
-     description = "Replaces the connection between your device and the Internet with a modern, optimized, protocol";
-     homepage = "https://pkg.cloudflareclient.com/packages/cloudflare-warp";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358957
+base-commit: 3a2d84ad3374a38f8f13323a95f6f2bbfb5fb605

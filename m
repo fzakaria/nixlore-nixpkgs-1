@@ -1,29 +1,33 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "tbrtje" <tbrtje@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 10.4.1 -> 10.5.0
-Date: Mon, 25 Nov 2024 10:25:42 +0000
-Message-ID: <358938.c2497564585@nixpkgs.nixlore.dev>
-In-Reply-To: <358938@nixpkgs.nixlore.dev>
-References: <358938@nixpkgs.nixlore.dev>
+Subject: Package request: python312Packages.django-auth-ldap
+Date: Mon, 25 Nov 2024 10:28:21 +0000
+Message-ID: <358942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358938#issuecomment-2497564585
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358942
+X-GitHub-Login: tbrtje
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package built:
-gitkraken
+## Project description
 
-## `nixpkgs-review` result
+This package is currently only available for linux-platforms, even though there is no reason to not have it available for darwin.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
+## Metadata
+* platforms+:  darwin
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
+@mmai 
 
-- gitkraken
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/358942

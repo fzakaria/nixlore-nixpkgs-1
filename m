@@ -1,15 +1,23 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-aruba-exporter: init at unstable-2023-01-18
-Date: Mon, 25 Nov 2024 18:48:08 +0000
-Message-ID: <356827.merged.1732560488@nixpkgs.nixlore.dev>
-In-Reply-To: <356827@nixpkgs.nixlore.dev>
-References: <356827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
+Date: Mon, 25 Nov 2024 18:57:07 +0000
+Message-ID: <357053.rc1857198999@nixpkgs.nixlore.dev>
+In-Reply-To: <357053.rc1857180190@nixpkgs.nixlore.dev>
+References: <357053@nixpkgs.nixlore.dev> <357053.rc1857180190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356827
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#discussion_r1857198999
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82648db7a9547f5df4999aabdd34f9d5d4443605.
+> diff --git a/pkgs/by-name/k2/k2pdfopt/package.nix b/pkgs/by-name/k2/k2pdfopt/package.nix
+> @@ -46,7 +46,6 @@
+>  let
+>    # Create a patch against src based on changes applied in patchCommands
+>    mkPatch = { name, src, patchCommands }: runCommand "${name}-k2pdfopt.patch" { inherit src; } ''
+> -    source $stdenv/setup
+>      unpackPhase
+
+I was able to verify this by building `k2pdfopt` with this line removed on master (without any of the other changes). This line is not needed.

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.eliot: 1.15.0 -> 1.16.0
-Date: Mon, 25 Nov 2024 12:37:29 +0000
-Message-ID: <358979.c2497908266@nixpkgs.nixlore.dev>
-In-Reply-To: <358979@nixpkgs.nixlore.dev>
-References: <358979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.librouteros: 3.2.1 -> 3.3.0
+Date: Mon, 25 Nov 2024 12:38:11 +0000
+Message-ID: <358963.c2497909789@nixpkgs.nixlore.dev>
+In-Reply-To: <358963@nixpkgs.nixlore.dev>
+References: <358963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358979#issuecomment-2497908266
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358963#issuecomment-2497909789
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,31 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 358979`
+Command: `nixpkgs-review pr 358963`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 21 packages built:
 
-- eliot-tree
-- eliot-tree.dist
-- python311Packages.eliot
-- python311Packages.eliot.dist
-- python312Packages.eliot
-- python312Packages.eliot.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- eliot-tree
-- eliot-tree.dist
-- python311Packages.eliot
-- python311Packages.eliot.dist
-- python312Packages.eliot
-- python312Packages.eliot.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- eliot-tree
-- eliot-tree.dist
-- python311Packages.eliot
-- python311Packages.eliot.dist
-- python312Packages.eliot
-- python312Packages.eliot.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- eliot-tree
-- eliot-tree.dist
-- python311Packages.eliot
-- python311Packages.eliot.dist
-- python312Packages.eliot
-- python312Packages.eliot.dist
+- bundlewrap (python312Packages.bundlewrap)
+- bundlewrap.dist (python312Packages.bundlewrap.dist)
+- home-assistant-component-tests.mikrotik
+- python311Packages.bundlewrap
+- python311Packages.bundlewrap-keepass
+- python311Packages.bundlewrap-keepass.dist
+- python311Packages.bundlewrap-pass
+- python311Packages.bundlewrap-pass.dist
+- python311Packages.bundlewrap-teamvault
+- python311Packages.bundlewrap-teamvault.dist
+- python311Packages.bundlewrap.dist
+- python311Packages.librouteros
+- python311Packages.librouteros.dist
+- python312Packages.bundlewrap-keepass
+- python312Packages.bundlewrap-keepass.dist
+- python312Packages.bundlewrap-pass
+- python312Packages.bundlewrap-pass.dist
+- python312Packages.bundlewrap-teamvault
+- python312Packages.bundlewrap-teamvault.dist
+- python312Packages.librouteros
+- python312Packages.librouteros.dist

@@ -1,42 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-redis-exporter: 1.65.0 -> 1.66.0
-Date: Mon, 25 Nov 2024 20:56:59 +0000
-Message-ID: <359110.patch.73c88140ed0c@nixpkgs.nixlore.dev>
-In-Reply-To: <359110@nixpkgs.nixlore.dev>
-References: <359110@nixpkgs.nixlore.dev>
+Subject: rmapi 0.0.25 is broken, requesting backport to 24.11
+Date: Mon, 25 Nov 2024 21:04:18 +0000
+Message-ID: <359111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359110/commits/73c88140ed0c15026532a3568b8fcffddf9636a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359111
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/redis-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-index 9a9806ef821b..8197f3d08b95 100644
---- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "redis_exporter";
--  version = "1.65.0";
-+  version = "1.66.0";
- 
-   src = fetchFromGitHub {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-koUvcWd5AWhkxIfMJc0YOHaurO4evf83xn+bBCbyiPY=";
-+    sha256 = "sha256-y+SZedMYxO0AMSjA5sCz9ynY1N537PCJ8LT3Mx1N4eA=";
-   };
- 
--  vendorHash = "sha256-gTxNuqaGpigtRwYIU69woebze0QoLZE+ArROUsQAUwA=";
-+  vendorHash = "sha256-b3rvF91f/JoAAY6vut+NUCbuQAf2XsQn/n5mVLPnIoU=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${version}"
+As suggested in https://github.com/NixOS/nixpkgs/pull/355090, rmapi 0.0.25 (current version in 24.11) is broken:
+```shell
+$ rmapi
+ERROR: 2024/11/10 23:41:20 main.go:77: failed to build documents tree, last error: request failed with status 410
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Install rmapi
+2. run `rmapi` from the console
+
+## Expected behavior
+
+It should not give an error.
+
+## Screenshots
+
+## Additional context
+
+This error is known, see https://github.com/juruen/rmapi/issues/312 for instance. The version 0.0.27 in unstable works fine.
+
+I think that https://github.com/NixOS/nixpkgs/pull/355090 should be back-ported to 24.11, since the package is otherwise unusable.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11.20241116.057f63b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/idq1bmwwy9rlkc21hccvx42wlwpxsx1f-source`
+
+## Notify maintainers
+
+@NickHu
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359111

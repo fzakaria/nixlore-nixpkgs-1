@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: f3d (from nixpkgs) watch option seems to be ignored when set from the configuration file
-Date: Mon, 25 Nov 2024 12:04:01 +0000
-Message-ID: <358655.closed.1732536241@nixpkgs.nixlore.dev>
-In-Reply-To: <358655@nixpkgs.nixlore.dev>
-References: <358655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch-mailmover: 0.4.0 -> 0.5.0
+Date: Mon, 25 Nov 2024 12:09:21 +0000
+Message-ID: <358716.merged.1732536561@nixpkgs.nixlore.dev>
+In-Reply-To: <358716@nixpkgs.nixlore.dev>
+References: <358716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358655
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358716
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 54a0f23cb4a9ccdc183f364a64ab4700a2f8c7f9.

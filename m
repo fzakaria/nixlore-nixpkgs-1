@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsForQt5.qt5.qtwebengine: fix build with clang
-Date: Mon, 25 Nov 2024 08:58:54 +0000
-Message-ID: <358759.rc1856171952@nixpkgs.nixlore.dev>
-In-Reply-To: <358759.rc1855951017@nixpkgs.nixlore.dev>
-References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951017@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 09:03:34 +0000
+Message-ID: <358759.rc1856179688@nixpkgs.nixlore.dev>
+In-Reply-To: <358759.rc1855951684@nixpkgs.nixlore.dev>
+References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856171952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856179688
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
 > @@ -180,6 +180,17 @@ let
-> [...]
-> +      # to include the upstream fixes: https://github.com/harfbuzz/harfbuzz/commit/d88269c827895b38f99f7cf741fa60210d4d5169
-> +      # See https://trac.macports.org/ticket/70850
-> +      (fetchpatch {
-> +          name = "patch-qtwebengine_hb-ft.cc_error.patch";
-> +          url = "https://github.com/macports/macports-ports/commit/a9ba31ffe6bdd86b9c13737aa583e7c003f1fb58.patch";
-> +          sha256 = "sha256-8e5mi257MEDUrjYn1jb4VjHP8C3EYWXlNkkFTdpD+Oo=";
-> +          includes = [ "aqua/qt5/files/patch-qtwebengine_hb-ft.cc_error.diff" ];
-> +        })
+>        ./qtwebengine-darwin-no-platform-check.patch
+>        ./qtwebengine-mac-dont-set-dsymutil-path.patch
+>        ./qtwebengine-darwin-checks.patch
+> +    ] ++ lib.optionals stdenv.cc.isClang [
 
-I see – in that case, we can probably just use `fetchurl` with `https://github.com/macports/macports-ports/raw/dd7bc40d8de48c762bf9757ce0a0672840c5d8c2/aqua/qt5/files/patch-qtwebengine_hb-ft.cc_error.diff`.
+The benefits are twofold:
+
+1. If a patch only applies on some platforms, then it means that it’s not checked on other platforms. A patch for an obscure platform only applied on that platform inevitably bitrots as the package gets updated without the patch’s applicability checked; Darwin is popular enough for this to be rarer, but it still happens.
+
+2. Patches should be upstreamable whenever possible. Upstream can’t apply a commit depending on what platform the software is being built for; the source code is the source code. In this case, we’re backporting a platform‐unconditional fix from an upstream library into the tree; if the code is wrong, it’s wrong on all platforms. (Any patch that does need to do platform‐specific things should ideally put the conditionals inside the code itself, as that’s what upstream would have to do if they accepted the change.)
+
+The fact that we don’t use this code on Linux due to disabling the vendored libraries means applying the patch is harmless there; the condition essentially amounts to more code to make the patch application more brittle. When the patch can be removed, it will fail to apply, and making it unconditional means that whoever is doing the update – likely a Linux user – will notice that sooner.

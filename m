@@ -1,47 +1,93 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] inkscape-extensions.inkstitch: init at 3.1.0
-Date: Mon, 25 Nov 2024 13:42:44 +0000
-Message-ID: <358993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyembroidery: init at 1.5.1-unstable-2024-06-06
+Date: Mon, 25 Nov 2024 13:42:45 +0000
+Message-ID: <358993.patch.221b380ad2b5@nixpkgs.nixlore.dev>
+In-Reply-To: <358993@nixpkgs.nixlore.dev>
+References: <358993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358993/commits/221b380ad2b5aaf35b71e5f83ab0040c7c332bf0
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #133180 after over 3 years (!)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyembroidery/default.nix   | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyembroidery/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358993
-base-commit: 262d7b9aabb6b7810bfe83491ab7a3d575f67d9d
+diff --git a/pkgs/development/python-modules/pyembroidery/default.nix b/pkgs/development/python-modules/pyembroidery/default.nix
+new file mode 100644
+index 000000000000..a5830f5a388e
+--- /dev/null
++++ b/pkgs/development/python-modules/pyembroidery/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  setuptools,
++  pytestCheckHook,
++}:
++let
++  pname = "pyembroidery";
++
++  # Mysteriously, the latest version published on PyPI has the version of 1.5.1,
++  # but the latest GitHub version stopped at 1.2.39. Further more Ink/Stitch requires the .exceptions
++  # module which is absent from the PyPI release.
++  # I guess this is *technically* the correct version name, but... yikes.
++  version = "1.5.1-unstable-2024-06-26";
++in
++buildPythonPackage {
++  inherit pname version;
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "inkstitch";
++    repo = "pyembroidery";
++    rev = "b603b8d2b2bf91b5b0823a8a619562de5fd756e7";
++    hash = "sha256-cnWQ/ZScdXTFMLHdceyCLjgEkcwv3KuZHwXWlsYCcBA=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "pyembroidery"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Failed assertions.
++  # See https://github.com/inkstitch/pyembroidery/issues/108
++  disabledTests = [
++    "test_generic_write_gcode"
++    "test_jef_trims_commands"
++  ];
++
++  meta = {
++    description = "Python library for the reading and writing of embroidery files";
++    homepage = "https://github.com/inkstitch/pyembroidery";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ pluiedev ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62a1df04f4d3..5cb67e1969a2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10170,6 +10170,8 @@ self: super: with self; {
+ 
+   pybars3 = callPackage ../development/python-modules/pybars3 { };
+ 
++  pyembroidery = callPackage ../development/python-modules/pyembroidery { };
++
+   pymeta3 = callPackage ../development/python-modules/pymeta3 { };
+ 
+   pypemicro = callPackage ../development/python-modules/pypemicro { };

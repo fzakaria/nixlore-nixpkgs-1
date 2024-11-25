@@ -1,19 +1,19 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.radio-beam: 0.3.7 -> 0.3.8
-Date: Mon, 25 Nov 2024 16:01:17 +0000
-Message-ID: <358766.r2458868815@nixpkgs.nixlore.dev>
-In-Reply-To: <358766@nixpkgs.nixlore.dev>
-References: <358766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] horizon-eda: fix build
+Date: Mon, 25 Nov 2024 16:05:31 +0000
+Message-ID: <358910.r2458879482@nixpkgs.nixlore.dev>
+In-Reply-To: <358910@nixpkgs.nixlore.dev>
+References: <358910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358766#pullrequestreview-2458868815
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358910#pullrequestreview-2458879482
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me. Thanks!
+Builds and runs without issues
 
-Reviewed-by: smaret <smaret@users.noreply.github.com>
+Reviewed-by: icewind1991 <icewind1991@users.noreply.github.com>

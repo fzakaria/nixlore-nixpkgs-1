@@ -1,30 +1,36 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fairseq: Relaxing Python dependencies restrictions
-Date: Mon, 25 Nov 2024 21:08:23 +0000
-Message-ID: <359115.patch.d323fab80807@nixpkgs.nixlore.dev>
-In-Reply-To: <359115@nixpkgs.nixlore.dev>
-References: <359115@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.rvc-cli
+Date: Mon, 25 Nov 2024 21:09:09 +0000
+Message-ID: <359116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359115/commits/d323fab808073da5525e14578a2761623b7a026d
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359116
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fairseq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Project description
 
-diff --git a/pkgs/development/python-modules/fairseq/default.nix b/pkgs/development/python-modules/fairseq/default.nix
-index 5cea23e2bda6..d68c8c2ebbc3 100644
---- a/pkgs/development/python-modules/fairseq/default.nix
-+++ b/pkgs/development/python-modules/fairseq/default.nix
-@@ -58,6 +58,7 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "hydra-core"
-     "omegaconf"
-+    "torchaudio"
-   ];
- 
-   propagatedBuildInputs = [
+An easy-to-use CLI Voice Conversion framework.
+
+## Metadata
+
+* homepage URL: https://github.com/blaisewf/rvc-cli
+* source URL: https://github.com/blaisewf/rvc-cli
+* license: Attribution-NonCommercial 4.0 International
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359116

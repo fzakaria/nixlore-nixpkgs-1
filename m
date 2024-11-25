@@ -1,27 +1,49 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] Bump unl0kr to 3.2.0
-Date: Mon, 25 Nov 2024 20:52:36 +0000
-Message-ID: <359105.rc1857331824@nixpkgs.nixlore.dev>
-In-Reply-To: <359105.rc1857317525@nixpkgs.nixlore.dev>
-References: <359105@nixpkgs.nixlore.dev> <359105.rc1857317525@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python3Packages.local-attention
+Date: Mon, 25 Nov 2024 20:52:47 +0000
+Message-ID: <359108.c2499009818@nixpkgs.nixlore.dev>
+In-Reply-To: <359108@nixpkgs.nixlore.dev>
+References: <359108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359105#discussion_r1857331824
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359108#issuecomment-2499009818
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unl0kr/package.nix b/pkgs/by-name/un/unl0kr/package.nix
-> @@ -1,30 +1,33 @@
-> [...]
-> +  version = "3.2.0";
->  
->    src = fetchFromGitLab {
->      domain = "gitlab.com";
-> -    owner = "cherrypicker";
-> -    repo = "unl0kr";
-> +    owner = "postmarketOS";
-> +    repo = "buffybox";
+Works on nixos-unstable
+```nix
+{
+  lib,
+  python3Packages,
+  fetchurl,
+}:
+python3Packages.buildPythonPackage rec {
+  pname = "local-attention";
+  version = "1.9.15";
 
-Right, it's on their own instance now, gonna correct once tests come through
+  src = fetchurl {
+    url = "https://files.pythonhosted.org/packages/86/88/1a952205a1f40c38ff3c956d245ff4f0579208ba5859c05124b2d937dcc5/local_attention-1.9.15-py3-none-any.whl";
+    sha256 = "sha256-0wVb24fBqKaMZ5W4SbRT6pwq2w3EJtcvcb1T+Evm4Ns=";
+  };
+
+  format = "wheel";
+
+  propagatedBuildInputs = with python3Packages; [
+    # numpy
+    # scipy
+    # psutil
+    # # clipboard
+    # matplotlib
+    # keyboard
+  ];
+
+  meta = with lib; {
+    description = "Local attention, window with lookback, for language modeling";
+    homepage = "https://github.com/lucidrains/local-attention";
+    license = licenses.mit;
+  };
+}
+
+```

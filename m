@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcalcli: 4.4.0 -> 4.5.1
-Date: Mon, 25 Nov 2024 20:14:01 +0000
-Message-ID: <352984.r2459538980@nixpkgs.nixlore.dev>
-In-Reply-To: <352984@nixpkgs.nixlore.dev>
-References: <352984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzip: 1.11.1 -> 1.11.2
+Date: Mon, 25 Nov 2024 22:35:44 +0000
+Message-ID: <352797.c2499175365@nixpkgs.nixlore.dev>
+In-Reply-To: <352797@nixpkgs.nixlore.dev>
+References: <352797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352984#pullrequestreview-2459538980
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352797#issuecomment-2499175365
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+@lafrenierejm looks like even `libzip` failed to build for you. Do you have a build log that has a hint what was failing? Chances are your system got overloaded (reviewing packages against `staging` is fragile, i'm not sure `nixpkgs-review` can handle it as is).

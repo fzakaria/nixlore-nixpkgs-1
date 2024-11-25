@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] radicale: 3.3.0 -> 3.3.1
-Date: Mon, 25 Nov 2024 15:11:45 +0000
-Message-ID: <359019.c2498288674@nixpkgs.nixlore.dev>
-In-Reply-To: <359019@nixpkgs.nixlore.dev>
-References: <359019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.24.2 -> 0.24.3
+Date: Mon, 25 Nov 2024 15:14:09 +0000
+Message-ID: <358830.r2458733397@nixpkgs.nixlore.dev>
+In-Reply-To: <358830@nixpkgs.nixlore.dev>
+References: <358830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359019#issuecomment-2498288674
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358830#pullrequestreview-2458733397
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build radicale
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>

@@ -1,27 +1,21 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] Bump unl0kr to 3.2.0
-Date: Mon, 25 Nov 2024 20:42:40 +0000
-Message-ID: <359105.rc1857321102@nixpkgs.nixlore.dev>
-In-Reply-To: <359105.rc1857317918@nixpkgs.nixlore.dev>
-References: <359105@nixpkgs.nixlore.dev> <359105.rc1857317918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnugrep: enable tests on x64 darwin
+Date: Mon, 25 Nov 2024 20:50:14 +0000
+Message-ID: <359106.r2459599969@nixpkgs.nixlore.dev>
+In-Reply-To: <359106@nixpkgs.nixlore.dev>
+References: <359106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359105#discussion_r1857321102
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359106#pullrequestreview-2459599969
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unl0kr/package.nix b/pkgs/by-name/un/unl0kr/package.nix
-> @@ -1,30 +1,33 @@
-> [...]
-> +  meson,
-> +  ninja,
-> +  pkg-config,
-> +  scdoc,
->  }:
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "unl0kr";
+Approved.
 
-Buffybox is the suite, unl0kr is unl0kr still. Maybe buffybox-unl0kr? Although at that point might as well package bufyboard
+LGTM. Gets past the first `gnugrep` in the bootstrap (not sure if that runs tests though). Will probably merge tomorrow.
+
+@trofi It would be interesting to see if this gives us any clues for the `grep` issues.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,34 +1,28 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.skops: disable flaky test
-Date: Mon, 25 Nov 2024 04:48:55 +0000
-Message-ID: <358886.patch.31ce25943178@nixpkgs.nixlore.dev>
-In-Reply-To: <358886@nixpkgs.nixlore.dev>
-References: <358886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tidal-hifi: 5.16.0 -> 5.17.0
+Date: Mon, 25 Nov 2024 04:51:59 +0000
+Message-ID: <358887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358886/commits/31ce25943178af0e1260344d3c3b3bc999335fe4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358887
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13981dc98c5d6e020db03c408cb751637222bcb3)
----
- pkgs/development/python-modules/skops/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
-diff --git a/pkgs/development/python-modules/skops/default.nix b/pkgs/development/python-modules/skops/default.nix
-index 70df89009fd3..47dfe464fbcd 100644
---- a/pkgs/development/python-modules/skops/default.nix
-+++ b/pkgs/development/python-modules/skops/default.nix
-@@ -45,6 +45,10 @@ buildPythonPackage rec {
-     streamlit
-   ];
-   pytestFlagsArray = [ "skops" ];
-+  disabledTests = [
-+    # flaky
-+    "test_base_case_works_as_expected"
-+  ];
-   disabledTestPaths =
-     [
-       # try to download data from Huggingface Hub:
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358887
+base-commit: f792ec7d1555d6b2af1889d21c5feeed9772f5e9

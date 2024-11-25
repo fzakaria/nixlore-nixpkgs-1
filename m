@@ -1,64 +1,52 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] haskell-modules: Add replacements-by-name
-Date: Mon, 25 Nov 2024 14:32:17 +0000
-Message-ID: <359014.patch.49360c2f8228@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] haskellPackages.hercules-ci-cnix-store: 0.3.6.0 -> 0.3.6.1
+Date: Mon, 25 Nov 2024 14:32:18 +0000
+Message-ID: <359014.patch.b7faf9c17673@nixpkgs.nixlore.dev>
 In-Reply-To: <359014@nixpkgs.nixlore.dev>
 References: <359014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359014/commits/49360c2f822811870934a3347f5b4da82629f86e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359014/commits/b7faf9c17673a571e25cfde4f4d1c777dcaf79c2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ff89d8f12b0f2b3ef4cfb9873df6c76a1d9c761)
-(cherry picked from commit 1110e5fe642a5120c74066d53ed0cb23cceef43c)
+(cherry picked from commit e62e4c5dd8c2608ddfecb7fe4a4690784d91899d)
 ---
- .../haskell-modules/non-hackage-packages.nix      | 15 +++++++++++++++
- .../replacements-by-name/README.md                |  7 +++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/replacements-by-name/README.md
+ .../hercules-ci-cnix-store.nix                | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix
 
-diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-index c5cfbcec0313..6e9bd5f4ff4e 100644
---- a/pkgs/development/haskell-modules/non-hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
-@@ -1,5 +1,19 @@
- { pkgs, haskellLib }:
- 
-+let
-+  inherit (pkgs) lib;
-+  inherit (lib.strings) hasSuffix removeSuffix;
-+
-+  pathsByName =
-+    lib.concatMapAttrs
-+      (name: type:
-+        lib.optionalAttrs (type == "regular" && hasSuffix ".nix" name) {
-+          ${removeSuffix ".nix" name} = ./replacements-by-name + "/${name}";
-+        }
-+      )
-+      (builtins.readDir ./replacements-by-name);
-+in
-+
- # EXTRA HASKELL PACKAGES NOT ON HACKAGE
- #
- # This file should only contain packages that are not in ./hackage-packages.nix.
-@@ -44,3 +58,4 @@ self: super: {
-   hercules-ci-optparse-applicative = self.callPackage ../misc/haskell/hercules-ci-optparse-applicative.nix {};
- 
- }
-+// lib.mapAttrs (_name: path: self.callPackage path {}) pathsByName
-diff --git a/pkgs/development/haskell-modules/replacements-by-name/README.md b/pkgs/development/haskell-modules/replacements-by-name/README.md
+diff --git a/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix
 new file mode 100644
-index 000000000000..ce9f2bfd2f75
+index 000000000000..dfa342a78650
 --- /dev/null
-+++ b/pkgs/development/haskell-modules/replacements-by-name/README.md
-@@ -0,0 +1,7 @@
-+# haskell-modules/replacements-by-name
-+
-+This directory is scanned, and all `.nix` files are called in order to replace their respective packages in the `haskellPackages` set.
-+They're loaded after `hackage-packages.nix` but before any overrides are applied.
-+See [non-hackage-packages.nix](../non-hackage-packages.nix) for the implementation.
-+
-+This is used for selective backports of updates, as the hackage package set won't be updated in its entirety.
++++ b/pkgs/development/haskell-modules/replacements-by-name/hercules-ci-cnix-store.nix
+@@ -0,0 +1,26 @@
++{ mkDerivation, base, boost, bytestring, Cabal
++, cabal-pkg-config-version-hook, conduit, containers, exceptions
++, hspec, hspec-discover, inline-c, inline-c-cpp, lib, nix
++, protolude, template-haskell, temporary, text, unix, unliftio-core
++, vector
++}:
++mkDerivation {
++  pname = "hercules-ci-cnix-store";
++  version = "0.3.6.1";
++  sha256 = "35e3d21f9bbc1c83187af22a2532d227fc42a5cf3cf683a86be7bb7180f10d5e";
++  setupHaskellDepends = [ base Cabal cabal-pkg-config-version-hook ];
++  libraryHaskellDepends = [
++    base bytestring conduit containers inline-c inline-c-cpp protolude
++    template-haskell unix unliftio-core vector
++  ];
++  librarySystemDepends = [ boost ];
++  libraryPkgconfigDepends = [ nix ];
++  testHaskellDepends = [
++    base bytestring containers exceptions hspec inline-c inline-c-cpp
++    protolude temporary text
++  ];
++  testToolDepends = [ hspec-discover ];
++  homepage = "https://docs.hercules-ci.com";
++  description = "Haskell bindings for Nix's libstore";
++  license = lib.licenses.asl20;
++}

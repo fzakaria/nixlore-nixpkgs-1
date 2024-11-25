@@ -1,51 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] triptych.nvim: add plenary-nvim as required dependency
-Date: Mon, 25 Nov 2024 23:39:45 +0000
-Message-ID: <358924.c2499255010@nixpkgs.nixlore.dev>
-In-Reply-To: <358924@nixpkgs.nixlore.dev>
-References: <358924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rbw fix darwin
+Date: Mon, 25 Nov 2024 23:40:50 +0000
+Message-ID: <358894.merged.1732578050@nixpkgs.nixlore.dev>
+In-Reply-To: <358894@nixpkgs.nixlore.dev>
+References: <358894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358924#issuecomment-2499255010
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358894
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358924`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.triptych-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.triptych-nvim
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.triptych-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.triptych-nvim
-- vimPluginsUpdater
+Merged into master as 4eb325e6725ae428201d64dbc1e7767ad8f392c1.

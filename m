@@ -1,119 +1,47 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3Packages.rvc-cli
-Date: Mon, 25 Nov 2024 21:19:14 +0000
-Message-ID: <359116.c2499058240@nixpkgs.nixlore.dev>
-In-Reply-To: <359116@nixpkgs.nixlore.dev>
-References: <359116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperlib: fix darwin build
+Date: Mon, 25 Nov 2024 21:20:20 +0000
+Message-ID: <359118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359116#issuecomment-2499058240
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359118
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ZHF: #352882
 
+## Things done
 
-Following flake environment works:
-```nix
-{
-  inputs = {
-    nixpkgs.url = "nixpkgs/nixpkgs-unstable";
-  };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  outputs =
-    {
-      self,
-      nixpkgs,
-      ...
-    }@inputs:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-        #Didn't test this to spare my poor CPU
-        #config.cudaSupport = true;
-      };
-      pedalboard = pkgs.callPackage ./nix/pedalboard.nix { };
-      noisereduce = pkgs.callPackage ./nix/noisereduce.nix { };
-      local-attention = pkgs.callPackage ./nix/local-attention.nix { };
-    in
-    {
-      devShells.${system}.default =
-        let
-          pythonEnv = pkgs.python3.withPackages (
-            ps: with ps; [
-              pip
-              distutils
+---
 
-              # Core dependencies
-              numpy
-              requests
-              tqdm
-              wget
-              pydantic
-              fastapi
-              starlette
+Add a :+1: [reaction] to [pull requests you find important].
 
-              # Audio processing
-              ffmpeg-python
-              faiss
-              librosa
-              pyworld
-              scipy
-              soundfile
-              # praat-parselmouth
-              parselmouth
-              noisereduce
-              pedalboard
-              # stftpitchshift
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-              # Machine learning and deep learning
-              numba
-              torch
-              torchaudio
-              torchvision
-              torchcrepe
-              einops
-              # libf0
-              transformers
-
-              # Visualization and UI
-              matplotlib
-              tensorboard
-              gradio
-
-              # Miscellaneous utilities
-              certifi
-              antlr4-python3-runtime
-              ffmpy
-              tensorboardx
-              # edge-tts
-              pypresence
-              beautifulsoup4
-              flask
-              local-attention
-
-              # UVR
-              samplerate
-              six
-              pydub
-              onnx
-              # onnx2torch
-              onnxruntime
-              julius
-              # diffq
-              # ml_collections
-              resampy
-              beartype
-              rotary-embedding-torch
-            ]
-          );
-        in
-        pkgs.mkShell {
-          packages = [ pythonEnv ];
-        };
-    };
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359118
+base-commit: 2632b1aa0dea24300277987a55925c38cb96fd70

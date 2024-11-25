@@ -1,38 +1,28 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Out of memory error from Cairo when creating PDF from Xournal++
-Date: Mon, 25 Nov 2024 14:24:11 +0000
-Message-ID: <358284.c2498158691@nixpkgs.nixlore.dev>
-In-Reply-To: <358284@nixpkgs.nixlore.dev>
-References: <358284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
+Date: Mon, 25 Nov 2024 14:33:26 +0000
+Message-ID: <358079.r2458613936@nixpkgs.nixlore.dev>
+In-Reply-To: <358079@nixpkgs.nixlore.dev>
+References: <358079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358284#issuecomment-2498158691
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079#pullrequestreview-2458613936
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be caused by a regression introduced in September in `18.2.` and was alledgedly fixed [by this commit](https://gitlab.freedesktop.org/cairo/cairo/-/commit/b9eed915f9a67380e7ef9d8746656455c43f67e2).
+Approved.
 
-I worked around this with an overlay (no time to do more this week):
+No worries, it’s pretty elaborate :) `master` is the new work‐in‐progress release that will become 25.05 in half a year; 24.11 is the upcoming release about to be cut, and 24.05 is the current stable release with about a month of support remaining. All of those have main branches for general work (`release-YY.MM` or `master`) and staging branches for things that cause mass rebuilds (`staging-YY.MM` or `staging`).
 
-```
-final: prev: {
-  cairo = prev.cairo.overrideAttrs (fattr: pattr: {
-    src = prev.fetchFromGitLab {
-      domain = "gitlab.freedesktop.org";
-      owner = "cairo";
-      repo = "cairo";
-      rev = "33173d9f1a79a58d518ffbe0e597bd4ca9bf1464";
-      sha256 = "sha256-9Upzj0SlEwwjQ6dtqrYAxDtBo3um3MXyRi8xQH0UFwk=";
-    };
-    buildInputs = pattr.buildInputs ++ [prev.lzo];
-  });
-}
-```
+As I understand it, `staging-24.05` is where `ghostscript` is broken and needs a fix. So that’s where this PR is critical. However, you can see that we are still doing slightly different `install_name_tool` stuff on `master` and `release-24.11`:
 
-This is still extremely painful due to `cairo` being very deep in your typical dep graph (so _huge_ rebuild)
+* <https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/gh/ghostscript/package.nix>
+* <https://github.com/NixOS/nixpkgs/blob/release-24.11/pkgs/by-name/gh/ghostscript/package.nix>
 
-:warn: Not confirmed yet, still building (hope I don't get an OOM on libreoffice or qtwebengine or some such)
+So we’d want a PR that applies the same basic change to `staging` (because of the number of rebuilds), and then we can automatically backport that to `staging-24.11`. (In general, we do a backporting workflow where we target the latest release with a problem, add a label for a backport to previous releases, and then get annoyed at the bot reporting a merge conflict and do it manually anyway. We don’t forward‐port changes, but in this case the backport would have had to have been manual anyway due to the divergence between the branches, so this is basically a preemptive backport.)
 
-If you have work to do, better get a `nixos-unstable` from about a week back I guess.
+Hopefully that makes sense, and please ask if anything is still confusing! I’ve successfully built this on `aarch64-darwin` and `aarch64-linux`, so I’m going to merge this.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,15 +1,23 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.2.3 -> 4.3.0
-Date: Mon, 25 Nov 2024 06:20:41 +0000
-Message-ID: <358085.c2496959733@nixpkgs.nixlore.dev>
-In-Reply-To: <358085@nixpkgs.nixlore.dev>
-References: <358085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.12.6 -> 2.13.1; add fish completions
+Date: Mon, 25 Nov 2024 06:33:17 +0000
+Message-ID: <358264.rc1855901367@nixpkgs.nixlore.dev>
+In-Reply-To: <358264.rc1855264041@nixpkgs.nixlore.dev>
+References: <358264@nixpkgs.nixlore.dev> <358264.rc1855264041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358085#issuecomment-2496959733
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358264#discussion_r1855901367
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the merge and thanks for the review!
+> diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
+> @@ -2,17 +2,17 @@
+>  
+>  buildGoModule rec {
+>    pname = "argocd";
+> -  version = "2.12.6";
+> +  version = "2.13.1";
+
+Right, then your very first message in this thread needs an update !

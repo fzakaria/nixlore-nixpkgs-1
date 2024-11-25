@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.hydrogram: init at 0.1.4
-Date: Mon, 25 Nov 2024 06:04:47 +0000
-Message-ID: <299966.merged.1732514687@nixpkgs.nixlore.dev>
-In-Reply-To: <299966@nixpkgs.nixlore.dev>
-References: <299966@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gg
+Date: Mon, 25 Nov 2024 21:36:14 +0000
+Message-ID: <299856.c2499085140@nixpkgs.nixlore.dev>
+In-Reply-To: <299856@nixpkgs.nixlore.dev>
+References: <299856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299856#issuecomment-2499085140
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 988507244d59c582c4f7e72b1318961c03e14c30.
+Lemme take another shot at this as it was just updated to use Tauri v2

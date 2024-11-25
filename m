@@ -1,66 +1,66 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "VTimofeenko" <VTimofeenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 2.0.6 -> 2.1.1
-Date: Mon, 25 Nov 2024 03:26:00 +0000
-Message-ID: <358878.patch.e140db30473e@nixpkgs.nixlore.dev>
-In-Reply-To: <358878@nixpkgs.nixlore.dev>
-References: <358878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nickel: 1.8.1 -> 1.9.0
+Date: Mon, 25 Nov 2024 03:31:07 +0000
+Message-ID: <358879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358878/commits/e140db30473e82a13f44aba5d249e67217235a7a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358879
+X-GitHub-Login: VTimofeenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
-(cherry picked from commit d35dd741908a2de37a1895fd9a9063f53afb9fd0)
----
- pkgs/by-name/de/deno/librusty_v8.nix | 10 +++++-----
- pkgs/by-name/de/deno/package.nix     |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Bumping nickel to 1.9.0 ([link to tag with the changelog](https://github.com/tweag/nickel/releases/tag/1.9.0)). Looks like cargo-auditable has a problem with the way comrak is defined as a dependency, throwing an error:
+```
+cargo metadata failure: error: Package `nickel-lang-core v0.10.0 (/build/source/core)` does not have feature `comrak`. It has an optional dependency with that name, but that dependency uses the "dep:" syntax in the features table, so it does not have an implicit feature with that name.
+```
+I applied a sed workaround from #324823 and nickel builds OK now. Not sure if it's worth reporting to upstream.
 
-diff --git a/pkgs/by-name/de/deno/librusty_v8.nix b/pkgs/by-name/de/deno/librusty_v8.nix
-index 9a9e756ac7e1..504d0d9c70c4 100644
---- a/pkgs/by-name/de/deno/librusty_v8.nix
-+++ b/pkgs/by-name/de/deno/librusty_v8.nix
-@@ -2,11 +2,11 @@
- { fetchLibrustyV8 }:
- 
- fetchLibrustyV8 {
--  version = "0.106.0";
-+  version = "130.0.1";
-   shas = {
--    x86_64-linux = "sha256-jLYl/CJp2Z+Ut6qZlh6u+CtR8KN+ToNTB+72QnVbIKM=";
--    aarch64-linux = "sha256-uAkBMg6JXA+aILd8TzDtuaEdM3Axiw43Ad5tZzxNt5w=";
--    x86_64-darwin = "sha256-60aR0YvQT8KyacY8J3fWKZcf9vny51VUB19NVpurS/A=";
--    aarch64-darwin = "sha256-pd/I6Mclj2/r/uJTIywnolPKYzeLu1c28d/6D56vkzQ=";
-+    x86_64-linux = "sha256-MKdqaIF3M7j9IraOezoP5szr+SDfTg0iUOEtwe76N7k=";
-+    aarch64-linux = "sha256-qc25H3Aj2KRhsAZ+2SD1c4RmweVK07oW71opZXRuUoc=";
-+    x86_64-darwin = "sha256-CYw4AdBjFXmRqkTcxqT9Z0n0rBTxUsqrHxcf8c9Q8ww=";
-+    aarch64-darwin = "sha256-d1QTLt8gOUFxACes4oyIYgDF/srLOEk+5p5Oj1ECajQ=";
-   };
- }
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index ae16f88a4e85..f155cc4d6dc3 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -19,16 +19,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "2.0.6";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dJ1SHWPgQtr7BdBW63A+/RocHAx1MRnyeRj1Q/Qmcgk=";
-+    hash = "sha256-wa8TozLP5j6RgCZUe3i9wk2+ndA3pnqNM+wjzjVXAJY=";
-   };
- 
--  cargoHash = "sha256-6sAu8RbC6CcPABUZ2KEmcf2bn0UGiWacHJg4Eso+ozo=";
-+  cargoHash = "sha256-kolDehDolJVX6iFWEIKbrXwTUpvjpHxwI9TmiyXSsWU=";
- 
-   postPatch = ''
-     # upstream uses lld on aarch64-darwin for faster builds
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nickel
+- nickel.nls
+- nls
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358879
+base-commit: 048619c66aaedc14c092dce3d10b6a1d6ab4a927

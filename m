@@ -1,33 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyphic: 1.1.0 -> 2.1.0
-Date: Mon, 25 Nov 2024 00:01:28 +0000
-Message-ID: <357401.rc1855629000@nixpkgs.nixlore.dev>
-In-Reply-To: <357401.rc1852116097@nixpkgs.nixlore.dev>
-References: <357401@nixpkgs.nixlore.dev> <357401.rc1852116097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: 0.30.1 -> 0.33.1
+Date: Mon, 25 Nov 2024 00:18:45 +0000
+Message-ID: <357412.r2456905607@nixpkgs.nixlore.dev>
+In-Reply-To: <357412@nixpkgs.nixlore.dev>
+References: <357412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357401#discussion_r1855629000
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357412#pullrequestreview-2456905607
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hi/hieroglyphic/package.nix b/pkgs/by-name/hi/hieroglyphic/package.nix
-> @@ -19,18 +19,18 @@
-> [...]
-> +  version = "2.0.0";
->  
->    src = fetchFromGitHub {
->      owner = "FineFindus";
->      repo = "Hieroglyphic";
->      rev = "refs/tags/v${finalAttrs.version}";
-> -    hash = "sha256-8UUFatJwtxqumhHd0aiPk6nKsaaF/jIIqMFxXye0X8U=";
-> +    hash = "sha256-bRxG+NHwHPJ2J/zTFks6M/Uy7XQ0cm8FBzlBC4yORm4=";
+Could you update this from `gradle_7` to `gradle` or `gradle_8`? Upstream has been using it [since v1.0.1](https://github.com/Stirling-Tools/Stirling-PDF/commit/250c317155a4eca056c9113d0498a99d2f9aa32a), and I'm [trying to remove uses of Gradle 7 to make the removal easier when Gradle 9 is inevitably released](https://github.com/NixOS/nixpkgs/issues/358845).
 
-these files in `data/resources/icons` differ only by case:
-```
-c3RtYXJ5cmQtT1QxLV9sYmFn-symbolic.svg
-c3RtYXJ5cmQtT1QxLV9SYmFn-symbolic.svg
-```
-
-`LV9s` -> `LV9S`
+~~The only reason I ask here is because `deps.json` will need to be updated.~~ (Ignore that, I mixed this up with Maven.) This is **non-blocking**, and I'm happy to make a followup that does the upgrade.

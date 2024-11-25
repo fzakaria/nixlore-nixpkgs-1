@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tautulli: 2.14.6 -> 2.15.0
-Date: Mon, 25 Nov 2024 12:53:36 +0000
-Message-ID: <358983.patch.0706f4f5390f@nixpkgs.nixlore.dev>
-In-Reply-To: <358983@nixpkgs.nixlore.dev>
-References: <358983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qt5.qtwebengine: fix build with clang
+Date: Mon, 25 Nov 2024 12:58:15 +0000
+Message-ID: <358759.rc1856574498@nixpkgs.nixlore.dev>
+In-Reply-To: <358759.rc1855951017@nixpkgs.nixlore.dev>
+References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358983/commits/0706f4f5390fcddc62d8cf974857901a7ebf95e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856574498
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -180,6 +180,17 @@ let
+> [...]
+> +      # to include the upstream fixes: https://github.com/harfbuzz/harfbuzz/commit/d88269c827895b38f99f7cf741fa60210d4d5169
+> +      # See https://trac.macports.org/ticket/70850
+> +      (fetchpatch {
+> +          name = "patch-qtwebengine_hb-ft.cc_error.patch";
+> +          url = "https://github.com/macports/macports-ports/commit/a9ba31ffe6bdd86b9c13737aa583e7c003f1fb58.patch";
+> +          sha256 = "sha256-8e5mi257MEDUrjYn1jb4VjHP8C3EYWXlNkkFTdpD+Oo=";
+> +          includes = [ "aqua/qt5/files/patch-qtwebengine_hb-ft.cc_error.diff" ];
+> +        })
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index c0759da351f4..64454b9fe83d 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -2,7 +2,7 @@
- 
- buildPythonApplication rec {
-   pname = "Tautulli";
--  version = "2.14.6";
-+  version = "2.15.0";
-   format = "other";
- 
-   pythonPath = [ setuptools ];
-@@ -11,8 +11,8 @@ buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "Tautulli";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-sZHrEDb3uuogSjG2qKSm6V+nHZq/FdMq9xQgTIerjuE=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-QhJc4Jwxlp3yB0jWa7sRDnIOWLW8CQUupnzbUscJH+c=";
-   };
- 
-   installPhase = ''
+`src/3rdparty/chromium/third_party/harfbuzz-ng/src/src/hb-ft.cc` doesn’t look like the correct path (`src/src` seems unlikely) – it will probably work if you get the `extraPrefix` and `stripLen` values right.

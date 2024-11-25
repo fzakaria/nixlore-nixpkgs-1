@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] various: fix build with GCC 14
-Date: Mon, 25 Nov 2024 00:39:56 +0000
-Message-ID: <357774.rc1855645199@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 00:50:26 +0000
+Message-ID: <357774.rc1855648809@nixpkgs.nixlore.dev>
 In-Reply-To: <357774.rc1855572739@nixpkgs.nixlore.dev>
 References: <357774@nixpkgs.nixlore.dev> <357774.rc1855572739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#discussion_r1855645199
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#discussion_r1855648809
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,20 @@ Content-Transfer-Encoding: 8bit
 > +      pkgs.zstd
 > +    ];
 
-It would be sort of embarrassing if MariaDB were shipping a script that purported to support MariaDB but that actually required MySQL to build, I think. It doesn’t look like the script is doing anything fancy with the connection. I’d be comfortable switching to unbreak it.
+assuming the `DBDMariaDB` perl package works, I agree. the diff is pretty straightforward.
+
+```diff
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index a178e1fa28e4..921510a07f91 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -26,7 +26,7 @@ let
+ 
+     libExt = stdenv.hostPlatform.extensions.sharedLibrary;
+ 
+-    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
++    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDMariaDB DBI TermReadKey ]);
+ 
+     common = rec { # attributes common to both builds
+       inherit version;
+```

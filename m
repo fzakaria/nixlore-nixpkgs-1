@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-{sdk,runtime,aspnetcore}_{6,7}: mark as EOL
-Date: Mon, 25 Nov 2024 16:21:56 +0000
-Message-ID: <358533.c2498471526@nixpkgs.nixlore.dev>
-In-Reply-To: <358533@nixpkgs.nixlore.dev>
-References: <358533@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eio:_1.1_=E2=86=92_1.2?=
+Date: Mon, 25 Nov 2024 16:30:08 +0000
+Message-ID: <358430.merged.1732552208@nixpkgs.nixlore.dev>
+In-Reply-To: <358430@nixpkgs.nixlore.dev>
+References: <358430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358533#issuecomment-2498471526
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358430
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359038
+Merged into master as af64a865e434a266032beabaaa1e00222cc16d8e.

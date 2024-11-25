@@ -1,39 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.fasttext-predict: 0.9.2.2 -> 0.9.2.4
-Date: Mon, 25 Nov 2024 14:14:57 +0000
-Message-ID: <359002.patch.ffc5efd60e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] searxng: 0-unstable-2024-11-17 -> 0-unstable-2024-11-25
+Date: Mon, 25 Nov 2024 14:14:58 +0000
+Message-ID: <359002.patch.222e2c86bd6e@nixpkgs.nixlore.dev>
 In-Reply-To: <359002@nixpkgs.nixlore.dev>
 References: <359002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359002/commits/ffc5efd60e05a7cd8f810222fe63e2017fa77a09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359002/commits/222e2c86bd6ee39a8745a198d9757b3ea7ed56b7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fasttext-predict/default.nix            | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/se/searxng/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fasttext-predict/default.nix b/pkgs/development/python-modules/fasttext-predict/default.nix
-index bdd19640609e..0c9dba55328e 100644
---- a/pkgs/development/python-modules/fasttext-predict/default.nix
-+++ b/pkgs/development/python-modules/fasttext-predict/default.nix
-@@ -8,12 +8,13 @@
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index 39857dd8d7e6..cd77009da8ea 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -8,17 +8,17 @@
+ python3.pkgs.toPythonModule (
+   python3.pkgs.buildPythonApplication rec {
+     pname = "searxng";
+-    version = "0-unstable-2024-11-17";
++    version = "0-unstable-2024-11-25";
  
- buildPythonPackage rec {
-   pname = "fasttext-predict";
--  version = "0.9.2.2";
-+  version = "0.9.2.4";
-   format = "setuptools";
+     src = fetchFromGitHub {
+       owner = "searxng";
+       repo = "searxng";
+-      rev = "10d3af84b833ab2f2d1095efa3a7ba240ffb32fc";
+-      hash = "sha256-dXALuiPCzK0Az64Fj9ygsNFoPKf0oJ2LyZDeg00Bfyo=";
++      rev = "bad070b4bc2c5afa73edea546c68d3e142a476fc";
++      hash = "sha256-pJl0pD+lx1L7CMKEZaK15ahd96gwWKsR53EVF7RRNtY=";
+     };
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-rMbf09pCHvVYI9g/aq74+PcsuU2LezpmDz4b/w9vRyc=";
-+    pname = "fasttext_predict";
-+    inherit version;
-+    hash = "sha256-GKb7DXTH35KA2x+Wy3XZkL/QBPqdZpST6j3T1U+E28c=";
-   };
+     postPatch = ''
+-      sed -i 's/==.*$//' requirements.txt
++      sed -i 's/==/>=/' requirements.txt
+     '';
  
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     preBuild =
+@@ -44,16 +44,17 @@ python3.pkgs.toPythonModule (
+       with python3.pkgs;
+       [
+         babel
++        brotli
+         certifi
+-        python-dateutil
+         fasttext-predict
+         flask
+         flask-babel
+-        brotli
++        isodate
+         jinja2
+         lxml
+         msgspec
+         pygments
++        python-dateutil
+         pyyaml
+         redis
+         typer

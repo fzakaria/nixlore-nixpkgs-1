@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: build against system lcms2
-Date: Mon, 25 Nov 2024 16:55:25 +0000
-Message-ID: <359039.c2498548580@nixpkgs.nixlore.dev>
-In-Reply-To: <359039@nixpkgs.nixlore.dev>
-References: <359039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: fix compatibility with zlib-ng
+Date: Mon, 25 Nov 2024 16:55:50 +0000
+Message-ID: <358812.c2498549542@nixpkgs.nixlore.dev>
+In-Reply-To: <358812@nixpkgs.nixlore.dev>
+References: <358812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359039#issuecomment-2498548580
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812#issuecomment-2498549542
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it’s probably for the best to, as we’ve had some uncomfortably large channel bumps recently and Hydra has been on fire a little bit with the release.
+I was thinking of redesigning it to use generic `nginx`.

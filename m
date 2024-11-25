@@ -1,27 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qt5.qtwebengine: fix build with clang
-Date: Mon, 25 Nov 2024 13:29:09 +0000
-Message-ID: <358759.rc1856619080@nixpkgs.nixlore.dev>
-In-Reply-To: <358759.rc1855951017@nixpkgs.nixlore.dev>
-References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenmath: 3.27-unstable-2024-10-18 -> 3.33-unstable-2024-11-22
+Date: Mon, 25 Nov 2024 13:30:38 +0000
+Message-ID: <358933.r2458446673@nixpkgs.nixlore.dev>
+In-Reply-To: <358933@nixpkgs.nixlore.dev>
+References: <358933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856619080
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358933#pullrequestreview-2458446673
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -180,6 +180,17 @@ let
-> [...]
-> +      # to include the upstream fixes: https://github.com/harfbuzz/harfbuzz/commit/d88269c827895b38f99f7cf741fa60210d4d5169
-> +      # See https://trac.macports.org/ticket/70850
-> +      (fetchpatch {
-> +          name = "patch-qtwebengine_hb-ft.cc_error.patch";
-> +          url = "https://github.com/macports/macports-ports/commit/a9ba31ffe6bdd86b9c13737aa583e7c003f1fb58.patch";
-> +          sha256 = "sha256-8e5mi257MEDUrjYn1jb4VjHP8C3EYWXlNkkFTdpD+Oo=";
-> +          includes = [ "aqua/qt5/files/patch-qtwebengine_hb-ft.cc_error.diff" ];
-> +        })
+Approved.
 
-@emilazy I got confused and used `fetchurl` according to https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856171952 but now I use `fetchpatch` again with `extraPrefix = ""` and it finally works.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

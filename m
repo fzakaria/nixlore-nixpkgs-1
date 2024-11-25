@@ -1,27 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Lassebq" <Lassebq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textblob: init at 0.18.0
-Date: Sun, 24 Nov 2024 09:37:24 +0000
-Message-ID: <334134.rc1855405991@nixpkgs.nixlore.dev>
-In-Reply-To: <334134.rc1855226001@nixpkgs.nixlore.dev>
-References: <334134@nixpkgs.nixlore.dev> <334134.rc1855226001@nixpkgs.nixlore.dev>
+Subject: Re: Chromium applications have EGL errors and graphical glitches when using Ozone Wayland
+Date: Mon, 25 Nov 2024 16:37:12 +0000
+Message-ID: <334175.c2498506923@nixpkgs.nixlore.dev>
+In-Reply-To: <334175@nixpkgs.nixlore.dev>
+References: <334175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134#discussion_r1855405991
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334175#issuecomment-2498506923
+X-GitHub-Login: Lassebq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textblob/default.nix b/pkgs/development/python-modules/textblob/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  dependencies = [ nltk ];
-> +
-> +  doCheck = true;
-> +
-> +  pythonImportsCheck = [ "textblob" ];
-> +
-> +  meta = with lib; {
-
-Yes, you need to make a new PR
+Coming from Arch and Alpine. Same issue here. I'm using AMDGPU and I915. Disabling Intel iGPU in BIOS makes the problem go away, however I still use it for older VGA/DVI only monitor.
+The issue affects both chromium and electron. The only difference to my case was the graphical corruptions were much more severe

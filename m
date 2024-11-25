@@ -1,23 +1,27 @@
-From: "Mj-q8" <Mj-q8@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
-Date: Mon, 25 Nov 2024 08:12:37 +0000
-Message-ID: <357052.rc1856041780@nixpkgs.nixlore.dev>
-In-Reply-To: <357052.rc1855883658@nixpkgs.nixlore.dev>
-References: <357052@nixpkgs.nixlore.dev> <357052.rc1855883658@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 08:14:46 +0000
+Message-ID: <357052.rc1856050508@nixpkgs.nixlore.dev>
+In-Reply-To: <357052.rc1855553572@nixpkgs.nixlore.dev>
+References: <357052@nixpkgs.nixlore.dev> <357052.rc1855553572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1856041780
-X-GitHub-Login: Mj-q8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1856050508
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
-> @@ -18,7 +18,7 @@ mkDerivation {
->      protobuf_21 qtscript qtsvg qtquickcontrols qtwebengine shared-mime-info krunner kparts
->      knewstuff gpsd
->    ];
-> -  preConfigure = ''
-> -    cmakeFlags+=" -DINCLUDE_INSTALL_DIR=''${!outputDev}/include"
+> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+> @@ -136,12 +136,12 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    appendToVar sconsFlags "CC=$CC"
+> +    appendToVar sconsFlags "CXX=$CXX"
+>    '' + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+> -    sconsFlags+=" AR=$AR"
+> +    appendToVar sconsFlags "AR=$AR"
+>    '' + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+> -    sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
+> +    appendToVar sconsFlags "CCFLAGS='-march=armv8-a+crc'"
 
-No
+@Mj-q8 what is going on here?

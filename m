@@ -1,15 +1,15 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Correct CC/CXX variables are clobbered for almost-static Rust package builds on Darwin
-Date: Mon, 25 Nov 2024 13:27:46 +0000
-Message-ID: <356783.c2498023748@nixpkgs.nixlore.dev>
-In-Reply-To: <356783@nixpkgs.nixlore.dev>
-References: <356783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
+Date: Mon, 25 Nov 2024 13:55:42 +0000
+Message-ID: <357052.merged.1732542942@nixpkgs.nixlore.dev>
+In-Reply-To: <357052@nixpkgs.nixlore.dev>
+References: <357052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356783#issuecomment-2498023748
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to switch order and it worked for me: https://github.com/NixOS/nixpkgs/pull/358989
+Merged into staging as 39589350f7a733ee8d2477f0abbf1d0dd1467d80.

@@ -1,15 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zip: fix build with GCC 14
-Date: Mon, 25 Nov 2024 15:02:42 +0000
-Message-ID: <359020.c2498264653@nixpkgs.nixlore.dev>
-In-Reply-To: <359020@nixpkgs.nixlore.dev>
-References: <359020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typespec: init at 0.64.0
+Date: Mon, 25 Nov 2024 15:02:46 +0000
+Message-ID: <359016.rc1856772351@nixpkgs.nixlore.dev>
+In-Reply-To: <359016.patch.0e80b9af0ff2@nixpkgs.nixlore.dev>
+References: <359016@nixpkgs.nixlore.dev> <359016.patch.0e80b9af0ff2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359020#issuecomment-2498264653
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359016#discussion_r1856772351
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’d actually like to merge this pretty promptly as I’ve had a few things blocked on OpenJDK builds. But it’s kind of awful that we’re just downgrading the compilation to sweep some UB further under the rug – can you add a comment that `-O3` exposes undefined behaviour with GCC 14, that it manifested in a broken `openjdk8` build, and a TODO to at least pretend that someone will investigate this properly one day? Because it’s always possible that GCC 15 starts exposing it at `-O2`…
+> diff --git a/pkgs/by-name/ty/typespec/package.nix b/pkgs/by-name/ty/typespec/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  '';
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = typespec;
+> +  };
+> +
+> +  meta = {
+> +    description = "TypeSpec is a language for defining cloud service APIs and shapes";
+
+See pkgs/README.md for description conventions
+```suggestion
+    description = "Language for defining cloud service APIs and shapes";
+```

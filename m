@@ -1,25 +1,50 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `flutterPackages-source.*.engine`: don't remove `gen`
-Date: Mon, 25 Nov 2024 22:05:20 +0000
-Message-ID: <359123.rc1857404204@nixpkgs.nixlore.dev>
-In-Reply-To: <359123.rc1857383383@nixpkgs.nixlore.dev>
-References: <359123@nixpkgs.nixlore.dev> <359123.rc1857383383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.{lancedb,pylance}: update and fix
+Date: Mon, 25 Nov 2024 22:13:42 +0000
+Message-ID: <359131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359123#discussion_r1857404204
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359131
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/engine/package.nix b/pkgs/development/compilers/flutter/engine/package.nix
-> @@ -312,7 +312,7 @@ stdenv.mkDerivation (finalAttrs: {
->    installPhase = ''
->      runHook preInstall
->  
-> -    rm -rf $out/out/$outName/{obj,gen,exe.unstripped,lib.unstripped,zip_archives}
-> +    rm -rf $out/out/$outName/{obj,exe.unstripped,lib.unstripped,zip_archives}
+## Things done
 
-i don't think so? for one, you *can* mix and match "engine built as `host_release`" and "app built with `flutter build --debug`", which produces an error message complaining about the nonexistence of `/nix/store/ac3bxkinmi0210zx8cxqxxbq4hq2p8p3-flutter-engine-36335019a8eab588c3c2ea783c618d90505be233/out/host_release/gen/flutter/lib/snapshot/vm_isolate_snapshot.bin`.
+- **python312Packages.pylance: 0.22.0 -> 0.23.0**
+- **python312Packages.lancedb: 0.18.0 -> 0.19.0**
 
-in general though, it's not clear that this is only used in debug builds? yes, in the specific issue i had, this only affects debug builds (of the app! not of the engine!), so it could make sense to only have it for that build configuration, but as you said, there are no packaging instructions, and *by the looks of it*, this directory is in general important and supposed to be kept. i *think* it's more correct to keep it always, but i don't actually know a use case where any part of it other than `gen/flutter/lib/snapshot/*` matters.
+Checklist:
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359131
+base-commit: b89cc00d9cd7b8cffca9692e3f521c4cf28fc70e

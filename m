@@ -1,47 +1,256 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cobang: fix build
-Date: Mon, 25 Nov 2024 11:30:20 +0000
-Message-ID: <358962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cobang: move to by-name
+Date: Mon, 25 Nov 2024 11:30:21 +0000
+Message-ID: <358962.patch.904070f0ada9@nixpkgs.nixlore.dev>
+In-Reply-To: <358962@nixpkgs.nixlore.dev>
+References: <358962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358962/commits/904070f0ada9a3a89d7e18ce0a71c86abefa82ef
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/cobang/default.nix | 104 ----------------------
+ pkgs/by-name/co/cobang/package.nix        | 103 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |   4 -
+ 3 files changed, 103 insertions(+), 108 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cobang/default.nix
+ create mode 100644 pkgs/by-name/co/cobang/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358962
-base-commit: 073e31e9b91e62423b0ad93cbd0b184b4f743092
+diff --git a/pkgs/applications/misc/cobang/default.nix b/pkgs/applications/misc/cobang/default.nix
+deleted file mode 100644
+index e20bf9b818ad..000000000000
+--- a/pkgs/applications/misc/cobang/default.nix
++++ /dev/null
+@@ -1,104 +0,0 @@
+-{ lib
+-, buildPythonApplication
+-, fetchFromGitHub
+-, brotlicffi
+-, gst-python
+-, kiss-headers
+-, logbook
+-, pillow
+-, pygobject3
+-, python-zbar
+-, requests
+-, single-version
+-, gobject-introspection
+-, gst-plugins-good
+-, gtk3
+-, libhandy
+-, librsvg
+-, networkmanager
+-, setuptools
+-, python
+-, pytestCheckHook
+-, wrapGAppsHook3
+-}:
+-
+-buildPythonApplication rec {
+-  pname = "cobang";
+-  version = "0.14.1";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "hongquan";
+-    repo = "CoBang";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-/8JtDoXFQGlM7tlwKd+WRIKpnKCD6OnMmbvElg7LbzU=";
+-  };
+-
+-  postPatch = ''
+-    # Fixes "Multiple top-level packages discovered in a flat-layout"
+-    sed -i '$ a\[tool.setuptools]' pyproject.toml
+-    sed -i '$ a\packages = ["cobang"]' pyproject.toml
+-  '';
+-
+-  nativeBuildInputs = [
+-    # Needed to recognize gobject namespaces
+-    gobject-introspection
+-    wrapGAppsHook3
+-    setuptools
+-  ];
+-
+-  buildInputs = [
+-    # Requires v4l2src
+-    gst-plugins-good
+-    # For gobject namespaces
+-    libhandy
+-    networkmanager
+-  ];
+-
+-  propagatedBuildInputs = [
+-    brotlicffi
+-    kiss-headers
+-    logbook
+-    pillow
+-    requests
+-    single-version
+-    # Unlisted dependencies
+-    pygobject3
+-    python-zbar
+-    # Needed as a gobject namespace and to fix 'Caps' object is not subscriptable
+-    gst-python
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-
+-  # Wrapping this manually for SVG recognition
+-  dontWrapGApps = true;
+-
+-  postInstall = ''
+-    # Needed by the application
+-    cp -R data $out/${python.sitePackages}/
+-
+-    # Icons and applications
+-    install -Dm 644 $out/${python.sitePackages}/data/vn.hoabinh.quan.CoBang.svg -t $out/share/pixmaps/
+-    install -Dm 644 $out/${python.sitePackages}/data/vn.hoabinh.quan.CoBang.desktop.in -t $out/share/applications/
+-    mv $out/${python.sitePackages}/data/vn.hoabinh.quan.CoBang.desktop{.in,}
+-  '';
+-
+-  preFixup = ''
+-    wrapProgram $out/bin/cobang \
+-      ''${gappsWrapperArgs[@]} \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+-      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+-  '';
+-
+-  meta = with lib; {
+-    description = "QR code scanner desktop app for Linux";
+-    homepage = "https://github.com/hongquan/CoBang";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ aleksana dvaerum ];
+-    mainProgram = "cobang";
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/co/cobang/package.nix b/pkgs/by-name/co/cobang/package.nix
+new file mode 100644
+index 000000000000..4d2cf6e40c34
+--- /dev/null
++++ b/pkgs/by-name/co/cobang/package.nix
+@@ -0,0 +1,103 @@
++{ lib
++, buildPythonApplication
++, fetchFromGitHub
++, brotlicffi
++, gst-python
++, kiss-headers
++, logbook
++, pillow
++, pygobject3
++, python-zbar
++, requests
++, single-version
++, gobject-introspection
++, gtk3
++, libhandy
++, librsvg
++, networkmanager
++, setuptools
++, python
++, pytestCheckHook
++, wrapGAppsHook3
++}:
++
++buildPythonApplication rec {
++  pname = "cobang";
++  version = "0.14.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "hongquan";
++    repo = "CoBang";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/8JtDoXFQGlM7tlwKd+WRIKpnKCD6OnMmbvElg7LbzU=";
++  };
++
++  postPatch = ''
++    # Fixes "Multiple top-level packages discovered in a flat-layout"
++    sed -i '$ a\[tool.setuptools]' pyproject.toml
++    sed -i '$ a\packages = ["cobang"]' pyproject.toml
++  '';
++
++  nativeBuildInputs = [
++    # Needed to recognize gobject namespaces
++    gobject-introspection
++    wrapGAppsHook3
++    setuptools
++  ];
++
++  buildInputs = [
++    # Requires v4l2src
++   (gst_all_1.gst-plugins-good.override { gtkSupport = true; });
++    # For gobject namespaces
++    libhandy
++    networkmanager
++  ];
++
++  propagatedBuildInputs = [
++    brotlicffi
++    kiss-headers
++    logbook
++    pillow
++    requests
++    single-version
++    # Unlisted dependencies
++    pygobject3
++    python-zbar
++    # Needed as a gobject namespace and to fix 'Caps' object is not subscriptable
++    gst-python
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Wrapping this manually for SVG recognition
++  dontWrapGApps = true;
++
++  postInstall = ''
++    # Needed by the application
++    cp -R data $out/${python.sitePackages}/
++
++    # Icons and applications
++    install -Dm 644 $out/${python.sitePackages}/data/vn.hoabinh.quan.CoBang.svg -t $out/share/pixmaps/
++    install -Dm 644 $out/${python.sitePackages}/data/vn.hoabinh.quan.CoBang.desktop.in -t $out/share/applications/
++    mv $out/${python.sitePackages}/data/vn.hoabinh.quan.CoBang.desktop{.in,}
++  '';
++
++  preFixup = ''
++    wrapProgram $out/bin/cobang \
++      ''${gappsWrapperArgs[@]} \
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
++      --set GDK_PIXBUF_MODULE_FILE "${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
++  '';
++
++  meta = with lib; {
++    description = "QR code scanner desktop app for Linux";
++    homepage = "https://github.com/hongquan/CoBang";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ aleksana dvaerum ];
++    mainProgram = "cobang";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 882196e53a13..e63f3bcc50a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3047,10 +3047,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+   };
+ 
+-  cobang = python311Packages.callPackage ../applications/misc/cobang {
+-    gst-plugins-good = gst_all_1.gst-plugins-good.override { gtkSupport = true; };
+-  };
+-
+   cocoapods = callPackage ../development/tools/cocoapods { };
+ 
+   cocoapods-beta = lowPrio (callPackage ../development/tools/cocoapods { beta = true; });

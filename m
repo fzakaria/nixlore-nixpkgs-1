@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 1.6.1 -> 1.6.2
-Date: Mon, 25 Nov 2024 05:16:17 +0000
-Message-ID: <358888.patch.bb102da5dece@nixpkgs.nixlore.dev>
-In-Reply-To: <358888@nixpkgs.nixlore.dev>
-References: <358888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.16.0 -> 5.17.0
+Date: Mon, 25 Nov 2024 05:22:22 +0000
+Message-ID: <358887.c2496889465@nixpkgs.nixlore.dev>
+In-Reply-To: <358887@nixpkgs.nixlore.dev>
+References: <358887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358888/commits/bb102da5dece3e3ab5f3c57bf3a36101e3351f59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358887#issuecomment-2496889465
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index 7fd8b18d4bb4..81638062e61d 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SiP9h0m2Y+eRicRWTmwjqXpmgizoUadofgSMmRYEFg0=";
-+    hash = "sha256-r+iN6eLmy6qnrhvHKUQufd/4mvZL9TCVaqLqEPcLu1E=";
-   };
- 
-   nativeBuildInputs = [ git pkg-config ];
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl erlang ] ++
-     lib.optionals stdenv.hostPlatform.isDarwin [ Security SystemConfiguration ];
- 
--  cargoHash = "sha256-MQX0hQlucaOgX42XHw55QCsIADAib7cKs4PeMc7Za4s=";
-+  cargoHash = "sha256-+kKKdNAvr8sTaFvzCCpY1bVS779DgJbHI9kUUIi4lXE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+@ofborg build tidal-hifi

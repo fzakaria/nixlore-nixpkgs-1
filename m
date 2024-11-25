@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] praat: 6.4.22 -> 6.4.23
-Date: Mon, 25 Nov 2024 20:20:29 +0000
-Message-ID: <359103.patch.89b96743cb6f@nixpkgs.nixlore.dev>
-In-Reply-To: <359103@nixpkgs.nixlore.dev>
-References: <359103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos-rebuild-ng: implement `--target-host`
+Date: Mon, 25 Nov 2024 20:22:18 +0000
+Message-ID: <359097.c2498957660@nixpkgs.nixlore.dev>
+In-Reply-To: <359097@nixpkgs.nixlore.dev>
+References: <359097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359103/commits/89b96743cb6f7d50f3accf6b63d3a85c78542390
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097#issuecomment-2498957660
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/praat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/praat/package.nix b/pkgs/by-name/pr/praat/package.nix
-index 5ee3f038860a..57c8e8f57073 100644
---- a/pkgs/by-name/pr/praat/package.nix
-+++ b/pkgs/by-name/pr/praat/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "praat";
--  version = "6.4.22";
-+  version = "6.4.23";
- 
-   src = fetchFromGitHub {
-     owner = "praat";
-     repo = "praat";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-bKWjazCCOIJm+VCAcnQGj3s0bbN4Ahx3RMNuLxZENXA=";
-+    hash = "sha256-KZpWQxD+e/QJ8rg0mK4lsMPik+GrqqJf756tsVGev+s=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359097`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist

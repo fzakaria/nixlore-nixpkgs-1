@@ -1,16 +1,28 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: alot
-Date: Mon, 25 Nov 2024 09:38:33 +0000
-Message-ID: <358892.c2497426330@nixpkgs.nixlore.dev>
-In-Reply-To: <358892@nixpkgs.nixlore.dev>
-References: <358892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seclists: 2024.3 -> 2024.4
+Date: Mon, 25 Nov 2024 09:40:27 +0000
+Message-ID: <358931.c2497431705@nixpkgs.nixlore.dev>
+In-Reply-To: <358931@nixpkgs.nixlore.dev>
+References: <358931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358892#issuecomment-2497426330
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358931#issuecomment-2497431705
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is essentially the same as #354166.
-#354635 fixes this issue, but it still has not been merged into master yet.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358931`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rockyou
+- seclists
+- wordlists

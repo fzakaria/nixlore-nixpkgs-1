@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mj-q8" <Mj-q8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
-Date: Mon, 25 Nov 2024 08:06:45 +0000
-Message-ID: <357052.rc1856028263@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 08:11:43 +0000
+Message-ID: <357052.rc1856039062@nixpkgs.nixlore.dev>
 In-Reply-To: <357052.rc1855553572@nixpkgs.nixlore.dev>
 References: <357052@nixpkgs.nixlore.dev> <357052.rc1855553572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1856028263
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1856039062
+X-GitHub-Login: Mj-q8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
 > +    appendToVar sconsFlags "CCFLAGS='-march=armv8-a+crc'"
 
-Did that.
+What am now in

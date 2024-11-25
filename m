@@ -1,15 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "limesctl: drop"
+Subject: [PATCH 02/12] nheko: unpin Boost
 Date: Mon, 25 Nov 2024 10:32:15 +0000
-Message-ID: <358874.c2497604710@nixpkgs.nixlore.dev>
-In-Reply-To: <358874@nixpkgs.nixlore.dev>
-References: <358874@nixpkgs.nixlore.dev>
+Message-ID: <358944.patch.b15f8dd1a502@nixpkgs.nixlore.dev>
+In-Reply-To: <358944@nixpkgs.nixlore.dev>
+References: <358944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358874#issuecomment-2497604710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944/commits/b15f8dd1a502cde4e632f4d51d1d184702c95761
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of reverting you could have just deleted the files in by-name....
+---
+ pkgs/by-name/nh/nheko/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nh/nheko/package.nix b/pkgs/by-name/nh/nheko/package.nix
+index 2e1bf3126d75..e9e0a5141818 100644
+--- a/pkgs/by-name/nh/nheko/package.nix
++++ b/pkgs/by-name/nh/nheko/package.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   asciidoc,
+   pkg-config,
+-  boost179,
++  boost,
+   cmark,
+   coeurl,
+   curl,
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs =
+     [
+-      boost179
++      boost
+       cmark
+       coeurl
+       curl

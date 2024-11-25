@@ -1,15 +1,24 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-dashboard: 2.5.0 -> 2.7.0
-Date: Mon, 25 Nov 2024 19:13:12 +0000
-Message-ID: <356738.merged.1732561992@nixpkgs.nixlore.dev>
-In-Reply-To: <356738@nixpkgs.nixlore.dev>
-References: <356738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
+Date: Mon, 25 Nov 2024 19:18:32 +0000
+Message-ID: <357053.rc1857223783@nixpkgs.nixlore.dev>
+In-Reply-To: <357053.rc1857174588@nixpkgs.nixlore.dev>
+References: <357053@nixpkgs.nixlore.dev> <357053.rc1857174588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356738
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#discussion_r1857223783
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96be30f0b0b41f3e5ec5014a341564eb531f9d40.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -983,7 +982,6 @@ rec {
+>                '
+>              '' else ''
+>                fakeroot bash -c '
+> -                source $stdenv/setup
+
+So, sourcing stdenv can make a difference here - for `fakeRootCommands`, which are `eval`-ed soon after.
+
+One obvious thing that should be fixed: we need `-e` here. Once we have that, this script will fail building with structuredAttrs turned on, because `$stdenv` is not defined. So sourcing attrs should fix that.

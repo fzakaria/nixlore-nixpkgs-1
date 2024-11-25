@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] [backport 24.11] treewide: remove deprecations up until 24.11
-Date: Mon, 25 Nov 2024 17:31:46 +0000
-Message-ID: <358798.merged.1732555906@nixpkgs.nixlore.dev>
-In-Reply-To: <358798@nixpkgs.nixlore.dev>
-References: <358798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: set meta.mainProgram to systemctl
+Date: Mon, 25 Nov 2024 17:44:03 +0000
+Message-ID: <359011.c2498658394@nixpkgs.nixlore.dev>
+In-Reply-To: <359011@nixpkgs.nixlore.dev>
+References: <359011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358798
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359011#issuecomment-2498658394
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 146aa3932144b59851c9d75e9b52c6f203d536bf.
+It's unlikely to be useful and I think it's even incorrect to think any one program is the main program of systemd. IMO this shouldn't be merged.

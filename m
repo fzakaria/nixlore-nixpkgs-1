@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-kyocera-3500-4500: reorder source URLs
-Date: Mon, 25 Nov 2024 19:22:41 +0000
-Message-ID: <358959.c2498850760@nixpkgs.nixlore.dev>
-In-Reply-To: <358959@nixpkgs.nixlore.dev>
-References: <358959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.4.5 -> 2.4.8
+Date: Mon, 25 Nov 2024 19:27:27 +0000
+Message-ID: <358985.c2498859676@nixpkgs.nixlore.dev>
+In-Reply-To: <358985@nixpkgs.nixlore.dev>
+References: <358985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358959#issuecomment-2498850760
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358985#issuecomment-2498859676
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359082
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358985`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- goreleaser

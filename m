@@ -1,32 +1,36 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: init at 0.29.0
-Date: Mon, 25 Nov 2024 22:46:25 +0000
-Message-ID: <355402.rc1857439844@nixpkgs.nixlore.dev>
-In-Reply-To: <355402.patch.099b6c54fb3e@nixpkgs.nixlore.dev>
-References: <355402@nixpkgs.nixlore.dev> <355402.patch.099b6c54fb3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.3.1 -> 6.4.0
+Date: Mon, 25 Nov 2024 23:06:06 +0000
+Message-ID: <355199.rc1857454304@nixpkgs.nixlore.dev>
+In-Reply-To: <355199.patch.d95aee96e15c@nixpkgs.nixlore.dev>
+References: <355199@nixpkgs.nixlore.dev> <355199.patch.d95aee96e15c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355402#discussion_r1857439844
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355199#discussion_r1857454304
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "zip-2.2.0" = "sha256-x6hszqwalPolVn9HJMcCx7BApCOwvY4Q0NmVyFh/eEM=";
-> +    };
-> +  };
-
-In the meantime `fetchCargoVendor` was merged into nixpkgs, so you should be able to remove `Cargo.lock` from the commit and just add the following:
+> diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
+> @@ -106,7 +85,7 @@ stdenv.mkDerivation {
+>      rubyEnv
+>      rubyEnv.wrappedRuby
+>      rubyEnv.bundler
+> -    yarn
+> +    pnpm.configHook
+>      nodejs
+>      procps
+>      cacert
 
 ```suggestion
-  useFetchCargoVendor = true;
-  cargoHash = "";
+  nativeBuildInputs = [
+    pnpm.configHook
+    nodejs
+    procps
+    cacert
 ```
+
+I just thought about the `buildInputs` and suspected that these inputs could actually be `nativeBuildInputs`.
+
+Based on this PR, I moved these inputs to the `nativeBuildInputs` and deployed my test Zammad with them and it works as expected. The NixOS test also runs without any problems when these inputs are moved to the `nativeBuildInputs`.

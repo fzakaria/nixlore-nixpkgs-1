@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] various: unpin Boost (round 2)
-Date: Mon, 25 Nov 2024 14:29:31 +0000
-Message-ID: <358944.r2458601594@nixpkgs.nixlore.dev>
-In-Reply-To: <358944@nixpkgs.nixlore.dev>
-References: <358944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] fcitx5-mozc: quickfix build
+Date: Mon, 25 Nov 2024 14:30:17 +0000
+Message-ID: <359012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944#pullrequestreview-2458601594
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359012
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #356590.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359012
+base-commit: 546b61841fca4d0906d0746ca5760c2272f06b7d

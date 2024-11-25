@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_7: mark as insecure due to support ending
-Date: Mon, 25 Nov 2024 15:57:52 +0000
-Message-ID: <326218.closed.1732550272@nixpkgs.nixlore.dev>
-In-Reply-To: <326218@nixpkgs.nixlore.dev>
-References: <326218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enforce nixfmt on new files and changed files that were already formatted
+Date: Mon, 25 Nov 2024 20:08:18 +0000
+Message-ID: <326407.c2498932972@nixpkgs.nixlore.dev>
+In-Reply-To: <326407@nixpkgs.nixlore.dev>
+References: <326407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326218
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326407#issuecomment-2498932972
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-use-nixfmt-for-nixpkgs/56590/2

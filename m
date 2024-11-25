@@ -1,45 +1,109 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_opam:_2.2.0_=E2=86=92_2.3.0?=
-Date: Mon, 25 Nov 2024 16:41:19 +0000
-Message-ID: <359044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_opam:_2.2.0_=E2=86=92_2.3.0?=
+Date: Mon, 25 Nov 2024 16:41:20 +0000
+Message-ID: <359044.patch.e162d35f0467@nixpkgs.nixlore.dev>
+In-Reply-To: <359044@nixpkgs.nixlore.dev>
+References: <359044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359044/commits/e162d35f0467f76933505fd9487f8d7631d84a3c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/opam-core/default.nix       | 2 +-
+ pkgs/development/ocaml-modules/opam-format/default.nix     | 2 +-
+ pkgs/development/ocaml-modules/opam-repository/default.nix | 2 +-
+ pkgs/development/ocaml-modules/opam-state/default.nix      | 2 +-
+ pkgs/development/tools/ocaml/opam/default.nix              | 6 +++---
+ pkgs/development/tools/ocaml/opam/installer.nix            | 5 +----
+ 6 files changed, 8 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359044
-base-commit: af64a865e434a266032beabaaa1e00222cc16d8e
+diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
+index 8f9c4bf37a31..0aa5f10f0674 100644
+--- a/pkgs/development/ocaml-modules/opam-core/default.nix
++++ b/pkgs/development/ocaml-modules/opam-core/default.nix
+@@ -2,7 +2,7 @@
+ , jsonm, ocamlgraph, re, sha, swhid_core, uutf
+ }:
+ 
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "opam-core";
+ 
+   inherit (opam) src version;
+diff --git a/pkgs/development/ocaml-modules/opam-format/default.nix b/pkgs/development/ocaml-modules/opam-format/default.nix
+index 00d0b146fb71..27b90a8556b4 100644
+--- a/pkgs/development/ocaml-modules/opam-format/default.nix
++++ b/pkgs/development/ocaml-modules/opam-format/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildDunePackage, opam-core, opam-file-format }:
+ 
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "opam-format";
+ 
+   inherit (opam-core) src version;
+diff --git a/pkgs/development/ocaml-modules/opam-repository/default.nix b/pkgs/development/ocaml-modules/opam-repository/default.nix
+index c23db8c79f0e..472bcc78f211 100644
+--- a/pkgs/development/ocaml-modules/opam-repository/default.nix
++++ b/pkgs/development/ocaml-modules/opam-repository/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildDunePackage, opam-format, curl }:
+ 
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "opam-repository";
+ 
+   inherit (opam-format) src version;
+diff --git a/pkgs/development/ocaml-modules/opam-state/default.nix b/pkgs/development/ocaml-modules/opam-state/default.nix
+index a0f2332783d7..7481f04f3202 100644
+--- a/pkgs/development/ocaml-modules/opam-state/default.nix
++++ b/pkgs/development/ocaml-modules/opam-state/default.nix
+@@ -1,6 +1,6 @@
+ { lib, buildDunePackage, opam, opam-repository, spdx_licenses }:
+ 
+-buildDunePackage rec {
++buildDunePackage {
+   pname = "opam-state";
+ 
+   inherit (opam) src version;
+diff --git a/pkgs/development/tools/ocaml/opam/default.nix b/pkgs/development/tools/ocaml/opam/default.nix
+index 4e7d0af89ab0..4818e72f047a 100644
+--- a/pkgs/development/tools/ocaml/opam/default.nix
++++ b/pkgs/development/tools/ocaml/opam/default.nix
+@@ -6,11 +6,11 @@ assert lib.versionAtLeast ocaml.version "4.08.0";
+ 
+ stdenv.mkDerivation {
+   pname = "opam";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ocaml/opam/releases/download/2.2.0/opam-full-2.2.0-2.tar.gz";
+-    sha256 = "459ed64e6643f05c677563a000e3baa05c76ce528064e9cb9ce6db49fff37c97";
++    url = "https://github.com/ocaml/opam/releases/download/2.3.0/opam-full-2.3.0.tar.gz";
++    hash = "sha256-UGunaGXcMVtn35qonnq9XBqJen8KkteyaUl0/cUys0Y=";
+   };
+ 
+   strictDeps = true;
+diff --git a/pkgs/development/tools/ocaml/opam/installer.nix b/pkgs/development/tools/ocaml/opam/installer.nix
+index a96fd9d5f5ea..3e3685b8e2fe 100644
+--- a/pkgs/development/tools/ocaml/opam/installer.nix
++++ b/pkgs/development/tools/ocaml/opam/installer.nix
+@@ -1,12 +1,9 @@
+-{ unzip, opam, ocamlPackages }:
++{ opam, ocamlPackages }:
+ 
+ ocamlPackages.buildDunePackage {
+   pname = "opam-installer";
+ 
+-  duneVersion = "3";
+-
+   inherit (opam) version src;
+-  nativeBuildInputs = [ unzip ];
+ 
+   configureFlags = [ "--disable-checks" "--prefix=$out" ];
+   buildInputs = with ocamlPackages; [ opam-format cmdliner ];

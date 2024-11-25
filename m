@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyschlage: 2024.8.0 -> 2024.11.0
-Date: Mon, 25 Nov 2024 18:25:11 +0000
-Message-ID: <359071.patch.f16a14f3710a@nixpkgs.nixlore.dev>
-In-Reply-To: <359071@nixpkgs.nixlore.dev>
-References: <359071@nixpkgs.nixlore.dev>
+Subject: Should librocksdb.a include liburing.a?
+Date: Mon, 25 Nov 2024 18:27:18 +0000
+Message-ID: <359072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359071/commits/f16a14f3710a469ea4414a2b459b40548ef6aea4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359072
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyschlage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/development/python-modules/pyschlage/default.nix b/pkgs/development/python-modules/pyschlage/default.nix
-index 31cb06940c92..3f50fc92fae4 100644
---- a/pkgs/development/python-modules/pyschlage/default.nix
-+++ b/pkgs/development/python-modules/pyschlage/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyschlage";
--  version = "2024.8.0";
-+  version = "2024.11.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "dknowles2";
-     repo = "pyschlage";
-     rev = "refs/tags/${version}";
--    hash = "sha256-40WNvpFNBhjg2+1H5PRBlziKrcSjl1fppUk4HOmDRDk=";
-+    hash = "sha256-ftoBchKK3I0kzw70MPaAlo/M2YLUx8OFwMNkJQ3itbo=";
-   };
- 
-   build-system = [
+I have experienced a breakage when upgrading from `nixos-24.05` to `nixos-24.11-beta` with respect to `librocksdb.a` linking and `liburing` support. I have explained the issue in:
+
+https://github.com/rust-rocksdb/rust-rocksdb/issues/952
+
+which is the affected Rust's wrapper around rocksdb.
+
+In a nutshell, I'm not sure about transitive C/C++ static library linking best practices, and who should take care of `-luring` and where. This might require some coordination between people who understand it better than me.
+
+## Steps To Reproduce
+
+It's a bit complicated, but I hope the issue referenced above explains it well.
+
+
+## Notify maintainers
+
+@adev @magenbluten 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359072

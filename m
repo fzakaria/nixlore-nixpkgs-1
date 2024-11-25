@@ -1,40 +1,59 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] vectorscan: unpin Boost
-Date: Mon, 25 Nov 2024 08:30:54 +0000
-Message-ID: <358919.patch.3462b97dbc09@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python312Packages.graph-tool: unpin Boost
+Date: Mon, 25 Nov 2024 08:30:55 +0000
+Message-ID: <358919.patch.1b0599f4882f@nixpkgs.nixlore.dev>
 In-Reply-To: <358919@nixpkgs.nixlore.dev>
 References: <358919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358919/commits/3462b97dbc093916db657081a69ea281a48eff75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358919/commits/1b0599f4882ff18730b74bac2e2eb960329e54e9
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/vectorscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/graph-tool/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index 8525a66e4092..860ea03f7a2d 100644
---- a/pkgs/by-name/ve/vectorscan/package.nix
-+++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -6,7 +6,7 @@
- , ragel
- , util-linux
- , python3
--, boost184
-+, boost
- , sqlite
- , pcre
- , enableShared ? !stdenv.hostPlatform.isStatic
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional stdenv.hostPlatform.isLinux util-linux;
+diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
+index ff0ab4f62787..eefa3ea7a5e0 100644
+--- a/pkgs/development/python-modules/graph-tool/default.nix
++++ b/pkgs/development/python-modules/graph-tool/default.nix
+@@ -5,7 +5,7 @@
+   stdenv,
  
-   buildInputs = [
--    boost184
-+    boost
-     sqlite
-     pcre
+   autoreconfHook,
+-  boost185,
++  boost,
+   cairomm,
+   cgal,
+   expat,
+@@ -26,8 +26,7 @@
+ }:
+ 
+ let
+-  # graph-tool doesn't build against boost181 on Darwin
+-  boost = boost185.override {
++  boost' = boost.override {
+     enablePython = true;
+     inherit python;
+   };
+@@ -58,7 +57,7 @@ buildPythonPackage rec {
+ 
+   configureFlags = [
+     "--with-python-module-path=$(out)/${python.sitePackages}"
+-    "--with-boost-libdir=${boost}/lib"
++    "--with-boost-libdir=${boost'}/lib"
+     "--with-cgal=${cgal}"
    ];
+ 
+@@ -71,7 +70,7 @@ buildPythonPackage rec {
+ 
+   # https://graph-tool.skewed.de/installation.html#manual-compilation
+   dependencies = [
+-    boost
++    boost'
+     cairomm
+     cgal
+     expat

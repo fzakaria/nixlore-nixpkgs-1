@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
-Date: Mon, 25 Nov 2024 14:15:07 +0000
-Message-ID: <358079.c2498136210@nixpkgs.nixlore.dev>
-In-Reply-To: <358079@nixpkgs.nixlore.dev>
-References: <358079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.0.3495.6 -> 7.0.3495.18
+Date: Mon, 25 Nov 2024 14:15:21 +0000
+Message-ID: <358331.merged.1732544121@nixpkgs.nixlore.dev>
+In-Reply-To: <358331@nixpkgs.nixlore.dev>
+References: <358331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079#issuecomment-2498136210
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358331
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We’re still doing this `install_name_tool` stuff unnecessarily on `master`, right? So I guess we’ll want a `master`/24.11 version of this PR afterwards, too, or am I misunderstanding?
+Merged into master as ed44a65978a6aad175f972ecc96b965619e97407.

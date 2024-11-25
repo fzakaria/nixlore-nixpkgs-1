@@ -1,22 +1,15 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelle: 1.2.3 --> 1.3.2
-Date: Mon, 25 Nov 2024 07:22:48 +0000
-Message-ID: <358571.rc1855964862@nixpkgs.nixlore.dev>
-In-Reply-To: <358571.rc1855802120@nixpkgs.nixlore.dev>
-References: <358571@nixpkgs.nixlore.dev> <358571.rc1855802120@nixpkgs.nixlore.dev>
+Subject: Re: f3d (from nixpkgs) watch option seems to be ignored when set from the configuration file
+Date: Mon, 25 Nov 2024 07:34:00 +0000
+Message-ID: <358655.c2497086480@nixpkgs.nixlore.dev>
+In-Reply-To: <358655@nixpkgs.nixlore.dev>
+References: <358655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358571#discussion_r1855964862
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358655#issuecomment-2497086480
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/labelle/package.nix b/pkgs/by-name/la/labelle/package.nix
-> @@ -33,6 +33,7 @@ python3Packages.buildPythonApplication rec {
->  
->    propagatedBuildInputs = with python3Packages; [
->      darkdetect
-> +    hatch-fancy-pypi-readme
-
-Done! Thank you for your review.
+Thank you @pbsds for taking the time to find the right issue trigger.

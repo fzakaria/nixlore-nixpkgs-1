@@ -1,104 +1,51 @@
-From: "wxt" <3264117476@qq.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-answer: init at 1.4.1
-Date: Mon, 25 Nov 2024 06:47:36 +0000
-Message-ID: <358897.patch.6a2805234bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <358897@nixpkgs.nixlore.dev>
-References: <358897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] streamcontroller: Use commit hash to fetch releases and fix hash
+Date: Mon, 25 Nov 2024 06:50:11 +0000
+Message-ID: <358898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358897/commits/6a2805234bbff2d37c1025983c7e29c4b6d54aad
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358898
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apache-answer/package.nix | 79 +++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/ap/apache-answer/package.nix
+backport of #356610 and #358608 . They need to be manually backported together because of upstream release issue.
 
-diff --git a/pkgs/by-name/ap/apache-answer/package.nix b/pkgs/by-name/ap/apache-answer/package.nix
-new file mode 100644
-index 000000000000..20c446c38ba4
---- /dev/null
-+++ b/pkgs/by-name/ap/apache-answer/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  buildGoModule,
-+  lib,
-+  fetchFromGitHub,
-+  pnpm,
-+  nodejs,
-+  fetchpatch,
-+  stdenv,
-+}:
-+
-+buildGoModule rec {
-+  pname = "apache-answer";
-+  version = "1.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "incubator-answer";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-nS3ZDwY221axzo1HAz369f5jWZ/mpCn4r3OPPqjiohI=";
-+  };
-+
-+  webui = stdenv.mkDerivation {
-+    pname = pname + "-webui";
-+    inherit version src;
-+
-+    sourceRoot = "${src.name}/ui";
-+
-+    pnpmDeps = pnpm.fetchDeps {
-+      inherit src version pname;
-+      sourceRoot = "${src.name}/ui";
-+      hash = "sha256-/se6IWeHdazqS7PzOpgtT4IxCJ1WptqBzZ/BdmGb4BA=";
-+    };
-+
-+    nativeBuildInputs = [
-+      pnpm.configHook
-+      nodejs
-+    ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      pnpm build
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -r build/* $out
-+
-+      runHook postInstall
-+    '';
-+  };
-+
-+  vendorHash = "sha256-nvXr1YAqVCyhCgPtABTOtzDH+FCQhN9kSEhxKw7ipsE=";
-+
-+  preBuild = ''
-+    cp -r ${webui}/* ui/build/
-+  '';
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/apache/incubator-answer/commit/57b0d0e84dd0e0bf3c8a05a38a7f55eddc5f0dda.patch";
-+      hash = "sha256-TfF+PtrcMYYgNjgU4lGpnshdII8xECTT2L7M26uebn0=";
-+    })
-+  ];
-+
-+  meta = {
-+    homepage = "https://answer.apache.org/";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ bot-wxt1221 ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "answer";
-+    changelog = "https://github.com/apache/incubator-answer/releases/tag/v${version}";
-+    description = "Q&A platform software for teams at any scales";
-+  };
-+}
+Tested the build and binary locally again on 24.11 branch and confirmed it works
+
+@pbsds thank you!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358898
+base-commit: 0023da4bee26bd9a05a5ef1d16f7a31aa2d2c381

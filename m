@@ -1,93 +1,53 @@
-From: "TheButlah" <TheButlah@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MBR partitioned LiveUSB doesnt work on newer UEFI-only systems
-Date: Mon, 25 Nov 2024 22:23:04 +0000
-Message-ID: <359140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfs-utils: make substitutions more robust, fix build on musl
+Date: Mon, 25 Nov 2024 22:28:33 +0000
+Message-ID: <359141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359140
-X-GitHub-Login: TheButlah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359141
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+replace-fail will complain if there was no occurance of the search string.
 
-The official nixos liveusb does not work on newer UEFI only systems such as the new [Asus NUC 13](https://www.amazon.com/gp/product/B0CYBMSJ2K). These systems seem to not be able to boot any MBR partitioned liveusbs. The official Ubuntu installer works for example, (it is GPT partitioned) but netboot.xyz does not. The option to boot from the liveusb for NixOS and netboot.xyz dont even appear in the boot options, but ubuntu does.
+The sed invocation, which was previously used to insert an include at the top of support/nsm/rpc.c has been unnecessary since several releases but this went unnoticed.
 
-BTW, the [lattepanda](https://www.lattepanda.com/) machines also seem to not be able to boot the official installer, for the same reason.
+Instead, a new backported includes fix has been added in the form of a patch, so that it will fail to apply once we switch to a release which includes said patch and we will not forget to remove it.
 
-## Steps To Reproduce
+Change-Id: I9cf589b91dc89135bd7e4e24f85ff04cf953f74b
 
-Have a newer, UEFI-only and GPT-only system. Disable Secure Boot. Install official liveusb, notice that it doesn't show up in the boot options.
+## Things done
 
-Here is my system, for example:
-```
-❯ cat /sys/devices/virtual/dmi/id/board_{vendor,name,version}
-Intel Corporation
-NUC13ANBi7
-M89645-203
-```
-```
-❯ lspci
-00:00.0 Host bridge: Intel Corporation Raptor Lake-P/U 4p+8e cores Host Bridge/DRAM Controller
-00:02.0 VGA compatible controller: Intel Corporation Raptor Lake-P [Iris Xe Graphics] (rev 04)
-00:06.0 PCI bridge: Intel Corporation Raptor Lake PCIe 4.0 Graphics Port
-00:07.0 PCI bridge: Intel Corporation Raptor Lake-P Thunderbolt 4 PCI Express Root Port #0
-00:07.2 PCI bridge: Intel Corporation Raptor Lake-P Thunderbolt 4 PCI Express Root Port #2
-00:08.0 System peripheral: Intel Corporation GNA Scoring Accelerator module
-00:0a.0 Signal processing controller: Intel Corporation Raptor Lake Crashlog and Telemetry (rev 01)
-00:0d.0 USB controller: Intel Corporation Raptor Lake-P Thunderbolt 4 USB Controller
-00:0d.2 USB controller: Intel Corporation Raptor Lake-P Thunderbolt 4 NHI #0
-00:0d.3 USB controller: Intel Corporation Raptor Lake-P Thunderbolt 4 NHI #1
-00:14.0 USB controller: Intel Corporation Alder Lake PCH USB 3.2 xHCI Host Controller (rev 01)
-00:14.2 RAM memory: Intel Corporation Alder Lake PCH Shared SRAM (rev 01)
-00:14.3 Network controller: Intel Corporation Raptor Lake PCH CNVi WiFi (rev 01)
-00:15.0 Serial bus controller: Intel Corporation Alder Lake PCH Serial IO I2C Controller #0 (rev 01)
-00:15.1 Serial bus controller: Intel Corporation Alder Lake PCH Serial IO I2C Controller #1 (rev 01)
-00:16.0 Communication controller: Intel Corporation Alder Lake PCH HECI Controller (rev 01)
-00:17.0 SATA controller: Intel Corporation Alder Lake-P SATA AHCI Controller (rev 01)
-00:1d.0 PCI bridge: Intel Corporation Alder Lake PCI Express Root Port #9 (rev 01)
-00:1f.0 ISA bridge: Intel Corporation Raptor Lake LPC/eSPI Controller (rev 01)
-00:1f.3 Multimedia audio controller: Intel Corporation Raptor Lake-P/U/H cAVS (rev 01)
-00:1f.4 SMBus: Intel Corporation Alder Lake PCH-P SMBus Host Controller (rev 01)
-00:1f.5 Serial bus controller: Intel Corporation Alder Lake-P PCH SPI Controller (rev 01)
-01:00.0 Non-Volatile memory controller: Samsung Electronics Co Ltd NVMe SSD Controller PM9A1/PM9A3/980PRO
-56:00.0 Ethernet controller: Intel Corporation Ethernet Controller I226-V (rev 04)
-```
-## Expected behavior
-
-The official nixos installer should work out of the box, and be GPT partitioned.
-
-## Additional context
-
-Allegedly you can use nixos-generators to create a raw-efi image for the purposes of booting, but this doesnt work for me because it conflicts with the nixos installer's settings.
-
-I've also tried using disko, but I guess I am not smart enough to figure out how to create a liveusb with it. and [creating a regular raw disk](https://github.com/TheButlah/scratch/tree/a3bd6803885ce6a2f83dd4bd3b47179e20a09399) boots in qemu but not on the NUC. Maybe I'm doing something wrong.
-
-Either way, resorting to these third party tools is a pain, and hard for beginners.
-
-## Metadata
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.7, NixOS, 24.05 (Uakari), 24.05.20240830.6e99f2a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/1h99qq6970gkx3j0m9w4yrrl9y99y1nk-source`
-```
-## Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359140
+GitHub: https://github.com/NixOS/nixpkgs/pull/359141
+base-commit: 914616a6b6ee96a73a5b015ff9c5b5837de4cfa3

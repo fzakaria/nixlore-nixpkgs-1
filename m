@@ -1,27 +1,49 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "MDM23" <MDM23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qt5.qtwebengine: fix build with clang
-Date: Mon, 25 Nov 2024 08:49:45 +0000
-Message-ID: <358759.rc1856155319@nixpkgs.nixlore.dev>
-In-Reply-To: <358759.rc1855951017@nixpkgs.nixlore.dev>
-References: <358759@nixpkgs.nixlore.dev> <358759.rc1855951017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] surrealist: 2.1.6 -> 3.0.8
+Date: Mon, 25 Nov 2024 08:50:14 +0000
+Message-ID: <358925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358759#discussion_r1856155319
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358925
+X-GitHub-Login: MDM23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -180,6 +180,17 @@ let
-> [...]
-> +      # to include the upstream fixes: https://github.com/harfbuzz/harfbuzz/commit/d88269c827895b38f99f7cf741fa60210d4d5169
-> +      # See https://trac.macports.org/ticket/70850
-> +      (fetchpatch {
-> +          name = "patch-qtwebengine_hb-ft.cc_error.patch";
-> +          url = "https://github.com/macports/macports-ports/commit/a9ba31ffe6bdd86b9c13737aa583e7c003f1fb58.patch";
-> +          sha256 = "sha256-8e5mi257MEDUrjYn1jb4VjHP8C3EYWXlNkkFTdpD+Oo=";
-> +          includes = [ "aqua/qt5/files/patch-qtwebengine_hb-ft.cc_error.diff" ];
-> +        })
+- Closes: #356316
+- [Changelog](https://github.com/surrealdb/surrealist/releases/tag/surrealist-v3.0.8)
+- [Diff](https://github.com/surrealdb/surrealist/compare/surrealist-v2.1.6...surrealist-v3.0.8)
 
-@emilazy I cannot make it work with the upstream commit because it seems to patch more than we want which then breaks. See the latest commit for reference to try it out.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358925
+base-commit: ff57eb8c6cf0980ed165e67c7dbb6ab8560f5a44

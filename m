@@ -1,21 +1,37 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] `flutterPackages-source.*.engine`: don't remove `gen`
-Date: Mon, 25 Nov 2024 21:57:20 +0000
-Message-ID: <359123.c2499119068@nixpkgs.nixlore.dev>
-In-Reply-To: <359123@nixpkgs.nixlore.dev>
-References: <359123@nixpkgs.nixlore.dev>
+Subject: shiori reports its version as "dev"
+Date: Mon, 25 Nov 2024 21:57:40 +0000
+Message-ID: <359128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359123#issuecomment-2499119068
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359128
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow the commit and PR naming convention
+## Describe the bug
 
-is it not following it? `flutter engine:` is the thing i'm working on, no? it has no direct top-level attrpath
+```
+$ shiori version
+Shiori version dev (build none) at unknown
+```
+At the time of writing this, the package in nixpkgs (on nixos-unstable) pulls rev `v1.7.1` which matches the latest release on github. Having it show the right version in the UI would help a bit with troubleshooting.
 
-> also please drop the commit my PR added.
+## Notify maintainers
 
-yes, this was the plan. just, when i did submit this PR, that one wasn't merged and i literally can't build it without that commit also.
+@minijackson  @CaptainJawZ  
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359128

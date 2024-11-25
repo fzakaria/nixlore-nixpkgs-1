@@ -1,15 +1,16 @@
-From: "carlocab" <carlocab@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
-Date: Mon, 25 Nov 2024 15:11:07 +0000
-Message-ID: <358079.c2498287229@nixpkgs.nixlore.dev>
-In-Reply-To: <358079@nixpkgs.nixlore.dev>
-References: <358079@nixpkgs.nixlore.dev>
+Subject: Re: Out of memory error from Cairo when creating PDF from Xournal++
+Date: Mon, 25 Nov 2024 15:41:34 +0000
+Message-ID: <358284.c2498366373@nixpkgs.nixlore.dev>
+In-Reply-To: <358284@nixpkgs.nixlore.dev>
+References: <358284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079#issuecomment-2498287229
-X-GitHub-Login: carlocab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358284#issuecomment-2498366373
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks; submitted against `staging` at #359025. I think `staging` is merged into `master` too, so I'm not sure whether a separate `master` PR is needed. If so let me know.
+Great find! I proposed the `nixpkgs` PR with this patch as:
+- https://github.com/NixOS/nixpkgs/pull/359029

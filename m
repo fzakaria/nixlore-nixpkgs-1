@@ -1,50 +1,61 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/29] [24.11] dotnet: november 2024 upgrades and infrastructure changes
-Date: Mon, 25 Nov 2024 16:14:57 +0000
-Message-ID: <359035@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/29] fsautocomplete: format with nixfmt
+Date: Mon, 25 Nov 2024 16:14:58 +0000
+Message-ID: <359035.patch.b3c670835a67@nixpkgs.nixlore.dev>
+In-Reply-To: <359035@nixpkgs.nixlore.dev>
+References: <359035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359035/commits/b3c670835a67ba06086fd0de7fa6d17b4610010f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually backporting https://github.com/NixOS/nixpkgs/pull/355753 as:
-
-* The release notes here were added to 24.11, and I think the PR was opened before branch‐off, so this was intended to land in 24.11.
-* .NET 6 is now EOL and will be marked insecure so it will cause more regressions to keep it the default than to bump it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 06ac81f61c82ffa40d14ab48fe560bf7602033b4)
 ---
+ pkgs/by-name/fs/fsautocomplete/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359035
-base-commit: d24988084d73a79322740334f8e6c06d71107b62
+diff --git a/pkgs/by-name/fs/fsautocomplete/package.nix b/pkgs/by-name/fs/fsautocomplete/package.nix
+index 3ff029699e5f..3452859e291c 100644
+--- a/pkgs/by-name/fs/fsautocomplete/package.nix
++++ b/pkgs/by-name/fs/fsautocomplete/package.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildDotnetModule, fetchFromGitHub, fetchpatch, dotnetCorePackages }:
++{
++  lib,
++  buildDotnetModule,
++  fetchFromGitHub,
++  fetchpatch,
++  dotnetCorePackages,
++}:
+ 
+ buildDotnetModule rec {
+   pname = "fsautocomplete";
+@@ -27,7 +33,13 @@ buildDotnetModule rec {
+       --replace TargetFrameworks TargetFramework \
+   '';
+ 
+-  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_6_0 sdk_7_0 sdk_8_0 ];
++  dotnet-sdk =
++    with dotnetCorePackages;
++    combinePackages [
++      sdk_6_0
++      sdk_7_0
++      sdk_8_0
++    ];
+   dotnet-runtime = dotnetCorePackages.sdk_8_0;
+ 
+   projectFile = "src/FsAutoComplete/FsAutoComplete.fsproj";
+@@ -42,6 +54,9 @@ buildDotnetModule rec {
+     changelog = "https://github.com/fsharp/FsAutoComplete/releases/tag/v${version}";
+     license = licenses.asl20;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ gbtb mdarocha ];
++    maintainers = with maintainers; [
++      gbtb
++      mdarocha
++    ];
+   };
+ }

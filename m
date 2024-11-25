@@ -1,19 +1,15 @@
-From: "captainepoch" <captainepoch@users.noreply.github.com>
+From: "haruki7049" <haruki7049@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 2024.2.1.9 -> 2024.2.1.11
-Date: Mon, 25 Nov 2024 21:34:15 +0000
-Message-ID: <356454.c2499082245@nixpkgs.nixlore.dev>
-In-Reply-To: <356454@nixpkgs.nixlore.dev>
-References: <356454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitra: Init at 3.9.0
+Date: Mon, 25 Nov 2024 21:54:39 +0000
+Message-ID: <356298.c2499114842@nixpkgs.nixlore.dev>
+In-Reply-To: <356298@nixpkgs.nixlore.dev>
+References: <356298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356454#issuecomment-2499082245
-X-GitHub-Login: captainepoch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356298#issuecomment-2499114842
+X-GitHub-Login: haruki7049
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In this PR would also be okay.
-
-I could do it tomorrow or on thursday, I'll update the PR.
-
-Thanks for the approval!
+How to merge master branch into my mitra branch without mentioning...?

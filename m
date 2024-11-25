@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tatl: init at 1.0
-Date: Sun, 24 Nov 2024 18:13:05 +0000
-Message-ID: <345648.rc1855506053@nixpkgs.nixlore.dev>
-In-Reply-To: <345648.rc1824063432@nixpkgs.nixlore.dev>
-References: <345648@nixpkgs.nixlore.dev> <345648.rc1824063432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.tensorflow: use tensorflow-bin by default
+Date: Mon, 25 Nov 2024 02:12:17 +0000
+Message-ID: <345658.c2496533643@nixpkgs.nixlore.dev>
+In-Reply-To: <345658@nixpkgs.nixlore.dev>
+References: <345658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345648#discussion_r1855506053
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345658#issuecomment-2496533643
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tatl/package.nix b/pkgs/by-name/ta/tatl/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  fetchzip,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  name = "TATL*";
-> +  version = "20241001"; # They have no version number so using the time of writing this package as version.
-> +  src = fetchzip {
-> +    url = "https://atila.ibisc.univ-evry.fr/tableau_ATL_star/bin/tatl_star.tar.gz";
+Oh let's just bite the bullet already.
 
-Did you get a response?
+_I hope one day we can afford to have a distro provisioned entirely and provably from vcs-tracked source, with bootstrap chains that can be inspected and comprehended by simple human beings; one that can be forked, built, and cached in a sustainable way by single individuals without an expensive build farm; one where all software can be guaranteed to only talk to external services or leak fingerprints when requested by the user, one that won't be rendered hopelessly useless if nuclear war or a natural disaster happens to our internet infrastructure, and all of that dreamy dreamy stuff,_ but right now many of our maintainers aren't properly funded, and we have to have priorities and accept the embarrassment

@@ -1,47 +1,71 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice: build with jdk21
-Date: Mon, 25 Nov 2024 16:27:39 +0000
-Message-ID: <359040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice: build with jdk21
+Date: Mon, 25 Nov 2024 16:27:40 +0000
+Message-ID: <359040.patch.31fa07312f8d@nixpkgs.nixlore.dev>
+In-Reply-To: <359040@nixpkgs.nixlore.dev>
+References: <359040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359040/commits/31fa07312f8d902394c58784e871a211d92bee4c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Change-Id: Ic9fee1f8b0194d41200193b2c7c4d4ccaa102401
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/libreoffice/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                  | 3 +++
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359040
-base-commit: 12d14a9d5911b0543905d2935cf410d16816846d
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index e9a97025455c..efd3b01a7d16 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -34,12 +34,12 @@
+ , which
+ , icu
+ , boost
+-, jdk17
++, jdk21
+ , ant
+ , cups
+ , xorg
+ , fontforge
+-, jre17_minimal
++, jre21_minimal
+ , openssl
+ , gperf
+ , cppunit
+@@ -177,7 +177,7 @@ let
+     ];
+   };
+ 
+-  jre' = jre17_minimal.override {
++  jre' = jre21_minimal.override {
+     modules = [ "java.base" "java.desktop" "java.logging" "java.sql" ];
+   };
+ 
+@@ -298,7 +298,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     bison
+     fontforge
+     gdb
+-    jdk17
++    jdk21
+     libtool
+     pkg-config
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 444d80f40cb4..f4c0b0596568 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6623,6 +6623,9 @@ with pkgs;
+   jre17_minimal = callPackage ../development/compilers/openjdk/jre.nix {
+     jdk = jdk17;
+   };
++  jre21_minimal = callPackage ../development/compilers/openjdk/jre.nix {
++    jdk = jdk21;
++  };
+   jre_minimal = callPackage ../development/compilers/openjdk/jre.nix { };
+ 
+   openjdk = jdk;

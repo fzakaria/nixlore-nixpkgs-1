@@ -1,50 +1,108 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cloudflare-warp: add versionCheckHook
-Date: Mon, 25 Nov 2024 11:14:58 +0000
-Message-ID: <358956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cloudflare-warp: format with nixfmt-rfc-style
+Date: Mon, 25 Nov 2024 11:14:59 +0000
+Message-ID: <358956.patch.beb6fe987b24@nixpkgs.nixlore.dev>
+In-Reply-To: <358956@nixpkgs.nixlore.dev>
+References: <358956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358956/commits/beb6fe987b2428126c435cefe41262dcf22aa1ca
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-```console
-> NIXPKGS_ALLOW_UNFREE=1 nix-build --attr pkgs.cloudflare-warp --impure
-/nix/store/i5difnbg88n3qss2mhff808mqqmmz11d-cloudflare-warp-2024.11.309
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/cloudflare-warp/package.nix | 60 ++++++++++++---------
+ 1 file changed, 36 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358956
-base-commit: d0797a04b81caeae77bcff10a9dde78bc17f5661
+diff --git a/pkgs/by-name/cl/cloudflare-warp/package.nix b/pkgs/by-name/cl/cloudflare-warp/package.nix
+index dd8a48bddd26..cc629fb850a0 100644
+--- a/pkgs/by-name/cl/cloudflare-warp/package.nix
++++ b/pkgs/by-name/cl/cloudflare-warp/package.nix
+@@ -1,34 +1,39 @@
+-{ stdenv
+-, lib
+-, autoPatchelfHook
+-, copyDesktopItems
+-, dbus
+-, dpkg
+-, fetchurl
+-, gtk3
+-, libpcap
+-, makeDesktopItem
+-, makeWrapper
+-, nftables
+-, nss
+-, openssl
++{
++  stdenv,
++  lib,
++  autoPatchelfHook,
++  copyDesktopItems,
++  dbus,
++  dpkg,
++  fetchurl,
++  gtk3,
++  libpcap,
++  makeDesktopItem,
++  makeWrapper,
++  nftables,
++  nss,
++  openssl,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cloudflare-warp";
+   version = "2024.11.309";
+ 
+-  suffix = {
+-    aarch64-linux = "arm64";
+-    x86_64-linux = "amd64";
+-  }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  suffix =
++    {
++      aarch64-linux = "arm64";
++      x86_64-linux = "amd64";
++    }
++    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   src = fetchurl {
+     url = "https://pkg.cloudflareclient.com/pool/noble/main/c/cloudflare-warp/cloudflare-warp_${version}.0_${suffix}.deb";
+-    hash = {
+-      aarch64-linux = "sha256-pdCPN4NxaQqWNRPZY1CN03KnTdzl62vJ3JNfxGozI4k=";
+-      x86_64-linux = "sha256-THxXETyy08rBmvghrc8HIQ2cBSLeNVl8SkD43CVY/tE=";
+-    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++    hash =
++      {
++        aarch64-linux = "sha256-pdCPN4NxaQqWNRPZY1CN03KnTdzl62vJ3JNfxGozI4k=";
++        x86_64-linux = "sha256-THxXETyy08rBmvghrc8HIQ2cBSLeNVl8SkD43CVY/tE=";
++      }
++      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,7 +56,11 @@ stdenv.mkDerivation rec {
+     (makeDesktopItem {
+       name = "com.cloudflare.WarpCli";
+       desktopName = "Cloudflare Zero Trust Team Enrollment";
+-      categories = [ "Utility" "Security" "ConsoleOnly" ];
++      categories = [
++        "Utility"
++        "Security"
++        "ConsoleOnly"
++      ];
+       noDisplay = true;
+       mimeTypes = [ "x-scheme-handler/com.cloudflare.warp" ];
+       exec = "warp-cli --accept-tos registration token %u";
+@@ -100,6 +109,9 @@ stdenv.mkDerivation rec {
+       devpikachu
+       marcusramberg
+     ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
+   };
+ }

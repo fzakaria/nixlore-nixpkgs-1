@@ -1,18 +1,15 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgui: 0.1.8 -> 0.1.9
-Date: Mon, 25 Nov 2024 16:39:04 +0000
-Message-ID: <357029.c2498511166@nixpkgs.nixlore.dev>
-In-Reply-To: <357029@nixpkgs.nixlore.dev>
-References: <357029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv.mkDerivation: support output checks with and without structuredAttrs
+Date: Mon, 25 Nov 2024 17:47:09 +0000
+Message-ID: <357054.c2498664544@nixpkgs.nixlore.dev>
+In-Reply-To: <357054@nixpkgs.nixlore.dev>
+References: <357054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357029#issuecomment-2498511166
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054#issuecomment-2498664544
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please patch out the `/usr/bin/` in `$out/usr/share/applications/hyprgui.desktop`
-
-Just done, thank you!
-My bad.
+Rebased to target staging, because of the number of rebuilds.

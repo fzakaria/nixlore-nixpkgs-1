@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.18.1 -> 1.18.2
-Date: Mon, 25 Nov 2024 13:51:56 +0000
-Message-ID: <358889.r2458498876@nixpkgs.nixlore.dev>
-In-Reply-To: <358889@nixpkgs.nixlore.dev>
-References: <358889@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Binary
+Date: Mon, 25 Nov 2024 13:52:04 +0000
+Message-ID: <358773.c2498079711@nixpkgs.nixlore.dev>
+In-Reply-To: <358773@nixpkgs.nixlore.dev>
+References: <358773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358889#pullrequestreview-2458498876
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358773#issuecomment-2498079711
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Already exists as `binary` on 24.11: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/bi/binary/package.nix

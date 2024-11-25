@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] various: fix build with GCC 14
-Date: Mon, 25 Nov 2024 00:05:00 +0000
-Message-ID: <357774.rc1855634851@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 00:39:56 +0000
+Message-ID: <357774.rc1855645199@nixpkgs.nixlore.dev>
 In-Reply-To: <357774.rc1855572739@nixpkgs.nixlore.dev>
 References: <357774@nixpkgs.nixlore.dev> <357774.rc1855572739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#discussion_r1855634851
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357774#discussion_r1855645199
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      pkgs.zstd
 > +    ];
 
-it builds. I switched it over a a few days ago when building but thought that `mytop.sh` only supported the `mysql` version so didn't move forward -- looking over it again I misread the `mytop.sh` code, but like @FliegendeWurst implies, testing that it works is the hard part.
+It would be sort of embarrassing if MariaDB were shipping a script that purported to support MariaDB but that actually required MySQL to build, I think. It doesn’t look like the script is doing anything fancy with the connection. I’d be comfortable switching to unbreak it.

@@ -1,47 +1,93 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-apscheduler: init at 0.7.0
-Date: Mon, 25 Nov 2024 05:41:16 +0000
-Message-ID: <358890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-apscheduler: init at 0.7.0
+Date: Mon, 25 Nov 2024 05:41:17 +0000
+Message-ID: <358890.patch.7fbad767dfe1@nixpkgs.nixlore.dev>
+In-Reply-To: <358890@nixpkgs.nixlore.dev>
+References: <358890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358890/commits/7fbad767dfe1e4ccccf44a61a5054b16c980b89d
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Hey @onny in the process of packaging khoj, it needs this django-apscheduler dependency. The tests keep on failing with apps are not ready. I've never used django in my life, but you seem to have packaged quite a few django related things. If you have a moment and understand what the error is with this package, I would appreciate a few pointers. No worries if you don't have time.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../django-apscheduler/default.nix            | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-apscheduler/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358890
-base-commit: a253c2d94cbf75cfd0f7eea242d8385214332dda
+diff --git a/pkgs/development/python-modules/django-apscheduler/default.nix b/pkgs/development/python-modules/django-apscheduler/default.nix
+new file mode 100644
+index 000000000000..246a620e7a12
+--- /dev/null
++++ b/pkgs/development/python-modules/django-apscheduler/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  # dependencies
++  django_5,
++  apscheduler,
++  # tests
++  pytestCheckHook,
++  pytest-django,
++}:
++
++buildPythonPackage rec {
++  pname = "django-apscheduler";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jcass77";
++    repo = "django-apscheduler";
++    rev = "v${version}";
++    hash = "sha256-2YSVX4FxE1OfJkSYV9IRKd2scV4BrMA/mBzJARQCX38=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    django_5
++    apscheduler
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-django
++  ];
++
++  env.DJANGO_SETTINGS_MODULE = "tests.settings";
++
++  pythonImportsCheck = [
++    "django_apscheduler"
++  ];
++
++  meta = {
++    description = "APScheduler for Django";
++    homepage = "https://github.com/jcass77/django-apscheduler";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index baa657d6e5e7..be18cd2e6b81 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3350,6 +3350,8 @@ self: super: with self; {
+ 
+   django-app-helper = callPackage ../development/python-modules/django-app-helper { };
+ 
++  django-apscheduler = callPackage ../development/python-modules/django-apscheduler { };
++
+   django-auditlog = callPackage ../development/python-modules/django-auditlog { };
+ 
+   django-auth-ldap = callPackage ../development/python-modules/django-auth-ldap { };

@@ -1,24 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: drop
-Date: Mon, 25 Nov 2024 15:49:38 +0000
-Message-ID: <354148.rc1856852547@nixpkgs.nixlore.dev>
-In-Reply-To: <354148.rc1856831471@nixpkgs.nixlore.dev>
-References: <354148@nixpkgs.nixlore.dev> <354148.rc1856831471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openbao: init at 2.0.3
+Date: Mon, 25 Nov 2024 17:03:34 +0000
+Message-ID: <354366.c2498567466@nixpkgs.nixlore.dev>
+In-Reply-To: <354366@nixpkgs.nixlore.dev>
+References: <354366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354148#discussion_r1856852547
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366#issuecomment-2498567466
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-inspect/package.nix b/pkgs/by-name/ni/nix-inspect/package.nix
-> @@ -42,6 +43,14 @@ in
->  
->      cargoHash = "sha256-/0CrHqOL4B0Rx0ZbUpW54FiisfpW6UU4uk6wctfCX5c=";
->  
-> +    # TODO: Remove this patch when this pull request is merged and released: https://github.com/bluskript/nix-inspect/pull/18
-> +    patches = [
-> +      (fetchpatch {
+## `nixpkgs-review` result
 
-Right. Seems to not apply to the workerPackage without modification.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 354366`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openbao

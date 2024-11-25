@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] python312Packages.mypy-boto3-*: updates
-Date: Mon, 25 Nov 2024 11:34:35 +0000
-Message-ID: <358509.merged.1732534475@nixpkgs.nixlore.dev>
-In-Reply-To: <358509@nixpkgs.nixlore.dev>
-References: <358509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.11] sydbox: 2.2.0 -> 3.28.3
+Date: Mon, 25 Nov 2024 11:40:13 +0000
+Message-ID: <358071.c2497775817@nixpkgs.nixlore.dev>
+In-Reply-To: <358071@nixpkgs.nixlore.dev>
+References: <358071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358071#issuecomment-2497775817
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073e31e9b91e62423b0ad93cbd0b184b4f743092.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358071`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- sydbox
+- sydbox.man

@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/darkhttpd: change listening address default to ::1
-Date: Mon, 25 Nov 2024 14:17:41 +0000
-Message-ID: <353402.rc1856694709@nixpkgs.nixlore.dev>
-In-Reply-To: <353402.rc1849099829@nixpkgs.nixlore.dev>
-References: <353402@nixpkgs.nixlore.dev> <353402.rc1849099829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msgpack-cxx: 6.1.1 -> 7.0.0
+Date: Mon, 25 Nov 2024 21:40:32 +0000
+Message-ID: <353400.c2499091628@nixpkgs.nixlore.dev>
+In-Reply-To: <353400@nixpkgs.nixlore.dev>
+References: <353400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353402#discussion_r1856694709
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353400#issuecomment-2499091628
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
-> @@ -27,11 +27,11 @@ in {
->      };
->  
->      address = mkOption {
-> -      default = "127.0.0.1";
-> +      default = "::1";
-
-🤔 probably, I am unsure
+Thanks! Are we sure loosening the FoundationDB bound is safe? It looks like 6.x postdates the original 2022 serialization change by a fair amount. Though since it’s just special‐casing the representation of certain floats I guess it should be handled fine.

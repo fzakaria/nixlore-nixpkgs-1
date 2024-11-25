@@ -1,27 +1,27 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-powerline: init at 3.0.0
-Date: Mon, 25 Nov 2024 20:59:42 +0000
-Message-ID: <356160.rc1857339210@nixpkgs.nixlore.dev>
-In-Reply-To: <356160.rc1857305579@nixpkgs.nixlore.dev>
-References: <356160@nixpkgs.nixlore.dev> <356160.rc1857305579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema_3: init at 3.0.0-rc.3
+Date: Mon, 25 Nov 2024 21:08:03 +0000
+Message-ID: <356056.rc1857347534@nixpkgs.nixlore.dev>
+In-Reply-To: <356056.rc1857313424@nixpkgs.nixlore.dev>
+References: <356056@nixpkgs.nixlore.dev> <356056.rc1857313424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356160#discussion_r1857339210
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356056#discussion_r1857347534
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -772,6 +772,26 @@ in rec {
+> diff --git a/pkgs/by-name/as/asciinema_3/package.nix b/pkgs/by-name/as/asciinema_3/package.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +      repo = "tmux-powerline";
-> +      rev = "2480e5531e0027e49a90eaf540f973e624443937";
-> +      hash = "sha256-25uG7OI8OHkdZ3GrTxG1ETNeDtW1K+sHu2DfJtVHVbk=";
-> +    };
-> +    rtpFilePath = "main.tmux";
-> +    meta = {
-> +      homepage = "https://github.com/erikw/tmux-powerline";
-> +      description = "Use fzf to manage your tmux work environment! ";
+> +        command-line tools, and sharing reproducible bug reports. It focuses on
+> +        simplicity and interoperability, which makes it a popular choice among
+> +        computer users working with the command-line, such as developers or
+> +        system administrators.
+> +      '';
+> +      license = with lib.licenses; [ gpl3Plus ];
+> +      mainProgram = "asciinema";
+> +      maintainers = with lib.maintainers; [ jiriks74 ];
 
-Oops, thanks for noticing that. Fixed
+I'm waiting until #355484 gets merged as I added myself there.

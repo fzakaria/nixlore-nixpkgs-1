@@ -1,32 +1,20 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/manticore: fix mkKeyValueDefault
-Date: Mon, 25 Nov 2024 17:20:42 +0000
-Message-ID: <359058.patch.17efcd39451d@nixpkgs.nixlore.dev>
-In-Reply-To: <359058@nixpkgs.nixlore.dev>
-References: <359058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/manticore: fix mkKeyValueDefault
+Date: Mon, 25 Nov 2024 17:20:53 +0000
+Message-ID: <359059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359058/commits/17efcd39451dbcdd49c21a854fe77b45d7355761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359059
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78824546545f2c506d32eb0a2ea25aabb9ab9e3d)
----
- nixos/modules/services/search/manticore.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #358673.
 
-diff --git a/nixos/modules/services/search/manticore.nix b/nixos/modules/services/search/manticore.nix
-index a8fcd9d0b382..885bfc3df521 100644
---- a/nixos/modules/services/search/manticore.nix
-+++ b/nixos/modules/services/search/manticore.nix
-@@ -8,7 +8,7 @@ let
-   format = pkgs.formats.json { };
- 
-   toSphinx = {
--    mkKeyValue    ? mkKeyValueDefault {} "=",
-+    mkKeyValue    ? generators.mkKeyValueDefault {} "=",
-     listsAsDuplicateKeys ? true
-   }: attrsOfAttrs:
-     let
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359059
+base-commit: 0b597e89b8db4eb260427da18dbd4258f9bd5a8d

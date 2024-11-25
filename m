@@ -1,22 +1,150 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build go module with pnpm deps
-Date: Mon, 25 Nov 2024 00:23:07 +0000
-Message-ID: <358844.c2496447566@nixpkgs.nixlore.dev>
-In-Reply-To: <358844@nixpkgs.nixlore.dev>
-References: <358844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: separate doc output
+Date: Mon, 25 Nov 2024 00:25:32 +0000
+Message-ID: <358839.c2496449438@nixpkgs.nixlore.dev>
+In-Reply-To: <358839@nixpkgs.nixlore.dev>
+References: <358839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358844#issuecomment-2496447566
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358839#issuecomment-2496449438
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick reply!
+## `nixpkgs-review` result
 
-Yeah, changing buildGoModule to work with hooks like pnpm does is probably the most composable approach long term, I hadn't realized this already was in the pipes (just had a quick look at the PR and that does look like it was a lot of work, and as you said there probably is some more left -- thank you)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Short term, there really isn't any urgent need to move away from the current "build ui in a separate derivation" apart from elegance (and removing an intermediate step), so as far as I'm concerned it might make sense to just wait for this rework to finish on its own time.
+Command: `nixpkgs-review pr 358839`
 
-I've also just tried env. and it seems to work, I agree it's a hack but it might be better than the current approach if it allows the update script to run on rmfakecloud (that was my motivation for bringing the UI in the same nix file, but I didn't actually get to try if it even works yet...)
-I'll try to find some time to find how it's actually supposed to work on a simpler package first :grin:
+---
+### `aarch64-linux`
+
+  :fast_forward: 7 packages marked as broken and skipped:
+
+- cot
+- cot.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+- python312Packages.cot
+- python312Packages.cot.dist
+- vagrant
+
+  :white_check_mark: 115 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- alpine-make-vm-image
+- barbicanclient (python311Packages.python-barbicanclient)
+- barbicanclient.dist (python311Packages.python-barbicanclient.dist)
+- cloud-init
+- cloud-init.dist
+- cloud-utils
+- cloud-utils.guest
+- colima
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- garble
+- glanceclient (python311Packages.python-glanceclient)
+- glanceclient.dist (python311Packages.python-glanceclient.dist)
+- gnome-boxes
+- heatclient (python311Packages.python-heatclient)
+- heatclient.dist (python311Packages.python-heatclient.dist)
+- ironicclient (python311Packages.python-ironicclient)
+- ironicclient.dist (python311Packages.python-ironicclient.dist)
+- kata-runtime
+- libguestfs
+- libguestfs.guestfsd
+- lima
+- lima-bin
+- lxd-lts
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- mistralclient (python311Packages.python-mistralclient)
+- mistralclient.dist (python311Packages.python-mistralclient.dist)
+- nemu
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- out-of-tree
+- python311Packages.cot
+- python311Packages.cot.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.openstacksdk.man
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.osc-placement
+- python311Packages.osc-placement.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.python-aodhclient
+- python311Packages.python-aodhclient.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-designateclient
+- python311Packages.python-designateclient.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- swiftclient (python311Packages.python-swiftclient)
+- swiftclient.dist (python311Packages.python-swiftclient.dist)
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- watcherclient (python311Packages.python-watcherclient)
+- watcherclient.dist (python311Packages.python-watcherclient.dist)
+- python311Packages.python-zaqarclient
+- python311Packages.python-zaqarclient.dist
+- zunclient (python311Packages.python-zunclient)
+- zunclient.dist (python311Packages.python-zunclient.dist)
+- python311Packages.swift
+- python311Packages.swift.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- qemu
+- qemu-utils
+- qemu-utils.doc
+- qemu.doc
+- qemu.ga
+- qemu_full
+- qemu_full.doc
+- qemu_full.ga
+- qemu_kvm
+- qemu_kvm.doc
+- qemu_kvm.ga
+- qemu_test
+- qemu_test.doc
+- qemu_test.ga
+- qtemu
+- quickemu
+- rkboot
+- vmctl
+- zpool-auto-expand-partitions

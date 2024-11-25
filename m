@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-js-debug: 1.94.0 -> 1.95.3
-Date: Mon, 25 Nov 2024 11:23:08 +0000
-Message-ID: <358961.patch.40f32aaf1680@nixpkgs.nixlore.dev>
-In-Reply-To: <358961@nixpkgs.nixlore.dev>
-References: <358961@nixpkgs.nixlore.dev>
+Subject: Re: Build go module with pnpm deps
+Date: Mon, 25 Nov 2024 11:25:53 +0000
+Message-ID: <358844.c2497745508@nixpkgs.nixlore.dev>
+In-Reply-To: <358844@nixpkgs.nixlore.dev>
+References: <358844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358961/commits/40f32aaf16809c472eb2c1eaf4612fa699c6825c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358844#issuecomment-2497745508
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vs/vscode-js-debug/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ah, actually I was misunderstanding how buildGoModule works; the problem isn't so much that pnpmDeps/Root aren't inherited in the `goModules` it's that nativeBuildInputs all are inherited..
+I'd "just" need some way to specify that `pnpm_9.configHook` is in nativeBuildInputs for the final package but not for `goModules`
 
-diff --git a/pkgs/by-name/vs/vscode-js-debug/package.nix b/pkgs/by-name/vs/vscode-js-debug/package.nix
-index 065bfb2238da..25b2ed8ecb79 100644
---- a/pkgs/by-name/vs/vscode-js-debug/package.nix
-+++ b/pkgs/by-name/vs/vscode-js-debug/package.nix
-@@ -16,16 +16,16 @@
- 
- buildNpmPackage rec {
-   pname = "vscode-js-debug";
--  version = "1.94.0";
-+  version = "1.95.3";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "vscode-js-debug";
-     rev = "v${version}";
--    hash = "sha256-Mh4g0YBgZ3u0zLwfzbcc1/24dsgq/7l9fu/KdurhLks=";
-+    hash = "sha256-KcHT3FMkmjtUK3y4ognh3jRAUNS1iS9221JQferxqcM=";
-   };
- 
--  npmDepsHash = "sha256-s+kulnn4yE2rNPtm2MYJ36kFZStYgjePc7zdX7FwrNk=";
-+  npmDepsHash = "sha256-zjBURe6VAehFsIlFZ/i+vy+ST9xYomZ3kYD+4jsa+iU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+With the current env workaround the build actually runs the pnpm hook twice (once when vendoring the module and once for the actual package build)
+
+@TomaSajt do you know why nativeBuildInputs have to be propagated to the goModules? I'm not familiar with go but if it's just downloading deps and not actually building anything I don't see why it would require any special input (and in your new version I don't see it being propagated)
+
+
+(and, no, I won't post that in the PR as it has nothing to do with that PR... It's a side effect that it happens to probably fix it)

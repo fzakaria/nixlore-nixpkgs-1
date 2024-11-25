@@ -1,19 +1,15 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "34j" <34j@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: 1.122.0 -> 1.123.0
-Date: Mon, 25 Nov 2024 06:20:46 +0000
-Message-ID: <358575.r2457285912@nixpkgs.nixlore.dev>
-In-Reply-To: <358575@nixpkgs.nixlore.dev>
-References: <358575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add `--enable-wayland-ime` flag to all Electron packages that uses `NIXOS_OZONE_WL`
+Date: Mon, 25 Nov 2024 06:25:06 +0000
+Message-ID: <358620.c2496965912@nixpkgs.nixlore.dev>
+In-Reply-To: <358620@nixpkgs.nixlore.dev>
+References: <358620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358575#pullrequestreview-2457285912
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358620#issuecomment-2496965912
+X-GitHub-Login: 34j
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM! Will test the build asap! **Update:** confirmed builds for `{x86_64,aarch64}-linux`.
-
-Reviewed-by: bryango <bryango@users.noreply.github.com>
+Can this be merged now as the CI passed?

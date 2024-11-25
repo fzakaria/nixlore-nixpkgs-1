@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalping-cli: 1.4.0 -> 1.4.3
-Date: Mon, 25 Nov 2024 13:21:40 +0000
-Message-ID: <358891.merged.1732540900@nixpkgs.nixlore.dev>
-In-Reply-To: <358891@nixpkgs.nixlore.dev>
-References: <358891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-gopass: 1.15.14 -> 1.15.15
+Date: Mon, 25 Nov 2024 13:22:55 +0000
+Message-ID: <358876.r2458426804@nixpkgs.nixlore.dev>
+In-Reply-To: <358876@nixpkgs.nixlore.dev>
+References: <358876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358876#pullrequestreview-2458426804
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ad21dd8d4765f096acbee42e3976d46b6e6579.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

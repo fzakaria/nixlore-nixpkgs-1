@@ -1,40 +1,40 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] quantlib: unpin Boost
-Date: Mon, 25 Nov 2024 10:32:16 +0000
-Message-ID: <358944.patch.ba861095f947@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] sv-lang: unpin Boost
+Date: Mon, 25 Nov 2024 10:32:17 +0000
+Message-ID: <358944.patch.e45f423d2ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <358944@nixpkgs.nixlore.dev>
 References: <358944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944/commits/ba861095f9473396d1024da194ee5c1b8acd8910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944/commits/e45f423d2ec9c82bf94df77fbac1cf3631a93f7f
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qu/quantlib/package.nix | 4 ++--
+ pkgs/by-name/sv/sv-lang/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/qu/quantlib/package.nix b/pkgs/by-name/qu/quantlib/package.nix
-index aad65c6045db..0bd608ceb728 100644
---- a/pkgs/by-name/qu/quantlib/package.nix
-+++ b/pkgs/by-name/qu/quantlib/package.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
+index 2bc5059b8b80..87a4573cb6d8 100644
+--- a/pkgs/by-name/sv/sv-lang/package.nix
++++ b/pkgs/by-name/sv/sv-lang/package.nix
+@@ -1,7 +1,7 @@
+ { lib
  , stdenv
  , fetchFromGitHub
- , cmake
--, boost186 # (boost181) breaks on darwin
+-, boost182
 +, boost
- }:
+ , catch2_3
+ , cmake
+ , ninja
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ boost186 ];
-+  buildInputs = [ boost ];
- 
-   # Required by RQuantLib, may be beneficial for others too
-   cmakeFlags = [ "-DQL_HIGH_RESOLUTION_DATE=ON" ];
+   buildInputs = [
+     unordered_dense
+-    boost182
++    boost
+     fmt_9
+     # though only used in tests, cmake will complain its absence when configuring
+     catch2_3

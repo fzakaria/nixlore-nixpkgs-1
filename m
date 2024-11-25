@@ -1,48 +1,71 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.codecompanion-nvim: init at 2024-11-24
-Date: Mon, 25 Nov 2024 08:09:55 +0000
-Message-ID: <358913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.codecompanion-nvim: init at 2024-11-24
+Date: Mon, 25 Nov 2024 08:09:56 +0000
+Message-ID: <358913.patch.95f9d5d2b3bf@nixpkgs.nixlore.dev>
+In-Reply-To: <358913@nixpkgs.nixlore.dev>
+References: <358913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358913/commits/95f9d5d2b3bf29ea720a870e68b5c20b475afb3e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim), a neovim AI plugin for coding.
-Although `nvim-treesitter` being listed as a required dependency, the module can be imported without it, so I didn't include it.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  5 +++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358913
-base-commit: 29ef7a233df345fcfa86b16abe868e3333717c99
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ebaa40f67ca4..2d574892e1df 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -2417,6 +2417,18 @@ final: prev:
+     meta.homepage = "https://github.com/manicmaniac/coconut.vim/";
+   };
+ 
++  codecompanion-nvim = buildVimPlugin {
++    pname = "codecompanion.nvim";
++    version = "2024-11-24";
++    src = fetchFromGitHub {
++      owner = "olimorris";
++      repo = "codecompanion.nvim";
++      rev = "926027bec8d7251730fe696794ced003152033fc";
++      sha256 = "03yn42x9k856hr22j0lnyi9fy6ij4kvh3w44jf4ih181w8pa07j7";
++    };
++    meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
++  };
++
+   codeium-nvim = buildVimPlugin {
+     pname = "codeium.nvim";
+     version = "2024-10-28";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 6eccdfaa1a48..cdfd78737945 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -591,6 +591,11 @@ in
+     src = "${nodePackages."@yaegassy/coc-nginx"}/lib/node_modules/@yaegassy/coc-nginx";
+   };
+ 
++  codecompanion-nvim = super.codecompanion-nvim.overrideAttrs {
++    dependencies = with self; [ plenary-nvim ];
++    nvimRequireCheck = "codecompanion";
++  };
++
+   codeium-nvim =
+     let
+       # Update according to https://github.com/Exafunction/codeium.nvim/blob/main/lua/codeium/versions.json
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 78861f290f02..28bb8786b192 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -200,6 +200,7 @@ https://github.com/coc-extensions/coc-svelte/,,
+ https://github.com/iamcco/coc-tailwindcss/,,
+ https://github.com/neoclide/coc.nvim/,release,
+ https://github.com/manicmaniac/coconut.vim/,HEAD,
++https://github.com/olimorris/codecompanion.nvim/,HEAD,
+ https://github.com/Exafunction/codeium.nvim/,HEAD,
+ https://github.com/Exafunction/codeium.vim/,HEAD,
+ https://github.com/mistricky/codesnap.nvim/,HEAD,

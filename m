@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/manticore: fix mkKeyValueDefault
-Date: Mon, 25 Nov 2024 17:20:11 +0000
-Message-ID: <358673.merged.1732555211@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 17:20:41 +0000
+Message-ID: <358673.c2498606578@nixpkgs.nixlore.dev>
 In-Reply-To: <358673@nixpkgs.nixlore.dev>
 References: <358673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358673
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358673#issuecomment-2498606578
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a102f137f54a4bdf8bf578afe60202d50a14102a.
+Successfully created backport PR for `release-24.05`:
+- #359058

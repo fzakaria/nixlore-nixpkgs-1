@@ -1,40 +1,58 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] sv-lang: unpin Boost
-Date: Mon, 25 Nov 2024 10:32:17 +0000
-Message-ID: <358944.patch.e45f423d2ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] {nixf,nixt,nixd}: unpin Boost
+Date: Mon, 25 Nov 2024 10:32:18 +0000
+Message-ID: <358944.patch.4b3e26348014@nixpkgs.nixlore.dev>
 In-Reply-To: <358944@nixpkgs.nixlore.dev>
 References: <358944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944/commits/e45f423d2ec9c82bf94df77fbac1cf3631a93f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358944/commits/4b3e26348014280fc39272fb665146f4dd6b2262
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/sv-lang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/language-servers/nixd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
-index 2bc5059b8b80..87a4573cb6d8 100644
---- a/pkgs/by-name/sv/sv-lang/package.nix
-+++ b/pkgs/by-name/sv/sv-lang/package.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, boost182
-+, boost
- , catch2_3
- , cmake
- , ninja
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+index 5a2956984eae..59ff96a3f42f 100644
+--- a/pkgs/development/tools/language-servers/nixd/default.nix
++++ b/pkgs/development/tools/language-servers/nixd/default.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+-  boost182,
++  boost,
+   gtest,
+   llvmPackages,
+   meson,
+@@ -72,7 +72,7 @@ in
  
-   buildInputs = [
-     unordered_dense
--    boost182
-+    boost
-     fmt_9
-     # though only used in tests, cmake will complain its absence when configuring
-     catch2_3
+       buildInputs = [
+         gtest
+-        boost182
++        boost
+         nlohmann_json
+       ];
+ 
+@@ -103,7 +103,7 @@ in
+       buildInputs = [
+         nix
+         gtest
+-        boost182
++        boost
+       ];
+ 
+       env.CXXFLAGS = "-include ${nix.dev}/include/nix/config.h";
+@@ -132,7 +132,7 @@ in
+         nixt
+         llvmPackages.llvm
+         gtest
+-        boost182
++        boost
+       ];
+ 
+       nativeBuildInputs = common.nativeBuildInputs ++ [ cmake ];

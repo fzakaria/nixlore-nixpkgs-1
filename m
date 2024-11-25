@@ -1,47 +1,106 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] fetch{rpm,deb}: init
-Date: Mon, 25 Nov 2024 23:30:09 +0000
-Message-ID: <359152@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] fetchdeb: init
+Date: Mon, 25 Nov 2024 23:30:10 +0000
+Message-ID: <359152.patch.bdeea0ad9e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <359152@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152/commits/bdeea0ad9e8a3e9af654d00a0c120c8f2caf3e74
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm surprised these don't already exist.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchdeb/default.nix | 67 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/build-support/fetchdeb/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359152
-base-commit: de4dbc58fdeb84694d47d6c3f7b9f04a57cc4231
+diff --git a/pkgs/build-support/fetchdeb/default.nix b/pkgs/build-support/fetchdeb/default.nix
+new file mode 100644
+index 000000000000..a948c3316af1
+--- /dev/null
++++ b/pkgs/build-support/fetchdeb/default.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  fetchurl,
++  dpkg,
++}:
++
++args:
++
++let
++  basename = builtins.baseNameOf (args.url or (lib.head args.urls));
++  name = args.name or (
++    if lib.match ".*\\.deb$" basename != null
++    then lib.substring 0 (lib.stringLength basename - 4) basename
++    else basename
++  );
++in
++fetchurl (
++  args
++  // {
++    inherit name;
++    nativeBuildInputs = [ dpkg ];
++    downloadToTemp = true;
++    recursiveHash = true;
++    postFetch = ''
++      # Step 1: Unpack and extract
++      dpkg-deb -x $downloadedFile $out
++
++      # Step 2: Fix dangling symlinks
++      find "$out" -type l | while read -r symlink; do
++        target=$(readlink "$symlink")
++        
++        # Skip if the symlink is not dangling
++        if [ -e "$symlink" ]; then
++          continue
++        fi
++
++        echo "Dangling symlink: $symlink -> $target"
++
++        # Try resolving with parent directories as potential roots
++        current_dir=$(dirname "$symlink")
++        while [ "$current_dir" != "/" ]; do
++          new_target="$current_dir/$target"
++          if [ -e "$new_target" ]; then
++            # Calculate a relative path from the symlink's directory to the resolved target
++            relative_target=$(realpath --relative-to="$(dirname "$symlink")" "$new_target")
++            echo "Resolved to: $symlink -> $relative_target"
++
++            # Replace the symlink with the resolved relative path
++            ln -sf "$relative_target" "$symlink"
++            break
++          fi
++          current_dir=$(dirname "$current_dir") # Move to the parent directory
++        done
++
++        # If unresolved, delete the symlink
++        if [ ! -e "$symlink" ]; then
++          echo "Unable to resolve: $symlink"
++          rm $symlink
++        fi
++      done
++
++      # Step 3: Fix permissions
++      find $out -exec chmod ugo+rX {} +
++      find $out -exec chmod ugo-ws {} +
++    '';
++  }
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7f49620f8615..4b1a158868c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -654,6 +654,8 @@ with pkgs;
+ 
+   fetchPypiLegacy = callPackage ../build-support/fetchpypilegacy { };
+ 
++  fetchdeb = callPackage ../build-support/fetchdeb { };
++
+   resolveMirrorURLs = {url}: fetchurl {
+     showURLs = true;
+     inherit url;

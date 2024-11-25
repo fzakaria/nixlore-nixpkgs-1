@@ -1,45 +1,48 @@
-From: "Srylax" <Srylax@users.noreply.github.com>
+From: "Srylax" <71783705+Srylax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fido2-manage: 0-unstable-2024-09-24 -> 0-unstable-2024-11-22
-Date: Mon, 25 Nov 2024 12:31:31 +0000
-Message-ID: <358980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fido2-manage: 0-unstable-2024-09-24 -> 0-unstable-2024-11-22
+Date: Mon, 25 Nov 2024 12:31:32 +0000
+Message-ID: <358980.patch.ce9f5acf5ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <358980@nixpkgs.nixlore.dev>
+References: <358980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358980/commits/ce9f5acf5ea5f1c88d21462e2a9e2df0ae3380f1
 X-GitHub-Login: Srylax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
-
 ---
+ pkgs/by-name/fi/fido2-manage/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358980
-base-commit: 7b87a185a84f7b3ebfc56e37a1bce6fe92efd6f7
+diff --git a/pkgs/by-name/fi/fido2-manage/package.nix b/pkgs/by-name/fi/fido2-manage/package.nix
+index 08cfd6a6e0d5..633a148451e4 100644
+--- a/pkgs/by-name/fi/fido2-manage/package.nix
++++ b/pkgs/by-name/fi/fido2-manage/package.nix
+@@ -30,13 +30,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "fido2-manage";
+-  version = "0-unstable-2024-09-24";
++  version = "0-unstable-2024-11-22";
+ 
+   src = fetchFromGitHub {
+     owner = "token2";
+     repo = "fido2-manage";
+-    rev = "6aef9ceccdf7bcc60a9298e51a4db633256925df";
+-    hash = "sha256-rXTL6wpdvCifakmxH14wBLbhTptNYNFGEPskpUy3IjA=";
++    rev = "2c14b222a432e34750bb3929c620bbdffd1c75be";
++    hash = "sha256-xdElYXx+F2XCP5zsbRTmTRyHKGnEt97jNRrQM0Oab5E=";
+   };
+ 
+   icon = fetchurl {
+@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
+-    (makeDesktopItem rec {
++    (makeDesktopItem {
+       desktopName = "Fido2 Manager";
+       name = "fido2-manage";
+       exec = "fido2-manage-gui";

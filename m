@@ -1,117 +1,115 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] fetchrpm: init
-Date: Mon, 25 Nov 2024 23:30:11 +0000
-Message-ID: <359152.patch.450bc21a1ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] bitwig-studio: Switch to fetchdeb
+Date: Mon, 25 Nov 2024 23:30:12 +0000
+Message-ID: <359152.patch.ffb719682072@nixpkgs.nixlore.dev>
 In-Reply-To: <359152@nixpkgs.nixlore.dev>
 References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152/commits/450bc21a1ce5528e7a1a086e0deacb1d7b702527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152/commits/ffb719682072512e35ef025a0585869e7bd36e14
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchrpm/default.nix | 78 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/build-support/fetchrpm/default.nix
+ .../audio/bitwig-studio/bitwig-studio3.nix            | 11 +++--------
+ .../audio/bitwig-studio/bitwig-studio4.nix            | 11 +++--------
+ .../audio/bitwig-studio/bitwig-studio5.nix            | 11 +++--------
+ 3 files changed, 9 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/build-support/fetchrpm/default.nix b/pkgs/build-support/fetchrpm/default.nix
-new file mode 100644
-index 000000000000..76513799e747
---- /dev/null
-+++ b/pkgs/build-support/fetchrpm/default.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  fetchurl,
-+  rpm,
-+  cpio,
-+}:
-+
-+args:
-+
-+let
-+  basename = builtins.baseNameOf (args.url or (lib.head args.urls));
-+  name = args.name or (
-+    if lib.match ".*\\.rpm$" basename != null
-+    then lib.substring 0 (lib.stringLength basename - 4) basename
-+    else basename
-+  );
-+in
-+fetchurl (
-+  args
-+  // {
-+    inherit name;
-+    nativeBuildInputs = [
-+      rpm
-+      cpio
-+    ];
-+    downloadToTemp = true;
-+    recursiveHash = true;
-+    postFetch = ''
-+      mkdir -p $out
-+
-+      # Step 1: Extract rpm
-+      pushd $out
-+      rpm2cpio $downloadedFile | cpio -idmv
-+      popd
-+
-+      # Step 2: Decompress
-+      find $out -type f \( -iname "*.tar" -o -iname "*.tar.gz" -o -iname "*.tar.xz" -o -iname "*.tar.bz2" -o -iname "*.tar.zst" \) -exec sh -c 'for archive; do tar -xf "$archive" -C "$(dirname "$archive")"; done' sh {} +
-+
-+      # Step 3: Fix dangling symlinks
-+      find "$out" -type l | while read -r symlink; do
-+        target=$(readlink "$symlink")
-+        
-+        # Skip if the symlink is not dangling
-+        if [ -e "$symlink" ]; then
-+          continue
-+        fi
-+
-+        echo "Dangling symlink: $symlink -> $target"
-+
-+        # Try resolving with parent directories as potential roots
-+        current_dir=$(dirname "$symlink")
-+        while [ "$current_dir" != "/" ]; do
-+            new_target="$current_dir/$target"
-+            if [ -e "$new_target" ]; then
-+                # Calculate a relative path from the symlink's directory to the resolved target
-+                relative_target=$(realpath --relative-to="$(dirname "$symlink")" "$new_target")
-+                echo "Resolved to: $symlink -> $relative_target"
-+
-+                # Replace the symlink with the resolved relative path
-+                ln -sf "$relative_target" "$symlink"
-+                break
-+            fi
-+            current_dir=$(dirname "$current_dir") # Move to the parent directory
-+        done
-+
-+        # If unresolved, delete the symlink
-+        if [ ! -e "$symlink" ]; then
-+          echo "Unable to resolve: $symlink"
-+          rm $symlink
-+        fi
-+      done
-+
-+      # Step 4: Fix permissions
-+      find $out -exec chmod ugo+rX {} +
-+      find $out -exec chmod ugo-ws {} +
-+    '';
-+  }
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b1a158868c9..ba7e988a8eee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -656,6 +656,8 @@ with pkgs;
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+index e1bb11e8eabe..3443e1fde3a7 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, alsa-lib, cairo, dpkg, freetype
++{ stdenv, fetchdeb, alsa-lib, cairo, dpkg, freetype
+ , gdk-pixbuf, glib, gtk3, lib, xorg
+ , libglvnd, libjack2, ffmpeg
+ , libxkbcommon, xdg-utils, zlib, pulseaudio
+@@ -8,18 +8,13 @@ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+   version = "3.3.11";
  
-   fetchdeb = callPackage ../build-support/fetchdeb { };
+-  src = fetchurl {
++  src = fetchdeb {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-cF8gVPjM0KUcKOW09uFccp4/lzbUmZcBkVOwr/A/8Yw=";
++    hash = "sha256-MilqXb3v/bKbjUamv1TfPT+2qwQyP3xLekz0vQTIb+s=";
+   };
  
-+  fetchrpm = callPackage ../build-support/fetchrpm { };
-+
-   resolveMirrorURLs = {url}: fetchurl {
-     showURLs = true;
-     inherit url;
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook3 ];
+ 
+-  unpackCmd = ''
+-    mkdir -p root
+-    dpkg-deb -x $curSrc root
+-  '';
+-
+   dontBuild = true;
+   dontWrapGApps = true; # we only want $gappsWrapperArgs here
+ 
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
+index 1c94371b2b48..09d523bc4ec8 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
+@@ -1,5 +1,5 @@
+ { stdenv
+-, fetchurl
++, fetchdeb
+ , alsa-lib
+ , cairo
+ , dpkg
+@@ -26,18 +26,13 @@ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+   version = "4.4.10";
+ 
+-  src = fetchurl {
++  src = fetchdeb {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-gtQ1mhXk0AqGidZk5TCzSR58pD1JJoELMBmELtqyb4U=";
++    hash = "sha256-TF9Cdn85mMlp7rwQrWx/BwEi1F0+4keNCZoHahZCXwk=";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook3 ];
+ 
+-  unpackCmd = ''
+-    mkdir -p root
+-    dpkg-deb -x $curSrc root
+-  '';
+-
+   dontBuild = true;
+   dontWrapGApps = true; # we only want $gappsWrapperArgs here
+ 
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+index eeb2fffe8f38..98fb0b75243d 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+@@ -1,5 +1,5 @@
+ { stdenv
+-, fetchurl
++, fetchdeb
+ , alsa-lib
+ , atk
+ , cairo
+@@ -31,18 +31,13 @@ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+   version = "5.2.5";
+ 
+-  src = fetchurl {
++  src = fetchdeb {
+     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
+-    hash = "sha256-x6Uw6o+a3nArMm1Ev5ytGtLDGQ3r872WqlC022zT8Hk=";
++    hash = "sha256-zdQydw4TjlYV0XhiVIImU89UUzsy/62nAzg8whs1RkU=";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook3 ];
+ 
+-  unpackCmd = ''
+-    mkdir -p root
+-    dpkg-deb -x $curSrc root
+-  '';
+-
+   dontBuild = true;
+   dontWrapGApps = true; # we only want $gappsWrapperArgs here
+ 

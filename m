@@ -1,17 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk: remove references also in CA-derivations
-Date: Mon, 25 Nov 2024 17:39:05 +0000
-Message-ID: <354451.c2498648029@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 17:53:31 +0000
+Message-ID: <354451.c2498677152@nixpkgs.nixlore.dev>
 In-Reply-To: <354451@nixpkgs.nixlore.dev>
 References: <354451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354451#issuecomment-2498648029
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354451#issuecomment-2498677152
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding of that PR is that it just addresses an infelicity where `disallowedReferences` pulls in a *build‐time* dependency. Rather, the issue with https://github.com/NixOS/nixpkgs/pull/214044 is just that the hack we use to fix it breaks with `ca-derivations`.
+>I believe this patch is incorrect; it would mean that the disallowedReferences check would never trigger, even when we want it to.
 
-I believe this patch is incorrect; it would mean that the `disallowedReferences` check would *never* trigger, even when we want it to. The other ones that have already been merged should probably be reverted. I do not think the correct fix is to sprinkle a workaround like this in every package that uses `disallowedReferences` across the tree for the sake of an experimental feature with known issues; even if we were to do that, it would probably make more sense to just conditionalize `disallowedReferences` on CA derivations rather than making it non‐functional. We  should fix it at the source in Nix like @thufschmitt suggested in https://github.com/NixOS/nixpkgs/pull/214044#issuecomment-1413447043 or work around it at a lower level like @trofi’s https://github.com/NixOS/nixpkgs/pull/214044.
+I still don't believe it to be a _check_  but an actual _removal_ of build-outputs from the output. Just not for `ca-derivations`
+
+> I do not think the correct fix is to sprinkle a workaround like this in every package that uses disallowedReferences across the tree for the sake of an experimental feature with known issues;
+
+Agreed. Although I believe ca-derivations to be an important experimental feature, which we should try to make it work. The sprinkles are rather few anyway.
+ 
+If #214044 actually fixes the issue, I would rather have that in `nixpkgs` as well.  @thufschmitt and @Ericson2314 what is your take on this?

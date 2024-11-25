@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.fastapi-mail: 1.4.1 -> 1.4.2
-Date: Mon, 25 Nov 2024 18:32:33 +0000
-Message-ID: <359073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.fastapi-mail: 1.4.1 -> 1.4.2
+Date: Mon, 25 Nov 2024 18:32:34 +0000
+Message-ID: <359073.patch.dd13d93bc3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <359073@nixpkgs.nixlore.dev>
+References: <359073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359073/commits/dd13d93bc3f8453d5323d737b14264484020140a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,86 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sabuhish/fastapi-mail/compare/refs/tags/1.4.1...1.4.2
 
 Changelog: https://github.com/sabuhish/fastapi-mail/releases/tag/1.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fastapi-mail/default.nix   | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359073
-base-commit: 58334e683a65cf19cde748d4275fe2a2ee243125
+diff --git a/pkgs/development/python-modules/fastapi-mail/default.nix b/pkgs/development/python-modules/fastapi-mail/default.nix
+index 16a3e0c67666..9fb8d61ee0cc 100644
+--- a/pkgs/development/python-modules/fastapi-mail/default.nix
++++ b/pkgs/development/python-modules/fastapi-mail/default.nix
+@@ -1,27 +1,26 @@
+ {
+   lib,
+-  aioredis,
+   aiosmtplib,
+   blinker,
+   buildPythonPackage,
+   email-validator,
+   fakeredis,
+-  fastapi,
+   fetchFromGitHub,
+   httpx,
+   jinja2,
+   poetry-core,
+-  pydantic,
+   pydantic-settings,
++  pydantic,
+   pytest-asyncio,
+   pytestCheckHook,
+-  python-multipart,
+   pythonOlder,
++  redis,
++  starlette,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "fastapi-mail";
+-  version = "1.4.1";
++  version = "1.4.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -30,7 +29,7 @@ buildPythonPackage rec {
+     owner = "sabuhish";
+     repo = "fastapi-mail";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2iTZqZIxlt1GKhElasTcnys18UbNNDwHoZziHBOIGBo=";
++    hash = "sha256-QypW7yE5jBkS1Q4XPIOktWnCmCXGoUzZF/SdWmFsPX8=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -38,27 +37,24 @@ buildPythonPackage rec {
+     "pydantic"
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'version = "1.2.5"' 'version = "${version}"'
+-  '';
+-
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+-    aioredis
+     aiosmtplib
+     blinker
+     email-validator
+     fakeredis
+-    fastapi
+-    httpx
+     jinja2
+     pydantic
+     pydantic-settings
+-    python-multipart
++    starlette
+   ];
+ 
++  optional-dependencies = {
++    httpx = [ httpx ];
++    redis = [ redis ];
++  };
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook

@@ -1,21 +1,29 @@
-From: "carlocab" <carlocab@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
-Date: Mon, 25 Nov 2024 14:20:43 +0000
-Message-ID: <358079.c2498150169@nixpkgs.nixlore.dev>
-In-Reply-To: <358079@nixpkgs.nixlore.dev>
-References: <358079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.netbox-reorder-rack: 1.1.2 -> 1.1.3
+Date: Mon, 25 Nov 2024 14:23:49 +0000
+Message-ID: <358274.c2498157789@nixpkgs.nixlore.dev>
+In-Reply-To: <358274@nixpkgs.nixlore.dev>
+References: <358274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358079#issuecomment-2498150169
-X-GitHub-Login: carlocab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358274#issuecomment-2498157789
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We’re still doing this `install_name_tool` stuff unnecessarily on `master`, right? 
+## `nixpkgs-review` result
 
-Yes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> So I guess we’ll want a `master`/24.11 version of this PR afterwards, too, or am I misunderstanding?
+Command: `nixpkgs-review pr 358274`
 
-I guess? I don't really understand the branching strategy here, sorry 😅 But if the `install_name_tool` stuff will stay unless there is a `master` and/or `24.11` version of this PR, then yes. Just let me know if they're needed -- I'll open the necessary PRs.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist

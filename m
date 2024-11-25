@@ -1,24 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: switch to new sdk pattern on darwin
-Date: Mon, 25 Nov 2024 20:56:56 +0000
-Message-ID: <358790.rc1857336480@nixpkgs.nixlore.dev>
-In-Reply-To: <358790.rc1855954407@nixpkgs.nixlore.dev>
-References: <358790@nixpkgs.nixlore.dev> <358790.rc1855954407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buffyboard: init
+Date: Mon, 25 Nov 2024 21:02:16 +0000
+Message-ID: <358941.rc1857341734@nixpkgs.nixlore.dev>
+In-Reply-To: <358941.patch.900bd0d8e620@nixpkgs.nixlore.dev>
+References: <358941@nixpkgs.nixlore.dev> <358941.patch.900bd0d8e620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358790#discussion_r1857336480
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358941#discussion_r1857341734
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -94,7 +78,6 @@ in stdenv.mkDerivation {
->    ] ++ optionals enableQt [
->      "-DVTK_GROUP_ENABLE_Qt:STRING=YES"
->    ]
-> -    ++ optionals stdenv.hostPlatform.isDarwin [ "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks" ]
+> diff --git a/nixos/modules/services/hardware/buffyboard.nix b/nixos/modules/services/hardware/buffyboard.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.packages = [ cfg.package ];
+> +    systemd.services.buffyboard = {
+> +      # upstream provides the service (including systemd hardening): we just configure it to start by default
+> +      # and override ExecStart so as to optionally pass extra arguments
+> +      serviceConfig.ExecStart = [
+> +        "" # clear default ExecStart
+> +        (lib.escapeShellArgs ([ (lib.getExe' cfg.package "buffyboard") ] ++ cfg.extraFlags))
 
+```suggestion
+        (utils.escapeSystemdExecArgs ([ (lib.getExe' cfg.package "buffyboard") ] ++ cfg.extraFlags))
 ```
--- Found OpenGL: /nix/store/amdympl4rz7kj93j82cva60v8007n4nv-apple-sdk-11.3/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/OpenGL.framework  found components: OpenGL
-```
+This should be more appropriate.

@@ -1,17 +1,38 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lib/test-driver:_fix_linting_after_compat?= =?utf-8?q?ibility_clean=E2=80=90up?=
+Subject: [PATCH 1/1] python312Packages.openturns: 1.23 -> 1.24
 Date: Mon, 25 Nov 2024 17:37:36 +0000
-Message-ID: <359060.c2498644761@nixpkgs.nixlore.dev>
-In-Reply-To: <359060@nixpkgs.nixlore.dev>
-References: <359060@nixpkgs.nixlore.dev>
+Message-ID: <359066.patch.83149d48fd41@nixpkgs.nixlore.dev>
+In-Reply-To: <359066@nixpkgs.nixlore.dev>
+References: <359066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359060#issuecomment-2498644761
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359066/commits/83149d48fd418792b7d3aeb9a3809fe49f83afae
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I would really like to have... is a some kind of tool / script that would cherry-pick a change from a staging-based branch to master, then test it there. This is what I do manually most of the time, but it's annoying.
+---
+ pkgs/by-name/op/openturns/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Do you know any such tool already or is that something I'd have to write myself?
+diff --git a/pkgs/by-name/op/openturns/package.nix b/pkgs/by-name/op/openturns/package.nix
+index 5d62a61c2e95..17b192621e26 100644
+--- a/pkgs/by-name/op/openturns/package.nix
++++ b/pkgs/by-name/op/openturns/package.nix
+@@ -29,13 +29,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openturns";
+-  version = "1.23";
++  version = "1.24";
+ 
+   src = fetchFromGitHub {
+     owner = "openturns";
+     repo = "openturns";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-csl5cZvxU8fdLKvh04ZWKizClrHqF79c7tAMSejo2lk=";
++    hash = "sha256-88wxgifLuF/P/qeMLVP0S5Agutf022Dsysu38mh9+8w=";
+   };
+ 
+   nativeBuildInputs = [

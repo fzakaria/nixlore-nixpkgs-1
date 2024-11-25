@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Mon, 25 Nov 2024 19:29:48 +0000
-Message-ID: <357053.c2498864107@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.scrapy: 2.11.2 -> 2.12.0
+Date: Mon, 25 Nov 2024 20:30:27 +0000
+Message-ID: <357022.c2498972683@nixpkgs.nixlore.dev>
+In-Reply-To: <357022@nixpkgs.nixlore.dev>
+References: <357022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2498864107
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357022#issuecomment-2498972683
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I split up the commits better, all the straight-forward cases are in the first commit now, the other cases in the remaining respectively.
+Let's wait until https://github.com/scrapy-plugins/scrapy-deltafetch/pull/50 is merged.

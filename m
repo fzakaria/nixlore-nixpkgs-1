@@ -1,51 +1,147 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] `nixVersions.{git,nix_2_25_meson}`: init
-Date: Mon, 25 Nov 2024 15:57:24 +0000
-Message-ID: <359030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixVersions: Add facilities for granular build
+Date: Mon, 25 Nov 2024 15:57:25 +0000
+Message-ID: <359030.patch.0dad06e4e283@nixpkgs.nixlore.dev>
+In-Reply-To: <359030@nixpkgs.nixlore.dev>
+References: <359030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359030/commits/0dad06e4e2837d8f7ecce58974359e85a08da00c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## TODO
-
-- [ ] refactor the dependencies and dependencies scope
-- [x] adapt the script to support `master` aka `nixVersions.git`
-- [ ] upstream: adapt to trim down the package `init` commit some more
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix/granular.md |  11 ++
+ pkgs/tools/package-management/nix/update.sh   | 103 ++++++++++++++++++
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/tools/package-management/nix/granular.md
+ create mode 100755 pkgs/tools/package-management/nix/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359030
-base-commit: 203401241d7af1d353ae688506767f7f16d436df
+diff --git a/pkgs/tools/package-management/nix/granular.md b/pkgs/tools/package-management/nix/granular.md
+new file mode 100644
+index 000000000000..bf44f5a17ca0
+--- /dev/null
++++ b/pkgs/tools/package-management/nix/granular.md
+@@ -0,0 +1,11 @@
++# Nix granular build
++
++Nix >=2.26 are built with Meson in a granular manner, with a derivation per component (per library, etc)
++- Dependents only depend on what they need (e.g. Nix CLI users don't need the C API)
++- Matches upstream, improving predictability, and reducing maintenance
++
++`pkgs/tools/package-management/nix/<version>` contains Nix expressions that are copied from the Nixpkgs repository, for valid performance reasons (no IFD).
++Their directory structure is preserved so that the upstream files can be used verbatim.
++
++All path expressions (`./.`, `./data` etc) are consumed through functions that are implemented differently here vs upstream.
++Our implementation here treats all path values as "virtual" paths, so it is ok that they don't point to real locations.
+diff --git a/pkgs/tools/package-management/nix/update.sh b/pkgs/tools/package-management/nix/update.sh
+new file mode 100755
+index 000000000000..2f6aa6f7d86c
+--- /dev/null
++++ b/pkgs/tools/package-management/nix/update.sh
+@@ -0,0 +1,103 @@
++#!/usr/bin/env nix
++#!nix shell
++#!nix ``nixpkgs/nixos-24.05#nix-prefetch-git``
++#!nix ``nixpkgs/nixos-24.05#bash``
++#!nix --command bash
++
++# This copies the required packaging files from a nix clone, as Nixpkgs can't
++# import from remote sources for valid performance reasons.
++
++set -euo pipefail
++
++set -x
++
++usage() {
++  cat <<EOF
++Usage: $0 subdir [OPTIONS]
++
++Example:
++  $0 2_25
++
++EOF
++}
++
++if [[ $# == 0 ]]; then
++  usage
++  exit 1
++fi
++
++get_tag_refs() {
++  git ls-remote --tags https://github.com/NixOS/nix.git
++}
++get_tags() {
++  get_tag_refs \
++    | sed -n 's^.*refs/tags/\([0-9][0-9.]*\)$^\1^p' \
++    | sort --version-sort \
++    ;
++}
++get_minor_tag() {
++  local version="$(<<<"$1" sed 's/\./\\./g')"
++  get_tags \
++    | grep "^$version." \
++    | tail -n 1 \
++    ;
++}
++dir_to_version() {
++  local dir="$1"
++  echo "${dir//_/.}"
++}
++
++subdir="$1"
++
++cd "$(dirname "${BASH_SOURCE[0]}")"
++
++nixpkgs="$(realpath ../../../../..)"
++
++tag=$(get_minor_tag "$(dir_to_version "$subdir")")
++ref=refs/tags/$tag
++
++mkdir -p "$subdir"
++cd "$subdir"
++
++nix-prefetch-github \
++  --rev $ref \
++  --json \
++  > source.json \
++  NixOS nix
++
++nix="$(
++  nix build \
++    --impure --no-link --print-out-paths \
++    --expr \
++    '{ json }: with import ../../../../.. {}; fetchFromGitHub (builtins.fromJSON json)' \
++    --arg-from-file json source.json \
++    ;
++)";
++
++# check that $nix looks like a Nix checkout
++(
++  set -x
++  [[ -f "$nix/.version" ]]
++  [[ -f "$nix/flake.nix" ]]
++  [[ -d "$nix/src" ]]
++) || {
++  echo "error: The path $nix does not look like it contains the Nix sources."
++  echo "       This script assumes nix and nixpkgs are siblings on your file system."
++  exit 1
++}
++
++mkdir -p packaging
++cp $nix/packaging/components.nix ./packaging/
++(
++  find $nix -name package.nix -mindepth 2
++  echo $nix/packaging/everything.nix
++  echo $nix/.version
++) | while read f; do
++  rel=$(realpath --relative-to $nix $f)
++  reldir=$(dirname $rel)
++  (
++    set -x
++    mkdir -p $reldir
++    cp --no-preserve=mode $nix/$rel $rel
++  )
++done

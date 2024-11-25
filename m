@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] Revert "singularity-tools: don't preserve store content ownership"
-Date: Mon, 25 Nov 2024 23:06:01 +0000
-Message-ID: <359004.merged.1732575961@nixpkgs.nixlore.dev>
-In-Reply-To: <359004@nixpkgs.nixlore.dev>
-References: <359004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: set meta.mainProgram
+Date: Mon, 25 Nov 2024 23:08:04 +0000
+Message-ID: <358995.r2459809914@nixpkgs.nixlore.dev>
+In-Reply-To: <358995@nixpkgs.nixlore.dev>
+References: <358995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359004
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358995#pullrequestreview-2459809914
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5bb53ad864c913ffe0b3907a27b7420d7527cb63.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

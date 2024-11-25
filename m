@@ -1,20 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] flyctl: 0.3.37 -> 0.3.40
-Date: Mon, 25 Nov 2024 13:18:33 +0000
-Message-ID: <358986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1270 -> 3.0.1271
+Date: Mon, 25 Nov 2024 13:18:34 +0000
+Message-ID: <358829.r2458416988@nixpkgs.nixlore.dev>
+In-Reply-To: <358829@nixpkgs.nixlore.dev>
+References: <358829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358986
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358829#pullrequestreview-2458416988
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358835.
+Approved.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358986
-base-commit: 933839b34335fb2bd3c3b6d70a1e4acb1da7a999
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,77 +1,55 @@
-From: "aroncommits" <aroncommits@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: satty fails to start with Wayland protocol error on nixpkgs-unstable
-Date: Mon, 25 Nov 2024 18:18:51 +0000
-Message-ID: <359069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 2024-10-24 -> 2024-11-25
+Date: Mon, 25 Nov 2024 18:24:04 +0000
+Message-ID: <359070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359069
-X-GitHub-Login: aroncommits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359070
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Moves from an autotools build system to meson.
 
-`satty` fails to start when running on nixpkgs-unstable with the following error:
-```
-MESA-INTEL: warning: ../src/intel/vulkan/anv_formats.c:763: FINISHME: support YUV colorspace with DRM format modifiers
-MESA-INTEL: warning: ../src/intel/vulkan/anv_formats.c:794: FINISHME: support more multi-planar formats with DRM modifiers
+https://github.com/NixOS/hydra/commit/182a48c9fbcd6e6063bd6166c314174a8e79294c
 
-(satty:869730): GLib-GObject-CRITICAL **: 19:05:33.707: g_object_ref_sink: assertion 'G_IS_OBJECT (object)' failed
-Gdk-Message: 19:05:33.707: Error 71 (Protocol error) dispatching to Wayland display.
-```
-The application does not start unless the following environment variable is set:
-```bash
-GSK_RENDERER=ngl
-```
-This issue seems to be linked to Vulkan rendering and Wayland interaction in a hybrid GPU setup.
+~~(Still running the build/tests on my machine, if anything happens I'll update here and otherwise it's probably good). Build is already good but tests are currently running.~~
 
-## Steps To Reproduce
+A test failed... Not sure what's up with that.
 
-Steps to reproduce the behavior:
+Continuation and adaptation of: https://github.com/NixOS/nixpkgs/pull/356391
 
-1. Run `satty` on a Wayland compositor (e.g., Hyprland) with a hybrid GPU setup (Intel + Nvidia).
-2. Observe the application failing to start with the error message above.
-3. Set `GSK_RENDERER=ngl` and retry to confirm it works with this workaround.
+## Things done
 
-Example command:
-```sh
-/nix/store/7s1riz2v0n3ifxr02b2m2kxvrkil0zb6-satty-0.14.0/bin/satty --fullscreen --filename Downloads/aron.png
-```
-## Expected behavior
-
-`satty` should start without requiring additional environment variables or workarounds, even on a hybrid GPU setup.
-
-## Screenshots
-
-N/A
-
-## Additional context
-
-1. Vulkan drivers and GPUs detected:
-   - Intel GPU: `CoffeeLake-H GT2 [UHD Graphics 630]` with Mesa Vulkan driver (version 24.2.6).
-   - Nvidia GPU: `GeForce GTX 1060 Mobile` with Nvidia proprietary Vulkan driver (version 560.35.03).
-
-2. The issue might be related to the Intel open-source Vulkan driver. `vulkaninfo` logs warnings about unnecessary Vulkan ICDs:
-   ```
-   WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Received return code -3 from call to vkCreateInstance in ICD /nix/store/.../libvulkan_dzn.so. Skipping this driver.
-   WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Received return code -3 from call to vkCreateInstance in ICD /nix/store/.../libvulkan_virtio.so. Skipping this driver.
-   ```
-3. A similar issue was reported in [[#354080](https://github.com/NixOS/nixpkgs/issues/354080)](https://github.com/NixOS/nixpkgs/issues/354080), but the workaround there (uninstalling Vulkan) does not apply as `vulkaninfo` runs correctly in this case.
-
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.5-zen1, NixOS, 25.05 (Warbler), 25.05.20241119.23e89b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"home-manager, nixos-22.11"`
- - nixpkgs: `/nix/store/c9wv7i0af6mysmy65x6nvyfw5izzxv4g-source`
-```
-## Notify maintainers
-
-@pinpox @donovanglover
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359069
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359070
+base-commit: 86b2251871640c1d1abced196594f8ad7c68129b

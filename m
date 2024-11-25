@@ -1,96 +1,52 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tracexec: 0.5.2 -> 0.8.0
-Date: Mon, 25 Nov 2024 02:20:04 +0000
-Message-ID: <358870.patch.532ae122a70a@nixpkgs.nixlore.dev>
-In-Reply-To: <358870@nixpkgs.nixlore.dev>
-References: <358870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: unpin most LLVM-14s in all-packages.nix
+Date: Mon, 25 Nov 2024 02:20:47 +0000
+Message-ID: <358871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358870/commits/532ae122a70a731dc8ef8b271049475d64c5af07
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358871
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tracexec/package.nix | 45 +++++++++++++++++++---------
- 1 file changed, 31 insertions(+), 14 deletions(-)
+- packages marked broken are unpinned by default (~poac~, codon)
+- built all other packages
 
-diff --git a/pkgs/by-name/tr/tracexec/package.nix b/pkgs/by-name/tr/tracexec/package.nix
-index a5fc0c456f83..372098fe880f 100644
---- a/pkgs/by-name/tr/tracexec/package.nix
-+++ b/pkgs/by-name/tr/tracexec/package.nix
-@@ -5,10 +5,16 @@
-   rustPlatform,
-   cargo-about,
-   nix-update-script,
-+  pkg-config,
-+  libbpf,
-+  elfutils,
-+  libseccomp,
-+  zlib,
-+  clang,
- }:
- let
-   pname = "tracexec";
--  version = "0.5.2";
-+  version = "0.8.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -17,31 +23,42 @@ rustPlatform.buildRustPackage {
-     owner = "kxxt";
-     repo = "tracexec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PLUB0t9eDR0mYUI6TiUxafo6yMymwdTux7ykF8rTGGc=";
-+    hash = "sha256-ZoYqmjqY9eAHGDIbFX9FY1yGF210C60UWcHi0lxzL7g=";
-   };
- 
--  cargoHash = "sha256-PJclGjQTAOvnl8LJTxlDyEuzdWE1R7A2gJe1I1sKde0=";
-+  cargoHash = "sha256-mZSj45im5b25mt8mGYLq03blvFCyS02kVK7yV3bIlUg=";
- 
--  nativeBuildInputs = [ cargo-about ];
-+  hardeningDisable = [ "zerocallusedregs" ];
- 
--  # Remove RiscV64 specialisation when this is fixed:
--  # * https://github.com/NixOS/nixpkgs/pull/310158#pullrequestreview-2046944158
--  # * https://github.com/rust-vmm/seccompiler/pull/72
--  cargoBuildFlags = lib.optional stdenv.hostPlatform.isRiscV64 "--no-default-features";
-+  nativeBuildInputs = [
-+    cargo-about
-+    pkg-config
-+    clang
-+  ];
-+  buildInputs = [
-+    libbpf
-+    elfutils
-+    libseccomp
-+    zlib
-+  ];
-+
-+  cargoBuildFlags =
-+    [
-+      "--no-default-features"
-+      "--features=recommended"
-+    ]
-+    # Remove RiscV64 specialisation when this is fixed:
-+    # * https://github.com/NixOS/nixpkgs/pull/310158#pullrequestreview-2046944158
-+    # * https://github.com/rust-vmm/seccompiler/pull/72
-+    ++ lib.optional stdenv.hostPlatform.isRiscV64 "--no-default-features";
- 
-   preBuild = ''
-     sed -i '1ino-clearly-defined = true' about.toml  # disable network requests
-     cargo about generate --config about.toml -o THIRD_PARTY_LICENSES.HTML about.hbs
-   '';
- 
--  # Tests don't work for native non-x86 compilation
--  # because upstream overrides the name of the linker executables,
--  # see https://github.com/NixOS/nixpkgs/pull/310158#issuecomment-2118845043
--  doCheck = stdenv.hostPlatform.isx86_64;
--
-   checkFlags = [
-     "--skip=cli::test::log_mode_without_args_works" # `Permission denied` (needs `CAP_SYS_PTRACE`)
--    "--skip=tracer::test::tracer_emits_exec_event" # needs `/bin/true`
-   ];
- 
-   postInstall = ''
+- cdrtools still pinned on darwin
+- ikos still pinned as it is a static-analyzer which requires llvm-14
+- poac is fixed by https://github.com/NixOS/nixpkgs/pull/342790
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/358871
+base-commit: 3856d658d0ae80bc2a318af642d21e0e13f46b9a

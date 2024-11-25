@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dgraph: 24.0.4 -> 24.0.5
-Date: Mon, 25 Nov 2024 23:20:52 +0000
-Message-ID: <359149.patch.61b63f3c19ae@nixpkgs.nixlore.dev>
-In-Reply-To: <359149@nixpkgs.nixlore.dev>
-References: <359149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ladybird: 0-unstable-2024-11-06 -> 0-unstable-2024-11-21
+Date: Mon, 25 Nov 2024 23:25:01 +0000
+Message-ID: <359150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359149/commits/61b63f3c19ae779cb5e0faf2baa0a5e8c2ddbb56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359150
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dg/dgraph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357995.
 
-diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
-index ca8142e5930b..1e7babdec14b 100644
---- a/pkgs/by-name/dg/dgraph/package.nix
-+++ b/pkgs/by-name/dg/dgraph/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dgraph";
--  version = "24.0.4";
-+  version = "24.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "dgraph-io";
-     repo = "dgraph";
-     rev = "v${version}";
--    sha256 = "sha256-VtOa+MfhNMbzqiDJY5KYwo2OCgu+4sn18M+dujzwi0g=";
-+    sha256 = "sha256-JqkfkazR4VWUKt3Fi0ZINGHP5rIFV8zVBB46zjl3YbM=";
-   };
- 
-   vendorHash = "sha256-pX5jRVh4cSuPK3cpDVyvt/gTHcFgG9hE3H96TuMYxKk=";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359150
+base-commit: 5bb53ad864c913ffe0b3907a27b7420d7527cb63

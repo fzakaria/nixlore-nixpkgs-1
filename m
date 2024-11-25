@@ -1,38 +1,15 @@
-From: "famfo" <famfo@famfo.xyz>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] halloy: 2024.12 -> 2024.14
-Date: Mon, 25 Nov 2024 14:08:19 +0000
-Message-ID: <359000.patch.45e4bbb3b815@nixpkgs.nixlore.dev>
-In-Reply-To: <359000@nixpkgs.nixlore.dev>
-References: <359000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] php: 8.2.25 -> 8.2.26, 8.1.30 -> 8.1.31, 8.3.13 -> 8.3.14
+Date: Mon, 25 Nov 2024 14:09:05 +0000
+Message-ID: <358787.merged.1732543745@nixpkgs.nixlore.dev>
+In-Reply-To: <358787@nixpkgs.nixlore.dev>
+References: <358787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359000/commits/45e4bbb3b8158b47c71a41c03f77a1f66795a989
-X-GitHub-Login: famfo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358787
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/halloy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index 670007352477..9934399e6d09 100644
---- a/pkgs/by-name/ha/halloy/package.nix
-+++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -18,13 +18,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "halloy";
--  version = "2024.12";
-+  version = "2024.14";
- 
-   src = fetchFromGitHub {
-     owner = "squidowl";
-     repo = "halloy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-NEm6qsU/Kes1rtNCsEauShpJZzrhBtOqo70uzrWpYtE=";
-+    hash = "sha256-Tns0Jd5v+lizU7NMVqS/hoqjHhmqrc9VVawjoZvhk78=";
-   };
- 
-   useFetchCargoVendor = true;
+Merged into release-24.11 as dcd42bee988633704f62e49a4060b7984a892960.

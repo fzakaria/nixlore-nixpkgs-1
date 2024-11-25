@@ -1,27 +1,19 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edrawmax{-cn}: init at 14.0.0
-Date: Mon, 25 Nov 2024 20:38:02 +0000
-Message-ID: <356519.rc1857316093@nixpkgs.nixlore.dev>
-In-Reply-To: <356519.patch.248e05ba2257@nixpkgs.nixlore.dev>
-References: <356519@nixpkgs.nixlore.dev> <356519.patch.248e05ba2257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: init at 0.1.0
+Date: Mon, 25 Nov 2024 20:38:36 +0000
+Message-ID: <356173.rc1857316928@nixpkgs.nixlore.dev>
+In-Reply-To: <356173.patch.e366fef2f1e6@nixpkgs.nixlore.dev>
+References: <356173@nixpkgs.nixlore.dev> <356173.patch.e366fef2f1e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356519#discussion_r1857316093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356173#discussion_r1857316928
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/edrawmax/default.nix b/pkgs/applications/graphics/edrawmax/default.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +
-> +  dontWrapQtApps = true;
-> +
-> +  runtimeDependencies = map lib.getLib ([
-> +    cups
-> +    pango
-> +    freetype
-> +    gcc-unwrapped.lib
+> diff --git a/pkgs/by-name/es/esp-generate/package.nix b/pkgs/by-name/es/esp-generate/package.nix
+> @@ -0,0 +1,22 @@
+> +{ lib, fetchFromGitHub, rustPlatform }:
 
-I think stdenv.cc.cc.lib is preferred, but I am not sure.
+Please format with the new formatter. (See CI log for instructions)

@@ -1,42 +1,42 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] mfc465cnlpr: convert to fetchdeb
-Date: Mon, 25 Nov 2024 23:30:13 +0000
-Message-ID: <359152.patch.7133e57b955f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] mfc465cncupswrapper: convert to fetchdeb
+Date: Mon, 25 Nov 2024 23:30:14 +0000
+Message-ID: <359152.patch.ed7d87240610@nixpkgs.nixlore.dev>
 In-Reply-To: <359152@nixpkgs.nixlore.dev>
 References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152/commits/7133e57b955f58731a7e94361452865e7bbe1e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152/commits/ed7d8724061046b87fde0ee0e53a17a1d9c6b8ad
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mf/mfc465cnlpr/package.nix | 14 ++++++--------
+ pkgs/by-name/mf/mfc465cncupswrapper/package.nix | 14 ++++++--------
  1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/mf/mfc465cnlpr/package.nix b/pkgs/by-name/mf/mfc465cnlpr/package.nix
-index dc0be00a6932..ee1ea169adb2 100644
---- a/pkgs/by-name/mf/mfc465cnlpr/package.nix
-+++ b/pkgs/by-name/mf/mfc465cnlpr/package.nix
+diff --git a/pkgs/by-name/mf/mfc465cncupswrapper/package.nix b/pkgs/by-name/mf/mfc465cncupswrapper/package.nix
+index c64e48a86ce8..401433b61928 100644
+--- a/pkgs/by-name/mf/mfc465cncupswrapper/package.nix
++++ b/pkgs/by-name/mf/mfc465cncupswrapper/package.nix
 @@ -1,6 +1,6 @@
- { stdenv
- , lib
+ { lib
+ , stdenv
 -, fetchurl
 +, fetchdeb
  , dpkg
  , makeWrapper
  , coreutils
 @@ -15,23 +15,21 @@ stdenv.mkDerivation rec {
-   pname = "mfc465cnlpr";
+   pname = "mfc465cncupswrapper";
    version = "1.0.1-1";
  
 -  src = fetchurl {
 +  src = fetchdeb {
-     url = "https://download.brother.com/welcome/dlf006132/${pname}-${version}.i386.deb";
--    sha256 = "cfe0289510bf36bee6014286ea78b1ebc6bbb948dbfd3aee02f0664a7743f99b";
-+    hash = "sha256-nozCSZyoqJSpbaW0klO2Xb61Uvj9xUsZJvEfd5eZT+A=";
+     url = "https://download.brother.com/welcome/dlf006134/${pname}-${version}.i386.deb";
+-    sha256 = "59a62ed3cf10f1565c08ace55832bd48bd5034f7067662870edf7ff3bf0cb76a";
++    hash = "sha256-xkqpHFGnoStXIHScSZG7ssM4V8mD6GsE/h95H1bDfc8=";
    };
  
 -  unpackPhase = ''
@@ -54,6 +54,6 @@ index dc0be00a6932..ee1ea169adb2 100644
 +    mkdir -p $out
 +    cp -r . $out/.
 +
+     lpr=${mfc465cnlpr}/usr/local/Brother/Printer/mfc465cn
      dir=$out/usr/local/Brother/Printer/mfc465cn
-     patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $dir/lpd/brmfc465cnfilter
-     wrapProgram $dir/inf/setupPrintcapij \
+     interpreter=${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2

@@ -1,19 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: improve prepending and appending derivation arguments in bash code
-Date: Mon, 25 Nov 2024 06:29:04 +0000
-Message-ID: <357052.r2457313411@nixpkgs.nixlore.dev>
-In-Reply-To: <357052@nixpkgs.nixlore.dev>
-References: <357052@nixpkgs.nixlore.dev>
+Date: Mon, 25 Nov 2024 08:06:45 +0000
+Message-ID: <357052.rc1856028263@nixpkgs.nixlore.dev>
+In-Reply-To: <357052.rc1855553572@nixpkgs.nixlore.dev>
+References: <357052@nixpkgs.nixlore.dev> <357052.rc1855553572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#pullrequestreview-2457313411
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357052#discussion_r1856028263
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+> @@ -136,12 +136,12 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    appendToVar sconsFlags "CC=$CC"
+> +    appendToVar sconsFlags "CXX=$CXX"
+>    '' + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+> -    sconsFlags+=" AR=$AR"
+> +    appendToVar sconsFlags "AR=$AR"
+>    '' + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+> -    sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
+> +    appendToVar sconsFlags "CCFLAGS='-march=armv8-a+crc'"
 
-LGTM, great to see the structuredAttrs support getting more in shape. Also generally a nice cleanup of all those little accumulated hacks.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Did that.

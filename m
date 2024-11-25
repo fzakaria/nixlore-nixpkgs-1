@@ -1,49 +1,57 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9ment_DOUIN?= <clement.douin@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust: adjust env definition order
-Date: Mon, 25 Nov 2024 13:26:56 +0000
-Message-ID: <358989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust: adjust env definition order
+Date: Mon, 25 Nov 2024 13:26:57 +0000
+Message-ID: <358989.patch.87b010196489@nixpkgs.nixlore.dev>
+In-Reply-To: <358989@nixpkgs.nixlore.dev>
+References: <358989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358989/commits/87b010196489f96e4acdcc804ed3d096476e46ad
 X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #356783.
-
-This fix just change the order Rust cargo environment variables are defined: build > host > target.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/lib/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/358989
-base-commit: 3b5cb28a23f691d76d1f83a8170b40dc2962ecbc
+diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
+index c23f779bfe5d..9cba6694cb19 100644
+--- a/pkgs/build-support/rust/lib/default.nix
++++ b/pkgs/build-support/rust/lib/default.nix
+@@ -44,6 +44,16 @@ rec {
+     #
+     setEnv = ''
+     env \
++      "CC_${stdenv.buildPlatform.rust.cargoEnvVarTarget}=${ccForBuild}" \
++      "CXX_${stdenv.buildPlatform.rust.cargoEnvVarTarget}=${cxxForBuild}" \
++      "CARGO_TARGET_${stdenv.buildPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForBuild}" \
++      "CARGO_BUILD_TARGET=${rustBuildPlatform}" \
++      "HOST_CC=${pkgsBuildHost.stdenv.cc}/bin/cc" \
++      "HOST_CXX=${pkgsBuildHost.stdenv.cc}/bin/c++" \
++    '' + ''
++      "CC_${stdenv.hostPlatform.rust.cargoEnvVarTarget}=${ccForHost}" \
++      "CXX_${stdenv.hostPlatform.rust.cargoEnvVarTarget}=${cxxForHost}" \
++      "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForHost}" \
+     ''
+     # Due to a bug in how splicing and pkgsTargetTarget works, in
+     # situations where pkgsTargetTarget is irrelevant
+@@ -54,17 +64,6 @@ rec {
+       "CC_${stdenv.targetPlatform.rust.cargoEnvVarTarget}=${ccForTarget}" \
+       "CXX_${stdenv.targetPlatform.rust.cargoEnvVarTarget}=${cxxForTarget}" \
+       "CARGO_TARGET_${stdenv.targetPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForTarget}" \
+-    '' + ''
+-      "CC_${stdenv.hostPlatform.rust.cargoEnvVarTarget}=${ccForHost}" \
+-      "CXX_${stdenv.hostPlatform.rust.cargoEnvVarTarget}=${cxxForHost}" \
+-      "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForHost}" \
+-    '' + ''
+-      "CC_${stdenv.buildPlatform.rust.cargoEnvVarTarget}=${ccForBuild}" \
+-      "CXX_${stdenv.buildPlatform.rust.cargoEnvVarTarget}=${cxxForBuild}" \
+-      "CARGO_TARGET_${stdenv.buildPlatform.rust.cargoEnvVarTarget}_LINKER=${ccForBuild}" \
+-      "CARGO_BUILD_TARGET=${rustBuildPlatform}" \
+-      "HOST_CC=${pkgsBuildHost.stdenv.cc}/bin/cc" \
+-      "HOST_CXX=${pkgsBuildHost.stdenv.cc}/bin/c++" \
+     '';
+   };
+ } // lib.mapAttrs (old: new: platform:

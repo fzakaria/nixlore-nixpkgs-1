@@ -1,15 +1,28 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: fix compatibility with zlib-ng
-Date: Mon, 25 Nov 2024 16:31:56 +0000
-Message-ID: <358812.c2498495182@nixpkgs.nixlore.dev>
-In-Reply-To: <358812@nixpkgs.nixlore.dev>
-References: <358812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-chameleon-gnupg: set meta.mainProgram
+Date: Mon, 25 Nov 2024 16:32:16 +0000
+Message-ID: <359023.c2498495901@nixpkgs.nixlore.dev>
+In-Reply-To: <359023@nixpkgs.nixlore.dev>
+References: <359023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812#issuecomment-2498495182
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359023#issuecomment-2498495901
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also `tengine` package.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359023`
+
+---
+### `x86_64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

@@ -1,37 +1,27 @@
-From: "Molly Miller" <mm@flyingcircus.io>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frr: make runtime directory world-readable
-Date: Mon, 25 Nov 2024 09:30:00 +0000
-Message-ID: <358930.patch.f014b0d41520@nixpkgs.nixlore.dev>
-In-Reply-To: <358930@nixpkgs.nixlore.dev>
-References: <358930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] datadog-agent: 7.50.3 -> 7.56.2
+Date: Mon, 25 Nov 2024 09:31:03 +0000
+Message-ID: <358927.rc1856226626@nixpkgs.nixlore.dev>
+In-Reply-To: <358927.patch.5121d2de488b@nixpkgs.nixlore.dev>
+References: <358927@nixpkgs.nixlore.dev> <358927.patch.5121d2de488b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358930/commits/f014b0d415208d69572452af15f0d98990059d75
-X-GitHub-Login: sysvinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358927#discussion_r1856226626
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FRR intends for non-root users to connect to the VTY sockets if they
-are members of the frrvty group, however this is not possible if
-non-root/non-frr users cannot access the runtime directory. The
-sockets used by the FRR daemons for internal IPC are also created in
-the runtime directory, however these are created with appropriately
-restrictive permissions to prevent interference.
----
- nixos/modules/services/networking/frr.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+> @@ -37,19 +38,20 @@ let
+> [...]
+> +               then "sha256-3Piq5DPMTZUEjqNkw5HZY25An2kATX6Jac9unQfZnZc="
+> +               else "sha256-FR0Et3DvjJhbYUPy9mpN0QCJ7QDU4VRZFUTL0J1FSXw=";
+>  
+>    subPackages = [
+>      "cmd/agent"
+>      "cmd/cluster-agent"
+>      "cmd/dogstatsd"
+> -    "cmd/py-launcher"
 
-diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
-index a70d1dd6554f..3ffd1c3f070a 100644
---- a/nixos/modules/services/networking/frr.nix
-+++ b/nixos/modules/services/networking/frr.nix
-@@ -220,7 +220,7 @@ in
-         '';
-       };
- 
--      systemd.tmpfiles.rules = [ "d /run/frr 0750 frr frr -" ];
-+      systemd.tmpfiles.rules = [ "d /run/frr 0755 frr frr -" ];
- 
-       systemd.services.frr = {
-         description = "FRRouting";
+this command appears to have been removed

@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-oxide: 0.24.2 -> 0.24.3
-Date: Mon, 25 Nov 2024 13:46:29 +0000
-Message-ID: <358830.c2498066588@nixpkgs.nixlore.dev>
-In-Reply-To: <358830@nixpkgs.nixlore.dev>
-References: <358830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: set meta.mainProgram
+Date: Mon, 25 Nov 2024 13:46:51 +0000
+Message-ID: <358995.rc1856645521@nixpkgs.nixlore.dev>
+In-Reply-To: <358995.patch.696ff473788e@nixpkgs.nixlore.dev>
+References: <358995@nixpkgs.nixlore.dev> <358995.patch.696ff473788e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358830#issuecomment-2498066588
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358995#discussion_r1856645521
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> License was changed to Apache-2.0 license (asl20).
+> diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+> @@ -266,5 +266,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = lib.licenses.lgpl21Plus;
+>      maintainers = with lib.maintainers; [ getchoo ];
+>      platforms = lib.platforms.linux;
+> +    mainProgram = "flatpak";
 
-Fixed.
+```suggestion
+    mainProgram = "flatpak";
+    platforms = lib.platforms.linux;
+```
+Nitpick about the ordering :p

@@ -1,27 +1,30 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter_rust_bridge_codegen: init a 2.6.0
-Date: Mon, 25 Nov 2024 20:33:28 +0000
-Message-ID: <356576.rc1857311295@nixpkgs.nixlore.dev>
-In-Reply-To: <356576.patch.de031293aa0f@nixpkgs.nixlore.dev>
-References: <356576@nixpkgs.nixlore.dev> <356576.patch.de031293aa0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.qtile-bonsai: init at 0.4.0
+Date: Mon, 25 Nov 2024 20:45:26 +0000
+Message-ID: <356700.rc1857323803@nixpkgs.nixlore.dev>
+In-Reply-To: <356700.patch.b8fe6def7873@nixpkgs.nixlore.dev>
+References: <356700@nixpkgs.nixlore.dev> <356700.patch.b8fe6def7873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356576#discussion_r1857311295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356700#discussion_r1857323803
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +  logLevel = "debug";
-> +  checkFlags = [
-> +    # Disabled because these tests need a different version of anyhow than the package itself
-> +    "--skip=tests::test_execute_generate_on_frb_example_dart_minimal"
-> +    "--skip=tests::test_execute_generate_on_frb_example_pure_dart"
 > +  ];
 > +
+> +  pythonImportCheck = [ "qtile-bonsai" ];
+> +
 > +  meta = {
+> +    changelog = "https://github.com/aravinda0/qtile-bonsai/releases/tag/${version}";
+> +    homepage = "https://github.com/aravinda0/qtile-bonsai";
+> +    description = "Qtile Bonsai provides a flexible layout for the qtile tiling window manager";
 
-Please set `mainProgram` if applicable
+```suggestion
+    description = "Flexible layout for the qtile tiling window manager";
+```
+description should not repeat package name

@@ -1,29 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ecoaliface: 0.5.0 -> 0.7.0
-Date: Tue, 26 Nov 2024 12:24:32 +0000
-Message-ID: <359249.c2500660361@nixpkgs.nixlore.dev>
-In-Reply-To: <359249@nixpkgs.nixlore.dev>
-References: <359249@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.findlib:_1.9?= =?utf-8?q?.7_=E2=86=92_1.9.8?=
+Date: Tue, 26 Nov 2024 12:26:09 +0000
+Message-ID: <359266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359249#issuecomment-2500660361
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359266
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #357589.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359249`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.ecoaliface
-- python311Packages.ecoaliface.dist
-- python312Packages.ecoaliface
-- python312Packages.ecoaliface.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/359266
+base-commit: f22d8a108e4993071420433b73592b91f8b39dc9

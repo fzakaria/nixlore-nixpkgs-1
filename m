@@ -1,13 +1,13 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/transmission: improvements
-Date: Tue, 26 Nov 2024 07:33:59 +0000
-Message-ID: <350085.rc1857956404@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 08:48:22 +0000
+Message-ID: <350085.rc1858059789@nixpkgs.nixlore.dev>
 In-Reply-To: <350085.rc1857882751@nixpkgs.nixlore.dev>
 References: <350085@nixpkgs.nixlore.dev> <350085.rc1857882751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#discussion_r1857956404
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350085#discussion_r1858059789
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      environment = {
 > +        CURL_CA_BUNDLE = etc."ssl/certs/ca-certificates.crt".source;
 
-I don:t believe so? What if the cert in /etc was overridden with something different
+I mean, I don't think there's any guarantee that there'll be anything at `/etc/ssl/certs/ca-certificates.crt`, though, right? Not unless *something* installs `cacert`.

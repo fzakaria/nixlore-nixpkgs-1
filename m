@@ -1,30 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ring-doorbell: 0.9.12 -> 0.9.13
-Date: Tue, 26 Nov 2024 23:08:08 +0000
-Message-ID: <359452.c2502146906@nixpkgs.nixlore.dev>
-In-Reply-To: <359452@nixpkgs.nixlore.dev>
-References: <359452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vtk: switch to new sdk pattern on darwin
+Date: Tue, 26 Nov 2024 23:08:52 +0000
+Message-ID: <359457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359452#issuecomment-2502146906
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359457
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #358790.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359452`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.ring
-- python311Packages.ring-doorbell
-- python311Packages.ring-doorbell.dist
-- python312Packages.ring-doorbell
-- python312Packages.ring-doorbell.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/359457
+base-commit: 39a79978d602450db1b11a0b8c1c76877db226c6

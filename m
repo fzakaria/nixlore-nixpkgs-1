@@ -1,19 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] lib.meta.platformMatch: expand to partial systems without parsed & change some packages to using meta.badPlatforms
-Date: Tue, 26 Nov 2024 17:21:37 +0000
-Message-ID: <348192.rc1858955773@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 22:40:13 +0000
+Message-ID: <348192.rc1859318146@nixpkgs.nixlore.dev>
 In-Reply-To: <348192.rc1858923693@nixpkgs.nixlore.dev>
 References: <348192@nixpkgs.nixlore.dev> <348192.rc1858923693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192#discussion_r1858955773
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348192#discussion_r1859318146
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/meta.nix b/lib/meta.nix
 
-The Nixpkgs manual already says we should use `badPlatforms` instead of `broken = …platform conditional…`. FWIW. I think it gives us a nice delineation: `platforms` is some approximation of what upstream supports, perhaps modulated by what we think we could theoretically support; `badPlatforms` are `platforms` that currently we know we do not in practice support for one reason or another. `broken` is an opaque boolean that tooling can’t show usefully, which makes it worse than `badPlatforms` for this purpose. It does mean that you can’t use `badPlatforms` to do a simple set subtraction on `platforms`, but we have other ways to do that and that use‐case is rarer, so it seems okay to me, as long as we can get everyone on the same page.
+> How does this PR relate to the "warning system" effort?
 
-And things can be broken based on conditions other than the host platform, so `broken` still has to exist.
+This PR mainly just makes the `badPlatform` meta attribute less strict. This allows us to have more flexibility and doesn't require the hack of adding a parsed empty attribute set and doesn't require using the predicates in `lib.system`.
+
+My goal is this PR serves as a starting point to transition over a lot of the broken uses to bad platforms.

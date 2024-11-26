@@ -1,19 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: fix build for musl
-Date: Tue, 26 Nov 2024 19:33:30 +0000
-Message-ID: <359372.c2501765881@nixpkgs.nixlore.dev>
-In-Reply-To: <359372@nixpkgs.nixlore.dev>
-References: <359372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add missing dependencies
+Date: Tue, 26 Nov 2024 19:34:05 +0000
+Message-ID: <359307.r2462517222@nixpkgs.nixlore.dev>
+In-Reply-To: <359307@nixpkgs.nixlore.dev>
+References: <359307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359372#issuecomment-2501765881
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359307#pullrequestreview-2462517222
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should add a comment that these are not just for Musl? (Not that we should be deleting Musl patches necessarily either. And I guess these will probably make their way upstream anyway?)
+Approved.
 
-Strangely Arch doesn’t seem to patch for this. I guess it didn’t get rebuilt for GCC 14 yet.
+LGTM, just needs a nixpkgs-review (waiting for ofborg's eval)
 
-Edit: Oh, I guess what you’re saying is that the implicit function declarations are only present when using Musl?
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

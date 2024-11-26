@@ -1,47 +1,76 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-containers: add networkNamespace option
-Date: Tue, 26 Nov 2024 17:43:00 +0000
-Message-ID: <359352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-containers: add networkNamespace option
+Date: Tue, 26 Nov 2024 17:43:01 +0000
+Message-ID: <359352.patch.e65d6fba7526@nixpkgs.nixlore.dev>
+In-Reply-To: <359352@nixpkgs.nixlore.dev>
+References: <359352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359352/commits/e65d6fba75268497e9b08b203a41e5f21740828d
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR implements the network namespace option for the systemd-nspawn module (nixos-containers).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualisation/nixos-containers.nix       | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359352
-base-commit: 31942f20f4625ec1c7371a338527e75d3ab0c926
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index cd9f4b3a5d26..fe0fca58c440 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -134,6 +134,10 @@ let
+         extraFlags+=("--network-bridge=$HOST_BRIDGE")
+       fi
+ 
++      if [ -n "$NETWORK_NAMESPACE_PATH" ]; then
++        extraFlags+=("--network-namespace-path=$NETWORK_NAMESPACE_PATH")
++      fi
++
+       extraFlags+=(${lib.escapeShellArgs (mapAttrsToList nspawnExtraVethArgs cfg.extraVeths)})
+ 
+       for iface in $INTERFACES; do
+@@ -632,6 +636,20 @@ in
+               '';
+             };
+ 
++            networkNamespace = mkOption {
++              type = types.nullOr types.path;
++              default = null;
++              description = ''
++                Takes the path to a file representing a kernel network namespace that the container
++                shall run in. The specified path should refer to a (possibly bind-mounted) network
++                namespace file, as exposed by the kernel below /proc/<PID>/ns/net. This makes the
++                container enter the given network namespace. One of the typical use cases is to give
++                a network namespace under /run/netns created by ip-netns(8).
++                Note that this option cannot be used together with other network-related options,
++                such as --private-network or --network-interface=.
++              '';
++            };
++
+             interfaces = mkOption {
+               type = types.listOf types.str;
+               default = [];
+@@ -793,6 +811,11 @@ in
+     {
+       warnings = optional (!config.boot.enableContainers && config.containers != {})
+         "containers.<name> is used, but boot.enableContainers is false. To use containers.<name>, set boot.enableContainers to true.";
++
++      assertions = let
++        mapper = name: cfg: optional (cfg.networkNamespace != null && (cfg.privateNetwork || cfg.interfaces != []))
++          "containers.${name}.networkNamespace is mutally exclusive to containers.${name}.privateNetwork and containers.${name}.interfaces.";
++      in mkMerge (mapAttrsToList mapper config.containers);
+     }
+ 
+     (mkIf (config.boot.enableContainers) (let
+@@ -897,6 +920,9 @@ in
+                   LOCAL_ADDRESS6=${cfg.localAddress6}
+                 ''}
+               ''}
++              ${optionalString (cfg.networkNamespace != null) ''
++                NETWORK_NAMESPACE_PATH=${cfg.networkNamespace}
++              ''}
+               INTERFACES="${toString cfg.interfaces}"
+               MACVLANS="${toString cfg.macvlans}"
+               ${optionalString cfg.autoStart ''

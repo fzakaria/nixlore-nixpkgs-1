@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Exegol update 4.3.1 to 4.3.8
-Date: Tue, 26 Nov 2024 11:05:36 +0000
-Message-ID: <345103.c2500318249@nixpkgs.nixlore.dev>
-In-Reply-To: <345103@nixpkgs.nixlore.dev>
-References: <345103@nixpkgs.nixlore.dev>
+Subject: Re: private-gpt: tensorflow-2.13.0 not supported for interpreter python3.12
+Date: Tue, 26 Nov 2024 19:51:46 +0000
+Message-ID: <345475.c2501796162@nixpkgs.nixlore.dev>
+In-Reply-To: <345475@nixpkgs.nixlore.dev>
+References: <345475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345103#issuecomment-2500318249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345475#issuecomment-2501796162
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2129
+Looks like tensorflow was updated to point to tensorflow-bin (https://github.com/NixOS/nixpkgs/pull/345658). This no longer has a build failure.

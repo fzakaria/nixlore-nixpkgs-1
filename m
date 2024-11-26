@@ -1,47 +1,32 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.119.0 -> 1.120.0
-Date: Tue, 26 Nov 2024 20:36:49 +0000
-Message-ID: <359402.patch.488fde7d06af@nixpkgs.nixlore.dev>
-In-Reply-To: <359402@nixpkgs.nixlore.dev>
-References: <359402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] reposilite: 3.5.18 -> 3.5.19
+Date: Tue, 26 Nov 2024 20:37:31 +0000
+Message-ID: <359371.r2462628744@nixpkgs.nixlore.dev>
+In-Reply-To: <359371@nixpkgs.nixlore.dev>
+References: <359371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359402/commits/488fde7d06afb6972e6afd6abcd9164ba525fecd
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359371#pullrequestreview-2462628744
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/element-hq/synapse/releases/tag/v1.120.0
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 2aae9ab84605..5ac40de5e569 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.119.0";
-+  version = "1.120.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-+3FrxSfQteIga5uiRNzAlV+xNESB9PUX/UkkL6UMETQ=";
-+    hash = "sha256-3gPeit2r3q1WF72WUINS7gD8X9/DGQBmZYlUnaU7mvc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-c/19RaBmtfKkFFQyDBwH+yqHp4YNQSqCu23WYbpOc98=";
-+    hash = "sha256-ceIRDYHKpkw/H+ts5dXb5s4Eb8btbt/yHqOYqepWG/s=";
-   };
- 
-   postPatch = ''
+Looks good, changelog shows no behavior changes.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359371`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reposilite
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

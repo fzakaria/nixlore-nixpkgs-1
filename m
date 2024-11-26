@@ -1,73 +1,44 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] gh: format
-Date: Tue, 26 Nov 2024 21:48:25 +0000
-Message-ID: <359431.patch.697ef5d6c6c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] gh: 2.58.0 -> 2.59.0
+Date: Tue, 26 Nov 2024 21:48:26 +0000
+Message-ID: <359431.patch.6245f0bbcf1a@nixpkgs.nixlore.dev>
 In-Reply-To: <359431@nixpkgs.nixlore.dev>
 References: <359431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359431/commits/697ef5d6c6c55f5b3a6d8c7af025a3c689dba517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359431/commits/6245f0bbcf1acacdff85988b35c4854a4147bee2
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e3da2d0a6657d30460006fc4359c0c434fbb870)
+(cherry picked from commit 8b77143ca167ce8f3d5bebeb757ec376457c3ea0)
 ---
- .../version-management/gh/default.nix         | 39 ++++++++++++-------
- 1 file changed, 25 insertions(+), 14 deletions(-)
+ pkgs/applications/version-management/gh/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
-index d04b844e84f7..59e2b3604dfa 100644
+index 59e2b3604dfa..746c8d40a393 100644
 --- a/pkgs/applications/version-management/gh/default.nix
 +++ b/pkgs/applications/version-management/gh/default.nix
-@@ -1,4 +1,12 @@
--{ lib, fetchFromGitHub, buildGoModule, installShellFiles, stdenv, testers, gh }:
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  installShellFiles,
-+  stdenv,
-+  testers,
-+  gh,
-+}:
+@@ -10,16 +10,16 @@
  
  buildGoModule rec {
    pname = "gh";
-@@ -21,19 +29,22 @@ buildGoModule rec {
-     runHook postBuild
-   '';
+-  version = "2.58.0";
++  version = "2.59.0";
  
--  installPhase = ''
--    runHook preInstall
--    install -Dm755 bin/gh -t $out/bin
--   '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installManPage share/man/*/*.[1-9]
--
--    installShellCompletion --cmd gh \
--      --bash <($out/bin/gh completion -s bash) \
--      --fish <($out/bin/gh completion -s fish) \
--      --zsh <($out/bin/gh completion -s zsh)
--  '' + ''
--    runHook postInstall
--  '';
-+  installPhase =
-+    ''
-+      runHook preInstall
-+      install -Dm755 bin/gh -t $out/bin
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installManPage share/man/*/*.[1-9]
-+
-+      installShellCompletion --cmd gh \
-+        --bash <($out/bin/gh completion -s bash) \
-+        --fish <($out/bin/gh completion -s fish) \
-+        --zsh <($out/bin/gh completion -s zsh)
-+    ''
-+    + ''
-+      runHook postInstall
-+    '';
+   src = fetchFromGitHub {
+     owner = "cli";
+     repo = "cli";
+-    rev = "v${version}";
+-    hash = "sha256-KHJKE550XlGdB++jq/1kHP4o1QISbPtbt4GU9uIP3RE=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QOc99KmcGk9b9uy1/y1FSe0zYE1q0g06k7niqtsMDmY=";
+   };
  
-   # most tests require network access
-   doCheck = false;
+-  vendorHash = "sha256-6T9LQNzGpADLwI0pFvjBe5rqbXOEDZmjYCy4RhNqcFI=";
++  vendorHash = "sha256-Mje0IbvRj6pmOe8s8PX87ntPE+ZZeciLyOP6fmv7PmI=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

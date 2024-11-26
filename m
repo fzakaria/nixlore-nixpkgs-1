@@ -1,27 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github/PULL_REQUEST_TEMPLATE: re-think PR testing
-Date: Tue, 26 Nov 2024 09:29:29 +0000
-Message-ID: <353578.rc1858123755@nixpkgs.nixlore.dev>
-In-Reply-To: <353578.rc1857777037@nixpkgs.nixlore.dev>
-References: <353578@nixpkgs.nixlore.dev> <353578.rc1857777037@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 09:39:10 +0000
+Message-ID: <353578.c2500125611@nixpkgs.nixlore.dev>
+In-Reply-To: <353578@nixpkgs.nixlore.dev>
+References: <353578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353578#discussion_r1858123755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353578#issuecomment-2500125611
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -4,7 +4,55 @@
-> [...]
-> +
-> +
-> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-> +- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-> +- [x] ...
-> +
-> +<!--
-> +Invite other users of the component(s) you changed to review your PR by [@-mentioning](https://github.blog/news-insights/mention-somebody-they-re-notified/) them or requesting a review if they're part of the NixOS Github org.
+> the template is already quite long and a pain to go through when filing new PRs and (to a lesser extent) reading them
 
-Since there is no simple standard method of retrieving the maintainers for any given package and the record is often not representative of who actually maintains the package, we should recommend reading the source and git log instead.
+I forgot to reply to this:
+
+The info which the template intends to ask authors to provide is the sort of information that any reviewer would need to ascertain anyways before merging: Is the intention sound, does the code do what is intended without breaking anything unexpectedly.
+  
+I think it's faster and easier for everyone involved to ask people to provide such information up-front rather than reviewers needing to manually ask and/or wait for it (directly or indirectly) during the review. If it wasn't clear how much QA was done for instance, I'd have to ask the author to explain. That would require at least two comments and those add up to usually ~2 days of delay.
+
+At least, that is the intention. If you think some pieces of this info are significantly less interesting to reviewers than others, we should explicitly mention that so that PR authors can prioritise.

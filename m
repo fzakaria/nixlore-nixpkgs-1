@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rytswd" <rytswd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny-desktop: fix build failure
-Date: Tue, 26 Nov 2024 02:34:23 +0000
-Message-ID: <357482.c2499523329@nixpkgs.nixlore.dev>
-In-Reply-To: <357482@nixpkgs.nixlore.dev>
-References: <357482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-kcp: init at 0.26.0
+Date: Tue, 26 Nov 2024 03:02:44 +0000
+Message-ID: <357444.c2499551851@nixpkgs.nixlore.dev>
+In-Reply-To: <357444@nixpkgs.nixlore.dev>
+References: <357444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357482#issuecomment-2499523329
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357444#issuecomment-2499551851
+X-GitHub-Login: rytswd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359174
+@Aleksanaa Sorry to bother you multiple times, I think I have worked out most parts covered in the previous review. Would you be able to review and merge this when you have a moment? There are a few TODOs that I purposely left, which we can tackle later 🙏

@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] mint-y-icons: 1.7.7 -> 1.7.8
-Date: Tue, 26 Nov 2024 13:30:56 +0000
-Message-ID: <359288.patch.354c08e5585e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] mint-x-icons: 1.7.1 -> 1.7.2
+Date: Tue, 26 Nov 2024 13:30:57 +0000
+Message-ID: <359288.patch.1e191cba1e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <359288@nixpkgs.nixlore.dev>
 References: <359288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359288/commits/354c08e5585ef09234d558e11962811eea25f7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359288/commits/1e191cba1e4b2ba3984a6930ff05ab3742b0dabc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-y-icons/compare/1.7.7...1.7.8
+https://github.com/linuxmint/mint-x-icons/compare/1.7.1...1.7.2
 ---
- pkgs/by-name/mi/mint-y-icons/package.nix | 4 ++--
+ pkgs/by-name/mi/mint-x-icons/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mint-y-icons/package.nix b/pkgs/by-name/mi/mint-y-icons/package.nix
-index 7e2fb23df1ce..b3fb96dfab4f 100644
---- a/pkgs/by-name/mi/mint-y-icons/package.nix
-+++ b/pkgs/by-name/mi/mint-y-icons/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/mi/mint-x-icons/package.nix b/pkgs/by-name/mi/mint-x-icons/package.nix
+index b4ee6d7259fa..4b9b420e35f5 100644
+--- a/pkgs/by-name/mi/mint-x-icons/package.nix
++++ b/pkgs/by-name/mi/mint-x-icons/package.nix
+@@ -11,13 +11,13 @@
  
  stdenvNoCC.mkDerivation rec {
-   pname = "mint-y-icons";
--  version = "1.7.7";
-+  version = "1.7.8";
+   pname = "mint-x-icons";
+-  version = "1.7.1";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
      rev = version;
--    hash = "sha256-SJ6h1All5bub+Yue8zUrAYdlNf005MAdnl+pkOelods=";
-+    hash = "sha256-30Mv6ixNgXK2CbLoX7Dw9i57QCkG8U3RA48WB4e3e8o=";
+-    hash = "sha256-OiMQpVT5cydhw6Lb+vW+LiB/4gRuRhKXe93ocFj6qa4=";
++    hash = "sha256-9oXMMLVjirzRVJ0Pmd/1LjeeNUgYMKaGeih3eQA7k5U=";
    };
  
    propagatedBuildInputs = [

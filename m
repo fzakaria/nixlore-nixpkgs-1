@@ -1,17 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.22.22 -> 0.23.1
-Date: Tue, 26 Nov 2024 19:56:50 +0000
-Message-ID: <358946.r2462555165@nixpkgs.nixlore.dev>
-In-Reply-To: <358946@nixpkgs.nixlore.dev>
-References: <358946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.55.0 -> 3.0.0
+Date: Tue, 26 Nov 2024 20:03:29 +0000
+Message-ID: <358862.merged.1732651409@nixpkgs.nixlore.dev>
+In-Reply-To: <358862@nixpkgs.nixlore.dev>
+References: <358862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358946#pullrequestreview-2462555165
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358862
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+Merged into master as ee15da51b6852c0c45e11768e6fb8a81f4c3cb1e.

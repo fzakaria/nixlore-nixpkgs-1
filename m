@@ -1,77 +1,17 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lla: init at 0.2.9
-Date: Tue, 26 Nov 2024 13:53:01 +0000
-Message-ID: <359293.patch.6d53ec21a026@nixpkgs.nixlore.dev>
-In-Reply-To: <359293@nixpkgs.nixlore.dev>
-References: <359293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 5.27.1 -> 5.27.1-unstable-2024-11-03
+Date: Tue, 26 Nov 2024 13:53:19 +0000
+Message-ID: <359062.c2500863452@nixpkgs.nixlore.dev>
+In-Reply-To: <359062@nixpkgs.nixlore.dev>
+References: <359062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359293/commits/6d53ec21a0267c9b9ae39b7633bec6b9c06e2dfa
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359062#issuecomment-2500863452
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/lla/package.nix | 52 +++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/ll/lla/package.nix
+This is part of my work to unpin and remove old Boost versions; it unpins Boost, so I tested it against `staging`, which just switched the default from 1.81 to 1.86. It’s possible that it would work with 1.81, but I didn’t bother testing it twice since there’s quite a lot of stuff to churn through and some of it definitely wants Boost > 1.81. If you want it to go to `master` then I can rebase and check if the test still passes with Boost 1.81, but I figured it’s not so urgent that it can’t wait a few weeks.
 
-diff --git a/pkgs/by-name/ll/lla/package.nix b/pkgs/by-name/ll/lla/package.nix
-new file mode 100644
-index 000000000000..1cf6fe437eae
---- /dev/null
-+++ b/pkgs/by-name/ll/lla/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeBinaryWrapper,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+let
-+  version = "0.2.9";
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "lla";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "triyanox";
-+    repo = "lla";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-bemu4MuZYmn6LDIGxCAxIuS78alz8UE6qHhLoxtZSUk=";
-+  };
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  cargoHash = "sha256-sjJUG32jchAG/q4y649PyTJ2kqjT+0COSvO2QM6GnV0=";
-+
-+  cargoBuildFlags = [ "--workspace" ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/lla \
-+      --add-flags "--plugins-dir $out/lib"
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Modern alternative to ls";
-+    longDescription = ''
-+      `lla` is a high-performance, extensible alternative to the traditional ls command, written in Rust.
-+      It offers enhanced functionality, customizable output, and a plugin system for extended capabilities.
-+    '';
-+    homepage = "https://github.com/triyanox/lla";
-+    changelog = "https://github.com/triyanox/lla/blob/refs/tags/v${version}/CHANGELOG.md";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "lla";
-+  };
-+}
+(IIRC it’s also to fix the package with GCC 14 which is currently in `staging`.)

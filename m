@@ -1,86 +1,145 @@
 From: "clement" <clement.jvdm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pytest-lsp: init at 0.4.3
-Date: Tue, 26 Nov 2024 22:24:08 +0000
-Message-ID: <359437.patch.ee611d1c8704@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pygerber: init at 2.4.2
+Date: Tue, 26 Nov 2024 22:24:09 +0000
+Message-ID: <359437.patch.a7229e079357@nixpkgs.nixlore.dev>
 In-Reply-To: <359437@nixpkgs.nixlore.dev>
 References: <359437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359437/commits/ee611d1c87045b66933d610896a68097f0ab9c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359437/commits/a7229e0793572c3ab7d8b47a6ecd0a5ad097b70e
 X-GitHub-Login: clemjvdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-lsp/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-lsp/default.nix
+ .../python-modules/pygerber/default.nix       | 106 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pygerber/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-lsp/default.nix b/pkgs/development/python-modules/pytest-lsp/default.nix
+diff --git a/pkgs/development/python-modules/pygerber/default.nix b/pkgs/development/python-modules/pygerber/default.nix
 new file mode 100644
-index 000000000000..4fa32e477d79
+index 000000000000..d0c0690bc5b4
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-lsp/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/pygerber/default.nix
+@@ -0,0 +1,106 @@
 +{
 +  lib,
-+  fetchPypi,
 +  buildPythonPackage,
-+  hatchling,
++  fetchFromGitHub,
++  pythonOlder,
++  # build-system
++  poetry-core,
++
++  # dependencies
++  numpy,
++  click,
++  pillow,
++  pydantic,
++  pyparsing,
++  typing-extensions,
++
++  # optional dependencies
 +  pygls,
-+  pytestCheckHook,
++  lsprotocol,
++  drawsvg,
++  pygments,
++  shapely,
++
++  # test
++  filelock,
++  dulwich,
++  tzlocal,
++  pytest-xdist,
++  pytest-cov,
++  pytest-lsp,
 +  pytest-asyncio,
++  pytest-mock,
++  pytestCheckHook,
++
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-lsp";
-+  version = "0.4.3";
++  pname = "pygerber";
++  version = "2.4.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "pytest_lsp";
-+    hash = "sha256-ND9r2i+qMg7V/Ld8lCDScDzlZdHRRP6CfjGYp9wpkRw=";
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "Argmaster";
++    repo = "pygerber";
++    tag = "v${version}";
++    hash = "sha256-N+9I59WiWXSXr7RrPzb7GFSqfjrd0q51AzalNFV4xEQ=";
 +  };
 +
-+  build-system = [
-+    hatchling
++  build-system = [ poetry-core ];
++  dependencies = [
++    numpy
++    click
++    pillow
++    pydantic
++    pyparsing
++    typing-extensions
 +  ];
 +
-+  dependencies = [
-+    pygls
-+    pytest-asyncio
-+  ];
++  passthru.optional-dependencies = {
++    language_server = [
++      pygls
++      lsprotocol
++    ];
++    svg = [ drawsvg ];
++    pygments = [ pygments ];
++    shapely = [ shapely ];
++    all = [
++      pygls
++      lsprotocol
++      drawsvg
++      pygments
++      shapely
++    ];
++  };
 +
 +  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov
++    pytest-xdist
++    pytest-lsp
++    pytest-mock
 +    pytestCheckHook
++    tzlocal
++    drawsvg
++    dulwich
++    filelock
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_lsp" ];
++  disabledTestPaths = [
++    # require network access
++    "test/gerberx3/test_assets.py"
++    "test/gerberx3/test_language_server/tests.py"
++  ];
++
++  pythonImportsCheck = [ "pygerber" ];
 +
 +  meta = {
-+    homepage = "https://github.com/swyddfa/lsp-devtools";
-+    changelog = "https://github.com/swyddfa/lsp-devtools/blob/develop/lib/pytest-lsp/CHANGES.md";
-+    description = "Pytest plugin for writing end-to-end tests for language servers";
++    description = "Implementation of the Gerber X3/X2 format, based on Ucamco's The Gerber Layer Format Specification";
++    homepage = "https://github.com/Argmaster/pygerber";
++    changelog = "https://argmaster.github.io/pygerber/stable/Changelog.html";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      clemjvdm
-+      fliegendewurst
-+    ];
++    maintainers = with lib.maintainers; [ clemjvdm ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7a1259039077..5dfba3db4565 100644
+index 5dfba3db4565..a213f0ad897f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10552,6 +10552,8 @@ self: super: with self; {
+@@ -10414,6 +10414,8 @@ self: super: with self; {
  
-   pytask = callPackage ../development/python-modules/pytask { };
+   pygelf = callPackage ../development/python-modules/pygelf { };
  
-+  pytest-lsp = callPackage ../development/python-modules/pytest-lsp { };
++  pygerber = callPackage ../development/python-modules/pygerber { };
 +
-   pytest-mockito = callPackage ../development/python-modules/pytest-mockito { };
+   pygments-style-github = callPackage ../development/python-modules/pygments-style-github { };
  
-   pytest-pudb = callPackage ../development/python-modules/pytest-pudb { };
+   pygnmi = callPackage ../development/python-modules/pygnmi { };

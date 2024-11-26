@@ -1,15 +1,15 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
-Date: Tue, 26 Nov 2024 12:55:27 +0000
-Message-ID: <359244.c2500733000@nixpkgs.nixlore.dev>
-In-Reply-To: <359244@nixpkgs.nixlore.dev>
-References: <359244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.logilab-common: fix build
+Date: Tue, 26 Nov 2024 12:56:15 +0000
+Message-ID: <359252.c2500734724@nixpkgs.nixlore.dev>
+In-Reply-To: <359252@nixpkgs.nixlore.dev>
+References: <359252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2500733000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359252#issuecomment-2500734724
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libmamba python312Packages.libmambapy python311Packages.libmambapy
+@ofborg build python312Packages.logilab-common python311Packages.logilab-common

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 130.0.2849.46 -> 131.0.2903.70
-Date: Tue, 26 Nov 2024 22:50:33 +0000
-Message-ID: <359364.c2502102949@nixpkgs.nixlore.dev>
-In-Reply-To: <359364@nixpkgs.nixlore.dev>
-References: <359364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shticker-book-unwritten: fix fhsenv version
+Date: Tue, 26 Nov 2024 22:50:56 +0000
+Message-ID: <359405.c2502104126@nixpkgs.nixlore.dev>
+In-Reply-To: <359405@nixpkgs.nixlore.dev>
+References: <359405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359364#issuecomment-2502102949
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359405#issuecomment-2502104126
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+I meant in a separate PR, but moving `pkgs/by-name/shticker-book-unwritten/unwrapped.nix` to `pkgs/by-name/shticker-book-unwritten-unwrapped/package.nix`

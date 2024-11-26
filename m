@@ -1,17 +1,27 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] sysdig-cli-scanner: do not use `--dbpath` arg when `--iac` is set
-Date: Tue, 26 Nov 2024 07:33:40 +0000
-Message-ID: <359003.r2460630515@nixpkgs.nixlore.dev>
-In-Reply-To: <359003@nixpkgs.nixlore.dev>
-References: <359003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdcm: switch to new sdk pattern on darwin and fixes build
+Date: Tue, 26 Nov 2024 07:38:57 +0000
+Message-ID: <358792.rc1857962363@nixpkgs.nixlore.dev>
+In-Reply-To: <358792.rc1855954907@nixpkgs.nixlore.dev>
+References: <358792@nixpkgs.nixlore.dev> <358792.rc1855954907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359003#pullrequestreview-2460630515
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358792#discussion_r1857962363
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gdcm/default.nix b/pkgs/development/libraries/gdcm/default.nix
+> @@ -60,11 +58,8 @@ stdenv.mkDerivation rec {
+> [...]
+>    ] ++ lib.optionals enableVTK [
+>      vtk
+> -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> -    ApplicationServices
+> -    Cocoa
+> -    libiconv
+> -  ] ++ lib.optionals enablePython [ swig python ];
+> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk ]
 
-Reviewed-by: tembleking <tembleking@users.noreply.github.com>
+Jep, removed it now as well.

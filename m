@@ -1,48 +1,66 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openbsd.{pathDefinesHook,init,mount}: init
-Date: Tue, 26 Nov 2024 21:15:16 +0000
-Message-ID: <359419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] openbsd.pathDefinesHook: init
+Date: Tue, 26 Nov 2024 21:15:17 +0000
+Message-ID: <359419.patch.adcce80ec764@nixpkgs.nixlore.dev>
+In-Reply-To: <359419@nixpkgs.nixlore.dev>
+References: <359419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359419/commits/adcce80ec7645610dbebbdbf5e453c26ef6075b5
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some basic OpenBSD tools along with `pathDefinesHook`, which makes it easy to override the contents of `paths.h`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-openbsd
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../openbsd/pkgs/pathDefinesHook/package.nix  |  3 ++
+ .../pkgs/pathDefinesHook/setup-hook.sh        | 30 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359419
-base-commit: e897da8080bec8cbb6026c680818a035656c8da7
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix
+new file mode 100644
+index 000000000000..61147954812f
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix
+@@ -0,0 +1,3 @@
++{ makeSetupHook }:
++
++makeSetupHook { name = "openbsd-setup-hook"; } ./setup-hook.sh
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh
+new file mode 100644
+index 000000000000..9d81c6b00f66
+--- /dev/null
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh
+@@ -0,0 +1,30 @@
++# include this hook to override the filepath #defines in <paths.h>
++# adding `PATH_DEFINE__PATH_BSHELL = runtimeShell` to your derivation will add
++# `#define _PATH_BSHELL ${runtimeShell}` to your include/paths.h
++
++pathDefinesIncludeFile="$TMP/pathDefinesInclude/paths.h"
++setupPathDefinesHeader() {
++    mkdir -p "$(dirname "$pathDefinesIncludeFile")"
++    (
++        echo "#ifndef _PATH_DEFINES_NIXPKGS_H"
++        echo "#define _PATH_DEFINES_NIXPKGS_H"
++        echo "#include_next <paths.h>"
++        echo
++        # enumerate environment searching for PATH_DEFINE_*
++        # https://stackoverflow.com/questions/39529648/how-to-iterate-through-all-the-env-variables-printing-key-and-value
++        while IFS='=' read -r -d '' envName envValue; do
++            if [[ "$envName" == PATH_DEFINE_* ]]; then
++                defineName="${envName#PATH_DEFINE_}"
++                echo "#ifdef ${defineName}"
++                echo "#undef ${defineName}"
++                echo "#endif"
++                echo "#define ${defineName} \"${envValue}\""
++                echo
++            fi
++        done < <(env -0)
++        echo "#endif"
++    ) >"$pathDefinesIncludeFile"
++    export NIX_CFLAGS_COMPILE_BEFORE="$NIX_CFLAGS_COMPILE_BEFORE -I$(dirname "$pathDefinesIncludeFile")"
++}
++
++preConfigureHooks+=(setupPathDefinesHeader)

@@ -1,46 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] darwin.top: 139 -> 139.40.2
-Date: Tue, 26 Nov 2024 23:14:40 +0000
-Message-ID: <359460.patch.481903b1a139@nixpkgs.nixlore.dev>
-In-Reply-To: <359460@nixpkgs.nixlore.dev>
-References: <359460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shticker-book-unwritten: fix fhsenv version
+Date: Tue, 26 Nov 2024 23:15:57 +0000
+Message-ID: <359405.merged.1732662957@nixpkgs.nixlore.dev>
+In-Reply-To: <359405@nixpkgs.nixlore.dev>
+References: <359405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359460/commits/481903b1a13917908a484cc940027d8b2ea19e1b
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359405
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/apple-source-releases/top/package.nix | 2 +-
- pkgs/os-specific/darwin/apple-source-releases/versions.json   | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/top/package.nix b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
-index 35737d5f748b..ee48e7c444a9 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/top/package.nix
-@@ -13,7 +13,7 @@ in
- mkAppleDerivation {
-   releaseName = "top";
- 
--  xcodeHash = "sha256-b7Qv9ks9JmilY9GaEU3/iXoHBNyHRYr4IB0jVf0fYdo=";
-+  xcodeHash = "sha256-YeBhEstvPh8IX8ArVc7U8IRU6vqPoOE6kBTqcqZonGc=";
- 
-   patches = [
-     # Upstream removed aarch64 support from the 137 source release, but the removal can be reverted.
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/versions.json b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-index 008038ff1572..723c9b720567 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/versions.json
-+++ b/pkgs/os-specific/darwin/apple-source-releases/versions.json
-@@ -108,7 +108,7 @@
-     "version": "190.0.1"
-   },
-   "top": {
--    "hash": "sha256-jz7udjXO5INtMHTDDdTUYAc4Tpy8v9nW0401LAHiPpA=",
--    "version": "139"
-+    "hash": "sha256-e+k/jE49BMZZ24ge9JCa2ct5f1og6ewWb6U5ZMWdIEc=",
-+    "version": "139.40.2"
-   }
- }
+Merged into master as d957d4029c99044fd81b91a79651cdefbc4da980.

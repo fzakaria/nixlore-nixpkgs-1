@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta: fix `hasNoMaintainers` for missing `maintainers` attr
-Date: Tue, 26 Nov 2024 13:55:48 +0000
-Message-ID: <357674.c2500869419@nixpkgs.nixlore.dev>
-In-Reply-To: <357674@nixpkgs.nixlore.dev>
-References: <357674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.2.0 -> 23.5.0
+Date: Tue, 26 Nov 2024 16:52:09 +0000
+Message-ID: <357699.c2501404415@nixpkgs.nixlore.dev>
+In-Reply-To: <357699@nixpkgs.nixlore.dev>
+References: <357699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357674#issuecomment-2500869419
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357699#issuecomment-2501404415
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s an off‐by‐default warning, right? There’s a lot of stuff in the tree with no maintainers already. Warning about more of it only seems bad if it’s stuff that we don’t care about the maintainers for (like fetcher calls); for hooks it seems okay to me personally.
+Removing https://github.com/NixOS/nixpkgs/labels/backport%20release%2D24%2E11 as the revert commit won't apply to 24.11

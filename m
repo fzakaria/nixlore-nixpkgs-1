@@ -1,66 +1,58 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] openbsd.pathDefinesHook: init
-Date: Tue, 26 Nov 2024 21:15:17 +0000
-Message-ID: <359419.patch.adcce80ec764@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] openbsd.init: init
+Date: Tue, 26 Nov 2024 21:15:18 +0000
+Message-ID: <359419.patch.6bb10f025a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <359419@nixpkgs.nixlore.dev>
 References: <359419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359419/commits/adcce80ec7645610dbebbdbf5e453c26ef6075b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359419/commits/6bb10f025a5f153c2d6ac64913f4d246064e0158
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openbsd/pkgs/pathDefinesHook/package.nix  |  3 ++
- .../pkgs/pathDefinesHook/setup-hook.sh        | 30 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix
- create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh
+ .../bsd/openbsd/pkgs/init/no-reset-path.patch       | 12 ++++++++++++
+ pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix  | 13 +++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/init/no-reset-path.patch
+ create mode 100644 pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/init/no-reset-path.patch b/pkgs/os-specific/bsd/openbsd/pkgs/init/no-reset-path.patch
 new file mode 100644
-index 000000000000..61147954812f
+index 000000000000..5a19d0563600
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/package.nix
-@@ -0,0 +1,3 @@
-+{ makeSetupHook }:
-+
-+makeSetupHook { name = "openbsd-setup-hook"; } ./setup-hook.sh
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/init/no-reset-path.patch
+@@ -0,0 +1,12 @@
++diff --git a/sbin/init/init.c b/sbin/init/init.c
++index cf7ed60afe9..2decfc15d4f 100644
++--- a/sbin/init/init.c
+++++ b/sbin/init/init.c
++@@ -595,7 +595,6 @@ f_single_user(void)
++ 		 */
++ 		argv[0] = name;
++ 		argv[1] = NULL;
++-		setenv("PATH", _PATH_STDPATH, 1);
++ 		execv(shell, argv);
++ 		emergency("can't exec %s for single user: %m", shell);
++ 
+diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix b/pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix
 new file mode 100644
-index 000000000000..9d81c6b00f66
+index 000000000000..ac2c73ed628f
 --- /dev/null
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/pathDefinesHook/setup-hook.sh
-@@ -0,0 +1,30 @@
-+# include this hook to override the filepath #defines in <paths.h>
-+# adding `PATH_DEFINE__PATH_BSHELL = runtimeShell` to your derivation will add
-+# `#define _PATH_BSHELL ${runtimeShell}` to your include/paths.h
++++ b/pkgs/os-specific/bsd/openbsd/pkgs/init/package.nix
+@@ -0,0 +1,13 @@
++{
++  mkDerivation,
++  pathDefinesHook,
++  runtimeShell,
++}:
 +
-+pathDefinesIncludeFile="$TMP/pathDefinesInclude/paths.h"
-+setupPathDefinesHeader() {
-+    mkdir -p "$(dirname "$pathDefinesIncludeFile")"
-+    (
-+        echo "#ifndef _PATH_DEFINES_NIXPKGS_H"
-+        echo "#define _PATH_DEFINES_NIXPKGS_H"
-+        echo "#include_next <paths.h>"
-+        echo
-+        # enumerate environment searching for PATH_DEFINE_*
-+        # https://stackoverflow.com/questions/39529648/how-to-iterate-through-all-the-env-variables-printing-key-and-value
-+        while IFS='=' read -r -d '' envName envValue; do
-+            if [[ "$envName" == PATH_DEFINE_* ]]; then
-+                defineName="${envName#PATH_DEFINE_}"
-+                echo "#ifdef ${defineName}"
-+                echo "#undef ${defineName}"
-+                echo "#endif"
-+                echo "#define ${defineName} \"${envValue}\""
-+                echo
-+            fi
-+        done < <(env -0)
-+        echo "#endif"
-+    ) >"$pathDefinesIncludeFile"
-+    export NIX_CFLAGS_COMPILE_BEFORE="$NIX_CFLAGS_COMPILE_BEFORE -I$(dirname "$pathDefinesIncludeFile")"
++mkDerivation {
++  path = "sbin/init";
++  patches = [ ./no-reset-path.patch ];
++  extraNativeBuildInputs = [ pathDefinesHook ];
++  PATH_DEFINE__PATH_BSHELL = runtimeShell;
++  meta.mainProgram = "init";
 +}
-+
-+preConfigureHooks+=(setupPathDefinesHeader)

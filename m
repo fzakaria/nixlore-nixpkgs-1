@@ -1,43 +1,20 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.asteroid-filterbanks: make linting dependencies optional
-Date: Tue, 26 Nov 2024 18:12:44 +0000
-Message-ID: <359359.patch.3430b30d190f@nixpkgs.nixlore.dev>
-In-Reply-To: <359359@nixpkgs.nixlore.dev>
-References: <359359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] sunvox: Add back wayback machine fallback src
+Date: Tue, 26 Nov 2024 18:12:55 +0000
+Message-ID: <359360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359359/commits/3430b30d190fd3efc134e8524ab5a3b324fd548c
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359360
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asteroid-filterbanks/default.nix      | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357726.
 
-diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-index 7d9572365959..56612467eb04 100644
---- a/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-+++ b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-@@ -33,13 +33,18 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     black
-     coverage
--    librosa
-     numpy
-     pytest
--    scipy
-     torch
-   ];
- 
-+  optional-dependencies = {
-+    all = [
-+      librosa
-+      scipy
-+    ];
-+  };
-+
-   pythonImportsCheck = [ "asteroid_filterbanks" ];
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359360
+base-commit: 307e66c8954759660cc617a4acad9ef1efb5bbc2

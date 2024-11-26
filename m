@@ -1,58 +1,303 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] floorp: 11.20.0 -> 11.21.0
-Date: Tue, 26 Nov 2024 22:13:42 +0000
-Message-ID: <359436.patch.f8da7d855a24@nixpkgs.nixlore.dev>
-In-Reply-To: <359436@nixpkgs.nixlore.dev>
-References: <359436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add missing dependencies
+Date: Tue, 26 Nov 2024 22:19:14 +0000
+Message-ID: <359307.c2502047125@nixpkgs.nixlore.dev>
+In-Reply-To: <359307@nixpkgs.nixlore.dev>
+References: <359307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359436/commits/f8da7d855a242030eb6ef6decd7d417c401f66af
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359307#issuecomment-2502047125
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v11.20.0...v11.21.0
-Release notes: https://blog.ablaze.one/4644/2024-11-18/
+## `nixpkgs-review` result
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit df694054ab4eaa298550176d17ecf8e84ca7a071)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359307`
+
 ---
- .../networking/browsers/floorp/default.nix           | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 56dc4af350ab..5f43f91064e4 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -9,7 +9,7 @@
- (
-   (buildMozillaMach rec {
-     pname = "floorp";
--    packageVersion = "11.20.0";
-+    packageVersion = "11.21.0";
-     applicationName = "Floorp";
-     binaryName = "floorp";
-     branding = "browser/branding/official";
-@@ -24,7 +24,7 @@
-       repo = "Floorp";
-       fetchSubmodules = true;
-       rev = "v${packageVersion}";
--      hash = "sha256-+FVnG8CKEQdFN9bO8rUZadp+d8keCB98T7qt9OBfLDA=";
-+      hash = "sha256-gb190h7BAt0biE/RQayyzwSFCDEMe4F8YT6Re2mK9r4=";
-     };
- 
-     extraConfigureFlags = [
-@@ -75,12 +75,4 @@
-   (prev: {
-     MOZ_DATA_REPORTING = "";
-     MOZ_TELEMETRY_REPORTING = "";
--
--    # Upstream already includes some of the bugfix patches that are applied by
--    # `buildMozillaMach`. Pick out only the relevant ones for Floorp and override
--    # the list here.
--    patches = [
--      ../firefox/env_var_for_system_dir-ff111.patch
--      ../firefox/no-buildconfig-ffx121.patch
--    ];
-   })
+  :white_check_mark: 65 packages built:
+
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.autosave-nvim
+- vimPlugins.base46
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.codewindow-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.darkearth-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.git-worktree-nvim
+- vimPlugins.guard-collection
+- vimPlugins.guard-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lispdocs-nvim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.litee-filetree-nvim
+- vimPlugins.litee-symboltree-nvim
+- vimPlugins.lsp_extensions-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mind-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.muren-nvim
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-dart
+- vimPlugins.neotest-deno
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-foundry
+- vimPlugins.neotest-go
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-gradle
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.neotest-scala
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-FeMaco-lua
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-fzf-commands
+- vimPlugins.nvim-nonicons
+- vimPlugins.nvim-paredit
+- vimPlugins.nvim-rip-substitute
+- vimPlugins.package-info-nvim
+- vimPlugins.parpar-nvim
+- vimPlugins.popup-nvim
+- vimPlugins.qmk-nvim
+- vimPlugins.renamer-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.samodostal-image-nvim
+- vimPlugins.searchbox-nvim
+- vimPlugins.smart-open-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-live-grep-args-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-zf-native-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 65 packages built:
+
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.autosave-nvim
+- vimPlugins.base46
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.codewindow-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.darkearth-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.git-worktree-nvim
+- vimPlugins.guard-collection
+- vimPlugins.guard-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lispdocs-nvim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.litee-filetree-nvim
+- vimPlugins.litee-symboltree-nvim
+- vimPlugins.lsp_extensions-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mind-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.muren-nvim
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-dart
+- vimPlugins.neotest-deno
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-foundry
+- vimPlugins.neotest-go
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-gradle
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.neotest-scala
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-FeMaco-lua
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-fzf-commands
+- vimPlugins.nvim-nonicons
+- vimPlugins.nvim-paredit
+- vimPlugins.nvim-rip-substitute
+- vimPlugins.package-info-nvim
+- vimPlugins.parpar-nvim
+- vimPlugins.popup-nvim
+- vimPlugins.qmk-nvim
+- vimPlugins.renamer-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.samodostal-image-nvim
+- vimPlugins.searchbox-nvim
+- vimPlugins.smart-open-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-live-grep-args-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-zf-native-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 65 packages built:
+
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.autosave-nvim
+- vimPlugins.base46
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.codewindow-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.darkearth-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.git-worktree-nvim
+- vimPlugins.guard-collection
+- vimPlugins.guard-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lispdocs-nvim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.litee-filetree-nvim
+- vimPlugins.litee-symboltree-nvim
+- vimPlugins.lsp_extensions-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mind-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.muren-nvim
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-dart
+- vimPlugins.neotest-deno
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-foundry
+- vimPlugins.neotest-go
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-gradle
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.neotest-scala
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-FeMaco-lua
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-fzf-commands
+- vimPlugins.nvim-nonicons
+- vimPlugins.nvim-paredit
+- vimPlugins.nvim-rip-substitute
+- vimPlugins.package-info-nvim
+- vimPlugins.parpar-nvim
+- vimPlugins.popup-nvim
+- vimPlugins.qmk-nvim
+- vimPlugins.renamer-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.samodostal-image-nvim
+- vimPlugins.searchbox-nvim
+- vimPlugins.smart-open-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-live-grep-args-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-zf-native-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 65 packages built:
+
+- vimPlugins.LazyVim
+- vimPlugins.SpaceVim
+- vimPlugins.autosave-nvim
+- vimPlugins.base46
+- vimPlugins.cheatsheet-nvim
+- vimPlugins.codewindow-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.darkearth-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fzf-lsp-nvim
+- vimPlugins.git-worktree-nvim
+- vimPlugins.guard-collection
+- vimPlugins.guard-nvim
+- vimPlugins.legendary-nvim
+- vimPlugins.lispdocs-nvim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.litee-filetree-nvim
+- vimPlugins.litee-symboltree-nvim
+- vimPlugins.lsp_extensions-nvim
+- vimPlugins.lspcontainers-nvim
+- vimPlugins.mind-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.muren-nvim
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-dart
+- vimPlugins.neotest-deno
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-foundry
+- vimPlugins.neotest-go
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-gradle
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.neotest-scala
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-FeMaco-lua
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-fzf-commands
+- vimPlugins.nvim-nonicons
+- vimPlugins.nvim-paredit
+- vimPlugins.nvim-rip-substitute
+- vimPlugins.package-info-nvim
+- vimPlugins.parpar-nvim
+- vimPlugins.popup-nvim
+- vimPlugins.qmk-nvim
+- vimPlugins.renamer-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.samodostal-image-nvim
+- vimPlugins.searchbox-nvim
+- vimPlugins.smart-open-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-live-grep-args-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-zf-native-nvim
+- vimPluginsUpdater

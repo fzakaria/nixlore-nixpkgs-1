@@ -1,49 +1,43 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] virtualisation/oci-image: use system.build.image
-Date: Tue, 26 Nov 2024 16:45:58 +0000
-Message-ID: <359339.patch.d8410d8366d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] virtualisation/kubevirt: use system.build.image
+Date: Tue, 26 Nov 2024 16:45:59 +0000
+Message-ID: <359339.patch.6d50a8c57fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <359339@nixpkgs.nixlore.dev>
 References: <359339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/d8410d8366d3be9510dad6f7d111aa0a352fb21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/6d50a8c57fa2b2739dbeedca072abb35f3e3cab7
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/oci-image.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/kubevirt.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/oci-image.nix b/nixos/modules/virtualisation/oci-image.nix
-index fe286853de81..1856b16f3d17 100644
---- a/nixos/modules/virtualisation/oci-image.nix
-+++ b/nixos/modules/virtualisation/oci-image.nix
-@@ -9,7 +9,10 @@ let
-   cfg = config.oci;
- in
+diff --git a/nixos/modules/virtualisation/kubevirt.nix b/nixos/modules/virtualisation/kubevirt.nix
+index b67384502989..5e855d3af06e 100644
+--- a/nixos/modules/virtualisation/kubevirt.nix
++++ b/nixos/modules/virtualisation/kubevirt.nix
+@@ -8,6 +8,7 @@
  {
--  imports = [ ./oci-common.nix ];
-+  imports = [
-+    ./oci-common.nix
+   imports = [
+     ../profiles/qemu-guest.nix
 +    ../image/file-options.nix
-+  ];
+   ];
  
    config = {
-     # Use a priority just below mkOptionDefault (1500) instead of lib.mkDefault
-@@ -17,10 +20,14 @@ in
-     virtualisation.diskSize = lib.mkOverride 1490 (8 * 1024);
-     virtualisation.diskSizeAutoSupported = false;
+@@ -27,8 +28,12 @@
+     services.cloud-init.enable = true;
+     systemd.services."serial-getty@ttyS0".enable = true;
  
-+    system.nixos.tags = [ "oci" ];
++    system.nixos.tags = [ "kubevirt" ];
 +    image.extension = "qcow2";
-+    system.build.image = config.system.build.OCIImage;
-     system.build.OCIImage = import ../../lib/make-disk-image.nix {
-       inherit config lib pkgs;
-       inherit (config.virtualisation) diskSize;
-       name = "oci-image";
-+      baseName = config.image.baseName;
-       configFile = ./oci-config-user.nix;
++    system.build.image = config.system.build.kubevirtImage;
+     system.build.kubevirtImage = import ../../lib/make-disk-image.nix {
+       inherit lib config pkgs;
++      inherit (config.image) baseName;
        format = "qcow2";
-       partitionTableType = if cfg.efi then "efi" else "legacy";
+     };
+   };

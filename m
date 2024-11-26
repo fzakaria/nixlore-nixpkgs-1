@@ -1,17 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.smart-open-nvim: add ripgrep patch
-Date: Tue, 26 Nov 2024 16:41:01 +0000
-Message-ID: <359333.c2501365862@nixpkgs.nixlore.dev>
-In-Reply-To: <359333@nixpkgs.nixlore.dev>
-References: <359333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] patroni: 4.0.3 -> 4.0.4
+Date: Tue, 26 Nov 2024 16:41:05 +0000
+Message-ID: <359334.c2501366025@nixpkgs.nixlore.dev>
+In-Reply-To: <359334@nixpkgs.nixlore.dev>
+References: <359334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359333#issuecomment-2501365862
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359334#issuecomment-2501366025
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is just for the plugin to see ripgrep ? I hope to merge #358587 sometime soon, so maybe now is a good time to stop patching the plugins (with all the problems it entails) and assume that in the future `autowrapRuntimeDeps` would be enabled by default ?
+## `nixpkgs-review` result
 
-Just looked at patch closer, thought it was patching a /bin/rg style hard coded path... it does just look like a name.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359334`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- patroni
+- patroni.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- patroni
+- patroni.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- patroni
+- patroni.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- patroni
+- patroni.dist

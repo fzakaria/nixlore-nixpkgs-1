@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 2024-10-24 -> 2024-11-25
-Date: Tue, 26 Nov 2024 07:21:11 +0000
-Message-ID: <359070.c2499853564@nixpkgs.nixlore.dev>
-In-Reply-To: <359070@nixpkgs.nixlore.dev>
-References: <359070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] cups-kyocera-3500-4500: reorder source URLs
+Date: Tue, 26 Nov 2024 07:24:31 +0000
+Message-ID: <359082.merged.1732605871@nixpkgs.nixlore.dev>
+In-Reply-To: <359082@nixpkgs.nixlore.dev>
+References: <359082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359070#issuecomment-2499853564
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359082
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ill test that one out
+Merged into release-24.11 as 13089627c58cb73c3faf9a138bcad1d4984c2039.

@@ -1,77 +1,20 @@
-From: "phaer" <hello@phaer.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] image/images: Add remaining image modules
-Date: Tue, 26 Nov 2024 17:22:24 +0000
-Message-ID: <359345.patch.e3347c19b376@nixpkgs.nixlore.dev>
-In-Reply-To: <359345@nixpkgs.nixlore.dev>
-References: <359345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] python3Packages.python-mapnik: mark broken
+Date: Tue, 26 Nov 2024 17:24:07 +0000
+Message-ID: <359346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359345/commits/e3347c19b376a7942ae19c4f219964776bb6e871
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359346
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to achieve feature parity with nixos-generators
----
- nixos/modules/image/images.nix | 35 ++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+Bot-based backport to `staging-24.11`, triggered by a label in #355713.
 
-diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
-index 776f896f720f..84e364818adc 100644
---- a/nixos/modules/image/images.nix
-+++ b/nixos/modules/image/images.nix
-@@ -9,6 +9,7 @@ let
-   inherit (lib) types;
- 
-   imageModules = {
-+    amazon = [ ../../maintainers/scripts/ec2/amazon-image.nix ];
-     azure = [ ../virtualisation/azure-image.nix ];
-     digital-ocean = [ ../virtualisation/digital-ocean-image.nix ];
-     google-compute = [ ../virtualisation/google-compute-image.nix ];
-@@ -17,11 +18,45 @@ let
-     lxc = [ ../virtualisation/lxc-container.nix ];
-     lxc-metadata = [ ../virtualisation/lxc-image-metadata.nix ];
-     oci = [ ../virtualisation/oci-image.nix ];
-+    openstack = [ ../../maintainers/scripts/openstack/openstack-image.nix ];
-+    openstack-zfs = [ ../../maintainers/scripts/openstack/openstack-image-zfs.nix ];
-     proxmox = [ ../virtualisation/proxmox-image.nix ];
-+    proxmox-lxc = [ ../virtualisation/proxmox-lxc.nix ];
-+    qemu-efi = [ ../virtualisation/disk-image.nix ];
-+    qemu = [
-+      ../virtualisation/disk-image.nix
-+      {
-+        image.efiSupport = false;
-+      }
-+    ];
-+    raw-efi = [
-+      ../virtualisation/disk-image.nix
-+      {
-+        image.format = "raw";
-+      }
-+    ];
-+    raw = [
-+      ../virtualisation/disk-image.nix
-+      {
-+        image.format = "raw";
-+        image.efiSupport = false;
-+      }
-+    ];
-     kubevirt = [ ../virtualisation/kubevirt.nix ];
-     vagrant-virtualbox = [ ../virtualisation/vagrant-virtualbox-image.nix ];
-     virtualbox = [ ../virtualisation/virtualbox-image.nix ];
-     vmware = [ ../virtualisation/vmware-image.nix ];
-+    iso = [ ../installer/cd-dvd/iso-image.nix ];
-+    iso-installer = [ ../installer/cd-dvd/installation-cd-base.nix ];
-+    sd-card = [
-+      (
-+        let
-+          module = ../. + "/installer/sd-card/sd-image-${pkgs.targetPlatform.linuxArch}.nix";
-+        in
-+        if builtins.pathExists module then module else throw "The module ${module} does not exist."
-+      )
-+    ];
-+    kexec = [ ../installer/netboot/netboot-minimal.nix ];
-   };
-   imageConfigs = lib.mapAttrs (
-     name: modules:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359346
+base-commit: 5d345aeb972ed88a8ed9e092cffa09765ef701c3

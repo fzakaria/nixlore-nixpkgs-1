@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: 2.4.1 -> 2.5.0
-Date: Tue, 26 Nov 2024 21:28:14 +0000
-Message-ID: <356649.c2501967760@nixpkgs.nixlore.dev>
-In-Reply-To: <356649@nixpkgs.nixlore.dev>
-References: <356649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
+Date: Tue, 26 Nov 2024 22:10:33 +0000
+Message-ID: <357053.c2502035614@nixpkgs.nixlore.dev>
+In-Reply-To: <357053@nixpkgs.nixlore.dev>
+References: <357053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356649#issuecomment-2501967760
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2502035614
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke on musl due to -Werror now being forcibly enabled.  Fix is https://github.com/NixOS/nixpkgs/pull/359425.
+> As the author of #257919, you might be interested in reviewing this, @Ma27?
+
+Oh absolutely, can't guarantee that I'll get to it tomorrow, though!

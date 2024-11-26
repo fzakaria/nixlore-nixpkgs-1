@@ -1,15 +1,17 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-cli: 1.0.4 -> 1.1.1
-Date: Tue, 26 Nov 2024 00:03:35 +0000
-Message-ID: <354244.merged.1732579415@nixpkgs.nixlore.dev>
-In-Reply-To: <354244@nixpkgs.nixlore.dev>
-References: <354244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: drop
+Date: Tue, 26 Nov 2024 08:30:43 +0000
+Message-ID: <354148.r2460751599@nixpkgs.nixlore.dev>
+In-Reply-To: <354148@nixpkgs.nixlore.dev>
+References: <354148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354244
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354148#pullrequestreview-2460751599
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e1a49bfa38a0b2eb483e0a9c46f5979022b037e.
+Approved.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

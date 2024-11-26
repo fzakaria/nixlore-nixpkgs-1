@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtr-exporter: 0.3.0 -> 0.4.0
-Date: Tue, 26 Nov 2024 02:57:28 +0000
-Message-ID: <359175.patch.0bed3f1cef2a@nixpkgs.nixlore.dev>
-In-Reply-To: <359175@nixpkgs.nixlore.dev>
-References: <359175@nixpkgs.nixlore.dev>
+Subject: wiki-js: ssl to database & dynamic user issue
+Date: Tue, 26 Nov 2024 03:01:11 +0000
+Message-ID: <359176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359175/commits/0bed3f1cef2a4e3320e7394e61af9b9144a7f99d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359176
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtr-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/mt/mtr-exporter/package.nix b/pkgs/by-name/mt/mtr-exporter/package.nix
-index 9c7c9bec41ea..cc807181d12a 100644
---- a/pkgs/by-name/mt/mtr-exporter/package.nix
-+++ b/pkgs/by-name/mt/mtr-exporter/package.nix
-@@ -2,13 +2,13 @@
+There are two bugs I experience during my deployment:
+
+1. There is no `ssl` option in settings.db which renders connection to a non-ssl postgresql server impossible.
+2.  Dynamic user scenario for wiki-js makes providing `environmentFile` impossible in secure way using secrets, as it must be public for wiki-js to read the content.
  
- buildGoModule rec {
-   pname = "mtr-exporter";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgumz";
-     repo = "mtr-exporter";
-     rev = version;
--    hash = "sha256-vVYdIfogXHixf1/7+uGKSxbqVmr9NeCUuNVYE07HoBw=";
-+    hash = "sha256-dMlMUjbUg05Z8FFEPwMOiHzLiHSSjV1CzKqrt/qJ6Js=";
-   };
- 
-   vendorHash = null;
+## Notify maintainers
+
+@ma27
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359176

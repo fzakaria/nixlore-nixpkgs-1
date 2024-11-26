@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] various: remove left-over rtc_cmos rootModule
-Date: Tue, 26 Nov 2024 21:04:00 +0000
-Message-ID: <359416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] various: remove left-over rtc_cmos rootModule
+Date: Tue, 26 Nov 2024 21:04:01 +0000
+Message-ID: <359416.patch.d232880c20d3@nixpkgs.nixlore.dev>
+In-Reply-To: <359416@nixpkgs.nixlore.dev>
+References: <359416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359416/commits/d232880c20d309c1bce36887d75575e7c4dd7b36
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 This is not needed anymore after
 65a50ea453edc76b3b749b16dcc442e42df08451.
-
-As discussed in https://github.com/NixOS/nixpkgs/pull/359309#issuecomment-2501846915.
-
-@Ma27
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/make-multi-disk-zfs-image.nix  | 3 +--
+ nixos/lib/make-single-disk-zfs-image.nix | 3 +--
+ nixos/modules/system/boot/kernel.nix     | 3 ---
+ pkgs/build-support/vm/default.nix        | 1 -
+ 4 files changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359416
-base-commit: 98249564145674dfdee8946ba494c9545c1bb1a7
+diff --git a/nixos/lib/make-multi-disk-zfs-image.nix b/nixos/lib/make-multi-disk-zfs-image.nix
+index 1dac232e2b8c..b2489989092a 100644
+--- a/nixos/lib/make-multi-disk-zfs-image.nix
++++ b/nixos/lib/make-multi-disk-zfs-image.nix
+@@ -236,8 +236,7 @@ let
+   image = (
+     pkgs.vmTools.override {
+       rootModules =
+-        [ "zfs" "9p" "9pnet_virtio" "virtio_pci" "virtio_blk" ] ++
+-          (pkgs.lib.optional pkgs.stdenv.hostPlatform.isx86 "rtc_cmos");
++        [ "zfs" "9p" "9pnet_virtio" "virtio_pci" "virtio_blk" ];
+       kernel = modulesTree;
+     }
+   ).runInLinuxVM (
+diff --git a/nixos/lib/make-single-disk-zfs-image.nix b/nixos/lib/make-single-disk-zfs-image.nix
+index e37b79797dca..cd65d596e051 100644
+--- a/nixos/lib/make-single-disk-zfs-image.nix
++++ b/nixos/lib/make-single-disk-zfs-image.nix
+@@ -226,8 +226,7 @@ let
+   image = (
+     pkgs.vmTools.override {
+       rootModules =
+-        [ "zfs" "9p" "9pnet_virtio" "virtio_pci" "virtio_blk" ] ++
+-        (pkgs.lib.optional pkgs.stdenv.hostPlatform.isx86 "rtc_cmos");
++        [ "zfs" "9p" "9pnet_virtio" "virtio_pci" "virtio_blk" ];
+       kernel = modulesTree;
+     }
+   ).runInLinuxVM (
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index 4854119b2538..d25a6e98497e 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -306,9 +306,6 @@ in
+           ] ++ optionals pkgs.stdenv.hostPlatform.isx86 [
+             # Misc. x86 keyboard stuff.
+             "pcips2" "atkbd" "i8042"
+-
+-            # x86 RTC needed by the stage 2 init script.
+-            "rtc_cmos"
+           ]);
+ 
+         boot.initrd.kernelModules =
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index aa504babdac5..29ae21e50c4d 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -6,7 +6,6 @@
+ , storeDir ? builtins.storeDir
+ , rootModules ?
+     [ "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_balloon" "virtio_rng" "ext4" "unix" "9p" "9pnet_virtio" "crc32c_generic" ]
+-      ++ pkgs.lib.optional pkgs.stdenv.hostPlatform.isx86 "rtc_cmos"
+ }:
+ 
+ let

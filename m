@@ -1,42 +1,26 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: support azure_data_explorer component
-Date: Tue, 26 Nov 2024 22:25:13 +0000
-Message-ID: <359438.patch.6cf30a9fcf4b@nixpkgs.nixlore.dev>
-In-Reply-To: <359438@nixpkgs.nixlore.dev>
-References: <359438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shticker-book-unwritten: fix fhsenv version
+Date: Tue, 26 Nov 2024 22:25:16 +0000
+Message-ID: <359405.c2502054971@nixpkgs.nixlore.dev>
+In-Reply-To: <359405@nixpkgs.nixlore.dev>
+References: <359405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359438/commits/6cf30a9fcf4b306607d850e9685c07f2dac284d4
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359405#issuecomment-2502054971
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 905aa1838a7c..1536208ec849 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -352,7 +352,10 @@
-       paho-mqtt_1
-     ];
-     "azure_data_explorer" = ps: with ps; [
--    ]; # missing inputs: azure-kusto-data azure-kusto-ingest
-+      azure-kusto-data
-+      azure-kusto-ingest
-+    ]
-+    ++ azure-kusto-data.optional-dependencies.aio;
-     "azure_devops" = ps: with ps; [
-       aioazuredevops
-     ];
-@@ -5125,6 +5128,7 @@
-     "awair"
-     "aws"
-     "axis"
-+    "azure_data_explorer"
-     "azure_devops"
-     "azure_event_hub"
-     "backup"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359405`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shticker-book-unwritten

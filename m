@@ -1,39 +1,15 @@
-From: "wxt" <3264117476@qq.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] abuild: 3.13.0 -> 3.14.1
-Date: Tue, 26 Nov 2024 12:36:17 +0000
-Message-ID: <359271.patch.6ab2c6b578f8@nixpkgs.nixlore.dev>
-In-Reply-To: <359271@nixpkgs.nixlore.dev>
-References: <359271@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.findlib:?= =?utf-8?q?_1.9.7_=E2=86=92_1.9.8?=
+Date: Tue, 26 Nov 2024 12:36:35 +0000
+Message-ID: <359266.merged.1732624595@nixpkgs.nixlore.dev>
+In-Reply-To: <359266@nixpkgs.nixlore.dev>
+References: <359266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359271/commits/6ab2c6b578f84573226d1b548f9398be2e750b68
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359266
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/abuild/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ab/abuild/package.nix b/pkgs/by-name/ab/abuild/package.nix
-index 19a76208d52e..a6ad5b1f90bb 100644
---- a/pkgs/by-name/ab/abuild/package.nix
-+++ b/pkgs/by-name/ab/abuild/package.nix
-@@ -17,14 +17,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "abuild";
--  version = "3.13.0";
-+  version = "3.14.1";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.alpinelinux.org";
-     owner = "alpine";
-     repo = "abuild";
-     rev = finalAttrs.version;
--    hash = "sha256-xVxgcBchGfeVo1cgP9iVsWjZ6SHVN6R8zWaE1k3DcXQ=";
-+    hash = "sha256-gNmje4USaklwmsVGs4NMFoharEk2syCmDdQ/SCSMKsI=";
-   };
- 
-   buildInputs = [
+Merged into release-24.11 as 397e5167bd8df73841f3b5c886a693ef7b275b91.

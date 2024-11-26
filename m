@@ -1,17 +1,16 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-bitcoinlib: rename from bitcoinlib
-Date: Tue, 26 Nov 2024 17:07:34 +0000
-Message-ID: <358492.r2462213700@nixpkgs.nixlore.dev>
-In-Reply-To: <358492@nixpkgs.nixlore.dev>
-References: <358492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.5.0 -> 0.5.1
+Date: Tue, 26 Nov 2024 17:32:19 +0000
+Message-ID: <358151.c2501548414@nixpkgs.nixlore.dev>
+In-Reply-To: <358151@nixpkgs.nixlore.dev>
+References: <358151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358492#pullrequestreview-2462213700
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358151#issuecomment-2501548414
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #359348

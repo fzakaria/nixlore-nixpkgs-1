@@ -1,91 +1,103 @@
-From: "Lucas Bergman" <lucas@bergmans.us>
+From: "jalil-salame" <jalil-salame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] moneydance: fix GTK crash
-Date: Tue, 26 Nov 2024 20:51:46 +0000
-Message-ID: <359411.patch.ccd13f2bf611@nixpkgs.nixlore.dev>
-In-Reply-To: <359411@nixpkgs.nixlore.dev>
-References: <359411@nixpkgs.nixlore.dev>
+Subject: Home Assistant causes issues with NGINX's zstd compression
+Date: Tue, 26 Nov 2024 20:52:45 +0000
+Message-ID: <359412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359411/commits/ccd13f2bf611e7a980ab59c53e5aeff0e25f11e0
-X-GitHub-Login: lucasbergman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359412
+X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a bug reported to me offline. When running without GDK/GTK
-environment setup (e.g. under Plasma where XDG_DATA_DIRS doesn't point
-to any GLib schema paths), the JVM would crash with the error: No
-GSettings schemas are installed on the system.
----
- pkgs/by-name/mo/moneydance/package.nix | 31 +++++++++++++++++++-------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-index 1e51dae9ae47..befa8b5fd7ee 100644
---- a/pkgs/by-name/mo/moneydance/package.nix
-+++ b/pkgs/by-name/mo/moneydance/package.nix
-@@ -1,9 +1,11 @@
- {
-   lib,
-   stdenv,
-+  buildPackages,
-   fetchzip,
-   makeWrapper,
-   openjdk23,
-+  wrapGAppsHook3,
-   jvmFlags ? [ ],
- }:
- let
-@@ -20,8 +22,25 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-wwSb3CuhuXB4I9jq+TpLPbd1k9UzqQbAaZkGKgi+nns=";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  # We must use wrapGAppsHook (since Java GUIs on Linux use GTK), but by
-+  # default that uses makeBinaryWrapper which doesn't support flags that need
-+  # quoting: <https://github.com/NixOS/nixpkgs/issues/330471>. Thanks to
-+  # @Artturin for the tip to override the wrapper generator.
-+  nativeBuildInputs = [
-+    makeWrapper
-+    (buildPackages.wrapGAppsHook3.override { makeWrapper = buildPackages.makeShellWrapper; })
-+  ];
-   buildInputs = [ jdk ];
-+  dontWrapGApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/libexec $out/bin
-+    cp -p $src/lib/* $out/libexec/
-+
-+    runHook postInstall
-+  '';
- 
-   # Note the double escaping in the call to makeWrapper. The escapeShellArgs
-   # call quotes each element of the flags list as a word[1] and returns a
-@@ -31,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   #
-   # 1. https://www.gnu.org/software/bash/manual/html_node/Word-Splitting.html
-   # 2. https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh
--  installPhase =
-+  postFixup =
-     let
-       finalJvmFlags = [
-         "-client"
-@@ -42,14 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
-       ] ++ jvmFlags ++ [ "Moneydance" ];
-     in
-     ''
--      runHook preInstall
--
--      mkdir -p $out/libexec $out/bin
--      cp -p $src/lib/* $out/libexec/
-+      # This is in postFixup because gappsWrapperArgs is generated in preFixup
-       makeWrapper ${jdk}/bin/java $out/bin/moneydance \
-+        "''${gappsWrapperArgs[@]}" \
-         --add-flags ${lib.escapeShellArg (lib.escapeShellArgs finalJvmFlags)}
--
--      runHook postInstall
-     '';
- 
-   passthru = {
+When using `home-assistant` and `nginx` with `zstd` compression, `nginx`'s service worker becomes unresposive once a request is made to `home-assistant`.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Enable `home-assistant` with `nginx` as a reverse proxy:
+   ```nix
+   {
+     services = {
+       home-assistant = {
+         enable = true;
+         config = {
+           default_config = { };
+           http = {
+             server_host = [ "127.0.0.1" ];
+             trusted_proxies = [ "127.0.0.1" ];
+             use_x_forwarded_for = true;
+           };
+         };
+       };
+       nginx = {
+         enable = true;
+         recommendedProxySettings = true;
+         recommendedZstdSettings = true;
+         virtualHosts."example.org" = {
+           extraConfig = # nginx
+             ''
+               proxy_buffering off;
+             '';
+           locations."/" = {
+             proxyPass = "http://127.0.0.1:8123";
+             proxyWebsockets = true;
+           };
+         };
+       };
+     };
+   }
+   ```
+2. Make a request to `home-assistant`
+3. Watch the `nginx` process go up to 100% CPU consumption.
+4. Restarting `nginx` fixes it temporarily but a new request to `home-assistant` causes the spinloop to happen again.
+5. Add `zstd off;` to `home-assistant`'s `virtualHosts.extraConfig` and watch the problem go away.
+
+## Expected behavior
+
+I wanted a warning or some documentation indicating that `zstd` and `home-assistant` did not work well together.
+
+## Additional context
+
+- Core dumping the `nginx` worker process shows it is stuck during `zstd` compresssion.
+- I came across this when I installed `home-assistant` on a server that had `harmonia` on it, but `harmonia` as of [a recent commit](https://github.com/nix-community/harmonia/commit/d5a1ad2866b1b5611e12e9cc178a70f60b95932c) no longer needs `zstd` compression.
+
+## Metadata
+```console
+❯ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.60, NixOS, 24.11 (Vicuna), 24.11.20241123.0c58267`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/jalil/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/jalil/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/jalil/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/jalil/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/j6f86lyxvw2iig2vxzgd4aib0r6jf0z7-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/fnbr9s78sy4islw83vsaf0hgf88hih5v-source`
+```
+## Notify maintainers
+
+- `nginx`: @fpletz @RaitoBezarius @dasJ @Conni2461
+- `home-assistant`: @fabaff @mweinelt @Mic92
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359412

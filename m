@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [Backport release-24.05] chromium: fetch src, {ungoogled-,}chromium,chromedriver: 130.0.6723.116 -> 131.0.6778.85, chromedriver: build from source
-Date: Tue, 26 Nov 2024 14:50:34 +0000
-Message-ID: <357925.merged.1732632634@nixpkgs.nixlore.dev>
-In-Reply-To: <357925@nixpkgs.nixlore.dev>
-References: <357925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teleport_15: 15.4.21 -> 15.4.22, teleport_16: 16.4.6 -> 16.4.8, teleport_17: init at 17.0.1
+Date: Tue, 26 Nov 2024 16:21:45 +0000
+Message-ID: <358048.r2462054048@nixpkgs.nixlore.dev>
+In-Reply-To: <358048@nixpkgs.nixlore.dev>
+References: <358048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357925
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358048#pullrequestreview-2462054048
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 6f6076c37180ea3a916f84928cf3a714c5207a30.
+Approved.
+
+Reviewed-by: justinas <justinas@users.noreply.github.com>

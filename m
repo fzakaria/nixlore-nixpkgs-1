@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "geekodour" <geekodour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.ocrmypdf: 16.5.0 -> 16.6.2
-Date: Mon, 25 Nov 2024 22:00:01 +0000
-Message-ID: <352270.merged.1732572001@nixpkgs.nixlore.dev>
-In-Reply-To: <352270@nixpkgs.nixlore.dev>
-References: <352270@nixpkgs.nixlore.dev>
+Subject: Re: IMAP error: unexpected EOF when syncing but not when listing
+Date: Tue, 26 Nov 2024 05:00:41 +0000
+Message-ID: <352446.c2499663173@nixpkgs.nixlore.dev>
+In-Reply-To: <352446@nixpkgs.nixlore.dev>
+References: <352446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352270
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352446#issuecomment-2499663173
+X-GitHub-Login: geekodour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d225878f0f482617b5388450932ade6ec6927149.
+I got the same error, any resolutions @sjoerdtimmer ?
+
+EDIT: It seems like it's a network issue, you do it enough number of times, it'll finish or you can have the command run in loop till exit code 0 aswell. my current workaround.

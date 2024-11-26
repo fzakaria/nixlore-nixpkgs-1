@@ -1,145 +1,47 @@
-From: "clement" <clement.jvdm@gmail.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pygerber: init at 2.4.2
-Date: Tue, 26 Nov 2024 22:24:09 +0000
-Message-ID: <359437.patch.a7229e079357@nixpkgs.nixlore.dev>
-In-Reply-To: <359437@nixpkgs.nixlore.dev>
-References: <359437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: support azure_data_explorer component
+Date: Tue, 26 Nov 2024 22:25:10 +0000
+Message-ID: <359438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359437/commits/a7229e0793572c3ab7d8b47a6ecd0a5ad097b70e
-X-GitHub-Login: clemjvdm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359438
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pygerber/default.nix       | 106 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygerber/default.nix
+Required adding python3Packages.azure-kusto-{data,ingest}. For some reason, the ingest package is not able to be built from the PyPi source, so it's built from the Github source. Shouldn't be an issue, though. I ran `home-assistant-component-tests.azure_data_explorer`(manually, wasn't picked up by nixpkgs-review for some reason) and it worked perfectly.
 
-diff --git a/pkgs/development/python-modules/pygerber/default.nix b/pkgs/development/python-modules/pygerber/default.nix
-new file mode 100644
-index 000000000000..d0c0690bc5b4
---- /dev/null
-+++ b/pkgs/development/python-modules/pygerber/default.nix
-@@ -0,0 +1,106 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  # build-system
-+  poetry-core,
-+
-+  # dependencies
-+  numpy,
-+  click,
-+  pillow,
-+  pydantic,
-+  pyparsing,
-+  typing-extensions,
-+
-+  # optional dependencies
-+  pygls,
-+  lsprotocol,
-+  drawsvg,
-+  pygments,
-+  shapely,
-+
-+  # test
-+  filelock,
-+  dulwich,
-+  tzlocal,
-+  pytest-xdist,
-+  pytest-cov,
-+  pytest-lsp,
-+  pytest-asyncio,
-+  pytest-mock,
-+  pytestCheckHook,
-+
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pygerber";
-+  version = "2.4.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "Argmaster";
-+    repo = "pygerber";
-+    tag = "v${version}";
-+    hash = "sha256-N+9I59WiWXSXr7RrPzb7GFSqfjrd0q51AzalNFV4xEQ=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+  dependencies = [
-+    numpy
-+    click
-+    pillow
-+    pydantic
-+    pyparsing
-+    typing-extensions
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    language_server = [
-+      pygls
-+      lsprotocol
-+    ];
-+    svg = [ drawsvg ];
-+    pygments = [ pygments ];
-+    shapely = [ shapely ];
-+    all = [
-+      pygls
-+      lsprotocol
-+      drawsvg
-+      pygments
-+      shapely
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-cov
-+    pytest-xdist
-+    pytest-lsp
-+    pytest-mock
-+    pytestCheckHook
-+    tzlocal
-+    drawsvg
-+    dulwich
-+    filelock
-+  ];
-+
-+  disabledTestPaths = [
-+    # require network access
-+    "test/gerberx3/test_assets.py"
-+    "test/gerberx3/test_language_server/tests.py"
-+  ];
-+
-+  pythonImportsCheck = [ "pygerber" ];
-+
-+  meta = {
-+    description = "Implementation of the Gerber X3/X2 format, based on Ucamco's The Gerber Layer Format Specification";
-+    homepage = "https://github.com/Argmaster/pygerber";
-+    changelog = "https://argmaster.github.io/pygerber/stable/Changelog.html";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ clemjvdm ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5dfba3db4565..a213f0ad897f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10414,6 +10414,8 @@ self: super: with self; {
- 
-   pygelf = callPackage ../development/python-modules/pygelf { };
- 
-+  pygerber = callPackage ../development/python-modules/pygerber { };
-+
-   pygments-style-github = callPackage ../development/python-modules/pygments-style-github { };
- 
-   pygnmi = callPackage ../development/python-modules/pygnmi { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359438
+base-commit: 14824c32cbc4f1b6f30be5249baf40d3ebba54a0

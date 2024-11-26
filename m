@@ -1,47 +1,109 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ml-collections: 0.1.1 -> 1.0.0
-Date: Tue, 26 Nov 2024 12:15:51 +0000
-Message-ID: <359265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ml-collections: 0.1.1 -> 1.0.0
+Date: Tue, 26 Nov 2024 12:15:52 +0000
+Message-ID: <359265.patch.4c3cd1c677f6@nixpkgs.nixlore.dev>
+In-Reply-To: <359265@nixpkgs.nixlore.dev>
+References: <359265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359265/commits/4c3cd1c677f6bc8a28183a75636fba19005ecf7f
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/ml-collections/default.nix | 61 +++++++++----------
+ 1 file changed, 28 insertions(+), 33 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359265
-base-commit: 2c74543896c2359242395a99f00c1897e0131c22
+diff --git a/pkgs/development/python-modules/ml-collections/default.nix b/pkgs/development/python-modules/ml-collections/default.nix
+index 2efd63acb78b..48b044eb27ad 100644
+--- a/pkgs/development/python-modules/ml-collections/default.nix
++++ b/pkgs/development/python-modules/ml-collections/default.nix
+@@ -2,58 +2,53 @@
+   absl-py,
+   buildPythonPackage,
+   contextlib2,
+-  fetchPypi,
++  fetchFromGitHub,
+   fetchurl,
+   lib,
+   pyyaml,
++  six,
++  setuptools,
++  flit-core,
++  pytestCheckHook,
++  pytest-xdist,
+ }:
+ 
+-let
+-  requirements = fetchurl {
+-    url = "https://raw.githubusercontent.com/google/ml_collections/7f749a281c69f9d0b339c05ecb94b80d95029f25/requirements.txt";
+-    sha256 = "1xb351hiscj4zmajfkql3swpacdp6lmz8iwdvwwdx2zqw9a62zps";
+-  };
+-  requirements-test = fetchurl {
+-    url = "https://raw.githubusercontent.com/google/ml_collections/7f749a281c69f9d0b339c05ecb94b80d95029f25/requirements-test.txt";
+-    sha256 = "0r457k2nrg5jkf093r0x29yf8xwy6l7jxi6al0fh7mmnfrhr9cb1";
+-  };
+-in
+ buildPythonPackage rec {
+   pname = "ml-collections";
+-  version = "0.1.1";
+-  format = "setuptools";
++  version = "1.0.0";
++  pyproject = true;
++  build-system = [ flit-core ];
+ 
+-  # ml-collections does not have any git release tags. See https://github.com/google/ml_collections/issues/8.
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "ml_collections";
+-    hash = "sha256-P+/McuxDOqHl0yMHo+R0u7Z/QFvoFOpSohZr/J2+aMw=";
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "ml_collections";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QUhwkfffjA6gKd6lTmEgnnoUeJOu82mfFPBta9/iebg=";
+   };
+ 
+-  # The pypi source archive does not include requirements.txt or
+-  # requirements-test.txt. See https://github.com/google/ml_collections/issues/7.
+-  postPatch = ''
+-    cp ${requirements} requirements.txt
+-    cp ${requirements-test} requirements-test.txt
+-  '';
+-
+-  propagatedBuildInputs = [
++  dependencies = [
++    six
+     absl-py
+     contextlib2
+     pyyaml
+   ];
+ 
+-  # The official test suite uses bazel. With pytestCheckHook there are name
+-  # conflicts between files and tests have assumptions that are broken by the
+-  # nix-build environment, eg. re module names and __file__ attributes.
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-xdist
++  ];
++
++  pytestFlagsArray = [
++    "ml_collections/"
++    "--ignore=ml_collections/config_dict/examples/examples_test.py" # From github workflows
++  ];
+ 
+   pythonImportsCheck = [ "ml_collections" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "ML Collections is a library of Python collections designed for ML usecases";
+     homepage = "https://github.com/google/ml_collections";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ samuela ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ samuela ];
+   };
+ }

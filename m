@@ -1,40 +1,56 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Cinnamon updates 2024-11-26
-Date: Tue, 26 Nov 2024 13:30:50 +0000
-Message-ID: <359288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] xdg-desktop-portal-xapp: 1.0.9 -> 1.1.0
+Date: Tue, 26 Nov 2024 13:30:51 +0000
+Message-ID: <359288.patch.c466c2294539@nixpkgs.nixlore.dev>
+In-Reply-To: <359288@nixpkgs.nixlore.dev>
+References: <359288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359288/commits/c466c229453905d84f0bc3258eda525d91feb7ed
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the "Linux Mint" Cinnamon theme is removed in mint-themes 2.1.9, if you are choosing the "Mint-X" style in cinnamon-settings, it will now use "Mint-X" as the Cinnamon theme (instead of  "Linux Mint").
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.0.9...1.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359288
-base-commit: dbe9f44ceb4a5c7cda2ac2e53a01e7842adddb03
+ pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
+index 7180e6992e91..3adb978f0d4e 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
+@@ -10,17 +10,18 @@
+ , gsettings-desktop-schemas
+ , mate
+ , xdg-desktop-portal
++, xapp
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-xapp";
+-  version = "1.0.9";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xdg-desktop-portal-xapp";
+     rev = version;
+-    hash = "sha256-4U8d9lQxMHQ2XYXnNCQjrNup8z14Q8Ke1Bkf09AVM6k=";
++    hash = "sha256-9v0faB5HhUUPXOWDDyTUPaPwzMjhqdiAyuv9kM4mm2Q=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,6 +43,11 @@ stdenv.mkDerivation rec {
+     "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
+   ];
+ 
++  preFixup = ''
++    # For xfce4-set-wallpaper
++    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ xapp ]}")
++  '';
++
+   meta = with lib; {
+     description = "Backend implementation for xdg-desktop-portal for Cinnamon, MATE, Xfce";
+     homepage = "https://github.com/linuxmint/xdg-desktop-portal-xapp";

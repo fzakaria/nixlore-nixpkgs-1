@@ -1,49 +1,80 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlline: init at 1.12
-Date: Tue, 26 Nov 2024 10:39:21 +0000
-Message-ID: <359236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlline: init at 1.12
+Date: Tue, 26 Nov 2024 10:39:22 +0000
+Message-ID: <359236.patch.abe6f1d91b14@nixpkgs.nixlore.dev>
+In-Reply-To: <359236@nixpkgs.nixlore.dev>
+References: <359236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359236/commits/abe6f1d91b142594f165e07929b8d49dc7bf9520
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CLI for various DBMS via JDMC
-https://github.com/julianhyde/sqlline
-https://github.com/julianhyde/sqlline/releases/tag/sqlline-1.12.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/sqlline/package.nix | 55 +++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/sq/sqlline/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359236
-base-commit: de5658c9e4d0d47a03c8fd91c1ff7e5a368d3ac5
+diff --git a/pkgs/by-name/sq/sqlline/package.nix b/pkgs/by-name/sq/sqlline/package.nix
+new file mode 100644
+index 000000000000..440187d1f060
+--- /dev/null
++++ b/pkgs/by-name/sq/sqlline/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  maven,
++  fetchFromGitHub,
++  makeWrapper,
++  jre,
++  docbook_xml_dtd_42,
++}:
++
++maven.buildMavenPackage rec {
++  pname = "sqlline";
++  version = "1.12.0";
++
++  src = fetchFromGitHub {
++    owner = "julianhyde";
++    repo = "sqlline";
++    tag = "sqlline-${version}";
++    hash = "sha256-rUlGtMgTfhciQVif0KaUcuY28wh+PrHsKen8qODom24=";
++  };
++
++  mvnHash = "sha256-9qDzc6TRn9Yv3/nTATZgP6J+PTZEZCN1et/3GrRb7X4=";
++
++  nativeBuildInputs = [
++    makeWrapper
++    docbook_xml_dtd_42
++  ];
++
++  mvnParameters = "-DskipTests";
++
++  # Patch the DOCTYPE declaration in manual.xml
++  postPatch = ''
++    substituteInPlace src/docbkx/manual.xml \
++      --replace-fail "https://docbook.org/xml/4.2/docbookx.dtd" "${docbook_xml_dtd_42}/xml/dtd/docbook/docbookx.dtd" \
++      --replace-fail 'PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN"' 'PUBLIC "-//OASIS//DTD DocBook XML V4.2//EN"'
++  '';
++
++  buildOffline = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    install -D target/sqlline-${version}-jar-with-dependencies.jar $out/share/java/sqlline-${version}.jar
++    makeWrapper ${jre}/bin/java $out/bin/sqlline \
++      --add-flags "-jar $out/share/java/sqlline-${version}.jar"
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Shell for issuing SQL to relational databases via JDBC";
++    homepage = "https://github.com/julianhyde/sqlline";
++    mainProgram = "sqlline";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ taranarmo ];
++  };
++}

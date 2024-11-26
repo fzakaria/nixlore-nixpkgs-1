@@ -1,16 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.65.0 -> 1.66.0
+Subject: [PATCH 1/1] prometheus-redis-exporter: 1.65.0 -> 1.66.0
 Date: Tue, 26 Nov 2024 21:01:10 +0000
-Message-ID: <359110.c2501926787@nixpkgs.nixlore.dev>
-In-Reply-To: <359110@nixpkgs.nixlore.dev>
-References: <359110@nixpkgs.nixlore.dev>
+Message-ID: <359415.patch.87d3ec4ce535@nixpkgs.nixlore.dev>
+In-Reply-To: <359415@nixpkgs.nixlore.dev>
+References: <359415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359110#issuecomment-2501926787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359415/commits/87d3ec4ce53556638b51add1d6ffca73fb1b4484
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359415
+(cherry picked from commit 73c88140ed0c15026532a3568b8fcffddf9636a3)
+---
+ pkgs/servers/monitoring/prometheus/redis-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/redis-exporter.nix b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
+index 9a9806ef821b..8197f3d08b95 100644
+--- a/pkgs/servers/monitoring/prometheus/redis-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/redis-exporter.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "redis_exporter";
+-  version = "1.65.0";
++  version = "1.66.0";
+ 
+   src = fetchFromGitHub {
+     owner = "oliver006";
+     repo = "redis_exporter";
+     rev = "v${version}";
+-    sha256 = "sha256-koUvcWd5AWhkxIfMJc0YOHaurO4evf83xn+bBCbyiPY=";
++    sha256 = "sha256-y+SZedMYxO0AMSjA5sCz9ynY1N537PCJ8LT3Mx1N4eA=";
+   };
+ 
+-  vendorHash = "sha256-gTxNuqaGpigtRwYIU69woebze0QoLZE+ArROUsQAUwA=";
++  vendorHash = "sha256-b3rvF91f/JoAAY6vut+NUCbuQAf2XsQn/n5mVLPnIoU=";
+ 
+   ldflags = [
+     "-X main.BuildVersion=${version}"

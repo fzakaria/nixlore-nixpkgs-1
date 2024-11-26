@@ -1,63 +1,47 @@
-From: "MacDefender" <MacDefender@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gqmqtt
-Date: Tue, 26 Nov 2024 14:31:35 +0000
-Message-ID: <359302@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.15.6_=E2=86=92_0.15.7?=
+Date: Tue, 26 Nov 2024 14:37:03 +0000
+Message-ID: <359303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359302
-X-GitHub-Login: MacDefender
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359303
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Per upstream [release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.15.7) there are a few build related changes, but none that should affect this derivation.
 
-USB serial to MQTT bridge for GQ GMC-500+ Geiger Counter
+## Things done
 
-## Metadata
-
-* homepage URL:
-* source URL: https://github.com/klumw/gqmqtt
-* license: Apache-2.0
-* platforms: unix, linux, darwin, ...
-
-## Additional notes
-I've managed to add it to my own installation with a default.nix file with the following content. I just startet using nix(-darwin) a few weeks ago and this might be wrong/incorrect in many ways. Maybe others love to use gqmqtt too so having it as a normal package might be good.
-```
-  { pkgs ? import <nixpkgs> {} }:
-   pkgs.stdenv.mkDerivation {
-     pname = "gqmqtt";
-     version = "0.2.0-alpha";
-     src = pkgs.fetchFromGitHub {
-       owner = "klumw";
-       repo = "gqmqtt";
-       rev = "v0.2.0-alpha";
-       sha256 = "4FV2Z3eow69v/Z6sfVfJew/N8ceiXX+JtvLidmiysPk=";
-     };
-     preConfigure = ''
-        export HOME=$(mktemp -d)
-    '';
-     buildInputs = [ pkgs.go ];
-     buildPhase = ''
-         go build -o gqmqtt
-     '';
-     installPhase = ''
-       mkdir -p $out/bin
-       cp  gqmqtt $out/bin
-     '';
-   }
-
-```
----
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359302
+GitHub: https://github.com/NixOS/nixpkgs/pull/359303
+base-commit: 3ecd1bade7a69909de83709fbdec4d3af5a5d251

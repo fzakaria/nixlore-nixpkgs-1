@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-python.vscode-pylance: 2024.10.1 -> 2024.11.3
-Date: Tue, 26 Nov 2024 19:46:17 +0000
-Message-ID: <359384.patch.0accd91c9584@nixpkgs.nixlore.dev>
-In-Reply-To: <359384@nixpkgs.nixlore.dev>
-References: <359384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acpica-tools: 20240827 -> R09_27_24
+Date: Tue, 26 Nov 2024 19:51:02 +0000
+Message-ID: <359277.rc1859144795@nixpkgs.nixlore.dev>
+In-Reply-To: <359277.patch.752355049b45@nixpkgs.nixlore.dev>
+References: <359277@nixpkgs.nixlore.dev> <359277.patch.752355049b45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359384/commits/0accd91c958407fc58a4fa4eb61fe6ea0cb0bccf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359277#discussion_r1859144795
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-python.vscode-pylance/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ac/acpica-tools/package.nix b/pkgs/by-name/ac/acpica-tools/package.nix
+> @@ -46,11 +51,20 @@ stdenv.mkDerivation rec {
+>  
+>    installFlags = [ "PREFIX=${placeholder "out"}" ];
+>  
+> -  meta = with lib; {
+> +  passthru.updateScript = nix-update-script { };
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-index 664c6b791556..a323b090953f 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "vscode-pylance";
-     publisher = "MS-python";
--    version = "2024.10.1";
--    hash = "sha256-rSgPTF7RtrR2lgp++uKfT9tYx4AKqW3qjBvPUZpw52s=";
-+    version = "2024.11.3";
-+    hash = "sha256-EVZSIALg6e1BdJNriGznJ3zxMKwU0QEbPiNPMmxeLbU=";
-   };
- 
-   buildInputs = [ pyright ];
+I'm not opposed to it, but I don't think it's related to nixfmt. Please move that to a separate commit.

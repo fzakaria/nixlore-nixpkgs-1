@@ -1,61 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.libtmux: 0.37.0 -> 0.39.0
-Date: Tue, 26 Nov 2024 20:12:23 +0000
-Message-ID: <359392.patch.00b2dcce8394@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tmuxp: 1.47.0 -> 1.49.0
+Date: Tue, 26 Nov 2024 20:12:24 +0000
+Message-ID: <359392.patch.73ff1cbe8952@nixpkgs.nixlore.dev>
 In-Reply-To: <359392@nixpkgs.nixlore.dev>
 References: <359392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359392/commits/00b2dcce8394de57bac90623c9fac13d274fb7ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359392/commits/73ff1cbe89521f0c4bd13e7313a867f3e08f84b8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tmux-python/libtmux/compare/refs/tags/v0.37.0...v0.39.0
-
-Changelog: https://github.com/tmux-python/libtmux/raw/v0.39.0/CHANGES
+Changelog: https://github.com/tmux-python/tmuxp/raw/v1.49.0/CHANGES
 ---
- pkgs/development/python-modules/libtmux/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/tm/tmuxp/package.nix | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libtmux/default.nix b/pkgs/development/python-modules/libtmux/default.nix
-index 917b20ef077f..24e7e7572806 100644
---- a/pkgs/development/python-modules/libtmux/default.nix
-+++ b/pkgs/development/python-modules/libtmux/default.nix
-@@ -3,8 +3,8 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hatchling,
-   ncurses,
--  poetry-core,
-   procps,
-   pytest-rerunfailures,
-   pytestCheckHook,
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/tm/tmuxp/package.nix b/pkgs/by-name/tm/tmuxp/package.nix
+index 6964cb5ace4e..07d32d620870 100644
+--- a/pkgs/by-name/tm/tmuxp/package.nix
++++ b/pkgs/by-name/tm/tmuxp/package.nix
+@@ -1,25 +1,28 @@
+-{ lib, python3Packages, fetchPypi, installShellFiles }:
++{
++  lib,
++  fetchPypi,
++  installShellFiles,
++  python3Packages,
++}:
  
- buildPythonPackage rec {
-   pname = "libtmux";
--  version = "0.37.0";
-+  version = "0.39.0";
+-let
++python3Packages.buildPythonApplication rec {
+   pname = "tmuxp";
+-  version = "1.47.0";
+-  hash = "sha256-HYY6CEUPpZVvVK9kV4Ehw4wGk5YfIVSkZ0+qqf6Nz4c=";
+-in
+-python3Packages.buildPythonApplication {
+-  inherit pname version;
++  version = "1.49.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tmux-python";
-     repo = "libtmux";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-I0E6zkfQ6mx2svCaXEgKPhrrog3iLgXZ4E3CMMxPkIA=";
-+    hash = "sha256-JqOxJD34DL5Iku3Ov8JzwSVThqDg41PQ/v1Dz6ex4ro=";
+   src = fetchPypi {
+-    inherit pname version hash;
++    inherit pname version;
++    hash = "sha256-Fip2HnwIa03khiYlL5FkhVo84oS0OSD9f79bEFLBoNc=";
    };
  
-   postPatch = ''
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-       --replace-fail '"--doctest-docutils-modules",' ""
-   '';
+-  nativeBuildInputs = [
+-    python3Packages.poetry-core
+-    python3Packages.shtab
+-    installShellFiles
++  build-system = with python3Packages; [
++    hatchling
++    shtab
+   ];
  
--  build-system = [ poetry-core ];
-+  build-system = [ hatchling ];
- 
-   nativeCheckInputs = [
-     procps
+-  propagatedBuildInputs = with python3Packages; [
++  nativeBuildInputs = [ installShellFiles ];
++
++  dependencies = with python3Packages; [
+     colorama
+     libtmux
+     pyyaml

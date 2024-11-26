@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] perlPackages.ModuleScanDeps: 1.34 -> 1.37
-Date: Tue, 26 Nov 2024 19:05:00 +0000
-Message-ID: <359370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.ModuleScanDeps: 1.34 -> 1.37
+Date: Tue, 26 Nov 2024 19:05:01 +0000
+Message-ID: <359370.patch.b436bc31a0cf@nixpkgs.nixlore.dev>
+In-Reply-To: <359370@nixpkgs.nixlore.dev>
+References: <359370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359370/commits/b436bc31a0cfeb5b09287ae3a218a9b18e7807ff
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357430.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 2a1f893b6ac8f8c4a6524b3abe86172364c78b3f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359370
-base-commit: d4634f6071b5ee23b9343061b0fb34e45a39414c
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 1fab8684fd93..f339c7c80c24 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -16600,10 +16600,10 @@ with self; {
+ 
+   ModuleScanDeps = buildPerlPackage {
+     pname = "Module-ScanDeps";
+-    version = "1.34";
++    version = "1.37";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/R/RS/RSCHUPP/Module-ScanDeps-1.34.tar.gz";
+-      hash = "sha256-ysUw5c/EE+BneXx9I3xsXNMpFcPZ+u5dlANcjzqFUOs=";
++      url = "mirror://cpan/authors/id/R/RS/RSCHUPP/Module-ScanDeps-1.37.tar.gz";
++      hash = "sha256-H14RnK3hRmw5xx5bw1qNT05nJjXbA9eaWg3PCMTitaM=";
+     };
+     buildInputs = [ TestRequires IPCRun3 ];
+     propagatedBuildInputs = [ TextParsewords ];

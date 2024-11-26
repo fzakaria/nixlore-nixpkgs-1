@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "klchen0112" <klchen0112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_treewide:_don=E2=80=99t_set_`ulimit_-n`_in_buil?= =?utf-8?q?ds?=
-Date: Mon, 25 Nov 2024 23:38:17 +0000
-Message-ID: <351783.c2499253417@nixpkgs.nixlore.dev>
-In-Reply-To: <351783@nixpkgs.nixlore.dev>
-References: <351783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mamba-cpp: init at 2.0.5
+Date: Tue, 26 Nov 2024 04:33:31 +0000
+Message-ID: <352030.c2499636861@nixpkgs.nixlore.dev>
+In-Reply-To: <352030@nixpkgs.nixlore.dev>
+References: <352030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351783#issuecomment-2499253417
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352030#issuecomment-2499636861
+X-GitHub-Login: klchen0112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also missed the `glibc` thing when reading through. 🫣
+@FliegendeWurst All check have passed.

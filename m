@@ -1,48 +1,142 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "ppenguin" <hieronymusv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nomacs-qt6: init (master + plugins)
-Date: Tue, 26 Nov 2024 00:09:28 +0000
-Message-ID: <359160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nomacs-qt6: init (master + plugins)
+Date: Tue, 26 Nov 2024 00:09:29 +0000
+Message-ID: <359160.patch.68622ebcc7e1@nixpkgs.nixlore.dev>
+In-Reply-To: <359160@nixpkgs.nixlore.dev>
+References: <359160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359160/commits/68622ebcc7e151effd254a86bc704af37ee04ff2
 X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A separate package for `nomacs-qt6`, to be able to enjoy upstream progress on NixOS.
-It also includes the official plugins, which are missing from the current `nomacs` nix package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cleanup
 ---
+ pkgs/by-name/no/nomacs-qt6/package.nix | 116 +++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 pkgs/by-name/no/nomacs-qt6/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359160
-base-commit: 4c9ca53890654b5e2fbb22ab8feb1842d81e01c1
+diff --git a/pkgs/by-name/no/nomacs-qt6/package.nix b/pkgs/by-name/no/nomacs-qt6/package.nix
+new file mode 100644
+index 000000000000..ac25af8e5a54
+--- /dev/null
++++ b/pkgs/by-name/no/nomacs-qt6/package.nix
+@@ -0,0 +1,116 @@
++{
++  cmake,
++  exiv2,
++  fetchFromGitHub,
++  kdePackages,
++  lib,
++  libraw,
++  libtiff,
++  opencv4,
++  pkg-config,
++  qt6,
++  stdenv,
++  withPlugins ? true,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nomacs";
++  rev = "9a3ef35";
++  version = "20241125-${finalAttrs.rev}";
++
++  src = fetchFromGitHub {
++    owner = "nomacs";
++    repo = finalAttrs.pname;
++    inherit (finalAttrs) rev;
++    fetchSubmodules = withPlugins; # NOTE: changed to true to get plugins. Does this have side effects?
++    hash = "sha256-kVRbebyVRXqsc+NfyaXl7h8o9Yk8vdxT3ENeWjCEG78=";
++  };
++
++  # NOTE: fetch plugins as submodule (according to the docs it should work via .gitmodules)
++  # https://github.com/nomacs/nomacs-plugins
++  # How to _only_ get the plugins submodule? For now we just fetch all and delete everything else
++  postFetch = ''
++    rm -rf 3rd-party
++  '';
++
++  outputs =
++    ["out"]
++    # man pages are not installed on Darwin, see cmake/{Mac,Unix}BuildTarget.cmake
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) ["man"];
++
++  sourceRoot = "${finalAttrs.src.name}/ImageLounge";
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++    pkg-config
++  ];
++
++  buildInputs =
++    [
++      exiv2
++      libraw
++      libtiff
++      # Once python stops relying on `propagatedBuildInputs` (https://github.com/NixOS/nixpkgs/issues/272178), deprecate `cxxdev` and switch to `dev`;
++      # note `dev` is selected by `mkDerivation` automatically, so one should omit `getOutput "dev"`;
++      # see: https://github.com/NixOS/nixpkgs/pull/314186#issuecomment-2129974277
++      (lib.getOutput "cxxdev" opencv4)
++    ]
++    # ++ (lib.optional stdenv.hostPlatform.isLinux qt6.qtwayland) # FIXME: is this now automatically propagated???
++    # TODO: should we include qt-heif-image-plugin? It's not in nixpkgs yet, but it seems to be Qt5 only?
++    ++ (with kdePackages; [
++      kimageformats
++      qtbase
++      qtimageformats
++      qtsvg
++      qttools
++      quazip
++    ]);
++
++  cmakeFlags = [
++    (lib.cmakeBool "ENABLE_OPENCV" true)
++    (lib.cmakeBool "ENABLE_QUAZIP" true)
++    (lib.cmakeBool "ENABLE_RAW" true)
++    (lib.cmakeBool "ENABLE_TIFF" true)
++    (lib.cmakeBool "ENABLE_TRANSLATIONS" true)
++    (lib.cmakeBool "USE_SYSTEM_QUAZIP" true)
++  ];
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/{Applications,lib}
++    mv $out/nomacs.app $out/Applications/nomacs.app
++    mv $out/libnomacsCore.dylib $out/lib/libnomacsCore.dylib
++  '';
++  # FIXME:
++  # why can't we have nomacs look in the "standard" plugin directory???
++  # None of the wrap stuff worked...
++  # Let's just instead move the plugin dir brute force
++  postFixup = ''
++    mv $out/lib/nomacs-plugins $out/bin/plugins
++  '';
++
++  meta = {
++    homepage = "https://nomacs.org";
++    description = "Qt-based image viewer";
++    longDescription = ''
++      nomacs is a free, open source image viewer, which supports multiple
++      platforms. You can use it for viewing all common image formats including
++      RAW and psd images.
++
++      nomacs features semi-transparent widgets that display additional
++      information such as thumbnails, metadata or histogram. It is able to
++      browse images in zip or MS Office files which can be extracted to a
++      directory. Metadata stored with the image can be displayed and you can add
++      notes to images. A thumbnail preview of the current folder is included as
++      well as a file explorer panel which allows switching between
++      folders. Within a directory you can apply a file filter, so that only
++      images are displayed whose filenames have a certain string or match a
++      regular expression. Activating the cache allows for instantly switching
++      between images.
++    '';
++    changelog = "https://github.com/nomacs/nomacs/releases/tag/${finalAttrs.src.rev}";
++    license = with lib.licenses; [gpl3Plus];
++    mainProgram = "nomacs";
++    maintainers = with lib.maintainers; [mindavi];
++    inherit (kdePackages.qtbase.meta) platforms;
++  };
++})

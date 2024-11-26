@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] perlPackages.Imager: 1.019 -> 1.025
-Date: Tue, 26 Nov 2024 20:08:41 +0000
-Message-ID: <357378.merged.1732651721@nixpkgs.nixlore.dev>
-In-Reply-To: <357378@nixpkgs.nixlore.dev>
-References: <357378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 6.11.0 -> 6.12.0
+Date: Tue, 26 Nov 2024 22:30:34 +0000
+Message-ID: <357483.c2502065485@nixpkgs.nixlore.dev>
+In-Reply-To: <357483@nixpkgs.nixlore.dev>
+References: <357483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357378
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357483#issuecomment-2502065485
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 429b9854b1e227c100472d1fbcb40dd5375c26f9.
+Thank you! I keep forgetting to check `musl` :(

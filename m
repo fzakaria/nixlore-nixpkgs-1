@@ -1,22 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: make meta.position overridable
-Date: Tue, 26 Nov 2024 05:48:51 +0000
-Message-ID: <359191.c2499717659@nixpkgs.nixlore.dev>
-In-Reply-To: <359191@nixpkgs.nixlore.dev>
-References: <359191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [DRAFT] Bump unl0kr to 3.2.0
+Date: Tue, 26 Nov 2024 05:51:45 +0000
+Message-ID: <359105.c2499720972@nixpkgs.nixlore.dev>
+In-Reply-To: <359105@nixpkgs.nixlore.dev>
+References: <359105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359191#issuecomment-2499717659
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359105#issuecomment-2499720972
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359191`
-
----
-### `x86_64-linux`
+How do I get ofborg to do the tests?

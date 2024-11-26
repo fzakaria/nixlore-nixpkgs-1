@@ -1,43 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 1.2.6 -> 1.2.7
-Date: Tue, 26 Nov 2024 13:23:07 +0000
-Message-ID: <359284.patch.c68990eda0c6@nixpkgs.nixlore.dev>
-In-Reply-To: <359284@nixpkgs.nixlore.dev>
-References: <359284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.22.3 -> 1.22.4
+Date: Tue, 26 Nov 2024 13:23:08 +0000
+Message-ID: <359100.merged.1732627388@nixpkgs.nixlore.dev>
+In-Reply-To: <359100@nixpkgs.nixlore.dev>
+References: <359100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359284/commits/c68990eda0c64ee19a7927bf5c3a9e33562d9f0b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359100
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.2.6...1.2.7
-
-Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.2.7
----
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index f8735c294a07..8ddb73bb956c 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -59,7 +59,7 @@
- 
- stdenv.mkDerivation(finalAttrs: {
-   pname = "pipewire";
--  version = "1.2.6";
-+  version = "1.2.7";
- 
-   outputs = [
-     "out"
-@@ -75,7 +75,7 @@ stdenv.mkDerivation(finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = finalAttrs.version;
--    sha256 = "sha256-AmrbA1YQBeETLC9u9rQ2f85rG9TASvcbCZ/Xlz7ICdY=";
-+    sha256 = "sha256-TV+2nz44a742bUfGnWt7zJAnO15eED5kAwyAgE5CQZ0=";
-   };
- 
-   patches = [
+Merged into master as 4b56be9a015d04483f7b5c5d957cf6db63de158b.

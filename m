@@ -1,32 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.7.5 -> 1.8.3
-Date: Tue, 26 Nov 2024 15:21:41 +0000
-Message-ID: <354830.rc1858743778@nixpkgs.nixlore.dev>
-In-Reply-To: <354830.rc1858484501@nixpkgs.nixlore.dev>
-References: <354830@nixpkgs.nixlore.dev> <354830.rc1858484501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgnt: 2.14.3 -> 2.14.4-dev
+Date: Tue, 26 Nov 2024 22:38:11 +0000
+Message-ID: <355043.rc1859316172@nixpkgs.nixlore.dev>
+In-Reply-To: <355043.rc1855510827@nixpkgs.nixlore.dev>
+References: <355043@nixpkgs.nixlore.dev> <355043.rc1855510827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354830#discussion_r1858743778
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355043#discussion_r1859316172
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
-> @@ -4,38 +4,37 @@
-> [...]
->      # npm complains of "invalid package". shrug. we can give it a version.
-> -    preBuild = ''
-> -      jq '.version = "${version}"' package.json | sponge package.json
-> +    # esbuild optional dependencies installed explicitly
-> +    # as they are missing for non-x86_64-linux in package-lock.json
-> +    # nix shell nixpkgs#{nodejs,jd-diff-patch} -c \
-> +    #   sh -c "npm add -D esbuild@0.18.20; git difftool -yx jd @ -- package-lock.json > package-lock-esbuild.jd.diff"
-> +    prePatch = ''
+> diff --git a/pkgs/by-name/li/libgnt/package.nix b/pkgs/by-name/li/libgnt/package.nix
+> @@ -6,13 +6,13 @@
+>  }:
+>  stdenv.mkDerivation rec {
+>    pname = "libgnt";
+> -  version = "2.14.3";
+> +  version = "2.14.4-dev";
 
-https://github.com/thomiceli/opengist/pull/393
-https://github.com/thomiceli/opengist/pull/392
-
-if these get merged I will either request a 1.8.3 or package the unstable version.
-
-Edit: merged, tagged but I need to push a fix upstream, will do.
+AFAIU it's a permanent version. It's uploaded on sourceforge and tagged in the git repository: https://keep.imfreedom.org/libgnt/libgnt/shortlog

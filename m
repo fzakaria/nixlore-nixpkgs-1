@@ -1,76 +1,69 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages.bintuils: Hack ranlib to ignore `-t`
-Date: Tue, 26 Nov 2024 20:11:31 +0000
-Message-ID: <359391.patch.70c2f444e35d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perl: Fix build for OpenBSD
+Date: Tue, 26 Nov 2024 20:11:32 +0000
+Message-ID: <359391.patch.e20eb96847d9@nixpkgs.nixlore.dev>
 In-Reply-To: <359391@nixpkgs.nixlore.dev>
 References: <359391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359391/commits/70c2f444e35d0909e334a6e2be27bd4fead81e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359391/commits/e20eb96847d9969a9d0a2d92fb28951f9417e73d
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old versions of libtool for OpenBSD insist on adding the `-t` flag to
-ranlib, which updates the timestamp. llvm-ranlib does not support `-t`
-and as no plans to do so [1], since it makes builds less reproducable.
-OpenBSD upstream deals with this by patching ranlib to ignore the `-t`
-flag [2].
+perl cross requires some hints to be able to successfully build for
+OpenBSD. For some reason adding these hints breaks other cross builds,
+so just add them when needed.
 
-Instead of writing patches for all LLVM versions or re-running `autoreconf`
-on all packages that use libtool, we can wrap ranlib to ignore the flag.
-
-[1]: https://github.com/llvm/llvm-project/issues/57129
-[2]: https://github.com/openbsd/src/commit/d00990cc11fce25520b9dde416bb8cf50990e992
+Co-Authored-By: Audrey Dutcher <audrey@rhelmot.io>
 ---
- pkgs/build-support/bintools-wrapper/default.nix  | 12 ++++++++++++
- .../bintools-wrapper/llvm-ranlib-wrapper.sh      | 16 ++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/build-support/bintools-wrapper/llvm-ranlib-wrapper.sh
+ pkgs/development/interpreters/perl/interpreter.nix    |  9 ++++++++-
+ .../development/interpreters/perl/openbsd-hints.patch | 11 +++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/perl/openbsd-hints.patch
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 736494b5ee55..3ead71ebb698 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -382,6 +382,18 @@ stdenvNoCC.mkDerivation {
-       substituteAll ${./add-darwin-ldflags-before.sh} $out/nix-support/add-local-ldflags-before.sh
-     ''
+diff --git a/pkgs/development/interpreters/perl/interpreter.nix b/pkgs/development/interpreters/perl/interpreter.nix
+index d23eb7355d6a..3fffb54a2faa 100644
+--- a/pkgs/development/interpreters/perl/interpreter.nix
++++ b/pkgs/development/interpreters/perl/interpreter.nix
+@@ -62,7 +62,9 @@ stdenv.mkDerivation (rec {
  
-+    ##
-+    ## LLVM ranlab lacks -t option that libtool expects. We can just
-+    ## skip it
-+    ##
-+
-+    + optionalString (isLLVM && targetPlatform.isOpenBSD) ''
-+      rm $out/bin/${targetPrefix}ranlib
-+      wrap \
-+        ${targetPrefix}ranlib ${./llvm-ranlib-wrapper.sh} \
-+        "${bintools_bin}/bin/${targetPrefix}ranlib"
-+    ''
-+
-     ##
-     ## Extra custom steps
-     ##
-diff --git a/pkgs/build-support/bintools-wrapper/llvm-ranlib-wrapper.sh b/pkgs/build-support/bintools-wrapper/llvm-ranlib-wrapper.sh
+   disallowedReferences = [ stdenv.cc ];
+ 
+-  patches = []
++  patches = lib.optionals (crossCompiling && stdenv.hostPlatform.isOpenBSD) [
++    ./openbsd-hints.patch
++  ]
+     # Do not look in /usr etc. for dependencies.
+     ++ lib.optional ((lib.versions.majorMinor version) == "5.38") ./no-sys-dirs-5.38.0.patch
+     ++ lib.optional ((lib.versions.majorMinor version) == "5.40") ./no-sys-dirs-5.40.0.patch
+@@ -130,6 +132,11 @@ stdenv.mkDerivation (rec {
+     ++ lib.optional stdenv.hostPlatform.isSunOS "-Dcc=gcc"
+     ++ lib.optional enableThreading "-Dusethreads"
+     ++ lib.optional (!enableCrypt) "-A clear:d_crypt_r"
++    ++ lib.optionals (crossCompiling && stdenv.hostPlatform.isOpenBSD) [
++      # When building for OpenBSD perl fails unless we manually set osname
++      # but manually setting osname on FreeBSD causes it to fail.
++      "-Dosname=${stdenv.hostPlatform.parsed.kernel.name}"
++    ]
+     ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && crossCompiling && enableCrypt) [
+       # https://github.com/Perl/perl5/issues/22295
+       # configure cannot figure out that we have crypt automatically, but we really do
+diff --git a/pkgs/development/interpreters/perl/openbsd-hints.patch b/pkgs/development/interpreters/perl/openbsd-hints.patch
 new file mode 100644
-index 000000000000..730424ce92e2
+index 000000000000..db7abbdf13ff
 --- /dev/null
-+++ b/pkgs/build-support/bintools-wrapper/llvm-ranlib-wrapper.sh
-@@ -0,0 +1,16 @@
-+#! @shell@
-+# shellcheck shell=bash
-+
-+args=()
-+for p in "$@"; do
-+    case "$p" in
-+        -t)
-+            # Skip, LLVM ranlib doesn't support
-+            ;;
-+        *)
-+            args+=("$p")
-+            ;;
-+    esac
-+done
-+
-+@prog@ "${args[@]}"
++++ b/pkgs/development/interpreters/perl/openbsd-hints.patch
+@@ -0,0 +1,11 @@
++diff --git a/cnf/hints/openbsd b/cnf/hints/openbsd
++new file mode 100644
++index 0000000..982cd66
++--- /dev/null
+++++ b/cnf/hints/openbsd
++@@ -0,0 +1,5 @@
+++# OpenBSD syscalls
+++d_nanosleep='define'
+++
+++# libraries to test
+++libswanted='m'

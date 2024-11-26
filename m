@@ -1,32 +1,27 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envision: fix fhsenv version
-Date: Tue, 26 Nov 2024 20:48:48 +0000
-Message-ID: <359408.patch.482f93e1a686@nixpkgs.nixlore.dev>
-In-Reply-To: <359408@nixpkgs.nixlore.dev>
-References: <359408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hcs-utils: fix build
+Date: Tue, 26 Nov 2024 20:49:26 +0000
+Message-ID: <359237.rc1859207018@nixpkgs.nixlore.dev>
+In-Reply-To: <359237.patch.186761aafae4@nixpkgs.nixlore.dev>
+References: <359237@nixpkgs.nixlore.dev> <359237.patch.186761aafae4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359408/commits/482f93e1a686650b7ccd653b35672171109b26dd
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359237#discussion_r1859207018
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/envision/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/hcs-utils/default.nix b/pkgs/development/python-modules/hcs-utils/default.nix
+> @@ -16,33 +18,34 @@ buildPythonPackage rec {
+> [...]
+> -  postPatch = ''
+> -    # Remove vendorized versioneer.py
+> -    rm versioneer.py
+> -  '';
+> -
+>    build-system = [
+>      setuptools
+>      versioneer
 
-diff --git a/pkgs/by-name/en/envision/package.nix b/pkgs/by-name/en/envision/package.nix
-index 665206d44740..72aa327ac0c0 100644
---- a/pkgs/by-name/en/envision/package.nix
-+++ b/pkgs/by-name/en/envision/package.nix
-@@ -4,7 +4,8 @@
- }:
- 
- buildFHSEnv {
--  name = "envision";
-+  pname = "envision";
-+  inherit (envision-unwrapped) version;
- 
-   extraOutputsToInstall = [ "dev" ];
- 
+`versioneer` doesn't seems to be used by upstream anymore.

@@ -1,15 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flameshot is broken on wlroots-based compositors because USE_WAYLAND_GRIM is not set.
-Date: Wed, 20 Nov 2024 22:04:31 +0000
-Message-ID: <292700.c2489630823@nixpkgs.nixlore.dev>
-In-Reply-To: <292700@nixpkgs.nixlore.dev>
-References: <292700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtiff: don't propagate unnecessary build inputs
+Date: Tue, 26 Nov 2024 21:37:54 +0000
+Message-ID: <292568.rc1859258938@nixpkgs.nixlore.dev>
+In-Reply-To: <292568.r2462723955@nixpkgs.nixlore.dev>
+References: <292568@nixpkgs.nixlore.dev> <292568.r2462723955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292700#issuecomment-2489630823
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292568#discussion_r1859258938
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a 24.11 release coming in 10 days, you could just wait for that... (Or switch to unstable now)
+> diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+> @@ -92,5 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      license = licenses.libtiff;
+>      platforms = platforms.unix;
+>      pkgConfigModules = [ "libtiff-4" ];
+> +    maintainers = teams.geospatial.members;
+
+Tiff is not specific to GIS so this is not ideal, but as there was no maintainer before, better adopt it yes. Let's hope more maintainers steps in.

@@ -1,32 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelle: 1.2.3 --> 1.3.2
-Date: Tue, 26 Nov 2024 15:52:47 +0000
-Message-ID: <358571.c2501227400@nixpkgs.nixlore.dev>
-In-Reply-To: <358571@nixpkgs.nixlore.dev>
-References: <358571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/user-groups: add a toggle for user account creation
+Date: Tue, 26 Nov 2024 16:37:42 +0000
+Message-ID: <358646.c2501357826@nixpkgs.nixlore.dev>
+In-Reply-To: <358646@nixpkgs.nixlore.dev>
+References: <358646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358571#issuecomment-2501227400
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358646#issuecomment-2501357826
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358571`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- labelle
-- labelle.dist
-```
-labelle> Executing pythonRuntimeDepsCheck
-labelle> Checking runtime dependencies for labelle-1.3.2-py3-none-any.whl
-labelle>   - pillow<11,>=8.1.2 not satisfied by version 11.0.0
-```
+And that settles userborn, I think. Maybe @nikstur would like to propose more tests for userborn.

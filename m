@@ -1,36 +1,37 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] jxrlib: fix warning flags for GCC 14
-Date: Tue, 26 Nov 2024 17:51:42 +0000
-Message-ID: <359356.patch.92d2131e251a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] colmap: unpin Boost
+Date: Tue, 26 Nov 2024 17:51:43 +0000
+Message-ID: <359356.patch.353717d0b672@nixpkgs.nixlore.dev>
 In-Reply-To: <359356@nixpkgs.nixlore.dev>
 References: <359356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359356/commits/92d2131e251a90ed2640d93ccb7b1a49e48d11fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359356/commits/353717d0b67284bd3a2a0969ec4928fd8281a312
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jx/jxrlib/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/science/misc/colmap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/jx/jxrlib/package.nix b/pkgs/by-name/jx/jxrlib/package.nix
-index 25840b510c49..982ccbf913f9 100644
---- a/pkgs/by-name/jx/jxrlib/package.nix
-+++ b/pkgs/by-name/jx/jxrlib/package.nix
-@@ -16,9 +16,10 @@ stdenv.mkDerivation {
+diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+index 59e58351c0f6..10d59e15d2f1 100644
+--- a/pkgs/applications/science/misc/colmap/default.nix
++++ b/pkgs/applications/science/misc/colmap/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, cmake, boost179, ceres-solver, eigen,
++{ lib, fetchFromGitHub, cmake, boost, ceres-solver, eigen,
+   freeimage, glog, libGLU, glew, qtbase,
+   flann,
+   cgal,
+@@ -17,7 +17,7 @@
+ assert cudaSupport -> cudaPackages != { };
  
-   strictDeps = true;
+ let
+-  boost_static = boost179.override { enableStatic = true; };
++  boost_static = boost.override { enableStatic = true; };
+   stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
  
--  env = lib.optionalAttrs stdenv.cc.isClang {
--    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
--  };
-+  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
-+    [ "-Wno-error=implicit-function-declaration"]
-+    ++ lib.optionals stdenv.cc.isGNU [ "-Wno-error=incompatible-pointer-types" ]
-+  );
- 
-   postPatch = ''
-     QUILT_PATCHES=debian/patches quilt push -a
+   # TODO: migrate to redist packages

@@ -1,15 +1,15 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "lylythechosenone" <lylythechosenone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.6_=E2=86=92_0.15.7?=
-Date: Tue, 26 Nov 2024 19:08:20 +0000
-Message-ID: <359303.c2501722576@nixpkgs.nixlore.dev>
-In-Reply-To: <359303@nixpkgs.nixlore.dev>
-References: <359303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] craft-docs: init at 2.8.8
+Date: Tue, 26 Nov 2024 19:08:35 +0000
+Message-ID: <359102.c2501722994@nixpkgs.nixlore.dev>
+In-Reply-To: <359102@nixpkgs.nixlore.dev>
+References: <359102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359303#issuecomment-2501722576
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359102#issuecomment-2501722994
+X-GitHub-Login: lylythechosenone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Good to know. Do you know of any way this could work then, other than upstream providing direct download links for specific versions?

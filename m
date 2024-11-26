@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] xfce.xfce4-settings: Fix screen locked but lockscreen invisible after suspend
-Date: Tue, 26 Nov 2024 12:38:21 +0000
-Message-ID: <359272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-settings: Fix screen locked but lockscreen invisible after suspend
+Date: Tue, 26 Nov 2024 12:38:22 +0000
+Message-ID: <359272.patch.4507801b845a@nixpkgs.nixlore.dev>
+In-Reply-To: <359272@nixpkgs.nixlore.dev>
+References: <359272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359272/commits/4507801b845aa407d4ea525c8f07fd13f0d3c740
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358747.
+See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1077277.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f19e0f76f469784ce8800898327799abd183c3cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359272
-base-commit: 397e5167bd8df73841f3b5c886a693ef7b275b91
+ pkgs/desktops/xfce/core/xfce4-settings/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+index 05923da38aeb..73f22d35f0fd 100644
+--- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+@@ -9,7 +9,9 @@
+ , libxfce4util
+ , libxklavier
+ , upower
+-, withUpower ? true
++# Disabled by default on upstream and actually causes issues:
++# https://gitlab.xfce.org/xfce/xfce4-settings/-/issues/222
++, withUpower ? false
+ , xfconf
+ , xf86inputlibinput
+ , colord

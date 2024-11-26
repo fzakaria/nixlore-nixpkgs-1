@@ -1,47 +1,38 @@
 From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pbpctrl: 0.1.6 -> 0.1.7
-Date: Tue, 26 Nov 2024 13:50:05 +0000
-Message-ID: <359291.patch.c7b0f4de4a30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pbpctrl: add cafkafk to maintainers
+Date: Tue, 26 Nov 2024 13:50:06 +0000
+Message-ID: <359291.patch.3f36a03842b5@nixpkgs.nixlore.dev>
 In-Reply-To: <359291@nixpkgs.nixlore.dev>
 References: <359291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359291/commits/c7b0f4de4a306d8b31f62cbbdf725bafce3dca41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359291/commits/3f36a03842b5f5823f79d546491807c47208b7c5
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds pixel buds pro 2 support
+I've bought a pair of pixel bud pros 2, so I'm interested in this
+software staying up to date and fixing potential issues.
 
-Release notes: https://github.com/qzed/pbpctrl/releases/tag/v0.1.7
+This also means I'll potentially be pinged on new releases so I can get
+them merged quickly.
 
 Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/by-name/pb/pbpctrl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pb/pbpctrl/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pb/pbpctrl/package.nix b/pkgs/by-name/pb/pbpctrl/package.nix
-index 282fa976def7..3269d26a9b61 100644
+index 3269d26a9b61..782fb1ac926b 100644
 --- a/pkgs/by-name/pb/pbpctrl/package.nix
 +++ b/pkgs/by-name/pb/pbpctrl/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pbpctrl";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "qzed";
-     repo = "${pname}";
-     rev = "v${version}";
--    hash = "sha256-V7wfEXJ0tVQNsi1OFU1Dk2d9ImsNFRriGutpJzh2tV8=";
-+    hash = "sha256-u5I3Hs00JDPRBwThYTEmNiZj/zPVfHyyrt4E68d13do=";
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Control Google Pixel Buds Pro from the Linux command line";
+     homepage = "https://github.com/qzed/pbpctrl";
+     license = with licenses; [ asl20 mit ];
+-    maintainers = [ maintainers.vanilla ];
++    maintainers = with maintainers; [ vanilla cafkafk ];
+     platforms = platforms.linux;
+     mainProgram = "pbpctrl";
    };
- 
--  cargoHash = "sha256-8D+WD5bOxoUhw4a7SUr+D2gn1NA7OkmoCcALO9HY8Qk=";
-+  cargoHash = "sha256-W59TRrFSm/IrStH9YitoG6nLs9pesDmL9+/DHnty3nw=";
- 
-   nativeBuildInputs = [ pkg-config protobuf ];
-   buildInputs = [ dbus ];

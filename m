@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioacaia: init at 0.1.9
-Date: Tue, 26 Nov 2024 23:22:35 +0000
-Message-ID: <359461.c2502169312@nixpkgs.nixlore.dev>
-In-Reply-To: <359461@nixpkgs.nixlore.dev>
-References: <359461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ant: use upstream launcher script
+Date: Tue, 26 Nov 2024 23:22:44 +0000
+Message-ID: <359451.rc1859396741@nixpkgs.nixlore.dev>
+In-Reply-To: <359451@nixpkgs.nixlore.dev>
+References: <359451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359461#issuecomment-2502169312
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359451#discussion_r1859396741
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ap/apacheAnt/package.nix b/pkgs/by-name/ap/apacheAnt/package.nix
+> @@ -16,66 +18,29 @@ stdenv.mkDerivation rec {
+>      sha256 = "1l8say86bz9gxp4yy777z7nm4j6m905pg342li1aphc14p5grvwn";
+>    };
+>  
+> +  postPatch = ''
+> +    # Hard-code immutable paths
+> +    substituteInPlace bin/ant \
+> +      --replace-fail '$JAVA_HOME' '${jre.home}' \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359461`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.aioacaia
-- python312Packages.aioacaia.dist
+Do we actually need jre in buildInputs, if we just substitute it like this?
+(haven't checked)

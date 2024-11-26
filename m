@@ -1,59 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pygitguardian: 1.17.0 -> 1.18.0
-Date: Tue, 26 Nov 2024 11:53:30 +0000
-Message-ID: <359255.patch.c582905e5a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <359255@nixpkgs.nixlore.dev>
-References: <359255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.teslajsonpy: 3.12.2 -> 3.12.3
+Date: Tue, 26 Nov 2024 11:53:37 +0000
+Message-ID: <359256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359255/commits/c582905e5a5e5788c8e3101aaee4925045c1b774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359256
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GitGuardian/py-gitguardian/compare/refs/tags/v1.17.0...v1.18.0
+Diff: https://github.com/zabuldon/teslajsonpy/compare/refs/tags/v3.12.2...v3.12.3
 
-Changelog: https://github.com/GitGuardian/py-gitguardian/blob/v1.18.0/CHANGELOG.md
+Changelog: https://github.com/zabuldon/teslajsonpy/releases/tag/v3.12.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/pygitguardian/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygitguardian/default.nix b/pkgs/development/python-modules/pygitguardian/default.nix
-index 1bd193e0cc32..d3b014a3f81f 100644
---- a/pkgs/development/python-modules/pygitguardian/default.nix
-+++ b/pkgs/development/python-modules/pygitguardian/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygitguardian";
--  version = "1.17.0";
-+  version = "1.18.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "GitGuardian";
-     repo = "py-gitguardian";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+L0rF5wy4iL/6nPdLSXwYazxsobH2G3pCATrqYe9B6U=";
-+    hash = "sha256-4qMcBtelLiqLXKV8YIw9M6e97Nbo/K8UpsKoR0W7uKM=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # Tests require an API key
-+    "test_api_tokens"
-     "test_bogus_rate_limit"
-     "test_compute_sca_files"
-     "test_content_scan_exceptions"
-@@ -76,6 +77,7 @@ buildPythonPackage rec {
-     "test_sca_scan_all_with_params"
-     "test_sca_scan_directory_invalid_tar"
-     "test_sca_scan_directory"
-+    "test_scan"
-     "test_versions_from_headers"
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359256
+base-commit: 4329e73073e47c9d2f9f48dd6432854821aa628c

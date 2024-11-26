@@ -1,15 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.spacy-models: fix model builds
-Date: Tue, 26 Nov 2024 07:26:45 +0000
-Message-ID: <356705.c2499864518@nixpkgs.nixlore.dev>
-In-Reply-To: <356705@nixpkgs.nixlore.dev>
-References: <356705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.qtile-bonsai: init at 0.4.0
+Date: Tue, 26 Nov 2024 08:16:05 +0000
+Message-ID: <356700.rc1858013743@nixpkgs.nixlore.dev>
+In-Reply-To: <356700.patch.b8fe6def7873@nixpkgs.nixlore.dev>
+References: <356700@nixpkgs.nixlore.dev> <356700.patch.b8fe6def7873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#issuecomment-2499864518
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356700#discussion_r1858013743
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! I have made all the requested changes, except for trimming the `dependencies`. This is an error on our side (upstream), they are hard dependencies, I'll make sure to get them added to `setup.cfg` for the next release.
+> diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  psutil,
+> +  xcffib,
+> +  pdm-backend,
+> +  pytestCheckHook,
+> +  pyside6,
+> +  pyvirtualdisplay,
+> +  qtile,
+> +  extraPackages ? [ ],
+
+Why is this necessary?

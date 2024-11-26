@@ -1,15 +1,15 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hcs-utils: fix build
-Date: Tue, 26 Nov 2024 12:54:54 +0000
-Message-ID: <359237.c2500731893@nixpkgs.nixlore.dev>
-In-Reply-To: <359237@nixpkgs.nixlore.dev>
-References: <359237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
+Date: Tue, 26 Nov 2024 12:55:27 +0000
+Message-ID: <359244.c2500733000@nixpkgs.nixlore.dev>
+In-Reply-To: <359244@nixpkgs.nixlore.dev>
+References: <359244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359237#issuecomment-2500731893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2500733000
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python312Packages.hcs-utils python311Packages.hcs-utils
+@ofborg build libmamba python312Packages.libmambapy python311Packages.libmambapy

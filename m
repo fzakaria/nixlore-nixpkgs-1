@@ -1,26 +1,24 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven.buildMaven: drop
-Date: Tue, 26 Nov 2024 02:10:21 +0000
-Message-ID: <358562.c2499476176@nixpkgs.nixlore.dev>
-In-Reply-To: <358562@nixpkgs.nixlore.dev>
-References: <358562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {gst_all_1.*,python3Packages.gst-python}: 1.24.7 -> 1.24.9
+Date: Tue, 26 Nov 2024 03:13:08 +0000
+Message-ID: <358564.rc1857709567@nixpkgs.nixlore.dev>
+In-Reply-To: <358564.r2460205155@nixpkgs.nixlore.dev>
+References: <358564@nixpkgs.nixlore.dev> <358564.r2460205155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358562#issuecomment-2499476176
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358564#discussion_r1857709567
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Concerning the redirects, IIUC there's a place for parking deprecated attribute paths. Maintainers deprecate library functions and packages now and then, this should be similar, right?
+> diff --git a/pkgs/development/libraries/gstreamer/viperfx/default.nix b/pkgs/development/libraries/gstreamer/viperfx/default.nix
+> @@ -8,7 +8,7 @@
+>  }:
+>  stdenv.mkDerivation rec {
+>    pname = "gst-plugins-viperfx";
+> -  version = "unstable-2020-9-20";
+> +  version = "1.24.9";
 
-Yes, that seems logical. @GetPsyched (author of PR adding the redirects stuff), do you know how we could do this?
-
-> If not, it should be possible to create an anchor on the release note entry 
-
-Definitely possible, we add anchors to list items all the time in the Nixpkgs manual:
-```
-- []{#somewhere-over-the-rainbow} Somewhere over the rainbow, way up high...
-```
-
-I'm not sure `redirects.json` supports redirecting from the Nixpkgs manual to the NixOS manual (where the release notes live).
+There is no such tag in the upstream
+https://github.com/Audio4Linux/gst-plugin-viperfx

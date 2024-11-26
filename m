@@ -1,49 +1,76 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] virtualisation/linode-image: Use system.build.image
-Date: Tue, 26 Nov 2024 16:45:53 +0000
-Message-ID: <359339.patch.47c83cb43829@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] virtualisation/vmware-image: vmware.vmFileName -> image.fileName
+Date: Tue, 26 Nov 2024 16:45:54 +0000
+Message-ID: <359339.patch.b0b3a756769a@nixpkgs.nixlore.dev>
 In-Reply-To: <359339@nixpkgs.nixlore.dev>
 References: <359339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/47c83cb438298e4c78f1b982f996acd0478367d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/b0b3a756769aad26f25dee8d5f984c5d0c94559a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/linode-image.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/vmware-image.nix | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/linode-image.nix b/nixos/modules/virtualisation/linode-image.nix
-index ff61c5f5d1db..80aefbf54a36 100644
---- a/nixos/modules/virtualisation/linode-image.nix
-+++ b/nixos/modules/virtualisation/linode-image.nix
-@@ -20,6 +20,7 @@ in
-   imports = [
-     ./linode-config.nix
-     ./disk-size-option.nix
+diff --git a/nixos/modules/virtualisation/vmware-image.nix b/nixos/modules/virtualisation/vmware-image.nix
+index 21aee5f4ed8b..162d3dc0a0cc 100644
+--- a/nixos/modules/virtualisation/vmware-image.nix
++++ b/nixos/modules/virtualisation/vmware-image.nix
+@@ -17,6 +17,23 @@ let
+   ];
+ 
+ in {
++  imports = [
 +    ../image/file-options.nix
-     (lib.mkRenamedOptionModuleWith {
-       sinceRelease = 2411;
-       from = [
-@@ -57,13 +58,17 @@ in
++    (lib.mkRenamedOptionModuleWith {
++      sinceRelease = 2505;
++      from = [
++        "virtualisation"
++        "vmware"
++        "vmFileName"
++      ];
++      to = [
++        "image"
++        "fileName"
++      ];
++    })
++
++  ];
++
+   options = {
+     vmware = {
+       baseImageSize = lib.mkOption {
+@@ -34,13 +51,6 @@ in {
+           The name of the derivation for the VMWare appliance.
+         '';
+       };
+-      vmFileName = lib.mkOption {
+-        type = lib.types.str;
+-        default = "nixos-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.vmdk";
+-        description = ''
+-          The file name of the VMWare appliance.
+-        '';
+-      };
+       vmSubformat = lib.mkOption {
+         type = lib.types.enum subformats;
+         default = "monolithicSparse";
+@@ -56,10 +66,14 @@ in {
    };
  
    config = {
-+    system.nixos.tags = [ "linode" ];
-+    image.extension = "img.gz";
-+    system.build.image = config.system.build.linodeImage;
-     system.build.linodeImage = import ../../lib/make-disk-image.nix {
-       name = "linode-image";
++    system.nixos.tags = [ "vmware" ];
++    image.extension = "vmdk";
++    system.build.image = config.system.build.vmwareImage;
+     system.build.vmwareImage = import ../../lib/make-disk-image.nix {
+       name = cfg.vmDerivationName;
 +      baseName = config.image.baseName;
-       # NOTE: Linode specifically requires images to be `gzip`-ed prior to upload
-       # See: https://www.linode.com/docs/products/tools/images/guides/upload-an-image/#requirements-and-considerations
        postVM = ''
-         ${pkgs.gzip}/bin/gzip -${toString cfg.compressionLevel} -c -- $diskImage > \
--        $out/nixos-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.img.gz
-+        $out/${config.image.fileName}
+-        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o compat6=${boolToStr cfg.vmCompat6},subformat=${cfg.vmSubformat} -O vmdk $diskImage $out/${cfg.vmFileName}
++        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o compat6=${boolToStr cfg.vmCompat6},subformat=${cfg.vmSubformat} -O vmdk $diskImage $out/${config.image.fileName}
          rm $diskImage
        '';
        format = "raw";

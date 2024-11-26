@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.50 -> 3.1.54
-Date: Tue, 26 Nov 2024 22:35:17 +0000
-Message-ID: <358592.merged.1732660517@nixpkgs.nixlore.dev>
-In-Reply-To: <358592@nixpkgs.nixlore.dev>
-References: <358592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maven.buildMaven: drop
+Date: Tue, 26 Nov 2024 22:59:10 +0000
+Message-ID: <358562.rc1859358561@nixpkgs.nixlore.dev>
+In-Reply-To: <358562.patch.80a5a929c5af@nixpkgs.nixlore.dev>
+References: <358562@nixpkgs.nixlore.dev> <358562.patch.80a5a929c5af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358592
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358562#discussion_r1859358561
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d33a9b41db92101c0f5b573c5b325413c2c104d3.
+> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+> @@ -80,360 +80,3 @@ To make sure that your package does not add extra manual effort when upgrading M
+> [...]
+> -    System.out.println(result);
+> -  }
+> -}
+> -```
+> -
+> -You find this demo project at [https://github.com/fzakaria/nixos-maven-example](https://github.com/fzakaria/nixos-maven-example).
+> -
+> -### Solving for dependencies {#solving-for-dependencies}
+
+isn't this part not related to mvn2nix ?

@@ -1,17 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gscan2pdf : Build failed (perl5.38.2-gscan2pdf-2.13.3)
-Date: Mon, 25 Nov 2024 23:08:06 +0000
-Message-ID: <355168.c2499216945@nixpkgs.nixlore.dev>
-In-Reply-To: <355168@nixpkgs.nixlore.dev>
-References: <355168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
+Date: Tue, 26 Nov 2024 00:04:11 +0000
+Message-ID: <355366.c2499282287@nixpkgs.nixlore.dev>
+In-Reply-To: <355366@nixpkgs.nixlore.dev>
+References: <355366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355168#issuecomment-2499216945
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2499282287
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce.
-
-Pinging maintainer @pacien
+Bumped to the latest version, and the updater should be removed properly now

@@ -1,17 +1,30 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `fpc` in a derivation bypasses the linker wrapper on macOS when `sandbox = false`, resulting in link errors
-Date: Tue, 26 Nov 2024 15:48:15 +0000
-Message-ID: <352655.c2501216321@nixpkgs.nixlore.dev>
-In-Reply-To: <352655@nixpkgs.nixlore.dev>
-References: <352655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-keeper: init at 0.27.0
+Date: Tue, 26 Nov 2024 18:36:37 +0000
+Message-ID: <352935.rc1859060777@nixpkgs.nixlore.dev>
+In-Reply-To: <352935.patch.f6751bc435bd@nixpkgs.nixlore.dev>
+References: <352935@nixpkgs.nixlore.dev> <352935.patch.f6751bc435bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352655#issuecomment-2501216321
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352935#discussion_r1859060777
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something seems to have changed, and I now also need to pass `-XR/` to `fpc` when I use it from a derivation - otherwise it passes `-syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk` into the linker wrapper and gets `impure path `/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk' used in link`. I'll add that to the wrapper above.
+> diff --git a/pkgs/by-name/ta/task-keeper/package.nix b/pkgs/by-name/ta/task-keeper/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
+> +  cargoHash = "sha256-OVDwaMpA2gw0asdQ+yNRKmcmXLs+ddJI/lodewXujro=";
+> +
+> +  # tests depend on many packages (java, node, python, sbt, ...) - which I'm not currently willing to set up 😅
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
 
-(Note that because of #358328, the `fpc` in question is being built on my machine, and may not be entirely pure itself, so I don't actually know for sure whether it should be necessary - but it _seems_ like it would always make sense to avoid referencing that SDK path to keep the build pure?)
+```suggestion
+  meta = {
+```
+See https://github.com/NixOS/nixpkgs/issues/208242

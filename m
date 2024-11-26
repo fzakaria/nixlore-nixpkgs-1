@@ -1,26 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rman: fix build with GCC 14
-Date: Tue, 26 Nov 2024 22:12:40 +0000
-Message-ID: <359353.rc1859289937@nixpkgs.nixlore.dev>
-In-Reply-To: <359353.rc1859039912@nixpkgs.nixlore.dev>
-References: <359353@nixpkgs.nixlore.dev> <359353.rc1859039912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] floorp: 11.20.0 -> 11.21.0
+Date: Tue, 26 Nov 2024 22:13:41 +0000
+Message-ID: <359436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359353#discussion_r1859289937
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359436
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rman/package.nix b/pkgs/by-name/rm/rman/package.nix
-> @@ -24,7 +24,10 @@ stdenv.mkDerivation rec {
->  
->    hardeningDisable = [ "format" ];
->  
-> -  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
-> +  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
-> +    [ "-Wno-error=incompatible-pointer-types" ]
-> +    ++ lib.optional stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types"
-> +  );
+Bot-based backport to `release-24.11`, triggered by a label in #358775.
 
-Done. I checked that it still works with clangStdenv.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359436
+base-commit: 2696cff9f89850e6560c99c7b1e901447313407f

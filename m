@@ -1,17 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quilt: enable strictDeps
-Date: Tue, 26 Nov 2024 12:32:39 +0000
-Message-ID: <359085.c2500677314@nixpkgs.nixlore.dev>
-In-Reply-To: <359085@nixpkgs.nixlore.dev>
-References: <359085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.garminconnect: 0.2.20 -> 0.2.21
+Date: Tue, 26 Nov 2024 12:34:56 +0000
+Message-ID: <359248.c2500682042@nixpkgs.nixlore.dev>
+In-Reply-To: <359248@nixpkgs.nixlore.dev>
+References: <359248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359085#issuecomment-2500677314
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359248#issuecomment-2500682042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New title suggestion:
+## `nixpkgs-review` result
 
-> quilt: enable strictDeps
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359248`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-custom-components.garmin_connect
+- python311Packages.garminconnect
+- python311Packages.garminconnect.dist
+- python312Packages.garminconnect
+- python312Packages.garminconnect.dist

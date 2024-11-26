@@ -1,19 +1,15 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "SullivanNagler" <SullivanNagler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mautrix-discord: init
-Date: Tue, 26 Nov 2024 07:53:32 +0000
-Message-ID: <355025.r2460668694@nixpkgs.nixlore.dev>
-In-Reply-To: <355025@nixpkgs.nixlore.dev>
-References: <355025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.12 -> 0.4.4
+Date: Tue, 26 Nov 2024 10:40:29 +0000
+Message-ID: <354969.c2500264916@nixpkgs.nixlore.dev>
+In-Reply-To: <354969@nixpkgs.nixlore.dev>
+References: <354969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355025#pullrequestreview-2460668694
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354969#issuecomment-2500264916
+X-GitHub-Login: SullivanNagler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Actually, I failed to notice. Your commit messages are still incorrect. You should have 2 commits:
-+ 1 for adding maintainer
-+ 1 for the package
+Thx ! the update as resolved this issue : https://github.com/NixOS/nixpkgs/pull/354969 https://github.com/logancyang/obsidian-copilot/issues/805

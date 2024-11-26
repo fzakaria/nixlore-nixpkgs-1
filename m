@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] abracadabra: 2.7.0 -> 2.7.1
-Date: Tue, 26 Nov 2024 11:55:18 +0000
-Message-ID: <359261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abracadabra: 2.7.0 -> 2.7.1
+Date: Tue, 26 Nov 2024 11:55:19 +0000
+Message-ID: <359261.patch.9ef99f0d5832@nixpkgs.nixlore.dev>
+In-Reply-To: <359261@nixpkgs.nixlore.dev>
+References: <359261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359261/commits/9ef99f0d5832e92cc0e7a1c01c3b5dc7c5f669ec
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358943.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a5b22ac2b0cc5b9dc4d91d36aa0c1a6d1764777f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359261
-base-commit: f22d8a108e4993071420433b73592b91f8b39dc9
+ pkgs/by-name/ab/abracadabra/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ab/abracadabra/package.nix b/pkgs/by-name/ab/abracadabra/package.nix
+index 498a10e24807..c1bc7395b4d9 100644
+--- a/pkgs/by-name/ab/abracadabra/package.nix
++++ b/pkgs/by-name/ab/abracadabra/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "abracadabra";
+-  version = "2.7.0";
++  version = "2.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "KejPi";
+     repo = "AbracaDABra";
+     rev = "v${version}";
+-    hash = "sha256-iHa41VmCrNGsj+6LeYIigwiBahQuTVr+bAo0kFmQ6dw=";
++    hash = "sha256-d9DNgpvAZUova0ef6Ge4L/hRjLpY/UkDBawU2UAuSGI=";
+   };
+ 
+   nativeBuildInputs = [

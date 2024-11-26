@@ -1,47 +1,53 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerd-fonts: move release note to 25.05
-Date: Tue, 26 Nov 2024 09:18:08 +0000
-Message-ID: <359225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerd-fonts: move release note to 25.05
+Date: Tue, 26 Nov 2024 09:18:09 +0000
+Message-ID: <359225.patch.949b67679d4a@nixpkgs.nixlore.dev>
+In-Reply-To: <359225@nixpkgs.nixlore.dev>
+References: <359225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359225/commits/949b67679d4accdcc993c78f90e372ebda510c23
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/354543
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 6 ------
+ nixos/doc/manual/release-notes/rl-2505.section.md | 6 ++++++
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359225
-base-commit: de4dbc58fdeb84694d47d6c3f7b9f04a57cc4231
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 770a0c01ddf1..537a7bd38661 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -749,12 +749,6 @@
+   - The `atlassian-crowd` package and its `services.crowd` NixOS module
+   - The `atlassian-jira` package and its `services.jira` NixOS module
+ 
+-- `nerdfonts` has been separated into individual font packages under the namespace `nerd-fonts`. The directories for font
+-  files have changed from `$out/share/fonts/{opentype,truetype}/NerdFonts` to
+-  `$out/share/fonts/{opentype,truetype}/NerdFonts/<fontDirName>`, where `<fontDirName>` can be found in the
+-  [official website](https://www.nerdfonts.com/font-downloads) as the titles in preview images, with the "Nerd Font"
+-  suffix and any whitespaces trimmed.
+-
+ - `python3Packages.nose` has been removed, as it has been deprecated and unmaintained for almost a decade and does not work on Python 3.12.
+   Please switch to `pytest` or another test runner/framework.
+ 
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 336836f8dba4..11f7db69c171 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -38,6 +38,12 @@
+   for more information.
+ - `vscode-utils.buildVscodeExtension` now requires pname as an argument
+ 
++- `nerdfonts` has been separated into individual font packages under the namespace `nerd-fonts`. The directories for font
++  files have changed from `$out/share/fonts/{opentype,truetype}/NerdFonts` to
++  `$out/share/fonts/{opentype,truetype}/NerdFonts/<fontDirName>`, where `<fontDirName>` can be found in the
++  [official website](https://www.nerdfonts.com/font-downloads) as the titles in preview images, with the "Nerd Font"
++  suffix and any whitespaces trimmed.
++
+ - the notmuch vim plugin now lives in a separate output of the `notmuch`
+   package. Installing `notmuch` will not bring the notmuch vim package anymore,
+   add `vimPlugins.notmuch-vim` to your (Neo)vim configuration if you want the

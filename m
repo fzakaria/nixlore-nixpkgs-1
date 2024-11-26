@@ -1,60 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.129 -> 9.2.130
-Date: Tue, 26 Nov 2024 19:39:24 +0000
-Message-ID: <359380.c2501775630@nixpkgs.nixlore.dev>
-In-Reply-To: <359380@nixpkgs.nixlore.dev>
-References: <359380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: fix build for musl
+Date: Tue, 26 Nov 2024 19:40:19 +0000
+Message-ID: <359372.c2501777178@nixpkgs.nixlore.dev>
+In-Reply-To: <359372@nixpkgs.nixlore.dev>
+References: <359372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359380#issuecomment-2501775630
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359372#issuecomment-2501777178
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Maybe we should add a comment that these are not just for Musl? (Not that we should be deleting Musl patches necessarily either. And I guess these will probably make their way upstream anyway?)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+(They're being fetched from upstream's mailing list, but seem to have been missed.  I've just bumped both of them.)
 
-Command: `nixpkgs-review pr 359380`
+> Edit: Oh, I guess what you’re saying is that the implicit function declarations are only present when using Musl?
 
----
-### `x86_64-linux`
-
-  :fast_forward: 12 packages marked as broken and skipped:
-
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python312Packages.angr
-- python312Packages.angr.dist
-- python312Packages.angrcli
-- python312Packages.angrcli.dist
-- python312Packages.angrop
-- python312Packages.angrop.dist
-
-  :white_check_mark: 20 packages built:
-
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
-- python312Packages.ailment
-- python312Packages.ailment.dist
-- python312Packages.archinfo
-- python312Packages.archinfo.dist
-- python312Packages.claripy
-- python312Packages.claripy.dist
-- python312Packages.cle
-- python312Packages.cle.dist
-- python312Packages.pyvex
-- python312Packages.pyvex.dist
+Yes.

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: 1.6.33 -> 1.6.37
+Subject: [PATCH 1/1] quartoMinimal: 1.6.33 -> 1.6.37
 Date: Tue, 26 Nov 2024 05:11:51 +0000
-Message-ID: <359188.patch.09a7678c5168@nixpkgs.nixlore.dev>
-In-Reply-To: <359188@nixpkgs.nixlore.dev>
-References: <359188@nixpkgs.nixlore.dev>
+Message-ID: <359189.patch.968bc243d3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <359189@nixpkgs.nixlore.dev>
+References: <359189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359188/commits/09a7678c51686176a714982c5f431a7105632534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359189/commits/968bc243d3ed0a499a3b6ac169633797c0ce3315
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

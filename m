@@ -1,26 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shticker-book-unwritten: fix fhsenv version
-Date: Tue, 26 Nov 2024 22:25:16 +0000
-Message-ID: <359405.c2502054971@nixpkgs.nixlore.dev>
-In-Reply-To: <359405@nixpkgs.nixlore.dev>
-References: <359405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openh264: disable -Werror
+Date: Tue, 26 Nov 2024 22:25:28 +0000
+Message-ID: <359425.r2462785197@nixpkgs.nixlore.dev>
+In-Reply-To: <359425@nixpkgs.nixlore.dev>
+References: <359425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359405#issuecomment-2502054971
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359425#pullrequestreview-2462785197
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359405`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shticker-book-unwritten
+Reviewed-by: trofi <trofi@users.noreply.github.com>

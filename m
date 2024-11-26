@@ -1,27 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Correct password option docs and add related tests
-Date: Mon, 25 Nov 2024 08:15:16 +0000
-Message-ID: <310484.rc1856052283@nixpkgs.nixlore.dev>
-In-Reply-To: <310484@nixpkgs.nixlore.dev>
-References: <310484@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 02:13:25 +0000
+Message-ID: <310484.rc1857646511@nixpkgs.nixlore.dev>
+In-Reply-To: <310484.rc1855173393@nixpkgs.nixlore.dev>
+References: <310484@nixpkgs.nixlore.dev> <310484.rc1855173393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310484#discussion_r1856052283
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310484#discussion_r1857646511
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/password-option-mutable-override-ordering.nix b/nixos/tests/password-option-mutable-override-ordering.nix
-> @@ -0,0 +1,150 @@
+> diff --git a/nixos/tests/password-option-override-ordering.nix b/nixos/tests/password-option-override-ordering.nix
+> @@ -0,0 +1,151 @@
 > [...]
 > +
-> +    nodes.machine =
-> +      { pkgs, ... }:
-> +      {
-> +        environment.systemPackages = [ pkgs.shadow ];
+> +      with subtest("dan user has correct password"):
+> +        print(machine.succeed("getent passwd dan"))
+> +        assert "${hashed_bcrypt}" in machine.succeed("getent shadow dan"), "dan user password is not correct"
 > +
-> +        users = {
-> +          mutableUsers = true;
+> +      with subtest("greg user has correct password"):
+> +        print(machine.succeed("getent passwd greg"))
+> +        assert "${hashed_sha512crypt}" not in machine.succeed("getent shadow greg"), "greg user password is not correct"
 
-Wouldn't it make sense to merge this with the immutable test, i.e. have two nodes in there and deduplicate the config and assertions as much as possible?
+> > Can only check exact match when providing the hash yourself.
+> 
+> Sure, but there are tools that you can use to verify the hash against the plaintext password.
+
+Ok. I'll add that

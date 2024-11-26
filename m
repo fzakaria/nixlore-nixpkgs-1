@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.{spacevim,SpaceVim}: point to spacevim; spacevim: 1.8.0 -> 2.3.0
-Date: Tue, 26 Nov 2024 17:27:39 +0000
-Message-ID: <359304.c2501538958@nixpkgs.nixlore.dev>
-In-Reply-To: <359304@nixpkgs.nixlore.dev>
-References: <359304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 2.2.4 -> 2.2.5
+Date: Tue, 26 Nov 2024 17:30:32 +0000
+Message-ID: <359092.r2462264045@nixpkgs.nixlore.dev>
+In-Reply-To: <359092@nixpkgs.nixlore.dev>
+References: <359092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359304#issuecomment-2501538958
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359092#pullrequestreview-2462264045
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we're getting eval failure on it
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

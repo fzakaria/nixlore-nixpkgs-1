@@ -1,50 +1,53 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fpc: fix darwin build
-Date: Tue, 26 Nov 2024 08:28:47 +0000
-Message-ID: <359218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fpc: fix darwin build
+Date: Tue, 26 Nov 2024 08:28:48 +0000
+Message-ID: <359218.patch.ce40ce79f144@nixpkgs.nixlore.dev>
+In-Reply-To: <359218@nixpkgs.nixlore.dev>
+References: <359218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359218/commits/ce40ce79f14469fd17dfe41c9b51490495d3f99e
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*needs backport release-24.11 label*
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-https://hydra.nixos.org/build/277877149
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/fpc/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359218
-base-commit: fdb2b486a2343f2a7c90abab8dd0def958a86ffb
+diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
+index 70f3b60efb8d..d44f76d618a2 100644
+--- a/pkgs/development/compilers/fpc/default.nix
++++ b/pkgs/development/compilers/fpc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gawk, fetchpatch, undmg, cpio, xar, darwin, libiconv }:
++{ lib, stdenv, fetchurl, gawk, fetchpatch, undmg, cpio, xar, libiconv }:
+ 
+ let startFPC = import ./binary.nix { inherit stdenv fetchurl undmg cpio xar lib; }; in
+ 
+@@ -11,11 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "85ef993043bb83f999e2212f1bca766eb71f6f973d362e2290475dbaaf50161f";
+   };
+ 
+-  buildInputs = [ startFPC gawk ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      libiconv
+-      darwin.apple_sdk.frameworks.CoreFoundation
+-    ];
++  buildInputs = [ startFPC gawk ];
+ 
+   glibc = stdenv.cc.libc.out;
+ 
+@@ -46,8 +42,9 @@ stdenv.mkDerivation rec {
+       --replace "-no_uuid" ""
+   '';
+ 
+-  NIX_LDFLAGS = lib.optionalString
+-    stdenv.hostPlatform.isDarwin (with darwin.apple_sdk.frameworks; "-F${CoreFoundation}/Library/Frameworks");
++  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    NIX_LDFLAGS="-syslibroot $SDKROOT -L${lib.getLib libiconv}/lib"
++  '';
+ 
+   makeFlags = [ "NOGDB=1" "FPC=${startFPC}/bin/fpc" ];
+ 

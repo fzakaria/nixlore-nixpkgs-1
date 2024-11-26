@@ -1,17 +1,29 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gitea: 1.22.3 -> 1.22.4
-Date: Tue, 26 Nov 2024 13:37:06 +0000
-Message-ID: <359285.r2461567058@nixpkgs.nixlore.dev>
-In-Reply-To: <359285@nixpkgs.nixlore.dev>
-References: <359285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hcs-utils: fix build
+Date: Tue, 26 Nov 2024 13:41:42 +0000
+Message-ID: <359237.c2500835891@nixpkgs.nixlore.dev>
+In-Reply-To: <359237@nixpkgs.nixlore.dev>
+References: <359237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359285#pullrequestreview-2461567058
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359237#issuecomment-2500835891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359237`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.hcs-utils
+- python311Packages.hcs-utils.dist
+- python312Packages.hcs-utils
+- python312Packages.hcs-utils.dist

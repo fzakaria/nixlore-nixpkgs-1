@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-run-bin: 1.7.3 -> 1.7.4
+Subject: Re: [PATCH 0/2] nfs-ganesha: 6.2 -> 6.3
 Date: Tue, 26 Nov 2024 13:21:38 +0000
-Message-ID: <359166.merged.1732627298@nixpkgs.nixlore.dev>
-In-Reply-To: <359166@nixpkgs.nixlore.dev>
-References: <359166@nixpkgs.nixlore.dev>
+Message-ID: <359179.r2461525818@nixpkgs.nixlore.dev>
+In-Reply-To: <359179@nixpkgs.nixlore.dev>
+References: <359179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359179#pullrequestreview-2461525818
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed78bf48223eb151907c147d9d355b53be579af0.
+Changes requested.
+
+This also requires a ntirpc update. I will add that here.

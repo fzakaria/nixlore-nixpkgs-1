@@ -1,27 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.spacy-models: fix model builds
-Date: Tue, 26 Nov 2024 08:24:20 +0000
-Message-ID: <356705.rc1858025243@nixpkgs.nixlore.dev>
-In-Reply-To: <356705.rc1855318509@nixpkgs.nixlore.dev>
-References: <356705@nixpkgs.nixlore.dev> <356705.rc1855318509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.qtile-bonsai: init at 0.4.0
+Date: Tue, 26 Nov 2024 08:26:58 +0000
+Message-ID: <356700.rc1858029132@nixpkgs.nixlore.dev>
+In-Reply-To: <356700.rc1858013743@nixpkgs.nixlore.dev>
+References: <356700@nixpkgs.nixlore.dev> <356700.rc1858013743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#discussion_r1858025243
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356700#discussion_r1858029132
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/curated-transformers/default.nix b/pkgs/development/python-modules/curated-transformers/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> +  };
-> +
-> +  dependencies = [
-> +    curated-tokenizers
-> +    huggingface-hub
-> +    tokenizers
-> +    torch
-> +  ];
+> +  psutil,
+> +  xcffib,
+> +  pdm-backend,
+> +  pytestCheckHook,
+> +  pyside6,
+> +  pyvirtualdisplay,
+> +  qtile,
+> +  extraPackages ? [ ],
 
-I misremember, some of these can be removed, I'll fix the list.
+they are necessary for package checks

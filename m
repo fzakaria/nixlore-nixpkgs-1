@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pylamarzocco: 1.2.3 -> 1.2.11
-Date: Tue, 26 Nov 2024 22:53:47 +0000
-Message-ID: <359450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pylamarzocco: 1.2.3 -> 1.2.11
+Date: Tue, 26 Nov 2024 22:53:48 +0000
+Message-ID: <359450.patch.2d50bdc0afdf@nixpkgs.nixlore.dev>
+In-Reply-To: <359450@nixpkgs.nixlore.dev>
+References: <359450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359450/commits/2d50bdc0afdf47043ee65c1ddb8c96e87b48aba0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,167 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/zweckj/pylamarzocco/releases/tag/v1.2.11
 
-Rename from `lmcloud`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Renamed from lmcloud
 ---
+ .../python-modules/lmcloud/default.nix        | 54 -------------------
+ .../python-modules/pylamarzocco/default.nix   | 54 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 4 files changed, 57 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/lmcloud/default.nix
+ create mode 100644 pkgs/development/python-modules/pylamarzocco/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359450
-base-commit: 61194a6d4b7dc5fb8faf8aaa4f802a7063bbe774
+diff --git a/pkgs/development/python-modules/lmcloud/default.nix b/pkgs/development/python-modules/lmcloud/default.nix
+deleted file mode 100644
+index ce50a769ced9..000000000000
+--- a/pkgs/development/python-modules/lmcloud/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  authlib,
+-  bleak,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  httpx,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-  pythonOlder,
+-  setuptools,
+-  syrupy,
+-  websockets,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "lmcloud";
+-  version = "1.2.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.11";
+-
+-  src = fetchFromGitHub {
+-    owner = "zweckj";
+-    repo = "pylamarzocco";
+-    rev = "refs/tags/v.${version}";
+-    hash = "sha256-iRxn4xAP5b/2byeWbYm6mQwAu1TUmJgOVEqm/bZT9Xw=";
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    authlib
+-    bleak
+-    httpx
+-    websockets
+-  ];
+-
+-  nativeCheckInputs = [
+-    pytest-asyncio
+-    pytestCheckHook
+-    syrupy
+-  ];
+-
+-  pythonImportsCheck = [ "lmcloud" ];
+-
+-  meta = with lib; {
+-    description = "Library to interface with La Marzocco's cloud";
+-    homepage = "https://github.com/zweckj/pylamarzocco";
+-    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/v.${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+new file mode 100644
+index 000000000000..c749212aa0b9
+--- /dev/null
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  authlib,
++  bleak,
++  buildPythonPackage,
++  fetchFromGitHub,
++  httpx,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  syrupy,
++  websockets,
++}:
++
++buildPythonPackage rec {
++  pname = "pylamarzocco";
++  version = "1.2.11";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "zweckj";
++    repo = "pylamarzocco";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-iRxn4xAP5b/2byeWbYm6mQwAu1TUmJgOVEqm/bZT9Xw=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    authlib
++    bleak
++    httpx
++    websockets
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "lmcloud" ];
++
++  meta = with lib; {
++    description = "Library to interface with La Marzocco's cloud";
++    homepage = "https://github.com/zweckj/pylamarzocco";
++    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 1eff1b03fab4..7c18c3d69dd2 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -325,6 +325,7 @@ mapAliases ({
+   linear_operator = linear-operator; # added 2024-01-07
+   livestreamer = throw "'livestreamer' has been removed, as it unmaintained. A currently maintained fork is 'streamlink'."; # added 2023-11-14
+   livestreamer-curses = throw "'livestreamer-curses' has been removed as it, and livestreamer itself are unmaintained."; # added 2023-11-14
++  lmcloud = pylamarzocco; # added 2024-11-26
+   logilab_astng = throw "logilab-astng has not been released since 2013 and is unmaintained"; # added 2022-11-29
+   logilab_common = logilab-common; # added 2022-11-21
+   loo-py = loopy; # added 2022-05-03
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b493f35e4161..136c94c73d82 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7583,8 +7583,6 @@ self: super: with self; {
+ 
+   lm-format-enforcer = callPackage ../development/python-modules/lm-format-enforcer { };
+ 
+-  lmcloud = callPackage ../development/python-modules/lmcloud { };
+-
+   lmdb = callPackage ../development/python-modules/lmdb {
+     inherit (pkgs) lmdb;
+   };
+@@ -11836,6 +11834,8 @@ self: super: with self; {
+ 
+   pylama = callPackage ../development/python-modules/pylama { };
+ 
++  pylamarzocco = callPackage ../development/python-modules/pylamarzocco { };
++
+   pylast = callPackage ../development/python-modules/pylast { };
+ 
+   pylatex = callPackage ../development/python-modules/pylatex { };

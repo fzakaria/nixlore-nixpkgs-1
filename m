@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.msgraph-sdk: 1.12.0 -> 1.13.0
+Subject: [PATCH 0/1] [Backport release-24.11] abracadabra: 2.7.0 -> 2.7.1
 Date: Tue, 26 Nov 2024 11:55:18 +0000
-Message-ID: <359260.patch.cbfb7fd3615d@nixpkgs.nixlore.dev>
-In-Reply-To: <359260@nixpkgs.nixlore.dev>
-References: <359260@nixpkgs.nixlore.dev>
+Message-ID: <359261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359260/commits/cbfb7fd3615dd6147779c932df03191415fec9fe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359261
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python/compare/refs/tags/v1.12.0...v1.13.0
+Bot-based backport to `release-24.11`, triggered by a label in #358943.
 
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python/blob/v1.13.0/CHANGELOG.md
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index b851ad6c8ece..4eedc33e07c7 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "msgraph-sdk";
--  version = "1.12.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RB5DxcddMmByWZ4XA/SaIVVxPXdqSRCUbTeWIR5YW2g=";
-+    hash = "sha256-1f7Uj38IjI1wdWWzdAaOvoDtddukUhtH8xFKOYPzBdM=";
-   };
- 
-   build-system = [ flit-core ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/359261
+base-commit: f22d8a108e4993071420433b73592b91f8b39dc9

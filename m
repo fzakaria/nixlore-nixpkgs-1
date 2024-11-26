@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backblaze-b2: 4.0.1 -> 4.2.0
-Date: Tue, 26 Nov 2024 09:39:41 +0000
-Message-ID: <356065.c2500126898@nixpkgs.nixlore.dev>
-In-Reply-To: <356065@nixpkgs.nixlore.dev>
-References: <356065@nixpkgs.nixlore.dev>
+Subject: Re: git fails to fetch via curl 8.11.0
+Date: Tue, 26 Nov 2024 10:43:19 +0000
+Message-ID: <356114.c2500271231@nixpkgs.nixlore.dev>
+In-Reply-To: <356114@nixpkgs.nixlore.dev>
+References: <356114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356065#issuecomment-2500126898
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356114#issuecomment-2500271231
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philipmw thanks a lot for your contribution and welcome as a maintainer of this package. Please rebase the PR
+@Scrumplex what would it take to have that in 24.11 release? It is quite a serious breakage.

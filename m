@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "DPDmancul" <DPDmancul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wpaperd: 1.0.1 -> 1.1.0
-Date: Tue, 26 Nov 2024 20:03:48 +0000
-Message-ID: <357623.c2501815922@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 20:07:48 +0000
+Message-ID: <357623.c2501822549@nixpkgs.nixlore.dev>
 In-Reply-To: <357623@nixpkgs.nixlore.dev>
 References: <357623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357623#issuecomment-2501815922
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357623#issuecomment-2501822549
+X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for r-ryantm to update
+> Waiting for r-ryantm to update
+
+It will not make another PR since this was open (https://github.com/nix-community/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#existing-open-or-draft-pr). I don't known if there is a way to make it update this PR (eg. tag the bot in a comment with a command), or if we have to manually open another PR

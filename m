@@ -1,36 +1,19 @@
-From: "tbrtje" <tbrtje@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Hoarder
-Date: Tue, 26 Nov 2024 09:20:03 +0000
-Message-ID: <359226@nixpkgs.nixlore.dev>
+Subject: Re: wiki-js: ssl to database & dynamic user issue
+Date: Tue, 26 Nov 2024 09:20:34 +0000
+Message-ID: <359176.c2500082047@nixpkgs.nixlore.dev>
+In-Reply-To: <359176@nixpkgs.nixlore.dev>
+References: <359176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359226
-X-GitHub-Login: tbrtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359176#issuecomment-2500082047
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> There is no ssl option in settings.db which renders connection to a non-ssl postgresql server impossible.
 
-Hoarder is an open source "Bookmark Everything" app that uses AI for automatically tagging the content you throw at it. The app is built with self-hosting as a first class citizen.
+The settings attribute is freeform, so you should be able to just add the `ssl` setting.
 
-## Metadata
-
-* homepage URL: https://hoarder.app
-* source URL: https://github.com/hoarder-app/hoarder
-* license: agpl 3.0
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359226
+So I don't see anything actionable here.

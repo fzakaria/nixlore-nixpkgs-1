@@ -1,17 +1,16 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.taco: fix build
-Date: Tue, 26 Nov 2024 09:36:40 +0000
-Message-ID: <358929.r2460915967@nixpkgs.nixlore.dev>
-In-Reply-To: <358929@nixpkgs.nixlore.dev>
-References: <358929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcfflasher: 4.4.0 -> 4.5.2
+Date: Tue, 26 Nov 2024 09:40:25 +0000
+Message-ID: <359001.c2500129171@nixpkgs.nixlore.dev>
+In-Reply-To: <359001@nixpkgs.nixlore.dev>
+References: <359001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358929#pullrequestreview-2460915967
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359001#issuecomment-2500129171
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+@felixb-denic merge not permitted (#305350): 
+github id: 167869938 is not in maintainers, valid maintainers are: fleaz

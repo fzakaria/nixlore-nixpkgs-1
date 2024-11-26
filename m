@@ -1,16 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.119.0 -> 1.120.0
-Date: Tue, 26 Nov 2024 20:46:55 +0000
-Message-ID: <359402.c2501904700@nixpkgs.nixlore.dev>
-In-Reply-To: <359402@nixpkgs.nixlore.dev>
-References: <359402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: fix fhsenv version
+Date: Tue, 26 Nov 2024 20:47:36 +0000
+Message-ID: <359396.c2501905809@nixpkgs.nixlore.dev>
+In-Reply-To: <359396@nixpkgs.nixlore.dev>
+References: <359396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359402#issuecomment-2501904700
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359396#issuecomment-2501905809
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good.
-Would like to let it run over night, then merge.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359396`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- esphome
+- esphome.dist
+
+  :white_check_mark: 1 package built:
+
+- platformio

@@ -1,25 +1,67 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] halloy: 2024.12 -> 2024.14
-Date: Tue, 26 Nov 2024 08:28:54 +0000
-Message-ID: <359000.r2460747561@nixpkgs.nixlore.dev>
-In-Reply-To: <359000@nixpkgs.nixlore.dev>
-References: <359000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.eliot: 1.15.0 -> 1.16.0
+Date: Tue, 26 Nov 2024 08:32:53 +0000
+Message-ID: <358979.c2499986682@nixpkgs.nixlore.dev>
+In-Reply-To: <358979@nixpkgs.nixlore.dev>
+References: <358979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359000#pullrequestreview-2460747561
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358979#issuecomment-2499986682
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Runs fine for me on x86_64-linux.
-This is also nice as `nick_password_command` was introduced in 2024.13. Works well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Result of nixpkgs-review run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Command: `nixpkgs-review pr 358979`
 
-1 package built:
-- halloy
+---
+### `x86_64-linux`
 
-Reviewed-by: dunxen <dunxen@users.noreply.github.com>
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python311Packages.eliot
+- python311Packages.eliot.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python311Packages.eliot
+- python311Packages.eliot.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python311Packages.eliot
+- python311Packages.eliot.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- eliot-tree
+- eliot-tree.dist
+- python311Packages.eliot
+- python311Packages.eliot.dist
+- python312Packages.eliot
+- python312Packages.eliot.dist

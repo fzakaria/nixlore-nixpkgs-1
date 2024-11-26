@@ -1,49 +1,85 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] openstack-image: use system.build.image
-Date: Tue, 26 Nov 2024 17:22:20 +0000
-Message-ID: <359345.patch.e04d4cc0ea3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] openstack-image-zfs: use system.build.image
+Date: Tue, 26 Nov 2024 17:22:21 +0000
+Message-ID: <359345.patch.53e68e04f271@nixpkgs.nixlore.dev>
 In-Reply-To: <359345@nixpkgs.nixlore.dev>
 References: <359345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359345/commits/e04d4cc0ea3b9ab403b3e5adfc17b8159fa496a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359345/commits/53e68e04f271802fd98e509b284231eed6614a8d
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/maintainers/scripts/openstack/openstack-image.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../scripts/openstack/openstack-image-zfs.nix | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/maintainers/scripts/openstack/openstack-image.nix b/nixos/maintainers/scripts/openstack/openstack-image.nix
-index 6728a98758b8..fa381294c5cf 100644
---- a/nixos/maintainers/scripts/openstack/openstack-image.nix
-+++ b/nixos/maintainers/scripts/openstack/openstack-image.nix
-@@ -3,19 +3,24 @@
- { config, lib, pkgs, ... }:
- let
-   copyChannel = true;
-+    format = "qcow2";
- in
- {
+diff --git a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+index 57022bd2f784..869d5a3c1fc3 100644
+--- a/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
++++ b/nixos/maintainers/scripts/openstack/openstack-image-zfs.nix
+@@ -16,6 +16,7 @@ in
    imports = [
      ../../../modules/virtualisation/openstack-config.nix
+     ../../../modules/virtualisation/disk-size-option.nix
 +    ../../../modules/image/file-options.nix
+     (lib.mkRenamedOptionModuleWith {
+       sinceRelease = 2411;
+       from = [
+@@ -27,15 +28,21 @@ in
+         "diskSize"
+       ];
+     })
++    (lib.mkRenamedOptionModuleWith {
++      sinceRelease = 2505;
++      from = [
++        "openstackImage"
++        "name"
++      ];
++      to = [
++        "image"
++        "baseName"
++      ];
++    })
++
    ] ++ (lib.optional copyChannel ../../../modules/installer/cd-dvd/channel.nix);
  
-   documentation.enable = copyChannel;
+   options.openstackImage = {
+-    name = mkOption {
+-      type = types.str;
+-      description = "The name of the generated derivation";
+-      default = "nixos-openstack-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
+-    };
+-
+     ramMB = mkOption {
+       type = types.int;
+       default = (3 * 1024);
+@@ -72,9 +79,16 @@ in
+     virtualisation.diskSize = lib.mkOverride 1490 (8 * 1024);
+     virtualisation.diskSizeAutoSupported = false;
  
-+  image.extension = format;
-+  system.nixos.tags = [ "openstack" ];
-+  system.build.image = config.system.build.openstackImage;
-   system.build.openstackImage = import ../../../lib/make-disk-image.nix {
--    inherit lib config copyChannel;
-+    inherit lib config copyChannel format;
-+    inherit (config.image) baseName;
-     additionalSpace = "1024M";
-     pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
--    format = "qcow2";
-     configFile = pkgs.writeText "configuration.nix"
-       ''
-         {
++    image.extension = cfg.format;
++    system.nixos.tags = [
++      "openstack"
++      "zfs"
++    ];
++    system.build.image = config.system.build.openstackImage;
+     system.build.openstackImage = import ../../../lib/make-single-disk-zfs-image.nix {
+       inherit lib config;
+-      inherit (cfg) contents format name;
++      inherit (cfg) contents format;
++      name = config.image.baseName;
+       pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
+ 
+       configFile = pkgs.writeText "configuration.nix" ''
+@@ -98,7 +112,7 @@ in
+ 
+       postVM = ''
+          extension=''${rootDiskImage##*.}
+-         friendlyName=$out/${cfg.name}
++         friendlyName=$out/${config.image.baseName}
+          rootDisk="$friendlyName.root.$extension"
+          mv "$rootDiskImage" "$rootDisk"
+ 

@@ -1,45 +1,67 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] acpica-tools: 20240827 -> R09_27_24
-Date: Tue, 26 Nov 2024 12:47:31 +0000
-Message-ID: <359277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] acpica-tools: nixfmt
+Date: Tue, 26 Nov 2024 12:47:32 +0000
+Message-ID: <359277.patch.9af0a6c3a6da@nixpkgs.nixlore.dev>
+In-Reply-To: <359277@nixpkgs.nixlore.dev>
+References: <359277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359277/commits/9af0a6c3a6da61012a0562efea198d7af34a88be
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ac/acpica-tools/package.nix | 27 +++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359277
-base-commit: 69661586d1c9d85e859887d95285f6fc92521657
+diff --git a/pkgs/by-name/ac/acpica-tools/package.nix b/pkgs/by-name/ac/acpica-tools/package.nix
+index 11e6f1f454c7..50e377399cc5 100644
+--- a/pkgs/by-name/ac/acpica-tools/package.nix
++++ b/pkgs/by-name/ac/acpica-tools/package.nix
+@@ -1,8 +1,9 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, bison
+-, flex
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bison,
++  flex,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,7 +17,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-RlhKBvydesUdBaFUHk3sSM6SRIZ7q5IqnibX+hps+Tc=";
+   };
+ 
+-  nativeBuildInputs = [ bison flex ];
++  nativeBuildInputs = [
++    bison
++    flex
++  ];
+ 
+   buildFlags = [
+     "acpibin"
+@@ -49,8 +53,15 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://www.acpica.org/";
+     description = "ACPICA Tools";
+-    license = with licenses; [ iasl gpl2Only bsd3 ];
+-    maintainers = with maintainers; [ tadfisher felixsinger ];
++    license = with licenses; [
++      iasl
++      gpl2Only
++      bsd3
++    ];
++    maintainers = with maintainers; [
++      tadfisher
++      felixsinger
++    ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+ }

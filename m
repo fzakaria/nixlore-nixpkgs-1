@@ -1,93 +1,49 @@
-From: "Nikola-Milovic" <Nikola-Milovic@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Obsidian, silently fails, no errors, doesn't start the program
-Date: Tue, 26 Nov 2024 11:53:26 +0000
-Message-ID: <359254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pygitguardian: 1.17.0 -> 1.18.0
+Date: Tue, 26 Nov 2024 11:53:29 +0000
+Message-ID: <359255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359254
-X-GitHub-Login: Nikola-Milovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Diff: https://github.com/GitGuardian/py-gitguardian/compare/refs/tags/v1.17.0...v1.18.0
 
-Whenever I try starting obsidian, it doesn't error out or anything, just doesn't start the program, no GUI, no process in the background, nothing. Tried both `nixpkgs 24.05` and `unstable`, on `unstable` I am getting a similar issue when I use the `--disable-gpu`. Without that flag I get `ac: Unknown GPU` error.
+Changelog: https://github.com/GitGuardian/py-gitguardian/blob/v1.18.0/CHANGELOG.md
 
-AMD GPU and CPU, my [`hardware.nix` (alongside my config)](https://github.com/Nikola-Milovic/nix-tmp/blob/master/systems/x86_64-linux/workstation/hardware-configuration.nix)
+## Things done
 
-## Steps To Reproduce
-
-1. Install obsidian via home-manager in my case `home.packages = [ pkgs.obsidian ];`
-2. Try and run it via the cli (or wofi, dmenu..)
-
-## Expected behavior
-
-Obsidian would open and start
-
-## Screenshots
-
-
-## Additional context
-
-Tried running with and without gpu 
-
-On `24.05`
-```
-~ ➜ obsidian --disable-gpu
-2024-11-26 11:36:59 Loading updated app package /home/nikola/.config/obsidian/obsidian-1.7.7.asar
-2024-11-26 11:36:59 Checking for update using Github
-~ took 4s ➜ obsidian
-2024-11-26 11:42:39 Loading updated app package /home/nikola/.config/obsidian/obsidian-1.7.7.asar
-2024-11-26 11:42:39 Checking for update using Github
-~ ➜ 
-```
-
-On `unstable`
-
-```
-~ ➜ obsidian
-2024-11-26 11:47:03 Loading updated app package /home/nikola/.config/obsidian/obsidian-1.7.7.asar
-2024-11-26 11:47:03 Checking for update using Github
-ac: Unknown GPU, using 0 for raster_config
-Cannot find target for triple amdgcn-- Unable to find target for this triple (no targets are registered)
-~ ➜ obsidian --disable-gpu
-2024-11-26 11:47:08 Loading updated app package /home/nikola/.config/obsidian/obsidian-1.7.7.asar
-2024-11-26 11:47:08 Checking for update using Github
-~ ➜ 
-```
-
-
-## Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.61, NixOS, 24.05 (Uakari), 24.05.20241116.e8c38b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.8`
- - nixpkgs: `/nix/store/ly4s3hw35dd1c2vsd694y2715pc1d2c1-source`
-```
-
-## Notify maintainers
-
-@atila 
-@conradmearns 
-@zaninime 
-@qbit 
-@kashw2 
-@w-lfchen
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359254
+GitHub: https://github.com/NixOS/nixpkgs/pull/359255
+base-commit: 4329e73073e47c9d2f9f48dd6432854821aa628c

@@ -1,48 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] checkov: 3.2.296 -> 3.2.316
-Date: Tue, 26 Nov 2024 13:07:13 +0000
-Message-ID: <359281.patch.ff8d6fc2824e@nixpkgs.nixlore.dev>
-In-Reply-To: <359281@nixpkgs.nixlore.dev>
-References: <359281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] handheld-daemon: 3.4.1 -> 3.6.1
+Date: Tue, 26 Nov 2024 13:10:39 +0000
+Message-ID: <359282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359281/commits/ff8d6fc2824e54001bdf8946fccd3578300f7d6c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359282
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.316
----
- pkgs/development/tools/analysis/checkov/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Also install hhd's hwdb file, since it is needed for buttons to work properly on the MSI Claw, among other things
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index ae948958e355..8c246c084ff8 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.296";
-+  version = "3.2.316";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-lHfAbgi5Ut3vwkEqIEXrvBFhEn1exIEB1PZmbVnqKbU=";
-+    hash = "sha256-dPjeKMDRPuT0zh7VXeTvw42YRElorJPEQHjrEllKgfA=";
-   };
- 
-   patches = [ ./flake8-compat-5.x.patch ];
-@@ -119,6 +119,7 @@ python3.pkgs.buildPythonApplication rec {
-     "console"
-     # Assertion error
-     "test_runner"
-+    "test_same_resources_in_report_and_coordinator"
-     # AssertionError: assert ['<?xml versi...
-     "test_get_cyclonedx_report"
-     # Test fails on Hydra
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359282
+base-commit: 8f9753343fb65403783cf8963b4f54090859b840

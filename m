@@ -1,19 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-extension-manager: fix black screen via upstream patch
-Date: Tue, 26 Nov 2024 07:27:18 +0000
-Message-ID: <358236.r2460617796@nixpkgs.nixlore.dev>
-In-Reply-To: <358236@nixpkgs.nixlore.dev>
-References: <358236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.11] librewolf: 132.0.1 -> 132.0.2-1
+Date: Tue, 26 Nov 2024 08:02:10 +0000
+Message-ID: <358538.merged.1732608130@nixpkgs.nixlore.dev>
+In-Reply-To: <358538@nixpkgs.nixlore.dev>
+References: <358538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358236#pullrequestreview-2460617796
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358538
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Merged into release-24.11 as 38cbc7d72cbd28ae9cc70d549f4b51689691bcaa.

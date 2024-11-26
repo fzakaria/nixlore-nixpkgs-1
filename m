@@ -1,19 +1,35 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wl-clipboard-rs: 0.9.0 -> 0.9.1
-Date: Tue, 26 Nov 2024 10:57:12 +0000
-Message-ID: <359015.c2500300639@nixpkgs.nixlore.dev>
-In-Reply-To: <359015@nixpkgs.nixlore.dev>
-References: <359015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gopass-jsonapi: 1.15.14 -> 1.15.15
+Date: Tue, 26 Nov 2024 11:23:54 +0000
+Message-ID: <358760.rc1858299770@nixpkgs.nixlore.dev>
+In-Reply-To: <358760.rc1858118426@nixpkgs.nixlore.dev>
+References: <358760@nixpkgs.nixlore.dev> <358760.rc1858118426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359015#issuecomment-2500300639
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358760#discussion_r1858299770
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Can you add the new man page and shell completions as well? [Example](https://github.com/NixOS/nixpkgs/blob/a833a6d94a8e6224e8e6c09ed3d47860665f67ee/pkgs/by-name/hy/hyprnome/package.nix#L22-L31).
+> diff --git a/pkgs/by-name/go/gopass-jsonapi/package.nix b/pkgs/by-name/go/gopass-jsonapi/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +    makeWrapper
+> +  ];
+> +
+> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    # For ScreenCaptureKit.h
+> +    apple-sdk_15
 
-Done.
-
-Thanks for the pointer.
+@emilazy Initially I didn't try to add anything Darwin specific, but I got build errors saying:
+```
+# github.com/kbinani/screenshot
+vendor/github.com/kbinani/screenshot/darwin.go:9:10: fatal error: 'ScreenCaptureKit/ScreenCaptureKit.h' file not found
+#include <ScreenCaptureKit/ScreenCaptureKit.h>
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+```
+How do you explain this?

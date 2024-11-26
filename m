@@ -1,46 +1,94 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/azure: add Gen 2 VM, aarch64 and accelerated networking support
-Date: Tue, 26 Nov 2024 00:01:53 +0000
-Message-ID: <333508.c2499279323@nixpkgs.nixlore.dev>
-In-Reply-To: <333508@nixpkgs.nixlore.dev>
-References: <333508@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 00:13:09 +0000
+Message-ID: <333508.rc1857498306@nixpkgs.nixlore.dev>
+In-Reply-To: <333508.patch.94683f9e55d4@nixpkgs.nixlore.dev>
+References: <333508@nixpkgs.nixlore.dev> <333508.patch.94683f9e55d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508#issuecomment-2499279323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508#discussion_r1857498306
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for having tested this with a gen v1, I wonder if there is a way to access systemd-boot's generation for gen2 during boot, I haven't seen any documentation about that, I believe most Azure images are using GRUB for gen v1 or v2.
+> diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
+> @@ -1,67 +1,85 @@
+> [...]
+> -    ENV{DEVTYPE}=="disk", KERNEL!="sda" SUBSYSTEM=="block", SUBSYSTEMS=="scsi", KERNELS=="?:0:0:13", ATTR{removable}=="0", SYMLINK+="disk/by-lun/13"
+> -    ENV{DEVTYPE}=="disk", KERNEL!="sda" SUBSYSTEM=="block", SUBSYSTEMS=="scsi", KERNELS=="?:0:0:14", ATTR{removable}=="0", SYMLINK+="disk/by-lun/14"
+> -    ENV{DEVTYPE}=="disk", KERNEL!="sda" SUBSYSTEM=="block", SUBSYSTEMS=="scsi", KERNELS=="?:0:0:15", ATTR{removable}=="0", SYMLINK+="disk/by-lun/15"
+> -
+> -  '';
+> -
+> +  imports = [
+> +    ../profiles/headless.nix
 
-@AkechiShiro Yes, it's possible.
+@codgician You write in the PR description
 
-For example, I use this config to achive with `systemd-boot` on an Azure V2 VM (on https://github.com/rudesome/nixos-on-azure/ instead of on this PR, since I'm on `nixos-24.05`, but the result should be equivalent):
+> Remove reference of `headless` profile to make the console input work (and being able to select boot entries).
+
+But then you'r eadding `profiles/headless.nix` back here, so that conflicts.
+
+Does the current config actually allow you to select GRUB boot menus?
+
+Also, what does `headless.nix` have to do with GRUB entries?
+
+There are no GRUB related options being set here:
+
+https://github.com/codgician/nixpkgs/blob/94683f9e55d47996b7403791863143f7afad8a51/nixos/modules/profiles/headless.nix
+
+The only thing that's disabled is the serial console of _Linux_ -- which is also bad breaks the Azure Serial Console working on NixOS when Linux is booted, but should not affect GRUB menu selection.
+
+Can you elaborate?
+
+Another question:
+
+How does this work at all when `v2` is used, given that  [`boot.loader.grub.efiSupport`](https://search.nixos.org/options?channel=24.05&show=boot.loader.grub.efiSupport&from=0&size=50&sort=relevance&type=packages&query=grub+efi) defaults to `false`?
+
+---
+
+I'm currently fixing it like this, for GRUB on V2 (which is EFI):
 
 ```nix
-    # Note that using `systemd-boot` breaks `switch-to-configuration boot`
-    # (but not `nixos-rebuild`), see https://github.com/NixOS/nixpkgs/issues/82851:
-    # > * For systemd boot, the new generation is not even accessible through the default boot entry.
-    # The problem there is that `switch-to-configuration boot` only creates
-    # bootloader entries that are system profiles, and does itself NOT create
-    # system profiles.
-    # This will only be fixed with the new `apply` script in NixOS >= 25.05.
-    # Until then, we manually create a new system profile:
-    # We must run manually during the deployment (before `switch-to-configuration boot`):
-    #
-    #     N=$(ls -1 /nix/var/nix/profiles | sed -nE 's/system-([0-9]+)-link/\1/p' | sort --numeric-sort | tail -n1) ; NEW_SYSTEM_LINK="/nix/var/nix/profiles/system-$((N+1))-link" ; ln -s "$STORE_PATH" "$NEW_SYSTEM_LINK" && nix-env -p /nix/var/nix/profiles/system --set "$NEW_SYSTEM_LINK"
-    #     ls -la /nix/var/nix/profiles  # verify output
-    #     $STORE_PATH/bin/switch-to-configuration boot
-    #
-    # Be aware of also this issue regarding `gcroots`:
-    #     https://github.com/NixOS/nixpkgs/issues/73812
-
-    # nixpkgs's `azure-common.nix` sets this to 0 for speediest boot times,
-    # but we want to see the menu to be able to rollback from the serial console.
-    boot.loader.timeout = (lib.mkOverride 99) 5;
-    boot.loader.systemd-boot.enable = true;
-    boot.loader.efi.canTouchEfiVariables = true;
+    boot.loader.systemd-boot.enable = false;
+    boot.loader.grub = {
+      enable = true;
+      efiSupport = true;
+      # Override needed because nixpkgs's `azure-common.nix` sets `device = "/dev/sda"`,
+      # which renders into a mergeable list option that would include that AND `nodev`.
+      devices = lib.mkOverride 99 [ "nodev" ];
+      efiInstallAsRemovable = true; # see note [hetzner-canTouchEfiVariables] for an explanation
+      # Enable Azure Serial Console to work with GRUB.
+      # See https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/linux/serial-console-grub-proactive-configuration
+      # Note previous serial output may not be cleared by GRUB, making
+      # it hard to read the menu until you navigate with the arrow keys.
+      extraConfig = ''
+        serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
+        terminal_input --append serial
+        terminal_output --append serial
+      '';
+    };
+    boot.loader.efi.canTouchEfiVariables = false;
 ```
 
-![Screenshot from 2024-11-25 20-35-27](https://github.com/user-attachments/assets/736d3665-3917-4de0-9a06-09cef15a6da7)
+Note the `extraConfig` to make the GRUB2 serial output work.
+
+Screenshot of it working in Azure:
+
+![Screenshot from 2024-11-26 00-43-51](https://github.com/user-attachments/assets/3a722ade-d0f6-4359-9091-900ef1e3c591)
+
+
+And I'm re-enabling the serial output of Linux like this:
+
+```nix
+    # Explicitly enable serial-getty on ttyS0, otherwise a login prompt will only
+    # be shown on the first serial device (hvc0 in our case).
+    # See: http://0pointer.de/blog/projects/serial-console.html (section Serial Terminals)
+    systemd.services."serial-getty@ttyS0" = {
+      enable = true;
+      wantedBy = [ "getty.target" ]; # to start at boot
+      serviceConfig.Restart = "always"; # restart when session is closed
+    };
+  };
+```

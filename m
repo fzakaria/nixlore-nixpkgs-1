@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.frozenlist: 1.4.1 -> 1.5.0
-Date: Tue, 26 Nov 2024 19:43:05 +0000
-Message-ID: <359382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.frozenlist: 1.4.1 -> 1.5.0
+Date: Tue, 26 Nov 2024 19:43:06 +0000
+Message-ID: <359382.patch.430b3d4ca887@nixpkgs.nixlore.dev>
+In-Reply-To: <359382@nixpkgs.nixlore.dev>
+References: <359382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359382/commits/430b3d4ca88781f230aa95cedd9bfe2c81f77838
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/aio-libs/frozenlist/compare/refs/tags/v1.4.1...v1.5.0
 
 Changelog: https://github.com/aio-libs/frozenlist/blob/v1.5.0/CHANGES.rst
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/frozenlist/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359382
-base-commit: 06f96b5b02c32ca7b86143019153d7988cab4267
+diff --git a/pkgs/development/python-modules/frozenlist/default.nix b/pkgs/development/python-modules/frozenlist/default.nix
+index 3ff2cb6aa3de..870056dc96b0 100644
+--- a/pkgs/development/python-modules/frozenlist/default.nix
++++ b/pkgs/development/python-modules/frozenlist/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "frozenlist";
+-  version = "1.4.1";
++  version = "1.5.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "frozenlist";
+     tag = "v${version}";
+-    hash = "sha256-ICPJKN6P9ezTiDVoEVBQvJlXqF7aHE6aXFx0jzntdEA=";
++    hash = "sha256-yhoJc9DR3vL2E9srN3F4VksIor324H9dUarzzmoc4/A=";
+   };
+ 
+   postPatch = ''
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     description = "Python module for list-like structure";
+     homepage = "https://github.com/aio-libs/frozenlist";
+     changelog = "https://github.com/aio-libs/frozenlist/blob/v${version}/CHANGES.rst";
+-    license = with licenses; [ asl20 ];
++    license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

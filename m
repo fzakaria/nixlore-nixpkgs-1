@@ -1,47 +1,133 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] discrete-scroll: 0.1.1 -> 1.2.1
-Date: Tue, 26 Nov 2024 23:43:40 +0000
-Message-ID: <359465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discrete-scroll: rename from darwin.discrete-scroll
+Date: Tue, 26 Nov 2024 23:43:41 +0000
+Message-ID: <359465.patch.a2430c57d74d@nixpkgs.nixlore.dev>
+In-Reply-To: <359465@nixpkgs.nixlore.dev>
+References: <359465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359465/commits/a2430c57d74d15ea8fa932c40279462a25cf9054
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/emreyolcu/discrete-scroll/releases/tag/v1.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/discrete-scroll/package.nix   | 34 ++++++++++++++++++
+ .../darwin/discrete-scroll/default.nix        | 36 -------------------
+ pkgs/top-level/darwin-aliases.nix             |  4 +++
+ pkgs/top-level/darwin-packages.nix            |  2 --
+ 4 files changed, 38 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/di/discrete-scroll/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/discrete-scroll/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359465
-base-commit: 64d681ac931f182518b09909a217bca527ff9a71
+diff --git a/pkgs/by-name/di/discrete-scroll/package.nix b/pkgs/by-name/di/discrete-scroll/package.nix
+new file mode 100644
+index 000000000000..abcde8ad9cb6
+--- /dev/null
++++ b/pkgs/by-name/di/discrete-scroll/package.nix
+@@ -0,0 +1,34 @@
++{ stdenv, lib, fetchFromGitHub }:
++
++## after launching for the first time, grant access for parent application (e.g. Terminal.app)
++## from 'system preferences >> security & privacy >> accessibility'
++## and then launch again
++
++stdenv.mkDerivation rec {
++  pname = "discrete-scroll";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "emreyolcu";
++    repo = "discrete-scroll";
++    rev = "v${version}";
++    sha256 = "0aqkp4kkwjlkll91xbqwf8asjww8ylsdgqvdk8d06bwdvg2cgvhg";
++  };
++
++  buildPhase = ''
++    cc -std=c99 -O3 -Wall -framework Cocoa -o dc DiscreteScroll/main.m
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp ./dc $out/bin/discretescroll
++  '';
++
++  meta = with lib; {
++    description = "Fix for OS X's scroll wheel problem";
++    homepage = "https://github.com/emreyolcu/discrete-scroll";
++    platforms = platforms.darwin;
++    license = licenses.mit;
++    maintainers = with lib.maintainers; [ bb2020 ];
++  };
++}
+diff --git a/pkgs/os-specific/darwin/discrete-scroll/default.nix b/pkgs/os-specific/darwin/discrete-scroll/default.nix
+deleted file mode 100644
+index f38bf8d81322..000000000000
+--- a/pkgs/os-specific/darwin/discrete-scroll/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, Cocoa }:
+-
+-## after launching for the first time, grant access for parent application (e.g. Terminal.app)
+-## from 'system preferences >> security & privacy >> accessibility'
+-## and then launch again
+-
+-stdenv.mkDerivation rec {
+-  pname = "discrete-scroll";
+-  version = "0.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "emreyolcu";
+-    repo = "discrete-scroll";
+-    rev = "v${version}";
+-    sha256 = "0aqkp4kkwjlkll91xbqwf8asjww8ylsdgqvdk8d06bwdvg2cgvhg";
+-  };
+-
+-  buildInputs = [ Cocoa ];
+-
+-  buildPhase = ''
+-    cc -std=c99 -O3 -Wall -framework Cocoa -o dc DiscreteScroll/main.m
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp ./dc $out/bin/discretescroll
+-  '';
+-
+-  meta = with lib; {
+-    description = "Fix for OS X's scroll wheel problem";
+-    homepage = "https://github.com/emreyolcu/discrete-scroll";
+-    platforms = platforms.darwin;
+-    license = licenses.mit;
+-    maintainers = with lib.maintainers; [ bb2020 ];
+-  };
+-}
+diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
+index 6fafa5f487c4..768e908a361c 100644
+--- a/pkgs/top-level/darwin-aliases.nix
++++ b/pkgs/top-level/darwin-aliases.nix
+@@ -59,6 +59,10 @@ mapAliases ({
+   cctools-llvm = pkgs.cctools; # added 2024-07-01
+   cctools-port = pkgs.cctools; # added 2024-07-17
+ 
++  ### D ###
++
++  discrete-scroll = pkgs.discrete-scroll; # added 2024-11-27
++
+   ### I ###
+ 
+   insert_dylib = throw "'darwin.insert_dylib' has been renamed to 'insert-dylib'"; # added 2024-04-04
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index ab8d9c387b40..9c9cb9043591 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -239,8 +239,6 @@ impure-cmds // apple-source-packages // apple-source-headers // stubs // {
+ 
+   ios-deploy = callPackage ../os-specific/darwin/ios-deploy {};
+ 
+-  discrete-scroll = callPackage ../os-specific/darwin/discrete-scroll { };
+-
+   # See doc/packages/darwin-builder.section.md
+   linux-builder = lib.makeOverridable ({ modules }:
+     let

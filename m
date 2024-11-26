@@ -1,41 +1,96 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dvc: 3.56.0 -> 3.57.0
-Date: Tue, 26 Nov 2024 13:59:00 +0000
-Message-ID: <359295.patch.06de6bb66090@nixpkgs.nixlore.dev>
-In-Reply-To: <359295@nixpkgs.nixlore.dev>
-References: <359295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 2.0.1 -> 2.0.2
+Date: Tue, 26 Nov 2024 13:59:58 +0000
+Message-ID: <359279.c2500878766@nixpkgs.nixlore.dev>
+In-Reply-To: <359279@nixpkgs.nixlore.dev>
+References: <359279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359295/commits/06de6bb66090f7bb6957b85fba089bda4edd6a72
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359279#issuecomment-2500878766
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/development/python-modules/dvc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index 9e572eb3d964..08a5a1c14200 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -57,7 +57,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc";
--  version = "3.56.0";
-+  version = "3.57.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "dvc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-9TV+YQ9UFgqr3IoM0indUYa48O+mhfNxzAI56UtB3+Y=";
-+    hash = "sha256-2d/soNyOkeNdv4aXrvtfDFCdedT74kkWUlrp0k5skEM=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359279`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- libsForQt5.discover
+
+  :white_check_mark: 26 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- gnome-software
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- libsForQt5.discover
+
+  :white_check_mark: 25 packages built:
+
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gnome-firmware
+- kdePackages.discover
+- kdePackages.discover.debug
+- kdePackages.discover.dev
+- kdePackages.discover.devtools
+- libsForQt5.kinfocenter
+- pantheon.elementary-greeter
+- pantheon.elementary-onboarding
+- pantheon.elementary-settings-daemon
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-quick-settings
+- pantheon.wingpanel-with-indicators
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

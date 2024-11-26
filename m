@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] reposilite: 3.5.18 -> 3.5.19
-Date: Tue, 26 Nov 2024 19:08:57 +0000
-Message-ID: <359371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reposilite: 3.5.18 -> 3.5.19
+Date: Tue, 26 Nov 2024 19:08:58 +0000
+Message-ID: <359371.patch.4f8fa5b2cc25@nixpkgs.nixlore.dev>
+In-Reply-To: <359371@nixpkgs.nixlore.dev>
+References: <359371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359371/commits/4f8fa5b2cc25ce6e15a8f0187055e7d5ef90fcab
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358380.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 05e5594ea36fe35075e1f39540a886d1e488a26c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359371
-base-commit: d4634f6071b5ee23b9343061b0fb34e45a39414c
+ pkgs/by-name/re/reposilite/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
+index 1c5810d35fbd..d5a3b2645e70 100644
+--- a/pkgs/by-name/re/reposilite/package.nix
++++ b/pkgs/by-name/re/reposilite/package.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "Reposilite";
+-  version = "3.5.18";
++  version = "3.5.19";
+ 
+   src = fetchurl {
+     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
+-    hash = "sha256-Wc7VAUkM6c1BJLTg5GXY6nNtjDxi6I2ym14Tpc667Tw=";
++    hash = "sha256-EA8YCJy7iQKG4FuGfmWx0NkEb5+UqklCcPEsO6DvSf4=";
+   };
+ 
+   dontUnpack = true;

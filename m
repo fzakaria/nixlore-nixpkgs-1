@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aioacaia: init at 0.1.9
-Date: Tue, 26 Nov 2024 23:18:21 +0000
-Message-ID: <359461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aioacaia: init at 0.1.9
+Date: Tue, 26 Nov 2024 23:18:22 +0000
+Message-ID: <359461.patch.b4d11602b837@nixpkgs.nixlore.dev>
+In-Reply-To: <359461@nixpkgs.nixlore.dev>
+References: <359461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359461/commits/b4d11602b83762cdd14635b61812f4c7e9e645e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,68 @@ Content-Transfer-Encoding: 8bit
 Async implementation of pyacaia
 
 https://github.com/zweckj/aioacaia
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aioacaia/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioacaia/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359461
-base-commit: d957d4029c99044fd81b91a79651cdefbc4da980
+diff --git a/pkgs/development/python-modules/aioacaia/default.nix b/pkgs/development/python-modules/aioacaia/default.nix
+new file mode 100644
+index 000000000000..b44d87805f0a
+--- /dev/null
++++ b/pkgs/development/python-modules/aioacaia/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  bleak,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "aioacaia";
++  version = "0.1.9";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "zweckj";
++    repo = "aioacaia";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cD9NGGRDsFalrcmaTGPOjkh0+KbPW/MyBq79RNQZQ64=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ bleak ];
++
++  # Module only has a homebrew tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "aioacaia" ];
++
++  meta = {
++    description = "Async implementation of pyacaia";
++    homepage = "https://github.com/zweckj/aioacaia";
++    changelog = "https://github.com/zweckj/aioacaia/releases/tag/v${version}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62a1df04f4d3..0f9c9bd8d368 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -151,6 +151,8 @@ self: super: with self; {
+ 
+   aio-pika = callPackage ../development/python-modules/aio-pika { };
+ 
++  aioacaia = callPackage ../development/python-modules/aioacaia { };
++
+   aioairzone = callPackage ../development/python-modules/aioairzone { };
+ 
+   aioairzone-cloud = callPackage ../development/python-modules/aioairzone-cloud { };

@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: implement overriding
-Date: Tue, 26 Nov 2024 12:56:53 +0000
-Message-ID: <358977.c2500736012@nixpkgs.nixlore.dev>
-In-Reply-To: <358977@nixpkgs.nixlore.dev>
-References: <358977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: fix service
+Date: Tue, 26 Nov 2024 12:59:51 +0000
+Message-ID: <358951.merged.1732625991@nixpkgs.nixlore.dev>
+In-Reply-To: <358951@nixpkgs.nixlore.dev>
+References: <358951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358977#issuecomment-2500736012
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358951
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't worry, we are able to use our brains to deduce that the error is due to git not detecting the rename ;)
+Merged into master as ccca3410117d70165955d7655765c6ff91005805.

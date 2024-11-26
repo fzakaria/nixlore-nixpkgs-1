@@ -1,35 +1,31 @@
 From: "Asherah Connor" <ashe@kivikakk.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kivikakk
-Date: Tue, 26 Nov 2024 06:23:17 +0000
-Message-ID: <359197.patch.b550ea1c836d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] comrak: add kivikakk as maintainer
+Date: Tue, 26 Nov 2024 06:23:18 +0000
+Message-ID: <359197.patch.54e1724fff85@nixpkgs.nixlore.dev>
 In-Reply-To: <359197@nixpkgs.nixlore.dev>
 References: <359197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359197/commits/b550ea1c836da21461bdc9f49fcac18813aebe60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359197/commits/54e1724fff85063ae28118dad2491b44a36ec6b7
 X-GitHub-Login: kivikakk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I'm the upstream author/maintainer and would like to keep it up to date!
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/co/comrak/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index af87adef0619..09c0fd659617 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11697,6 +11697,12 @@
-     name = "Kat Inskip";
-     keys = [ { fingerprint = "9CC6 44B5 69CD A59B C874  C4C9 E8DD E3ED 1C90 F3A0"; } ];
+diff --git a/pkgs/by-name/co/comrak/package.nix b/pkgs/by-name/co/comrak/package.nix
+index 05eee8cc8136..5324b2e5daaa 100644
+--- a/pkgs/by-name/co/comrak/package.nix
++++ b/pkgs/by-name/co/comrak/package.nix
+@@ -19,6 +19,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/kivikakk/comrak";
+     changelog = "https://github.com/kivikakk/comrak/blob/${version}/changelog.txt";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ figsoda ];
++    maintainers = with maintainers; [ figsoda kivikakk ];
    };
-+  kivikakk = {
-+    email = "ashe@kivikakk.ee";
-+    github = "kivikakk";
-+    githubId = 1915;
-+    name = "Asherah Connor";
-+  };
-   kjeremy = {
-     email = "kjeremy@gmail.com";
-     name = "Jeremy Kolb";
+ }

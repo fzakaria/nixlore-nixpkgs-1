@@ -1,13 +1,13 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: fix flaky test
-Date: Tue, 26 Nov 2024 16:14:29 +0000
-Message-ID: <358227.rc1858839473@nixpkgs.nixlore.dev>
-In-Reply-To: <358227.patch.f634fa26cc24@nixpkgs.nixlore.dev>
-References: <358227@nixpkgs.nixlore.dev> <358227.patch.f634fa26cc24@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 16:17:37 +0000
+Message-ID: <358227.rc1858844304@nixpkgs.nixlore.dev>
+In-Reply-To: <358227.rc1858839473@nixpkgs.nixlore.dev>
+References: <358227@nixpkgs.nixlore.dev> <358227.rc1858839473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358227#discussion_r1858839473
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358227#discussion_r1858844304
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        hash = "sha256-y45G9Vc58Nh0I+kSS3iRnoZe7se55rk3PVMpgZgPY+U=";
 > +      })
 
-This commit is going to get backported to Node.js release lines and won't apply anymore. Instead, let's add it to `20.nix`, `22.nix`, and `23.nix` (we don't run tests on nodejs_18) so it's easier to update Node.js in the future.
+Done :+1:

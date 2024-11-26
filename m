@@ -1,48 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustPackage: fix passing depsExtraArgs to fetchCargoVendor
-Date: Tue, 26 Nov 2024 07:49:52 +0000
-Message-ID: <359211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustPackage: fix passing depsExtraArgs to fetchCargoVendor
+Date: Tue, 26 Nov 2024 07:49:53 +0000
+Message-ID: <359211.patch.455241a0366b@nixpkgs.nixlore.dev>
+In-Reply-To: <359211@nixpkgs.nixlore.dev>
+References: <359211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359211/commits/455241a0366b4e8d7af7fc7612631a3021a8debe
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally //-ed with the derivation instead of the attrs passed
-It's weird that you can even // with a derivation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/build-rust-package/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359211
-base-commit: 096ede7f2b180f03d53fae3d69e4f0d84e199825
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 0498161a7a62..0ced13bc4fd9 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -71,7 +71,7 @@ let
+     if cargoVendorDir != null then null
+     else if cargoDeps != null then cargoDeps
+     else if cargoLock != null then importCargoLock cargoLock
+-    else if useFetchCargoVendor then (fetchCargoVendor {
++    else if useFetchCargoVendor then fetchCargoVendor ({
+       inherit src srcs sourceRoot preUnpack unpackPhase postUnpack;
+       name = cargoDepsName;
+       patches = cargoPatches;

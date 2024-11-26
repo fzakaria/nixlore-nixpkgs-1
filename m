@@ -1,15 +1,36 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: fix build with GCC 14 and strictDeps
-Date: Tue, 26 Nov 2024 18:23:42 +0000
-Message-ID: <359083.merged.1732645422@nixpkgs.nixlore.dev>
-In-Reply-To: <359083@nixpkgs.nixlore.dev>
-References: <359083@nixpkgs.nixlore.dev>
+Subject: Package request: sigma-file-manager
+Date: Tue, 26 Nov 2024 18:27:25 +0000
+Message-ID: <359363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359083
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359363
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95823c14115db54f914feab0debb8ce8f945e6a6.
+## Project description
+
+A free, open-source, evolving, modern file manager (explorer / browser) app.
+
+## Metadata
+
+* homepage URL: https://sigma-file-manager.vercel.app
+* source URL: https://github.com/aleksey-hoffman/sigma-file-manager
+* license: gpl3+
+* platforms: linux and darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359363

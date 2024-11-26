@@ -1,63 +1,43 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] atlauncher: pin to Gradle 8
-Date: Tue, 26 Nov 2024 03:02:07 +0000
-Message-ID: <359177.patch.d2b828fbeb1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] jadx: pin to Gradle 8
+Date: Tue, 26 Nov 2024 03:02:08 +0000
+Message-ID: <359177.patch.9ebedd309118@nixpkgs.nixlore.dev>
 In-Reply-To: <359177@nixpkgs.nixlore.dev>
 References: <359177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359177/commits/d2b828fbeb1aec6c80b6d04659e3cf224b078e4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359177/commits/9ebedd309118dbc0e69636386a78f5a8f022a26b
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apksigner/package.nix  | 7 +++++--
- pkgs/by-name/at/atlauncher/package.nix | 7 +++++--
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ pkgs/by-name/ja/jadx/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apksigner/package.nix b/pkgs/by-name/ap/apksigner/package.nix
-index 0a918df061a7..f606b43386ca 100644
---- a/pkgs/by-name/ap/apksigner/package.nix
-+++ b/pkgs/by-name/ap/apksigner/package.nix
-@@ -2,10 +2,13 @@
- , stdenv
- , fetchgit
- , jdk_headless
--, gradle
-+, gradle_8
- , makeWrapper
- }:
--
-+let
-+  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
-+  gradle = gradle_8;
-+in
- stdenv.mkDerivation rec {
-   pname = "apksigner";
-   version = "34.0.5-unstable-2024-03-06";
-diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-index 60da698cd721..436f3711ce20 100644
---- a/pkgs/by-name/at/atlauncher/package.nix
-+++ b/pkgs/by-name/at/atlauncher/package.nix
-@@ -1,6 +1,6 @@
- {
+diff --git a/pkgs/by-name/ja/jadx/package.nix b/pkgs/by-name/ja/jadx/package.nix
+index 07c9a4a6c29b..0fe71e06db65 100644
+--- a/pkgs/by-name/ja/jadx/package.nix
++++ b/pkgs/by-name/ja/jadx/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
    fetchFromGitHub,
 -  gradle,
 +  gradle_8,
-   jre,
-   lib,
-   makeWrapper,
-@@ -18,7 +18,10 @@
-   udev,
-   xorg,
+   jdk,
+   quark-engine,
+   makeBinaryWrapper,
+@@ -11,7 +11,10 @@
+   copyDesktopItems,
+   desktopToDarwinBundle,
  }:
 -
 +let
 +  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
 +  gradle = gradle_8;
 +in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "atlauncher";
-   version = "3.4.38.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jadx";
+   version = "1.5.0";

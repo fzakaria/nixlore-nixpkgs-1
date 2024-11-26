@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `iwd` does not follow `networking.usePredictableInterfaceNames` (aka `Namepolicy`)
-Date: Mon, 25 Nov 2024 17:47:25 +0000
-Message-ID: <353583.c2498665060@nixpkgs.nixlore.dev>
-In-Reply-To: <353583@nixpkgs.nixlore.dev>
-References: <353583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github/PULL_REQUEST_TEMPLATE: re-think PR testing
+Date: Tue, 26 Nov 2024 05:05:05 +0000
+Message-ID: <353578.rc1857777037@nixpkgs.nixlore.dev>
+In-Reply-To: <353578.patch.f5d5970e4f3d@nixpkgs.nixlore.dev>
+References: <353578@nixpkgs.nixlore.dev> <353578.patch.f5d5970e4f3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353583#issuecomment-2498665060
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353578#discussion_r1857777037
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `networking.wireless.iwd` module now installs the upstream-provided 80-iwd.link file, which sets the NamePolicy= for all wlan devices to "keep kernel", to avoid race conditions between iwd and networkd. If you don't want this, you can set `systemd.network.links."80-iwd" = lib.mkForce {}`.
+> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
+> @@ -4,7 +4,55 @@
+> [...]
+> +
+> +
+> +- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+> +- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+> +- [x] ...
+> +
+> +<!--
+> +Invite other users of the component(s) you changed to review your PR by [@-mentioning](https://github.blog/news-insights/mention-somebody-they-re-notified/) them or requesting a review if they're part of the NixOS Github org.
 
-[src: 21.05 release notes](https://github.com/NixOS/nixpkgs/blob/1b5d0bc/nixos/doc/manual/release-notes/rl-2105.section.md?plain=1#L71)
-
-You can also do this(practically the same thing): `systemd.network.links."80-iwd".enable = false;`
+It might be useful to tell users how to figure out who to ping for changes to existing packages. Hopefully there's a simpler way than `nix eval --expr 'let pkgs = import <nixpkgs> {}; in builtins.toString (builtins.map (maintainer: "@${maintainer.github}") pkgs.PACKAGE.meta.maintainers)' --impure --raw`.

@@ -1,18 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gradle: 8.10.2 -> 8.12
-Date: Tue, 26 Nov 2024 04:03:17 +0000
-Message-ID: <356109.c2499608830@nixpkgs.nixlore.dev>
-In-Reply-To: <356109@nixpkgs.nixlore.dev>
-References: <356109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 7z2hashcat: init at 2.0
+Date: Tue, 26 Nov 2024 05:32:19 +0000
+Message-ID: <356347.c2499698340@nixpkgs.nixlore.dev>
+In-Reply-To: <356347@nixpkgs.nixlore.dev>
+References: <356347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356109#issuecomment-2499608830
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356347#issuecomment-2499698340
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of those build failures are already known:
-* #356259
-* #355168 
-* #357501
+@ofborg eval

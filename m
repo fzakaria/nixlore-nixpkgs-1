@@ -1,37 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SpidFightFR" <SpidFightFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
-Date: Sun, 24 Nov 2024 09:01:55 +0000
-Message-ID: <333843.rc1855399687@nixpkgs.nixlore.dev>
-In-Reply-To: <333843.rc1712979592@nixpkgs.nixlore.dev>
-References: <333843@nixpkgs.nixlore.dev> <333843.rc1712979592@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_clolcat_1.1_=E2=86=92_lolcat-c_1.5?=
+Date: Tue, 26 Nov 2024 22:06:21 +0000
+Message-ID: <333577.c2502030065@nixpkgs.nixlore.dev>
+In-Reply-To: <333577@nixpkgs.nixlore.dev>
+References: <333577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843#discussion_r1855399687
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333577#issuecomment-2502030065
+X-GitHub-Login: SpidFightFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -108,14 +116,14 @@ rec {
->  
->              # Build /bin and copy across closure
->              mkdir -p bin ./${builtins.storeDir}
-> -            for f in $(cat $layerClosure) ; do
-> -              cp -ar $f ./$f
-> -            done
-> +            while IFS= read -r f; do
-> +              cp -r "$f" "./$f"
+> Is the issue with fastfetch present in `clolcat`, or just oldest versions of `lolcat-c`?
 
-> > It requires root privileges to create a file owned by root:root
->
-> It doesn't? In particular, this works:
->
-> ```
-> with import <nixpkgs> { };
-> 
-> runCommand "abc" { } ''
->   cp -ar ${hello}/ $out/
-> ''
-> ```
-Oops! I remember that it wasn't when I first worked on it.
+Hey i'm really sorry but i totally missed that question.
+
+I hope you're doing great.
+
+Indeed this bug occurred in clolcat and older versions of lolcat-c but it got fixed in v1.5.
+
+This is why i was interested in the package in the first place.

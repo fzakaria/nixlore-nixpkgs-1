@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opengist: 1.7.5 -> 1.8.3
-Date: Tue, 26 Nov 2024 12:50:44 +0000
-Message-ID: <354830.rc1858484501@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 12:51:08 +0000
+Message-ID: <354830.rc1858485039@nixpkgs.nixlore.dev>
 In-Reply-To: <354830.patch.cb8dd4a8adc9@nixpkgs.nixlore.dev>
 References: <354830@nixpkgs.nixlore.dev> <354830.patch.cb8dd4a8adc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354830#discussion_r1858484501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354830#discussion_r1858485039
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
 > @@ -4,38 +4,37 @@
 > [...]
->      # npm complains of "invalid package". shrug. we can give it a version.
-> -    preBuild = ''
-> -      jq '.version = "${version}"' package.json | sponge package.json
-> +    # esbuild optional dependencies installed explicitly
-> +    # as they are missing for non-x86_64-linux in package-lock.json
-> +    # nix shell nixpkgs#{nodejs,jd-diff-patch} -c \
-> +    #   sh -c "npm add -D esbuild@0.18.20; git difftool -yx jd @ -- package-lock.json > package-lock-esbuild.jd.diff"
-> +    prePatch = ''
+> -    # follow https://github.com/thomiceli/opengist/pull/350 and remove here
+> -    postFetch = ''
+> -      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+> -    '';
+> +    hash = "sha256-mx1RPDvoewSypwRRKZBImTC6119Nlz3JD212hxjNbNA=";
+>    };
+> +  jd' = lib.getExe jd-diff-patch;
+> +  jq' = lib.getExe jq;
 
-```suggestion
-    postPatch = ''
-```
+Prime is usually used for overriden packages. Maybe just inline those or export PATH with it?

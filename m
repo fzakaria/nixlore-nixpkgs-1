@@ -1,15 +1,15 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] distant: init at 0.20.0
-Date: Tue, 26 Nov 2024 17:18:14 +0000
-Message-ID: <358612.closed.1732641494@nixpkgs.nixlore.dev>
-In-Reply-To: <358612@nixpkgs.nixlore.dev>
-References: <358612@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use `desktopToDarwinBundle` with `libicns`
+Date: Tue, 26 Nov 2024 18:05:29 +0000
+Message-ID: <358719.c2501613112@nixpkgs.nixlore.dev>
+In-Reply-To: <358719@nixpkgs.nixlore.dev>
+References: <358719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358612
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358719#issuecomment-2501613112
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I’m confused; it doesn’t look like `icnsutil` has been changed in a long time? https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/python-modules/icnsutil/default.nix

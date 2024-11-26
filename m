@@ -1,15 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jc: 1.25.3 -> 1.25.4
-Date: Tue, 26 Nov 2024 19:26:35 +0000
-Message-ID: <359327.merged.1732649195@nixpkgs.nixlore.dev>
-In-Reply-To: <359327@nixpkgs.nixlore.dev>
-References: <359327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] forge-sparks: 0.3.0 -> 0.4.0
+Date: Tue, 26 Nov 2024 19:27:29 +0000
+Message-ID: <359378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359327
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359378
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94972e9595f34a8783d047fec5f8bdc464ba3814.
+Bot-based backport to `release-24.11`, triggered by a label in #355362.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359378
+base-commit: d4634f6071b5ee23b9343061b0fb34e45a39414c

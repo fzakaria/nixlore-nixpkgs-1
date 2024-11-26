@@ -1,26 +1,32 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
-Date: Tue, 26 Nov 2024 03:31:02 +0000
-Message-ID: <355366.c2499578704@nixpkgs.nixlore.dev>
-In-Reply-To: <355366@nixpkgs.nixlore.dev>
-References: <355366@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ghostscript-10.04.0
+Date: Tue, 26 Nov 2024 14:37:04 +0000
+Message-ID: <355377.c2500972188@nixpkgs.nixlore.dev>
+In-Reply-To: <355377@nixpkgs.nixlore.dev>
+References: <355377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2499578704
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355377#issuecomment-2500972188
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+as @HPRIOR said, adding the overlay fixed it for me. I also had to apply another one to fix `p11-kit`, which was also [failing](https://github.com/NixOS/nixpkgs/issues/247024#issuecomment-2480872096):
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```nix
+# darwin.nix
 
-Command: `nixpkgs-review pr 355366`
+nixpkgs.overlays = [
+    (final: prev: {
+      ghostscript = ghostscript-fix.legacyPackages.${prev.system}.ghostscript;
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitbutler
+      p11-kit = prev.p11-kit.overrideAttrs (oldAttrs: {
+        mesonCheckFlags = oldAttrs.mesonCheckFlags or [ ] ++ [
+          "--timeout-multiplier"
+          "0"
+        ];
+      });
+    })
+  ];
+```

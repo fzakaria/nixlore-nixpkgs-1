@@ -1,24 +1,15 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {gst_all_1.*,python3Packages.gst-python}: 1.24.7 -> 1.24.9
-Date: Tue, 26 Nov 2024 03:13:08 +0000
-Message-ID: <358564.rc1857709567@nixpkgs.nixlore.dev>
-In-Reply-To: <358564.r2460205155@nixpkgs.nixlore.dev>
-References: <358564@nixpkgs.nixlore.dev> <358564.r2460205155@nixpkgs.nixlore.dev>
+Date: Tue, 26 Nov 2024 03:13:21 +0000
+Message-ID: <358564.r2460205155@nixpkgs.nixlore.dev>
+In-Reply-To: <358564@nixpkgs.nixlore.dev>
+References: <358564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358564#discussion_r1857709567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358564#pullrequestreview-2460205155
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/viperfx/default.nix b/pkgs/development/libraries/gstreamer/viperfx/default.nix
-> @@ -8,7 +8,7 @@
->  }:
->  stdenv.mkDerivation rec {
->    pname = "gst-plugins-viperfx";
-> -  version = "unstable-2020-9-20";
-> +  version = "1.24.9";
-
-There is no such tag in the upstream
-https://github.com/Audio4Linux/gst-plugin-viperfx
+Changes requested.

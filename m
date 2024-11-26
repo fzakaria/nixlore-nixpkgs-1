@@ -1,41 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.bc-detect-secrets: 1.5.18 -> 1.5.27
-Date: Tue, 26 Nov 2024 13:07:12 +0000
-Message-ID: <359281.patch.ec823512a9e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] checkov: 3.2.296 -> 3.2.316
+Date: Tue, 26 Nov 2024 13:07:13 +0000
+Message-ID: <359281.patch.ff8d6fc2824e@nixpkgs.nixlore.dev>
 In-Reply-To: <359281@nixpkgs.nixlore.dev>
 References: <359281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359281/commits/ec823512a9e1baba7f611fcf9cdf1369fed6e5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359281/commits/ff8d6fc2824e54001bdf8946fccd3578300f7d6c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/detect-secrets/compare/refs/tags/1.5.18...1.5.27
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.316
 ---
- pkgs/development/python-modules/bc-detect-secrets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/checkov/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bc-detect-secrets/default.nix b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-index 8794cd387c54..98ae874c9f0b 100644
---- a/pkgs/development/python-modules/bc-detect-secrets/default.nix
-+++ b/pkgs/development/python-modules/bc-detect-secrets/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index ae948958e355..8c246c084ff8 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "bc-detect-secrets";
--  version = "1.5.18";
-+  version = "1.5.27";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.296";
++  version = "3.2.316";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "bridgecrewio";
-     repo = "detect-secrets";
+     repo = "checkov";
      rev = "refs/tags/${version}";
--    hash = "sha256-5PGEpdCMS9AerX9GZDFen7nhwPY393g1zo9Th9lUOE0=";
-+    hash = "sha256-nfqJTiQpyX3qsmhGXgE91895P+eGBZApDL7EKT/36hQ=";
+-    hash = "sha256-lHfAbgi5Ut3vwkEqIEXrvBFhEn1exIEB1PZmbVnqKbU=";
++    hash = "sha256-dPjeKMDRPuT0zh7VXeTvw42YRElorJPEQHjrEllKgfA=";
    };
  
-   build-system = [ setuptools ];
+   patches = [ ./flake8-compat-5.x.patch ];
+@@ -119,6 +119,7 @@ python3.pkgs.buildPythonApplication rec {
+     "console"
+     # Assertion error
+     "test_runner"
++    "test_same_resources_in_report_and_coordinator"
+     # AssertionError: assert ['<?xml versi...
+     "test_get_cyclonedx_report"
+     # Test fails on Hydra

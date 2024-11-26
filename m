@@ -1,17 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninvaders: init at 0.1.1
-Date: Tue, 26 Nov 2024 17:36:22 +0000
-Message-ID: <359342.rc1858978699@nixpkgs.nixlore.dev>
-In-Reply-To: <359342.r2462280336@nixpkgs.nixlore.dev>
-References: <359342@nixpkgs.nixlore.dev> <359342.r2462280336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] virtualisation: Use system.build.image, normalize file names
+Date: Tue, 26 Nov 2024 17:36:26 +0000
+Message-ID: <359339.rc1858978769@nixpkgs.nixlore.dev>
+In-Reply-To: <359339.patch.c78003c4e080@nixpkgs.nixlore.dev>
+References: <359339@nixpkgs.nixlore.dev> <359339.patch.c78003c4e080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359342#discussion_r1858978699
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339#discussion_r1858978769
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ninvaders/master.tar.gz b/pkgs/games/ninvaders/master.tar.gz
+> diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  extendModules,
+> +  ...
+> +}:
+> +let
+> +  inherit (lib) types;
+> +
+> +  imageModules = {
+> +    azure = [ ../virtualisation/azure-image.nix ];
 
-Why is this here? We don't bundle source tarballs in Nixpkgs
+amazon is missing?

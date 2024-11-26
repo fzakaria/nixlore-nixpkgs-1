@@ -1,75 +1,45 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] vapoursynth-editor: fix darwin build
-Date: Tue, 26 Nov 2024 12:12:48 +0000
-Message-ID: <359263.patch.31cb06a26a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] vapoursynth-nnedi3: fix darwin build
+Date: Tue, 26 Nov 2024 12:12:49 +0000
+Message-ID: <359263.patch.e7af7017b1db@nixpkgs.nixlore.dev>
 In-Reply-To: <359263@nixpkgs.nixlore.dev>
 References: <359263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359263/commits/31cb06a26a8218099b4b0890f383936a353dbfa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359263/commits/e7af7017b1db6a4ce7c7dde18d588464eb3bbbb3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/vapoursynth/editor.nix | 33 +++++++++++++++++++-------
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ pkgs/by-name/va/vapoursynth-nnedi3/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/va/vapoursynth/editor.nix b/pkgs/by-name/va/vapoursynth/editor.nix
-index 25d583148eb2..b426d111c799 100644
---- a/pkgs/by-name/va/vapoursynth/editor.nix
-+++ b/pkgs/by-name/va/vapoursynth/editor.nix
-@@ -1,5 +1,6 @@
- {
+diff --git a/pkgs/by-name/va/vapoursynth-nnedi3/package.nix b/pkgs/by-name/va/vapoursynth-nnedi3/package.nix
+index 1fe4b8597d72..a40d9742ba67 100644
+--- a/pkgs/by-name/va/vapoursynth-nnedi3/package.nix
++++ b/pkgs/by-name/va/vapoursynth-nnedi3/package.nix
+@@ -2,6 +2,7 @@
    lib,
-+  stdenv,
-   mkDerivation,
+   stdenv,
    fetchFromGitHub,
-   makeWrapper,
-@@ -23,6 +24,11 @@ let
-       hash = "sha256-+/9j9DJDGXbuTvE8ZXIu6wjcof39SyatS36Q6y9hLPg=";
-     };
++  fetchpatch,
+   autoreconfHook,
+   pkg-config,
+   vapoursynth,
+@@ -19,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-jd/PCXhbCZGMsoXjekbeqMSRVBJAy4INdpkTbZFjVO0=";
+   };
  
-+    postPatch = ''
-+      substituteInPlace pro/vsedit/vsedit.pro \
-+        --replace-fail "TARGET = vsedit-32bit" "TARGET = vsedit"
-+    '';
++  patches = [
++    (fetchpatch {
++      name = "build-fixes-for-aarch64-apple-silicon.patch";
++      url = "https://github.com/dubhater/vapoursynth-nnedi3/commit/15c15080ed4406929aa0d2d6a3f83ca3e26bc979.patch";
++      hash = "sha256-8gNj4LixfrGq0MaIYdZuwSK/2iyh1E9s/uuSBJHZwx8=";
++    })
++  ];
 +
-     nativeBuildInputs = [ qmake ];
-     buildInputs = [
-       qtbase
-@@ -34,14 +40,25 @@ let
- 
-     preConfigure = "cd pro";
- 
--    preFixup = ''
--      cd ../build/release*
--      mkdir -p $out/bin
--      for bin in vsedit{,-job-server{,-watcher}}; do
--          mv $bin $out/bin
--          wrapQtApp $out/bin/$bin
--      done
--    '';
-+    preFixup =
-+      ''
-+        cd ../build/release*
-+        mkdir -p $out/bin
-+      ''
-+      + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+        mkdir -p $out/Applications
-+        for bin in vsedit{,-job-server{,-watcher}}; do
-+            mv $bin.app $out/Applications
-+            makeQtWrapper $out/Applications/$bin.app/Contents/MacOS/$bin $out/bin/$bin
-+            wrapQtApp $out/Applications/$bin.app/Contents/MacOS/$bin
-+        done
-+      ''
-+      + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+        for bin in vsedit{,-job-server{,-watcher}}; do
-+            mv $bin $out/bin
-+            wrapQtApp $out/bin/$bin
-+        done
-+      '';
- 
-     passthru = {
-       inherit withPlugins;
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

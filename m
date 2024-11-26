@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Tue, 26 Nov 2024 23:03:50 +0000
-Message-ID: <359453.patch.f213d95528fb@nixpkgs.nixlore.dev>
-In-Reply-To: <359453@nixpkgs.nixlore.dev>
-References: <359453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.{spacevim,SpaceVim}: point to spacevim; spacevim: 1.8.0 -> 2.3.0
+Date: Tue, 26 Nov 2024 23:04:23 +0000
+Message-ID: <359304.c2502139613@nixpkgs.nixlore.dev>
+In-Reply-To: <359304@nixpkgs.nixlore.dev>
+References: <359304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359453/commits/f213d95528fb8456079100f52ec0be0587e85eb4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359304#issuecomment-2502139613
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index c445af0654a1..d5f854b8a5af 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -3225,7 +3225,8 @@
-       p1monitor
-     ];
-     "palazzetti" = ps: with ps; [
--    ]; # missing inputs: pypalazzetti
-+      pypalazzetti
-+    ];
-     "panasonic_bluray" = ps: with ps; [
-       panacotta
-     ];
-@@ -5615,6 +5616,7 @@
-     "ovo_energy"
-     "owntracks"
-     "p1_monitor"
-+    "palazzetti"
-     "panasonic_viera"
-     "panel_custom"
-     "peco"
+I haven't used SpaceVim in a long time; feel free to do what is right :)

@@ -1,17 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] manifold: 2.5.1-unstable-2024-11-08 -> 3.0.0
-Date: Tue, 26 Nov 2024 17:53:08 +0000
-Message-ID: <359194.r2462323485@nixpkgs.nixlore.dev>
-In-Reply-To: <359194@nixpkgs.nixlore.dev>
-References: <359194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.{spacevim,SpaceVim}: point to spacevim; spacevim: 1.8.0 -> 2.3.0
+Date: Tue, 26 Nov 2024 17:55:29 +0000
+Message-ID: <359304.c2501594410@nixpkgs.nixlore.dev>
+In-Reply-To: <359304@nixpkgs.nixlore.dev>
+References: <359304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359194#pullrequestreview-2462323485
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359304#issuecomment-2501594410
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, I was going to resolve it, but then broke my nixpkgs clone... multiple times...
 
-Reviewed-by: pca006132 <pca006132@users.noreply.github.com>
+Anyway, fixed now, thanks for a heads up!

@@ -1,17 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Burpsuite: 2024.8.5 -> 2024.10.1
-Date: Tue, 26 Nov 2024 22:09:28 +0000
-Message-ID: <357898.r2462766260@nixpkgs.nixlore.dev>
-In-Reply-To: <357898@nixpkgs.nixlore.dev>
-References: <357898@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_2024.07.1_=E2=86=92_2024.07.2?=
+Date: Tue, 26 Nov 2024 22:16:26 +0000
+Message-ID: <357889.c2502043583@nixpkgs.nixlore.dev>
+In-Reply-To: <357889@nixpkgs.nixlore.dev>
+References: <357889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357898#pullrequestreview-2462766260
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357889#issuecomment-2502043583
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357889`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- jasmin-compiler
+- jasmin-compiler.bin
+- jasmin-compiler.lib

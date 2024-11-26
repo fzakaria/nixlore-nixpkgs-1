@@ -1,15 +1,16 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "CommanderStorm" <CommanderStorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 3
-Date: Sun, 24 Nov 2024 15:03:24 +0000
-Message-ID: <335623.c2496048239@nixpkgs.nixlore.dev>
-In-Reply-To: <335623@nixpkgs.nixlore.dev>
-References: <335623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbox-services: init at 0.6.0
+Date: Tue, 26 Nov 2024 00:50:05 +0000
+Message-ID: <335821.c2499330023@nixpkgs.nixlore.dev>
+In-Reply-To: <335821@nixpkgs.nixlore.dev>
+References: <335821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623#issuecomment-2496048239
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335821#issuecomment-2499330023
+X-GitHub-Login: CommanderStorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 should we split each commit into a separate MR? this way it would take longer, but the separation is better.
+FYI: Dotfiles should be allowed as of
+- https://github.com/NixOS/nix/pull/9867

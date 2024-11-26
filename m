@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.191 -> 0.192
-Date: Tue, 26 Nov 2024 22:42:22 +0000
-Message-ID: <349708.c2502086684@nixpkgs.nixlore.dev>
-In-Reply-To: <349708@nixpkgs.nixlore.dev>
-References: <349708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nagstamon: 3.14.0 -> 3.16.2
+Date: Tue, 26 Nov 2024 23:13:39 +0000
+Message-ID: <349714.rc1859385199@nixpkgs.nixlore.dev>
+In-Reply-To: <349714.rc1859177268@nixpkgs.nixlore.dev>
+References: <349714@nixpkgs.nixlore.dev> <349714.rc1859177268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349708#issuecomment-2502086684
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349714#discussion_r1859385199
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/na/nagstamon/package.nix b/pkgs/by-name/na/nagstamon/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  build-system = with python3Packages; [ setuptools ];
+> +
+> +  buildInputs = [
+> +    qt6Packages.qtmultimedia
+> +    qt6Packages.qtbase
+> +    qt6Packages.qtsvg
+> +    qt6Packages.qtwayland
+> +  ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4881
+Thanks for the tip. Fixed.

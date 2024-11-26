@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zpaqfranz: 60.7 -> 60.9
-Date: Tue, 26 Nov 2024 01:59:45 +0000
-Message-ID: <359154.c2499435530@nixpkgs.nixlore.dev>
-In-Reply-To: <359154@nixpkgs.nixlore.dev>
-References: <359154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] scrcpy: 2.7 -> 3.0
+Date: Tue, 26 Nov 2024 02:04:16 +0000
+Message-ID: <359170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359154#issuecomment-2499435530
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359170
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+Bot-based backport to `release-24.11`, triggered by a label in #358820.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359170
+base-commit: 09512b9748d509b726946a8725d4a9e5b8573806

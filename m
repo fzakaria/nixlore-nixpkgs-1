@@ -1,20 +1,64 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] limesctl: drop
-Date: Tue, 26 Nov 2024 12:30:00 +0000
-Message-ID: <359268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] limesctl: drop
+Date: Tue, 26 Nov 2024 12:30:01 +0000
+Message-ID: <359268.patch.ba8cafc1d020@nixpkgs.nixlore.dev>
+In-Reply-To: <359268@nixpkgs.nixlore.dev>
+References: <359268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359268/commits/ba8cafc1d02024ec337dafe644a0bf4af1cc48f5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358945.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit dee1b880431deadf01bfa1354b3c00846b514437)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359268
-base-commit: f22d8a108e4993071420433b73592b91f8b39dc9
+ pkgs/by-name/li/limesctl/package.nix | 25 -------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 25 deletions(-)
+ delete mode 100644 pkgs/by-name/li/limesctl/package.nix
+
+diff --git a/pkgs/by-name/li/limesctl/package.nix b/pkgs/by-name/li/limesctl/package.nix
+deleted file mode 100644
+index 00323a259db2..000000000000
+--- a/pkgs/by-name/li/limesctl/package.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "limesctl";
+-  version = "3.3.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "sapcc";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-UYQe2C50tB1uc5ij8oh+RBaFg9UYWwPmJ77LCJ11Ml4=";
+-  };
+-
+-  vendorHash = null;
+-
+-  subPackages = [ "." ];
+-
+-  meta = with lib; {
+-    description = "CLI for Limes";
+-    homepage = "https://github.com/sapcc/limesctl";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ SuperSandro2000 ];
+-    mainProgram = "limesctl";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b84f7cfaf129..2dfd205d3f76 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -646,6 +646,7 @@ mapAliases {
+   libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
+   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
+   lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
++  limesctl = throw "limesctl has been removed because it is insignificant."; # Added 2024-11-25
+   linux_wallpaperengine = throw "linux_wallpaperengine was removed due to freeimage dependency"; # Added 2024-07-19
+   lispPackages_new = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07
+   lispPackages = throw "Lisp packages have been redesigned. See 'lisp-modules' in the nixpkgs manual."; # Added 2024-05-07

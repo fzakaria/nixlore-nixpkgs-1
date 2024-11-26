@@ -1,85 +1,43 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] virtualisation/virtualbox: virtualbox.vmFileName -> image.fileName
-Date: Tue, 26 Nov 2024 16:45:55 +0000
-Message-ID: <359339.patch.6cc7449e308b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] virtualisation/vagrant-virtualbox: use system.build.image
+Date: Tue, 26 Nov 2024 16:45:56 +0000
+Message-ID: <359339.patch.342a5021dfbb@nixpkgs.nixlore.dev>
 In-Reply-To: <359339@nixpkgs.nixlore.dev>
 References: <359339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/6cc7449e308b5ae496982b17751690149380cf69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/342a5021dfbb2636392f4bd071a08effeccb325f
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualisation/virtualbox-image.nix       | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ nixos/modules/virtualisation/vagrant-virtualbox-image.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
-index 22646011d33d..26633731f647 100644
---- a/nixos/modules/virtualisation/virtualbox-image.nix
-+++ b/nixos/modules/virtualisation/virtualbox-image.nix
-@@ -11,6 +11,7 @@ in
+diff --git a/nixos/modules/virtualisation/vagrant-virtualbox-image.nix b/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
+index 0d1adc3d7b9a..78c228bc46fb 100644
+--- a/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
++++ b/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
+@@ -1,6 +1,6 @@
+ # Vagrant + VirtualBox
+ 
+-{ config, pkgs, ... }:
++{ config, pkgs, lib, ... }:
+ 
  {
    imports = [
-     ./disk-size-option.nix
-+    ../image/file-options.nix
-     (lib.mkRenamedOptionModuleWith {
-       sinceRelease = 2411;
-       from = [
-@@ -22,6 +23,18 @@ in
-         "diskSize"
-       ];
-     })
-+    (lib.mkRenamedOptionModuleWith {
-+      sinceRelease = 2505;
-+      from = [
-+        "virtualisation"
-+        "virtualbox"
-+        "vmFileName"
-+      ];
-+      to = [
-+        "image"
-+        "fileName"
-+      ];
-+    })
-   ];
+@@ -22,8 +22,11 @@
  
-   options = {
-@@ -54,13 +67,6 @@ in
-           The name of the VirtualBox appliance.
-         '';
-       };
--      vmFileName = lib.mkOption {
--        type = lib.types.str;
--        default = "nixos-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.ova";
--        description = ''
--          The file name of the VirtualBox appliance.
--        '';
--      };
-       params = lib.mkOption {
-         type =
-           with lib.types;
-@@ -207,8 +213,12 @@ in
-       (lib.mkIf (pkgs.stdenv.hostPlatform.system == "i686-linux") { pae = "on"; })
-     ];
- 
-+    system.nixos.tags = [ "virtualbox" ];
-+    image.extension = "ova";
-+    system.build.image = lib.mkDefault config.system.build.virtualBoxOVA;
-     system.build.virtualBoxOVA = import ../../lib/make-disk-image.nix {
-       name = cfg.vmDerivationName;
-+      baseName = config.image.baseName;
- 
-       inherit pkgs lib config;
-       partitionTableType = "legacy";
-@@ -253,7 +263,7 @@ in
- 
-         echo "exporting VirtualBox VM..."
-         mkdir -p $out
--        fn="$out/${cfg.vmFileName}"
-+        fn="$out/${config.image.fileName}"
-         VBoxManage export "$vmName" --output "$fn" --options manifest ${lib.escapeShellArgs cfg.exportParams}
-         ${cfg.postExportCommands}
- 
+   # generate the box v1 format which is much easier to generate
+   # https://www.vagrantup.com/docs/boxes/format.html
++  image.extension = lib.mkOverride 999 "${config.image.baseName}.box";
++  system.nixos.tags = [ "vagrant"];
++  system.build.image = lib.mkOverride 999 config.system.build.vagrantVirtualbox;
+   system.build.vagrantVirtualbox = pkgs.runCommand
+-    "virtualbox-vagrant.box"
++    config.image.fileName
+     {}
+     ''
+       mkdir workdir

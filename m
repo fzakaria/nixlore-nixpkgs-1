@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.icalendar: 6.0.1 -> 6.1.0
-Date: Tue, 26 Nov 2024 08:25:29 +0000
-Message-ID: <358628.merged.1732609529@nixpkgs.nixlore.dev>
-In-Reply-To: <358628@nixpkgs.nixlore.dev>
-References: <358628@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: supertag
+Date: Tue, 26 Nov 2024 11:27:40 +0000
+Message-ID: <358746.c2500394827@nixpkgs.nixlore.dev>
+In-Reply-To: <358746@nixpkgs.nixlore.dev>
+References: <358746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358628
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358746#issuecomment-2500394827
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3b0792dcdf3f92fbac7860905c5bb9de26843a.
+Thanks for taking a closer look at supertag and its current state. I have not used it for quite a while and would vote for removing the package, especially as its upstream is being archived.

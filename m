@@ -1,34 +1,41 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] uwsm: prefer user env binaries
-Date: Tue, 26 Nov 2024 08:06:12 +0000
-Message-ID: <359213.patch.eea9575a0680@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uwsm: add missing systemd dependency
+Date: Tue, 26 Nov 2024 08:06:13 +0000
+Message-ID: <359213.patch.25336ade492a@nixpkgs.nixlore.dev>
 In-Reply-To: <359213@nixpkgs.nixlore.dev>
 References: <359213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359213/commits/eea9575a0680feb6f090b9f47ba7553f2a8d0937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359213/commits/25336ade492a455108a0948cb12edf82512dcb42
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As much as I hate relying on user environment, this fixes the issue where sub processes that are launched with uwsm (with `uwsm app`) inherit uwsm's PATH. Now UWSM itself and its subprocesses should prefer the user environment. Fixes https://github.com/NixOS/nixpkgs/issues/358805
+NOT a requirement to build, but a runtime dependency. Ideally, it is present in all environments, but let's not take any chances.
 
-(cherry picked from commit 6239ac5d0615dd5f055734edf5bc5046c538cd2d)
+(cherry picked from commit a20bd2cca935ff6bd5dee07722e78d8a3174bf56)
 ---
- pkgs/by-name/uw/uwsm/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/uw/uwsm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/uw/uwsm/package.nix b/pkgs/by-name/uw/uwsm/package.nix
-index 2ca7e4359314..6ad4f1f18868 100644
+index 6ad4f1f18868..fa671e540eca 100644
 --- a/pkgs/by-name/uw/uwsm/package.nix
 +++ b/pkgs/by-name/uw/uwsm/package.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall =
-     let
-       wrapperArgs = ''
--        --prefix PATH : "${lib.makeBinPath finalAttrs.propagatedBuildInputs}"
-+        --suffix PATH : "${lib.makeBinPath finalAttrs.propagatedBuildInputs}"
-       '';
-     in
-     ''
+@@ -13,6 +13,7 @@
+   libnotify,
+   newt,
+   python3Packages,
++  systemd,
+   util-linux,
+   fumonSupport ? true,
+   uuctlSupport ? true,
+@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     newt # whiptail
+     libnotify # notify
+     bash # sh
++    systemd
+     python
+   ] ++ (lib.optionals uuctlSupport [ dmenu ]);
+ 

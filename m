@@ -1,28 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kraft: 0.8.6 -> 0.9.4, add cloudripper as maintainer
-Date: Tue, 26 Nov 2024 07:59:48 +0000
-Message-ID: <359088.rc1857990558@nixpkgs.nixlore.dev>
-In-Reply-To: <359088.patch.f9afd9e5f3b7@nixpkgs.nixlore.dev>
-References: <359088@nixpkgs.nixlore.dev> <359088.patch.f9afd9e5f3b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 5.3.0 -> 5.4.0
+Date: Tue, 26 Nov 2024 07:59:57 +0000
+Message-ID: <359202.c2499919257@nixpkgs.nixlore.dev>
+In-Reply-To: <359202@nixpkgs.nixlore.dev>
+References: <359202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359088#discussion_r1857990558
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359202#issuecomment-2499919257
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kraft/package.nix b/pkgs/by-name/kr/kraft/package.nix
-> @@ -1,21 +1,31 @@
-> -{ lib
-> +{ pkgs
-> +, lib
->  , buildGoModule
->  , fetchFromGitHub
-
-```suggestion
-, fetchFromGitHub
-, pkg-config
-, btrfs-progs
-, gpgme
-```
+Closing in favour of #359212, as all three packages (libqalculate, qalculate-gtk, qalculate-qt) need to be updated together.

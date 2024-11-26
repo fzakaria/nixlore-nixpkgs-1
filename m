@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flemzord" <flemzord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.nsapi: 3.0.5 -> 3.1.2
-Date: Tue, 26 Nov 2024 08:36:43 +0000
-Message-ID: <359034.c2499994247@nixpkgs.nixlore.dev>
-In-Reply-To: <359034@nixpkgs.nixlore.dev>
-References: <359034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.29.0 -> 1.29.4
+Date: Tue, 26 Nov 2024 08:40:26 +0000
+Message-ID: <358984.r2460774482@nixpkgs.nixlore.dev>
+In-Reply-To: <358984@nixpkgs.nixlore.dev>
+References: <358984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359034#issuecomment-2499994247
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358984#pullrequestreview-2460774482
+X-GitHub-Login: flemzord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359034`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.nsapi
-- python311Packages.nsapi.dist
-- python312Packages.nsapi
-- python312Packages.nsapi.dist
+Reviewed-by: flemzord <flemzord@users.noreply.github.com>

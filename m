@@ -1,17 +1,26 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Session hangs when logging in too fast after boot
-Date: Tue, 26 Nov 2024 13:37:39 +0000
-Message-ID: <312772.c2500826521@nixpkgs.nixlore.dev>
-In-Reply-To: <312772@nixpkgs.nixlore.dev>
-References: <312772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
+Date: Tue, 26 Nov 2024 21:21:00 +0000
+Message-ID: <312995.rc1859240326@nixpkgs.nixlore.dev>
+In-Reply-To: <312995.rc1857348662@nixpkgs.nixlore.dev>
+References: <312995@nixpkgs.nixlore.dev> <312995.rc1857348662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312772#issuecomment-2500826521
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995#discussion_r1859240326
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this also happens to me, after updating to 24.05 autoLogin doesn't work anymore and gdm behaves very weird, glitching all over the place
+> diff --git a/pkgs/by-name/fe/fermi2/package.nix b/pkgs/by-name/fe/fermi2/package.nix
+> @@ -0,0 +1,33 @@
+> +{
+> +  config,
+> +  lib,
+> +  fetchFromGitHub,
+> +  zlib,
+> +  stdenv,
+> +}:
+> +stdenv.mkDerivation {
 
-Same, I do not use autologin but for example, my gdm does not return for hibernation anymore?
+I have lost the edits that fixed that. `makeFlags` have been updated. Sorry :/

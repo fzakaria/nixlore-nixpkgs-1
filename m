@@ -1,303 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "clemjvdm" <clemjvdm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: add missing dependencies
-Date: Tue, 26 Nov 2024 22:19:14 +0000
-Message-ID: <359307.c2502047125@nixpkgs.nixlore.dev>
-In-Reply-To: <359307@nixpkgs.nixlore.dev>
-References: <359307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.pygerber: init at 2.4.2, pytest-lsp: init at 0.4.3
+Date: Tue, 26 Nov 2024 22:24:06 +0000
+Message-ID: <359437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359307#issuecomment-2502047125
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359437
+X-GitHub-Login: clemjvdm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359307`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 65 packages built:
-
-- vimPlugins.LazyVim
-- vimPlugins.SpaceVim
-- vimPlugins.autosave-nvim
-- vimPlugins.base46
-- vimPlugins.cheatsheet-nvim
-- vimPlugins.codewindow-nvim
-- vimPlugins.copilot-cmp
-- vimPlugins.darkearth-nvim
-- vimPlugins.efmls-configs-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fzf-lsp-nvim
-- vimPlugins.git-worktree-nvim
-- vimPlugins.guard-collection
-- vimPlugins.guard-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lispdocs-nvim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.litee-filetree-nvim
-- vimPlugins.litee-symboltree-nvim
-- vimPlugins.lsp_extensions-nvim
-- vimPlugins.lspcontainers-nvim
-- vimPlugins.mind-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.muren-nvim
-- vimPlugins.neorg-telescope
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-dart
-- vimPlugins.neotest-deno
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-elixir
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-go
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-rust
-- vimPlugins.neotest-scala
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-FeMaco-lua
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-fzf-commands
-- vimPlugins.nvim-nonicons
-- vimPlugins.nvim-paredit
-- vimPlugins.nvim-rip-substitute
-- vimPlugins.package-info-nvim
-- vimPlugins.parpar-nvim
-- vimPlugins.popup-nvim
-- vimPlugins.qmk-nvim
-- vimPlugins.renamer-nvim
-- vimPlugins.rust-tools-nvim
-- vimPlugins.samodostal-image-nvim
-- vimPlugins.searchbox-nvim
-- vimPlugins.smart-open-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-live-grep-args-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-zf-native-nvim
-- vimPluginsUpdater
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 65 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- vimPlugins.LazyVim
-- vimPlugins.SpaceVim
-- vimPlugins.autosave-nvim
-- vimPlugins.base46
-- vimPlugins.cheatsheet-nvim
-- vimPlugins.codewindow-nvim
-- vimPlugins.copilot-cmp
-- vimPlugins.darkearth-nvim
-- vimPlugins.efmls-configs-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fzf-lsp-nvim
-- vimPlugins.git-worktree-nvim
-- vimPlugins.guard-collection
-- vimPlugins.guard-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lispdocs-nvim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.litee-filetree-nvim
-- vimPlugins.litee-symboltree-nvim
-- vimPlugins.lsp_extensions-nvim
-- vimPlugins.lspcontainers-nvim
-- vimPlugins.mind-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.muren-nvim
-- vimPlugins.neorg-telescope
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-dart
-- vimPlugins.neotest-deno
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-elixir
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-go
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-rust
-- vimPlugins.neotest-scala
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-FeMaco-lua
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-fzf-commands
-- vimPlugins.nvim-nonicons
-- vimPlugins.nvim-paredit
-- vimPlugins.nvim-rip-substitute
-- vimPlugins.package-info-nvim
-- vimPlugins.parpar-nvim
-- vimPlugins.popup-nvim
-- vimPlugins.qmk-nvim
-- vimPlugins.renamer-nvim
-- vimPlugins.rust-tools-nvim
-- vimPlugins.samodostal-image-nvim
-- vimPlugins.searchbox-nvim
-- vimPlugins.smart-open-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-live-grep-args-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-zf-native-nvim
-- vimPluginsUpdater
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 65 packages built:
-
-- vimPlugins.LazyVim
-- vimPlugins.SpaceVim
-- vimPlugins.autosave-nvim
-- vimPlugins.base46
-- vimPlugins.cheatsheet-nvim
-- vimPlugins.codewindow-nvim
-- vimPlugins.copilot-cmp
-- vimPlugins.darkearth-nvim
-- vimPlugins.efmls-configs-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fzf-lsp-nvim
-- vimPlugins.git-worktree-nvim
-- vimPlugins.guard-collection
-- vimPlugins.guard-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lispdocs-nvim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.litee-filetree-nvim
-- vimPlugins.litee-symboltree-nvim
-- vimPlugins.lsp_extensions-nvim
-- vimPlugins.lspcontainers-nvim
-- vimPlugins.mind-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.muren-nvim
-- vimPlugins.neorg-telescope
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-dart
-- vimPlugins.neotest-deno
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-elixir
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-go
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-rust
-- vimPlugins.neotest-scala
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-FeMaco-lua
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-fzf-commands
-- vimPlugins.nvim-nonicons
-- vimPlugins.nvim-paredit
-- vimPlugins.nvim-rip-substitute
-- vimPlugins.package-info-nvim
-- vimPlugins.parpar-nvim
-- vimPlugins.popup-nvim
-- vimPlugins.qmk-nvim
-- vimPlugins.renamer-nvim
-- vimPlugins.rust-tools-nvim
-- vimPlugins.samodostal-image-nvim
-- vimPlugins.searchbox-nvim
-- vimPlugins.smart-open-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-live-grep-args-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-zf-native-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 65 packages built:
-
-- vimPlugins.LazyVim
-- vimPlugins.SpaceVim
-- vimPlugins.autosave-nvim
-- vimPlugins.base46
-- vimPlugins.cheatsheet-nvim
-- vimPlugins.codewindow-nvim
-- vimPlugins.copilot-cmp
-- vimPlugins.darkearth-nvim
-- vimPlugins.efmls-configs-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fzf-lsp-nvim
-- vimPlugins.git-worktree-nvim
-- vimPlugins.guard-collection
-- vimPlugins.guard-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lispdocs-nvim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.litee-filetree-nvim
-- vimPlugins.litee-symboltree-nvim
-- vimPlugins.lsp_extensions-nvim
-- vimPlugins.lspcontainers-nvim
-- vimPlugins.mind-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.muren-nvim
-- vimPlugins.neorg-telescope
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-dart
-- vimPlugins.neotest-deno
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-elixir
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-go
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-rust
-- vimPlugins.neotest-scala
-- vimPlugins.nlsp-settings-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-FeMaco-lua
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-fzf-commands
-- vimPlugins.nvim-nonicons
-- vimPlugins.nvim-paredit
-- vimPlugins.nvim-rip-substitute
-- vimPlugins.package-info-nvim
-- vimPlugins.parpar-nvim
-- vimPlugins.popup-nvim
-- vimPlugins.qmk-nvim
-- vimPlugins.renamer-nvim
-- vimPlugins.rust-tools-nvim
-- vimPlugins.samodostal-image-nvim
-- vimPlugins.searchbox-nvim
-- vimPlugins.smart-open-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-live-grep-args-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-zf-native-nvim
-- vimPluginsUpdater
+GitHub: https://github.com/NixOS/nixpkgs/pull/359437
+base-commit: 93a0462df86387f6ed65e174aa2205400d9b8e9f

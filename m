@@ -1,45 +1,71 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "Jean-Francois Chevrette" <jfchevrette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rosa: 1.2.46 -> 1.2.48
-Date: Tue, 26 Nov 2024 22:31:17 +0000
-Message-ID: <359440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rosa: rosa: 1.2.46 -> 1.2.48
+Date: Tue, 26 Nov 2024 22:31:18 +0000
+Message-ID: <359440.patch.db6cb512e542@nixpkgs.nixlore.dev>
+In-Reply-To: <359440@nixpkgs.nixlore.dev>
+References: <359440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359440/commits/db6cb512e5423db0230f570928544d2697a32ccb
 X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/rosa/package.nix | 30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359440
-base-commit: 62ecaec63a3e9e5040c871fdbbe76db8ddb1c123
+diff --git a/pkgs/by-name/ro/rosa/package.nix b/pkgs/by-name/ro/rosa/package.nix
+index 40a1cccaf1b2..95b1d9f68476 100644
+--- a/pkgs/by-name/ro/rosa/package.nix
++++ b/pkgs/by-name/ro/rosa/package.nix
+@@ -1,14 +1,14 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, rosa, nix-update-script }:
++{ stdenv, lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, rosa, nix-update-script }:
+ 
+ buildGoModule rec {
+   pname = "rosa";
+-  version = "1.2.46";
++  version = "1.2.48";
+ 
+   src = fetchFromGitHub {
+     owner = "openshift";
+     repo = "rosa";
+     rev = "v${version}";
+-    hash = "sha256-XRoHapuH0MJNrtu+Rk/yxJqeqjNIbdGYqDB84q05rdA=";
++    hash = "sha256-qJKzJrCZKhaqoRxloTUqaRsR4/X/hoMxmDQCTNccTqk=";
+   };
+   vendorHash = null;
+ 
+@@ -16,17 +16,19 @@ buildGoModule rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  postPatch = ''
+-    # e2e tests require network access
+-    rm -r tests/e2e
+-  '';
+-
+-  preCheck = ''
+-    # Workaround for cmd/list/rhRegion/cmd_test.go:39
+-    #   Failed to get OCM regions: Can't retrieve shards: Get "https://api.stage.openshift.com/static/ocm-shards.json": dial tcp: lookup api.stage.openshift.com on [::1]:53: read udp [::1]:55793->[::1]:53: read: connection refused
+-    substituteInPlace "cmd/list/rhRegion/cmd_test.go" \
+-      --replace-fail "TestRhRegionCommand" "SkipRhRegionCommand"
+-  '';
++  # skip e2e tests package
++  excludedPackages = [ "tests/e2e" ];
++
++  # skip tests that require network access
++  checkFlags =
++    let
++      skippedTests = [
++        "TestCluster"
++        "TestRhRegionCommand"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [ "TestCache" ];
++    in
++    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''

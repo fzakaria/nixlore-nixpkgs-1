@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mahtaran" <mahtaran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux: allow building with ld.lld (for LTO)
-Date: Mon, 25 Nov 2024 20:03:45 +0000
-Message-ID: <344665.c2498924507@nixpkgs.nixlore.dev>
-In-Reply-To: <344665@nixpkgs.nixlore.dev>
-References: <344665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-material-insiders: init at 9.5.40-insiders-4.53.14
+Date: Tue, 26 Nov 2024 01:38:34 +0000
+Message-ID: <344616.c2499393934@nixpkgs.nixlore.dev>
+In-Reply-To: <344616@nixpkgs.nixlore.dev>
+References: <344616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344665#issuecomment-2498924507
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344616#issuecomment-2499393934
+X-GitHub-Login: mahtaran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah.  It's just that it needs investigation of what conditions cause them to fail to build, so having them marked broken properly requires somebody to put in the time to do that investigation.
+> Please squash updates into the init commits. LGTM otherwise
+
+Just did so, feel free to have another look!
